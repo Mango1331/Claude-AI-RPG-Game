@@ -1,0 +1,35 @@
+step 1 2026-12-20T20:18:54.208Z
+step 2 2026-12-20T20:18:58.750Z
+step 3 2026-12-20T20:19:00.602Z
+step 4 2026-12-20T20:19:02.620Z
+step 5 2026-12-20T20:19:05.199Z
+step 6 2026-12-20T20:19:09.337Z
+step 7 2026-12-20T20:19:11.190Z
+step 8 2026-12-20T20:19:13.400Z
+step 9 2026-12-20T20:19:18.110Z
+step 10 2026-12-20T20:19:21.972Z
+step 11 2026-12-20T20:19:28.984Z
+step 12 2026-12-20T20:19:34.604Z
+step 13 2026-12-20T20:20:12.581Z
+step 14 2026-12-20T20:20:44.527Z
+step 15 2026-12-20T20:20:48.923Z
+step 16 2026-12-20T20:20:53.054Z
+step 17 2026-12-20T20:20:59.245Z
+step 18 2026-12-20T20:21:51.280Z
+step 19 2026-12-20T20:22:27.001Z
+step 20 2026-12-20T20:23:13.987Z
+step 21 2026-12-20T20:23:50.801Z
+step 22 2026-12-20T20:23:57.938Z
+step 23 2026-12-20T20:24:00.500Z
+step 24 2026-12-20T20:24:09.310Z
+step 25 2026-12-20T20:24:24.274Z
+{"step":25,"totals":{"calls":44,"tokens":246391,"usd":0.012593570000000002},"roles":["player"],"failed":true}
+elementHandle.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+
+live run stopped (desktop or decision). Check the last checkpoint and outstanding reservations before resuming.

@@ -1,0 +1,146 @@
+{
+ "report": {
+  "campaign": "39696013-3e92-4da5-a5e4-acdd8a1a31f5",
+  "complete": false,
+  "steps": 59,
+  "local": 44,
+  "inputs": 20,
+  "elapsedMs": 914770,
+  "text": 13,
+  "ui": 46,
+  "issues": [
+   {
+    "step": 18,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 19,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 20,
+    "action": "text",
+    "reasons": [
+     "cmd.refused"
+    ]
+   },
+   {
+    "step": 37,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 42,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 46,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 47,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   }
+  ],
+  "quests": [],
+  "byRole": {
+   "player": {
+    "calls": 59,
+    "tokens": 0,
+    "usd": 0,
+    "ms": 125002
+   },
+   "plan": {
+    "calls": 14,
+    "tokens": 197390,
+    "usd": 0.008741592000000001,
+    "ms": 53851
+   },
+   "narrator": {
+    "calls": 15,
+    "tokens": 197597,
+    "usd": 0.010033018000000001,
+    "ms": 185810
+   },
+   "extract": {
+    "calls": 16,
+    "tokens": 203453,
+    "usd": 0.012950156,
+    "ms": 325667
+   }
+  },
+  "totals": {
+   "calls": 104,
+   "tokens": 598440,
+   "usd": 0.031724765999999995
+  },
+  "events": {
+   "campaign.started": 1,
+   "turn.begun": 19,
+   "creation.class_selected": 1,
+   "outcome.recorded": 19,
+   "creation.completed": 1,
+   "cmd.interpreted": 15,
+   "check.recorded": 4,
+   "cmd.resolved": 13,
+   "pulse.rolled": 14,
+   "place.created": 33,
+   "scene.moved": 3,
+   "place.updated": 11,
+   "time.advanced": 13,
+   "thread.set": 11,
+   "memory.recorded": 25,
+   "pulse.outcome": 15,
+   "extract.applied": 15,
+   "entity.created": 10,
+   "scene.entered": 9,
+   "entity.updated": 22,
+   "fact.asserted": 21,
+   "scene.position": 2,
+   "scene.awareness": 5,
+   "delta.rejected": 12,
+   "encounter.started": 2,
+   "resource.changed": 6,
+   "ammo.loaded": 1,
+   "entity.status": 3,
+   "knowledge.gained": 9,
+   "xp.changed": 2,
+   "skill.progress": 2,
+   "career.recorded": 2,
+   "encounter.ended": 2,
+   "object.created": 5,
+   "level.up": 1,
+   "stat.assigned": 3,
+   "scene.tactical": 3,
+   "offer.created": 2,
+   "transaction.completed": 1,
+   "coin.changed": 1,
+   "offer.closed": 1,
+   "intent.set": 2
+  },
+  "revision": "f85a8094c6a421dc628b9257e344cde2d0e7f08f052b30d9928b28b19677cf35",
+  "state": "43ea87d27f3e4b8f9ea9935fbc846c674cdcffae8cabf7b4ff8ff97b5b6ab9a2"
+ },
+ "prefixMatches": true,
+ "prefixMessages": 41,
+ "rawLength": 43,
+ "rawState": "89f48280e8d527d5a46b5e52f1fb3082c72ae836daddecdad07d8772c65f25be",
+ "engineError": "divergent events 39696013-3e92-4da5-a5e4-acdd8a1a31f5/29 message 19 [74dd40a91c / 4f53cda18c]"
+}

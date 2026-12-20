@@ -1,0 +1,12 @@
+{
+  assertOwnership: true,
+  error: 'Decision Ownership: place.reported wrote scene (scene.entered), which it does not own and has no gate for'
+}
+{
+  assertOwnership: false,
+  result: {
+    inputs: 1,
+    replies: 1,
+    state: 'd5f6f936e1714f869714e50a5ae4aa3087f0dfa1ad5314c42f7462dc65720a63'
+  }
+}

@@ -1,0 +1,69 @@
+id	name	kind	M	S	at	last	status
+mon.c1_1		creature	22	A19	loc.ruined_chapel	27	dead
+mon.c1_2		creature	22	A19	loc.ruined_chapel	25	alive
+mon.c1_3		creature	22	A19	loc.ruined_chapel	25	alive
+npc.personpear_weight_trader		npc	30	A37	loc.town.alderwatch.at4.pear-weight	33	alive
+npc.shop_d2652e9e_smith		npc	30	A37	loc.town.alderwatch.at4.pear-weight	33	alive
+mon.catmagicshopstep		creature	34	A47	loc.town.alderwatch.public.arcane	37	alive
+npc.shop_3f747583_arcane		npc	34	A47	loc.town.alderwatch.public.arcane	37	alive
+npc.warden_sweeper		npc	38	A55	loc.alderwatch.wardens_precinct_temple	185	alive
+npc.hooded_copyist		npc	42	A57	loc.alderwatch.wardens_precinct_temple	67	alive
+npc.sister_halven	Sister Halven	npc	68	A87	loc.alderwatch.shipley_yard	179	alive
+npc.pip_publican		npc	76	A95	loc.town.alderwatch.at12	81	alive
+npc.shop_a8628a6e_inn		npc	76	A95	loc.town.alderwatch.at12	193	alive
+mon.crerabbit_warren_bank_rabbits_1		creature	86	A109	loc.kemble_chantry_on_the_orchard_hills	91	dead
+mon.crerabbit_warren_bank_rabbits_2		creature	86	A109	loc.kemble_chantry_on_the_orchard_hills	91	alive
+mon.crerabbit_warren_bank_rabbits_3		creature	86	A109	loc.kemble_chantry_on_the_orchard_hills	91	alive
+mon.crerabbit_warren_bank_rabbits_4		creature	86	A109	loc.kemble_chantry_on_the_orchard_hills	91	alive
+npc.pfordwarden		npc	94	A128	loc.last_shires.crowns_tail	139	alive
+npc.pknifeman		npc	94	A128	loc.last_shires.crowns_tail	97	alive
+npc.pcarter		npc	94	A128	loc.last_shires.crowns_tail	99	alive
+npc.pnetshed_woman		npc	94	A128	loc.last_shires.crowns_tail	99	alive
+npc.rurik	Rurik	npc	102	A136	loc.last_shires.crowns_tail.duskreach_warden_house	111	alive
+mon.cregravel_crawlers_1		creature	108	A149	loc.last_shires.crowns_tail.duskreach_warden_house	111	alive
+mon.cregravel_crawlers_2		creature	108	A149	loc.last_shires.crowns_tail.duskreach_warden_house	111	alive
+mon.cregravel_crawlers_3		creature	108	A149	loc.last_shires.crowns_tail.duskreach_warden_house	111	alive
+mon.crebrown_water_thing		creature	108	A149	loc.last_shires.crowns_tail.duskreach_warden_house	131	alive
+npc.rikke	Rikke	npc	108	A149	loc.last_shires.crowns_tail.duskreach_warden_house	113	alive
+mon.crebrown_clickers_1		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_2		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_3		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_4		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_5		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_6		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_7		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_8		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_9		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_10		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_11		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.crebrown_clickers_12		creature	132	A168	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	135	alive
+mon.creotter_beneath_bridge		creature	136	A173	loc.last_shires.crowns_tail	139	alive
+npc.duskreach_warden_old		npc	140	A175	loc.last_shires.crowns_tail.first_willows_duskreach_line_station	149	alive
+npc.duskreach_warden_young		npc	140	A175	loc.last_shires.crowns_tail.first_willows_duskreach_line_station	141	alive
+npc.trench	Trench	npc	144	A177	loc.last_shires.crowns_tail.first_willows_duskreach_line_station	145	alive
+npc.horsfall_boys_1		npc	146	A178	loc.horsfall_ground	149	alive
+npc.horsfall_boys_2		npc	146	A178	loc.horsfall_ground	149	alive
+mon.npchorsfall_crawler		creature	148	A179	loc.horsfall_ground	149	alive
+mon.npcnip_dog		creature	148	A179	loc.horsfall_ground	149	alive
+mon.creford_otter_b		creature	152	A188	loc.old_mill_up_the_alder	157	alive
+mon.cremill_dog		creature	152	A188	loc.old_mill_up_the_alder	157	alive
+npc.miller_up_alder		npc	154	A189	loc.old_mill_up_the_alder	157	alive
+npc.orchard_man_big		npc	188	A223	loc.town.alderwatch.at12	193	alive
+mon.martenhollow		creature	198	A237	loc.the_hollow_past_kemble_way	199	alive
+mon.crgdoe_at_stream		creature	204	A242	loc.the_stream_in_the_fold_below_the_ridge	209	dead
+mon.monmagpie_streamside		creature	208	A248	loc.the_stream_in_the_fold_below_the_ridge	209	alive
+mon.dog		creature	212	A257	loc.town.crownheart.at5.river-scale	219	alive
+npc.shop_c5a1caf5_smith		npc	212	A257	loc.town.crownheart.at5.river-scale	281	alive
+npc.shop_c5a1caf5_loot		npc	212	A257	loc.town.crownheart.at5.river-scale	281	alive
+npc.quay_tallyman		npc	222	A271	loc.town.crownheart.at4	223	alive
+npc.ferry_clerk		npc	224	A276	loc.crownheart.ferry_office_under_the_hoop	227	alive
+npc.academy_porter		npc	228	A284	loc.town.crownheart.public.academy	237	alive
+npc.water_tutor		npc	234	A287	loc.town.crownheart.public.academy	237	alive
+npc.master_harrows	Master Harrows	npc	234	A287	loc.town.crownheart.public.academy	237	alive
+npc.shop_0cb03146_inn		npc	238	A298	loc.town.crownheart.at14	294	alive
+mon.crefoam_predator		creature	250	A314	loc.crownmeet.silt_tongue	255	dead
+mon.npctwig_heron_beech		creature	260	A328	loc.crownmeet.wax_shade.the_fallen_beech	265	alive
+npc.shrine_wax_keeper		npc	266	A336	loc.crownmeet.wax_shade.shrine_or_arbour_by_the_stream	271	alive
+mon.monpale_banded_path_snake		creature	272	B7	realm.valedorn_crown	277	dead
+npc.library_entry_desk_clerk		npc	282	B31	loc.town.crownheart.public.library	291	alive
+npc.twosilts_pump_woman		npc	292	B44	loc.town.crownheart.at14	294	alive

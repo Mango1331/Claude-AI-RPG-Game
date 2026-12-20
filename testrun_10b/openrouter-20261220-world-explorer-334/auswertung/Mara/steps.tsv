@@ -1,0 +1,315 @@
+S	M	kind	label	value	roles	ms	decision_ms	wait_ms
+A1		click	Warrior Basic Attack · STR · VIT			4531	2611	1920
+A2		click	Hairstyle · Braid			1850	101	1749
+A3		click	Clothing · Pine green			2015	201	1814
+A4	1	click	Choose Warrior			2577	201	2376
+A5		click	Heavy Slash 7 STA · ENGAGED · Physical / Melee			4136	2513	1623
+A6		click	Charge 8 STA · ENGAGED · Offensive / Utility			1850	201	1649
+A7	3	click	Send selection			2208	201	2007
+A8		click	Show all travel options on the map			4708	2812	1896
+A9		click	Tumbled Grey			3857	2108	1749
+A10		click	Mossback Rise			7000	5133	1867
+A11		click	Close book			5617	3877	1740
+A12	5	text	i *i follow the riverbank outside ashbridge looking for old stonework*		plan,narrator,extract	37948	201	37747
+A13	7	text	i *i peer through the sluice slot into the mill*		plan,narrator,extract	31936	4328	27608
+A14		click	Small Brown Creature A Awareness unclear			4391	2413	1978
+A15		click	More…			4128	2216	1912
+A16		click	Close book			6188	4224	1964
+A17	9	text	i *i edge inside to examine that gap in the foundations*		plan,narrator,extract	52020	203	51817
+A18	11	text	i *i check the millstones for a way down underneath them*		plan,narrator,extract	35705	2736	32969
+A19	13	text	i *i climb into the wheel pit and duck into the arch*		plan,plan,narrator,extract	46977	2439	44538
+A20	15	text	i *i feel my way along the wall towards the scraping*		plan,narrator,extract	36806	2941	33865
+A21		click	Unseen Small Creature A Spotted Alaric			7125	4496	2629
+A22		click	Mark target			2558	103	2455
+A23		click	Heavy Slash			8802	6042	2760
+A24	17	click	Send action			14948	202	14746
+A25		click	Dismiss			5439	2754	2685
+A26		click	Present · 1			2493	101	2392
+A27		click	Mark as target			5234	2531	2703
+A28		click	Heavy Slash			2974	206	2768
+A29	19	click	Send action			15079	103	14976
+A30		click	Assign 5 points			5222	2316	2906
+A31		click	Strength increase			4965	2536	2429
+A32		click	Strength increase			2430	201	2229
+A33		click	Endurance increase			2430	201	2229
+A34		click	Endurance increase			2410	201	2209
+A35		click	Perception increase			2652	101	2551
+A36	21	click	Assign points			3441	101	3340
+A37	23	text	i *i feel under the beam for what the creature was gnawing*		plan,narrator,extract	34898	2450	32448
+A38	25	text	i *i follow the cool air to the far end of the race*		plan,narrator,extract	39962	4098	35864
+A39	27	text	i *i double back to the yard to see who is hammering*		plan,narrator,extract	54024	2743	51281
+A40		click	Carpenter			5922	3136	2786
+A41		click	Talk			4777	2124	2653
+A42	29	text	i lost things. what else is buried along this river?		plan,narrator,extract	48489	2510	45979
+A43	31	text	i just curious, thanks. *i head down to the group with the maps*		plan,narrator,extract	45498	2858	42640
+A44		click	Traveller			6395	3325	3070
+A45		click	Talk			3288	203	3085
+A46	33	text	i *i ask the woman* where did your father get out of?		plan,narrator,extract,extract	89904	201	89703
+A47	35	text	i alaric. i explore old places on my own. how do i reach hare moor?		plan,narrator,extract	58354	2852	55502
+A48		click	Offer · Elsabet Yelland			7752	4228	3524
+A49		click	Add · fair copy of her father's real drawing of the Delve — bends, levels, where the water rose			4784	2193	2591
+A50	37	click	Buy · 8 Gold		narrator,extract	40202	2622	37580
+A51		click	Dismiss			8085	4205	3880
+A52		click	Atlas			3124	202	2922
+A53		click	Market District			5469	2328	3141
+A54		click	General Store			6320	2728	3592
+A55		click	Plan journey 15 Min.			7070	3631	3439
+A56	39	click	Send action		narrator,extract	37269	3020	34249
+A57		click	Offer · Shopkeeper			7445	4560	2885
+A58		click	Add · Rope, hempen, fifty feet			5487	2511	2976
+A59		click	All 3 · Torch, pitch-soaked, bundle of three			5602	2419	3183
+A60	41	ui*	I buy 1 × Rope, hempen, fifty feet, 3 × Torch, pitch-soaked, bundle of three from Shopkeeper for 3 gold in total.		narrator,interrupted			
+B1		click	Inventory			37736	33682	4054
+B2		click	Back to stage			5521	2124	3397
+B3		click	Atlas			3840	202	3638
+B4		click	Game Store			6417	3115	3302
+B5		click	Plan journey 15 Min.			6001	2423	3578
+B6	43	click	Send action		narrator,extract	38998	204	38794
+B7		click	Baldwin butcher			5949	2435	3514
+B8		click	Trade			7459	4136	3323
+B9		click	Add F-Rank Unseen Small Creature Tail			6469	3051	3418
+B10		click	Add F-Rank Small Brown Creature Tail			4133	101	4032
+B11	45	click	Sell · 2 Gold			7887	2221	5666
+B12		click	Close book			6481	2826	3655
+B13	47	text	i baldwin, what can you offer for two days on the road?		plan,narrator,extract	27522	204	27318
+B14		click	Offer · Baldwin			9104	5628	3476
+B15		click	Add · dried sausage, ring, smoked over the ham fire, keeps a week			6167	3123	3044
+B16		click	Add · smoked strips in a crock with rendered fat poured over, eats cold			3071	201	2870
+B17	49	click	Buy · 2 Gold		narrator,extract	17947	101	17846
+B18		click	Dismiss			6087	2563	3524
+B19		click	Atlas			3764	301	3463
+B20		click	Alchemist			6479	2927	3552
+B21		click	Plan journey 10 Min.			6780	2624	4156
+B22	51	click	Send action		narrator,extract	23384	202	23182
+B23		click	Herbalist			5923	2521	3402
+B24		click	Talk			4096	201	3895
+B25	53	text	i can you clean up this rat bite before i head for the moor?		plan,narrator,extract	44819	201	44618
+B26		click	Offer · Herbalist			6484	2462	4022
+B27		click	Add · cleaning and salve for the rat bite, wound bound in linen			5409	2321	3088
+B28	55	click	Buy · 6 Gold		narrator,extract	17365	101	17264
+B29		click	Dismiss			7690	2932	4758
+B30		click	Atlas			4562	201	4361
+B31		fill	Search atlas	Hare Moor		6009	2644	3365
+B32		click	⌖ Hare Moor Location · Duskreach › Ashbridge			6165	2413	3752
+B33		click	Plan journey 15 Min.			7161	2309	4852
+B34	57	click	Send action		narrator,extract	39122	219	38903
+B35	59	text	i *i follow the ridge path to survey the diggings from above*		plan,narrator,extract	53821	3219	50602
+B36		click	Blue Bottle · 15 Min. · arrive ≈ Day 1, 12:02 (midday)			6896	2519	4377
+B37		click	Remove			6655	2492	4163
+B38		click	Atlas			4019	101	3918
+B39		click	the adit in the right-hand trench			6311	2754	3557
+B40		click	Plan journey 15 Min.			5922	2413	3509
+B41	61	click	Send action		narrator,extract	34734	101	34633
+B42		click	Inventory			11480	6846	4634
+B43		click	Details & actions			6598	2494	4104
+B44		click	Close			7084	2494	4590
+B45		click	Back to stage			4363	200	4163
+B46	63	text	i *i light a pitch torch at the entrance to the adit*		plan,narrator,extract	27411	201	27210
+B47		click	Signalman			6776	2716	4060
+B48		click	Talk			4722	201	4521
+B49	65	text	i its just for light. does this lead to the undercroft delve?		plan,narrator,extract	27687	204	27483
+B50		click	Atlas			6124	2417	3707
+B51		click	the Undercroft Delve			6048	2449	3599
+B52		click	Plan journey 15 Min.			6227	2233	3994
+B53	67	click	Send action		narrator,extract	38103	201	37902
+B54	69	text	i *i compare the passages with the east route on my chart*		plan,narrator,extract	27099	2834	24265
+B55	71	text	i *i take my torch down the cold east passage*		plan,narrator,extract	40805	2815	37990
+B56		click	Inventory			12060	7568	4492
+B57		click	Back to stage			4117	203	3914
+B58	73	text	i examine the joints of the slab for signs of movement		plan,narrator,extract	26371	2919	23452
+B59	75	text	i head back down the main gallery towards the second level		plan,narrator,extract	32848	2733	30115
+B60	77	text	i look for tracks leading away from the scratched rock		plan,narrator,extract	33124	3944	29180
+B61	79	text	i lower a stone on my hemp rope to sound the drain		plan,narrator,extract	44247	2520	41727
+B62	81	text	i wrap the blackened stone in scrap cloth as a sample		plan,narrator,extract	28490	6359	22131
+B63	83	text	i follow the left fork as far as the flood line		plan,narrator,extract	37134	4257	32877
+B64	85	text	i search the wreckage for any trace of the lost boy		plan,narrator,extract	36180	3295	32885
+B65	87	text	i take the wooden knife to show elsabet		plan,narrator,extract	22941	3173	19768
+B66		click	Inventory			7254	2845	4409
+B67		click	Back to stage			6921	2423	4498
+B68		click	Atlas			6436	201	6235
+B69		click	Mill yard of the old mill			7952	3524	4428
+B70		click	Plan journey 15 Min.			7614	2983	4631
+B71	89	click	Send action		narrator,extract	31920	201	31719
+B72		click	Elsabet Yelland traveller			9468	4277	5191
+B73		click	Talk			5151	204	4947
+B74	91	text	*i show her the wooden knife* found this with a childs boot at the flood line. do you know it?		plan,narrator,extract	42089	101	41988
+B75	93	text	yes. there were bones inside. was the millers boy the one tending your fathers rope?		plan,narrator,extract	39316	3191	36125
+B76	95	text	same knife. where on the coast did idris settle?		plan,narrator,extract	39056	3072	35984
+B77	97	text	who to return it to. which road goes towards saltwick?		plan,narrator,extract	83422	3215	80207
+B78		click	Atlas			9867	5140	4727
+B79		click	the new mill			7483	2699	4784
+B80		click	Plan journey 15 Min.			8284	2916	5368
+B81	99	click	Send action		narrator,extract	43057	201	42856
+B82	101	text	i warn the girl to stay back from the rat		plan,narrator,extract	52515	3148	49367
+B83		click	Mill Hand			10464	4947	5517
+B84		click	Talk			6137	201	5936
+B85	103	text	does the family who lost a boy at the old mill still live here?		plan,narrator,extract,extract	93951	101	93850
+B86	105	text	i found a wooden knife in the delve. could i show it to the miller in private?		plan,narrator,extract,extract	74599	2815	71784
+B87		click	Miller			9088	2918	6170
+B88		click	Talk			5754	101	5653
+B89	107	text	*i show the miller the little wooden knife, notch up*		plan,narrator,extract,extract	92554	201	92353
+B90	109	text	in the delve, left fork at the flood line. a belt and a marble, a basket, shovel, two boots. the small boot held bones. im sorry.		plan,narrator,extract	73969	4347	69622
+B91	111	text	ill bring tom back. no fee. do you have clean linen to wrap him in?		plan,narrator,extract,extract	89061	3790	85271
+B92	113	text	alaric. *i take the folded linen from the table*		plan,narrator,extract,extract	79800	2670	77130
+B93		click	Atlas			8586	2623	5963
+B94		click	the Undercroft Delve			7360	2574	4786
+B95		click	Plan journey 15 Min.			8610	2140	6470
+B96	115	click	Send action		narrator,extract	31749	203	31546
+B97	117	text	i retrace my steps to the little boot by lamplight		plan,narrator,extract	33816	3132	30684
+B98	119	text	i search downstream in the silt for the rest of tom		plan,narrator,extract	48161	5446	42715
+B99	121	text	i gather the boot and all the remains into the clean linen for the journey home		plan,narrator,extract	31719	4046	27673
+B100		click	the new mill · 15 Min. · arrive ≈ Day 1, 14:52 (afternoon)			8842	2717	6125
+B101	123	click	Send action		narrator,extract	45721	206	45515
+B102		click	Miller			10645	3650	6995
+B103		click	Give item			7069	101	6968
+B104		click	Tom's bones — jawbone with milk teeth, thin skull shard, little finger bones in · Other · 1			12002	3015	8987
+B105		click	Details & actions			7842	202	7640
+B106		click	Close			11575	3829	7746
+B107		click	Back to stage			6771	104	6667
+B108	125	text	i gently hand the miller the linen bundle containing toms bones and boot		plan,narrator,extract	37403	204	37199
+B109		click	Dismiss			9441	3042	6399
+B110		click	Miller			6631	104	6527
+B111		click	Give item			7796	101	7695
+B112		click	whittled wooden knife, edge worn shiny · Other · 1			10887	3228	7659
+B113		click	Details & actions			8536	204	8332
+B114		click	Give…			5701	101	5600
+B115	127	click	Give now		narrator,extract	57399	2434	54965
+B116		click	Dismiss			9712	2867	6845
+B117	129	text	thank you. bread will help on the coast road. may tom rest easy.		plan,narrator,extract	63616	101	63515
+B118	131	text	i cross the bridge eastbound for the coast road at waymeet		plan,narrator,extract	83897	3245	80652
+B119		click	Continue to the Waymeet stone · reported only · remaining 30 Min. · arrive ≈ Day 1, 16:07 (afternoon)			9118	2665	6453
+B120	133	click	Send action		narrator,extract	32612	204	32408
+B121	135	text	i offer a gold piece for the toll and wait for change		plan,narrator,extract	49854	3023	46831
+B122	137	text	is there a footpath to the coast outside the toll road?		plan,narrator,extract	53897	3407	50490
+B123		click	Show all travel options on the map			8790	2522	6268
+B124		click	the salters' path 60 Min.			10822	4036	6786
+B125	139	click	Send action		narrator,extract	56054	102	55952
+B126	141	text	i follow the firm path towards saltwick above the tide line		plan,narrator,extract	49622	2833	46789
+B127		click	Salter			9677	2941	6736
+B128		click	Talk			6419	101	6318
+B129	143	text	looking for somewhere dry to sleep. any inns nearby?		plan,narrator,extract	55916	101	55815
+B130		click	Show all travel options on the map			10017	3559	6458
+B131		click	the drying shed 15 Min.			10261	3767	6494
+B132	145	click	Send action		narrator,extract	31294	104	31190
+B133	147	text	i eat the dark loaf from the miller for supper		plan,narrator,extract	34910	3036	31874
+B134	149	text	i feel along the floor where the third arrow points		plan,narrator,extract	55888	3634	52254
+B135	151	text	i step out to see if the snapped pole can be lashed with my rope		plan,plan,narrator,extract,extract	134419	3789	130630
+B136	153	text	i lash the shaft tightly to the ring with a length of hemp		plan,narrator,extract	39940	3529	36411
+B137	155	text	keep the coin. im staying here tonight. walk slow, bram.		plan,narrator,extract	56600	3226	53374
+B138	157	text	i follow the small tracks outside while the tide is low		plan,narrator,extract	42599	2687	39912
+B139	159	text	i watch the line of mussel shells for the creature that broke them		plan,narrator,extract	39882	3120	36762
+B140		click	Show all travel options on the map			8965	2414	6551
+B141		fill	Search atlas	Saltwick		9744	2416	7328
+B142		click	Places			9760	2672	7088
+B143		click	Close book			13701	4934	8767
+B144	161	text	i look for the rope walk near the salt pans		plan,narrator,extract,extract	74084	206	73878
+B145	163	text	i knock on the hut door. idris?		plan,narrator,extract	35699	2680	33019
+B146	165	text	i follow the big bloody tracks north towards the spoil heaps		plan,narrator,extract	63412	4466	58946
+B147	167	text	i check the harness and pole for my lashing or signs of bram		plan,narrator,extract	51703	6028	45675
+B148	169	text	i head towards the thin column of smoke by the channel		plan,narrator,extract,extract	70381	3692	66689
+B149		click	Grey-Skinned And Hairless, The Size Of			12032	3029	9003
+B150		click	Talk			10123	201	9922
+B151	171	text	did you see the two men with the deer last night?		plan,narrator,extract	49745	201	49544
+B152	173	text	i follow the bank the way the men fled, calling for bram		plan,narrator,extract	71146	4354	66792
+B153	175	text	i am. have you seen two haulers running this way?		plan,narrator,extract	60853	11263	49590
+B154	177	text	ill help. show me the safest route around the collapse		plan,narrator,narrator,extract,extract	130091	2838	127253
+B155		click	Show all travel options on the map			11238	2625	8613
+B156		click	the old workings 15 Min.			12376	2724	9652
+B157	179	click	Send action		narrator,extract	45074	101	44973
+B158	181	text	i follow the east spur by torchlight listening for knocks		plan,narrator,extract	56286	2732	53554
+B159	183	text	i tap twice on the slab with the pommel and listen		plan,narrator,extract	41687	3508	38179
+B160	185	text	i search the mine entrance for a spare lever		plan,narrator,extract	40589	2724	37865
+B161	187	text	i use the axle bar to pry a low block loose beside the slab		plan,narrator,extract	34882	3271	31611
+B162	189	text	i loop the rope over the exposed edge to pull the block straight out, wedging each gain		plan,narrator,extract	35064	4720	30344
+B163	191	text	i head outside to call for help from the salters		plan,narrator,extract	50074	3633	46441
+B164	193	text	a huge slab blocks the spur. can you bring a crew with lifting gear?		plan,narrator,extract	66556	3688	62868
+B165	195	text	fifteen minutes to the mouth. short walk in. i heard two and two. ill wait for your crew.		plan	22670	5604	17066
+B166		click	Wenna salter			12335	3197	9138
+B167		click	Talk			10116	203	9913
+B168	197	text	fifteen minutes to the mouth. i heard two and two. *i wait an hour for the crew*		plan,narrator,extract,extract	98449	206	98243
+B169		click	the old workings · 15 Min. · arrive ≈ Day 2, 12:20 (midday)			13158	2656	10502
+B170	199	click	Send action		narrator,extract,extract	131334	202	131132
+B171	201	text	i help the dyers haul the block clear with the sheave		plan,narrator,extract	76339	4363	71976
+B172	203	text	i follow the reversed mark and footprint to look for another way through		plan,narrator,extract	76924	3662	73262
+B173	205	text	i call into the slot. harl, can you hear me?		plan,narrator,extract,extract	77030	3178	73852
+B174	207	text	i back away quietly into the heather beside her		plan,narrator,extract	67842	3117	64725
+B175	209	text	wenna says four people are trapped behind the fall. is anyone actually missing?		plan,narrator,extract,extract	112736	3455	109281
+B176	211	text	i toss a pebble onto the bare peat from cover		plan,narrator,extract,extract	84655	4311	80344
+B177	213	text	i skirt the bare peat to inspect the slot behind my shield		plan,narrator,extract	63867	3373	60494
+B178		click	Show all travel options on the map			13102	2618	10484
+B179		click	the old workings 15 Min.			13525	2886	10639
+B180	215	click	Send action		narrator,extract,extract	108217	584	107633
+B181	217	text	it mimics the knocks. two men escaped. lets clear the actual fall from the main gallery with the crew.		plan,narrator,extract,extract	95756	5046	90710
+B182	219	text	i slide in sideways to set the wedges. wait till im clear before levering.		plan,narrator,extract	57842	4054	53788
+B183	221	text	i use the long axle bar to drive the wedges past the pinch from outside		plan,narrator,extract	54629	2858	51771
+B184		click	Wenna salter			16661	3849	12812
+B185		click	Talk			13082	202	12880
+B186	223	text	the grey one by the bend speaks. ill ask about that smoke.		plan,narrator,extract	72279	306	71973
+B187	225	text	*i speak into the seam* two missing. what will you take for safe passage?		plan,narrator,extract,extract	76413	3238	73175
+B188	227	text	i place two gold coins beside the old one. one for each life.		plan,narrator,extract	65214	2744	62470
+B189	229	text	two gold for two living men. *i step away to give them room*		plan,narrator,extract,extract	106841	4011	102830
+B190	231	text	i trade my two gold for the green coin on the lip		plan,narrator,extract	61779	3331	58448
+B191	233	text	i slide all three coins into the crack with the bar		plan,narrator,extract,extract	98988	3438	95550
+B192	235	text	i crawl through the opening with my torch to look for survivors		plan,narrator,extract,extract	117401	3048	114353
+B193	237	text	i ease norris out of the broken prop towards the waiting crew		plan,narrator,extract,extract	137886	4704	133182
+B194	239	text	i head deeper past the broken prop looking for tomas tracks in the salt		plan,narrator,extract	128736	3500	125236
+B195	241	text	i probe the flooded floor with the bar from dry ground		plan,narrator,extract	83387	7016	76371
+B196	243	text	i lower a loop of tarred cord into the shaft to feel for a snag		plan,plan,narrator,extract	99127	3997	95130
+B197		click	Wenna salter			14324	3613	10711
+B198		click	Talk			10875	101	10774
+B199	245	text	*i return to wenna* tomas tracks end in a flooded shaft. too deep to dive. can it be drained?		plan,narrator,extract	90724	201	90523
+B200		click	Show all travel options on the map			15590	4457	11133
+B201		click	Duskreach			14928	2715	12213
+B202		click	Horn Cape			13896	2275	11621
+B203		click	Crofters’ Run			12154	2435	9719
+B204		click	Plan journey · Crofters’ Run · 60 min			13676	2915	10761
+B205	247	click	Send action		narrator,extract	66418	201	66217
+B206	249	text	i wade out to carry the stranded lamb back to its mother		plan,narrator,extract	67952	5543	62409
+B207	251	text	i hold my shield between the lamb and the foam		plan,narrator,extract	50053	4258	45795
+B208		click	Grey-White Foam A Awareness unclear			22734	4221	18513
+B209		click	Mark target			18785	302	18483
+B210		click	Charge			18196	3305	14891
+B211		choose	Secondary action	2		16772	2843	13929
+B212	253	click	Send action			34048	201	33847
+B213		click	Grey-White Foam A Spotted Alaric Enemy HP 9/36			15702	3344	12358
+B214		click	Heavy Slash			16868	206	16662
+B215	255	click	Send action		forge,narrator,extract	52622	201	52421
+B216		click	Review growth			15837	2644	13193
+B217		click	Accept…			12398	2445	9953
+B218	257	click	Yes, select			21847	2311	19536
+B219		click	Dismiss			18164	3135	15029
+B220		click	Atlas			13892	534	13358
+B221		click	Avereth			20004	7243	12761
+B222		click	Valedorn Crown Visit to unlock map			13913	2343	11570
+B223		click	Close book			16228	5875	10353
+B224	259	text	i follow fort road looking for signs to valedorn		plan,narrator,extract,extract	153732	202	153530
+B225		click	Show all travel options on the map			13629	2937	10692
+B226		fill	Search atlas	Valedorn		14280	2678	11602
+B227		click	Close book			15612	3490	12122
+B228	261	text	i look for a sheltered campsite near the drovers cross		plan,narrator,extract	90518	203	90315
+B229	263	text	theres room. *i get a peat fire going for the night*		plan,narrator,extract	78734	3344	75390
+B230		click	Read ＋			14750	3722	11028
+B231		click	Collapse			15244	2917	12327
+B232		click	Rest			13150	203	12947
+B233		choose	Rest duration	3		17307	5139	12168
+B234	265	click	Start rest			19992	203	19789
+B235	267	text	i set out along the signed valedorn road towards the border		plan,narrator,extract,extract	129129	4493	124636
+B236		click	Read ↗			18141	3120	15021
+B237		click	Show all travel options on the map			16648	2871	13777
+B238		fill	Search atlas	Gritstone		13731	3291	10440
+B239		click	Close book			16432	2739	13693
+B240	269	text	i cross the stone bridge into valedorn crown		plan,narrator,extract	67547	201	67346
+B241		click	Show all travel options on the map			17645	3720	13925
+B242		click	More (51)			11118	266	10852
+B243		click	a fort with palisade and watchtower 60 Min.			13780	3721	10059
+B244	271	click	Send action		narrator,extract	68515	201	68314
+B245	273	text	drop the weapons and leave the cart. ill let you walk away.		plan,narrator,extract	59227	3557	55670
+B246		click	Robber A robber Awareness unclear			17272	3511	13761
+B247		click	Mark target			13110	204	12906
+B248		click	Move			12831	204	12627
+B249		click	Sprint closer (full action, two bands, breaks stealth) · 2 STA			18003	3054	14949
+B250	275	click	Send action		narrator,extract	47985	201	47784
+B251		click	Kess Spotted Alaric Enemy SHORT			24351	5272	19079
+B252		click	Charge			17159	201	16958
+B253	277	click	Send action		narrator,extract	43648	101	43547
+B254		stop				71553	55358	16195

@@ -1,0 +1,225 @@
+{
+ "segments": [
+  {
+   "segment": "A",
+   "file": "r2",
+   "steps": 335,
+   "inputs": 132,
+   "end": false,
+   "raw": 267,
+   "prefixMatches": true,
+   "engine": "divergent events 511bced2-a84e-4f8b-9d55-6677b34f4965/30 message 26 [4404e05c23 / bfd0cf548b]"
+  },
+  {
+   "segment": "B",
+   "file": "b",
+   "steps": 51,
+   "inputs": 14,
+   "end": true,
+   "raw": 295,
+   "prefixMatches": true,
+   "engine": "divergent events 348e9b4e-33e8-444d-84a7-d6434c283c24/7 message 271 [15cc12d196 / 4f53cda18c]"
+  }
+ ],
+ "actions": 387,
+ "inputs": 147,
+ "types": {
+  "click": 64,
+  "text": 82,
+  "ui*": 1
+ },
+ "calls": 337,
+ "tokens": 4625459,
+ "usd": 0.248000936,
+ "roles": {
+  "extract": {
+   "calls": 130,
+   "tokens": 1717916,
+   "usd": 0.108208318
+  },
+  "forge": {
+   "calls": 1,
+   "tokens": 401,
+   "usd": 3.161e-05
+  },
+  "narrator": {
+   "calls": 121,
+   "tokens": 1673049,
+   "usd": 0.086409426
+  },
+  "plan": {
+   "calls": 85,
+   "tokens": 1234093,
+   "usd": 0.053351582
+  }
+ },
+ "reservations": [
+  {
+   "S": "A336",
+   "id": "511bced2-a84e-4f8b-9d55-6677b34f4965/336/3",
+   "role": "extract",
+   "reserved": 0.034
+  }
+ ],
+ "recordedSeconds": 9284.35,
+ "wait": {
+  "model": {
+   "n": 123,
+   "median_s": 46.7,
+   "p90_s": 72.31,
+   "max_s": 121.7
+  },
+  "local": {
+   "n": 23,
+   "median_s": 14.61,
+   "p90_s": 20.59,
+   "max_s": 28.72
+  },
+  "nav": {
+   "n": 240,
+   "median_s": 7.88,
+   "p90_s": 12.51,
+   "max_s": 20.7
+  }
+ },
+ "first50": {
+  "model": {
+   "n": 14,
+   "median_s": 26.02,
+   "p90_s": 32.98,
+   "max_s": 42.25
+  },
+  "local": {
+   "n": 4,
+   "median_s": 3.44,
+   "p90_s": 4.34,
+   "max_s": 14.3
+  },
+  "nav": {
+   "n": 32,
+   "median_s": 2.57,
+   "p90_s": 3.04,
+   "max_s": 10.42
+  }
+ },
+ "last50": {
+  "model": {
+   "n": 9,
+   "median_s": 56.99,
+   "p90_s": 65.74,
+   "max_s": 78.24
+  },
+  "local": {
+   "n": 4,
+   "median_s": 21.0,
+   "p90_s": 22.59,
+   "max_s": 23.8
+  },
+  "nav": {
+   "n": 37,
+   "median_s": 11.17,
+   "p90_s": 14.07,
+   "max_s": 17.99
+  }
+ },
+ "events": 2421,
+ "messages": 295,
+ "prefixIssues": 0,
+ "issueSteps": 51,
+ "findings": {
+  "delta.rejected": 48,
+  "clarification": 2,
+  "not_executed": 1,
+  "cmd.refused": 1
+ },
+ "visits": 41,
+ "unique": 32,
+ "visitedBySource": {
+  "start": 3,
+  "reply": 17,
+  "atlas": 12
+ },
+ "narrated": 32,
+ "narratedRevisits": [
+  "Ruined chapel",
+  "Wardens' Precinct temple",
+  "Drowned causeway under the Piergrass pool"
+ ],
+ "realDungeons": [],
+ "realms": [
+  "realm.valedorn_crown"
+ ],
+ "clock": {
+  "minute": 5415
+ },
+ "pc": {
+  "level": 3,
+  "class": "mage",
+  "stats": {
+   "STR": 5,
+   "VIT": 5,
+   "AGI": 8,
+   "INT": 11,
+   "PER": 6,
+   "WIL": 7
+  },
+  "skills": {
+   "mage.basic_attack": {
+    "prof": 1,
+    "pp": 18
+   },
+   "mage.arcane_wave": {
+    "prof": 1,
+    "pp": 36
+   },
+   "mage.flame_lance": {
+    "prof": 1,
+    "pp": 72
+   }
+  },
+  "equipment": {
+   "clothing": "simple_travelers_clothes",
+   "weapon": "starter_runebook",
+   "armor": "starter_light_robes"
+  },
+  "inventory": {
+   "small_pouch": 1,
+   "obj.t48.flimsy_greyish_paper": 1,
+   "obj.t50.candle_wax_stubs": 1,
+   "obj.t208.roasted_venison_strips": 1,
+   "obj.t226.flimsy_greyish_paper_slip_stamped_with_a_red_wax_hoop": 1
+  },
+  "gold": 46,
+  "xp": 15,
+  "free_points": 0,
+  "hp": 77,
+  "mp": 93,
+  "sta": 100,
+  "quiver": {
+   "load": {},
+   "active": null
+  },
+  "invested": {
+   "INT": 5,
+   "PER": 1,
+   "WIL": 1,
+   "AGI": 3
+  },
+  "passives": {
+   "dyn.passive_spell_rhythm": {
+    "id": "dyn.passive_spell_rhythm",
+    "name": "Steady Cadence",
+    "quality": "ordinary",
+    "scope": "combat",
+    "condition": null,
+    "effects": [
+     {
+      "kind": "refund",
+      "value": 2
+     }
+    ]
+   }
+  },
+  "travel_mp_fraction": 3460
+ }
+}

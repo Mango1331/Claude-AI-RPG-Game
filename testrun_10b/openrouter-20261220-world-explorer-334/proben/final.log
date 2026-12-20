@@ -1,0 +1,9 @@
+step 1 2026-12-20T20:16:36.410Z
+step 2 2026-12-20T20:16:38.473Z
+step 3 2026-12-20T20:16:41.043Z
+step 4 2026-12-20T20:16:42.924Z
+step 5 2026-12-20T20:16:44.725Z
+step 6 2026-12-20T20:16:47.003Z
+step 7 2026-12-20T20:16:50.291Z
+step 8 2026-12-20T20:16:52.207Z
+{"campaign":"c668e194-4822-4296-a231-0446c778b8c7","complete":true,"steps":8,"local":7,"inputs":3,"elapsedMs":17557,"text":1,"ui":6,"issues":[],"quests":[],"byRole":{"player":{"calls":8,"tokens":0,"usd":0,"ms":1519},"plan":{"calls":1,"tokens":13881,"usd":0,"ms":71},"narrator":{"calls":1,"tokens":13027,"usd":0,"ms":53},"extract":{"calls":1,"tokens":10788,"usd":0,"ms":53}},"totals":{"calls":11,"tokens":37696,"usd":0},"events":{"campaign.started":1,"turn.begun":3,"creation.class_selected":1,"outcome.recorded":3,"creation.completed":1,"cmd.interpreted":1,"pulse.rolled":1,"memory.recorded":1,"pulse.outcome":1,"extract.applied":1},"revision":"57bc2f74ef027451c4d8f37a5a719b5f7e38fce24ba050b34f11b9780b52464e","state":"df9e497ae2c1d15a17743f57f13607b8bad7d830b69d254a8b7856f8cf8fd2e0"}

@@ -1,0 +1,680 @@
+{
+ "campaign": "13c96ca1-f7a1-4233-ac52-6d43c0231403",
+ "complete": true,
+ "steps": 254,
+ "local": 140,
+ "inputs": 118,
+ "elapsedMs": 8518616,
+ "text": 91,
+ "ui": 162,
+ "issues": [
+  {
+   "step": 25,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 34,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 35,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 46,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 49,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 55,
+   "action": "text",
+   "reasons": [
+    "cmd.refused"
+   ]
+  },
+  {
+   "step": 61,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 74,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 75,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 76,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 77,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 81,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 82,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 85,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 86,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 89,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 90,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 91,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 92,
+   "action": "text",
+   "reasons": [
+    "delta.rejected",
+    "cmd.expired"
+   ]
+  },
+  {
+   "step": 98,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 108,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 115,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 117,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 118,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 120,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 121,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 126,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 135,
+   "action": "text",
+   "reasons": [
+    "extract.failed"
+   ]
+  },
+  {
+   "step": 136,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 137,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 151,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 152,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 153,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 154,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 158,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 164,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 165,
+   "action": "text",
+   "reasons": [
+    "clarification"
+   ]
+  },
+  {
+   "step": 168,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 170,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 172,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 174,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 180,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 181,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 183,
+   "action": "text",
+   "reasons": [
+    "cmd.refused"
+   ]
+  },
+  {
+   "step": 186,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 188,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 190,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 191,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 194,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 195,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 224,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 235,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 240,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 244,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 250,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 254,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 707499
+  },
+  "narrator": {
+   "calls": 114,
+   "tokens": 1591569,
+   "usd": 0.08281293599999999,
+   "ms": 1313753
+  },
+  "extract": {
+   "calls": 136,
+   "tokens": 1806784,
+   "usd": 0.12234412199999999,
+   "ms": 2913042
+  },
+  "plan": {
+   "calls": 93,
+   "tokens": 1367169,
+   "usd": 0.05995464800000001,
+   "ms": 253596
+  },
+  "forge": {
+   "calls": 1,
+   "tokens": 387,
+   "usd": 0.000027472,
+   "ms": 1457
+  }
+ },
+ "totals": {
+  "calls": 598,
+  "tokens": 4765909,
+  "usd": 0.26513917800000003
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 137,
+  "creation.class_selected": 1,
+  "outcome.recorded": 137,
+  "creation.completed": 1,
+  "cmd.interpreted": 130,
+  "check.recorded": 20,
+  "cmd.resolved": 108,
+  "pulse.rolled": 121,
+  "place.created": 54,
+  "scene.moved": 32,
+  "place.updated": 38,
+  "time.advanced": 72,
+  "thread.set": 94,
+  "memory.recorded": 176,
+  "pulse.outcome": 127,
+  "extract.applied": 128,
+  "entity.created": 64,
+  "scene.entered": 68,
+  "entity.updated": 140,
+  "fact.asserted": 130,
+  "scene.position": 24,
+  "scene.awareness": 14,
+  "delta.rejected": 107,
+  "encounter.started": 4,
+  "resource.changed": 19,
+  "ammo.loaded": 1,
+  "entity.status": 7,
+  "knowledge.gained": 48,
+  "xp.changed": 3,
+  "skill.progress": 4,
+  "career.recorded": 3,
+  "encounter.ended": 3,
+  "object.created": 62,
+  "level.up": 1,
+  "stat.assigned": 3,
+  "scene.tactical": 20,
+  "offer.created": 5,
+  "transaction.completed": 6,
+  "coin.changed": 6,
+  "offer.closed": 5,
+  "intent.set": 25,
+  "scene.left": 6,
+  "object.moved": 9,
+  "service.granted": 1,
+  "service.fulfilled": 1,
+  "object.consumed": 3,
+  "overreach.noted": 3,
+  "feature.set": 12,
+  "object.marked": 7,
+  "claim.created": 4,
+  "fact.ended": 2,
+  "cmd.expired": 1,
+  "decision.opened": 3,
+  "decision.closed": 3,
+  "extract.failed": 1,
+  "encounter.updated": 1,
+  "growth.evidence": 1,
+  "growth.noted": 1,
+  "growth.offered": 1,
+  "passive.defined": 1,
+  "passive.gained": 1,
+  "growth.decided": 1,
+  "combat.intent": 1,
+  "entity.sheet_set": 2
+ },
+ "revision": "ebb9413f3d059e92007d9081c1ceac5616a3c0a3a8b45a97cfb49d4927f994a9",
+ "state": "4b7cfa4d7d060ee7c2ac6bb82a2797384cc1303f415c88e6e50ef9cd3aeda7d1",
+ "raw": true,
+ "messages": 279,
+ "eventsMessages": 268,
+ "eventTotal": 2215,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 3330
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 2,
+   "class": "warrior",
+   "stats": {
+    "STR": 8,
+    "VIT": 8,
+    "AGI": 5,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.heavy_slash": {
+     "prof": 2,
+     "pp": 4
+    },
+    "warrior.charge": {
+     "prof": 1,
+     "pp": 18
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.t37.fair_copy_of_her_fathers_real_drawing_of_the_delve_bends_levels_where_the_water_rose": 1,
+    "obj.t41.rope_hempen_fifty_feet": 1,
+    "obj.t41.torch_pitch_soaked_bundle_of_three": 1,
+    "obj.t49.dried_sausage_ring_smoked_over_the_ham_fire_keeps_a_week": 1,
+    "obj.t49.smoked_strips_in_a_crock_with_rendered_fat_poured_over_eats_cold": 1,
+    "obj.t186.iron_axle_bar_spare_lever": 1,
+    "obj.t240.coil_of_tarred_cord": 1,
+    "obj.loot.grey_white_foam.gel.f": 1
+   },
+   "gold": 36,
+   "xp": 80,
+   "free_points": 0,
+   "hp": 57,
+   "mp": 60,
+   "sta": 90,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "invested": {
+    "STR": 2,
+    "VIT": 2,
+    "PER": 1
+   },
+   "passives": {
+    "dyn.passive_forward_lean": {
+     "id": "dyn.passive_forward_lean",
+     "name": "Practiced Stance",
+     "quality": "ordinary",
+     "scope": "combat",
+     "condition": {
+      "kind": "foe_engaged"
+     },
+     "effects": [
+      {
+       "kind": "stat_bonus",
+       "stat": "ATK",
+       "value": 2
+      }
+     ]
+    }
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "On the way to a fort with palisade and watchtower",
+  "at": "loc.the_queens_road",
+  "present": [
+   "pc",
+   "npc.robber_talker",
+   "npc.robber_axeman",
+   "npc.drover",
+   "npc.boy",
+   "mon.creox"
+  ],
+  "positions": {
+   "npc.robber_talker": {
+    "band": "LONG",
+    "cover": "partial"
+   },
+   "npc.robber_axeman": {
+    "band": "SHORT",
+    "cover": "none"
+   },
+   "mon.creox": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "npc.robber_axeman": "aware",
+   "npc.robber_talker": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.umland",
+   "loc.the_waymeet_stone",
+   "loc.the_salters_path",
+   "loc.the_salters_path.the_drying_shed",
+   "loc.the_salters_path",
+   "loc.the_salters_path.the_salt_pans",
+   "loc.the_salters_path.the_rope_walk",
+   "loc.the_salters_path.the_smoking_bend",
+   "loc.the_salters_path.the_old_workings",
+   "loc.the_salters_path",
+   "loc.the_salters_path.the_old_workings",
+   "loc.the_salters_path.the_dip",
+   "loc.the_salters_path.the_old_workings",
+   "loc.horn_cape.crofters_run",
+   "loc.the_fort_road",
+   "loc.the_fort_road.sheepfold_below_the_drovers_cross"
+  ],
+  "since": {
+   "npc.robber_talker": 134,
+   "npc.robber_axeman": 134,
+   "npc.drover": 134,
+   "npc.boy": 134,
+   "mon.creox": 134
+  },
+  "relevant": [
+   "npc.robber_talker",
+   "npc.robber_axeman",
+   "npc.drover"
+  ],
+  "threats": [
+   "npc.robber_talker",
+   "npc.robber_axeman"
+  ],
+  "passage": {
+   "at": "loc.the_queens_road",
+   "from": "loc.the_queens_road",
+   "to": "loc.horn_cape.a_fort_with_palisade_and_watchtower",
+   "total": 60,
+   "path": "estimate",
+   "paid": 30
+  }
+ }
+}

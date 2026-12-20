@@ -1,0 +1,43 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	start
+14	A25	621	realm.caelreth	loc.the_fields_outside_glassmere	the fields outside Glassmere	reply
+18	A34	666	realm.caelreth	loc.the_fields_outside_glassmere.the_fishermens_landing_stage	the fishermen's landing stage	reply
+22	A38	756	realm.caelreth	loc.the_reed_bed_lagoon	the reed-bed lagoon	reply
+40	A64	927	realm.caelreth	loc.glassmere	Glassmere	start
+42	A70	942	realm.caelreth	loc.town.glassmere.public.goods	Glassmere General Store	atlas
+52	A86	987	realm.caelreth	loc.glassmere.the_forge_by_the_shore	the forge by the shore	reply
+56	A90	1002	realm.caelreth	loc.glassmere.the_physicker_on_cordwain_row	the physicker on Cordwain Row	reply
+66	A104	1037	realm.caelreth	loc.glassmere.the_net_sheds	the net-sheds	reply
+74	A112	1172	realm.caelreth	loc.the_reed_bed_lagoon	the reed-bed lagoon	reply
+76	A113	1199	realm.caelreth	loc.the_reed_bed_lagoon.old_reed_cutters_platform	old reed-cutter's platform	reply
+82	A118	1239	realm.caelreth	loc.the_reed_bed_lagoon	the reed-bed lagoon	reply
+84	A120	1269	realm.caelreth	loc.glassmere.the_yard_behind_the_salt_house	the yard behind the salt-house	reply
+92	A129	1935	realm.caelreth	loc.glassmere.old_workings	old workings	reply
+98	A135	1975	realm.caelreth	loc.town.glassmere.public.goods	Glassmere General Store	atlas
+104	A146	1990	realm.caelreth	loc.glassmere.the_riggers_shed_by_the_north_quay	the rigger's shed by the north quay	reply
+112	A155	2005	realm.caelreth	loc.glassmere.colleys_chandler	Colley's chandler	reply
+122	A165	2023	realm.caelreth	loc.glassmere.old_workings	old workings	reply
+150	A182	2082	realm.caelreth	loc.glassmere	Glassmere	start
+154	A187	2097	realm.caelreth	loc.glassmere.colleys_chandler	Colley's chandler	reply
+160	A193	2112	realm.caelreth	loc.glassmere.the_byre_at_the_ford	the byre at the ford	reply
+164	A197	2172	realm.caelreth	loc.the_lantern_edge	the Lantern Edge	reply
+168	A201	2262	realm.caelreth	loc.the_old_oaks	the old oaks	reply
+184	A213	2394	realm.caelreth	loc.the_hedge_fields_below_the_oaks	the hedge fields below the oaks	reply
+186	A214	2409	realm.caelreth	loc.the_hedge_fields_below_the_oaks.the_farmstead_in_the_fold_of_the_fields	the farmstead in the fold of the fields	reply
+192	A219	2469	realm.caelreth	loc.glassmere.strouds_quarry	Stroud's quarry	reply
+196	A224	2484	realm.caelreth	loc.glassmere.the_yard_office	the yard office	reply
+202	A231	2502	realm.caelreth	loc.glassmere.the_old_cutting_shed	the old cutting shed	reply
+206	A236	3225	realm.caelreth	loc.glassmere.the_yard_office	the yard office	reply
+208	A237	3285	realm.caelreth	loc.the_old_oaks	the old oaks	reply
+224	A245	3420	realm.caelreth	loc.the_old_oaks.the_lean_to_by_the_dead_oak	the lean-to by the dead oak	reply
+228	A247	3490	realm.caelreth	loc.the_hummock_ground_in_the_alders	the hummock ground in the alders	reply
+230	A248	3505	realm.caelreth	loc.the_hummock_ground_in_the_alders.the_turf_wall	the turf wall	reply
+232	B1	3520	realm.caelreth	loc.the_hummock_ground_in_the_alders.the_worked_hill	the worked hill	reply
+268	B39	3552	realm.caelreth	loc.the_hummock_ground_in_the_alders	the hummock ground in the alders	reply
+274	B51	3612	realm.caelreth	loc.glassmere.the_physicker_on_cordwain_row	the physicker on Cordwain Row	reply
+282	B60	3687	realm.caelreth	loc.the_hummock_ground_in_the_alders	the hummock ground in the alders	reply
+290	B67	3747	realm.caelreth	loc.glassmere.the_yard_office	the yard office	reply
+294	B69	3764	realm.caelreth	loc.glassmere.the_waymark	the waymark	reply
+302	B74	3794	realm.caelreth	loc.glassmere.the_yard_office	the yard office	reply
+306	B80	3965	realm.caelreth	realm.caelreth	Caelreth	start
+308	B82	4044	realm.caelreth	loc.mirror_weald	Mirror Weald	atlas

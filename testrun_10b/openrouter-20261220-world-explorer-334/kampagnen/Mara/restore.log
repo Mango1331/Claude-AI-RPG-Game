@@ -1,0 +1,12 @@
+file:///workspace/continuation/avereth-engine/tools/st_live/live/driver.mjs:628
+        if (JSON.stringify(events(await this.chat())) !== JSON.stringify(events(messages))) throw new Error('fixture installation: saved test campaign differs after reload');
+                                                                                                  ^
+
+Error: fixture installation: saved test campaign differs after reload
+    at Driver.installFixture (file:///workspace/continuation/avereth-engine/tools/st_live/live/driver.mjs:628:99)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async desktop (file:///workspace/continuation/avereth-engine/tools/st_live/live/desktop.mjs:47:9)
+    at async file:///workspace/we/restore.mjs:11:1
+
+Node.js v24.22.1

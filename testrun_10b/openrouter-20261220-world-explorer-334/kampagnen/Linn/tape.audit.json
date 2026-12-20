@@ -1,0 +1,463 @@
+{
+ "report": {
+  "campaign": "e62abcd0-5fbd-4a75-8c12-a1c2e4f2a31a",
+  "complete": false,
+  "steps": 247,
+  "local": 146,
+  "inputs": 114,
+  "elapsedMs": 6232854,
+  "text": 73,
+  "ui": 174,
+  "issues": [
+   {
+    "step": 25,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 28,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 34,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 38,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 56,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 61,
+    "action": "text",
+    "reasons": [
+     "cmd.refused",
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 70,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 76,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 78,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 81,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 82,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 86,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 90,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 91,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 104,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 105,
+    "action": "text",
+    "reasons": [
+     "cmd.refused"
+    ]
+   },
+   {
+    "step": 108,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 112,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 118,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 121,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 125,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 146,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 147,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 150,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 156,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 160,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 161,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 165,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 176,
+    "action": "text",
+    "reasons": [
+     "clarification"
+    ]
+   },
+   {
+    "step": 182,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 183,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 189,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 193,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 197,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 200,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 201,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 202,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 211,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 214,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 215,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 216,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 219,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 220,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 224,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 226,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 231,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 236,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 241,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 242,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 246,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   }
+  ],
+  "quests": [],
+  "byRole": {
+   "player": {
+    "calls": 247,
+    "tokens": 0,
+    "usd": 0,
+    "ms": 671503
+   },
+   "plan": {
+    "calls": 73,
+    "tokens": 1063619,
+    "usd": 0.04585479800000001,
+    "ms": 191254
+   },
+   "narrator": {
+    "calls": 100,
+    "tokens": 1368460,
+    "usd": 0.069813796,
+    "ms": 1123093
+   },
+   "extract": {
+    "calls": 109,
+    "tokens": 1452930,
+    "usd": 0.09277508200000002,
+    "ms": 2014630
+   }
+  },
+  "totals": {
+   "calls": 529,
+   "tokens": 3885009,
+   "usd": 0.20844367599999997
+  },
+  "events": {
+   "campaign.started": 1,
+   "turn.begun": 111,
+   "creation.class_selected": 1,
+   "outcome.recorded": 111,
+   "creation.completed": 1,
+   "cmd.interpreted": 105,
+   "check.recorded": 22,
+   "cmd.resolved": 83,
+   "pulse.rolled": 102,
+   "fact.asserted": 106,
+   "time.advanced": 75,
+   "memory.recorded": 137,
+   "pulse.outcome": 100,
+   "extract.applied": 100,
+   "entity.created": 52,
+   "scene.entered": 61,
+   "entity.updated": 159,
+   "scene.position": 14,
+   "scene.concealed": 1,
+   "scene.awareness": 10,
+   "encounter.started": 3,
+   "resource.changed": 13,
+   "item.changed": 5,
+   "ammo.loaded": 5,
+   "entity.status": 4,
+   "knowledge.gained": 26,
+   "xp.changed": 3,
+   "level.up": 2,
+   "skill.progress": 3,
+   "career.recorded": 3,
+   "encounter.ended": 3,
+   "object.created": 32,
+   "ammo.recoverable": 3,
+   "stat.assigned": 5,
+   "place.created": 49,
+   "scene.moved": 34,
+   "place.updated": 40,
+   "delta.rejected": 63,
+   "intent.set": 31,
+   "overreach.noted": 7,
+   "thread.set": 73,
+   "encounter.updated": 1,
+   "growth.noted": 1,
+   "ammo.recovered": 1,
+   "scene.tactical": 14,
+   "decision.opened": 4,
+   "offer.created": 9,
+   "decision.closed": 4,
+   "object.moved": 8,
+   "transaction.completed": 5,
+   "coin.changed": 5,
+   "offer.closed": 4,
+   "feature.set": 5,
+   "object.consumed": 1,
+   "scene.left": 6,
+   "claim.created": 2,
+   "fact.ended": 1
+  },
+  "revision": "6cd6dc5a6cd3c6cc3cf979e469a031936001c9f32c2818dbc038db602aa38b2f",
+  "state": "d2b45496a1bab53f7ea35ce68079868de63fcf19497fb2737c54f6cce70688c5"
+ },
+ "prefixMatches": true,
+ "prefixMessages": 229,
+ "rawLength": 231,
+ "rawState": "fd3595d644dc78d1a2d7b0055521e16a3876a73d28a965e68d2a5ab78eb725e7",
+ "engineError": "divergent events e62abcd0-5fbd-4a75-8c12-a1c2e4f2a31a/28 message 15 [4343d95dfa / 4f53cda18c]"
+}

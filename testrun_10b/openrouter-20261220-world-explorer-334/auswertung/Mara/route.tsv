@@ -1,0 +1,30 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	start
+6	A12	585	realm.duskreach	loc.ashbridge.old_mill_ruin	old mill ruin	reply
+28	A39	632	realm.duskreach	loc.ashbridge.mill_yard_of_the_old_mill	Mill yard of the old mill	reply
+40	A56	662	realm.duskreach	loc.town.stadt_bild.public.goods	Ashbridge General Store	atlas
+44	B6	677	realm.duskreach	loc.town.stadt_bild.at8.the-dry-scale	The Dry Scale	atlas
+52	B22	687	realm.duskreach	loc.town.stadt_bild.at7.blue-bottle	Blue Bottle	atlas
+58	B34	707	realm.duskreach	loc.ashbridge.hare_moor	Hare Moor	reply
+62	B41	722	realm.duskreach	loc.ashbridge.the_adit_in_the_right_hand_trench	the adit in the right-hand trench	reply
+68	B53	737	realm.duskreach	loc.ashbridge.the_undercroft_delve	the Undercroft Delve	reply
+90	B71	815	realm.duskreach	loc.ashbridge.mill_yard_of_the_old_mill	Mill yard of the old mill	reply
+100	B81	832	realm.duskreach	loc.ashbridge.the_new_mill	the new mill	reply
+116	B96	847	realm.duskreach	loc.ashbridge.the_undercroft_delve	the Undercroft Delve	reply
+124	B101	892	realm.duskreach	loc.ashbridge.the_new_mill	the new mill	reply
+132	B118	937	realm.duskreach	loc.ashbridge.umland	Ashbridge countryside	start
+134	B120	967	realm.duskreach	loc.the_waymeet_stone	the Waymeet stone	reply
+140	B125	1027	realm.duskreach	loc.the_salters_path	the salters' path	reply
+146	B132	1042	realm.duskreach	loc.the_salters_path.the_drying_shed	the drying shed	reply
+152	B135	1072	realm.duskreach	loc.the_salters_path	the salters' path	reply
+162	B144	1995	realm.duskreach	loc.the_salters_path.the_rope_walk	the rope walk	reply
+170	B148	2045	realm.duskreach	loc.the_salters_path.the_smoking_bend	the smoking bend	reply
+180	B157	2060	realm.duskreach	loc.the_salters_path.the_old_workings	the old workings	reply
+192	B163	2105	realm.duskreach	loc.the_salters_path	the salters' path	reply
+200	B170	2180	realm.duskreach	loc.the_salters_path.the_old_workings	the old workings	reply
+204	B172	2235	realm.duskreach	loc.the_salters_path.the_dip	the dip	reply
+216	B180	2254	realm.duskreach	loc.the_salters_path.the_old_workings	the old workings	reply
+248	B205	2359	realm.duskreach	loc.horn_cape.crofters_run	Crofters’ Run	atlas
+260	B224	2518	realm.duskreach	loc.the_fort_road	the fort road	reply
+262	B228	2548	realm.duskreach	loc.the_fort_road.sheepfold_below_the_drovers_cross	sheepfold below the drover's cross	reply
+268	B235	3300	realm.duskreach	loc.the_queens_road	the Queen's Road	reply

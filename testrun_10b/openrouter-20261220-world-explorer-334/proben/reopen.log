@@ -1,0 +1,14 @@
+verified 43 applied f79ba158b1d2a94c3f6e095e9552ce997777fe13a73e5114e68aa23a204a9a5a { calls: 1, tokens: 12042, usd: 0 }
+file:///workspace/continuation/avereth-engine/tools/st_live/live/driver.mjs:576
+        if (relevant(chat) !== relevant(await this.chat())) throw new Error('chat changed during saved readback');
+                                                                  ^
+
+Error: chat changed during saved readback
+    at Driver.verifySaved (file:///workspace/continuation/avereth-engine/tools/st_live/live/driver.mjs:576:67)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9)
+    at async file:///workspace/we/reopen.mjs:47:13
+    at async desktop (file:///workspace/continuation/avereth-engine/tools/st_live/live/desktop.mjs:49:16)
+    at async file:///workspace/we/reopen.mjs:35:2
+
+Node.js v24.22.1

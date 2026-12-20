@@ -1,0 +1,61 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	realm.caelreth	Caelreth	realm		content	start	cael	Caelreth	306		false
+0	0	loc.glassmere	Glassmere	settlement	realm.caelreth	content	start	town.glassmere	Glassmere	40,150		false
+0	0	loc.glassmere.verge	public roadside verge outside Glassmere	site	loc.glassmere	content	start	cael-06c	Lantern Edge	0		false
+14	A25	loc.the_fields_outside_glassmere	the fields outside Glassmere	wilderness	realm.caelreth	reply	reply			14		false
+14	A25	loc.the_fields_outside_glassmere.the_grinding_houses	the grinding houses	site	loc.the_fields_outside_glassmere	reply	reply				reported	false
+16	A28	loc.the_fields_outside_glassmere.the_fishermens_landing_stage	the fishermen's landing stage	site	loc.the_fields_outside_glassmere	reply	reply			18	visited	false
+16	A28	loc.the_fields_outside_glassmere.the_shrine_at_the_meeting_of_three_paths	the shrine at the meeting of three paths	site	loc.the_fields_outside_glassmere	reply	reply				reported	false
+20	A35	loc.the_reed_bed_lagoon	the reed-bed lagoon	wilderness	realm.caelreth	reply	reply			22,74,82		false
+40	A64	loc.town.glassmere.0	Noble District · North Lens	district	loc.glassmere	content	atlas	town.glassmere.0	Noble District · North Lens		reported	false
+40	A64	loc.town.glassmere.public.civic	Glassmere Town Hall	site	loc.town.glassmere.0	content	atlas	town.glassmere.public.civic	Glassmere Town Hall		reported	false
+40	A64	loc.town.glassmere.1	Guild District · High Blue	district	loc.glassmere	content	atlas	town.glassmere.1	Guild District · High Blue		reported	false
+40	A64	loc.town.glassmere.public.guard	Glassmere City Watch	site	loc.town.glassmere.1	content	atlas	town.glassmere.public.guard	Glassmere City Watch		reported	false
+40	A64	loc.town.glassmere.2	Market District · Prism Row	district	loc.glassmere	content	atlas	town.glassmere.2	Market District · Prism Row		visited	false
+40	A64	loc.town.glassmere.at6	Seven Colours	site	loc.town.glassmere.2	content	atlas	town.glassmere.at6	Seven Colours		reported	false
+40	A64	loc.town.glassmere.at7	Tin Star	site	loc.town.glassmere.2	content	atlas	town.glassmere.at7	Tin Star		reported	false
+40	A64	loc.town.glassmere.at8	Clear Jar	site	loc.town.glassmere.2	content	atlas	town.glassmere.at8	Clear Jar		reported	false
+40	A64	loc.town.glassmere.at3.even-edge	Even Edge	site	loc.town.glassmere.2	content	atlas	town.glassmere.at3.even-edge	Even Edge		reported	false
+40	A64	loc.town.glassmere.at6.the-felt-strap	The Felt Strap	site	loc.town.glassmere.2	content	atlas	town.glassmere.at6.the-felt-strap	The Felt Strap		reported	false
+40	A64	loc.town.glassmere.at10.three-rings	Three Rings	site	loc.town.glassmere.2	content	atlas	town.glassmere.at10.three-rings	Three Rings		reported	false
+40	A64	loc.town.glassmere.public.goods	Glassmere General Store	site	loc.town.glassmere.2	content	atlas	town.glassmere.public.goods	Glassmere General Store	42,98	visited	false
+40	A64	loc.town.glassmere.3	Residential District · Cutters’ Bank	district	loc.glassmere	content	atlas	town.glassmere.3	Residential District · Cutters’ Bank		reported	false
+40	A64	loc.town.glassmere.at3	East Light	site	loc.town.glassmere.3	content	atlas	town.glassmere.at3	East Light		reported	false
+40	A64	loc.town.glassmere.at11	North Window	site	loc.town.glassmere.3	content	atlas	town.glassmere.at11	North Window		reported	false
+40	A64	loc.town.glassmere.4	Academy & Temple District · Low Wick	district	loc.glassmere	content	atlas	town.glassmere.4	Academy & Temple District · Low Wick		reported	false
+40	A64	loc.town.glassmere.at2	Blue Academy	site	loc.town.glassmere.4	content	atlas	town.glassmere.at2	Blue Academy		reported	false
+40	A64	loc.town.glassmere.at4	Lantern Steps	site	loc.town.glassmere.4	content	atlas	town.glassmere.at4	Lantern Steps		reported	false
+40	A64	loc.town.glassmere.public.temple	Glassmere Temple	site	loc.town.glassmere.4	content	atlas	town.glassmere.public.temple	Glassmere Temple		reported	false
+40	A64	loc.town.glassmere.public.healer	Glassmere Healer	site	loc.town.glassmere.4	content	atlas	town.glassmere.public.healer	Glassmere Healer		reported	false
+40	A64	loc.town.glassmere.public.library	Glassmere Library	site	loc.town.glassmere.4	content	atlas	town.glassmere.public.library	Glassmere Library		reported	false
+50	A82	loc.glassmere.the_forge_by_the_shore	the forge by the shore	site	loc.glassmere	reply	reply			52	visited	false
+52	A86	loc.glassmere.the_net_sheds	the net-sheds	site	loc.glassmere	reply	reply			66		false
+52	A86	loc.glassmere.old_workings	old workings	site	loc.glassmere	reply	reply			92,122	visited	false
+54	A89	loc.glassmere.the_physicker_on_cordwain_row	the physicker on Cordwain Row	site	loc.glassmere	reply	reply			56,274	visited	false
+76	A113	loc.the_reed_bed_lagoon.old_reed_cutters_platform	old reed-cutter's platform	site	loc.the_reed_bed_lagoon	reply	reply			76		false
+80	A115	loc.glassmere.the_yard_behind_the_salt_house	the yard behind the salt-house	site	loc.glassmere	reply	reply			84	visited	false
+82	A118	loc.the_reed_bed_lagoon.gideons_yard	Gideon's yard	site	loc.the_reed_bed_lagoon	reply	reply				reported	false
+100	A138	loc.glassmere.the_riggers_shed_by_the_north_quay	the rigger's shed by the north quay	site	loc.glassmere	reply	reply			104	visited	false
+108	A150	loc.old_combe	Old Combe	site	realm.caelreth	reply	reply				reported	false
+110	A151	loc.glassmere.colleys_chandler	Colley's chandler	site	loc.glassmere	reply	reply			112,154	visited	false
+152	A183	loc.glassmere.strouds_quarry	Stroud's quarry	site	loc.glassmere	reply	reply			192	visited	false
+152	A183	loc.glassmere.the_byre_at_the_ford	the byre at the ford	site	loc.glassmere	reply	reply			160	visited	false
+162	A194	loc.the_lantern_edge	the Lantern Edge	wilderness	realm.caelreth	reply	reply			164	visited	false
+164	A197	loc.the_notch	the notch	wilderness	realm.caelreth	reply	reply				reported	false
+166	A200	loc.the_spring_seep	the spring seep	wilderness	realm.caelreth	reply	reply					false
+168	A201	loc.the_old_oaks	the old oaks	wilderness	realm.caelreth	reply	reply			168,208		false
+184	A213	loc.the_hedge_fields_below_the_oaks	the hedge fields below the oaks	wilderness	realm.caelreth	reply	reply			184		false
+184	A213	loc.the_hedge_fields_below_the_oaks.the_farmstead_in_the_fold_of_the_fields	the farmstead in the fold of the fields	site	loc.the_hedge_fields_below_the_oaks	reply	reply			186	visited	false
+194	A220	loc.glassmere.the_yard_office	the yard office	site	loc.glassmere	reply	reply			196,206,290,302	visited	false
+200	A226	loc.glassmere.the_old_cutting_shed	the old cutting shed	site	loc.glassmere	reply	reply			202	visited	false
+212	A239	loc.the_old_oaks.the_drove_road_ford	the drove road ford	site	loc.the_old_oaks	reply	reply				reported	false
+224	A245	loc.the_old_oaks.the_lean_to_by_the_dead_oak	the lean-to by the dead oak	site	loc.the_old_oaks	reply	reply			224		false
+228	A247	loc.the_hummock_ground_in_the_alders	the hummock ground in the alders	wilderness	realm.caelreth	reply	reply			228,268,282		false
+230	A248	loc.the_hummock_ground_in_the_alders.the_turf_wall	the turf wall	site	loc.the_hummock_ground_in_the_alders	reply	reply			230	visited	false
+230	A248	loc.the_drowned_hollow	the drowned hollow	wilderness	realm.caelreth	reply	reply				reported	false
+230	A248	loc.the_hummock_ground_in_the_alders.the_worked_hill	the worked hill	site	loc.the_hummock_ground_in_the_alders	reply	reply			232	visited	false
+288	B63	loc.the_giving_ground	the giving ground	wilderness	realm.caelreth	reply	reply				reported	false
+294	B69	loc.glassmere.the_waymark	the waymark	site	loc.glassmere	reply	reply			294		false
+302	B74	loc.glassmere.the_salt_house	the salt-house	site	loc.glassmere	reply	reply				reported	false
+305	B80	loc.mirror_weald	Mirror Weald	region	realm.caelreth	engine	atlas	cael-04	Mirror Weald	308	visited	false
+308	B82	loc.mirror_weald.the_long_low_building_by_the_lantern_post	the long low building by the lantern post	site	loc.mirror_weald	reply	reply				reported	false

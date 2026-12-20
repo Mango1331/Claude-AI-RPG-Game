@@ -1,0 +1,42 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	start
+6	A8	585	realm.valedorn_crown	loc.alderwatch.old_round_tower_by_the_west_road	Old round tower by the west road	reply
+14	A12	670	realm.valedorn_crown	loc.ruined_chapel	Ruined chapel	reply
+28	A34	820	realm.valedorn_crown	loc.town.alderwatch.0	Market District · West Bell	atlas
+30	A37	835	realm.valedorn_crown	loc.town.alderwatch.at4.pear-weight	Pear Weight	atlas
+34	A47	850	realm.valedorn_crown	loc.town.alderwatch.public.arcane	Alderwatch Magic Shop	atlas
+38	A55	868	realm.valedorn_crown	loc.alderwatch.wardens_precinct_temple	Wardens' Precinct temple	reply
+52	A65	939	realm.valedorn_crown	loc.ruined_chapel	Ruined chapel	reply
+56	A73	1014	realm.valedorn_crown	loc.alderwatch.wardens_precinct_temple	Wardens' Precinct temple	reply
+68	A87	1119	realm.valedorn_crown	loc.alderwatch.shipley_yard	Shipley yard	reply
+76	A95	1149	realm.valedorn_crown	loc.town.alderwatch.at12	Pip & Pint	atlas
+82	A107	1860	realm.valedorn_crown	loc.kemble_chantry_on_the_orchard_hills	Kemble chantry on the orchard hills	reply
+92	A127	1981	realm.valedorn_crown	loc.last_shires.crowns_tail	Crown’s Tail	atlas
+100	A135	1996	realm.valedorn_crown	loc.last_shires.crowns_tail.duskreach_warden_house	Duskreach warden house	reply
+112	A154	2056	realm.valedorn_crown	loc.last_shires.crowns_tail	Crown’s Tail	atlas
+114	A156	2056	realm.valedorn_crown	loc.last_shires.crowns_tail.piergrass_stone_stumps	Piergrass stone stumps	reply
+132	A168	2140	realm.valedorn_crown	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	Drowned causeway under the Piergrass pool	reply
+136	A173	2155	realm.valedorn_crown	loc.last_shires.crowns_tail	Crown’s Tail	atlas
+140	A175	2192	realm.valedorn_crown	loc.last_shires.crowns_tail.first_willows_duskreach_line_station	First willows — Duskreach line station	reply
+146	A178	2252	realm.valedorn_crown	loc.horsfall_ground	Horsfall ground	reply
+150	A183	2312	realm.valedorn_crown	loc.last_shires.crowns_tail.drowned_causeway_under_the_piergrass_pool	Drowned causeway under the Piergrass pool	reply
+152	A188	2372	realm.valedorn_crown	loc.old_mill_up_the_alder	Old mill up the Alder	reply
+158	A195	2432	realm.valedorn_crown	loc.alderwatch.wardens_precinct_temple	Wardens' Precinct temple	reply
+186	A222	2588	realm.valedorn_crown	loc.town.alderwatch.at12	Pip & Pint	atlas
+194	A235	3300	realm.valedorn_crown	loc.the_hollow_past_kemble_way	The hollow past Kemble way	reply
+200	A238	3435	realm.valedorn_crown	loc.the_ridge	the ridge	reply
+204	A242	3510	realm.valedorn_crown	loc.the_stream_in_the_fold_below_the_ridge	The stream in the fold below the ridge	reply
+210	A252	3691	realm.valedorn_crown	loc.crownheart	Crownheart	start
+212	A257	3696	realm.valedorn_crown	loc.town.crownheart.at5.river-scale	River Scale	atlas
+220	A270	3701	realm.valedorn_crown	loc.town.crownheart.at4	First Quay	atlas
+224	A276	3716	realm.valedorn_crown	loc.crownheart.ferry_office_under_the_hoop	Ferry office under the hoop	reply
+228	A284	3731	realm.valedorn_crown	loc.town.crownheart.public.academy	Crownheart Academy	atlas
+238	A298	3975	realm.valedorn_crown	loc.town.crownheart.at14	Two Silts	atlas
+246	A312	4755	realm.valedorn_crown	loc.crownmeet.silt_tongue	Silt Tongue	atlas
+256	A326	4869	realm.valedorn_crown	loc.crownmeet.wax_shade	Wax Shade	atlas
+258	A327	4889	realm.valedorn_crown	loc.crownmeet.wax_shade.the_fallen_beech	The fallen beech	reply
+266	A336	4944	realm.valedorn_crown	loc.crownmeet.wax_shade.shrine_or_arbour_by_the_stream	Shrine or arbour by the stream	reply
+272	B7	4998	realm.valedorn_crown	realm.valedorn_crown	Valedorn Crown	start
+278	B19	5056	realm.valedorn_crown	loc.town.crownheart.at5.river-scale	River Scale	atlas
+282	B31	5071	realm.valedorn_crown	loc.town.crownheart.public.library	Crownheart Library	atlas
+292	B44	5415	realm.valedorn_crown	loc.town.crownheart.at14	Two Silts	atlas

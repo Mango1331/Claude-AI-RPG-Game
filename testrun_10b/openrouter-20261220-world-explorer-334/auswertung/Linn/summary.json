@@ -1,0 +1,346 @@
+{
+ "campaign": "1a28702f-118b-48df-8ed0-1fe09b2acc8d",
+ "complete": true,
+ "steps": 89,
+ "local": 58,
+ "inputs": 40,
+ "elapsedMs": 3508539,
+ "text": 27,
+ "ui": 61,
+ "issues": [
+  {
+   "step": 1,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 7,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 38,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 51,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 52,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 57,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 61,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 62,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 67,
+   "action": "click",
+   "reasons": [
+    "delta.rejected",
+    "extract.failed"
+   ]
+  },
+  {
+   "step": 68,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 69,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 70,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 71,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 72,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 75,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 80,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 89,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 327842
+  },
+  "plan": {
+   "calls": 24,
+   "tokens": 355202,
+   "usd": 0.015410682,
+   "ms": 65980
+  },
+  "narrator": {
+   "calls": 30,
+   "tokens": 428910,
+   "usd": 0.0233669,
+   "ms": 436649
+  },
+  "extract": {
+   "calls": 38,
+   "tokens": 513777,
+   "usd": 0.036591913999999996,
+   "ms": 1034696
+  },
+  "comment": {
+   "calls": 1,
+   "tokens": 568,
+   "usd": 0.000047286,
+   "ms": 2919
+  }
+ },
+ "totals": {
+  "calls": 182,
+  "tokens": 1298457,
+  "usd": 0.075416782
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 151,
+  "creation.class_selected": 1,
+  "outcome.recorded": 151,
+  "creation.completed": 1,
+  "cmd.interpreted": 139,
+  "check.recorded": 26,
+  "cmd.resolved": 110,
+  "pulse.rolled": 134,
+  "fact.asserted": 136,
+  "time.advanced": 94,
+  "memory.recorded": 181,
+  "pulse.outcome": 131,
+  "extract.applied": 130,
+  "entity.created": 64,
+  "scene.entered": 79,
+  "entity.updated": 202,
+  "scene.position": 23,
+  "scene.concealed": 2,
+  "scene.awareness": 15,
+  "encounter.started": 4,
+  "resource.changed": 30,
+  "item.changed": 12,
+  "ammo.loaded": 12,
+  "entity.status": 6,
+  "knowledge.gained": 36,
+  "xp.changed": 4,
+  "level.up": 3,
+  "skill.progress": 5,
+  "career.recorded": 4,
+  "encounter.ended": 4,
+  "object.created": 51,
+  "ammo.recoverable": 4,
+  "stat.assigned": 7,
+  "place.created": 57,
+  "scene.moved": 45,
+  "place.updated": 48,
+  "delta.rejected": 92,
+  "intent.set": 40,
+  "overreach.noted": 7,
+  "thread.set": 96,
+  "encounter.updated": 6,
+  "growth.noted": 2,
+  "ammo.recovered": 2,
+  "scene.tactical": 19,
+  "decision.opened": 4,
+  "offer.created": 11,
+  "decision.closed": 4,
+  "object.moved": 12,
+  "transaction.completed": 6,
+  "coin.changed": 7,
+  "offer.closed": 5,
+  "feature.set": 8,
+  "object.consumed": 2,
+  "scene.left": 7,
+  "claim.created": 4,
+  "fact.ended": 3,
+  "entity.sheet_set": 2,
+  "service.granted": 1,
+  "service.fulfilled": 1,
+  "extract.failed": 1
+ },
+ "revision": "7e619224cf40ad54e01157a21e3cae215bcbad78b7845d82c78b5de31846499e",
+ "state": "9d3580f9cf4ce84fe18db57402b479aa94c806d7447dbbe522ce83af9db96eeb",
+ "raw": true,
+ "messages": 311,
+ "eventsMessages": 286,
+ "eventTotal": 2445,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 4680
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.caelreth",
+  "sheet": {
+   "level": 4,
+   "class": "rogue",
+   "stats": {
+    "STR": 5,
+    "VIT": 8,
+    "AGI": 10,
+    "INT": 5,
+    "PER": 14,
+    "WIL": 5
+   },
+   "skills": {
+    "rogue.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "rogue.reedline_shot": {
+     "prof": 2,
+     "pp": 4
+    },
+    "ranger.power_shot": {
+     "prof": 1,
+     "pp": 36
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 13,
+    "obj.t34.dressed_drake": 1,
+    "obj.t34.drake_down": 1,
+    "obj.t61.whole_fire_kit_wrapped_and_ready_flint_steel_char_cloth_and_a_tin_to_keep_the_cloth_dry_with_a_fresh_cut_steel": 1,
+    "obj.loot.pale_wood_boring_thing.chitin.f": 3,
+    "obj.loot.enc_t122.npc_maul_man.1": 1,
+    "obj.loot.enc_t122.npc_maul_man.2": 1,
+    "obj.loot.enc_t122.npc_knife_man.3": 1,
+    "obj.loot.enc_t122.npc_knife_man.4": 1
+   },
+   "gold": 56,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 110,
+   "mp": 60,
+   "sta": 100,
+   "quiver": {
+    "load": {
+     "standard_arrow": 13
+    },
+    "active": null
+   },
+   "invested": {
+    "AGI": 4,
+    "PER": 8,
+    "VIT": 3
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.caelreth",
+  "place": "Mirror Weald",
+  "at": "loc.mirror_weald",
+  "present": [
+   "pc"
+  ],
+  "positions": {},
+  "awareness": {},
+  "concealed": [],
+  "since": {},
+  "history": [
+   "loc.glassmere.strouds_quarry",
+   "loc.glassmere.the_yard_office",
+   "loc.glassmere.the_old_cutting_shed",
+   "loc.glassmere.the_yard_office",
+   "loc.the_old_oaks",
+   "loc.the_old_oaks.the_lean_to_by_the_dead_oak",
+   "loc.the_hummock_ground_in_the_alders",
+   "loc.the_hummock_ground_in_the_alders.the_turf_wall",
+   "loc.the_hummock_ground_in_the_alders.the_worked_hill",
+   "loc.the_hummock_ground_in_the_alders",
+   "loc.glassmere.the_physicker_on_cordwain_row",
+   "loc.the_hummock_ground_in_the_alders",
+   "loc.glassmere.the_yard_office",
+   "loc.glassmere.the_waymark",
+   "loc.glassmere.the_yard_office",
+   "realm.caelreth"
+  ],
+  "relevant": [],
+  "threats": []
+ }
+}

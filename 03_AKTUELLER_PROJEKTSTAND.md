@@ -12,7 +12,7 @@
 | Kampfforschung I + II · abgeschlossen | `experiment/avereth-kampflabor` · [`8fe3d41d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8fe3d41d0cd743bf90ee8a8c9943b109b6f64fae) ab GD5 · [Berichte, Gegenreviews und Gegenproben](recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) |
 | Eigener Client – Referenz, kein Auftrag | `experiment/avereth-open-architecture` · [`fd2484f0`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fd2484f031eab715f06935810325353c1afe1f2b) · [GPT-Review](recherche/AVERETH_OPEN_ARCHITECTURE/GPT_GEGENREVIEW.md) |
 
-A0 `4.3.0-c.6.6.334` · Planner `plan-c2.3-handover`, Extractor `extract-6.6-life`, Deltas `delta-2.5-life`. **[GPT-GO .334 als World-Explorer-Testbasis](testrun_10b/user-20261220-191349-333/GPT_GEGENREVIEW_334.md); Live erst nach isolierter ST-Pilotprobe und Budgetfreigabe. Keine persönliche Spieltestfreigabe/Installation für .334 belegt.** Das [frühere GPT-GO](testrun_10b/openrouter-20261220-a0-328/GPT_GEGENREVIEW_333.md) betraf .333.
+A0 `4.3.0-c.6.6.334` · Planner `plan-c2.3-handover`, Extractor `extract-6.6-life`, Deltas `delta-2.5-life`. **[GPT-GO .334 als World-Explorer-Testbasis](testrun_10b/user-20261220-191349-333/GPT_GEGENREVIEW_334.md). [World Explorer auf .334](testrun_10b/openrouter-20261220-world-explorer-334/ABSCHLUSSBERICHT.md) nach isolierter ST-Probe im genehmigten Budget abgeschlossen. Keine persönliche Spieltestfreigabe/Installation für .334 belegt.** Das [frühere GPT-GO](testrun_10b/openrouter-20261220-a0-328/GPT_GEGENREVIEW_333.md) betraf .333.
 
 ## Stand 20.12.2026
 
@@ -33,7 +33,7 @@ Engine ist Autorität für Mechanik, Schutzfolgen, Zustand und Weltgedächtnis; 
 
 ## Offene Arbeiten und Freigaben
 
-1. **[World Explorer](testrun_10b/vorbereitung-world-explorer/README.md)** – .334 GPT-GO als feste Testbasis; Runner-Overlay 4/4 Offline-Tests erneut grün. Neuer Codex-Chat spielt ohne Gilde, OpenRouter ausschließlich Produktrollen; kostenfreier isolierter ST-Pilot und ausdrücklich genehmigter Gesamtdeckel vor Live. U40-05 im freien Spiel beobachten statt vorab implementieren. Persönlicher Usertest nur nach persönlicher Freigabe mit frischem V4-Chat. Bell Vale ergänzend vorgemerkt.
+1. **[World Explorer · Befunde](testrun_10b/openrouter-20261220-world-explorer-334/BEFUNDE.md)** aus drei freien Kampagnen ohne Gilde auswerten. Haltepunkte, Länderwechsel, Besitz und Personen bei Wiederbesuchen bleiben prüfenswert. U40-05 bleibt offen. Persönlicher Usertest nur nach persönlicher Freigabe mit frischem V4-Chat. Bell Vale ergänzend vorgemerkt.
 2. **Beobachten** bleiben die Ortsdeutung nach Flucht, natürliche Sprache über Ise und die Fracht, B1v, Paarpreis, Rüstung sowie Lesbarkeit und Timing auf persönlicher Hardware. Vor weiteren Änderungen die persönliche F/E-Erfahrung auswerten. Keine neue Massensimulation.
 3. [Adventure Lab](recherche/AVERETH_ADVENTURE_SIMULATION_LAB/README.md) und F/E-Studien nutzen; alte Baseline nicht unbesehen übertragen, keine neuen W1/E1-Altaufträge.
 4. Zurückgestellt: Feilschwurf/Handelsrest, Preis-/Ökonomiefragen, weltweites Revier, Questhäufigkeiten, Bühnen-/Hardwarebeobachtung und Codekonsolidierung Phase 2. Siehe [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) und Register; keine Beauftragung. Eigenständiger Client bleibt Experiment, C/D-Ränge und Feldschlachten später.

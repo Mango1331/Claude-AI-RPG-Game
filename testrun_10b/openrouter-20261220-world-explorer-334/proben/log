@@ -1,0 +1,9 @@
+step 1
+step 2
+step 3
+step 4
+step 5
+step 6
+step 7
+step 8
+{"campaign":"7b0846f1-8fb6-4079-aab6-c49ba78e71a7","complete":true,"steps":8,"local":7,"inputs":3,"elapsedMs":44468,"text":1,"ui":6,"issues":[],"quests":[],"byRole":{"player":{"calls":8,"tokens":0,"usd":0,"ms":27824},"plan":{"calls":1,"tokens":13881,"usd":0,"ms":73},"narrator":{"calls":1,"tokens":13027,"usd":0,"ms":55},"extract":{"calls":1,"tokens":10788,"usd":0,"ms":55}},"totals":{"calls":11,"tokens":37696,"usd":0},"events":{"campaign.started":1,"turn.begun":3,"creation.class_selected":1,"outcome.recorded":3,"creation.completed":1,"cmd.interpreted":1,"pulse.rolled":1,"memory.recorded":1,"pulse.outcome":1,"extract.applied":1},"revision":"7a33c06e6350117ddf3365efdf89f82b99a241f4594f6628a3a1fa0412900f16","state":"2d5210e947aa04b1b279a22b5e44b173ee4df5b4f7a6ac7f6eddcbda17213a76"}

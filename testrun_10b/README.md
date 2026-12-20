@@ -1,6 +1,6 @@
 # Avereth – aktuelle Testbasis
 
-**Vorbereitung (noch kein Lauf): [World Explorer – freier Wildnis-/Weltnaturtest ohne Gilde](vorbereitung-world-explorer/README.md)** · opt-in Runnerprofil, lokaler Codex-Spieler, drei Kampagnen vorbereitet; [.334 GPT-GO als Laufbasis](user-20261220-191349-333/GPT_GEGENREVIEW_334.md); Overlay erneut offline 4/4, echte isolierte ST-Pilotprobe und Nutzerbudget vor Live offen.
+**A0 .334 · World Explorer ohne Gilde** · [Abschlussbericht](openrouter-20261220-world-explorer-334/ABSCHLUSSBERICHT.md) · [Befunde](openrouter-20261220-world-explorer-334/BEFUNDE.md) · [Originale, Kosten und Replay](openrouter-20261220-world-explorer-334/README.md) · [Vorbereitung](vorbereitung-world-explorer/README.md). Drei freie ST-Kampagnen mit 441 Eingaben. 57 besuchte Antwortorte, 15 davon erneut besucht. Länderwechsel und strukturierte Dungeons offen. Keine Produktfreigabe.
 
 **A0 .333 · Restkorrektur** · [GPT-332 und Host-Gegenproben](openrouter-20261220-a0-328/KORREKTUR_333.md)
 

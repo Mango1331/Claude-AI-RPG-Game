@@ -1,0 +1,20 @@
+Mara 279 2215 events 268 rows
+Combat XP 180
+transactions 6 rejections 107
+A 20 inputs 20 strict replay matches
+B 118 inputs 117 strict replay matches
+warning screens {'incomplete': 32, 'not possible': 3, 'overreach': 3}
+Ivo 295 2421 events 266 rows
+Combat XP 315
+transactions 9 rejections 70
+A 132 inputs 132 strict replay matches
+B 14 inputs 14 strict replay matches
+warning screens {'incomplete': 17, 'overreach': 7, 'not possible': 1}
+Linn 311 2445 events 286 rows
+Combat XP 600
+transactions 6 rejections 92
+A 114 inputs 114 strict replay matches
+B 40 inputs 40 strict replay matches
+warning screens {'overreach': 7, 'not possible': 2, 'incomplete': 23}
+Roles Counter({'extract': 432, 'narrator': 382, 'plan': 290, 'forge': 2, 'comment': 1})
+USD identified 0.833328528 including holds 0.935328528

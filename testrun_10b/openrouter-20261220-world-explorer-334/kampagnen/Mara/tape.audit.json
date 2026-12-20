@@ -1,0 +1,114 @@
+{
+ "report": {
+  "campaign": "39696013-3e92-4da5-a5e4-acdd8a1a31f5",
+  "complete": false,
+  "steps": 24,
+  "local": 18,
+  "inputs": 9,
+  "elapsedMs": 329881,
+  "text": 6,
+  "ui": 18,
+  "issues": [
+   {
+    "step": 18,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 19,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 20,
+    "action": "text",
+    "reasons": [
+     "cmd.refused"
+    ]
+   }
+  ],
+  "quests": [],
+  "byRole": {
+   "player": {
+    "calls": 24,
+    "tokens": 0,
+    "usd": 0,
+    "ms": 52503
+   },
+   "plan": {
+    "calls": 7,
+    "tokens": 99497,
+    "usd": 0.004602822,
+    "ms": 38522
+   },
+   "narrator": {
+    "calls": 6,
+    "tokens": 73139,
+    "usd": 0.003665436,
+    "ms": 63237
+   },
+   "extract": {
+    "calls": 6,
+    "tokens": 73755,
+    "usd": 0.004325312,
+    "ms": 96271
+   }
+  },
+  "totals": {
+   "calls": 43,
+   "tokens": 246391,
+   "usd": 0.012593570000000002
+  },
+  "events": {
+   "campaign.started": 1,
+   "turn.begun": 9,
+   "creation.class_selected": 1,
+   "outcome.recorded": 9,
+   "creation.completed": 1,
+   "cmd.interpreted": 6,
+   "check.recorded": 3,
+   "cmd.resolved": 7,
+   "pulse.rolled": 5,
+   "place.created": 25,
+   "scene.moved": 1,
+   "place.updated": 2,
+   "time.advanced": 5,
+   "thread.set": 7,
+   "memory.recorded": 7,
+   "pulse.outcome": 6,
+   "extract.applied": 6,
+   "entity.created": 2,
+   "scene.entered": 2,
+   "entity.updated": 8,
+   "fact.asserted": 3,
+   "scene.position": 2,
+   "scene.awareness": 1,
+   "delta.rejected": 2,
+   "encounter.started": 1,
+   "resource.changed": 2,
+   "ammo.loaded": 1,
+   "entity.status": 1,
+   "knowledge.gained": 2,
+   "xp.changed": 1,
+   "skill.progress": 1,
+   "career.recorded": 1,
+   "encounter.ended": 1,
+   "object.created": 1
+  },
+  "revision": "410fecb486fe7e0c54c02e7d7223f2dc85d5bed2169f2710754ed5c9fb3823ec",
+  "state": "16dc6e4a02d1a7f673f83ede9ace629c28158da2d6af5385d2966a946dede751"
+ },
+ "prefixMatches": true,
+ "prefixMessages": 19,
+ "rawLength": 19,
+ "rawState": "16dc6e4a02d1a7f673f83ede9ace629c28158da2d6af5385d2966a946dede751",
+ "engine": {
+  "inputs": 9,
+  "replies": 6,
+  "state": "16dc6e4a02d1a7f673f83ede9ace629c28158da2d6af5385d2966a946dede751"
+ }
+}

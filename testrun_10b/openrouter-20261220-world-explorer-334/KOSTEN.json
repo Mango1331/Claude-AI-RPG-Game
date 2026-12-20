@@ -1,0 +1,113 @@
+{
+ "knownUsd": 0.833328528,
+ "reservesUsd": 0.102,
+ "upperUSD": 0.935328528,
+ "calls": 1107,
+ "perCampaign": {
+  "Mara": {
+   "calls": 391,
+   "tokens": 5391184,
+   "usd": 0.298233214,
+   "roles": {
+    "extract": {
+     "calls": 153,
+     "tokens": 2023005,
+     "usd": 0.136004672
+    },
+    "forge": {
+     "calls": 1,
+     "tokens": 387,
+     "usd": 2.7472e-05
+    },
+    "narrator": {
+     "calls": 130,
+     "tokens": 1803233,
+     "usd": 0.09350483
+    },
+    "plan": {
+     "calls": 107,
+     "tokens": 1564559,
+     "usd": 0.06869624
+    }
+   },
+   "reservations": [
+    {
+     "S": "A60",
+     "id": "39696013-3e92-4da5-a5e4-acdd8a1a31f5/60/2",
+     "role": "extract",
+     "reserved": 0.034
+    }
+   ]
+  },
+  "Ivo": {
+   "calls": 337,
+   "tokens": 4625459,
+   "usd": 0.248000936,
+   "roles": {
+    "extract": {
+     "calls": 130,
+     "tokens": 1717916,
+     "usd": 0.108208318
+    },
+    "forge": {
+     "calls": 1,
+     "tokens": 401,
+     "usd": 3.161e-05
+    },
+    "narrator": {
+     "calls": 121,
+     "tokens": 1673049,
+     "usd": 0.086409426
+    },
+    "plan": {
+     "calls": 85,
+     "tokens": 1234093,
+     "usd": 0.053351582
+    }
+   },
+   "reservations": [
+    {
+     "S": "A336",
+     "id": "511bced2-a84e-4f8b-9d55-6677b34f4965/336/3",
+     "role": "extract",
+     "reserved": 0.034
+    }
+   ]
+  },
+  "Linn": {
+   "calls": 379,
+   "tokens": 5234459,
+   "usd": 0.287094378,
+   "roles": {
+    "comment": {
+     "calls": 1,
+     "tokens": 568,
+     "usd": 4.7286e-05
+    },
+    "extract": {
+     "calls": 149,
+     "tokens": 1989582,
+     "usd": 0.1312238
+    },
+    "narrator": {
+     "calls": 131,
+     "tokens": 1810999,
+     "usd": 0.09393246
+    },
+    "plan": {
+     "calls": 98,
+     "tokens": 1433310,
+     "usd": 0.061890832
+    }
+   },
+   "reservations": [
+    {
+     "S": "A248",
+     "id": "e62abcd0-5fbd-4a75-8c12-a1c2e4f2a31a/248/3",
+     "role": "extract",
+     "reserved": 0.034
+    }
+   ]
+  }
+ }
+}

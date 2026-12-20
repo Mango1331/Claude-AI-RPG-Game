@@ -1,0 +1,117 @@
+{
+ "report": {
+  "campaign": "511bced2-a84e-4f8b-9d55-6677b34f4965",
+  "complete": false,
+  "steps": 41,
+  "local": 29,
+  "inputs": 16,
+  "elapsedMs": 487486,
+  "text": 9,
+  "ui": 32,
+  "issues": [
+   {
+    "step": 9,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 12,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 30,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   }
+  ],
+  "quests": [],
+  "byRole": {
+   "player": {
+    "calls": 41,
+    "tokens": 0,
+    "usd": 0,
+    "ms": 100171
+   },
+   "narrator": {
+    "calls": 12,
+    "tokens": 150097,
+    "usd": 0.00747581,
+    "ms": 116515
+   },
+   "extract": {
+    "calls": 12,
+    "tokens": 138650,
+    "usd": 0.0068299020000000005,
+    "ms": 97718
+   },
+   "plan": {
+    "calls": 10,
+    "tokens": 141041,
+    "usd": 0.006121218,
+    "ms": 29223
+   }
+  },
+  "totals": {
+   "calls": 75,
+   "tokens": 429788,
+   "usd": 0.02042693
+  },
+  "events": {
+   "campaign.started": 1,
+   "turn.begun": 16,
+   "creation.class_selected": 1,
+   "outcome.recorded": 16,
+   "creation.completed": 1,
+   "cmd.interpreted": 13,
+   "check.recorded": 6,
+   "cmd.resolved": 11,
+   "pulse.rolled": 13,
+   "place.created": 21,
+   "scene.moved": 6,
+   "place.updated": 6,
+   "time.advanced": 15,
+   "object.created": 7,
+   "memory.recorded": 15,
+   "pulse.outcome": 12,
+   "extract.applied": 12,
+   "delta.rejected": 3,
+   "fact.asserted": 9,
+   "feature.set": 1,
+   "thread.set": 1,
+   "intent.set": 4,
+   "entity.created": 5,
+   "scene.entered": 5,
+   "entity.updated": 19,
+   "encounter.started": 1,
+   "scene.awareness": 2,
+   "ammo.loaded": 1,
+   "entity.status": 1,
+   "knowledge.gained": 5,
+   "xp.changed": 1,
+   "skill.progress": 1,
+   "career.recorded": 1,
+   "encounter.ended": 1,
+   "scene.left": 2,
+   "scene.tactical": 1,
+   "offer.created": 1,
+   "object.moved": 2,
+   "coin.changed": 1,
+   "transaction.completed": 1,
+   "offer.closed": 1
+  },
+  "revision": "8cb9d47df6b3afdf3cc0f637443fbeb41a538d1d35aa914bd19bc763e2a1c148",
+  "state": "8e9c0b17639f8fd0af1034d6f7027f69171d5b860d2e9d83f461814da339c3d6"
+ },
+ "prefixMatches": true,
+ "prefixMessages": 33,
+ "rawLength": 33,
+ "rawState": "8e9c0b17639f8fd0af1034d6f7027f69171d5b860d2e9d83f461814da339c3d6",
+ "engineError": "divergent events 511bced2-a84e-4f8b-9d55-6677b34f4965/30 message 26 [4404e05c23 / bfd0cf548b]"
+}

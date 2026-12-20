@@ -1,0 +1,234 @@
+{
+ "segments": [
+  {
+   "segment": "A",
+   "file": "r1",
+   "steps": 59,
+   "inputs": 20,
+   "end": false,
+   "raw": 43,
+   "prefixMatches": true,
+   "engine": "divergent events 39696013-3e92-4da5-a5e4-acdd8a1a31f5/29 message 19 [74dd40a91c / 4f53cda18c]"
+  },
+  {
+   "segment": "B",
+   "file": "b",
+   "steps": 254,
+   "inputs": 118,
+   "end": true,
+   "raw": 279,
+   "prefixMatches": true,
+   "engine": "divergent events 13c96ca1-f7a1-4233-ac52-6d43c0231403/6 message 43 [82470caee7 / 4f53cda18c]"
+  }
+ ],
+ "actions": 314,
+ "inputs": 139,
+ "types": {
+  "click": 34,
+  "text": 104,
+  "ui*": 1
+ },
+ "calls": 391,
+ "tokens": 5391184,
+ "usd": 0.298233214,
+ "roles": {
+  "extract": {
+   "calls": 153,
+   "tokens": 2023005,
+   "usd": 0.136004672
+  },
+  "forge": {
+   "calls": 1,
+   "tokens": 387,
+   "usd": 2.7472e-05
+  },
+  "narrator": {
+   "calls": 130,
+   "tokens": 1803233,
+   "usd": 0.09350483
+  },
+  "plan": {
+   "calls": 107,
+   "tokens": 1564559,
+   "usd": 0.06869624
+  }
+ },
+ "reservations": [
+  {
+   "S": "A60",
+   "id": "39696013-3e92-4da5-a5e4-acdd8a1a31f5/60/2",
+   "role": "extract",
+   "reserved": 0.034
+  }
+ ],
+ "recordedSeconds": 9433.39,
+ "wait": {
+  "model": {
+   "n": 129,
+   "median_s": 49.54,
+   "p90_s": 95.13,
+   "max_s": 153.53
+  },
+  "local": {
+   "n": 9,
+   "median_s": 14.75,
+   "p90_s": 19.79,
+   "max_s": 33.85
+  },
+  "nav": {
+   "n": 175,
+   "median_s": 4.85,
+   "p90_s": 12.91,
+   "max_s": 19.08
+  }
+ },
+ "first50": {
+  "model": {
+   "n": 14,
+   "median_s": 40.19,
+   "p90_s": 51.82,
+   "max_s": 89.7
+  },
+  "local": {
+   "n": 5,
+   "median_s": 3.34,
+   "p90_s": 14.75,
+   "max_s": 14.98
+  },
+  "nav": {
+   "n": 31,
+   "median_s": 2.39,
+   "p90_s": 2.91,
+   "max_s": 3.52
+  }
+ },
+ "last50": {
+  "model": {
+   "n": 13,
+   "median_s": 66.22,
+   "p90_s": 90.31,
+   "max_s": 153.53
+  },
+  "local": {
+   "n": 3,
+   "median_s": 19.79,
+   "p90_s": 19.79,
+   "max_s": 33.85
+  },
+  "nav": {
+   "n": 34,
+   "median_s": 13.07,
+   "p90_s": 16.66,
+   "max_s": 19.08
+  }
+ },
+ "events": 2215,
+ "messages": 279,
+ "prefixIssues": 0,
+ "issueSteps": 62,
+ "findings": {
+  "delta.rejected": 57,
+  "cmd.refused": 3,
+  "cmd.expired": 1,
+  "extract.failed": 1,
+  "clarification": 1
+ },
+ "visits": 29,
+ "unique": 22,
+ "visitedBySource": {
+  "start": 2,
+  "reply": 16,
+  "atlas": 4
+ },
+ "narrated": 28,
+ "narratedRevisits": [
+  "Mill yard of the old mill",
+  "the Undercroft Delve",
+  "the new mill",
+  "the salters' path",
+  "the old workings"
+ ],
+ "realDungeons": [],
+ "realms": [
+  "realm.duskreach"
+ ],
+ "clock": {
+  "minute": 3330
+ },
+ "pc": {
+  "level": 2,
+  "class": "warrior",
+  "stats": {
+   "STR": 8,
+   "VIT": 8,
+   "AGI": 5,
+   "INT": 5,
+   "PER": 6,
+   "WIL": 5
+  },
+  "skills": {
+   "warrior.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.heavy_slash": {
+    "prof": 2,
+    "pp": 4
+   },
+   "warrior.charge": {
+    "prof": 1,
+    "pp": 18
+   }
+  },
+  "equipment": {
+   "clothing": "simple_travelers_clothes",
+   "weapon": "starter_arming_sword",
+   "armor": "starter_ring_mail",
+   "offhand": "starter_shield"
+  },
+  "inventory": {
+   "small_pouch": 1,
+   "obj.t37.fair_copy_of_her_fathers_real_drawing_of_the_delve_bends_levels_where_the_water_rose": 1,
+   "obj.t41.rope_hempen_fifty_feet": 1,
+   "obj.t41.torch_pitch_soaked_bundle_of_three": 1,
+   "obj.t49.dried_sausage_ring_smoked_over_the_ham_fire_keeps_a_week": 1,
+   "obj.t49.smoked_strips_in_a_crock_with_rendered_fat_poured_over_eats_cold": 1,
+   "obj.t186.iron_axle_bar_spare_lever": 1,
+   "obj.t240.coil_of_tarred_cord": 1,
+   "obj.loot.grey_white_foam.gel.f": 1
+  },
+  "gold": 36,
+  "xp": 80,
+  "free_points": 0,
+  "hp": 57,
+  "mp": 60,
+  "sta": 90,
+  "quiver": {
+   "load": {},
+   "active": null
+  },
+  "invested": {
+   "STR": 2,
+   "VIT": 2,
+   "PER": 1
+  },
+  "passives": {
+   "dyn.passive_forward_lean": {
+    "id": "dyn.passive_forward_lean",
+    "name": "Practiced Stance",
+    "quality": "ordinary",
+    "scope": "combat",
+    "condition": {
+     "kind": "foe_engaged"
+    },
+    "effects": [
+     {
+      "kind": "stat_bonus",
+      "stat": "ATK",
+      "value": 2
+     }
+    ]
+   }
+  }
+ }
+}

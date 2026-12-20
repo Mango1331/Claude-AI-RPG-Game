@@ -1,0 +1,57 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.ashbridge.umland	Ashbridge countryside	region	realm.duskreach	content	start	dusk-04a	Miller’s Run	132		false
+0	0	loc.ashbridge.verge	public roadside verge outside Ashbridge	site	loc.ashbridge	content	start	dusk-04a	Miller’s Run	0		false
+6	A12	loc.ashbridge.old_mill_ruin	old mill ruin	site	loc.ashbridge	reply	reply			6		false
+6	A12	loc.town.stadt_bild.0	Temple District · Bell Heights	district	loc.ashbridge	content	atlas	town.stadt_bild.0	Temple District · Bell Heights		reported	false
+6	A12	loc.town.stadt_bild.at6	Nine Names	site	loc.town.stadt_bild.0	content	atlas	town.stadt_bild.at6	Nine Names		reported	false
+6	A12	loc.town.stadt_bild.at7	White Ward	site	loc.town.stadt_bild.0	content	atlas	town.stadt_bild.at7	White Ward		reported	false
+6	A12	loc.town.stadt_bild.1	Residential District · Hearth Row	district	loc.ashbridge	content	atlas	town.stadt_bild.1	Residential District · Hearth Row		reported	false
+6	A12	loc.town.stadt_bild.at5	Copper Kettle	site	loc.town.stadt_bild.1	content	atlas	town.stadt_bild.at5	Copper Kettle		reported	false
+6	A12	loc.town.stadt_bild.2	Market District · Marktviertel	district	loc.ashbridge	content	atlas	town.stadt_bild.2	Market District · Marktviertel		visited	false
+6	A12	loc.town.stadt_bild.at4	Bell Market	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at4	Bell Market		reported	false
+6	A12	loc.town.stadt_bild.at9	Flint & Bell	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at9	Flint & Bell		reported	false
+6	A12	loc.town.stadt_bild.at4.bread-cross	Bread Cross	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at4.bread-cross	Bread Cross		reported	false
+6	A12	loc.town.stadt_bild.at7.blue-bottle	Blue Bottle	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at7.blue-bottle	Blue Bottle	52	visited	false
+6	A12	loc.town.stadt_bild.at8.the-dry-scale	The Dry Scale	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at8.the-dry-scale	The Dry Scale	44	visited	false
+6	A12	loc.town.stadt_bild.public.arcane	Ashbridge Magic Shop	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.public.arcane	Ashbridge Magic Shop		reported	false
+6	A12	loc.town.stadt_bild.public.goods	Ashbridge General Store	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.public.goods	Ashbridge General Store	40	visited	false
+6	A12	loc.town.stadt_bild.3	Academy District · Spindle End	district	loc.ashbridge	content	atlas	town.stadt_bild.3	Academy District · Spindle End		reported	false
+6	A12	loc.town.stadt_bild.at16	Rush Stairs	site	loc.town.stadt_bild.3	content	atlas	town.stadt_bild.at16	Rush Stairs		reported	false
+6	A12	loc.town.stadt_bild.public.academy	Ashbridge Academy	site	loc.town.stadt_bild.3	content	atlas	town.stadt_bild.public.academy	Ashbridge Academy		reported	false
+6	A12	loc.town.stadt_bild.public.library	Ashbridge Library	site	loc.town.stadt_bild.3	content	atlas	town.stadt_bild.public.library	Ashbridge Library		reported	false
+6	A12	loc.town.stadt_bild.4	Guild District · Hunters’ Rise	district	loc.ashbridge	content	atlas	town.stadt_bild.4	Guild District · Hunters’ Rise		reported	false
+6	A12	loc.town.stadt_bild.public.guard	Ashbridge City Watch	site	loc.town.stadt_bild.4	content	atlas	town.stadt_bild.public.guard	Ashbridge City Watch		reported	false
+6	A12	loc.town.stadt_bild.5	Noble District · Kingsyard	district	loc.ashbridge	content	atlas	town.stadt_bild.5	Noble District · Kingsyard		reported	false
+6	A12	loc.town.stadt_bild.at13	Last Lamp	site	loc.town.stadt_bild.5	content	atlas	town.stadt_bild.at13	Last Lamp		reported	false
+6	A12	loc.town.stadt_bild.public.civic	Ashbridge Town Hall	site	loc.town.stadt_bild.5	content	atlas	town.stadt_bild.public.civic	Ashbridge Town Hall		reported	false
+6	A12	loc.town.stadt_bild.6	Crafting District · Low Hides	district	loc.ashbridge	content	atlas	town.stadt_bild.6	Crafting District · Low Hides		reported	false
+6	A12	loc.town.stadt_bild.at9.east-fitting	East Fitting	site	loc.town.stadt_bild.6	content	atlas	town.stadt_bild.at9.east-fitting	East Fitting		reported	false
+28	A39	loc.ashbridge.mill_yard_of_the_old_mill	Mill yard of the old mill	site	loc.ashbridge	reply	reply			28,90		false
+30	A42	loc.ashbridge.the_old_ford	the old ford	site	loc.ashbridge	reply	reply				reported	false
+30	A42	loc.ashbridge.the_weir_above_the_bridge	the weir above the bridge	site	loc.ashbridge	reply	reply				reported	false
+30	A42	loc.ashbridge.tannery_row_footings	tannery row footings	site	loc.ashbridge	reply	reply				reported	false
+30	A42	loc.ashbridge.the_toll_house	the toll house	site	loc.ashbridge	reply	reply				reported	false
+32	A43	loc.ashbridge.the_broken_spear	the Broken Spear	site	loc.ashbridge	reply	reply				reported	false
+34	A46	loc.ashbridge.hare_moor	Hare Moor	site	loc.ashbridge	reply	reply			58	visited	false
+34	A46	loc.ashbridge.the_undercroft_delve	the Undercroft Delve	site	loc.ashbridge	reply	reply			68,116	visited	false
+60	B35	loc.ashbridge.the_adit_in_the_right_hand_trench	the adit in the right-hand trench	site	loc.ashbridge	reply	reply			62	visited	false
+98	B77	loc.ashbridge.the_new_mill	the new mill	site	loc.ashbridge	reply	reply			100,124	visited	false
+98	B77	loc.the_waymeet_stone	the Waymeet stone	site	realm.duskreach	reply	reply			134	visited	false
+104	B85	loc.ashbridge.the_mill_house	the mill house	site	loc.ashbridge	reply	reply				reported	false
+138	B122	loc.the_salters_path	the salters' path	wilderness	realm.duskreach	reply	reply			140,152,192	visited	false
+144	B129	loc.the_salters_path.the_drying_shed	the drying shed	site	loc.the_salters_path	reply	reply			146	visited	false
+162	B144	loc.the_salters_path.the_salt_pans	the salt pans	site	loc.the_salters_path	reply	reply					false
+162	B144	loc.the_salters_path.the_rope_walk	the rope walk	site	loc.the_salters_path	reply	reply			162		false
+162	B144	loc.the_salters_path.a_low_turfed_hut	a low turfed hut	site	loc.the_salters_path	reply	reply				reported	false
+170	B148	loc.the_salters_path.the_smoking_bend	the smoking bend	site	loc.the_salters_path	reply	reply			170		false
+174	B152	loc.the_salters_path.the_old_workings	the old workings	site	loc.the_salters_path	reply	reply			180,200,216	visited	false
+198	B168	loc.the_salters_path.the_smoking_shed	the smoking shed	site	loc.the_salters_path	reply	reply				reported	false
+204	B172	loc.the_salters_path.the_dip	the dip	site	loc.the_salters_path	reply	reply			204		false
+246	B199	loc.the_salters_path.the_lower_adit	the lower adit	site	loc.the_salters_path	reply	reply				reported	false
+247	B205	loc.horn_cape	Horn Cape	region	realm.duskreach	engine	atlas	dusk-07	Horn Cape		visited	false
+247	B205	loc.horn_cape.crofters_run	Crofters’ Run	wilderness	loc.horn_cape	engine	atlas	dusk-07b	Crofters’ Run	248	visited	false
+260	B224	loc.the_fort_road	the fort road	wilderness	realm.duskreach	reply	reply			260		false
+260	B224	loc.horn_cape.a_fort_with_palisade_and_watchtower	a fort with palisade and watchtower	site	loc.horn_cape	reply	reply				reported	false
+260	B224	loc.horn_cape.the_beacon_elsabet_told_of	the beacon Elsabet told of	site	loc.horn_cape	reply	reply				reported	false
+262	B228	loc.the_fort_road.sheepfold_below_the_drovers_cross	sheepfold below the drover's cross	site	loc.the_fort_road	reply	reply			262		false
+268	B235	loc.the_queens_road	the Queen's Road	wilderness	realm.duskreach	reply	reply			268		false

@@ -1,0 +1,220 @@
+{
+ "segments": [
+  {
+   "segment": "A",
+   "file": "tape",
+   "steps": 247,
+   "inputs": 114,
+   "end": false,
+   "raw": 231,
+   "prefixMatches": true,
+   "engine": "divergent events e62abcd0-5fbd-4a75-8c12-a1c2e4f2a31a/28 message 15 [4343d95dfa / 4f53cda18c]"
+  },
+  {
+   "segment": "B",
+   "file": "b",
+   "steps": 89,
+   "inputs": 40,
+   "end": true,
+   "raw": 311,
+   "prefixMatches": true,
+   "engine": "divergent events 1a28702f-118b-48df-8ed0-1fe09b2acc8d/16 message 249 [3c36921990 / 4f53cda18c]"
+  }
+ ],
+ "actions": 337,
+ "inputs": 155,
+ "types": {
+  "click": 54,
+  "text": 100,
+  "text*": 1
+ },
+ "calls": 379,
+ "tokens": 5234459,
+ "usd": 0.287094378,
+ "roles": {
+  "comment": {
+   "calls": 1,
+   "tokens": 568,
+   "usd": 4.7286e-05
+  },
+  "extract": {
+   "calls": 149,
+   "tokens": 1989582,
+   "usd": 0.1312238
+  },
+  "narrator": {
+   "calls": 131,
+   "tokens": 1810999,
+   "usd": 0.09393246
+  },
+  "plan": {
+   "calls": 98,
+   "tokens": 1433310,
+   "usd": 0.061890832
+  }
+ },
+ "reservations": [
+  {
+   "S": "A248",
+   "id": "e62abcd0-5fbd-4a75-8c12-a1c2e4f2a31a/248/3",
+   "role": "extract",
+   "reserved": 0.034
+  }
+ ],
+ "recordedSeconds": 9741.39,
+ "wait": {
+  "model": {
+   "n": 132,
+   "median_s": 49.56,
+   "p90_s": 83.31,
+   "max_s": 157.41
+  },
+  "local": {
+   "n": 22,
+   "median_s": 14.94,
+   "p90_s": 26.09,
+   "max_s": 29.82
+  },
+  "nav": {
+   "n": 182,
+   "median_s": 5.09,
+   "p90_s": 12.68,
+   "max_s": 19.18
+  }
+ },
+ "first50": {
+  "model": {
+   "n": 8,
+   "median_s": 32.14,
+   "p90_s": 36.92,
+   "max_s": 37.86
+  },
+  "local": {
+   "n": 7,
+   "median_s": 3.66,
+   "p90_s": 14.23,
+   "max_s": 14.51
+  },
+  "nav": {
+   "n": 35,
+   "median_s": 2.26,
+   "p90_s": 2.8,
+   "max_s": 3.31
+  }
+ },
+ "last50": {
+  "model": {
+   "n": 18,
+   "median_s": 78.09,
+   "p90_s": 95.74,
+   "max_s": 129.8
+  },
+  "local": {
+   "n": 3,
+   "median_s": 18.41,
+   "p90_s": 18.41,
+   "max_s": 25.86
+  },
+  "nav": {
+   "n": 29,
+   "median_s": 12.58,
+   "p90_s": 15.43,
+   "max_s": 19.18
+  }
+ },
+ "events": 2445,
+ "messages": 311,
+ "prefixIssues": 0,
+ "issueSteps": 66,
+ "findings": {
+  "delta.rejected": 64,
+  "cmd.refused": 2,
+  "clarification": 1,
+  "extract.failed": 1
+ },
+ "visits": 42,
+ "unique": 29,
+ "visitedBySource": {
+  "start": 3,
+  "reply": 24,
+  "atlas": 2
+ },
+ "narrated": 35,
+ "narratedRevisits": [
+  "the reed-bed lagoon",
+  "old workings",
+  "the physicker on Cordwain Row",
+  "Colley's chandler",
+  "the old oaks",
+  "the yard office",
+  "the hummock ground in the alders"
+ ],
+ "realDungeons": [],
+ "realms": [
+  "realm.caelreth"
+ ],
+ "clock": {
+  "minute": 4680
+ },
+ "pc": {
+  "level": 4,
+  "class": "rogue",
+  "stats": {
+   "STR": 5,
+   "VIT": 8,
+   "AGI": 10,
+   "INT": 5,
+   "PER": 14,
+   "WIL": 5
+  },
+  "skills": {
+   "rogue.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.reedline_shot": {
+    "prof": 2,
+    "pp": 4
+   },
+   "ranger.power_shot": {
+    "prof": 1,
+    "pp": 36
+   }
+  },
+  "equipment": {
+   "clothing": "simple_travelers_clothes",
+   "weapon": "starter_shortbow_r2",
+   "armor": "starter_light_armor",
+   "quiver": "starter_quiver"
+  },
+  "inventory": {
+   "small_pouch": 1,
+   "standard_arrow": 13,
+   "obj.t34.dressed_drake": 1,
+   "obj.t34.drake_down": 1,
+   "obj.t61.whole_fire_kit_wrapped_and_ready_flint_steel_char_cloth_and_a_tin_to_keep_the_cloth_dry_with_a_fresh_cut_steel": 1,
+   "obj.loot.pale_wood_boring_thing.chitin.f": 3,
+   "obj.loot.enc_t122.npc_maul_man.1": 1,
+   "obj.loot.enc_t122.npc_maul_man.2": 1,
+   "obj.loot.enc_t122.npc_knife_man.3": 1,
+   "obj.loot.enc_t122.npc_knife_man.4": 1
+  },
+  "gold": 56,
+  "xp": 0,
+  "free_points": 0,
+  "hp": 110,
+  "mp": 60,
+  "sta": 100,
+  "quiver": {
+   "load": {
+    "standard_arrow": 13
+   },
+   "active": null
+  },
+  "invested": {
+   "AGI": 4,
+   "PER": 8,
+   "VIT": 3
+  }
+ }
+}

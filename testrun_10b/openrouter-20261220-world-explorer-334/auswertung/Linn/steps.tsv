@@ -1,0 +1,338 @@
+S	M	kind	label	value	roles	ms	decision_ms	wait_ms
+A1		click	Rogue Basic Attack · AGI · PER			4704	2819	1885
+A2		click	Hairstyle · Braid			1821	101	1720
+A3		click	Clothing · Pine green			1811	101	1710
+A4	1	click	Choose Rogue			2466	101	2365
+A5		click	Reedwatch Shortbow, light armor and 20 arrows in a worn quiver. Shoot through gaps and keep a step in reserve.			3816	2209	1607
+A6		click	Reedline Shot 8 STA · MEDIUM · Physical / Ranged · 1 arrow			4262	2620	1642
+A7		click	Power Shot 12 STA · LONG · Offensive · 1 arrow			1817	201	1616
+A8	3	click	Send selection			2248	101	2147
+A9	5	text	*i look for game trails along the verge*		plan,narrator,extract	30474	2709	27765
+A10		click	Stealth			12172	10112	2060
+A11	7	text	i stalk the lantern mouse for a clear shot		plan,narrator,extract	39736	8870	30866
+A12		click	Lantern Mouse A Spotted Alaric			7358	5439	1919
+A13		click	Mark target			4460	2511	1949
+A14		click	Combat			2221	301	1920
+A15		click	Combat			6160	4123	2037
+A16		click	Reedline Shot			5026	2841	2185
+A17	9	click	Send action			17074	2841	14233
+A18		click	Assign 5 points			5222	2729	2493
+A19		click	Perception increase			6452	3864	2588
+A20		click	Perception increase			2694	304	2390
+A21		click	Perception increase			2745	201	2544
+A22		click	Agility increase			2472	201	2271
+A23		click	Agility increase			2336	201	2135
+A24	11	click	Assign points			7454	3793	3661
+A25	13	text	i follow the ditch out toward the fields		plan,narrator,extract	37657	2551	35106
+A26		click	Atlas			15589	13328	2261
+A27		click	Explore area			8100	5633	2467
+A28	15	click	Send action		narrator,extract	35846	2424	33422
+A29		click	Atlas			4314	2213	2101
+A30		click	the fields outside Glassmere			4378	2116	2262
+A31		click	Locations · 3			4861	2914	1947
+A32		click	the fishermen's landing stage Location · Known · unvisited			4533	2412	2121
+A33		click	Plan journey 15 Min.			6525	4459	2066
+A34	17	click	Send action		narrator,extract	27054	101	26953
+A35	19	text	i scout downstream along the reed beds		plan,narrator,extract	40781	2922	37859
+A36		click	Atlas			4302	2025	2277
+A37		click	Close book			5110	2816	2294
+A38	21	text	i walk to the lagoon in the reeds		plan,narrator,extract	37024	101	36923
+A39	23	text	i hunt a drake along the far bank		plan,narrator,extract	31786	2931	28855
+A40		click	Mallard Drake A Awareness unclear			5293	2519	2774
+A41		click	Mark target			3450	206	3244
+A42		click	Reedline Shot			3333	203	3130
+A43		choose	Secondary action	2		5717	3324	2393
+A44	25	click	Send action			14713	202	14511
+A45		click	Mallard Drake A Spotted Alaric Enemy HP 16/50			5770	2918	2852
+A46		click	Reedline Shot			2808	204	2604
+A47	27	click	Send action			10717	201	10516
+A48	29	click	1 Standard Arrow · quiver first, the rest into the pouch			8341	4728	3613
+A49		click	Growth			6367	3057	3310
+A50		click	Endurance increase			3004	208	2796
+A51		click	Endurance increase			3094	305	2789
+A52		click	Perception increase			2674	101	2573
+A53		click	Agility increase			2947	201	2746
+A54		click	Agility increase			3280	202	3078
+A55	31	click	Assign points			4858	206	4652
+A56	33	text	i dress the drake for lunch		plan,narrator,extract	48164	3847	44317
+A57		click	Rest			7111	3730	3381
+A58	35	click	Start rest			7272	3241	4031
+A59		click	Inventory			6501	2412	4089
+A60		click	Back to stage			6016	3130	2886
+A61	37	text	i try to roast the drake on the bare bank		plan,narrator,extract	32179	201	31978
+A62		click	Show all travel options on the map			6920	4221	2699
+A63		click	Glassmere 60 Min.			6283	2836	3447
+A64	39	click	Send action		narrator,extract	34303	3046	31257
+A65		click	Trade			5298	2427	2871
+A66		click	Close book			6683	3870	2813
+A67		click	Show all travel options on the map			3066	206	2860
+A68		click	More (17)			5911	3536	2375
+A69		click	Glassmere General Store 15 Min.			8284	4718	3566
+A70	41	click	Send action		narrator,extract	37109	306	36803
+A71		click	⚖Trade1			6170	2713	3457
+A72		click	Add F-Rank Lantern Mouse Pelt · Stock 1			10507	7197	3310
+A73		click	Add F-Rank Lantern Mouse Tail · Stock 1			3000	101	2899
+A74		click	All F-Rank Mallard Drake Scale · Stock 5 (5)			3773	202	3571
+A75		click	All F-Rank Mallard Drake Tooth · Stock 2 (2)			3071	101	2970
+A76	43	click	Request a bid		narrator,extract	66453	2844	63609
+A77		click	Offer · Shopkeeper			6560	3481	3079
+A78	45	click	Negotiate		narrator,extract	34299	2427	31872
+A79		click	Offer · Shopkeeper			8854	5272	3582
+A80		click	Stock Ask for prices			5415	2314	3101
+A81	47	click	Ask about stock		narrator,extract	41460	2529	38931
+A82	49	text	how much for flint and steel for campfires?		plan,narrator,extract	49030	2833	46197
+A83		click	Show all travel options on the map			6493	2886	3607
+A84		click	More (18)			5531	2345	3186
+A85		click	the forge by the shore 15 Min.			7223	3636	3587
+A86	51	click	Send action		narrator,extract,extract	113450	101	113349
+A87		click	Offer · Smith			10592	5568	5024
+A88		click	Close book			8207	4168	4039
+A89	53	text	i ask the smith for help carrying the injured delver to the healer		plan,narrator,extract	71705	102	71603
+A90	55	text	uphill by the net sheds. crushed foot. lets take him to cordwain row		plan,narrator,extract	61689	2784	58905
+A91	57	text	merrin, where exactly did the cellar give way?		plan,narrator,extract	50046	3412	46634
+A92		click	Show all travel options on the map			6169	2519	3650
+A93		click	More (21)			6878	3637	3241
+A94		click	Close book			8282	4055	4227
+A95	59	text	i ask the smith what he charges for a fire kit		plan,narrator,extract	39180	203	38977
+A96		click	Offer · Smith			7029	3140	3889
+A97		click	Add · whole fire kit wrapped and ready — flint, steel, char-cloth and a tin to keep the cloth dry, with a fresh-cut steel			5948	2339	3609
+A98	61	click	Buy · 4 Gold		narrator,extract	49197	2548	46649
+A99	63	text	merrin, could you sketch me the safe way in?		plan,narrator,extract	47729	5306	42423
+A100		click	Show all travel options on the map			9314	5422	3892
+A101		click	More (21)			4660	202	4458
+A102		click	the net-sheds 15 Min.			6182	2135	4047
+A103		click	Narrate journey			7813	3052	4761
+A104	65	click	Send action		narrator,extract	35024	201	34823
+A105	67	text	i use my fire kit to roast the drake on the shingle away from the sheds		plan,narrator,extract	46418	3544	42874
+A106		click	Inventory			6695	2717	3978
+A107		click	Back to stage			7218	3215	4003
+A108	69	text	i try a bite of the bird by the fire		plan,narrator,extract	30696	101	30595
+A109	71	text	i watch the water for that steady oar		plan,narrator,extract	48230	2823	45407
+A110		click	Show all travel options on the map			6830	3029	3801
+A111		click	the reed-bed lagoon 60 Min.			10138	5788	4350
+A112	73	click	Send action		narrator,extract,extract	90603	2322	88281
+A113	75	text	i look for tracks leading away from the punt		plan,narrator,extract	57437	4923	52514
+A114	77	text	i watch their blood trail for movement, bow ready		plan,narrator,extract	65911	2937	62974
+A115	79	text	one smaller pig ran upstream. ill help you carry the boar to glassmere		plan,narrator,extract,extract	89123	2712	86411
+A116		click	Show all travel options on the map			8117	3164	4953
+A117		click	the yard behind the salt-house 60 Min.			7349	2759	4590
+A118	81	click	Send action		narrator,extract	37698	201	37497
+A119		click	Continue to the yard behind the salt-house · reported only · remaining 30 Min. · arrive ≈ Day 1, 21:09 (night)			8195	4029	4166
+A120	83	text	lets take the ford		narrator,extract	55779	3129	52650
+A121	85	text	brannoc, could i sleep here instead of taking a cut?		plan,narrator,extract	73631	5278	68353
+A122		click	Rest			7642	2542	5100
+A123		choose	Rest duration	3		6976	2712	4264
+A124	87	click	Start rest			6062	101	5961
+A125	89	text	i help the yardman quarter the boar		plan,narrator,extract	30376	2733	27643
+A126		click	Show all travel options on the map			10198	5178	5020
+A127		click	More (22)			7856	3216	4640
+A128		click	old workings 15 Min.			8282	3726	4556
+A129	91	click	Send action		narrator,extract	35010	101	34909
+A130	93	text	from solid flags i listen for breathing below		plan,narrator,extract	33849	2922	30927
+A131	95	text	i check the walls for a way around the tilted flags		plan,narrator,extract	29766	3315	26451
+A132		click	Show all travel options on the map			8301	3133	5168
+A133		click	More (22)			9008	3925	5083
+A134		click	Glassmere General Store 15 Min.			5359	101	5258
+A135	97	click	Send action		narrator,extract	31355	206	31149
+A136		click	Offer · Shopkeeper			8581	3744	4837
+A137		click	Close book			9857	2859	6998
+A138	99	text	how much for climbing rope and a filled lantern?		plan,narrator,extract	41583	201	41382
+A139		click	Offer · Halden			8244	2807	5437
+A140		click	F-Rank Mallard Drake Scale, F-Rank Mallard Drake Tooth, F-Rank Lantern Mouse Pelt, F-Rank Lantern Mouse Tail Bid · 4 Items			8441	2997	5444
+A141	101	click	Sell · 3 Gold			12441	2533	9908
+A142		click	Close book			8043	2723	5320
+A143		click	Show all travel options on the map			5832	201	5631
+A144		click	More (23)			7631	3255	4376
+A145		click	the rigger's shed by the north quay 15 Min.			7596	2922	4674
+A146	103	click	Send action		narrator,extract	26645	224	26421
+A147	105	text	i need a lifeline for a drop into dark water under old combe		plan,narrator,extract	29877	3473	26404
+A148		click	Offer · Rigger			8139	2863	5276
+A149		click	Add · hawser-laid rope, forty-foot coil			7919	3307	4612
+A150	107	click	Buy · 8 Gold		narrator,extract	50427	201	50226
+A151	109	text	could you spare a torch for the dark?		plan,narrator,extract	29200	3127	26073
+A152		click	Show all travel options on the map			8040	2920	5120
+A153		click	More (24)			4912	201	4711
+A154		click	Colley's chandler 15 Min.			7556	2617	4939
+A155	111	click	Send action		narrator,extract	30600	201	30399
+A156	113	text	how much for two boat dips for the wet cellar at old combe?		plan,narrator,extract	31736	3050	28686
+A157	115	text	so whats the total in gold for both torches?		plan,narrator,extract	19964	2735	17229
+A158		click	Offer · Colley			8140	2556	5584
+A159		click	All 2 · the two boat-dip torches on the counter, the thickest of this morning's dip			7822	3011	4811
+A160	117	click	Buy · 2 Gold		narrator,extract	37916	201	37715
+A161	119	text	what happened to your cousin at old combe?		plan,narrator,extract	58726	2824	55902
+A162		click	Show all travel options on the map			8996	3236	5760
+A163		click	More (24)			5125	200	4925
+A164		click	old workings 15 Min.			8063	2618	5445
+A165	121	click	Send action		narrator,extract,extract	87396	305	87091
+A166	123	text	i light a boat dip with my fire kit		plan,plan,narrator,extract	47931	5083	42848
+A167	125	text	i look for a solid rope anchor at the doorway		plan,narrator,extract	41800	2827	38973
+A168	127	text	i rig the rope as a lifeline from ring to waist		plan,narrator,extract	29740	2982	26758
+A169	129	text	i enter on the line as far as the sixth flag		plan,narrator,extract	34359	3583	30776
+A170	131	text	i shine the torch below me for a dry foothold		plan,narrator,extract	41931	3022	38909
+A171	133	text	i swing left on the rope to the unbroken dust		plan,narrator,extract	30337	2741	27596
+A172	135	text	i follow the smooth dust toward the squeak		plan,narrator,extract	55053	3262	51791
+A173	137	text	i inspect the rubble shelf for another passage		plan,narrator,extract	37637	6368	31269
+A174	139	text	i peer into the wider slot along the drag marks		plan,narrator,extract	74938	4282	70656
+A175	141	text	i bait the slot with a strip of my fresh pork		plan,narrator,extract	39630	4016	35614
+A176	143	text	i wait a few flags back with an arrow nocked		plan	26520	3080	23440
+A177		click	Rest			13585	6640	6945
+A178		choose	Rest duration	8		12512	5097	7415
+A179		fill	Rest duration in minutes	5		10653	2531	8122
+A180	145	click	Wait		narrator,extract	40468	102	40366
+A181	147	text	something heavy. keep on smooth dust, my rope leads to daylight		plan,narrator,extract	48120	3750	44370
+A182	149	text	i guide them out along the smooth dust for a fair tip		plan,narrator,extract	47299	4934	42365
+A183	151	text	kathe, how do i reach the quarry from here?		plan,narrator,extract	57539	3518	54021
+A184		click	Show all travel options on the map			9823	3546	6277
+A185		click	More (26)			9237	2228	7009
+A186		click	Colley's chandler 15 Min.			10921	2736	8185
+A187	153	click	Send action		narrator,extract	53899	257	53642
+A188	155	text	i tell colley about the webbed prints and the doubled x by the water		plan,narrator,extract	47253	3317	43936
+A189	157	text	no floating light. your advice got three of us out today, colley		plan,narrator,extract	56436	3186	53250
+A190		click	Show all travel options on the map			11328	3393	7935
+A191		click	More (26)			6291	204	6087
+A192		click	the byre at the ford 15 Min.			11664	4144	7520
+A193	159	click	Send action		narrator,extract	55935	201	55734
+A194	161	text	morning. any good hunting up by the notch?		plan,narrator,extract	60513	3159	57354
+A195		click	Show all travel options on the map			9412	2937	6475
+A196		click	the Lantern Edge 60 Min.			10823	2720	8103
+A197	163	click	Send action		narrator,extract,extract	101597	104	101493
+A198		click	Atlas			13260	6144	7116
+A199		click	Look for tracks			11436	2928	8508
+A200	165	click	Send action		narrator,extract	68102	101	68001
+A201	167	text	i stalk the roe deer uphill into the old oaks		plan,narrator,extract	45884	5256	40628
+A202	169	text	i creep around the root plate toward the tapping		plan,narrator,extract	42824	2945	39879
+A203	171	text	i peek behind the lightning scar from the side		plan,narrator,extract	59788	2891	56897
+A204		click	Pale Wood-Boring Thing A Awareness unclear			9946	3138	6808
+A205		click	Mark target			8959	201	8758
+A206		click	Power Shot			9754	205	9549
+A207	173	click	Send action			23963	309	23654
+A208		click	Dismiss			12928	3115	9813
+A209	175	text	i compare the old cuts with the glass bead pattern		plan,narrator,extract	49272	201	49071
+A210	177	text	i sight uphill along the double mark for another sign		plan,narrator,extract	48773	3631	45142
+A211	179	text	i follow the last cut up to the crown of the rise		plan,narrator,extract	67650	3205	64445
+A212	181	text	i track the uneven prints downhill to find the sleeper		plan,narrator,extract,extract	80941	3657	77284
+A213	183	text	i walk west along the sheep path out of the oaks		plan,narrator,extract	52843	4502	48341
+A214	185	text	i head down to the farmstead through the stone gap		plan,narrator,extract	54067	4016	50051
+A215	187	text	i call from the gate, seen anyone missing a boot?		plan,narrator,extract	39045	6613	32432
+A216	189	text	a stranger leaving blood near the marked oaks. im worried about their foot		plan,narrator,extract	54460	4059	50401
+A217		click	Show all travel options on the map			10923	3068	7855
+A218		click	Stroud's quarry 60 Min.			10941	3357	7584
+A219	191	click	Send action		narrator,extract,extract	95846	211	95635
+A220	193	text	kathe sent me to the yard office. im a hunter looking for the one booted traveller		plan,narrator,extract	66117	5981	60136
+A221		click	Show all travel options on the map			13558	4163	9395
+A222		click	More (27)			11732	3458	8274
+A223		click	the yard office 15 Min.			11508	2585	8923
+A224	195	click	Send action		narrator,extract	49306	329	48977
+A225	197	text	rourke sent me. may i borrow a dog to track a wounded walker west?		plan,narrator,extract	62792	3485	59307
+A226	199	text	one bare foot leaving blood. ill take bracken at first light and report back		plan,narrator,extract	61964	3423	58541
+A227		click	Rest			13862	3221	10641
+A228		click	Show all travel options on the map			11450	2653	8797
+A229		click	More (28)			8149	213	7936
+A230		click	the old cutting shed 15 Min.			13017	3037	9980
+A231	201	click	Send action		narrator,extract	47975	103	47872
+A232		click	Rest			20951	9429	11522
+A233		fill	Rest duration in minutes	708		13023	3098	9925
+A234	203	click	Start rest			15476	101	15375
+A235		click	the yard office · 15 Min. · arrive ≈ Day 3, 05:45 (early morning)			13882	4123	9759
+A236	205	click	Send action		narrator,extract,extract	77137	245	76892
+A237	207	text	i walk with bracken and the rim men to the oaks		plan,narrator,extract	61955	5301	56654
+A238	209	text	i take bracken up to scent the lone boot in the camp		plan,narrator,extract	57625	5585	52040
+A239	211	text	i search the reeds for a boat landing or a ford		plan,narrator,extract	51725	2714	49011
+A240	213	text	i let bracken cast for the scent downstream by the white post		plan,narrator,extract	47134	3171	43963
+A241	215	text	i check the roots beneath the upside down mark		plan,narrator,extract	42976	2848	40128
+A242	217	text	i jog east with bracken to catch up with the walker		plan,narrator,extract	61516	3842	57674
+A243	219	text	nobody. i found a left boot and blood in the oaks. are you hurt?		plan,narrator,extract	52109	3253	48856
+A244	221	text	a few rusty spots and a good boot. what do your beads mark?		plan,narrator,extract,extract	78422	2947	75475
+A245	223	text	i walk back with him keeping bracken ahead of us		plan,narrator,extract	72792	7381	65411
+A246	225	text	i show him the fall marks on the north slope		plan,narrator,extract	69613	6811	62802
+A247	227	text	we go with bracken north into the alders		plan,narrator,extract	73483	3080	70403
+A248	229	text*	i sneak up to the turf wall for a look beyond it		plan,narrator,interrupted			
+B1	231	text	i follow the wheel tracks east to the old diggings		plan,narrator,extract,extract	153807	47619	106188
+B2	233	text	i creep into the drain along the wheel marks, wary of sumps		plan,narrator,extract	68624	8279	60345
+B3	235	text	i peek around the bend from cover		plan,narrator,extract,extract	82958	2928	80030
+B4	237	text	i check the spill for human tracks or blood		plan,narrator,extract	45033	3527	41506
+B5	239	text	i call softly into the gap, do you need help?		plan,narrator,extract	33317	2848	30469
+B6	241	text	i crawl through toward the knocks by torchlight		plan,narrator,extract	69508	3220	66288
+B7	243	text	i help him crawl back to the lamp keeping his foot clear		plan,narrator,extract	63061	3467	59594
+B8	245	text	i look in the barrow for his water flask		plan,narrator,extract,extract	80120	3502	76618
+B9		click	Combat			20289	7612	12677
+B10		click	Combat			16062	3406	12656
+B11	247	text	i cover the man with the maul. drop it and back away		plan,narrator,extract	70048	203	69845
+B12		click	Combat			13384	2697	10687
+B13		click	Bandit B Awareness unclear Enemy SHORT			14443	3508	10935
+B14		click	Power Shot			10877	102	10775
+B15		choose	Secondary action	3		15317	2868	12449
+B16	249	click	Send action			29674	202	29472
+B17		click	Bandit A Spotted Alaric Enemy HP 90/90			15707	2704	13003
+B18		click	Power Shot			11725	101	11624
+B19		choose	Secondary action	3		16858	3575	13283
+B20	251	click	Send action			30141	323	29818
+B21		click	Bandit B Spotted Alaric Enemy HP 44/90			16603	3970	12633
+B22		click	Power Shot			13521	203	13318
+B23	253	click	Send action			27006	201	26805
+B24		click	Retreat & negotiation			15975	3102	12873
+B25		click	Skills			15047	2778	12269
+B26		click	Bandit A Spotted Alaric Enemy HP 50/90			12987	104	12883
+B27		click	Power Shot			14259	205	14054
+B28	255	click	Send action			26323	232	26091
+B29		click	Bandit A Spotted Alaric Enemy HP 9/90			14520	3799	10721
+B30		click	Reedline Shot			12192	201	11991
+B31		choose	Secondary action	3		14840	2883	11957
+B32	257	click	Send action		comment	30887	209	30678
+B33		click	Bandit B Spotted Alaric Enemy HP 3/90			14972	3426	11546
+B34		click	Reedline Shot			10995	206	10789
+B35	259	click	Send action			24715	101	24614
+B36	261	click	2 Standard Arrow · quiver first, the rest into the pouch			20022	2482	17540
+B37	263	text	i offer noll the flask of water from the barrow		plan,narrator,extract	51219	3058	48161
+B38	265	text	what did you find, noll?		plan,narrator,extract	81013	4097	76916
+B39	267	text	i help noll out to daylight along the smooth dust		plan,narrator,extract,extract	161000	3586	157414
+B40		click	Growth			15757	3408	12349
+B41		click	Perception increase			17590	3971	13619
+B42		click	Perception increase			11573	346	11227
+B43		click	Perception increase			13249	101	13148
+B44		click	Perception increase			14229	101	14128
+B45		click	Endurance increase			12993	201	12792
+B46	269	click	Assign points			15704	206	15498
+B47	271	text	i call for bracken and the old walker to help noll		plan,narrator,extract	92221	2851	89370
+B48		click	Show all travel options on the map			13431	3140	10291
+B49		click	More (47)			12104	2414	9690
+B50		click	the physicker on Cordwain Row 60 Min.			14408	3616	10792
+B51	273	text	i support noll on the way to the physicker		narrator,extract	77194	204	76990
+B52	275	text	noll first please. how much to treat my wounds after?		plan,narrator,extract	63732	5359	58373
+B53		click	Offer · Physicker			14245	2596	11649
+B54		click	Add cleaning, stitching and binding of the forearm cuts			11671	2621	9050
+B55	277	click	Buy · 6 Gold			21050	2637	18413
+B56		click	Close book			16015	3243	12772
+B57	279	text	alaric, noll. ill tell the quarry men youre safe		plan,narrator,extract,extract	130003	201	129802
+B58		click	Show all travel options on the map			15948	3288	12660
+B59		click	the hummock ground in the alders 60 Min.			20185	4172	16013
+B60	281	click	Send action		narrator,extract	67502	201	67301
+B61	283	text	i follow the barking north calling bracken by name		plan,narrator,extract,extract	97497	2803	94694
+B62	285	text	i hurry east to find who is whistling		plan,narrator,extract	70122	3149	66973
+B63	287	text	im after a brown quarry dog, grey muzzle and brass tag. seen him?		plan,narrator,extract	72453	3576	68877
+B64		click	Show all travel options on the map			13566	3019	10547
+B65		click	More (48)			12704	3319	9385
+B66		click	the yard office 60 Min.			11479	101	11378
+B67	289	click	Send action		narrator,extract,extract	111294	205	111089
+B68	291	text	i lost bracken by the alder waymark this morning getting noll to the physicker. can you help search?		plan,narrator,extract	86265	3314	82951
+B69	293	text	i walk him to the waymark explaining how i went on alone to the drain and fought two bandits over noll		plan,narrator,extract	98323	3763	94560
+B70	295	text	i listen for brackens answer along the northern drain		plan,narrator,extract	88512	5206	83306
+B71	297	text	could we lift his chest with a sling of my rope from firm ground?		plan,narrator,extract	65190	6592	58598
+B72	299	text	easy lad. i feed wystan the coil to free bracken as planned		plan,narrator,extract	63019	3429	59590
+B73		click	the yard office · 15 Min. · arrive ≈ Day 3, 15:14 (afternoon)			21355	6931	14424
+B74	301	text	i bring bracken back with wystan before dark		narrator,extract,extract	95942	201	95741
+B75	303	text	i tell the yardman how we freed bracken from the roots after finding noll alive		plan,narrator,extract	70872	5975	64897
+B76		click	Atlas			13175	2910	10265
+B77		click	Caelreth			13074	3336	9738
+B78		click	Mirror Weald Danger elevated · Recommended Lv 4–7 (estimate)			12656	2427	10229
+B79		click	Plan journey · Mirror Weald · 240 min			18728	3897	14831
+B80	305	click	Send action		narrator,extract	79387	204	79183
+B81		click	Continue to Mirror Weald · reported only · remaining 79 Min. · arrive ≈ Day 3, 19:24 (evening)			18266	5684	12582
+B82	307	text	i detour over firm ground above the slide		narrator,extract	72340	101	72239
+B83		click	Rest			22613	3437	19176
+B84		choose	Rest duration	3		18326	2898	15428
+B85	309	click	Start rest			26169	304	25865
+B86		click	Show all travel options on the map			16218	3040	13178
+B87		click	Blue Loom			16436	2733	13703
+B88		click	Avereth			13925	2425	11500
+B89		stop				78780	60452	18328

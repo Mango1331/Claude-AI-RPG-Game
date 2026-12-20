@@ -1,0 +1,47 @@
+✔ Recorded calls are scoped by campaign, revision step, ordinal, request and role. No fallback. (2.596861ms)
+✔ Budget includes auxiliary roles, retries, and costs carried over from a prefix (1.006116ms)
+✖ A revision replaces a suffix and preserves typed inputs without personal ST fields (1.166074ms)
+✔ Desktop player respects shadow sheets, disabled and stale choices and rejects host commands (800.468155ms)
+✔ Mock transport reserves before dispatch, never repeats an uncertain bill and accepts no private headers (1.772244ms)
+✔ Only identical large message contents share a segment. A dangling reference fails closed. (0.609146ms)
+✔ Only direct editor UUIDs replay, even across nested callers and aborted actions (486.917029ms)
+✔ Book switch only follows an explicit close and a unique public navigation target (608.583791ms)
+✔ Rehearsals use the current save protocol and preserve the exact action prefix on tape (665.469956ms)
+✔ The first text refusal is retained and the next decision can use the quest controls (538.538396ms)
+✔ Campaign preflight covers helper roles and rejects guessed roles, unapproved models and incomplete usage (1.699456ms)
+✔ Offline audit recomputes costs, input limits, latency and diagnostics independently of end totals (480.670628ms)
+✔ three opt-in explorers have the requested prompt; old profiles remain selectable (2.010288ms)
+✔ local budget cannot authorize a provider player; legacy budget still works (0.91524ms)
+✔ local Codex player goes through a mailbox, never fetch/reserve, and replays its zero-cost response (107.860586ms)
+✔ missing mailbox, stale choice or timeout fails closed (214.072612ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4118.562627
+
+✖ failing tests:
+
+test at tests/live_runner/campaign.test.js:49:1
+✖ A revision replaces a suffix and preserves typed inputs without personal ST fields (1.166074ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  8 !== 5
+  
+      at TestContext.<anonymous> (file:///workspace/game/avereth-engine/tests/live_runner/campaign.test.js:58:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

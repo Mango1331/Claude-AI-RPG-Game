@@ -1,0 +1,388 @@
+S	M	kind	label	value	roles	ms	decision_ms	wait_ms
+A1		click	Mage Basic Attack · INT · WIL			4265	2410	1855
+A2	1	click	Choose Mage			2643	101	2542
+A3		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area			3921	2221	1700
+A4		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire			1814	201	1613
+A5	3	click	Send selection			2264	201	2063
+A6		click	Atlas			3765	2008	1757
+A7		click	Explore area			5783	3915	1868
+A8	5	click	Send action		narrator,extract	30119	2813	27306
+A9	7	text	i study the old tower doorway for runes		plan,narrator,extract	21771	3160	18611
+A10	9	text	i lift the bar and peek inside the tower		plan,plan,narrator,extract	32394	2317	30077
+A11	11	text	i carefully lift the cloth on the stool		plan,narrator,extract	33716	11163	22553
+A12	13	text	i follow the road past the alders to the ruined chapel		plan,narrator,extract	25097	2722	22375
+A13	15	text	i compare the altar carvings if any with the tower script		plan,narrator,extract	21385	2619	18766
+A14	17	text	i look for a way under the chapel around the altar		plan,narrator,extract	27874	2680	25194
+A15		click	Atlas			4407	2230	2177
+A16		click	Look for tracks			5522	3223	2299
+A17	19	click	Send action		narrator,extract	15631	101	15530
+A18		click	Stealth			5598	3222	2376
+A19	21	text	i stalk a rabbit near the alders for lunch		plan,narrator,extract	35974	3926	32048
+A20		click	Rabbit A Awareness unclear			8761	6437	2324
+A21		click	More…			6754	4376	2378
+A22		click	Mark as target			5331	2737	2594
+A23		click	Basic Attack			5220	2556	2664
+A24	23	click	Send action			14500	204	14296
+A25		click	Dismiss			5099	2548	2551
+A26		click	Inventory			3191	310	2881
+A27		click	Nearby			5298	2314	2984
+A28		click	Close			5463	2657	2806
+A29		click	Back to stage			2468	104	2364
+A30	25	text	can i roast the rabbit i just caught by the river?		plan,narrator,extract	42349	101	42248
+A31		click	Atlas			5097	2275	2822
+A32		click	Routes			2648	203	2445
+A33		click	Market District · West Bell 60 Min.			8105	5034	3071
+A34	27	click	Send action		narrator,extract	23472	2315	21157
+A35		click	Trade			7771	4937	2834
+A36		click	Close book			4810	2532	2278
+A37	29	text	i look for a fur trader to sell my rabbit pelt		plan,narrator,extract	27057	205	26852
+A38		click	Trade			5362	2320	3042
+A39		click	Add F-Rank Rabbit Pelt			5347	2345	3002
+A40		click	Add F-Rank Rabbit Tail			2776	104	2672
+A41	31	click	Sell · 2 Gold			6664	2324	4340
+A42		click	Close book			13207	2786	10421
+A43		click	Atlas			2671	201	2470
+A44		click	Places			2695	201	2494
+A45		click	Alderwatch Magic Shop Magic Shop · Known · unvisited			7599	4511	3088
+A46		click	Plan journey 15 Min.			5341	2488	2853
+A47	33	click	Send action		narrator,extract	33187	209	32978
+A48		click	Offer · Magic Merchant			5832	2639	3193
+A49		click	Close book			5239	2524	2715
+A50	35	text	i ask the merchant who can teach me to read old temple wards		plan,narrator,extract	40887	202	40685
+A51		click	Atlas			6048	2740	3308
+A52		click	Routes			2863	201	2662
+A53		click	More (17)			5054	2320	2734
+A54		click	Wardens' Precinct temple 15 Min.			5356	2520	2836
+A55	37	click	Send action		narrator,extract	25012	203	24809
+A56	39	text	may i speak to sister halven about the west tower wards?		plan,narrator,extract	59865	5121	54744
+A57	41	text	im alaric. the round tower by the west gate has the same script as the ruined chapel. i want to know what they guarded		plan,narrator,extract	65689	2979	62710
+A58	43	text	west road past the tower and the alders, over the rise by the huge yew		plan,narrator,extract	55050	7323	47727
+A59	45	text	carved on the altar step, three repeats and a quartered circle. what does it mean?		plan,narrator,extract	41716	3183	38533
+A60	47	text	i ask the young scribe for a little paper and wax		plan,narrator,extract	48524	3592	44932
+A61	49	text	i thank them and take the paper and wax		plan,plan,narrator,extract	64040	4955	59085
+A62		click	Atlas			10361	6481	3880
+A63		click	Routes			3537	200	3337
+A64		click	Ruined chapel 60 Min.			7991	4152	3839
+A65	51	click	Send action		narrator,extract	25256	101	25155
+A66	53	text	i rub the step onto paper with the wax, top down, using my book edge as a guide		plan,narrator,extract	36011	3357	32654
+A67		click	Inventory			20385	16436	3949
+A68		click	Back to stage			5990	2289	3701
+A69		click	Atlas			4161	202	3959
+A70		click	Routes			3655	201	3454
+A71		click	More (20)			5870	2213	3657
+A72		click	Wardens' Precinct temple 60 Min.			8137	4350	3787
+A73	55	click	Send action		narrator,extract	35283	201	35082
+A74	57	text	maelle, come with me to show sister halven the rubbing?		plan,narrator,extract,extract	83667	2934	80733
+A75		click	Rest			5951	2536	3415
+A76		choose	Rest duration	1		7588	4353	3235
+A77	59	click	Wait			5439	204	5235
+A78	61	text	i watch for sister halven to show her the rubbings		plan	11174	2446	8728
+A79		click	Rest			6801	3446	3355
+A80		choose	Rest duration	0		6283	2421	3862
+A81	63	click	Wait			5510	205	5305
+A82	65	text	is sister halven back yet?		plan,narrator,extract	29254	2651	26603
+A83		click	Atlas			6039	2719	3320
+A84		click	Places			3747	201	3546
+A85		click	Shipley yard Location · Known · unvisited			6649	3026	3623
+A86		click	Plan journey 15 Min.			6721	2715	4006
+A87	67	click	Send action		narrator,extract	50085	101	49984
+A88	69	text	all four. i spread the rubbings out for her to read		plan,narrator,extract	62183	4127	58056
+A89	71	text	the altar by the yew, as we discussed. only you. where else could i see a living ward?		plan,narrator,extract	56730	5537	51193
+A90	73	text	nothing at all. where are the other two altars?		plan,narrator,extract	58339	4164	54175
+A91		click	Atlas			7089	2784	4305
+A92		click	Routes			3958	200	3758
+A93		click	More (18)			6840	3131	3709
+A94		click	Pip & Pint 15 Min.			6475	2211	4264
+A95	75	click	Send action		narrator,extract	27420	328	27092
+A96		click	Innkeeper			21159	16116	5043
+A97		click	Trade			7209	2124	5085
+A98		click	Add Room for the travelling party (24 hours)			7297	2433	4864
+A99	77	click	Buy · 7 Gold			10792	2419	8373
+A100		click	Close book			7139	2530	4609
+A101		click	Rest			4663	334	4329
+A102		choose	Rest duration	3		6900	2730	4170
+A103	79	click	Start rest			7068	101	6967
+A104		click	Atlas			12506	8194	4312
+A105		click	Routes			4312	203	4109
+A106		click	Kemble chantry on the orchard hills 60 Min.			7707	3116	4591
+A107	81	click	Send action		narrator,extract	28623	205	28418
+A108	83	text	i scan the rubble beneath the yew for ward marks or gaps		plan,narrator,extract	30512	3360	27152
+A109	85	text	i follow the fresh tracks by the broken press to hunt		plan,narrator,extract	28557	2416	26141
+A110		click	Rabbit C Awareness unclear			9897	5625	4272
+A111		click	Mark target			4828	205	4623
+A112		click	Arcane Wave			4832	107	4725
+A113		click	Flame Lance			7742	2456	5286
+A114	87	click	Send action			20007	205	19802
+A115		click	Assign 5 points			7968	3064	4904
+A116		click	Intelligence increase			7537	3033	4504
+A117		click	Intelligence increase			5337	202	5135
+A118		click	Intelligence increase			5290	201	5089
+A119		click	Willpower increase			4898	114	4784
+A120		click	Perception increase			4005	103	3902
+A121	89	click	Assign points			9612	2913	6699
+A122		click	Atlas			6344	2616	3728
+A123		click	Valedorn Crown The Two Floods			6427	2630	3797
+A124		click	Last Shires Danger elevated · Recommended Lv 1–3 (estimate)			7249	2213	5036
+A125		click	Crown’s Tail Danger elevated · Recommended Lv 1–7 (estimate)			6754	2684	4070
+A126		click	Plan journey · Crown’s Tail · 60 min			8035	3325	4710
+A127	91	click	Send action		narrator,extract	20424	204	20220
+A128	93	text	i ask by the bridge where i can cross into a neighbouring realm		plan,narrator,extract	57254	3123	54131
+A129	95	text	drop the knife. im a mage and i dont want anyone hurt		plan,narrator,extract	34522	3560	30962
+A130	97	text	walk away empty handed and i wont stop you		plan,narrator,extract	45720	6336	39384
+A131		click	Atlas			9431	5069	4362
+A132		click	Routes			4607	202	4405
+A133		click	More (25)			6328	2310	4018
+A134		click	Close book			7332	2712	4620
+A135	99	text	i tell him im crossing and take the bridge to the duskreach warden house		plan,narrator,extract	67568	208	67360
+A136	101	text	im alaric, an independent mage from alderwatch studying old wards. sister halven knows me. may i enter duskreach?		plan,narrator,extract,extract	75591	3498	72093
+A137		click	Atlas			7378	2911	4467
+A138		click	Avereth			7972	2930	5042
+A139		click	Duskreach Visit to unlock map			7451	2827	4624
+A140		click	Close book			8428	3474	4954
+A141	103	text	i follow the road into duskreach as far as the guidepost		plan,narrator,extract	32664	302	32362
+A142		click	Atlas			17466	12388	5078
+A143		click	Places			4876	104	4772
+A144		click	Close book			8208	2921	5287
+A145	105	text	i walk the three miles uphill to haw thwaite		plan,narrator,extract	37105	202	36903
+A146		click	Atlas			8176	3222	4954
+A147		click	Duskreach warden house			7467	2580	4887
+A148		click	Explore area			7631	2271	5360
+A149	107	click	Send action		narrator,extract	73001	204	72797
+A150	109	text	old wards, mostly. any ancient ruins near the river, rikke?		plan,narrator,extract	78304	5999	72305
+A151		click	Atlas			10056	4331	5725
+A152		click	Piergrass stone stumps			8047	2379	5668
+A153		click	Plan journey 15 Min.			8506	2433	6073
+A154	111	click	Send action		narrator,extract,extract	92886	204	92682
+A155		click	Continue to Piergrass stone stumps · reported only · remaining 0 Min. · arrive ≈ Day 2, 10:16 (morning)			11196	5283	5913
+A156	113	click	Send action		narrator,extract	40527	201	40326
+A157	115	text	i sense for live wards with my runebook near the dry stone		plan,narrator,extract	40363	3640	36723
+A158	117	text	i follow the flattened reeds along the firmest ground		plan,narrator,extract	44412	3520	40892
+A159		click	Stealth			8119	2785	5334
+A160	119	text	i hide in the reeds to see what uses the landing		plan,narrator,extract	43772	2650	41122
+A161		click	Atlas			8867	3022	5845
+A162		click	Look for tracks			9498	3333	6165
+A163	121	click	Send action		narrator,extract	27909	201	27708
+A164	123	text	i copy its gesture slowly with my hand in the gravel		plan,narrator,extract	38641	2805	35836
+A165	125	text	i follow the clicking downstream along the bank		plan,narrator,extract	44393	3329	41064
+A166	127	text	i step onto the gravel and follow it to the end of the furrow		plan,narrator,extract	45684	3254	42430
+A167	129	text	i inspect the rock shelf for a hidden way below the stones		plan,narrator,extract	47931	4315	43616
+A168	131	text	i take a short dive along the ramp with one hand on the grooves		plan,narrator,extract	64891	3341	61550
+A169	133	text	i push off the causeway and swim straight up for air		plan,narrator,extract	42571	7058	35513
+A170		click	Atlas			8803	3024	5779
+A171		click	Routes			5992	203	5789
+A172		click	Crown’s Tail 15 Min.			9139	2616	6523
+A173	135	click	Send action		narrator,extract	47211	201	47010
+A174	137	text	i found a drowned road. what was the first thing?		plan,narrator,extract	38230	2738	35492
+A175	139	text	im alaric, the mage from the robbery. i follow the pale mans trail downstream		plan,narrator,extract,extract	102182	3200	98982
+A176	141	text	alaric, independent mage from alderwatch. a crawler is tracking a pale man. did you see them?		plan,narrator,extract	70857	5132	65725
+A177	143	text	ill cover you from range if the crawler attacks		plan,narrator,extract	67807	3584	64223
+A178	145	text	no reward needed. i follow behind caddock onto the fen track		plan,narrator,extract,extract	105199	3287	101912
+A179	147	text	i ask the boys where the man in the grey velvet coat went		plan,narrator,extract,extract	100576	7427	93149
+A180		click	Atlas			13311	5492	7819
+A181		click	Locations · 1			9543	2423	7120
+A182		click	Close book			10604	3511	7093
+A183	149	text	i follow the drowned track past the willows after the pale man		plan,narrator,extract	79906	201	79705
+A184		click	Atlas			11052	4956	6096
+A185		click	Routes			6382	201	6181
+A186		click	More (36)			10748	2985	7763
+A187		click	Old mill up the Alder 60 Min.			9798	2629	7169
+A188	151	click	Send action		narrator,extract	57833	101	57732
+A189	153	text	can i make a rubbing of your gate stone for sister halven?		plan,narrator,extract	65985	5075	60910
+A190	155	text	its my own curiosity. i want her help comparing the script to a broken seal by the yew		plan,narrator,extract,extract	110291	3100	107191
+A191		click	Atlas			12923	5016	7907
+A192		click	Routes			7644	201	7443
+A193		click	More (38)			10883	4375	6508
+A194		click	Wardens' Precinct temple 60 Min.			11654	3122	8532
+A195	157	click	Send action		narrator,extract	57010	203	56807
+A196		click	Growth			10918	3061	7857
+A197		click	Study & practice			7981	105	7876
+A198	159	click	Practice			15594	4052	11542
+A199	161	text	may i show sister halven the mill rubbing now?		plan,narrator,extract	54775	2656	52119
+A200	163	text	please knock for me. tell her alaric has news of the drowned road		plan,narrator,extract,extract	81448	2862	78586
+A201	165	text	i felt nothing at either. the miller says water runs faster past the stone. could it be tied to the road under piergrass?		plan,narrator,extract	66690	5569	61121
+A202	167	text	a clicking creature led me down. twelve of them tend the drowned road. the warden saw a pale man leave it. his cold trail led right back there		plan,narrator,extract	60302	3634	56668
+A203	169	text	i point at the gravel landing. it clicked at me when i copied the mark it drew in the gravel		plan,narrator,extract	49842	8329	41513
+A204	171	text	just wet gravel. can you teach me to read such marks?		plan,narrator,extract	53252	3560	49692
+A205	173	text	i draw a single long stroke down then trace it three times as it did		plan,narrator,extract	63797	3261	60536
+A206	175	text	on the third. what should i do about it?		plan,narrator,extract	60712	3696	57016
+A207		click	Sister Halven warden-scribe			10993	2433	8560
+A208	177	text	yes, i study the ward hand with you tonight		plan	21964	2762	19202
+A209		click	Growth			13532	2760	10772
+A210		click	Study & practice			8859	201	8658
+A211		click	Request lessons			13877	3696	10181
+A212	179	text	i ask sister halven to teach me Ward-Hand		plan,narrator,extract	43652	6812	36840
+A213	181	text	i copy the four cuts on the slate under her guidance for an hour		plan,plan	25192	2939	22253
+A214		click	Growth			13264	2737	10527
+A215		click	Study & practice			10975	201	10774
+A216		click	Train			12554	2337	10217
+A217	183	click	Send action		narrator,extract	53387	2338	51049
+A218		click	Atlas			13308	3404	9904
+A219		click	Routes			8896	202	8694
+A220		click	More (18)			11838	2729	9109
+A221		click	Pip & Pint 15 Min.			11888	2656	9232
+A222	185	click	Send action		narrator,extract	46839	136	46703
+A223	187	text	i ask the orchard men about caves with old carvings away from the river		plan,narrator,extract	44638	3347	41291
+A224		click	Trade			11272	2447	8825
+A225		click	Add Room for the travelling party (24 hours)			12553	4197	8356
+A226	189	click	Buy · 7 Gold			17861	202	17659
+A227		click	Close book			11961	2734	9227
+A228		click	Rest			9825	201	9624
+A229		choose	Rest duration	3		11289	2830	8459
+A230	191	click	Start rest			13749	201	13548
+A231		click	Atlas			11328	2820	8508
+A232		click	Routes			8155	202	7953
+A233		click	More (17)			12412	4586	7826
+A234		click	The hollow past Kemble way 60 Min.			12794	3051	9743
+A235	193	click	Send action		narrator,extract	48288	202	48086
+A236	195	text	i try reading the mark using the four cuts halven taught me		plan,narrator,extract	49289	3312	45977
+A237	197	text	i follow the fresh prints into the split as far as the light reaches		plan,narrator,extract	65294	3015	62279
+A238	199	text	i head along the ridge in search of deer to hunt		plan,narrator,extract	50508	3121	47387
+A239		click	Inventory			15654	4136	11518
+A240		click	Nearby			10093	202	9891
+A241	201	click	Pick up			17327	2716	14611
+A242	203	text	i stalk the deer down to the stream from downwind		plan,narrator,extract	40762	2933	37829
+A243		click	Doe A Awareness unclear			11899	3030	8869
+A244		click	Mark target			8690	101	8589
+A245		click	Flame Lance			11197	203	10994
+A246	205	click	Send action			28921	201	28720
+A247		click	Dismiss			12612	3164	9448
+A248	207	text	i roast strips of venison for the road		plan,narrator,extract	44296	203	44093
+A249		click	Atlas			12755	3238	9517
+A250		click	Routes			9094	101	8993
+A251		click	Crownheart 60 Min.			15093	3328	11765
+A252	209	click	Send action		narrator,extract	42922	101	42821
+A253		click	Atlas			10763	2521	8242
+A254		click	Market District Bellmouth			10108	2513	7595
+A255		click	Game Store River Scale			9692	2413	7279
+A256		click	Plan journey 5 Min.			11539	3657	7882
+A257	211	click	Send action		narrator,extract	98292	203	98089
+A258		click	Trophy Buyer			12535	2502	10033
+A259		click	Trade			15231	2791	12440
+A260		click	Add F-Rank Rabbit Tail			24076	3373	20703
+A261		click	Add F-Rank Doe Hide			13337	204	13133
+A262	213	click	Sell · 6 Gold			20690	101	20589
+A263		click	Add · shed deer antler			12453	2616	9837
+A264	215	click	Request a bid		narrator,extract	38381	205	38176
+A265		click	Offer · Trophy Buyer			10965	3617	7348
+A266	217	click	Sell · 4 Gold		narrator,extract	48916	4832	44084
+A267		click	Atlas			13381	2832	10549
+A268		click	Harbor First Quay			10308	2567	7741
+A269		click	Plan journey 5 Min.			14161	4323	9838
+A270	219	click	Send action		narrator,extract	63155	201	62954
+A271	221	text	i ask the tallyman which barges carry travellers to other kingdoms		plan,narrator,extract	68977	3219	65758
+A272		click	Atlas			13441	3004	10437
+A273		click	Places			13896	4363	9533
+A274		click	Ferry office under the hoop Location · Known · unvisited			15160	7114	8046
+A275		click	Plan journey 15 Min.			12528	3517	9011
+A276	223	click	Send action		narrator,extract	43444	101	43343
+A277		click	Offer · Ferry Clerk			12397	2424	9973
+A278		click	Add · Grey Hen passage, deck space and a bunk to the Caelreth side, meals included			12350	2756	9594
+A279	225	click	Buy · 6 Gold		narrator,extract	64283	2285	61998
+A280		click	Atlas			12819	3740	9079
+A281		click	Routes			8595	201	8394
+A282		click	More (20)			12046	2756	9290
+A283		click	Crownheart Academy 15 Min.			14622	2379	12243
+A284	227	click	Send action		narrator,extract	42717	101	42616
+A285	229	text	anyone teaching water magic here for a few gold?		plan,narrator,extract	43668	3721	39947
+A286	231	text	i go through the arch looking for readman		plan,narrator,extract	65485	2828	62657
+A287	233	text	i knock twice. how much to learn to breathe underwater?		plan,narrator,extract	48803	3263	45540
+A288		click	Growth			18889	6169	12720
+A289		click	Study & practice			13252	201	13051
+A290		choose	1 hour 2 hours 4 hours Until evening – 18:00, 3 h 37 min	3		15147	3329	11818
+A291		click	Continue learning			13315	302	13013
+A292	235	click	Send action		narrator,extract	61474	2209	59265
+A293		click	Atlas			12642	2978	9664
+A294		click	Crownheart			13183	3749	9434
+A295		click	Residential District Raft Yard			12669	2232	10437
+A296		click	Inn Two Silts			13598	3144	10454
+A297		click	Plan journey 15 Min.			14990	2893	12097
+A298	237	click	Send action		narrator,extract	56096	201	55895
+A299		click	Trade			14712	3350	11362
+A300		click	Add Room for the travelling party (24 hours)			16660	2412	14248
+A301	239	click	Buy · 7 Gold		narrator,extract	51438	203	51235
+A302		click	Growth			16402	3307	13095
+A303		click	Study & practice			12543	308	12235
+A304	241	click	Practice			21637	2563	19074
+A305		click	Rest			14851	2361	12490
+A306		choose	Rest duration	3		15269	2759	12510
+A307	243	click	Start rest			19858	201	19657
+A308		click	Atlas			14318	3890	10428
+A309		click	Crownmeet			9275	101	9174
+A310		click	Silt Tongue			12782	2835	9947
+A311		click	Plan journey · Silt Tongue · 75 min			16459	3653	12806
+A312	245	click	Send action		narrator,extract	66174	100	66074
+A313	247	text	i look for shingle crawler tracks along the gravel to hunt		plan,narrator,extract	47681	2708	44973
+A314	249	text	i lure the predator out with a venison strip near the foam		plan,narrator,extract	56970	3229	53741
+A315		click	Grey-Green River Predator A Spotted Alaric			13638	3078	10560
+A316		click	Mark target			11487	101	11386
+A317		click	Flame Lance			11650	203	11447
+A318	251	click	Send action		forge,narrator,extract	48185	303	47882
+A319		click	Review growth			16361	2786	13575
+A320		click	Accept…			15614	2751	12863
+A321	253	click	Yes, select			22685	3032	19653
+A322		click	Atlas			14967	3784	11183
+A323		click	Wax Shade			11901	201	11700
+A324		click	Stealth			16177	2435	13742
+A325		click	Plan journey · Wax Shade · 80 min			18878	5243	13635
+A326	255	click	Send action		narrator,extract	124047	2342	121705
+A327	257	text	i clear the leaves where i heard the knock beneath my boot		plan,narrator,extract	44095	3690	40405
+A328	259	text	i step out from under the branches for a clear look up		plan,narrator,extract	81928	3229	78699
+A329	261	text	i follow the silver ringing north between the trees		plan,narrator,extract	73436	3117	70319
+A330		click	Atlas			14952	3107	11845
+A331		click	Explore area			12003	201	11802
+A332	263	click	Send action		narrator,extract	71472	101	71371
+A333		click	Atlas			13029	3327	9702
+A334		click	Shrine or arbour by the stream			13884	3253	10631
+A335		click	Plan journey 15 Min.			15166	2547	12619
+A336	265	ui*	I head for Shrine or arbour by the stream.		narrator,extract,interrupted			
+B1	267	text	who else has the wood walked down?		plan,narrator,extract	81546	27743	53803
+B2	269	text	behind me. how do i leave safely?		plan,narrator,extract	52311	3118	49193
+B3		click	Atlas			13784	3118	10666
+B4		click	Routes			11696	101	11595
+B5		click	More (75)			13484	2448	11036
+B6		click	River Scale 105 Min.			13525	3971	9554
+B7	271	click	Send action		narrator,extract	66126	383	65743
+B8		click	Pale-Banded Snake A Spotted Alaric Enemy HP 24/24			14013	2677	11336
+B9		click	Arcane Wave			11158	417	10741
+B10	273	click	Send action			27048	3251	23797
+B11		click	Assign 5 points			13616	3234	10382
+B12		click	Agility increase			11716	101	11615
+B13		click	Agility increase			14275	204	14071
+B14		click	Agility increase			14033	203	13830
+B15		click	Intelligence increase			13172	204	12968
+B16		click	Intelligence increase			12152	101	12051
+B17	275	click	Assign points			19994	4097	15897
+B18		click	Continue to River Scale · remaining 57 Min. · arrive ≈ Day 4, 12:16 (midday)			11905	2589	9316
+B19	277	click	Send action		narrator,extract	65488	395	65093
+B20		click	Trade			14942	2816	12126
+B21		click	All F-Rank Grey-green River Predator Scale			14499	4019	10480
+B22		click	All F-Rank Grey-green River Predator Tooth			11015	102	10913
+B23		click	Add F-Rank Pale-banded Snake Skin			11374	201	11173
+B24		click	All F-Rank Pale-banded Snake Fang			10440	201	10239
+B25	279	click	Sell · 18 Gold			22577	3168	19409
+B26		click	Close book			19496	3732	15764
+B27		click	Atlas			14073	203	13870
+B28		click	Routes			10804	103	10701
+B29		click	More (21)			13562	2710	10852
+B30		click	Crownheart Library 15 Min.			13282	3458	9824
+B31	281	click	Send action		narrator,extract	38757	101	38656
+B32	283	text	may i read about ancient ruins on the caelreth side of the border?		plan,narrator,extract	60094	3095	56999
+B33	285	text	i read wardstones and watch-hills for directions to nearby ruins		plan,narrator,extract	80965	2724	78241
+B34		click	Growth			16455	3364	13091
+B35		click	Study & practice			13331	203	13128
+B36		choose	1 hour 2 hours 4 hours Until evening – 18:00, 5 h 26 min	3		13676	3809	9867
+B37		click	Continue learning			9527	202	9325
+B38	287	click	Send action		narrator,extract	44870	203	44667
+B39	289	text	i leave the survey with the clerk for the next reader		plan,narrator,extract	57380	3120	54260
+B40		click	Atlas			16468	3393	13075
+B41		click	Routes			11076	304	10772
+B42		click	More (24)			13385	2432	10953
+B43		click	Two Silts 15 Min.			15423	2924	12499
+B44	291	click	Send action		narrator,extract	57194	203	56991
+B45		click	Trade			21865	3874	17991
+B46		click	Add Room for the travelling party (24 hours)			20338	4291	16047
+B47	293	click	Buy · 7 Gold			22899	304	22595
+B48		click	Close book			13566	3442	10124
+B49		click	Growth			12501	104	12397
+B50		click	Study & practice			11210	206	11004
+B51		stop				76472	62264	14208

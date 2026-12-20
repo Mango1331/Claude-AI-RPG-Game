@@ -1,0 +1,55 @@
+id	name	kind	M	S	at	last	status
+mon.cmill_brown_thing		creature	8	A13	loc.ashbridge.old_mill_ruin	27	dead
+mon.moncmill_tunnel_eyes		creature	10	A17	loc.ashbridge.old_mill_ruin	27	dead
+npc.mill_carpenter		npc	28	A39	loc.ashbridge.mill_yard_of_the_old_mill	39	alive
+npc.tollroad_woman		npc	32	A43	loc.ashbridge.mill_yard_of_the_old_mill	99	alive
+npc.jagger	Jagger	npc	32	A43	loc.ashbridge.mill_yard_of_the_old_mill	39	alive
+npc.tollroad_scribe		npc	32	A43	loc.ashbridge.mill_yard_of_the_old_mill	39	alive
+npc.tollroad_guide		npc	32	A43	loc.ashbridge.mill_yard_of_the_old_mill	39	alive
+mon.pack_mule		creature	32	A43	loc.ashbridge.mill_yard_of_the_old_mill	39	alive
+npc.storekeeper		npc	40	A56	loc.town.stadt_bild.public.goods	41	alive
+npc.baldwin	Baldwin	npc	44	B6	loc.town.stadt_bild.at8.the-dry-scale	51	alive
+npc.dry_scale_woman		npc	44	B6	loc.town.stadt_bild.at8.the-dry-scale	51	alive
+npc.shop_85d8bd68_smith		npc	44	B6	loc.town.stadt_bild.at8.the-dry-scale	51	alive
+npc.blue_bottle_herbalist		npc	52	B22	loc.town.stadt_bild.at7.blue-bottle	57	alive
+mon.crehawk_pair_hare_moor_1		creature	60	B35	loc.ashbridge.hare_moor	61	alive
+mon.crehawk_pair_hare_moor_2		creature	60	B35	loc.ashbridge.hare_moor	61	alive
+npc.signal_carter		npc	64	B46	loc.ashbridge.the_adit_in_the_right_hand_trench	67	alive
+npc.personlost_boy		npc	86	B64	loc.ashbridge.the_undercroft_delve	89	dead
+npc.mill_wall_man		npc	100	B81	loc.ashbridge.the_new_mill	131	alive
+mon.mill_cart_horse		creature	100	B81	loc.ashbridge.the_new_mill	115	alive
+mon.mill_rat		creature	100	B81	loc.ashbridge.the_new_mill	101	alive
+npc.old_burwell	Old Burwell	npc	104	B85	loc.ashbridge.the_new_mill	115	dead
+npc.the_miller		npc	106	B86	loc.ashbridge.the_new_mill	131	alive
+npc.tom	Tom	npc	110	B90	loc.ashbridge.the_new_mill	115	dead
+npc.tollkeeper		npc	134	B120	loc.the_waymeet_stone	139	alive
+npc.tollkeeper_boy		npc	138	B122	loc.the_waymeet_stone	139	alive
+npc.saltwick_old_salter		npc	142	B126	loc.the_salters_path	145	alive
+npc.trackfinder1		npc	150	B134	loc.the_salters_path.the_drying_shed	151	alive
+npc.trackfinder2		npc	150	B134	loc.the_salters_path.the_drying_shed	151	alive
+npc.bram	Bram	npc	154	B136	loc.the_salters_path	155	alive
+npc.grey_stubbled_hauler		npc	154	B136	loc.the_salters_path	155	alive
+mon.crmussel_eaters_1		creature	160	B139	loc.the_salters_path	161	alive
+mon.crmussel_eaters_2		creature	160	B139	loc.the_salters_path	161	alive
+npc.grey_figure		npc	170	B148	loc.the_salters_path.the_smoking_bend	199	alive
+npc.salter_woman		npc	174	B152	loc.the_salters_path.the_smoking_bend	247	alive
+npc.hurt_salter_man		npc	178	B154	loc.the_salters_path.the_smoking_bend	179	alive
+npc.dyer_brothers_1		npc	198	B168	loc.the_salters_path	203	alive
+npc.dyer_brothers_2		npc	198	B168	loc.the_salters_path	203	alive
+npc.other_salters_1		npc	198	B168	loc.the_salters_path	203	alive
+npc.other_salters_2		npc	198	B168	loc.the_salters_path	203	alive
+npc.norris	Norris	npc	200	B170	loc.the_salters_path.the_old_workings	247	alive
+npc.fowler_woman		npc	206	B173	loc.the_salters_path.the_dip	247	alive
+npc.colley	Colley	npc	220	B182	loc.the_salters_path.the_old_workings	247	alive
+mon.grey_white_foam		creature	248	B205	loc.horn_cape.crofters_run	259	dead
+mon.horn_gull_1		creature	248	B205	loc.horn_cape.crofters_run	259	alive
+mon.horn_gull_2		creature	248	B205	loc.horn_cape.crofters_run	259	alive
+mon.lamb		creature	248	B205	loc.horn_cape.crofters_run	259	alive
+mon.ewe		creature	248	B205	loc.horn_cape.crofters_run	259	alive
+npc.sketch_woman		npc	262	B228	loc.the_fort_road.sheepfold_below_the_drovers_cross	267	alive
+npc.crushed_foot_man		npc	262	B228	loc.the_fort_road.sheepfold_below_the_drovers_cross	267	alive
+npc.robber_talker		npc	272	B244	loc.the_queens_road	278	alive
+npc.robber_axeman		npc	272	B244	loc.the_queens_road	278	alive
+npc.drover		npc	272	B244	loc.the_queens_road	278	alive
+npc.boy		npc	272	B244	loc.the_queens_road	278	alive
+mon.creox		creature	272	B244	loc.the_queens_road	278	alive

@@ -1,0 +1,55 @@
+id	name	kind	M	S	at	last	status
+mon.lantern_mouse_1		creature	8	A11	loc.glassmere.verge	13	dead
+mon.creaturedonkey_harrow		creature	14	A25	loc.the_fields_outside_glassmere	17	alive
+mon.cr_drake_mallard		creature	24	A39	loc.the_reed_bed_lagoon	39	dead
+mon.crlagoon_ducks		creature	34	A56	loc.the_reed_bed_lagoon	39	alive
+npc.pstorekeeper		npc	42	A70	loc.town.glassmere.public.goods	103	alive
+mon.cterrier		creature	42	A70	loc.town.glassmere.public.goods	51	alive
+npc.smithshoreforge		npc	50	A82	loc.town.glassmere.public.goods	65	alive
+npc.psketcher		npc	52	A86	loc.glassmere.the_forge_by_the_shore	55	alive
+npc.merrin	Merrin	npc	56	A90	loc.glassmere.the_physicker_on_cordwain_row	65	alive
+npc.dole	Dole	npc	56	A90	loc.glassmere.the_physicker_on_cordwain_row	65	alive
+npc.physickerglassmere		npc	58	A91	loc.glassmere.the_physicker_on_cordwain_row	281	alive
+mon.gullsshingle1_1		creature	68	A105	loc.glassmere.the_net_sheds	73	alive
+mon.gullsshingle1_2		creature	68	A105	loc.glassmere.the_net_sheds	73	alive
+mon.gullsshingle1_3		creature	68	A105	loc.glassmere.the_net_sheds	73	alive
+mon.gullcrown		creature	70	A108	loc.glassmere.the_net_sheds	73	alive
+npc.perpunt_rower		npc	72	A109	loc.glassmere.the_net_sheds	75	alive
+npc.boar_carrier_bearded		npc	76	A113	loc.the_reed_bed_lagoon.old_reed_cutters_platform	83	alive
+npc.boar_carrier_young		npc	76	A113	loc.the_reed_bed_lagoon.old_reed_cutters_platform	83	alive
+npc.salthouse_yardman		npc	84	A120	loc.glassmere.the_yard_behind_the_salt_house	91	alive
+npc.rigold		npc	104	A146	loc.glassmere.the_riggers_shed_by_the_north_quay	111	alive
+npc.colley	Colley	npc	112	A155	loc.glassmere.colleys_chandler	159	alive
+mon.kite		creature	122	A165	loc.glassmere.old_workings	149	alive
+mon.monlanternmice_1		creature	136	A172	loc.glassmere.old_workings	141	alive
+mon.monlanternmice_2		creature	136	A172	loc.glassmere.old_workings	141	alive
+mon.monlanternmice_3		creature	136	A172	loc.glassmere.old_workings	141	alive
+npc.pbroad_man		npc	146	A180	loc.glassmere.old_workings	305	alive
+npc.pglove_woman		npc	146	A180	loc.glassmere.old_workings	153	alive
+npc.byre_woman		npc	160	A193	loc.glassmere.the_byre_at_the_ford	163	alive
+mon.cattle_1		creature	160	A193	loc.glassmere.the_byre_at_the_ford	163	alive
+mon.cattle_2		creature	160	A193	loc.glassmere.the_byre_at_the_ford	163	alive
+mon.crquarry_dog		creature	164	A197	loc.the_lantern_edge	167	alive
+mon.crhedge_lantern_mouse		creature	164	A197	loc.the_lantern_edge	167	alive
+mon.creaturepale_borer		creature	172	A203	loc.the_old_oaks	183	dead
+mon.crefarm_dog		creature	186	A214	loc.the_hedge_fields_below_the_oaks.the_farmstead_in_the_fold_of_the_fields	191	alive
+npc.pfarmwoman		npc	188	A215	loc.the_hedge_fields_below_the_oaks.the_farmstead_in_the_fold_of_the_fields	191	alive
+mon.monquarry_watch_dogs_1		creature	192	A219	loc.glassmere.strouds_quarry	195	alive
+mon.monquarry_watch_dogs_2		creature	192	A219	loc.glassmere.strouds_quarry	195	alive
+npc.quarry_lean_man		npc	192	A219	loc.glassmere.strouds_quarry	195	alive
+npc.yard_office_broad_man		npc	196	A224	loc.glassmere.the_yard_office	305	alive
+npc.simeon	Simeon	npc	200	A226	loc.glassmere.the_yard_office	201	alive
+mon.bracken		creature	200	A226	loc.glassmere.the_yard_office	207	alive
+mon.bracken_2		creature	210	A238	loc.the_old_oaks	227	alive
+npc.personold_walker		npc	218	A242	loc.the_old_oaks	227	alive
+npc.persondead_oak_camper		npc	220	A243	loc.the_old_oaks	223	alive
+mon.creheron		creature	230	A248	loc.the_hummock_ground_in_the_alders.the_turf_wall	231	alive
+mon.rabbit		creature	232	B1	loc.the_hummock_ground_in_the_alders.the_worked_hill	243	alive
+npc.trapped_man		npc	242	B6	loc.the_hummock_ground_in_the_alders.the_worked_hill	281	alive
+npc.maul_man		npc	246	B8	loc.the_hummock_ground_in_the_alders.the_worked_hill	267	dead
+npc.knife_man		npc	246	B8	loc.the_hummock_ground_in_the_alders.the_worked_hill	267	dead
+npc.surveyor_toll		npc	276	B52	loc.glassmere.the_physicker_on_cordwain_row	281	alive
+npc.turf_man		npc	286	B62	loc.the_hummock_ground_in_the_alders	289	alive
+mon.creturf_lurcher_old		creature	286	B62	loc.the_hummock_ground_in_the_alders	289	alive
+mon.creturf_lurcher_young		creature	286	B62	loc.the_hummock_ground_in_the_alders	289	alive
+mon.bracken_the_dog		creature	296	B70	loc.glassmere.the_waymark	305	alive

@@ -1,0 +1,172 @@
+== WELT-24 | teilweise | beschlossen | Nutzer (Forschung G, 30.11.2026)
+  T: Weltanker: verborgene Fundstätten, Besonderheiten und Legenden als Weltbestand
+   BESI: .281 (Etappe 12 87016676, G-M0/G-K4): ein Ankerkern (anchors.js, gefalteter Bestand s.anchors) für D und G mit Etablierung, Bindung, Fund-Schnittstelle, Sichtbarkeit je Publikum, Ownership und Validierung; Typbezeichnung der Ortsanker site; Anker überstehen den generischen Dungeonreset, echter Verlust bleibt; gemeinsame gemischte Auswahl rng.js mixed* mit Gleichverteilungstest. Genutzt von D1a (Orts- und Objektanker).
+   REST: Weltanker unabhängig von Gildenaufträgen (G-M1 Fundstätten, außergewöhnliche Individuen, Meister, Händler, Legenden): stabile, nicht beliebig neu erzeugbare Weltidentitäten mit Inhalt aus geschlossenem Gebietsrang-Katalog (Ausrüstung, Material, Trank, Wissen, Lehrquelle, später echter Dungeon); Hinweise durch Gerüchte, Karten, Spuren und NPCs; sichtbare Funde direkt, verborgene mit belegter Erkundung/Suche; einmalig. Langfristig wenige feste Legendenanker.
+   BEDI: Ankerkern seit .281; G-M1 bis G-M6 nach natürlicher Bewährung von D1a und ausgeschriebenen Inhalten (Auftrag .281 §2).
+   LEIT: Kein zweiter PULSE-Wurf, kein Fund ohne tatsächlichen Weltvorgang, keine unnötigen Suchwürfe für offen zugängliche Beute, keine neue Chance allein durch Ortsumbenennung/Erfindung, keine Spoiler, keine Pflichtfolge, keine PC-Skalierung; Revision entfernt Fund, Bindung, Wissen und Tat.
+   BEOB: G01: 17 persönliche Läufe ohne Fundstätte, ohne im Spiel entdeckten Dungeon, nur F-Funde. G02: weltverankerte Besonderheiten Farmhebel 0,13–0,17 gegenüber 4,5–5,1 bei Fensterspielarten mit Wert. Forschung I: Katalog von Fundstätten- und Schauplatztypen mit Abgrenzung echter Dungeon/Fundstätte/gewöhnlicher Ort/Habitat; Legenden L0–L6 mit Überresten als Weltanker. Fachplan I: gewöhnliche organische Orte und Funde bleiben möglich; besondere Fundstätten und einzigartige Belohnungen über D/G-Anker. D
+  CODE: ["src/v4/known.js (.277) 12, 29\u201343, 68\u201390", "src/v4/features.js:254 searchFinds", "src/v4/living.js:166 establishEvents"]
+== MON-07 | nicht umgesetzt | beschlossen | Nutzer (Forschung G, 30.11.2026)
+  T: Außergewöhnliche Individuen in Populationen (Populationsbesonderheit, Rang-Irrläufer)
+   REST: Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmögl
+   BEDI: Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit.
+   LEIT: Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.
+   BEOB: G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7). Forschung J: Populationsbesonderheiten als Träger von Signaturen und Wahrnehmungsprofil Fortschreibung 14.12.2026: Teilschritt (kein Elite-Profil, kein Merkmal): natürlich stärkere Einzeltiere im Populationsfenster, gezielte Suche nach Stärkerem (ENT-460); Gruppenjagd und Wiederfinden Geflohener (ENT-458) im Experimentstand .28
+  CODE: ["src/v4/population.js:13\u201358", "content/monsters.json elite, elite_boss_text"]
+== PROG-08 | teilweise | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Tatenbuch: bedeutsame Taten als Entwicklungsbeleg
+   BESI: Karriere-Statistik und kontextgebundene Feats (#feats, Patch 9D)
+   REST: bedeutsame Taten als Entwicklungsbeleg (solo, Erstbezwingung, Stufenabstand); Tatenbuchstufen für Siege über Höherstufige Phase 2: echte bedeutsame Abenteuerleistungen mit stabilen Tatschlüsseln einmal aufzeichnen; nicht jeden Botengang als außergewöhnliche Tat. Keine automatische neue Wirkung auf classQuality(). E-K1 besondere neue Taten zunächst ohne Klassenwirkung. E-K3 später belegte außergewöhnliche individuelle Gruppenleistung (Schutz/Kontrolle/Rettung/Taktik) als mögliche eigene Nachweisa
+   BEDI: Aufzeichnung nach D N9/Phase 2, kein classQuality()-Seiteneffekt; konkrete Klassenwirkung und Gruppennachweise erst nach natürlicher E-Erfahrung gesondert entscheiden.
+   LEIT: Keine ungeplante Rare-/Legendary-Freigabe durch neue feats; vorhandene Klassenregeln unverändert. Abenteuer-XP und Tatenbuch deduplizieren, Kampf-XP unverändert.
+   BEOB: Forschung G: Tatenkandidaten: Erstlokalisierung eines Weltankers, freiwillige Erschwernis ohne Bonus, Meisterprüfung (G-13/G-27). Forschung J: Modelle T-0–T-F für O-B1; T-B (Zugangsbeleg) und T-C (Lehrbedingung) als spätere Option, keine Punkte B4/B5/R6: Taten und echte Erst-/Räumungsleistung aus dauerhaften konkreten Belegen und stabiler Etageninstanz, keine doppelte Tat/Quest-XP und keine automatische Klassenwirkung. B9: bestehende career.style-Trainingsbelege aus growth.session.parts korrekt 
+  CODE: ["src/v4/feats.js"]
+== PROG-16 | nicht umgesetzt | beschlossen | Nutzer (Forschung G, 30.11.2026)
+  T: Meister und besondere Lehrquellen als Weltanker
+   REST: Wenige feste Lehrpersonen mit besonderer Technik (E-Rang oder seltene Disziplin) an festen Orten, mit eigener im Spiel ausgesprochener Bedingung; die Engine prüft nur Belegbares (Tat, P-Stufe, bezeugte Handlung, Lehrzusage) über bestehende Lehrerprüfung. Dazu Lehrstätten (Akademie, Tempel) und Lehrquellen als Fund eines Weltankers. Bedingungen individuell und optional; nicht jeder Meister verlangt Prüfung oder Auftrag.
+   BEDI: Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Tatenbuch (Fachplan D §12) und WELT-24.
+   LEIT: NPC-Autonomie (darf ablehnen), keine Skriptquest, keine Lehrerpunkte/Ruf (ENT-09/ENT-20), Lernregeln (LP, Zeit, Affinität, E-Technik nur mit E-Lehrer) unverändert.
+   BEOB: G §6/Lehrer: WP3-B legitimer Quellenwechsel, echte Technik/Rang/Lehrzusage und Arbeit, Aufgabe ohne automatischen Skill; Lernpaket vor Ausbau. .281 (Etappe 7): Lernpaket (WP3-B) als Voraussetzung umgesetzt; Meister nicht gebaut.
+  CODE: ["src/v4/growth.js:119 teacherTags, :135 trainingOfferWhy, :180 teacherNow"]
+== QUEST-10 | nicht umgesetzt | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Board mit Weltbezug: kausale Folgeaufträge, regionale Identität
+   REST: ID-gebundene kurze lokale Anliegen aus belegtem Wissen der zuständigen Gilde (auch glaubwürdig weitergegebene öffentliche Gerüchte) als optionale Eingabe für höchstens einen Folgeauftrag je Board; regionale Identität weiterentwickeln. Weiterhin bestehende Lage nach Aufgabe neu ausschreibbar, ohne Doppelvergütung.
+   BEDI: Phase 2 nach Zielbausteinen und geeignetem B-Wissenspfad.
+   LEIT: Keine allwissende Gilde, kein privater Thread ohne Informationsquelle, keine Pflichtquote, kein Reroll bestehender Tagesboards oder rückwirkende Zieländerung. Bei variabler Einführungsquote kein zusätzlicher Pflichtplatz.
+== QUEST-12 | nicht umgesetzt | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Persönliche Vorhaben: ausdrücklich gesetzte Ziele ohne Privatquest
+   REST: Optional ein selbst gewähltes Ziel auf vorhandenen IDs/Mechanik, als Orientierung und ggf. Tatenbuch; Erkenntnis oder erreichte Lage ist Abschluss ohne Gildenabgabe.
+   BEDI: Später in Phase 3, nach Bewährung der Zielbausteine.
+   LEIT: Keine automatische Anlage aus beiläufiger Absicht, NPC-Bitte oder Extractor; kein Geld, keine automatischen XP, kein Rangcredit, kein formaler Privatvertrag oder Arbeitsnachweis.
+   BEOB: Forschung G: Vorhaben auf Weltankern, Meistern und Legenden (G-28); angebotene Startvorhaben nicht beschlossen (G9-B).
+== KAMPF-04 | nicht umgesetzt | vorgeschlagen | Reviewer (Monsteranalyse 28.10.)
+  T: Signaturbaukasten: Status, Resistenz/Schwäche, angekündigte Angriffe, Flug, Rudeltaktik, Bossphasen
+   REST: zuerst ein konterbarer Signaturtyp; zuerst ein Signaturtyp mit Gegenmöglichkeit
+   BEDI: historisches Gate „nach Main/Minor und F→E“ ist seit .208/.263 erfüllt
+   LEIT: nur mit Enginewirkung
+   BEOB: M5/M6 mit je zwei Gefolgsleuten auch bei Guardian erschweren E-Solospiel erheblich; abgeschwächte artgerechte Variante mit optional einem Bossgefolgsmann noch zu prüfen. Keine Freigabe neuer Signatur-/Bossphasenmechanik durch E-R1/D1. Forschung G: Bosssignatur (G-15) und außergewöhnliche Individuen (MON-07) als Anwendungsfälle. Forschung J (J04): Ankündigung nur auf ENGAGED ist durch die freie Nebenaktion wertlos; Weitschlag ohne D-Antwort ist Strafe; erste Signatur besser Ansturm oder Rudeltakt
+  EINW: GPT (Gegenreview Monsteranalyse, 28.10.): zuerst nur ein Signaturtyp mit Enginewirkung und taktischer Gegenmöglichkeit; ein Körperteil als Beute erzwingt keinen Kampfeffekt
+  CODE: ["src/combat.js:413 (Resistenz nur \u00fcber Passive)"]
+== KAMPF-18 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Verbündetenziel für bestehende Schutz-, Heil- und Stärkungswirkungen
+   REST: temp_def, barrier, heal, restore, next_attack_buff auf Verbündete (B-01); größter Hebel im Katalog (J03).
+   BEDI: Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.
+== KAMPF-19 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Abfangen und Linie halten als Schutzrolle
+   REST: Dazwischentreten (Reaktion mit Umleitung, B-04/B-05), Linie halten (B-21) auf der Partylinie; messbare Schutzbeiträge für E-K3.
+   BEDI: Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.
+   BEOB: S3-A (ENT-371) stellt Abfangen/Linie halten im aktuellen Korrekturpaket zurück; die spätere Schutzrollenplanung bleibt erhalten.
+== KAMPF-20 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Zustände und Kontrolle mit Wirkungsschwelle nach Rang
+   REST: geschlossene Zustandsliste (B-02), erzwungene Bewegung (B-03), Schwelle je Wirkung (B-19), keine globale Resistenz.
+   BEDI: Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.
+== HANDEL-08 | nicht umgesetzt | beschlossen | Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)
+  T: Handwerk/Crafting aus Trophäen und Materialien
+   REST: Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe ohne Grindvorgabe. In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung und Verzauberung ermöglichen. Rezepte, Stufen und Formeln offen.
+   BEDI: Eigene Fachplanung G/E nach tatsächlicher Kaufkraft; keine verpflichtende Geldsenke.
+   BEOB: Forschung G: freiwillige Anfertigung bei Handwerkern bestätigt (G6-B); G05: Material je Räumung 8–55 cp, zwei bis drei Räumungen je Stück lediglich Simulationshypothese, keine Grindvorgabe; Trophäen-Unikate über PROG-15. G §5: vor Crafting/Anfertigung gemeinsame Ausrüstungsprofil- und Bestandspfade E1 prüfen; Herkunft und echte Materialmengen erhalten.
+== WELT-21 | nicht umgesetzt | beschlossen | Nutzer (Forschung B, 30.11.2026)
+  T: Markttage, Feste und Händlerzüge als begrenzter Siedlungskalender
+   REST: Wenige konsistent abgeleitete besondere lokale Tage aus Seed, Siedlung und Spieltag.
+   BEDI: Später mit Forschung G/Stadtgrundgerüst; nicht erster PULSE-Patch.
+   LEIT: Keine Hintergrundsimulation, keine automatisch gebuchten konkreten NPCs, Waren, Preise oder Aufträge; tatsächliche Ereignisse erzählen und buchen.
+   BEOB: Forschung G: G03: reisende Händler als reine Fahrplanfunktion (deterministisch, ohne Zustand) möglich; Fest in einer Tagessitzung 2–7 % sichtbar, Händler-Wiedersehen nach 10–30 Spieltagen; Siedlungseigenart (WELT-25) zuerst empfohlen. Fachplan I §4.5: Wochentage Hearthday bis Restday als reine Funktion des Spieltags; keine automatische Händler-Schließung. Lorebook-Endkandidat v0.15 (d847e975, nicht installiert): Wochentage und Feste nur als Erzählerwissen (CALENDAR, CUSTOM); Day 1 ist ein Hearth
+== WELT-22 | nicht umgesetzt | beschlossen | Nutzer (Forschung B, 30.11.2026)
+  T: Abgeleitete Entwicklungsstände offener Angelegenheiten
+   REST: Nach Gerüchten schrittweise situationsgebundene Entwicklungsanlässe aus vorhandenem Thread und verstrichener Spielzeit ableiten.
+   BEDI: Nach WELT-05 und natürlichem Bedarfsbeleg.
+   LEIT: Alter allein ist kein Ausgang, keine Verschlimmerung und keine neue Tatsache. Keine Tick-Prozesse oder neue Zustandsbank; tatsächliche Folgen erst durch plausiblen erzählten und gebuchten Vorgang; keine Pflichtquest.
+   BEOB: C: erst später optionaler Entwicklungsanlass für tatsächliche Wiederkehr; Alter allein erzeugt keine neue Tatsache.
+== NPC-06 | nicht umgesetzt | beschlossen | Nutzer (Forschung C, 30.11.2026)
+  T: NPC-Eigeninitiative mit kleinen gebuchten Folgen (E5)
+   REST: Über NPC-16 umsetzen: ausgesprochene Absichten, Treffpunkte und ein optionaler geteilter Hinweisplatz; glaubwürdige Entwicklungen bei Wiederkehr nach WELT-22, nur tatsächliche neue Weltvorgänge buchen.
+   BEDI: C Stufe 2 zusammen mit B2; keine automatische Offscreen-Simulation.
+   LEIT: keine Tick-Agenten je NPC (ENT-08)
+   BEOB: Forschung C: `agenda` im Korpus 2-mal; Initiative über ausgesprochene Absichten und einen Hinweisplatz statt Simulation (NPC-16).
+== QUEST-09 | teilweise | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Höhere Aufträge: Pflicht-/optionale/alternative Meilensteine, alternative Lösungswege
+   BESI: Vertreiben zählt (drive_off); Proven-Aufträge (.263); .281 (D1a, Etappe 12): Vertrag v2 mit REACH/RECOVER und Adaptern DEFEAT/CLEAR, Einrasten in Eventreihenfolge seit Annahme und nie hinter einem Halt, Statusübergänge im Reducer (Abschluss nur aus aktiv), optionale Teilstufe T1, R-A ohne Zuschlag je Baustein
+   REST: FIND (Phase 1, D1b); BRING/HANDOVER/DEFEAT_ONE Phase 2; GUARD/LEARN und spezifische gewaltfreie Ergebnisse Phase 3; alternative Vollbedingungen; begrenzte Gegenstandsbelohnungen (QUEST-13/QUEST-01).
+   BEDI: Staffelung QUEST-01; Teilvergütung und XP mit E; keine Umsetzung beauftragt.
+   LEIT: Keine starre Plotkette, keine Privatquest-Formalisierung, kein Questskriptinterpreter, keine zweite Zustandsbank oder Erzählbehauptung als Erfolg. Ziel, Anker und Frist nach Veröffentlichung unveränderlich; alle Ereignisse revisionssicher. Ergebnis muss dem Auftragstext entsprechen. Questtyp, volle Belohnung und eventuelle Teilstufe bei Veröffentlichung festlegen; kein dynamischer Bonus durch spätere Schwierigkeiten, kein Doppel-Abenteuer-XP.
+   BEOB: D1a: CLEAR-Beleg auf tatsächliche Etageninstanz und Eventposition beziehen, dauerhafte Gutschrift, Statusübergänge/Idempotenz, R1 und R5. D2: zyklusübergreifende Jagdkonflikte (stabile Zielbindung statt wechselnder slot.ref) fachlich präzisieren; Überlappungsregeln nicht ändern. DQ1: normale Verträge nicht wegen fremder Räumung unerfüllbar. D1a/D2: tatsächliche Identität und Menge bei TAKE/USE/HANDOVER, zugängliche Leiche, Anker-/Questbindung und Eigentum bei Handel/Verbrauch schützen; B15 und B
+== KAMPF-12 | teilweise | vorgeschlagen | Fachplan .192
+  T: Kampfbewegung: Angriff mit Annäherung, Teilbewegung außerhalb des Kampfes, Konter/Lauer, volle Ambush-Phase
+   BESI: Bandschritt als Nebenaktion (.208). P03 (.290) – Bewegungsziel, bewusste Zielfreiheit, Richtung und Angriff getrennt. Relative Rückzugsgrenze, ENT-421 und einzelne Ambush-Eröffnung.
+   REST: Entscheidungskarte „reicht nicht“ (A), Teilbewegung (B), Konter/Lauer (C), Ambush-Kombination; Varianten A/B ohne Umsetzungsnachweis; Konter/Lauer in keinem Build
+   BEDI: HUD-/Freitextblockaden im Spiel
+   LEIT: keine stille Teilbuchung der Bewegung
+   BEOB: Forschung J: Lauern, Riposte und Parade als vorbereitete Reaktion (B-04) mit Hauptaktion als Preis Fable W11/F17: spätere gemeinsame Geometrie erst nach Bewegungsentscheidung; keine neue Begrenzung für Solokampf. .280 (502b4c76): F17 behoben; die Vorschau nennt Gegner, die vorher handeln können. Fortschreibung 13.12.2026: P01/P02/P04 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, ni
+== PROG-17 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Rang von Hindernissen, Fundstätten und Proben statt fester Schwierigkeit
+   REST: Merkmale und Proben tragen einen Rang; Schwierigkeit relativ zum Rang. J01: feste very_hard-Proben gelingen ab D zu 84–88 %, bei S zu 93–95 %.
+   BEDI: Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.
+   LEIT: Rang gehört dem Weltobjekt, nie dem PC (ENT-05); keine Werte ohne Kalibrierung
+== QUEST-19 | nicht umgesetzt | gewünscht | Nutzer (Diskussion 15.12.2026, Richtung „Abenteuer statt Besichtigung“
+  T: Kreative Questwelt: 150 Auftrags- und Abenteuerideen und 132 F/E-Aufträge (Sammeleintrag)
+   REST: Mehrstufige Abenteuer, vorgefertigte besondere Questgeschichten, regionale Geschichten und die Behandlung bereits angenommener Räumungsverträge über einen fremden Clear oder Reset hinaus (Diskussion §2.2) sind offen. Das lokale Brett mit zehn Familien (ENT-494) deckt die Grundrichtung ab.
+   BEDI: Auswahl einzelner Ideen erst in einem gesonderten Questauftrag.
+   LEIT: Keine Pflichtquests; RECOVER nicht ungefragt reaktivieren; mechanische Autorität, Quittungen und Doppelzahlungsschutz bleiben.
+== PROG-11 | nicht umgesetzt | beschlossen | Nutzer (Forschung E, 30.11.2026)
+  T: Dungeonetagen für die obere Bandhälfte (F L10–14, E L25–29)
+   REST: Zusätzliche statisch etablierte anspruchsvollere F-/E-Etagen oder Dungeons; M1 als Grundrichtung, optional artgerechtes einzelnes Bossgefolge, kein starres Fünf-Kämpfe-Profil. Bestehende Etagen behalten ihre Profile.
+   BEDI: Nach .277/K4-Abnahme und gezielter F-/E-/Rogue-Beobachtung; konkretes Etagenprofil separat kalibrieren; mit D/G und F-Kosten abstimmen.
+   LEIT: Keine PC-/Gruppenskalierung, globale role_spans-Anhebung, pauschaler Bossbuff, PULSE-Eingriff oder neuer Levelzugangsriegel. Entwicklung, XP, Beute, Verbrauchsmittel und Aufwand mitprüfen; keine kompensatorische XP-Kürzung.
+   BEOB: Rollenfenster reichen bis ca. 60 % des Rangbands. Empfohlene obere Etage mit genau einem optionalen Gefolgsmann nicht direkt getestet. Forschung I: ausgearbeitete Vorschläge neuer oberer F-Dungeons nach E2-Checkliste (Hauptbericht §8.4), Spannen nur als V2-Ausgangswerte. Fachplan I §8/P1b: Zyklusalternation ist ein E2-Kalibrierfaktor. Gemischte Lesart für neue Dungeons beschlossen; Startermechanik unverändert. E2/obere F-/E-Dungeons erst nach Lebenszyklus-Schutz B1–B3/B5/R8. Gefolge und gemischt
+  CODE: ["content/rules.json living.role_spans", "src/v4/living.js:72 spansFor"]
+== MON-04 | nicht umgesetzt | gewünscht | Nutzer (Spielerfeedback)
+  T: Stärkere Floor- und Endbosse
+  EINW: Reviewer: kein pauschaler Bossbuff ohne Datenbeleg (ENT-33) || Forschung E + GPT: getestete M2-Variante ist für Gruppen wenig wirksam (veränderte Stärke und Zahl); kein allgemeiner Ausschluss starker Einzelgegner. Optionales artgerechtes Gefolge und verteilte Beg
+== KAMPF-07 | teilweise | zurückgestellt | Nutzer
+  T: Kapitulation, Verhandlung und Zusatzwurf
+   BESI: Surrender und Übergabe .214/.215, Teilfrieden; .214/.215 Surrender, Narratorentscheidung .317 · Nach einem verhandelten Ende sind nur getötete, noch nicht geplünderte Gegner lootbar. Kapitulierte sind markiert und nie Standardziel. Ein bewusster Angriff bleibt im Einzelkampf möglich.
+   REST: Zusatz-/Verhandlungswurf, Verhandlung mit Monstern (an WELT-08), mehrstufige Abreden
+   BEDI: nur bei spielerischem Mehrwert (keine Freigabe) N6-B beschließt nur spätere vertragsspezifische gewaltfreie Ergebnisse; keine Freigabe des Zusatzwurfs oder allgemeiner Änderungen an Jagd-, Clear- oder Kampf-XP-Regeln.
+== WELT-10 | nicht umgesetzt | gewünscht | Nutzer (Spielerfeedback)
+  T: Fail-forward bei Hindernissen; faire, vorher erkennbare Natur- und Sturzgefahren
+== WELT-04 | nicht umgesetzt | zurückgestellt | Nutzer (Forschung B, 30.11.2026)
+  T: Begrenzte NPC- und Fraktionsuhren
+   REST: wenige Uhren je Region mit kleinen engine-eigenen Folgen
+   BEDI: Nach kleineren Weltentwicklungsmaßnahmen und natürlichem Bedarfsbeleg erneut entscheiden.
+   LEIT: Uhr bildet Absicht ab, kein Drehbuch; nur kleine engine-eigene Folgen, nie XP/Geld/Kampf; Uhr bildet Absicht ab, kein Drehbuch; nie XP/Geld/Kampf
+== PARTY-05 | teilweise | vorgeschlagen | Fachplan/Reviewer
+  T: Begleiter: Abfangen, Warten, Obergrenze, eigenes Wachstum, Nachlass, E-Söldner
+   BESI: .217–.244 dauerhafte Party, Begleiter-XP, Beuteteilung
+   REST: Party-Obergrenze, Wachstum der Begleiter, E-Söldner, Mehrfacheinladung in einem Zug
+   BEDI: natürliches Spiel; Forschung C
+   BEOB: Soziale Entwicklung nach PARTY-06 beschlossen, quantitative Optionen bleiben Forschung E. E-N1 plausible E-NPC-Erstausrüstung PARTY-07; E-N2 weitere mechanische Entwicklung nach C-/E-Erfahrung. Keine automatische Angleichung oder ungefragte Nutzung von Alarics Geld. I2 kurz korrigieren; I4 Signaturtechnik für gewachsene NPCs mit E7 und tatsächlicher Entwicklung, keine automatische Zusatzfähigkeit oder neue Balance. S3-A: kein Abfangen im Korrekturpatch; spätere Forschung unverändert.
+== PROG-07 | teilweise | vorgeschlagen | Katalog (141er)
+  T: Skill-Synergien und Elitefähigkeiten
+   BESI: Organischer Kombinationsdurchbruch in src/v4/skill_growth.js: zwei bekannte Skills nacheinander in drei passenden anspruchsvollen Kämpfen können geprüftes Entwicklungsangebot begründen; Annahme und Beleg-/Wirkungsgrenzen bleiben.
+   REST: Allgemeine Skill-Synergien/Elitefähigkeiten über diesen Durchbruch hinaus nicht spezifiziert oder beschlossen. Kein separates Synergiesystem beauftragt.
+   BEOB: GPT-Codeprüfung bestätigt Teilbesitzstand .276; natürliche Bewährung einer Kombination bisher nicht nachgewiesen. Forschung J: Teamkombination über Kombinationsmarke (B-11) als spätere Erweiterung des Kombinationsdurchbruchs
+  CODE: ["src/v4/skill_growth.js:92 combination, 165\u2013173 Kombinationsbelege"]
+== PROG-05 | teilweise | vorgeschlagen | Reviewer (Recherche 28.10.)
+  T: Eigene Welteffektarten für Skills (über ability_world hinaus)
+   BESI: ability_world: Skill auf Ding/Hindernis mit Kosten und Prüfwurf (seit Patch 6); Patch 6 `ability_world`: bekannter Skill auf Hindernis/Gefahr am Ort mit Engine-Probe und gebuchten Kosten
+   REST: typisierte kreative Welteffektarten (Licht, Barriere, Objekte bewegen, Wege öffnen); Aspekte ohne Enginewirkung; Effekt-Tags (Licht, Barriere, Aufdecken) auf vorhandene Delta-Typen über Hindernisse hinaus
+   LEIT: kein freier Modellcode
+   BEOB: Forschung G: Kuriositäten als features mit Engineprüfung (G-09). Forschung J: Affordanzmatrix (ability_world + Affordanzen + Aspekt-Tags), 24 Absichten eindeutig klassifiziert (J06); kein zweites Skillsystem
+  CODE: ["src/combat.js:783", "src/engine.js:232", "src/skills.js:86\u201389"]
+== WELT-07 | teilweise | beschlossen | Nutzer (Forschung G, 30.11.2026)
+  T: Erkundungs- und Fundvielfalt außerhalb von Kämpfen
+   BESI: Campausstattung L1 und Suche .204, sichtbare Bodenfunde .157
+   REST: L2 Fundvariation, seltene ortsgebundene Funde, Elite-/Minibossmaterial; Weltanker v1 und sichtbare Funde ohne unnötigen Suchwurf.
+   BEDI: Forschung G
+   LEIT: keine Gratisbeute, kein freier Lootkatalog
+   BEOB: Forschung G: L2 als Weltanker vorgeschlagen (WELT-24); Zensus G01: 32 erzählte Objekte, fast nur Alltagsdinge, keine Fundstätte mit Wert.
+== QUEST-03 | nicht umgesetzt | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Überlappende Jagden und Spezialziele ohne Doppelcredit
+   REST: Einzelziel und Populationsjagd parallel, jeder Kill nur einmal. Nur zuvor tatsächlich anrechenbare Einzelziele aus der allgemeinen Zählmenge entfernen (Alter/Level/Population/Zeit/Mitwirkung); Annahme, Tod und Ende in Ereignisreihenfolge, kein Neuverteilen nach Abbruch. Nichtexklusive unabhängige Aufträge dürfen je Auftraggeber zahlen; Abenteuerleistung/Quest-XP/Tatenbuch derselben Tat höchstens einmal.
+   BEDI: Phase 2; gesonderter Auftrag und Gegenproben auch für Alpha außerhalb der Jagd-Levelspanne, Altersklasse, gleiche Züge, Abbruch, Replay.
+   LEIT: Keine doppelte Gutschrift, keine doppelte exklusive Vergütung. Kampf-XP unverändert, keine pauschale Subtraktion oder neuer Farmnerf.
+   BEOB: Prototyp S9 zeigt Grundrichtung, subtrahiert aber bisher anhand Populationszugehörigkeit statt vollständiger Anrechenbarkeit. R-A verändert N7 nicht: Kampf-XP separat, identische tatsächliche Abenteuerleistung höchstens einmal Abenteuer-XP und Tatenbuch. B5: Exklusivziel (Dungeon/Etage bzw. stabile Jagdzielbindung) von Leistung einer konkreten Etageninstanz trennen; D2 prüft zykluswechselnde slot.ref und Reihenfolge Annahme/Leistung/Ende.
+== WELT-27 | nicht umgesetzt | zurückgestellt | Reviewer (GPT, Forschung G, 30.11.2026)
+  T: Regionale Folgen besonderer Bossereignisse
+   REST: G-43: lokale erzählerische Folgen gebuchter Bossereignisse, später ggf. mechanisch bei gesondertem Nachweis. Keine automatische Weltänderung durch bloßen Zeitablauf.
+   BEDI: Späterer Bedarfsbeleg und gesonderte Nutzerentscheidung.
+   LEIT: Kanon, Spielerhoheit und NPC-Autonomie wahren; kein zusätzlicher Modellaufruf ohne Entscheidung.
+== MON-06 | nicht umgesetzt | zurückgestellt | Nutzer (Bossloot U1–U11)
+  T: Bossloot-Erweiterungen: Schatzkammer/Hort, benannte Unikate, Passive Stone ab E, höherer Rang, menschliche Elite
+   BEOB: Forschung G: Hort als seltenes Dungeon-Zyklusmerkmal (G04: ≈ 22 cp Mehrwert je Zyklus bei 30 % Merkmalschance) und benannte Unikate über PROG-15. ENT-495 sieht Bossbelohnungen für Ausrüstungseffekte vor. Die übrigen Erweiterungen bleiben zurückgestellt.
+  CODE: ["src/v4/commands.js:1285\u20131286"]

@@ -1,0 +1,125 @@
+i7 decision.opened registration Guild registration 
+i7 decision.closed {"id":"dec.registration","status":"accepted"}
+i19 XP +270 (Combat XP (River Slime A 270)) -> 270
+i19 LEVEL 2 rank F need 100 free+5
+i19 PP Long Lunge +18 -> P1 18/50
+i19 PP Razor Cut +18 -> P1 18/50
+i19 PP Basic Attack +18 -> P1 18/50
+i19 career.recorded Precision,Mobility,offense,Martial feats:
+i21 ASSIGN AGI+4
+i21 ASSIGN PER+1
+i25 XP +90 (Combat XP (River Slime B 90)) -> 260
+i25 LEVEL 3 rank F need 200 free+5
+i25 PP Long Lunge +18 -> P1 36/50
+i25 PP Razor Cut +18 -> P1 36/50
+i25 career.recorded Precision,Mobility,offense feats:
+i27 ASSIGN AGI+5
+i39 XP +90 (Combat XP (Mill Rat A 90)) -> 150
+i39 PP Razor Cut +18 -> P2 4/50
+i39 growth.evidence insight ordinary proved his proficiency with Razor Cut (enc.t18)
+i39 career.recorded Precision,offense feats:
+i39 growth.offered {"key":"insight:practice","decision":"dec.passive.insight_practice"}
+i39 decision.opened passive Steady Point 
+i45 XP +180 (Combat XP (Mill Rat B 90, Mill Rat D 90)) -> 330
+i45 LEVEL 4 rank F need 300 free+5
+i45 PP Long Lunge +18 -> P2 4/50
+i45 PP Razor Cut +18 -> P2 22/50
+i45 growth.evidence combination  Razor Cut and Long Lunge one after the other in 3 hard fights
+i45 career.recorded Precision,Mobility,offense feats:
+i45 growth.offered {"key":"combo:rogue.long_lunge+rogue.razor_cut:enc.t8+enc.t11+enc.t20","decision":"dec.skill.combo_rogue_long_lunge_rogue_razor_cut_enc_t8_e
+i45 decision.opened skill Rushing Razor Cut 
+i47 ASSIGN AGI+5
+i51 XP +173 (Quest XP: Mill Rat Hunt at Ashbridge countryside) -> 203
+i67 XP +885 (Combat XP (Goblin Lookout A 390, Goblin Lookout B 495)) -> 1088
+i67 LEVEL 5 rank F need 400 free+5
+i67 LEVEL 6 rank F need 500 free+5
+i67 PP Long Lunge +18 -> P2 22/50
+i67 PP Razor Cut +18 -> P2 40/50
+i67 career.recorded Precision,Mobility,offense feats:
+i69 ASSIGN AGI+10
+i81 XP +593 (Combat XP (Goblin Spearman A 495, Goblin Spearman B 98)) -> 781
+i81 LEVEL 7 rank F need 600 free+5
+i81 PP Long Lunge +18 -> P2 40/50
+i81 PP Razor Cut +18 -> P3 8/50
+i81 career.recorded Precision,Mobility,offense feats:
+i83 ASSIGN VIT+5
+i95 XP +893 (Combat XP (Palisade Chief 893)) -> 1074
+i95 LEVEL 8 rank F need 700 free+5
+i95 PP Long Lunge +18 -> P3 8/50
+i95 PP Razor Cut +18 -> P3 26/50
+i95 PP Basic Attack +18 -> P1 36/50
+i95 career.recorded Precision,Mobility,offense,Martial feats:
+i97 ASSIGN PER+5
+i101 XP +900 (Quest XP: Bounty on the Palisade Chief) -> 1274
+i101 LEVEL 9 rank F need 800 free+5
+i103 ASSIGN PER+5
+i113 XP +270 (Combat XP (River Slime A 270)) -> 744
+i113 career.recorded Precision,Mobility,offense feats:
+i115 XP +180 (Combat XP (River Slime B 180)) -> 924
+i115 LEVEL 10 rank F need 900 free+5
+i115 career.recorded Precision,offense feats:
+i117 ASSIGN AGI+2
+i117 ASSIGN PER+3
+i121 XP +225 (Quest XP: Reclaim the Workyard · Plover Farm) -> 249
+i141 XP +2610 (Combat XP (Bark Walker A 2610)) -> 2859
+i141 LEVEL 11 rank F need 1000 free+5
+i141 LEVEL 12 rank F need 1100 free+5
+i141 PP Long Lunge +18 -> P3 26/50
+i141 PP Razor Cut +18 -> P3 44/50
+i141 career.recorded Precision,Mobility,offense feats:survival
+i143 ASSIGN VIT+2
+i143 ASSIGN AGI+8
+i147 XP +2329 (Quest XP: Bark Walker Hunt at The Stag Roads) -> 3088
+i147 LEVEL 13 rank F need 1200 free+5
+i147 LEVEL 14 rank F need 1300 free+5
+i149 ASSIGN AGI+10
+i163 XP +450 (Combat XP (Thorn Runner B 450)) -> 1038
+i163 career.recorded Precision,Mobility,offense feats:
+i169 XP +630 (Combat XP (Thorn Runner C 630)) -> 1668
+i169 LEVEL 15 rank E need 1400 free+5
+i169 career.recorded Precision,Mobility,offense feats:
+i169 decision.opened class dec.class.e Needle-Edge Rogue/Iron Rogue/Swift Rogue
+i171 passive.gained {"id":"pc","passive":"dyn.passive_steady_point","why":"Ordinary: proved his proficiency with Razor Cut (enc.t18)"}
+i171 growth.decided {"key":"insight:practice","status":"accepted","passive":"dyn.passive_steady_point"}
+i171 decision.closed {"id":"dec.passive.insight_practice","status":"accepted"}
+i173 class.evolved {"id":"pc","profile":{"id":"class.e.precision","name":"Needle-Edge Rogue","description":"E-rank precision class trait: ATK +8, Precision STA
+i173 decision.closed {"id":"dec.class.e","status":"accepted"}
+i175 ASSIGN AGI+5
+i177 skill.learned {"id":"pc","skill":"dyn.rushing_razor_cut","prof":1,"why":"a breakthrough: Razor Cut and Long Lunge one after the other in 3 hard fights"}
+i177 growth.decided {"key":"combo:rogue.long_lunge+rogue.razor_cut:enc.t8+enc.t11+enc.t20","status":"accepted","skill":"dyn.rushing_razor_cut"}
+i177 decision.closed {"id":"dec.skill.combo_rogue_long_lunge_rogue_razor_cut_enc_t8_enc_t11_enc_t20","status":"accepted"}
+i181 XP +900 (Quest XP: Thorn Runner Hunt at Shelter Fringe) -> 1168
+i221 XP +225 (Combat XP (Grey Wolf A 45, Grey Wolf B 45, Grey Wolf C 45, G) -> 1393
+i221 career.recorded Precision,Mobility,offense feats:
+i235 XP +3375 (Quest XP: Remove the False Signal · Boar Brow) -> 4768
+i235 LEVEL 16 rank E need 1500 free+5
+i235 LEVEL 17 rank E need 1600 free+5
+i237 ASSIGN AGI+10
+
+XP by reason head: { Combat: 7366, Quest: 7902 } total 15268
+user inputs 133 final level 17 free point waits (messages): [
+  2, 2, 2, 2, 2,
+  2, 2, 2, 2, 2,
+  6, 2
+]
+event kinds (selected): {
+  'creation.class_selected': 1,
+  'decision.opened': 4,
+  'decision.closed': 4,
+  'quest.status': 17,
+  'entity.status': 20,
+  'xp.changed': 19,
+  'level.up': 16,
+  'skill.progress': 17,
+  'growth.noted': 7,
+  'career.recorded': 13,
+  'stat.assigned': 15,
+  'growth.evidence': 2,
+  'growth.offered': 2,
+  'passive.defined': 1,
+  'passive.gained': 1,
+  'growth.decided': 2,
+  'class.evolved': 1,
+  'skill.defined': 1,
+  'skill.learned': 1
+}

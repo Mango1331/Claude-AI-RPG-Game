@@ -1,0 +1,19 @@
+bow L5 vs goblin_shamanx2: sidestep win 100% hp-57% illegal 0 | none win 100% hp-76%
+bow L5 vs spiritx2: sidestep win 100% hp-66% illegal 0 | none win 100% hp-88%
+bow L5 vs spiritx1: sidestep win 100% hp-17% illegal 0 | none win 100% hp-22%
+bow L10 vs goblin_shamanx2: sidestep win 100% hp-77% illegal 0 | none win 23% hp-100%
+bow L10 vs spiritx2: sidestep win 100% hp-91% illegal 0 | none win 0% hp-100%
+bow L10 vs spiritx1: sidestep win 100% hp-23% illegal 0 | none win 100% hp-31%
+runebook L5 vs goblin_shamanx2: sidestep win 100% hp-60% illegal 0 | none win 100% hp-71%
+runebook L5 vs spiritx2: sidestep win 100% hp-85% illegal 0 | none win 23% hp-100%
+runebook L5 vs spiritx1: sidestep win 100% hp-28% illegal 0 | none win 100% hp-32%
+runebook L10 vs goblin_shamanx2: sidestep win 100% hp-88% illegal 0 | none win 0% hp-100%
+runebook L10 vs spiritx2: sidestep win 0% hp-100% illegal 0 | none win 0% hp-100%
+runebook L10 vs spiritx1: sidestep win 100% hp-37% illegal 0 | none win 100% hp-41%
+staff L5 vs goblin_shamanx2: sidestep win 100% hp-73% illegal 0 | none win 100% hp-79%
+staff L5 vs spiritx2: sidestep win 100% hp-89% illegal 0 | none win 37% hp-95%
+staff L5 vs spiritx1: sidestep win 100% hp-32% illegal 0 | none win 100% hp-32%
+staff L10 vs goblin_shamanx2: sidestep win 80% hp-93% illegal 0 | none win 20% hp-96%
+staff L10 vs spiritx2: sidestep win 10% hp-99% illegal 0 | none win 10% hp-99%
+staff L10 vs spiritx1: sidestep win 100% hp-41% illegal 0 | none win 100% hp-41%
+{ sidestepBetter: 408, worse: 0, same: 132 }

@@ -1,0 +1,90 @@
+== warrior L5
+dump      HP 105  main 26  | gob1: 100%/2.97r/-34% | wolf3: 100%/4r/-80% | bearE+2: 2%/4.25r/-100%
+favored   HP 155  main 16  | gob1: 100%/3.32r/-23% | wolf3: 100%/4.63r/-52% | bearE+2: 0%/6.05r/-100%
+main_vit  HP 155  main 16  | gob1: 100%/3.32r/-23% | wolf3: 100%/4.63r/-52% | bearE+2: 0%/6.05r/-100%
+spread    HP 120  main 9   | gob1: 100%/3.9r/-27% | wolf3: 2%/4.83r/-100% | bearE+2: 0%/4.87r/-100%
+tank      HP 180  main 11  | gob1: 100%/3.92r/-23% | wolf3: 100%/6.92r/-66% | bearE+2: 0%/7.02r/-100%
+== warrior L10
+dump      HP 130  main 51  | gob1: 100%/2.97r/-46% | wolf3: 0%/4r/-100% | bearE+2: 0%/3.9r/-100%
+favored   HP 245  main 28  | gob1: 100%/3.92r/-29% | wolf3: 100%/6.25r/-78% | bearE+2: 2%/6.5r/-100%
+main_vit  HP 245  main 28  | gob1: 100%/3.92r/-29% | wolf3: 100%/6.25r/-78% | bearE+2: 2%/6.5r/-100%
+spread    HP 165  main 13  | gob1: 100%/4.78r/-47% | wolf3: 20%/5.18r/-97% | bearE+2: 0%/4.67r/-100%
+tank      HP 295  main 18  | gob1: 100%/4.43r/-26% | wolf3: 100%/6.92r/-64% | bearE+2: 0%/7.77r/-100%
+== warrior L14
+dump      HP 150  main 71  | gob1: 100%/2.97r/-51% | wolf3: 0%/3.02r/-100% | bearE+2: 0%/3.82r/-100%
+favored   HP 315  main 38  | gob1: 100%/3.92r/-29% | wolf3: 100%/6.92r/-91% | bearE+2: 3%/6.62r/-100%
+main_vit  HP 315  main 38  | gob1: 100%/3.92r/-29% | wolf3: 100%/6.92r/-91% | bearE+2: 3%/6.62r/-100%
+spread    HP 200  main 16  | gob1: 100%/5.67r/-66% | wolf3: 5%/4.02r/-100% | bearE+2: 0%/4.48r/-100%
+tank      HP 390  main 23  | gob1: 100%/4.88r/-27% | wolf3: 100%/6.92r/-61% | bearE+2: 0%/8.15r/-100%
+== warrior L20
+dump      HP 180  main 101 | gob1: 100%/2.97r/-59% | wolf3: 0%/2.73r/-100% | bearE+2: 0%/3.27r/-100%
+favored   HP 420  main 53  | gob1: 100%/3.92r/-29% | wolf3: 100%/6.92r/-91% | bearE+2: 2%/6.73r/-100%
+main_vit  HP 420  main 53  | gob1: 100%/3.92r/-29% | wolf3: 100%/6.92r/-91% | bearE+2: 2%/6.73r/-100%
+spread    HP 255  main 21  | gob1: 85%/6.05r/-83% | wolf3: 0%/3.15r/-100% | bearE+2: 0%/4.17r/-100%
+tank      HP 535  main 30  | gob1: 100%/4.97r/-27% | wolf3: 100%/6.92r/-58% | bearE+2: 0%/8.62r/-100%
+== warrior L25
+dump      HP 205  main 126 | gob1: 100%/2.97r/-64% | wolf3: 0%/2r/-100% | bearE+2: 0%/3.05r/-100%
+favored   HP 505  main 66  | gob1: 100%/3.92r/-30% | wolf3: 100%/6.92r/-92% | bearE+2: 2%/6.75r/-100%
+main_vit  HP 505  main 66  | gob1: 100%/3.92r/-30% | wolf3: 100%/6.92r/-92% | bearE+2: 2%/6.75r/-100%
+spread    HP 305  main 26  | gob1: 63%/6.12r/-89% | wolf3: 0%/3.13r/-100% | bearE+2: 0%/4.18r/-100%
+tank      HP 655  main 36  | gob1: 100%/5.75r/-31% | wolf3: 100%/7.3r/-61% | bearE+2: 0%/8.93r/-100%
+== mage L5
+dump      HP 100  main 26  | gob1: 100%/2.27r/-23% | wolf3: 100%/4r/-84% | bearE+2: 2%/4r/-100%
+favored   HP 100  main 16  | gob1: 100%/2.97r/-36% | wolf3: 100%/4r/-84% | bearE+2: 0%/4.02r/-100%
+main_vit  HP 150  main 16  | gob1: 100%/2.97r/-21% | wolf3: 100%/4r/-48% | bearE+2: 42%/5.52r/-96%
+spread    HP 115  main 9   | gob1: 100%/3.02r/-15% | wolf3: 100%/4r/-68% | bearE+2: 0%/4.85r/-100%
+tank      HP 175  main 11  | gob1: 100%/3r/-16% | wolf3: 100%/4r/-35% | bearE+2: 42%/6.52r/-96%
+== mage L10
+dump      HP 125  main 51  | gob1: 100%/2r/-24% | wolf3: 0%/3.87r/-100% | bearE+2: 2%/3.85r/-100%
+favored   HP 125  main 28  | gob1: 100%/2.98r/-48% | wolf3: 0%/3.87r/-100% | bearE+2: 0%/3.87r/-100%
+main_vit  HP 240  main 28  | gob1: 100%/2.98r/-20% | wolf3: 100%/4r/-45% | bearE+2: 52%/5.75r/-95%
+spread    HP 160  main 13  | gob1: 100%/3.92r/-34% | wolf3: 18%/5.17r/-97% | bearE+2: 0%/4.53r/-100%
+tank      HP 290  main 18  | gob1: 100%/3.35r/-18% | wolf3: 100%/4.73r/-41% | bearE+2: 78%/7.03r/-96%
+== mage L14
+dump      HP 145  main 71  | gob1: 100%/2r/-27% | wolf3: 0%/3r/-100% | bearE+2: 7%/3.65r/-99%
+favored   HP 145  main 38  | gob1: 100%/2.98r/-54% | wolf3: 0%/3r/-100% | bearE+2: 0%/3.72r/-100%
+main_vit  HP 310  main 38  | gob1: 100%/2.98r/-20% | wolf3: 100%/4r/-47% | bearE+2: 78%/5.75r/-93%
+spread    HP 195  main 16  | gob1: 100%/3.98r/-38% | wolf3: 13%/4.33r/-98% | bearE+2: 0%/4.17r/-100%
+tank      HP 385  main 23  | gob1: 100%/3.92r/-21% | wolf3: 100%/6.42r/-57% | bearE+2: 32%/7.73r/-97%
+== mage L20
+dump      HP 175  main 101 | gob1: 100%/2r/-31% | wolf3: 0%/2.38r/-100% | bearE+2: 0%/3.08r/-100%
+favored   HP 175  main 53  | gob1: 100%/3r/-62% | wolf3: 0%/2.38r/-100% | bearE+2: 0%/3.08r/-100%
+main_vit  HP 415  main 53  | gob1: 100%/3r/-20% | wolf3: 100%/4r/-46% | bearE+2: 85%/5.7r/-91%
+spread    HP 250  main 21  | gob1: 100%/4.73r/-55% | wolf3: 8%/4.22r/-100% | bearE+2: 0%/4.08r/-100%
+tank      HP 530  main 30  | gob1: 100%/3.95r/-20% | wolf3: 100%/6.92r/-58% | bearE+2: 65%/8.02r/-97%
+== mage L25
+dump      HP 200  main 126 | gob1: 100%/2r/-33% | wolf3: 0%/2r/-100% | bearE+2: 0%/3.02r/-100%
+favored   HP 200  main 66  | gob1: 100%/3r/-66% | wolf3: 0%/2r/-100% | bearE+2: 0%/3.02r/-100%
+main_vit  HP 500  main 66  | gob1: 100%/3r/-20% | wolf3: 100%/4r/-47% | bearE+2: 90%/5.63r/-88%
+spread    HP 300  main 26  | gob1: 100%/4.78r/-57% | wolf3: 2%/3.93r/-100% | bearE+2: 0%/4.12r/-100%
+tank      HP 650  main 36  | gob1: 100%/3.98r/-20% | wolf3: 100%/6.92r/-58% | bearE+2: 40%/8.4r/-97%
+== rogue L5
+dump      HP 100  main 26  | gob1: 100%/2.97r/-18% | wolf3: 100%/4r/-42% | bearE+2: 0%/4r/-100%
+favored   HP 100  main 16  | gob1: 100%/3.68r/-30% | wolf3: 78%/4.8r/-69% | bearE+2: 0%/4r/-100%
+main_vit  HP 150  main 16  | gob1: 100%/3.7r/-18% | wolf3: 100%/5.18r/-42% | bearE+2: 0%/5.88r/-100%
+spread    HP 115  main 9   | gob1: 100%/4r/-30% | wolf3: 0%/4.22r/-100% | bearE+2: 0%/4.77r/-100%
+tank      HP 175  main 11  | gob1: 100%/3.95r/-16% | wolf3: 100%/6.83r/-58% | bearE+2: 0%/6.88r/-100%
+== rogue L10
+dump      HP 125  main 51  | gob1: 100%/2.93r/-23% | wolf3: 100%/4r/-57% | bearE+2: 0%/3.85r/-100%
+favored   HP 125  main 28  | gob1: 100%/3.82r/-44% | wolf3: 3%/3.58r/-99% | bearE+2: 0%/3.83r/-100%
+main_vit  HP 240  main 28  | gob1: 100%/3.9r/-19% | wolf3: 100%/6.55r/-60% | bearE+2: 0%/6.38r/-100%
+spread    HP 160  main 13  | gob1: 100%/5.07r/-54% | wolf3: 0%/4.98r/-100% | bearE+2: 0%/4.53r/-100%
+tank      HP 290  main 18  | gob1: 100%/4.77r/-21% | wolf3: 100%/6.85r/-48% | bearE+2: 0%/7.73r/-100%
+== rogue L14
+dump      HP 145  main 71  | gob1: 100%/2.93r/-25% | wolf3: 100%/4r/-66% | bearE+2: 0%/3.72r/-100%
+favored   HP 145  main 38  | gob1: 100%/3.77r/-48% | wolf3: 2%/3.17r/-100% | bearE+2: 0%/3.67r/-100%
+main_vit  HP 310  main 38  | gob1: 100%/3.9r/-19% | wolf3: 100%/6.75r/-65% | bearE+2: 0%/6.52r/-100%
+spread    HP 195  main 16  | gob1: 100%/5.85r/-73% | wolf3: 0%/3.25r/-100% | bearE+2: 0%/4.17r/-100%
+tank      HP 385  main 23  | gob1: 100%/4.93r/-21% | wolf3: 100%/7r/-47% | bearE+2: 0%/8.05r/-100%
+== rogue L20
+dump      HP 175  main 101 | gob1: 100%/2.93r/-29% | wolf3: 100%/4r/-75% | bearE+2: 0%/3.15r/-100%
+favored   HP 175  main 53  | gob1: 100%/3.8r/-56% | wolf3: 0%/2.63r/-100% | bearE+2: 0%/3.15r/-100%
+main_vit  HP 415  main 53  | gob1: 100%/3.93r/-20% | wolf3: 100%/6.75r/-65% | bearE+2: 0%/6.73r/-100%
+spread    HP 250  main 21  | gob1: 60%/6.25r/-93% | wolf3: 0%/3.13r/-100% | bearE+2: 0%/4.08r/-100%
+tank      HP 530  main 30  | gob1: 100%/5.37r/-23% | wolf3: 100%/7.08r/-45% | bearE+2: 0%/8.58r/-100%
+== rogue L25
+dump      HP 200  main 126 | gob1: 100%/2.93r/-31% | wolf3: 100%/4r/-81% | bearE+2: 0%/3.02r/-100%
+favored   HP 200  main 66  | gob1: 100%/3.73r/-57% | wolf3: 0%/2.18r/-100% | bearE+2: 0%/3.02r/-100%
+main_vit  HP 500  main 66  | gob1: 100%/3.93r/-20% | wolf3: 100%/6.75r/-66% | bearE+2: 0%/6.77r/-100%
+spread    HP 300  main 26  | gob1: 32%/6.18r/-97% | wolf3: 0%/3.08r/-100% | bearE+2: 0%/4.12r/-100%
+tank      HP 650  main 36  | gob1: 100%/5.82r/-26% | wolf3: 100%/8.08r/-55% | bearE+2: 0%/8.8r/-100%

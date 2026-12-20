@@ -1,0 +1,67 @@
+1 R   Erschaffung                | Rogue
+3 R   Erschaffung                | Evasive Step + Fan of Blades
+5 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+7 Ro  Abgabe/Gilde               | I pay the clerk 20 gold for Guild registration and give my name.
+9 R   Auftragswahl               | I take on the contract: Remove the False Signal · Sheep Ford.
+11 Ro  Weg                        | I head for The Dry Scale.
+13 Ro  Weg                        | I head for Sheep Ford.
+15 R?  Freitext                   | I remove the false signal.
+17 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+19 Ro  Abgabe/Gilde               | I hand in the contract: Remove the False Signal · Sheep Ford.
+21 S   Stat-Dump                  | #assign AGI 4 PER 6
+23 R   Auftragswahl               | I take on the contract: Mill Rat Hunt at Ashbridge countryside.
+25 R   Auftragswahl               | I take on the contract: Supply the Caravan.
+27 Ro  Weg                        | I head for Bread Cross.
+29 Ro  Besorgung                  | I ask Baker what wares and prices are available.
+31 Ro  Besorgung                  | I buy 1 × hard goat cheese wedge from Baker for 4 gold in total.
+33 Ro  Weg                        | I head for Ashbridge General Store.
+35 Ro  Besorgung                  | I buy 3 × Travel Rations from Clerk B for 3 gold in total.
+37 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+39 Ro  Abgabe/Gilde               | I hand in the contract: Supply the Caravan.
+41 S   Stat-Dump                  | #assign AGI 2 PER 3
+43 R   Auftragswahl               | I take on the contract: Live Capture: River Slime · Wicker Pool.
+45 Ro  Weg                        | I head for Wicker Pool.
+47 Ro  Verwaltung                 | #field catch river slime
+49 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+51 Ro  Abgabe/Gilde               | I hand in the contract: Live Capture: River Slime · Wicker Pool.
+53 Ro  Weg                        | I head for The Dry Scale.
+55 R   Ausruestungskauf           | I buy 1 × fine F-Rank bow (fine · Specialist stock), 8 × Standard Arrow, 1 × common F-Rank
+57 Ro  Verwaltung                 | #outfit %5B%221d202e99%22%2C%5B%5B%22weapon%22%2C%22obj.t55.fine_f_rank_bow%22%5D%5D%5D
+59 Ro  Weg                        | I head for Ashbridge countryside.
+61 Ro  Suche/Feldarbeit/Lesen     | I search for mill rat.
+63 R   Eroeffnung                 | I try Bow Shot on Mill Rat B.
+65 S   Wiederholung Bow Shot      | I try Bow Shot on Mill Rat C.
+67 S   Wiederholung Bow Shot      | I try Bow Shot on Mill Rat D.
+69 Ro  Verwaltung                 | #quiver recover
+71 R   Eroeffnung                 | I try Bow Shot on Mill Rat A.
+73 Ro  Verwaltung                 | #quiver recover
+75 S   Stat-Dump                  | #assign AGI 3 PER 2
+77 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+79 Ro  Abgabe/Gilde               | I hand in the contract: Mill Rat Hunt at Ashbridge countryside.
+81 R   Lernen                     | Learn Evasive Step (1 hour)
+83 R   Auftragswahl               | I take on the contract: Clear Mossback Warrens, level 1.
+85 Ro  Weg                        | I head for the gate of Mossback Warrens.
+87 Ro  Weg                        | I enter Mossback Warrens, keeping out of sight.
+89 R   Eroeffnung                 | I try Bow Shot on Goblin Lookout A.
+91 R   Wechsel zu refill          | Refill quiver · Standard Arrow (3 in pouch) · minor → Bow Shot → Goblin Lookout B · Standa
+93 R   Wechsel zu Fan of Blades   | I try Fan of Blades on Goblin Lookout B.
+95 R   Wechsel zu Bow Shot        | I try Bow Shot on Goblin Lookout B.
+97 S   Stat-Dump                  | #assign AGI 5
+99 Ro  Verwaltung                 | #quiver load standard_arrow
+101 Ro  Weg                        | I press on into the unexplored part 2 of level 1, keeping out of sight.
+103 R   Eroeffnung                 | I try Fan of Blades on Goblin Spearman A.
+105 S   Wiederholung Fan of Blades | I try Fan of Blades on Goblin Spearman B.
+107 S   Stat-Dump                  | #assign AGI 2 PER 3
+109 Ro  Weg                        | I press on into the unexplored part 3 of level 1, keeping out of sight.
+111 Ro  Weg                        | I press on into the unexplored part 4 of level 1, keeping out of sight.
+113 R   Eroeffnung                 | I move closer to Palisade Chief, then try Bow Shot on Palisade Chief.
+115 S   Wiederholung Bow Shot      | I try Bow Shot on Palisade Chief.
+117 S   Wiederholung Bow Shot      | I try Bow Shot on Palisade Chief.
+119 S   Wiederholung Bow Shot      | I try Bow Shot on Palisade Chief.
+121 S   Stat-Dump                  | #assign PER 5
+123 Ro  Verwaltung                 | #outfit %5B%22109f77cc%22%2C%5B%5B%22armor%22%2C%22obj.reward.enct50.monmossback_warrens_c
+125 Ro  Weg                        | I leave Mossback Warrens and head on to Adventurers' Guild hall, Ashbridge.
+127 Ro  Abgabe/Gilde               | I hand in the contract: Clear Mossback Warrens, level 1.
+129 S   Stat-Dump                  | #assign AGI 5
+{"file":"u38/chat.jsonl","n":65,"cnt":{"R":17,"Ro":34,"R?":1,"S":13},"byWhy":{"R:Erschaffung":2,"Ro:Weg":18,"Ro:Abgabe/Gilde":6,"R:Auftragswahl":5,"R?:Freitext":1,"S:Stat-Dump":7,"Ro:Besorgung":3,"Ro:Verwaltung":6,"R:Ausruestungskauf":1,"Ro:Suche/Feldarbeit/Lesen":1,"R:Eroeffnung":5,"S:Wiederholung":6,"R:Lernen":1,"R:Wechsel":3}}
+echte Entscheidungen pro aktiver Stunde: 16.1 | Eingaben pro Stunde: 61

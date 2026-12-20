@@ -1,0 +1,88 @@
+1 0.1 TXT creation    - | Rogue
+3 0.5 TXT creation    - | Evasive Step + Fan of Blades
+5 1.4 HUD travel      23s | I head for Adventurers' Guild hall, Ashbridge.
+7 2.3 HUD guild       - | I pay the clerk 20 gold for Guild registration and give my name.
+9 2.5 HUD guild       - | I take on the contract: Remove the False Signal · Sheep Ford.
+11 2.7 HUD travel      21s | I head for The Dry Scale.
+13 5.4 HUD travel      22s | I head for Sheep Ford.
+15 6.9 HUD fieldwork   20s | I remove the false signal.
+17 7.5 HUD travel      37s | I head for Adventurers' Guild hall, Ashbridge.
+19 10.2 HUD guild       - | I hand in the contract: Remove the False Signal · Sheep Ford.
+21 10.4 TXT stats       - | #assign AGI 4 PER 6
+23 10.5 HUD guild       - | I take on the contract: Mill Rat Hunt at Ashbridge countryside.
+25 10.9 HUD guild       - | I take on the contract: Supply the Caravan.
+27 12.6 HUD travel      16s | I head for Bread Cross.
+29 13.8 HUD trade       15s | I ask Baker what wares and prices are available.
+31 16 HUD trade       14s | I buy 1 × hard goat cheese wedge from Baker for 4 gold in total.
+33 21.4 HUD travel      18s | I head for Ashbridge General Store.
+35 24.2 HUD trade       - | I buy 3 × Travel Rations from Clerk B for 3 gold in total.
+37 24.4 HUD travel      40s | I head for Adventurers' Guild hall, Ashbridge.
+39 25.3 HUD guild       - | I hand in the contract: Supply the Caravan.
+41 25.5 TXT stats       - | #assign AGI 2 PER 3
+43 30.6 HUD guild       - | I take on the contract: Live Capture: River Slime · Wicker Pool.
+45 30.8 HUD travel      18s | I head for Wicker Pool.
+47 32 TXT field       - | #field catch river slime
+49 32.3 HUD travel      21s | I head for Adventurers' Guild hall, Ashbridge.
+51 34.4 HUD guild       - | I hand in the contract: Live Capture: River Slime · Wicker Pool.
+53 34.8 HUD travel      16s | I head for The Dry Scale.
+55 36.5 HUD trade       - | I buy 1 × fine F-Rank bow (fine · Specialist stock), 8 × Standard Arrow, 1 × common F-Rank Quiver from Fletcher for 168 
+57 36.7 TXT outfit      - | #outfit %5B%221d202e99%22%2C%5B%5B%22weapon%22%2C%22obj.t55.fine_f_rank_bow%22%5D%5D%5D
+59 39.3 HUD travel      25s | I head for Ashbridge countryside.
+61 40.2 HUD hunt_search 18s | I search for mill rat.
+63 41.2 HUD combat      - | I try Bow Shot on Mill Rat B.
+65 41.4 HUD combat      - | I try Bow Shot on Mill Rat C.
+67 41.7 HUD combat      - | I try Bow Shot on Mill Rat D.
+69 41.8 TXT quiver      - | #quiver recover
+71 43.1 HUD combat      - | I try Bow Shot on Mill Rat A.
+73 43.5 TXT quiver      - | #quiver recover
+75 43.7 TXT stats       - | #assign AGI 3 PER 2
+77 43.8 HUD travel      18s | I head for Adventurers' Guild hall, Ashbridge.
+79 45.7 HUD guild       - | I hand in the contract: Mill Rat Hunt at Ashbridge countryside.
+81 48.1 HUD learn       21s | Learn Evasive Step (1 hour)
+83 48.9 HUD guild       - | I take on the contract: Clear Mossback Warrens, level 1.
+85 49 HUD travel      21s | I head for the gate of Mossback Warrens.
+87 50.8 HUD travel      22s | I enter Mossback Warrens, keeping out of sight.
+89 52 HUD combat      - | I try Bow Shot on Goblin Lookout A.
+91 52.4 HUD combat      - | Refill quiver · Standard Arrow (3 in pouch) · minor → Bow Shot → Goblin Lookout B · Standard Arrow
+93 52.8 HUD combat      - | I try Fan of Blades on Goblin Lookout B.
+95 53.1 HUD combat      - | I try Bow Shot on Goblin Lookout B.
+97 53.4 TXT stats       - | #assign AGI 5
+99 54.4 TXT quiver      - | #quiver load standard_arrow
+101 55.1 HUD travel      15s | I press on into the unexplored part 2 of level 1, keeping out of sight.
+103 55.9 HUD combat      - | I try Fan of Blades on Goblin Spearman A.
+105 56 HUD combat      - | I try Fan of Blades on Goblin Spearman B.
+107 56.3 TXT stats       - | #assign AGI 2 PER 3
+109 56.6 HUD travel      17s | I press on into the unexplored part 3 of level 1, keeping out of sight.
+111 57.9 HUD travel      17s | I press on into the unexplored part 4 of level 1, keeping out of sight.
+113 59.8 HUD combat      - | I move closer to Palisade Chief, then try Bow Shot on Palisade Chief.
+115 60 HUD combat      13s | I try Bow Shot on Palisade Chief.
+117 60.5 HUD combat      - | I try Bow Shot on Palisade Chief.
+119 60.7 HUD combat      13s | I try Bow Shot on Palisade Chief.
+121 61.5 TXT stats       - | #assign PER 5
+123 61.8 TXT outfit      - | #outfit %5B%22109f77cc%22%2C%5B%5B%22armor%22%2C%22obj.reward.enct50.monmossback_warrens_c1_l1_e3.1%22%5D%5D%5D
+125 62 HUD travel      24s | I leave Mossback Warrens and head on to Adventurers' Guild hall, Ashbridge.
+127 63.4 HUD guild       - | I hand in the contract: Clear Mossback Warrens, level 1.
+129 63.5 TXT stats       - | #assign AGI 5
+{
+ "file": "u38/chat.jsonl",
+ "inputs": 65,
+ "hud": 50,
+ "text": 15,
+ "minutes": 63.5,
+ "counts": {
+  "creation": 2,
+  "travel": 18,
+  "guild": 11,
+  "fieldwork": 1,
+  "stats": 7,
+  "trade": 4,
+  "field": 1,
+  "outfit": 2,
+  "hunt_search": 1,
+  "combat": 14,
+  "quiver": 3,
+  "learn": 1
+ }
+}
+input-to-input gap s: median 31 p90 132 max 322
+pauses >8min: 

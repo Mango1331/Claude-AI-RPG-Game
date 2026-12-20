@@ -1,0 +1,6 @@
+# v4.mjs output (smart policy, L10, 12 foe setups x 20 seeds, start band varied)
+dagger ENGAGED 64.2 | MEDIUM 34.6 | LONG 57.1
+shield ENGAGED 83.3 | MEDIUM 83.3 | LONG 83.3
+bow    ENGAGED 51.3 | MEDIUM 60.4 | LONG 60.4
+runebook ENGAGED 32.9 | MEDIUM 65.4 | LONG 65.4
+# v3.mjs: runebook L1 vs bear boss, skill and resource identical: 4x flame_lance + basic, MP 8/72 left

@@ -1,0 +1,182 @@
+{
+  "engine": "4.3.0-c.6.6.324",
+  "node": "v22.23.5",
+  "ruleset": 2,
+  "source_sha256": "88bb03b6d5d378118667cfc06b93151eba05b7ec73c2e4574d96d5a97ff39144",
+  "seed": 100,
+  "runs": 200,
+  "scenarios": [
+    {
+      "id": "mage10-wolf8x3-ENGAGED",
+      "pc": {
+        "id": "m10",
+        "class": "mage",
+        "level": 10,
+        "skills": [
+          "mage.flame_lance",
+          "mage.arcane_wave"
+        ]
+      },
+      "opponent": {
+        "anchor": "wolf",
+        "level": 8,
+        "count": 3
+      },
+      "band": "ENGAGED",
+      "tactic": "skill"
+    },
+    {
+      "id": "mage10-wolf8x3-LONG",
+      "pc": {
+        "id": "m10",
+        "class": "mage",
+        "level": 10,
+        "skills": [
+          "mage.flame_lance",
+          "mage.arcane_wave"
+        ]
+      },
+      "opponent": {
+        "anchor": "wolf",
+        "level": 8,
+        "count": 3
+      },
+      "band": "LONG",
+      "tactic": "skill"
+    },
+    {
+      "id": "mage10-wolf8x2-ENGAGED",
+      "pc": {
+        "id": "m10",
+        "class": "mage",
+        "level": 10,
+        "skills": [
+          "mage.flame_lance",
+          "mage.arcane_wave"
+        ]
+      },
+      "opponent": {
+        "anchor": "wolf",
+        "level": 8,
+        "count": 2
+      },
+      "band": "ENGAGED",
+      "tactic": "skill"
+    },
+    {
+      "id": "warrior10-boar8x3-ENGAGED",
+      "pc": {
+        "id": "w10",
+        "class": "warrior",
+        "level": 10,
+        "skills": [
+          "warrior.cleave",
+          "warrior.quick_slash"
+        ]
+      },
+      "opponent": {
+        "anchor": "boar",
+        "level": 8,
+        "count": 3
+      },
+      "band": "ENGAGED",
+      "tactic": "skill"
+    },
+    {
+      "id": "warrior10-boar8x2-ENGAGED",
+      "pc": {
+        "id": "w10",
+        "class": "warrior",
+        "level": 10,
+        "skills": [
+          "warrior.cleave",
+          "warrior.quick_slash"
+        ]
+      },
+      "opponent": {
+        "anchor": "boar",
+        "level": 8,
+        "count": 2
+      },
+      "band": "ENGAGED",
+      "tactic": "skill"
+    },
+    {
+      "id": "rogue5-wolf5x3-ENGAGED",
+      "pc": {
+        "id": "r5",
+        "class": "rogue",
+        "level": 5,
+        "skills": [
+          "rogue.long_lunge",
+          "rogue.evasive_step"
+        ]
+      },
+      "opponent": {
+        "anchor": "wolf",
+        "level": 5,
+        "count": 3
+      },
+      "band": "ENGAGED",
+      "tactic": "skill"
+    },
+    {
+      "id": "rogue5-wolf5x2-ENGAGED",
+      "pc": {
+        "id": "r5",
+        "class": "rogue",
+        "level": 5,
+        "skills": [
+          "rogue.long_lunge",
+          "rogue.evasive_step"
+        ]
+      },
+      "opponent": {
+        "anchor": "wolf",
+        "level": 5,
+        "count": 2
+      },
+      "band": "ENGAGED",
+      "tactic": "skill"
+    },
+    {
+      "id": "rogue14-wolf16x3-ENGAGED",
+      "pc": {
+        "id": "r14",
+        "class": "rogue",
+        "level": 14,
+        "skills": [
+          "rogue.long_lunge",
+          "rogue.evasive_step"
+        ]
+      },
+      "opponent": {
+        "anchor": "wolf",
+        "level": 16,
+        "count": 3
+      },
+      "band": "ENGAGED",
+      "tactic": "skill"
+    },
+    {
+      "id": "rogue14-wolf16x2-ENGAGED",
+      "pc": {
+        "id": "r14",
+        "class": "rogue",
+        "level": 14,
+        "skills": [
+          "rogue.long_lunge",
+          "rogue.evasive_step"
+        ]
+      },
+      "opponent": {
+        "anchor": "wolf",
+        "level": 16,
+        "count": 2
+      },
+      "band": "ENGAGED",
+      "tactic": "skill"
+    }
+  ],
+  "npc_policy": "native engine; asymmetric PC/NPC, mirrored scenarios required"
+}

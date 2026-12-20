@@ -1,0 +1,30 @@
+{
+  "engine": "4.3.0-c.6.6.324",
+  "node": "v22.23.5",
+  "ruleset": 2,
+  "source_sha256": "88bb03b6d5d378118667cfc06b93151eba05b7ec73c2e4574d96d5a97ff39144",
+  "seed": 7,
+  "runs": 50,
+  "scenarios": [
+    {
+      "id": "warrior-0-1-wolf-0-1-ENGAGED",
+      "pc": {
+        "id": "warrior-0-1",
+        "class": "warrior",
+        "level": 1,
+        "skills": [
+          "warrior.heavy_slash",
+          "warrior.guard"
+        ]
+      },
+      "opponent": {
+        "anchor": "wolf",
+        "level": 1,
+        "count": 1
+      },
+      "band": "ENGAGED",
+      "tactic": "basic"
+    }
+  ],
+  "npc_policy": "native engine; asymmetric PC/NPC, mirrored scenarios required"
+}

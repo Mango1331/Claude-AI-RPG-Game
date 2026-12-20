@@ -1,0 +1,74 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "adventure.run",
+ "engine_version": "4.3.0-c.6.6.324",
+ "commit": null,
+ "source_sha256": "88bb03b6d5d378118667cfc06b93151eba05b7ec73c2e4574d96d5a97ff39144",
+ "tool_sha256": "28a8099478949827dbae21a946e31f55a66b5b75c0ecaa0cc8d3acca36f1e628",
+ "content_sha256": "22213026be5e7937402142d8e15f4c9eaeae9aabc7664c9667e5cd2bcfc4ddf3",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Gegenreview ASL-08 · two views fixed before the start: guild-only (fallback wait: no playable Guild contract, he waits for the next board; the run may end idle) and mixed (fallback lab: after an idle day the marked lab board gives the work). Same seeds per class and repetition; contributions by source in by_source, offers by id in board.distinct, waited time in idle_minutes. Never filter the guild-only runs afterwards.",
+  "task": "adventure.run",
+  "reps": 4,
+  "pair_ignore": [
+   "fallback",
+   "label"
+  ],
+  "reference": {
+   "label": "mixed",
+   "axis": [
+    "fallback",
+    "label"
+   ]
+  },
+  "defaults": {
+   "level": 1,
+   "potions": {
+    "hp": 1
+   },
+   "max_contracts": 40,
+   "stop_level": 15,
+   "max_days": 60,
+   "death_policy": "reload",
+   "strategy": "sofortkaeufer"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ]
+  },
+  "cases": [
+   {
+    "id": "guild-only",
+    "label": "guild-only",
+    "fallback": "wait"
+   },
+   {
+    "id": "mixed",
+    "label": "mixed",
+    "fallback": "lab"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 6,
+ "reps": 4
+}

@@ -1,0 +1,3 @@
+const H=await import('/tmp/claude-0/s/406437854696/scratchpad/gd1/kampf/h.mjs');
+const c=await H.load();
+for(const [k,v] of Object.entries(H.KITS).filter(([k])=>k!=='lsCleave')){const ctx=H.setup(c,{id:'x',pc:{...v,level:1},opponent:{anchor:'wolf',level:1,count:1},band:'MEDIUM'},1);const pc=ctx.enc.combatants.pc;const eq=ctx.state.entities.pc.sheet.equipment;console.log(k,Object.entries(eq||{}).map(([s,i])=>s+':'+(i?.id||i?.name||i)).join(','),'hp',pc.fixed.max_hp,'def',pc.fixed.def,'mdef',pc.fixed.mdef,'sta',pc.fixed.max_sta,'mp',pc.fixed.max_mp,'actions',Object.keys(pc.fixed.actions).join('|'));}

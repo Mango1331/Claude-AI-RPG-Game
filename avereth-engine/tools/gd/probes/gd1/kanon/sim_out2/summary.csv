@@ -1,0 +1,6 @@
+scenario,runs,pc_wins,opponent_wins,draws,escapes,mean_rounds,errors
+rogueL5-wolfL7-normal,300,300,0,0,0,2.9633333333333334,0
+rogueL5-wolfL7-elite,300,300,0,0,0,3.95,0
+rogueL5-wolfL4x3-skill,300,300,0,0,0,4.953333333333333,0
+warriorL10-boarL10-elite,300,300,0,0,0,4.88,0
+warriorL10-boarL13-elite,300,300,0,0,0,6.476666666666667,0

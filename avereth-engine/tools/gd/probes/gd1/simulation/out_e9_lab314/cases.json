@@ -1,0 +1,56 @@
+[
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 12,
+  "stop_level": 15,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "cls": "warrior",
+  "id": "cgtgu2h",
+  "pair": "gtgu2h"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 12,
+  "stop_level": 15,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "cls": "mage",
+  "id": "cg2ummx",
+  "pair": "g2ummx"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 12,
+  "stop_level": 15,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "cls": "rogue",
+  "id": "c10pwppt",
+  "pair": "10pwppt"
+ }
+]

@@ -1,0 +1,4 @@
+{"rule":"current","awards":17,"at":{"10":"LL P3 8/50, RC P3 26/50, BA P1 36/50","15":"LL P3 26/50, RC P3 44/50, BA P1 36/50","17":"LL P3 26/50, RC P3 44/50, BA P1 36/50"}}
+{"rule":"levelup_review","awards":39,"at":{"10":"LL P5, RC P5, BA P2 22/50","15":"LL P5, RC P5, BA P2 22/50","17":"LL P5, RC P5, BA P2 22/50"}}
+{"rule":"catchup","awards":23,"at":{"10":"LL P3 26/50, RC P3 44/50, BA P1 36/50","15":"LL P4 12/50, RC P4 30/50, BA P1 36/50","17":"LL P4 30/50, RC P4 48/50, BA P1 36/50"}}
+{"rule":"rank_floor","awards":27,"at":{"10":"LL P3 44/50, RC P4 12/50, BA P1 36/50","15":"LL P4 48/50, RC P5, BA P1 36/50","17":"LL P5, RC P5, BA P1 36/50"}}

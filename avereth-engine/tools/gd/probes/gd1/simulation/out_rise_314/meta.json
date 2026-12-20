@@ -1,0 +1,88 @@
+{
+ "schema": "avereth-sim-result-v1",
+ "task": "adventure.run",
+ "engine_version": "4.3.0-c.6.6.314",
+ "commit": null,
+ "source_sha256": "146665f1030ddc3fe7a08ead02282c6ad5895de827f76be5e56fa8e1583a18ba",
+ "tool_sha256": "c6d011f0e286ee03e75184e6a41f0ac9ce8183f40ca3341a918613f45373ee2f",
+ "content_sha256": "3f5570fdd20a38d26e991727175c4529c5d0e62c54badad9eb429ba1d94f1fd7",
+ "variant": {
+  "id": "product",
+  "label": "product content (unchanged)",
+  "product": true,
+  "patches": [],
+  "lab": {}
+ },
+ "node": "v22.23.5",
+ "config": {
+  "_note": "Etappe 7 · F→E: from level 1 at Glassmere through the shared loop until level 15 (power rank E) or 40 contracts, reload. Purchase strategies (beobachtet buys no gear, sofortkaeufer the best affordable upgrade at once, zielsparer saves for a target), risk (vorsichtig, draufgaenger), companions (gruppe1, gruppe2), three classes. Same seeds for all series of a class and repetition (pair_ignore), paired with sofortkaeufer.",
+  "task": "adventure.run",
+  "reps": 16,
+  "pair_ignore": [
+   "strategy",
+   "market",
+   "strategy_overrides",
+   "label"
+  ],
+  "reference": {
+   "label": "sofortkaeufer"
+  },
+  "defaults": {
+   "level": 1,
+   "potions": {
+    "hp": 1
+   },
+   "max_contracts": 40,
+   "stop_level": 15,
+   "death_policy": "reload"
+  },
+  "grid": {
+   "cls": [
+    "warrior",
+    "mage",
+    "rogue"
+   ]
+  },
+  "cases": [
+   {
+    "id": "beobachtet",
+    "strategy": "beobachtet"
+   },
+   {
+    "id": "sofortkaeufer",
+    "strategy": "sofortkaeufer"
+   },
+   {
+    "id": "zielsparer",
+    "strategy": "zielsparer"
+   },
+   {
+    "id": "vorsichtig",
+    "strategy": "vorsichtig"
+   },
+   {
+    "id": "draufgaenger",
+    "strategy": "draufgaenger"
+   },
+   {
+    "id": "gruppe1",
+    "strategy": "gruppe1"
+   },
+   {
+    "id": "gruppe2",
+    "strategy": "gruppe2"
+   }
+  ]
+ },
+ "variants": [
+  {
+   "id": "product",
+   "label": "product content (unchanged)",
+   "product": true,
+   "patches": [],
+   "lab": {}
+  }
+ ],
+ "cases": 21,
+ "reps": 16
+}

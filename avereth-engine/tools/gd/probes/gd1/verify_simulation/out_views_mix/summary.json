@@ -1,0 +1,4021 @@
+{
+ "schema": "avereth-sim-summary-v1",
+ "task": "adventure.run",
+ "runner": {
+  "rows": 24,
+  "ok": 24,
+  "error": 0,
+  "complete": true,
+  "errors": []
+ },
+ "cells": [
+  {
+   "cell": "product · g-hunt · warrior · party 0 · balanced · reload · wait · kinds=[\"hunt\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "gold": {
+    "n": 4,
+    "p10": 534.4,
+    "p25": 538,
+    "median": 576,
+    "p75": 661.75,
+    "p90": 751.3000000000001,
+    "mean": 623.75
+   },
+   "days": {
+    "n": 4,
+    "p10": 15.7,
+    "p25": 17.95,
+    "median": 20.2,
+    "p75": 23.475,
+    "p90": 27.57,
+    "mean": 21.225
+   },
+   "inputs": {
+    "n": 4,
+    "p10": 147.6,
+    "p25": 153,
+    "median": 173,
+    "p75": 219.25,
+    "p90": 271.90000000000003,
+    "mean": 199.25
+   },
+   "deaths": 8,
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 4,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.48990002040399916
+   },
+   "guild_share": 100,
+   "guild_done": 33,
+   "guild": 34,
+   "playable_share": 20,
+   "idle_days": {
+    "n": 4,
+    "p10": 14.5,
+    "p25": 16.75,
+    "median": 18.5,
+    "p75": 21.5,
+    "p90": 26,
+    "mean": 19.75
+   },
+   "offers": {
+    "n": 4,
+    "p10": 33.7,
+    "p25": 37.75,
+    "median": 41.5,
+    "p75": 47.25,
+    "p90": 54.900000000000006,
+    "mean": 43.5
+   },
+   "hunt_offers": {
+    "n": 4,
+    "p10": 11.3,
+    "p25": 11.75,
+    "median": 12,
+    "p75": 13,
+    "p90": 14.8,
+    "mean": 12.75
+   },
+   "waited_h": {
+    "n": 4,
+    "p10": 296.3,
+    "p25": 346.25,
+    "median": 406,
+    "p75": 484.75,
+    "p90": 568.9000000000001,
+    "mean": 425
+   },
+   "ended": {
+    "limit": 4
+   },
+   "promoted": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "first_promotion_level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "rank_e": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "violations": 0
+  },
+  {
+   "cell": "product · g-mix · warrior · party 0 · balanced · reload · wait · kinds=[\"hunt\",\"catch\",\"drive\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15.5,
+    "p75": 16,
+    "p90": 16,
+    "mean": 15.5
+   },
+   "gold": {
+    "n": 4,
+    "p10": 748.7,
+    "p25": 784.25,
+    "median": 848,
+    "p75": 894.5,
+    "p90": 899,
+    "mean": 830.75
+   },
+   "days": {
+    "n": 4,
+    "p10": 4.58,
+    "p25": 6.65,
+    "median": 8.9,
+    "p75": 10.05,
+    "p90": 10.139999999999999,
+    "mean": 7.8
+   },
+   "inputs": {
+    "n": 4,
+    "p10": 129.4,
+    "p25": 151,
+    "median": 169,
+    "p75": 181.5,
+    "p90": 193.2,
+    "mean": 163.5
+   },
+   "deaths": 5,
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 4,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.48990002040399916
+   },
+   "guild_share": 100,
+   "guild_done": 36,
+   "guild": 40,
+   "playable_share": 34,
+   "idle_days": {
+    "n": 4,
+    "p10": 3.2,
+    "p25": 5,
+    "median": 6.5,
+    "p75": 7,
+    "p90": 7,
+    "mean": 5.5
+   },
+   "offers": {
+    "n": 4,
+    "p10": 15.7,
+    "p25": 19.75,
+    "median": 24,
+    "p75": 26.25,
+    "p90": 26.7,
+    "mean": 22
+   },
+   "hunt_offers": {
+    "n": 4,
+    "p10": 5.9,
+    "p25": 7.25,
+    "median": 8,
+    "p75": 8.25,
+    "p90": 8.7,
+    "mean": 7.5
+   },
+   "waited_h": {
+    "n": 4,
+    "p10": 48.800000000000004,
+    "p25": 87.5,
+    "median": 112.5,
+    "p75": 119,
+    "p90": 124.4,
+    "mean": 94
+   },
+   "ended": {
+    "limit": 4
+   },
+   "promoted": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "first_promotion_level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15.5,
+    "p75": 16,
+    "p90": 16,
+    "mean": 15.5
+   },
+   "rank_e": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "violations": 0
+  },
+  {
+   "cell": "product · g-hunt · mage · party 0 · balanced · reload · wait · kinds=[\"hunt\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "gold": {
+    "n": 4,
+    "p10": 412.5,
+    "p25": 482.25,
+    "median": 635.5,
+    "p75": 771,
+    "p90": 808.8,
+    "mean": 617.75
+   },
+   "days": {
+    "n": 4,
+    "p10": 21.939999999999998,
+    "p25": 22.75,
+    "median": 25.75,
+    "p75": 29.275000000000002,
+    "p90": 31.03,
+    "mean": 26.275000000000002
+   },
+   "inputs": {
+    "n": 4,
+    "p10": 154.2,
+    "p25": 160.5,
+    "median": 169,
+    "p75": 191,
+    "p90": 221.60000000000002,
+    "mean": 182.5
+   },
+   "deaths": 2,
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 4,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.48990002040399916
+   },
+   "guild_share": 100,
+   "guild_done": 42,
+   "guild": 42,
+   "playable_share": 18,
+   "idle_days": {
+    "n": 4,
+    "p10": 20.2,
+    "p25": 22,
+    "median": 24,
+    "p75": 26.5,
+    "p90": 29.200000000000003,
+    "mean": 24.5
+   },
+   "offers": {
+    "n": 4,
+    "p10": 46.3,
+    "p25": 46.75,
+    "median": 51.5,
+    "p75": 58.25,
+    "p90": 62.300000000000004,
+    "mean": 53.5
+   },
+   "hunt_offers": {
+    "n": 4,
+    "p10": 13.6,
+    "p25": 14.5,
+    "median": 15,
+    "p75": 15.5,
+    "p90": 16.4,
+    "mean": 15
+   },
+   "waited_h": {
+    "n": 4,
+    "p10": 424.4,
+    "p25": 446,
+    "median": 507.5,
+    "p75": 583,
+    "p90": 629.8,
+    "mean": 521.5
+   },
+   "ended": {
+    "limit": 4
+   },
+   "promoted": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "first_promotion_level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "rank_e": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "violations": 0
+  },
+  {
+   "cell": "product · g-mix · mage · party 0 · balanced · reload · wait · kinds=[\"hunt\",\"catch\",\"drive\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "gold": {
+    "n": 4,
+    "p10": 478.7,
+    "p25": 550.25,
+    "median": 750.5,
+    "p75": 953.25,
+    "p90": 1029.3,
+    "mean": 753
+   },
+   "days": {
+    "n": 4,
+    "p10": 8.4,
+    "p25": 8.85,
+    "median": 9.399999999999999,
+    "p75": 10.325,
+    "p90": 11.45,
+    "mean": 9.774999999999999
+   },
+   "inputs": {
+    "n": 4,
+    "p10": 115.4,
+    "p25": 119,
+    "median": 129.5,
+    "p75": 138.25,
+    "p90": 138.7,
+    "mean": 127.75
+   },
+   "deaths": 1,
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 4,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.48990002040399916
+   },
+   "guild_share": 100,
+   "guild_done": 36,
+   "guild": 37,
+   "playable_share": 33,
+   "idle_days": {
+    "n": 4,
+    "p10": 6.3,
+    "p25": 6.75,
+    "median": 7.5,
+    "p75": 8.5,
+    "p90": 9.4,
+    "mean": 7.75
+   },
+   "offers": {
+    "n": 4,
+    "p10": 21.9,
+    "p25": 23.25,
+    "median": 24.5,
+    "p75": 25.75,
+    "p90": 27.1,
+    "mean": 24.5
+   },
+   "hunt_offers": {
+    "n": 4,
+    "p10": 7.3,
+    "p25": 7.75,
+    "median": 8,
+    "p75": 8.25,
+    "p90": 8.7,
+    "mean": 8
+   },
+   "waited_h": {
+    "n": 4,
+    "p10": 110.3,
+    "p25": 124.25,
+    "median": 141.5,
+    "p75": 162.5,
+    "p90": 183.20000000000002,
+    "mean": 145.25
+   },
+   "ended": {
+    "limit": 4
+   },
+   "promoted": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "first_promotion_level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "rank_e": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "violations": 0
+  },
+  {
+   "cell": "product · g-hunt · rogue · party 0 · balanced · reload · wait · kinds=[\"hunt\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15,
+    "p90": 15,
+    "mean": 15
+   },
+   "gold": {
+    "n": 4,
+    "p10": 460.3,
+    "p25": 555.25,
+    "median": 646.5,
+    "p75": 704.5,
+    "p90": 739.6,
+    "mean": 613.25
+   },
+   "days": {
+    "n": 4,
+    "p10": 15.58,
+    "p25": 15.85,
+    "median": 16.2,
+    "p75": 17.65,
+    "p90": 19.9,
+    "mean": 17.3
+   },
+   "inputs": {
+    "n": 4,
+    "p10": 130,
+    "p25": 134.5,
+    "median": 157,
+    "p75": 186.75,
+    "p90": 204.3,
+    "mean": 164.25
+   },
+   "deaths": 2,
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 4,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.48990002040399916
+   },
+   "guild_share": 100,
+   "guild_done": 31,
+   "guild": 34,
+   "playable_share": 24,
+   "idle_days": {
+    "n": 4,
+    "p10": 13,
+    "p25": 13,
+    "median": 13.5,
+    "p75": 15.25,
+    "p90": 17.5,
+    "mean": 14.75
+   },
+   "offers": {
+    "n": 4,
+    "p10": 33,
+    "p25": 33,
+    "median": 34,
+    "p75": 37.75,
+    "p90": 42.7,
+    "mean": 36.75
+   },
+   "hunt_offers": {
+    "n": 4,
+    "p10": 10.3,
+    "p25": 10.75,
+    "median": 12,
+    "p75": 13.75,
+    "p90": 15.100000000000001,
+    "mean": 12.5
+   },
+   "waited_h": {
+    "n": 4,
+    "p10": 276,
+    "p25": 280.5,
+    "median": 284.5,
+    "p75": 314.25,
+    "p90": 365.1,
+    "mean": 310.25
+   },
+   "ended": {
+    "limit": 4
+   },
+   "promoted": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "first_promotion_level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15,
+    "p90": 15,
+    "mean": 15
+   },
+   "rank_e": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "violations": 0
+  },
+  {
+   "cell": "product · g-mix · rogue · party 0 · balanced · reload · wait · kinds=[\"hunt\",\"catch\",\"drive\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "gold": {
+    "n": 4,
+    "p10": 511.6,
+    "p25": 647.5,
+    "median": 763,
+    "p75": 902.5,
+    "p90": 1081.6000000000001,
+    "mean": 787
+   },
+   "days": {
+    "n": 4,
+    "p10": 10.6,
+    "p25": 11.5,
+    "median": 12.7,
+    "p75": 14.875,
+    "p90": 17.53,
+    "mean": 13.674999999999999
+   },
+   "inputs": {
+    "n": 4,
+    "p10": 142.5,
+    "p25": 153.75,
+    "median": 181,
+    "p75": 202.75,
+    "p90": 204.1,
+    "mean": 175.5
+   },
+   "deaths": 3,
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 4,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.48990002040399916
+   },
+   "guild_share": 100,
+   "guild_done": 43,
+   "guild": 45,
+   "playable_share": 35,
+   "idle_days": {
+    "n": 4,
+    "p10": 7.2,
+    "p25": 9,
+    "median": 10,
+    "p75": 11.75,
+    "p90": 14.900000000000002,
+    "mean": 10.75
+   },
+   "offers": {
+    "n": 4,
+    "p10": 26.2,
+    "p25": 28,
+    "median": 30.5,
+    "p75": 34.5,
+    "p90": 39,
+    "mean": 32
+   },
+   "hunt_offers": {
+    "n": 4,
+    "p10": 7.6,
+    "p25": 8.5,
+    "median": 9.5,
+    "p75": 10.25,
+    "p90": 10.7,
+    "mean": 9.25
+   },
+   "waited_h": {
+    "n": 4,
+    "p10": 147.4,
+    "p25": 182.5,
+    "median": 203.5,
+    "p75": 246.5,
+    "p90": 321.20000000000005,
+    "mean": 225.5
+   },
+   "ended": {
+    "limit": 4
+   },
+   "promoted": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "first_promotion_level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "rank_e": {
+    "k": 4,
+    "n": 4,
+    "p": 1,
+    "lo": 0.5100999795960008,
+    "hi": 1
+   },
+   "violations": 0
+  }
+ ],
+ "end_state": [
+  {
+   "cell": "product · g-hunt · warrior · party 0 · balanced · reload · wait · kinds=[\"hunt\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "turned_in": {
+    "n": 4,
+    "p10": 8,
+    "p25": 8,
+    "median": 8,
+    "p75": 8.25,
+    "p90": 8.7,
+    "mean": 8.25
+   },
+   "quest_xp_share": 51,
+   "gold": {
+    "n": 4,
+    "p10": 534.4,
+    "p25": 538,
+    "median": 576,
+    "p75": 661.75,
+    "p90": 751.3000000000001,
+    "mean": 623.75
+   },
+   "hp": {
+    "n": 4,
+    "p10": 61.5,
+    "p25": 63.75,
+    "median": 65.5,
+    "p75": 73,
+    "p90": 85.60000000000001,
+    "mean": 71.25
+   },
+   "sta": {
+    "n": 4,
+    "p10": 100,
+    "p25": 100,
+    "median": 100,
+    "p75": 100,
+    "p90": 100,
+    "mean": 100
+   },
+   "mp": {
+    "n": 4,
+    "p10": 100,
+    "p25": 100,
+    "median": 100,
+    "p75": 100,
+    "p90": 100,
+    "mean": 100
+   },
+   "to_e": {
+    "n": 4,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 0,
+    "p90": 0,
+    "mean": 0
+   },
+   "follow_up": null
+  },
+  {
+   "cell": "product · g-mix · warrior · party 0 · balanced · reload · wait · kinds=[\"hunt\",\"catch\",\"drive\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15.5,
+    "p75": 16,
+    "p90": 16,
+    "mean": 15.5
+   },
+   "turned_in": {
+    "n": 4,
+    "p10": 6.6,
+    "p25": 7.5,
+    "median": 8.5,
+    "p75": 10,
+    "p90": 11.8,
+    "mean": 9
+   },
+   "quest_xp_share": 60,
+   "gold": {
+    "n": 4,
+    "p10": 748.7,
+    "p25": 784.25,
+    "median": 848,
+    "p75": 894.5,
+    "p90": 899,
+    "mean": 830.75
+   },
+   "hp": {
+    "n": 4,
+    "p10": 60.9,
+    "p25": 62.25,
+    "median": 63.5,
+    "p75": 71.75,
+    "p90": 85.7,
+    "mean": 70.5
+   },
+   "sta": {
+    "n": 4,
+    "p10": 74,
+    "p25": 74,
+    "median": 75,
+    "p75": 82,
+    "p90": 92.80000000000001,
+    "mean": 81
+   },
+   "mp": {
+    "n": 4,
+    "p10": 100,
+    "p25": 100,
+    "median": 100,
+    "p75": 100,
+    "p90": 100,
+    "mean": 100
+   },
+   "to_e": {
+    "n": 4,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 0,
+    "p90": 0,
+    "mean": 0
+   },
+   "follow_up": null
+  },
+  {
+   "cell": "product · g-hunt · mage · party 0 · balanced · reload · wait · kinds=[\"hunt\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "turned_in": {
+    "n": 4,
+    "p10": 9.3,
+    "p25": 9.75,
+    "median": 10.5,
+    "p75": 11.25,
+    "p90": 11.7,
+    "mean": 10.5
+   },
+   "quest_xp_share": 53,
+   "gold": {
+    "n": 4,
+    "p10": 412.5,
+    "p25": 482.25,
+    "median": 635.5,
+    "p75": 771,
+    "p90": 808.8,
+    "mean": 617.75
+   },
+   "hp": {
+    "n": 4,
+    "p10": 65.6,
+    "p25": 66.5,
+    "median": 81,
+    "p75": 95,
+    "p90": 95,
+    "mean": 80.5
+   },
+   "sta": {
+    "n": 4,
+    "p10": 100,
+    "p25": 100,
+    "median": 100,
+    "p75": 100,
+    "p90": 100,
+    "mean": 100
+   },
+   "mp": {
+    "n": 4,
+    "p10": 82.5,
+    "p25": 84.75,
+    "median": 88,
+    "p75": 90,
+    "p90": 90,
+    "mean": 86.75
+   },
+   "to_e": {
+    "n": 4,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 0,
+    "p90": 0,
+    "mean": 0
+   },
+   "follow_up": null
+  },
+  {
+   "cell": "product · g-mix · mage · party 0 · balanced · reload · wait · kinds=[\"hunt\",\"catch\",\"drive\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "turned_in": {
+    "n": 4,
+    "p10": 8.3,
+    "p25": 8.75,
+    "median": 9,
+    "p75": 9.25,
+    "p90": 9.7,
+    "mean": 9
+   },
+   "quest_xp_share": 62,
+   "gold": {
+    "n": 4,
+    "p10": 478.7,
+    "p25": 550.25,
+    "median": 750.5,
+    "p75": 953.25,
+    "p90": 1029.3,
+    "mean": 753
+   },
+   "hp": {
+    "n": 4,
+    "p10": 64.8,
+    "p25": 67.5,
+    "median": 72.5,
+    "p75": 80.75,
+    "p90": 89.30000000000001,
+    "mean": 75.75
+   },
+   "sta": {
+    "n": 4,
+    "p10": 100,
+    "p25": 100,
+    "median": 100,
+    "p75": 100,
+    "p90": 100,
+    "mean": 100
+   },
+   "mp": {
+    "n": 4,
+    "p10": 81.1,
+    "p25": 84.25,
+    "median": 87.5,
+    "p75": 90.25,
+    "p90": 92.5,
+    "mean": 87
+   },
+   "to_e": {
+    "n": 4,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 0,
+    "p90": 0,
+    "mean": 0
+   },
+   "follow_up": null
+  },
+  {
+   "cell": "product · g-hunt · rogue · party 0 · balanced · reload · wait · kinds=[\"hunt\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15,
+    "p90": 15,
+    "mean": 15
+   },
+   "turned_in": {
+    "n": 4,
+    "p10": 6.3,
+    "p25": 6.75,
+    "median": 8,
+    "p75": 9,
+    "p90": 9,
+    "mean": 7.75
+   },
+   "quest_xp_share": 51,
+   "gold": {
+    "n": 4,
+    "p10": 460.3,
+    "p25": 555.25,
+    "median": 646.5,
+    "p75": 704.5,
+    "p90": 739.6,
+    "mean": 613.25
+   },
+   "hp": {
+    "n": 4,
+    "p10": 65,
+    "p25": 69.5,
+    "median": 80.5,
+    "p75": 90.5,
+    "p90": 93.2,
+    "mean": 79.5
+   },
+   "sta": {
+    "n": 4,
+    "p10": 81.8,
+    "p25": 93.5,
+    "median": 100,
+    "p75": 100,
+    "p90": 100,
+    "mean": 93.5
+   },
+   "mp": {
+    "n": 4,
+    "p10": 100,
+    "p25": 100,
+    "median": 100,
+    "p75": 100,
+    "p90": 100,
+    "mean": 100
+   },
+   "to_e": {
+    "n": 4,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 0,
+    "p90": 0,
+    "mean": 0
+   },
+   "follow_up": null
+  },
+  {
+   "cell": "product · g-mix · rogue · party 0 · balanced · reload · wait · kinds=[\"hunt\",\"catch\",\"drive\"]",
+   "n": 4,
+   "level": {
+    "n": 4,
+    "p10": 15,
+    "p25": 15,
+    "median": 15,
+    "p75": 15.25,
+    "p90": 15.7,
+    "mean": 15.25
+   },
+   "turned_in": {
+    "n": 4,
+    "p10": 9.3,
+    "p25": 9.75,
+    "median": 10.5,
+    "p75": 11.5,
+    "p90": 12.4,
+    "mean": 10.75
+   },
+   "quest_xp_share": 61,
+   "gold": {
+    "n": 4,
+    "p10": 511.6,
+    "p25": 647.5,
+    "median": 763,
+    "p75": 902.5,
+    "p90": 1081.6000000000001,
+    "mean": 787
+   },
+   "hp": {
+    "n": 4,
+    "p10": 45.5,
+    "p25": 52.25,
+    "median": 69,
+    "p75": 85.25,
+    "p90": 91.1,
+    "mean": 68.5
+   },
+   "sta": {
+    "n": 4,
+    "p10": 94.4,
+    "p25": 98,
+    "median": 100,
+    "p75": 100,
+    "p90": 100,
+    "mean": 98
+   },
+   "mp": {
+    "n": 4,
+    "p10": 100,
+    "p25": 100,
+    "median": 100,
+    "p75": 100,
+    "p90": 100,
+    "mean": 100
+   },
+   "to_e": {
+    "n": 4,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 0,
+    "p90": 0,
+    "mean": 0
+   },
+   "follow_up": null
+  }
+ ],
+ "series": [
+  {
+   "variant": "product",
+   "series": "g-hunt",
+   "death_policy": "reload",
+   "setup": "kinds=[\"hunt\"]",
+   "n": 12,
+   "rank_e": {
+    "k": 12,
+    "n": 12,
+    "p": 1,
+    "lo": 0.7574992425007574,
+    "hi": 0.9999999999999998
+   },
+   "days": {
+    "n": 12,
+    "p10": 15.46,
+    "p25": 16.299999999999997,
+    "median": 21.299999999999997,
+    "p75": 24.475,
+    "p90": 30.1,
+    "mean": 21.599999999999998
+   },
+   "inputs": {
+    "n": 12,
+    "p10": 137.7,
+    "p25": 148.5,
+    "median": 169,
+    "p75": 196.5,
+    "p90": 239.4,
+    "mean": 182
+   },
+   "attempts": {
+    "n": 12,
+    "p10": 7.1,
+    "p25": 8,
+    "median": 10,
+    "p75": 11.25,
+    "p90": 13.8,
+    "mean": 10.166666666666666
+   },
+   "turned_in": {
+    "n": 12,
+    "p10": 7.1,
+    "p25": 8,
+    "median": 9,
+    "p75": 9.25,
+    "p90": 10.9,
+    "mean": 8.833333333333334
+   },
+   "guild_share": 100,
+   "deaths": 12,
+   "runs_with_death": {
+    "k": 4,
+    "n": 12,
+    "p": 0.3333333333333333,
+    "lo": 0.13811783989736134,
+    "hi": 0.609382412602386
+   },
+   "first_death_by": {
+    "spirit": 3,
+    "armored_beast": 1
+   },
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 12,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.2425007574992425
+   },
+   "ended": {
+    "limit": 12
+   },
+   "lost_inputs": {
+    "n": 12,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 31,
+    "p90": 38.2,
+    "mean": 17.333333333333332
+   },
+   "gold_at_e": {
+    "n": 12,
+    "p10": 409.40000000000003,
+    "p25": 529.25,
+    "median": 610,
+    "p75": 753.25,
+    "p90": 806.2,
+    "mean": 618.25
+   },
+   "gold": {
+    "n": 12,
+    "p10": 409.40000000000003,
+    "p25": 529.25,
+    "median": 610,
+    "p75": 753.25,
+    "p90": 806.2,
+    "mean": 618.25
+   },
+   "gear_gold": {
+    "n": 12,
+    "p10": 530,
+    "p25": 530,
+    "median": 668,
+    "p75": 698.5,
+    "p90": 821.5,
+    "mean": 646.8333333333334
+   },
+   "promoted": {
+    "k": 12,
+    "n": 12,
+    "p": 1,
+    "lo": 0.7574992425007574,
+    "hi": 0.9999999999999998
+   }
+  },
+  {
+   "variant": "product",
+   "series": "g-mix",
+   "death_policy": "reload",
+   "setup": "kinds=[\"hunt\",\"catch\",\"drive\"]",
+   "n": 12,
+   "rank_e": {
+    "k": 12,
+    "n": 12,
+    "p": 1,
+    "lo": 0.7574992425007574,
+    "hi": 0.9999999999999998
+   },
+   "days": {
+    "n": 12,
+    "p10": 7.83,
+    "p25": 8.85,
+    "median": 10,
+    "p75": 12.05,
+    "p90": 13.280000000000001,
+    "mean": 10.416666666666666
+   },
+   "inputs": {
+    "n": 12,
+    "p10": 115.6,
+    "p25": 131.5,
+    "median": 149.5,
+    "p75": 181.5,
+    "p90": 201.9,
+    "mean": 155.58333333333334
+   },
+   "attempts": {
+    "n": 12,
+    "p10": 9,
+    "p25": 9,
+    "median": 10.5,
+    "p75": 13,
+    "p90": 13.9,
+    "mean": 10.916666666666666
+   },
+   "turned_in": {
+    "n": 12,
+    "p10": 8,
+    "p25": 8.75,
+    "median": 9,
+    "p75": 10.25,
+    "p90": 12.8,
+    "mean": 9.583333333333334
+   },
+   "guild_share": 100,
+   "deaths": 9,
+   "runs_with_death": {
+    "k": 6,
+    "n": 12,
+    "p": 0.5,
+    "lo": 0.2537781703934222,
+    "hi": 0.7462218296065778
+   },
+   "first_death_by": {
+    "spirit": 6
+   },
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 12,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.2425007574992425
+   },
+   "ended": {
+    "limit": 12
+   },
+   "lost_inputs": {
+    "n": 12,
+    "p10": 0,
+    "p25": 0,
+    "median": 8.5,
+    "p75": 23,
+    "p90": 34.7,
+    "mean": 13.666666666666666
+   },
+   "gold_at_e": {
+    "n": 12,
+    "p10": 446.90000000000003,
+    "p25": 689.75,
+    "median": 803.5,
+    "p75": 904.25,
+    "p90": 1063.1000000000001,
+    "mean": 790.25
+   },
+   "gold": {
+    "n": 12,
+    "p10": 446.90000000000003,
+    "p25": 689.75,
+    "median": 803.5,
+    "p75": 904.25,
+    "p90": 1063.1000000000001,
+    "mean": 790.25
+   },
+   "gear_gold": {
+    "n": 12,
+    "p10": 530,
+    "p25": 607.25,
+    "median": 790,
+    "p75": 790,
+    "p90": 821.5,
+    "mean": 717.0833333333334
+   },
+   "promoted": {
+    "k": 12,
+    "n": 12,
+    "p": 1,
+    "lo": 0.7574992425007574,
+    "hi": 0.9999999999999998
+   }
+  }
+ ],
+ "classes": [
+  {
+   "variant": "product",
+   "cls": "warrior",
+   "death_policy": "reload",
+   "n": 8,
+   "rank_e": {
+    "k": 8,
+    "n": 8,
+    "p": 1,
+    "lo": 0.6755843804891231,
+    "hi": 1
+   },
+   "days": {
+    "n": 8,
+    "p10": 6.42,
+    "p25": 9.45,
+    "median": 12.2,
+    "p75": 19.7,
+    "p90": 23.93,
+    "mean": 14.512500000000001
+   },
+   "inputs": {
+    "n": 8,
+    "p10": 135.3,
+    "p25": 153,
+    "median": 169,
+    "p75": 192.75,
+    "p90": 232.79999999999998,
+    "mean": 181.375
+   },
+   "attempts": {
+    "n": 8,
+    "p10": 7.7,
+    "p25": 8,
+    "median": 10.5,
+    "p75": 13.25,
+    "p90": 14.6,
+    "mean": 10.875
+   },
+   "turned_in": {
+    "n": 8,
+    "p10": 7.4,
+    "p25": 8,
+    "median": 8,
+    "p75": 9,
+    "p90": 10.2,
+    "mean": 8.625
+   },
+   "guild_share": 100,
+   "deaths": 13,
+   "runs_with_death": {
+    "k": 5,
+    "n": 8,
+    "p": 0.625,
+    "lo": 0.3057378545838018,
+    "hi": 0.863158240538479
+   },
+   "first_death_by": {
+    "spirit": 5
+   },
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 8,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.3244156195108769
+   },
+   "ended": {
+    "limit": 8
+   },
+   "lost_inputs": {
+    "n": 8,
+    "p10": 0,
+    "p25": 0,
+    "median": 24.5,
+    "p75": 32.75,
+    "p90": 56.59999999999999,
+    "mean": 27.875
+   },
+   "gold_at_e": {
+    "n": 8,
+    "p10": 537.6,
+    "p25": 594,
+    "median": 764.5,
+    "p75": 831.25,
+    "p90": 895,
+    "mean": 727.25
+   },
+   "gold": {
+    "n": 8,
+    "p10": 537.6,
+    "p25": 594,
+    "median": 764.5,
+    "p75": 831.25,
+    "p90": 895,
+    "mean": 727.25
+   },
+   "gear_gold": {
+    "n": 8,
+    "p10": 593.4,
+    "p25": 659.25,
+    "median": 668,
+    "p75": 678,
+    "p90": 774,
+    "mean": 680.25
+   },
+   "promoted": {
+    "k": 8,
+    "n": 8,
+    "p": 1,
+    "lo": 0.6755843804891231,
+    "hi": 1
+   }
+  },
+  {
+   "variant": "product",
+   "cls": "mage",
+   "death_policy": "reload",
+   "n": 8,
+   "rank_e": {
+    "k": 8,
+    "n": 8,
+    "p": 1,
+    "lo": 0.6755843804891231,
+    "hi": 1
+   },
+   "days": {
+    "n": 8,
+    "p10": 8.799999999999999,
+    "p25": 9.549999999999999,
+    "median": 16.799999999999997,
+    "p75": 24.475,
+    "p90": 29.47,
+    "mean": 18.025
+   },
+   "inputs": {
+    "n": 8,
+    "p10": 118.6,
+    "p25": 133.75,
+    "median": 144.5,
+    "p75": 166.5,
+    "p90": 194.39999999999998,
+    "mean": 155.125
+   },
+   "attempts": {
+    "n": 8,
+    "p10": 9,
+    "p25": 9,
+    "median": 10,
+    "p75": 10.25,
+    "p90": 11.899999999999999,
+    "mean": 10.25
+   },
+   "turned_in": {
+    "n": 8,
+    "p10": 8.7,
+    "p25": 9,
+    "median": 9.5,
+    "p75": 10.25,
+    "p90": 11.3,
+    "mean": 9.75
+   },
+   "guild_share": 100,
+   "deaths": 3,
+   "runs_with_death": {
+    "k": 2,
+    "n": 8,
+    "p": 0.25,
+    "lo": 0.07147768885802765,
+    "hi": 0.5907301208974108
+   },
+   "first_death_by": {
+    "armored_beast": 1,
+    "spirit": 1
+   },
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 8,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.3244156195108769
+   },
+   "ended": {
+    "limit": 8
+   },
+   "lost_inputs": {
+    "n": 8,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 4.25,
+    "p90": 23.599999999999994,
+    "mean": 7
+   },
+   "gold_at_e": {
+    "n": 8,
+    "p10": 411.5,
+    "p25": 498.5,
+    "median": 670,
+    "p75": 853.25,
+    "p90": 961.6999999999999,
+    "mean": 685.375
+   },
+   "gold": {
+    "n": 8,
+    "p10": 411.5,
+    "p25": 498.5,
+    "median": 670,
+    "p75": 853.25,
+    "p90": 961.6999999999999,
+    "mean": 685.375
+   },
+   "gear_gold": {
+    "n": 8,
+    "p10": 530,
+    "p25": 530,
+    "median": 790,
+    "p75": 825,
+    "p90": 825,
+    "mean": 705.625
+   },
+   "promoted": {
+    "k": 8,
+    "n": 8,
+    "p": 1,
+    "lo": 0.6755843804891231,
+    "hi": 1
+   }
+  },
+  {
+   "variant": "product",
+   "cls": "rogue",
+   "death_policy": "reload",
+   "n": 8,
+   "rank_e": {
+    "k": 8,
+    "n": 8,
+    "p": 1,
+    "lo": 0.6755843804891231,
+    "hi": 1
+   },
+   "days": {
+    "n": 8,
+    "p10": 11.4,
+    "p25": 13.05,
+    "median": 15.7,
+    "p75": 17.125,
+    "p90": 19.93,
+    "mean": 15.4875
+   },
+   "inputs": {
+    "n": 8,
+    "p10": 132.6,
+    "p25": 136.5,
+    "median": 168.5,
+    "p75": 202.75,
+    "p90": 208.3,
+    "mean": 169.875
+   },
+   "attempts": {
+    "n": 8,
+    "p10": 7,
+    "p25": 8.5,
+    "median": 10.5,
+    "p75": 12.25,
+    "p90": 13.6,
+    "mean": 10.5
+   },
+   "turned_in": {
+    "n": 8,
+    "p10": 6.7,
+    "p25": 8.5,
+    "median": 9,
+    "p75": 10.25,
+    "p90": 11.6,
+    "mean": 9.25
+   },
+   "guild_share": 100,
+   "deaths": 5,
+   "runs_with_death": {
+    "k": 3,
+    "n": 8,
+    "p": 0.375,
+    "lo": 0.13684175946152105,
+    "hi": 0.6942621454161982
+   },
+   "first_death_by": {
+    "spirit": 3
+   },
+   "runs_ended_by_death": {
+    "k": 0,
+    "n": 8,
+    "p": 0,
+    "lo": 0,
+    "hi": 0.3244156195108769
+   },
+   "ended": {
+    "limit": 8
+   },
+   "lost_inputs": {
+    "n": 8,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 22.75,
+    "p90": 34.3,
+    "mean": 11.625
+   },
+   "gold_at_e": {
+    "n": 8,
+    "p10": 413.8,
+    "p25": 561.25,
+    "median": 704,
+    "p75": 773,
+    "p90": 922.4,
+    "mean": 700.125
+   },
+   "gold": {
+    "n": 8,
+    "p10": 413.8,
+    "p25": 561.25,
+    "median": 704,
+    "p75": 773,
+    "p90": 922.4,
+    "mean": 700.125
+   },
+   "gear_gold": {
+    "n": 8,
+    "p10": 530,
+    "p25": 530,
+    "median": 660,
+    "p75": 790,
+    "p90": 790,
+    "mean": 660
+   },
+   "promoted": {
+    "k": 8,
+    "n": 8,
+    "p": 1,
+    "lo": 0.6755843804891231,
+    "hi": 1
+   }
+  }
+ ],
+ "class_pool": [
+  "level",
+  "potions",
+  "max_contracts",
+  "stop_level",
+  "max_days",
+  "strategy",
+  "fallback",
+  "label",
+  "kinds"
+ ],
+ "reference": "g-hunt",
+ "paired": [
+  {
+   "variant": "product",
+   "series": "g-mix",
+   "death_policy": "reload",
+   "setup": "kinds=[\"hunt\",\"catch\",\"drive\"]",
+   "pairs": 12,
+   "both": 12,
+   "days_diff": {
+    "n": 12,
+    "p10": -19.860000000000003,
+    "p25": -16.65,
+    "median": -11.75,
+    "p75": -6.3999999999999995,
+    "p90": -2.439999999999998,
+    "mean": -11.183333333333332
+   },
+   "inputs_diff": {
+    "n": 12,
+    "p10": -124.19999999999999,
+    "p25": -76.5,
+    "median": -27,
+    "p75": 25.5,
+    "p90": 63.00000000000001,
+    "mean": -26.416666666666668
+   },
+   "faster": {
+    "k": 11,
+    "n": 12,
+    "p": 0.9166666666666666,
+    "lo": 0.6461140782014047,
+    "hi": 0.9851352905492264
+   },
+   "deaths_ref": 12,
+   "deaths": 9,
+   "only_ref": 0,
+   "only_this": 0,
+   "p": 1
+  }
+ ],
+ "unpaired": {
+  "missing": 0,
+  "ambiguous": 0,
+  "seed_mismatch": 0,
+  "axis": [
+   "kinds",
+   "label"
+  ]
+ },
+ "deaths_by": [
+  {
+   "cls": "warrior",
+   "where": "site",
+   "foes": "spirit",
+   "n": 13
+  },
+  {
+   "cls": "rogue",
+   "where": "site",
+   "foes": "spirit",
+   "n": 4
+  },
+  {
+   "cls": "mage",
+   "where": "site",
+   "foes": "armored_beast",
+   "n": 2
+  },
+  {
+   "cls": "mage",
+   "where": "site",
+   "foes": "spirit",
+   "n": 1
+  },
+  {
+   "cls": "rogue",
+   "where": "road",
+   "foes": "feline",
+   "n": 1
+  }
+ ],
+ "encounters": [
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": 4,
+   "elites": 0,
+   "where": "site",
+   "n": 18,
+   "win": 7,
+   "fled": 3,
+   "death": 8,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": 5,
+   "elites": 0,
+   "where": "site",
+   "n": 11,
+   "win": 3,
+   "fled": 4,
+   "death": 4,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": 3,
+   "elites": 0,
+   "where": "site",
+   "n": 8,
+   "win": 5,
+   "fled": 0,
+   "death": 3,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": 6,
+   "elites": 0,
+   "where": "site",
+   "n": 3,
+   "win": 0,
+   "fled": 0,
+   "death": 3,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "armored_beast",
+   "count": 1,
+   "gap": 6,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 0,
+   "fled": 0,
+   "death": 2,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -3,
+   "elites": 0,
+   "where": "road",
+   "n": 3,
+   "win": 2,
+   "fled": 0,
+   "death": 1,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 12,
+   "win": 12,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 12,
+   "win": 12,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 8,
+   "win": 8,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 6,
+   "win": 6,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": 2,
+   "elites": 0,
+   "where": "site",
+   "n": 6,
+   "win": 6,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 5,
+   "win": 5,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 5,
+   "win": 5,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -11,
+   "elites": 0,
+   "where": "site",
+   "n": 5,
+   "win": 5,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -7,
+   "elites": 0,
+   "where": "site",
+   "n": 5,
+   "win": 5,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -4,
+   "elites": 0,
+   "where": "site",
+   "n": 4,
+   "win": 4,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 4,
+   "win": 4,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -2,
+   "elites": 0,
+   "where": "site",
+   "n": 4,
+   "win": 4,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 4,
+   "win": 4,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "armored_beast",
+   "count": 1,
+   "gap": 5,
+   "elites": 0,
+   "where": "site",
+   "n": 4,
+   "win": 2,
+   "fled": 2,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -2,
+   "elites": 0,
+   "where": "site",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": 3,
+   "elites": 0,
+   "where": "site",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 2,
+   "gap": -4,
+   "elites": 0,
+   "where": "site",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": -7,
+   "elites": 0,
+   "where": "road",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": 2,
+   "elites": 0,
+   "where": "site",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -5,
+   "elites": 0,
+   "where": "site",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -6,
+   "elites": 0,
+   "where": "site",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -3,
+   "elites": 0,
+   "where": "site",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -13,
+   "elites": 0,
+   "where": "road",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "goblin",
+   "count": 1,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 3,
+   "win": 3,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "aquatic",
+   "count": 2,
+   "gap": 4,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "aquatic",
+   "count": 1,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": -2,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 2,
+   "gap": -3,
+   "elites": 0,
+   "where": "road",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": -2,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 2,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": 4,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": 2,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 2,
+   "gap": -12,
+   "elites": 0,
+   "where": "road",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": -12,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -7,
+   "elites": 0,
+   "where": "road",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -13,
+   "elites": 0,
+   "where": "road",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -11,
+   "elites": 0,
+   "where": "road",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 2,
+   "gap": -5,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -8,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": 4,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -5,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 2,
+   "gap": -11,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": 2,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": -4,
+   "elites": 0,
+   "where": "road",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": -3,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -4,
+   "elites": 0,
+   "where": "road",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -10,
+   "elites": 0,
+   "where": "road",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "deer",
+   "count": 2,
+   "gap": 2,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": 2,
+   "elites": 0,
+   "where": "site",
+   "n": 2,
+   "win": 2,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -1,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": 4,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "aquatic",
+   "count": 1,
+   "gap": -3,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": -11,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "aquatic",
+   "count": 1,
+   "gap": 3,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "aquatic",
+   "count": 1,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 3,
+   "gap": -12,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -7,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": -5,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "goblin",
+   "count": 3,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": -9,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 2,
+   "gap": -4,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 3,
+   "gap": -4,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 2,
+   "gap": 3,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 3,
+   "gap": -8,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": -1,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": 6,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": -9,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": -8,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -3,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -4,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -12,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 2,
+   "gap": -8,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 3,
+   "gap": -13,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": 6,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": 5,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "armored_beast",
+   "count": 1,
+   "gap": 2,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "aquatic",
+   "count": 1,
+   "gap": 7,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "aquatic",
+   "count": 1,
+   "gap": 4,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 4,
+   "gap": -5,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 4,
+   "gap": -7,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 2,
+   "gap": -3,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 2,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -8,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -8,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": -7,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -9,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -6,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": -6,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 3,
+   "gap": 2,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": -7,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": -9,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -6,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -14,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": -2,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 2,
+   "gap": -2,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": 3,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 2,
+   "gap": -7,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 2,
+   "gap": -8,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -2,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "goblin",
+   "count": 2,
+   "gap": -7,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "goblin",
+   "count": 1,
+   "gap": -9,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": -12,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": -1,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 2,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": 3,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": -10,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 3,
+   "gap": -4,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": -8,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": -12,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 2,
+   "gap": -13,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 2,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": -6,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -5,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": -8,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 4,
+   "gap": -10,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "armored_beast",
+   "count": 1,
+   "gap": 0,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 2,
+   "gap": -7,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "armored_beast",
+   "count": 1,
+   "gap": -12,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -1,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -4,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -5,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 2,
+   "gap": -6,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 1,
+   "gap": -12,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -4,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": 4,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 2,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "armored_beast",
+   "count": 1,
+   "gap": -5,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": -6,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 4,
+   "gap": -9,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 2,
+   "gap": -1,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -5,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 1,
+   "gap": -9,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "goblin",
+   "count": 2,
+   "gap": 1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "goblin",
+   "count": 1,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "aquatic",
+   "count": 1,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": -6,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "feline",
+   "count": 2,
+   "gap": -5,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": -5,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "arthropod",
+   "count": 5,
+   "gap": -7,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -9,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "deer",
+   "count": 2,
+   "gap": 3,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "deer",
+   "count": 2,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "bear",
+   "count": 1,
+   "gap": -14,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 3,
+   "gap": -14,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "serpent",
+   "count": 1,
+   "gap": -7,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -12,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": 4,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "spirit",
+   "count": 1,
+   "gap": -10,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 1,
+   "gap": -5,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -10,
+   "elites": 0,
+   "where": "road",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "rat",
+   "count": 1,
+   "gap": -10,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "raptor",
+   "count": 2,
+   "gap": -4,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "aquatic",
+   "count": 2,
+   "gap": -1,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  },
+  {
+   "variant": "product",
+   "foes": "slime",
+   "count": 1,
+   "gap": -12,
+   "elites": 0,
+   "where": "site",
+   "n": 1,
+   "win": 1,
+   "fled": 0,
+   "death": 0,
+   "other": 0
+  }
+ ],
+ "board_kinds": {
+  "hunt": 342,
+  "TARGET": 130,
+  "BRING": 309,
+  "DISABLE": 107,
+  "CLEAR": 193,
+  "REACH+RECOVER": 165,
+  "DRIVE": 28,
+  "SUPPLY": 68,
+  "REACH+KEEP": 88,
+  "FREE+KEEP": 120,
+  "catch": 55,
+  "drive": 10
+ },
+ "road_pulse": {
+  "fights": 67,
+  "matched": 67,
+  "anonymous": 67,
+  "lands": {
+   "cael": 67
+  },
+  "families": {
+   "encroach": 21,
+   "vigil": 5,
+   "feint": 17,
+   "defend": 10,
+   "spring": 6,
+   "hunt": 8
+  }
+ },
+ "violations": 0,
+ "errors": 0
+}

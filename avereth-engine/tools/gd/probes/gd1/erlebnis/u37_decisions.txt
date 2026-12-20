@@ -1,0 +1,136 @@
+1 R   Erschaffung                | Rogue
+3 R   Erschaffung                | Long Lunge + Razor Cut
+5 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+7 Ro  Abgabe/Gilde               | I pay the clerk 20 gold for Guild registration and give my name.
+9 R   Auftragswahl               | I take on the contract: Mill Rat Hunt at Ashbridge countryside.
+11 Ro  Weg                        | I head for Miller’s Run.
+13 Ro  Annaeherung                | I move closer to River Slime A.
+15 R   Eroeffnung                 | I try Long Lunge on River Slime A.
+17 R   Wechsel zu Razor Cut       | I try Razor Cut on River Slime A.
+19 R   Wechsel zu go for          | I go for River Slime A.
+21 S   Stat-Dump                  | #assign AGI 4 PER 1
+23 R   Eroeffnung                 | I try Long Lunge on River Slime B.
+25 R   Wechsel zu Razor Cut       | I try Razor Cut on River Slime B.
+27 S   Stat-Dump                  | #assign AGI 5
+29 S   Rast ohne Kosten           | #rest 60
+31 Ro  Suche/Feldarbeit/Lesen     | *i look around for rats*
+33 Ro  Suche/Feldarbeit/Lesen     | *i follow the tracks behind the building*
+35 Ro  Suche/Feldarbeit/Lesen     | *i walk towards the slap and lift it up to look under it*
+37 R?  Freitext                   | *i go in ready for the rats*
+39 R   Eroeffnung                 | I try Razor Cut on Mill Rat A.
+41 Ro  Annaeherung                | I move closer.
+43 R   Eroeffnung                 | I try Long Lunge on Mill Rat B.
+45 R   Wechsel zu Razor Cut       | I try Razor Cut on Mill Rat D.
+47 S   Stat-Dump                  | #assign AGI 5
+49 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+51 Ro  Abgabe/Gilde               | I hand in the contract: Mill Rat Hunt at Ashbridge countryside.
+53 R   Auftragswahl               | I take on the contract: Bounty on the Palisade Chief.
+55 S   Rast ohne Kosten           | #rest 120
+57 Ro  Weg                        | I head for the gate of Mossback Warrens.
+59 Ro  Weg                        | I enter Mossback Warrens, keeping out of sight.
+61 R   Eroeffnung                 | I move closer to Goblin Lookout A, then try Long Lunge on Goblin Lookout A.
+63 R   Wechsel zu Razor Cut       | I try Razor Cut on Goblin Lookout A.
+65 S   Wiederholung Razor Cut     | I try Razor Cut on Goblin Lookout B.
+67 S   Wiederholung Razor Cut     | I try Razor Cut on Goblin Lookout B.
+69 S   Stat-Dump                  | #assign AGI 10
+71 S   Rast ohne Kosten           | #rest until dawn
+73 Ro  Weg                        | I press on into the unexplored part 2 of level 1, keeping out of sight.
+75 R   Eroeffnung                 | I sprint at Goblin Spearman A.
+77 R   Wechsel zu Long Lunge      | I try Long Lunge on Goblin Spearman A.
+79 R   Wechsel zu Razor Cut       | I try Razor Cut on Goblin Spearman A.
+81 S   Wiederholung Razor Cut     | I move closer to Goblin Spearman B, then try Razor Cut on Goblin Spearman B.
+83 S   Stat-Dump                  | #assign VIT 5
+85 S   Rast ohne Kosten           | #rest 120
+87 Ro  Weg                        | I press on into the unexplored part 3 of level 1, keeping out of sight.
+89 Ro  Weg                        | I press on into the unexplored part 4 of level 1, keeping out of sight.
+91 R   Eroeffnung                 | I try Long Lunge on Palisade Chief.
+93 R   Wechsel zu Razor Cut       | I try Razor Cut on Palisade Chief.
+95 R   Wechsel zu go for          | I go for Palisade Chief.
+97 S   Stat-Dump                  | #assign PER 5
+99 Ro  Weg                        | I leave Mossback Warrens and head on to Adventurers' Guild hall, Ashbridge.
+101 Ro  Abgabe/Gilde               | I hand in the contract: Bounty on the Palisade Chief.
+103 S   Stat-Dump                  | #assign PER 5
+105 Ro  Suche/Feldarbeit/Lesen     | I read the notices on the board.
+107 R   Auftragswahl               | I take on the contract: Reclaim the Workyard · Plover Farm.
+109 Ro  Weg                        | I head for Plover Farm.
+111 Ro  Annaeherung                | I move closer.
+113 R   Eroeffnung                 | I try Long Lunge on River Slime A.
+115 R   Wechsel zu Razor Cut       | I try Razor Cut on River Slime B.
+117 S   Stat-Dump                  | #assign AGI 2 PER 3
+119 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+121 Ro  Abgabe/Gilde               | I hand in the contract: Reclaim the Workyard · Plover Farm.
+123 S   Rast ohne Kosten           | #rest until dawn
+125 Ro  Suche/Feldarbeit/Lesen     | I read the notices on the board.
+127 R   Auftragswahl               | I take on the contract: Bark Walker Hunt at The Stag Roads.
+129 Ro  Weg                        | I head for The Stag Roads.
+131 Ro  Suche/Feldarbeit/Lesen     | *i look around for the walker*
+133 R   Eroeffnung                 | I move closer to Bark Walker A, then try Long Lunge on Bark Walker A.
+135 R   Wechsel zu Razor Cut       | I try Razor Cut on Bark Walker A.
+137 S   Wiederholung Razor Cut     | I try Razor Cut on Bark Walker A.
+139 S   Wiederholung Razor Cut     | I try Razor Cut on Bark Walker A.
+141 S   Wiederholung Razor Cut     | I try Razor Cut on Bark Walker A.
+143 S   Stat-Dump                  | #assign VIT 2 AGI 8
+145 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+147 Ro  Abgabe/Gilde               | I hand in the contract: Bark Walker Hunt at The Stag Roads.
+149 S   Stat-Dump                  | #assign AGI 10
+151 S   Rast ohne Kosten           | #rest until dawn
+153 Ro  Suche/Feldarbeit/Lesen     | I read the notices on the board.
+155 R   Auftragswahl               | I take on the contract: Thorn Runner Hunt at Shelter Fringe.
+157 Ro  Weg                        | I head for Shelter Fringe.
+159 Ro  Suche/Feldarbeit/Lesen     | *i look around for quills*
+161 Ro  Suche/Feldarbeit/Lesen     | *i follow the tracks of the snagged quills to search for the thorn runners*
+163 R   Eroeffnung                 | I move closer to Thorn Runner B, then try Long Lunge on Thorn Runner B.
+165 Ro  Suche/Feldarbeit/Lesen     | *i look for another*
+167 R   Eroeffnung                 | I sprint at Thorn Runner C.
+169 R   Wechsel zu Long Lunge      | I try Long Lunge on Thorn Runner C.
+171 R   Wachstum                   | #passives accept dec.passive.insight_practice
+173 R   Wachstum                   | Accept Needle-Edge Rogue
+175 S   Stat-Dump                  | #assign AGI 5
+177 R   Wachstum                   | Accept Rushing Razor Cut
+179 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+181 Ro  Abgabe/Gilde               | I hand in the contract: Thorn Runner Hunt at Shelter Fringe.
+183 Ro  Suche/Feldarbeit/Lesen     | I read the notices on the board.
+185 Ro  Verwaltung                 | #outfit %5B%22d20433b5%22%2C%5B%5B%22armor%22%2C%22obj.reward.enct41.monmossback_warrens_c
+187 Ro  Weg                        | I head for The Dry Scale.
+189 Ro  Verkauf                    | I sell 1 × F-Rank Crude Goblin Spearman Knife, 1 × F-Rank Crude Goblin Chief Spear to Flet
+191 Ro  Verkauf                    | I sell 5 × F-Rank River Slime Gel, 1 × F-Rank Mill Rat Tail, 2 × F-Rank Mill Rat Pelt, 2 ×
+193 Ro  Weg                        | I head for Flint & Bell.
+195 Ro  Besorgung                  | I ask Smith what wares and prices are available.
+197 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+199 R?  Freitext                   | Hello. i just Evolved my quest can you tell me about the possibilities of advancing my adv
+201 Ro  Abgabe/Gilde               | promote me please
+203 Ro  Suche/Feldarbeit/Lesen     | I read the notices on the board.
+205 R   Auftragswahl               | I take on the contract: Remove the False Signal · Boar Brow.
+207 Ro  Weg                        | I head for Boar Brow.
+209 Ro  Annaeherung                | I move closer.
+211 Ro  Annaeherung                | I move closer.
+213 R   Eroeffnung                 | I try Long Lunge on Grey Wolf A.
+215 R   Wechsel zu Razor Cut       | I try Razor Cut on Grey Wolf B.
+217 S   Wiederholung Razor Cut     | I try Razor Cut on Grey Wolf C.
+219 S   Wiederholung Razor Cut     | I try Razor Cut on Grey Wolf D.
+221 S   Wiederholung Razor Cut     | I try Razor Cut on Grey Wolf E.
+223 Ro  Weg                        | I head for Boar Brow.
+225 Ro  Suche/Feldarbeit/Lesen     | *i walk up and disable the false signal*
+227 Ro  Suche/Feldarbeit/Lesen     | *i try again*
+229 Ro  Suche/Feldarbeit/Lesen     | *i try again*
+231 Ro  Suche/Feldarbeit/Lesen     | *i try again to disable the false signal*
+233 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+235 Ro  Abgabe/Gilde               | I hand in the contract: Remove the False Signal · Boar Brow.
+237 S   Stat-Dump                  | #assign AGI 10
+239 Ro  Weg                        | I head for Flint & Bell.
+241 R   Ausruestungskauf           | I buy 1 × Split Second · superior E-Rank dagger (superior · Ashbridge · Split Second · cri
+243 Ro  Verwaltung                 | #outfit %5B%225098a37b%22%2C%5B%5B%22weapon%22%2C%22obj.t241.split_second_superior_e_rank_
+245 Ro  Verkauf                    | I sell 1 × Starter Dagger to Smith for 40 gold in total.
+247 S   Rast ohne Kosten           | #rest until dawn
+249 Ro  Weg                        | I head for Adventurers' Guild hall, Ashbridge.
+251 R   Auftragswahl               | I take on the contract: Bounty on the Moss Shaman.
+253 Ro  Weg                        | I head for the gate of Mossback Warrens.
+255 Ro  Weg                        | I enter Mossback Warrens, keeping out of sight.
+257 Ro  Weg                        | I head for the part 2 of level 1, keeping out of sight.
+259 Ro  Weg                        | I head for the part 3 of level 1, keeping out of sight.
+261 Ro  Weg                        | I head for the part 4 of level 1, keeping out of sight.
+263 Ro  Weg                        | I take the way down, unexplored, to part 1 of level 2, keeping out of sight.
+265 Ro  Weg                        | I press on into the unexplored part 2 of level 2, keeping out of sight.
+267 Ro  Weg                        | I press on into the unexplored part 3 of level 2, keeping out of sight.
+{"file":"u37c/chat.jsonl","n":134,"cnt":{"R":38,"Ro":66,"S":28,"R?":2},"byWhy":{"R:Erschaffung":2,"Ro:Weg":31,"Ro:Abgabe/Gilde":8,"R:Auftragswahl":7,"Ro:Annaeherung":5,"R:Eroeffnung":12,"R:Wechsel":13,"S:Stat-Dump":12,"S:Rast":7,"Ro:Suche/Feldarbeit/Lesen":16,"R?:Freitext":2,"S:Wiederholung":9,"R:Wachstum":3,"Ro:Verwaltung":2,"Ro:Verkauf":3,"Ro:Besorgung":1,"R:Ausruestungskauf":1}}
+echte Entscheidungen pro aktiver Stunde: 20.2 | Eingaben pro Stunde: 71

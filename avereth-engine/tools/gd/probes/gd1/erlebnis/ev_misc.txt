@@ -1,0 +1,225 @@
+== u38/events.json
+5 quest.created {"id":"quest.mill_rat_hunt_at_ashbridge_countryside","fam":"hunt","title":"Mill Rat Hunt at Ashbridge countryside","lvl":1}
+5 quest.created {"id":"quest.clear_mossback_warrens_level_1","fam":"clear","title":"Clear Mossback Warrens, level 1","lvl":5}
+5 quest.created {"id":"quest.live_capture_river_slime_wicker_pool","fam":"capture","title":"Live Capture: River Slime · Wicker Pool","lvl":1}
+5 quest.created {"id":"quest.supply_the_caravan","fam":"supply","title":"Supply the Caravan","lvl":2}
+5 quest.created {"id":"quest.remove_the_false_signal_sheep_ford","fam":"interrupt","title":"Remove the False Signal · Sheep Ford","lvl":3}
+6 time.advanced {"m":5,"why":"travel"}
+6 pulse.outcome {"v":2,"turn":3,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":1,"creatures":0,"fe
+12 time.advanced {"m":5,"why":"travel"}
+12 pulse.outcome {"v":2,"turn":6,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":2,"creatures":0,"fe
+14 time.advanced {"m":40,"why":"travel"}
+14 pulse.outcome {"v":2,"turn":7,"rolled":true,"open":true,"kind":"trace","narrated":"likely","heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures"
+15 time.advanced {"m":10,"why":"field work"}
+16 pulse.outcome {"v":2,"turn":8,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"fe
+18 time.advanced {"m":40,"why":"travel"}
+18 pulse.outcome {"v":2,"turn":9,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"fe
+28 time.advanced {"m":10,"why":"travel"}
+28 time.advanced {"m":15,"why":"travel"}
+28 pulse.outcome {"v":2,"turn":13,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":1,"creatures":0,"f
+30 pulse.outcome {"v":2,"turn":14,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"f
+32 pulse.outcome {"v":2,"turn":15,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"f
+34 time.advanced {"m":15,"why":"travel"}
+34 pulse.outcome {"v":2,"turn":16,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":1,"creatures":0,"f
+38 time.advanced {"m":15,"why":"travel"}
+38 pulse.outcome {"v":2,"turn":18,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"f
+39 object.consumed {"id":"obj.t31.hard_goat_cheese_wedge","by":"guild","qty":1}
+39 object.consumed {"id":"obj.t35.travel_rations","by":"guild","qty":2}
+46 time.advanced {"m":20,"why":"travel"}
+46 pulse.outcome {"v":2,"turn":21,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":1,"
+47 check.recorded {"what":"Capture alive · river slime","stat":"AGI","actor":12,"opposition":3,"chance":80,"roll":29,"success":true,"claimed":true,"by":"engine","seq":1,"feature":null,"aim":"catch","difficulty":"easy"}
+47 time.advanced {"m":10,"why":"field work"}
+50 time.advanced {"m":20,"why":"travel"}
+50 pulse.outcome {"v":2,"turn":23,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"f
+54 time.advanced {"m":5,"why":"travel"}
+54 pulse.outcome {"v":2,"turn":25,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":2,"persons":0,"creatures":0,"f
+57 object.consumed {"id":"obj.t55.fine_f_rank_bow","by":"equipped"}
+60 time.advanced {"m":55,"why":"travel"}
+60 time.advanced {"m":15,"why":"travel"}
+60 pulse.outcome {"v":2,"turn":27,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"f
+61 check.recorded {"what":"mill rat","stat":null,"actor":null,"opposition":null,"chance":null,"roll":null,"success":true,"claimed":true,"by":"engine","seq":1,"hunt":true,"search":true,"at":"loc.ashbridge.umland.the_mill_on_the_stream","focus":["mill","rat"],"found":null,"sig":"
+62 time.advanced {"m":20,"why":"activity"}
+62 pulse.outcome {"v":2,"turn":28,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":4,"
+63 object.consumed {"id":"obj.t55.standard_arrow","by":"pc","qty":1}
+65 object.consumed {"id":"obj.t55.standard_arrow","by":"pc","qty":1}
+67 object.consumed {"id":"obj.t55.standard_arrow","by":"pc","qty":1}
+67 time.advanced {"m":1,"why":"combat"}
+71 object.consumed {"id":"obj.t55.standard_arrow","by":"pc","qty":1}
+71 time.advanced {"m":1,"why":"combat"}
+78 time.advanced {"m":70,"why":"travel"}
+78 pulse.outcome {"v":2,"turn":34,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"f
+81 time.advanced {"m":60,"why":"train"}
+82 pulse.outcome {"v":2,"turn":36,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"
+86 time.advanced {"m":20,"why":"travel"}
+86 pulse.outcome {"v":2,"turn":38,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatures":0,"f
+88 time.advanced {"m":15,"why":"travel"}
+88 check.recorded {"label":"Stealth (AGI 15) vs Detection of lean greenish-grey sentries by the ember (PER 5)","actor_score":15,"opposition":5,"chance":75,"roll":49,"success":true,"note":null,"by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s1","turn":39,"se
+88 pulse.outcome {"v":2,"turn":39,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":2,"
+95 time.advanced {"m":1,"why":"combat"}
+102 time.advanced {"m":15,"why":"travel"}
+102 check.recorded {"label":"Stealth (AGI 20) vs Detection of lean goblins with rough-barked spears ti (PER 5)","actor_score":20,"opposition":5,"chance":80,"roll":7,"success":true,"note":null,"by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s2","turn":45,"seq
+105 time.advanced {"m":1,"why":"combat"}
+110 time.advanced {"m":15,"why":"travel"}
+110 check.recorded {"label":"Stealth","automatic":true,"success":true,"note":"nobody present to notice (automatic, no roll)","by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s3","turn":48,"seq":1}
+112 time.advanced {"m":15,"why":"travel"}
+112 check.recorded {"label":"Stealth (AGI 22) vs Detection of Palisade Chief (PER 5)","actor_score":22,"opposition":5,"chance":81.48,"roll":57,"success":true,"note":null,"by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s4","turn":49,"seq":1}
+113 object.consumed {"id":"obj.t55.standard_arrow","by":"pc","qty":1}
+115 object.consumed {"id":"obj.t55.standard_arrow","by":"pc","qty":1}
+117 object.consumed {"id":"obj.t55.standard_arrow","by":"pc","qty":1}
+119 object.consumed {"id":"obj.t55.standard_arrow","by":"pc"}
+119 time.advanced {"m":1,"why":"combat"}
+123 object.consumed {"id":"obj.reward.enct50.monmossback_warrens_c1_l1_e3.1","by":"equipped"}
+126 time.advanced {"m":20,"why":"travel"}
+== u37c/events.json
+5 quest.created {"id":"quest.mill_rat_hunt_at_ashbridge_countryside","fam":"hunt","title":"Mill Rat Hunt at Ashbridge countryside","lvl":1}
+5 quest.created {"id":"quest.bounty_on_the_palisade_chief","fam":"head","title":"Bounty on the Palisade Chief","lvl":4}
+5 quest.created {"id":"quest.live_capture_river_slime_millers_run","fam":"capture","title":"Live Capture: River Slime · Miller’s Run","lvl":1}
+5 quest.created {"id":"quest.live_capture_thorn_runner_red_hurdles","fam":"capture","title":"Live Capture: Thorn Runner · Red Hurdles","lvl":4}
+5 quest.created {"id":"quest.live_capture_shingle_crawler_tumbled_grey","fam":"capture","title":"Live Capture: Shingle Crawler · Tumbled Grey","lvl":4}
+6 time.advanced {"m":5,"why":"travel"}
+6 pulse.outcome {"v":2,"turn":3,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":1,"creatures":0,"fe
+12 time.advanced {"m":55,"why":"travel"}
+12 pulse.outcome {"v":2,"turn":6,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":2,"fe
+13 pulse.outcome {"v":2,"turn":7,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"fe
+19 time.advanced {"m":1,"why":"combat"}
+25 time.advanced {"m":1,"why":"combat"}
+29 time.advanced {"m":60,"why":"rest"}
+31 check.recorded {"what":"rats","stat":null,"actor":null,"opposition":null,"chance":null,"roll":null,"success":true,"claimed":true,"by":"engine","seq":1,"search":true,"at":"loc.ashbridge.umland.millers_run","focus":["rats"],"found":null,"sig":""}
+32 time.advanced {"m":15,"why":"travel"}
+32 time.advanced {"m":10,"why":"activity"}
+32 pulse.outcome {"v":2,"turn":14,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatures":0,"f
+33 check.recorded {"what":"the heap of broken millstones behind the building","stat":null,"actor":null,"opposition":null,"chance":null,"roll":null,"success":true,"claimed":true,"by":"engine","seq":1,"search":true,"at":"loc.ashbridge.umland.millers_run.the_old_mill_at_millers_ru
+34 time.advanced {"m":10,"why":"activity"}
+34 pulse.outcome {"v":2,"turn":15,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatures":1,"f
+36 pulse.outcome {"v":2,"turn":16,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatures":1,"f
+38 pulse.outcome {"v":2,"turn":17,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":4,"f
+39 growth.offered {"key":"insight:practice","decision":"dec.passive.insight_practice"}
+39 time.advanced {"m":1,"why":"combat"}
+41 pulse.outcome {"v":2,"turn":19,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"
+45 growth.offered {"key":"combo:rogue.long_lunge+rogue.razor_cut:enc.t8+enc.t11+enc.t20","decision":"dec.skill.combo_rogue_long_lunge_rogue_razor_cut_enc_t8_enc_t11_enc_t20"}
+45 time.advanced {"m":1,"why":"combat"}
+50 time.advanced {"m":60,"why":"travel"}
+50 pulse.outcome {"v":2,"turn":22,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"f
+55 time.advanced {"m":120,"why":"rest"}
+58 time.advanced {"m":20,"why":"travel"}
+58 pulse.outcome {"v":2,"turn":26,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"
+60 time.advanced {"m":15,"why":"travel"}
+60 check.recorded {"label":"Stealth (AGI 20) vs Detection of knuckle-low, green-grey, knife-blade ear (PER 5)","actor_score":20,"opposition":5,"chance":80,"roll":85,"success":false,"note":null,"by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s1","turn":27,"s
+60 pulse.outcome {"v":2,"turn":27,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":1,"creatures":2,"
+67 time.advanced {"m":1,"why":"combat"}
+71 time.advanced {"m":885,"why":"rest"}
+74 time.advanced {"m":15,"why":"travel"}
+74 check.recorded {"label":"Stealth (AGI 30) vs Detection of taller through the shoulders than the lo (PER 5)","actor_score":30,"opposition":5,"chance":85.71,"roll":67,"success":true,"note":null,"by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s2","turn":33,
+81 time.advanced {"m":1,"why":"combat"}
+85 time.advanced {"m":120,"why":"rest"}
+88 time.advanced {"m":15,"why":"travel"}
+88 check.recorded {"label":"Stealth","automatic":true,"success":true,"note":"nobody present to notice (automatic, no roll)","by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s3","turn":39,"seq":1}
+90 time.advanced {"m":15,"why":"travel"}
+90 check.recorded {"label":"Stealth (AGI 30) vs Detection of Palisade Chief (PER 5)","actor_score":30,"opposition":5,"chance":85.71,"roll":90,"success":false,"note":null,"by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s4","turn":40,"seq":1}
+95 time.advanced {"m":1,"why":"combat"}
+100 time.advanced {"m":20,"why":"travel"}
+105 quest.created {"id":"quest.reclaim_the_workyard_plover_farm","fam":"reclaim","title":"Reclaim the Workyard · Plover Farm","lvl":1}
+105 quest.created {"id":"quest.recover_a_shepherds_carved_horn","fam":"recover","title":"Recover a shepherd's carved horn","lvl":4}
+110 time.advanced {"m":25,"why":"travel"}
+110 pulse.outcome {"v":2,"turn":48,"rolled":true,"open":true,"kind":"strange","narrated":"likely","heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":1,"creatur
+111 pulse.outcome {"v":2,"turn":49,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"
+113 time.advanced {"m":1,"why":"combat"}
+115 time.advanced {"m":1,"why":"combat"}
+120 time.advanced {"m":25,"why":"travel"}
+120 pulse.outcome {"v":2,"turn":52,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"f
+123 time.advanced {"m":1201,"why":"rest"}
+125 quest.created {"id":"quest.bark_walker_hunt_at_the_stag_roads","fam":"hunt","title":"Bark Walker Hunt at The Stag Roads","lvl":12}
+130 time.advanced {"m":145,"why":"travel"}
+130 pulse.outcome {"v":2,"turn":57,"rolled":true,"open":true,"kind":"trace","narrated":"likely","heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatures
+131 check.recorded {"what":"the bark walker","stat":null,"actor":null,"opposition":null,"chance":null,"roll":null,"success":true,"claimed":true,"by":"engine","seq":1,"hunt":true,"search":true,"at":"loc.wain_hills.the_stag_roads","focus":["bark","walker"],"found":null,"sig":""}
+132 time.advanced {"m":25,"why":"activity"}
+132 pulse.outcome {"v":2,"turn":58,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":1,"
+141 time.advanced {"m":1,"why":"combat"}
+146 time.advanced {"m":145,"why":"travel"}
+146 pulse.outcome {"v":2,"turn":64,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"f
+151 time.advanced {"m":1124,"why":"rest"}
+153 quest.created {"id":"quest.recover_a_surveyors_brass_compass","fam":"recover","title":"Recover a surveyor's brass compass","lvl":4}
+153 quest.created {"id":"quest.recover_a_foresters_marking_axe","fam":"recover","title":"Recover a forester's marking axe","lvl":3}
+153 quest.created {"id":"quest.recover_a_brass_grain_seal","fam":"recover","title":"Recover a brass grain seal","lvl":1}
+153 quest.created {"id":"quest.thorn_runner_hunt_at_shelter_fringe","fam":"hunt","title":"Thorn Runner Hunt at Shelter Fringe","lvl":4}
+158 time.advanced {"m":315,"why":"travel"}
+158 pulse.outcome {"v":2,"turn":69,"rolled":true,"open":true,"kind":"strange","narrated":"likely","heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatur
+159 check.recorded {"what":"quills","stat":null,"actor":null,"opposition":null,"chance":null,"roll":null,"success":true,"claimed":true,"by":"engine","seq":1,"search":true,"at":"loc.hearth_bog.shelter_fringe","focus":["quills"],"found":null,"sig":""}
+160 time.advanced {"m":20,"why":"activity"}
+160 pulse.outcome {"v":2,"turn":70,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatures":1,"f
+161 check.recorded {"what":"thorn runners along the quill-marked trail","stat":null,"actor":null,"opposition":null,"chance":null,"roll":null,"success":true,"claimed":true,"by":"engine","seq":2,"hunt":true,"search":true,"at":"loc.hearth_bog.shelter_fringe","focus":["thorn","runne
+162 time.advanced {"m":15,"why":"travel"}
+162 time.advanced {"m":10,"why":"activity"}
+162 pulse.outcome {"v":2,"turn":71,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":2,"npc_reentries":0,"persons":0,"creatures":1,"
+163 time.advanced {"m":1,"why":"combat"}
+165 check.recorded {"what":"another thorn runner","stat":null,"actor":null,"opposition":null,"chance":null,"roll":null,"success":true,"claimed":true,"by":"engine","seq":1,"hunt":true,"search":true,"at":"loc.hearth_bog.shelter_fringe.the_willow_stand_along_the_quill_marked_trail"
+166 time.advanced {"m":30,"why":"activity"}
+166 pulse.outcome {"v":2,"turn":73,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":1,"
+167 pulse.outcome {"v":2,"turn":74,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"
+169 time.advanced {"m":1,"why":"combat"}
+171 growth.decided {"key":"insight:practice","status":"accepted","passive":"dyn.passive_steady_point"}
+174 pulse.outcome {"v":2,"turn":77,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"f
+177 growth.decided {"key":"combo:rogue.long_lunge+rogue.razor_cut:enc.t8+enc.t11+enc.t20","status":"accepted","skill":"dyn.rushing_razor_cut"}
+178 pulse.outcome {"v":2,"turn":78,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"f
+180 time.advanced {"m":60,"why":"travel"}
+180 pulse.outcome {"v":2,"turn":79,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"f
+185 object.consumed {"id":"obj.reward.enct41.monmossback_warrens_c1_l1_e3.1","by":"equipped"}
+188 time.advanced {"m":5,"why":"travel"}
+188 pulse.outcome {"v":2,"turn":82,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":2,"creatures":0,"f
+194 time.advanced {"m":5,"why":"travel"}
+194 pulse.outcome {"v":2,"turn":85,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":1,"creatures":0,"f
+196 pulse.outcome {"v":2,"turn":86,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"f
+198 time.advanced {"m":5,"why":"travel"}
+198 pulse.outcome {"v":2,"turn":87,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"f
+200 pulse.outcome {"v":2,"turn":88,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"f
+201 quest.created {"id":"quest.clear_mossback_warrens_level_2","fam":"clear","title":"Clear Mossback Warrens, level 2","lvl":20}
+201 quest.created {"id":"quest.remove_the_false_signal_boar_brow","fam":"interrupt","title":"Remove the False Signal · Boar Brow","lvl":15}
+201 quest.created {"id":"quest.guard_the_hives_pitch_grove","fam":"guard","title":"Guard the Hives · Pitch Grove","lvl":15}
+201 quest.created {"id":"quest.guard_the_hives_resin_stand","fam":"guard","title":"Guard the Hives · Resin Stand","lvl":15}
+201 quest.created {"id":"quest.reclaim_the_workyard_beacon_stand","fam":"reclaim","title":"Reclaim the Workyard · Beacon Stand","lvl":15}
+202 pulse.outcome {"v":2,"turn":89,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"f
+208 time.advanced {"m":100,"why":"travel"}
+208 object.consumed {"id":"obj.t60.spear","by":"dungeon_reset"}
+208 object.consumed {"id":"obj.t88.metal_edged_flat_rectangle_half_buried_in_the_channel_mud","by":"dungeon_reset"}
+208 pulse.outcome {"v":2,"turn":92,"rolled":true,"open":true,"kind":"danger","narrated":"likely","heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creature
+209 pulse.outcome {"v":2,"turn":93,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"
+211 pulse.outcome {"v":2,"turn":94,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"
+221 time.advanced {"m":1,"why":"combat"}
+224 time.advanced {"m":275,"why":"travel"}
+224 pulse.outcome {"v":2,"turn":100,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"
+225 check.recorded {"what":"Disarm the false signal","stat":"INT","actor":5,"opposition":3,"chance":62.5,"roll":86,"success":false,"claimed":false,"by":"engine","seq":1,"feature":"feature.field.loc.watchpine_rise.boar_brow.the_false_signal","aim":"disable","difficulty":"easy"}
+225 time.advanced {"m":10,"why":"field work"}
+226 pulse.outcome {"v":2,"turn":101,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatures":0,"
+227 check.recorded {"what":"Disarm the false signal","stat":"INT","actor":5,"opposition":3,"chance":62.5,"roll":96,"success":false,"claimed":false,"by":"engine","seq":1,"feature":"feature.field.loc.watchpine_rise.boar_brow.the_false_signal","aim":"disable","difficulty":"easy"}
+227 time.advanced {"m":10,"why":"field work"}
+228 pulse.outcome {"v":2,"turn":102,"rolled":true,"open":true,"kind":"trace","narrated":"likely","heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creature
+231 check.recorded {"what":"Disarm the false signal","stat":"INT","actor":5,"opposition":3,"chance":62.5,"roll":30,"success":true,"claimed":true,"by":"engine","seq":1,"feature":"feature.field.loc.watchpine_rise.boar_brow.the_false_signal","aim":"disable","difficulty":"easy"}
+231 time.advanced {"m":10,"why":"field work"}
+232 pulse.outcome {"v":2,"turn":103,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":0,"creatures":0,"
+234 time.advanced {"m":375,"why":"travel"}
+234 pulse.outcome {"v":2,"turn":104,"rolled":true,"open":true,"kind":"meeting","narrated":"likely","heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatu
+240 time.advanced {"m":5,"why":"travel"}
+240 pulse.outcome {"v":2,"turn":106,"rolled":true,"open":true,"kind":"life","narrated":"likely","heuristic":true,"persisted":{"threads":1,"npc_reentries":1,"persons":0,"creatures
+243 object.consumed {"id":"obj.t241.split_second_superior_e_rank_dagger","by":"equipped"}
+247 time.advanced {"m":187,"why":"rest"}
+249 quest.created {"id":"quest.bounty_on_the_moss_shaman","fam":"head","title":"Bounty on the Moss Shaman","lvl":20}
+249 quest.created {"id":"quest.protect_the_drying_racks_peatbank","fam":"drive","title":"Protect the Drying Racks · Peatbank","lvl":15}
+250 time.advanced {"m":5,"why":"travel"}
+250 pulse.outcome {"v":2,"turn":110,"rolled":true,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":0,"npc_reentries":1,"persons":0,"creatures":0,"
+254 time.advanced {"m":20,"why":"travel"}
+254 pulse.outcome {"v":2,"turn":112,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatures":0,
+256 time.advanced {"m":15,"why":"travel"}
+256 check.recorded {"label":"Stealth (AGI 65) vs Detection of small and wiry, green-grey, two scraping (PER 5)","actor_score":65,"opposition":5,"chance":92.86,"roll":45,"success":true,"note":null,"by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s1","turn":113
+256 pulse.outcome {"v":2,"turn":113,"rolled":false,"open":false,"kind":null,"narrated":null,"heuristic":true,"persisted":{"threads":1,"npc_reentries":0,"persons":0,"creatures":3,
+258 time.advanced {"m":15,"why":"travel"}
+258 check.recorded {"label":"Stealth (AGI 65) vs Detection of taller through the shoulders than the sc (PER 5)","actor_score":65,"opposition":5,"chance":92.86,"roll":83,"success":true,"note":null,"by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s2","turn":114
+260 time.advanced {"m":15,"why":"travel"}
+260 check.recorded {"label":"Stealth","automatic":true,"success":true,"note":"nobody present to notice (automatic, no roll)","by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s3","turn":115,"seq":1}
+262 time.advanced {"m":15,"why":"travel"}
+262 check.recorded {"label":"Stealth","automatic":true,"success":true,"note":"nobody present to notice (automatic, no roll)","by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l1_s4","turn":116,"seq":1}
+264 time.advanced {"m":15,"why":"travel"}
+264 check.recorded {"label":"Stealth (AGI 65) vs Detection of broader and darker than those above; one (PER 5)","actor_score":65,"opposition":5,"chance":92.86,"roll":5,"success":true,"note":null,"by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l2_s1","turn":117,
+266 time.advanced {"m":15,"why":"travel"}
+266 check.recorded {"label":"Stealth","automatic":true,"success":true,"note":"nobody present to notice (automatic, no roll)","by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l2_s2","turn":118,"seq":1}
+268 time.advanced {"m":15,"why":"travel"}
+268 check.recorded {"label":"Stealth","automatic":true,"success":true,"note":"nobody present to notice (automatic, no roll)","by":"engine","what":"arrival stealth","at":"loc.mossback_warrens.l2_s3","turn":119,"seq":1}

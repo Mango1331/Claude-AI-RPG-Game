@@ -1,0 +1,2 @@
+scenario,runs,pc_wins,opponent_wins,draws,escapes,mean_rounds,errors
+warrior-0-1-wolf-0-1-ENGAGED,50,50,0,0,0,3,0

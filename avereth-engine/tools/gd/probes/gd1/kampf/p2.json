@@ -1,0 +1,1890 @@
+[
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 11,
+  "turn": 1,
+  "nOpts": 15,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.805,
+  "worstV": 0.606,
+  "median": 0.656,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.805,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.768
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 11,
+  "turn": 2,
+  "nOpts": 14,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.805,
+  "worstV": 0.606,
+  "median": 0.632,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.805,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.768
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 11,
+  "turn": 3,
+  "nOpts": 14,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.805,
+  "worstV": 0.619,
+  "median": 0.645,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.805,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.768
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 11,
+  "turn": 4,
+  "nOpts": 12,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.805,
+  "worstV": 0.671,
+  "median": 0.695,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.805,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.781
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.695
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 11,
+  "turn": 5,
+  "nOpts": 12,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.805,
+  "worstV": -0.5,
+  "median": 0.697,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.805,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.781
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.708
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 11,
+  "turn": 6,
+  "nOpts": 12,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.805,
+  "worstV": -0.5,
+  "median": 0.69,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.805,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.781
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.753
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 11,
+  "turn": 7,
+  "nOpts": 9,
+  "nearBest": 3,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.805,
+  "worstV": 0.742,
+  "median": 0.76,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.805,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.805
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.76
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.76
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 11,
+  "turn": 8,
+  "nOpts": 9,
+  "nearBest": 3,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": 0.735,
+  "median": 0.748,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.805
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.748
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.748
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 11,
+  "turn": 9,
+  "nOpts": 8,
+  "nearBest": 4,
+  "best": "warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": 0.735,
+  "median": 0.742,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.bell_catch",
+    "v": 0.742
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 12,
+  "turn": 1,
+  "nOpts": 14,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": 0.605,
+  "median": 0.645,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.768
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 12,
+  "turn": 2,
+  "nOpts": 15,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": -0.5,
+  "median": 0.637,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.792
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.792
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.768
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 12,
+  "turn": 3,
+  "nOpts": 15,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": 0.606,
+  "median": 0.637,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.792
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.792
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.768
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 12,
+  "turn": 4,
+  "nOpts": 11,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": 0.677,
+  "median": 0.703,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.781
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.703
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 12,
+  "turn": 5,
+  "nOpts": 12,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": 0.671,
+  "median": 0.689,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.792
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.781
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.703
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 12,
+  "turn": 6,
+  "nOpts": 12,
+  "nearBest": 4,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": 0.677,
+  "median": 0.697,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.781
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.755
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 12,
+  "turn": 7,
+  "nOpts": 9,
+  "nearBest": 3,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": -0.5,
+  "median": 0.755,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.792
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.755
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.755
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 12,
+  "turn": 8,
+  "nOpts": 8,
+  "nearBest": 3,
+  "best": "warrior.guard+warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": 0.732,
+  "median": 0.748,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.79
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.748
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.748
+   }
+  ]
+ },
+ {
+  "name": "shield L5 vs goblin x3",
+  "seed": 12,
+  "turn": 9,
+  "nOpts": 8,
+  "nearBest": 4,
+  "best": "warrior.basic_attack",
+  "bestV": 0.806,
+  "worstV": 0.735,
+  "median": 0.742,
+  "smartPick": "warrior.guard+warrior.basic_attack",
+  "smartV": 0.806,
+  "top": [
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard+warrior.basic_attack",
+    "v": 0.806
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.806
+   },
+   {
+    "o": "warrior.guard",
+    "v": 0.794
+   },
+   {
+    "o": "warrior.bell_catch",
+    "v": 0.742
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 11,
+  "turn": 1,
+  "nOpts": 16,
+  "nearBest": 5,
+  "best": "warrior.wake_cut",
+  "bestV": 0.356,
+  "worstV": -0.5,
+  "median": 0.323,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.323,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.356
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.356
+   },
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.356
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.356
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.329
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 11,
+  "turn": 2,
+  "nOpts": 16,
+  "nearBest": 6,
+  "best": "warrior.wake_cut",
+  "bestV": 0.356,
+  "worstV": 0.133,
+  "median": 0.252,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.33,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.356
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.356
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.33
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.33
+   },
+   {
+    "o": "warrior.stormstep",
+    "v": 0.33
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 11,
+  "turn": 3,
+  "nOpts": 16,
+  "nearBest": 7,
+  "best": "warrior.wake_cut",
+  "bestV": 0.342,
+  "worstV": 0.131,
+  "median": 0.263,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.329,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.342
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.342
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.33
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.329
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.329
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 11,
+  "turn": 4,
+  "nOpts": 10,
+  "nearBest": 7,
+  "best": "warrior.wake_cut",
+  "bestV": 0.332,
+  "worstV": -0.5,
+  "median": 0.319,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.319,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.332
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.332
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.329
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.319
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.319
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 11,
+  "turn": 5,
+  "nOpts": 10,
+  "nearBest": 7,
+  "best": "warrior.wake_cut",
+  "bestV": 0.342,
+  "worstV": -0.5,
+  "median": 0.329,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.329,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.342
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.342
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.329
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.329
+   },
+   {
+    "o": "warrior.stormstep",
+    "v": 0.329
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 11,
+  "turn": 6,
+  "nOpts": 7,
+  "nearBest": 5,
+  "best": "warrior.basic_attack",
+  "bestV": 0.329,
+  "worstV": 0.232,
+  "median": 0.329,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.329,
+  "top": [
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.329
+   },
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.329
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.329
+   },
+   {
+    "o": "warrior.stormstep",
+    "v": 0.329
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.329
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 12,
+  "turn": 1,
+  "nOpts": 16,
+  "nearBest": 13,
+  "best": "warrior.wake_cut",
+  "bestV": 0.334,
+  "worstV": -0.5,
+  "median": 0.308,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.308,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.334
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.334
+   },
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.334
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.334
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.322
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 12,
+  "turn": 2,
+  "nOpts": 16,
+  "nearBest": 6,
+  "best": "warrior.wake_cut",
+  "bestV": 0.345,
+  "worstV": 0.116,
+  "median": 0.246,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.319,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.345
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.345
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.319
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.319
+   },
+   {
+    "o": "warrior.stormstep",
+    "v": 0.319
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 12,
+  "turn": 3,
+  "nOpts": 16,
+  "nearBest": 7,
+  "best": "warrior.wake_cut",
+  "bestV": 0.323,
+  "worstV": 0.118,
+  "median": 0.244,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.31,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.323
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.323
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.319
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.31
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.31
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 12,
+  "turn": 4,
+  "nOpts": 10,
+  "nearBest": 7,
+  "best": "warrior.wake_cut",
+  "bestV": 0.316,
+  "worstV": -0.5,
+  "median": 0.303,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.303,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.316
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.316
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.31
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.303
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.303
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 12,
+  "turn": 5,
+  "nOpts": 10,
+  "nearBest": 7,
+  "best": "warrior.wake_cut",
+  "bestV": 0.31,
+  "worstV": -0.5,
+  "median": 0.297,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.297,
+  "top": [
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.31
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.31
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.303
+   },
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.297
+   },
+   {
+    "o": "warrior.basic_attack+move:away",
+    "v": 0.297
+   }
+  ]
+ },
+ {
+  "name": "longsword L5 vs boar x2",
+  "seed": 12,
+  "turn": 6,
+  "nOpts": 8,
+  "nearBest": 5,
+  "best": "warrior.basic_attack",
+  "bestV": 0.297,
+  "worstV": -0.5,
+  "median": 0.297,
+  "smartPick": "warrior.stormstep",
+  "smartV": 0.297,
+  "top": [
+   {
+    "o": "warrior.basic_attack",
+    "v": 0.297
+   },
+   {
+    "o": "warrior.wake_cut",
+    "v": 0.297
+   },
+   {
+    "o": "move:away+warrior.wake_cut",
+    "v": 0.297
+   },
+   {
+    "o": "warrior.stormstep",
+    "v": 0.297
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.297
+   }
+  ]
+ },
+ {
+  "name": "dagger L5 vs bear elite",
+  "seed": 11,
+  "turn": 1,
+  "nOpts": 5,
+  "nearBest": 1,
+  "best": "rogue.blind_angle",
+  "bestV": 0.271,
+  "worstV": -1,
+  "median": 0.009,
+  "smartPick": "move:closer",
+  "top": [
+   {
+    "o": "rogue.blind_angle",
+    "v": 0.271
+   },
+   {
+    "o": "move:away",
+    "v": 0.009
+   },
+   {
+    "o": "hold",
+    "v": 0.009
+   },
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.basic_attack+step",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "dagger L5 vs bear elite",
+  "seed": 11,
+  "turn": 2,
+  "nOpts": 9,
+  "nearBest": 9,
+  "best": "rogue.basic_attack",
+  "bestV": -1,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "rogue.twin_fang",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "rogue.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "rogue.basic_attack+move:away",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang+move:away",
+    "v": -1
+   },
+   {
+    "o": "rogue.blind_angle",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "dagger L5 vs bear elite",
+  "seed": 11,
+  "turn": 3,
+  "nOpts": 9,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "rogue.twin_fang",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "rogue.basic_attack+move:away",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang+move:away",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "dagger L5 vs bear elite",
+  "seed": 11,
+  "turn": 4,
+  "nOpts": 9,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "rogue.twin_fang",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "rogue.basic_attack+move:away",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang+move:away",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "dagger L5 vs bear elite",
+  "seed": 12,
+  "turn": 1,
+  "nOpts": 5,
+  "nearBest": 1,
+  "best": "rogue.blind_angle",
+  "bestV": 0.307,
+  "worstV": -1,
+  "median": 0.205,
+  "smartPick": "move:closer",
+  "top": [
+   {
+    "o": "rogue.blind_angle",
+    "v": 0.307
+   },
+   {
+    "o": "move:away",
+    "v": 0.205
+   },
+   {
+    "o": "hold",
+    "v": 0.205
+   },
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.basic_attack+step",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "dagger L5 vs bear elite",
+  "seed": 12,
+  "turn": 2,
+  "nOpts": 9,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "rogue.twin_fang",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "rogue.basic_attack+move:away",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang+move:away",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "dagger L5 vs bear elite",
+  "seed": 12,
+  "turn": 3,
+  "nOpts": 9,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "rogue.twin_fang",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "rogue.basic_attack+move:away",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang+move:away",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "dagger L5 vs bear elite",
+  "seed": 12,
+  "turn": 4,
+  "nOpts": 9,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "rogue.twin_fang",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "rogue.basic_attack+move:away",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang",
+    "v": -1
+   },
+   {
+    "o": "rogue.twin_fang+move:away",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "runebook L10 vs skeleton x3",
+  "seed": 11,
+  "turn": 1,
+  "nOpts": 18,
+  "nearBest": 3,
+  "best": "mage.arcane_wave",
+  "bestV": 0.368,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "mage.arcane_wave",
+  "smartV": 0.368,
+  "top": [
+   {
+    "o": "mage.arcane_wave",
+    "v": 0.368
+   },
+   {
+    "o": "move:away+mage.arcane_wave",
+    "v": 0.368
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.357
+   },
+   {
+    "o": "mage.flame_lance",
+    "v": 0.144
+   },
+   {
+    "o": "move:away+mage.flame_lance",
+    "v": 0.144
+   }
+  ]
+ },
+ {
+  "name": "runebook L10 vs skeleton x3",
+  "seed": 11,
+  "turn": 2,
+  "nOpts": 17,
+  "nearBest": 3,
+  "best": "mage.arcane_wave",
+  "bestV": 0.368,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "mage.arcane_wave",
+  "smartV": 0.368,
+  "top": [
+   {
+    "o": "mage.arcane_wave",
+    "v": 0.368
+   },
+   {
+    "o": "move:away+mage.arcane_wave",
+    "v": 0.368
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.368
+   },
+   {
+    "o": "mage.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "move:away+mage.basic_attack",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "runebook L10 vs skeleton x3",
+  "seed": 12,
+  "turn": 1,
+  "nOpts": 18,
+  "nearBest": 2,
+  "best": "mage.arcane_wave",
+  "bestV": 0.376,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "mage.arcane_wave",
+  "smartV": 0.376,
+  "top": [
+   {
+    "o": "mage.arcane_wave",
+    "v": 0.376
+   },
+   {
+    "o": "move:away+mage.arcane_wave",
+    "v": 0.376
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.329
+   },
+   {
+    "o": "mage.flame_lance",
+    "v": 0.141
+   },
+   {
+    "o": "move:away+mage.flame_lance",
+    "v": 0.141
+   }
+  ]
+ },
+ {
+  "name": "runebook L10 vs skeleton x3",
+  "seed": 12,
+  "turn": 2,
+  "nOpts": 17,
+  "nearBest": 3,
+  "best": "mage.arcane_wave",
+  "bestV": 0.376,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "mage.arcane_wave",
+  "smartV": 0.376,
+  "top": [
+   {
+    "o": "mage.arcane_wave",
+    "v": 0.376
+   },
+   {
+    "o": "move:away+mage.arcane_wave",
+    "v": 0.376
+   },
+   {
+    "o": "sprint:away",
+    "v": 0.376
+   },
+   {
+    "o": "mage.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "move:away+mage.basic_attack",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "staff L10 vs ogre",
+  "seed": 11,
+  "turn": 1,
+  "nOpts": 9,
+  "nearBest": 2,
+  "best": "mage.basic_attack",
+  "bestV": 0.287,
+  "worstV": -1,
+  "median": -0.284,
+  "smartPick": "mage.thunderstone+step",
+  "smartV": -0.284,
+  "top": [
+   {
+    "o": "mage.basic_attack",
+    "v": 0.287
+   },
+   {
+    "o": "mage.basic_attack+move:away",
+    "v": 0.287
+   },
+   {
+    "o": "move:away",
+    "v": 0.043
+   },
+   {
+    "o": "hold",
+    "v": 0.043
+   },
+   {
+    "o": "mage.thunderstone+step",
+    "v": -0.284
+   }
+  ]
+ },
+ {
+  "name": "staff L10 vs ogre",
+  "seed": 11,
+  "turn": 2,
+  "nOpts": 10,
+  "nearBest": 1,
+  "best": "sprint:away",
+  "bestV": -0.284,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "mage.thunderstone",
+  "smartV": -0.704,
+  "top": [
+   {
+    "o": "sprint:away",
+    "v": -0.284
+   },
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "mage.thunderstone",
+    "v": -0.704
+   },
+   {
+    "o": "move:away+mage.thunderstone",
+    "v": -0.704
+   },
+   {
+    "o": "mage.basic_attack",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "staff L10 vs ogre",
+  "seed": 11,
+  "turn": 3,
+  "nOpts": 10,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "mage.thunderstone",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "sprint:away",
+    "v": -0.704
+   },
+   {
+    "o": "mage.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "move:away+mage.basic_attack",
+    "v": -1
+   },
+   {
+    "o": "mage.forked_ember",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "staff L10 vs ogre",
+  "seed": 12,
+  "turn": 1,
+  "nOpts": 9,
+  "nearBest": 3,
+  "best": "mage.thunderstone+step",
+  "bestV": 0.2,
+  "worstV": -1,
+  "median": -0.128,
+  "smartPick": "mage.thunderstone+step",
+  "smartV": 0.2,
+  "top": [
+   {
+    "o": "mage.thunderstone+step",
+    "v": 0.2
+   },
+   {
+    "o": "mage.basic_attack",
+    "v": 0.187
+   },
+   {
+    "o": "mage.basic_attack+move:away",
+    "v": 0.187
+   },
+   {
+    "o": "move:away",
+    "v": -0.128
+   },
+   {
+    "o": "hold",
+    "v": -0.128
+   }
+  ]
+ },
+ {
+  "name": "staff L10 vs ogre",
+  "seed": 12,
+  "turn": 2,
+  "nOpts": 10,
+  "nearBest": 5,
+  "best": "sprint:away",
+  "bestV": 0.2,
+  "worstV": -1,
+  "median": 0.16,
+  "smartPick": "mage.thunderstone",
+  "smartV": 0.176,
+  "top": [
+   {
+    "o": "sprint:away",
+    "v": 0.2
+   },
+   {
+    "o": "mage.forked_ember",
+    "v": 0.176
+   },
+   {
+    "o": "move:away+mage.forked_ember",
+    "v": 0.176
+   },
+   {
+    "o": "mage.thunderstone",
+    "v": 0.176
+   },
+   {
+    "o": "move:away+mage.thunderstone",
+    "v": 0.176
+   }
+  ]
+ },
+ {
+  "name": "staff L10 vs ogre",
+  "seed": 12,
+  "turn": 3,
+  "nOpts": 10,
+  "nearBest": 7,
+  "best": "mage.basic_attack",
+  "bestV": 0.176,
+  "worstV": -1,
+  "median": 0.176,
+  "smartPick": "mage.thunderstone",
+  "smartV": 0.176,
+  "top": [
+   {
+    "o": "mage.basic_attack",
+    "v": 0.176
+   },
+   {
+    "o": "move:away+mage.basic_attack",
+    "v": 0.176
+   },
+   {
+    "o": "mage.forked_ember",
+    "v": 0.176
+   },
+   {
+    "o": "move:away+mage.forked_ember",
+    "v": 0.176
+   },
+   {
+    "o": "mage.thunderstone",
+    "v": 0.176
+   }
+  ]
+ },
+ {
+  "name": "bow L10 vs goblin_shaman x2",
+  "seed": 11,
+  "turn": 1,
+  "nOpts": 22,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "ranger.power_shot",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.reedline_shot",
+    "v": -0.872
+   },
+   {
+    "o": "rogue.reedline_shot+step",
+    "v": -0.872
+   },
+   {
+    "o": "rogue.reedline_shot+move:away",
+    "v": -0.872
+   },
+   {
+    "o": "rogue.reedline_shot",
+    "v": -0.872
+   }
+  ]
+ },
+ {
+  "name": "bow L10 vs goblin_shaman x2",
+  "seed": 11,
+  "turn": 2,
+  "nOpts": 22,
+  "nearBest": 3,
+  "best": "rogue.reedline_shot",
+  "bestV": 0.24,
+  "worstV": -1,
+  "median": -0.622,
+  "smartPick": "ranger.power_shot",
+  "smartV": -0.492,
+  "top": [
+   {
+    "o": "rogue.reedline_shot",
+    "v": 0.24
+   },
+   {
+    "o": "rogue.reedline_shot+step",
+    "v": 0.24
+   },
+   {
+    "o": "rogue.reedline_shot+move:away",
+    "v": 0.24
+   },
+   {
+    "o": "ranger.power_shot",
+    "v": -0.492
+   },
+   {
+    "o": "ranger.power_shot+step",
+    "v": -0.492
+   }
+  ]
+ },
+ {
+  "name": "bow L10 vs goblin_shaman x2",
+  "seed": 11,
+  "turn": 3,
+  "nOpts": 13,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "ranger.power_shot",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.reedline_shot",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot+step",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot+move:away",
+    "v": -1
+   },
+   {
+    "o": "ranger.power_shot",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "bow L10 vs goblin_shaman x2",
+  "seed": 12,
+  "turn": 1,
+  "nOpts": 22,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "ranger.power_shot",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.reedline_shot",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot+step",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot+move:away",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "bow L10 vs goblin_shaman x2",
+  "seed": 12,
+  "turn": 2,
+  "nOpts": 22,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "ranger.power_shot",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.reedline_shot",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot+step",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot+move:away",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot",
+    "v": -1
+   }
+  ]
+ },
+ {
+  "name": "bow L10 vs goblin_shaman x2",
+  "seed": 12,
+  "turn": 3,
+  "nOpts": 13,
+  "nearBest": 1,
+  "best": "flee",
+  "bestV": -0.5,
+  "worstV": -1,
+  "median": -1,
+  "smartPick": "ranger.power_shot",
+  "smartV": -1,
+  "top": [
+   {
+    "o": "flee",
+    "v": -0.5
+   },
+   {
+    "o": "rogue.reedline_shot",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot+step",
+    "v": -1
+   },
+   {
+    "o": "rogue.reedline_shot+move:away",
+    "v": -1
+   },
+   {
+    "o": "ranger.power_shot",
+    "v": -1
+   }
+  ]
+ }
+]

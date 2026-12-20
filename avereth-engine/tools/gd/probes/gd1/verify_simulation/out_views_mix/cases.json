@@ -1,0 +1,122 @@
+[
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "fallback": "wait",
+  "cls": "warrior",
+  "id": "g-hunt|{\"cls\":\"warrior\"}",
+  "label": "g-hunt",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "ylwg8s"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "fallback": "wait",
+  "cls": "warrior",
+  "id": "g-mix|{\"cls\":\"warrior\"}",
+  "label": "g-mix",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "ylwg8s"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "fallback": "wait",
+  "cls": "mage",
+  "id": "g-hunt|{\"cls\":\"mage\"}",
+  "label": "g-hunt",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1vd9u1o"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "fallback": "wait",
+  "cls": "mage",
+  "id": "g-mix|{\"cls\":\"mage\"}",
+  "label": "g-mix",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "1vd9u1o"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "fallback": "wait",
+  "cls": "rogue",
+  "id": "g-hunt|{\"cls\":\"rogue\"}",
+  "label": "g-hunt",
+  "kinds": [
+   "hunt"
+  ],
+  "pair": "1us9eic"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "fallback": "wait",
+  "cls": "rogue",
+  "id": "g-mix|{\"cls\":\"rogue\"}",
+  "label": "g-mix",
+  "kinds": [
+   "hunt",
+   "catch",
+   "drive"
+  ],
+  "pair": "1us9eic"
+ }
+]

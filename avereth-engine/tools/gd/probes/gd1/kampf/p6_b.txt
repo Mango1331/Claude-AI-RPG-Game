@@ -1,0 +1,10 @@
+### TH=0.3 HOLD=1
+=== A Wuchtschlag (elite/boss telegraph every 3rd round, x2 ATK; dodge by not being ENGAGED -> whiff + Exposed; stagger at >=15% max HP in the PC turn)
+shield L5 vs bear-elite: off: win 100% hp-44%±4 r8.63 | ignore: win 98% hp-82%±5 r8.63 [ann 2.6 dodge 0 stag 0 land 2.6] | respond: win 100% hp-51%±2 r8 [ann 2 dodge 2 stag 0 land 0]
+longsword L5 vs bear-elite: off: win 100% hp-80%±5 r7.05 | ignore: win 0% hp-100%±0 r6.97 [ann 1.98 dodge 0 stag 0 land 1.98] | respond: win 100% hp-76%±6 r6.85 [ann 2 dodge 2 stag 0 land 0]
+dagger L5 vs boar-elite: off: win 100% hp-64%±5 r4.97 | ignore: win 100% hp-64%±5 r4.97 [ann 1 dodge 0 stag 1 land 0] | respond: win 100% hp-64%±5 r4.97 [ann 1 dodge 0 stag 1 land 0]
+runebook L10 vs ogre-elite: off: win 0% hp-100%±0 r4.83 | ignore: win 0% hp-100%±0 r3.75 [ann 1 dodge 0 stag 0 land 1] | respond: win 0% hp-100%±0 r4.88 [ann 1 dodge 1 stag 0 land 0]
+bow L10 vs bear-elite: off: win 0% hp-100%±0 r5 | ignore: win 0% hp-100%±0 r3.92 [ann 1 dodge 0 stag 0 land 1] | respond: win 23% hp-94%±12 r5 [ann 1 dodge 1 stag 0 land 0]
+shield L10 vs ogre-boss: off: win 0% hp-100%±0 r7.65 | ignore: win 0% hp-100%±0 r6.13 [ann 1.5 dodge 0 stag 0 land 1.5] | respond: win 0% hp-100%±0 r7.17 [ann 2 dodge 2 stag 0 land 0]
+longsword L10 vs boar-boss: off: win 98% hp-86%±5 r8 | ignore: win 0% hp-100%±0 r7.03 [ann 2 dodge 0 stag 0 land 2] | respond: win 100% hp-75%±8 r7.28 [ann 2 dodge 2 stag 0 land 0]
+staff L5 vs bear-boss: off: win 10% hp-99%±2 r5.8 | ignore: win 5% hp-100%±1 r4.83 [ann 1 dodge 0 stag 0.07 land 0.93] | respond: win 18% hp-99%±2 r5.72 [ann 1 dodge 0.93 stag 0.07 land 0]

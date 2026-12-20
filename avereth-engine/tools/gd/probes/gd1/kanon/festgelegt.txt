@@ -1,0 +1,471 @@
+ENT-47 | Nutzer | PULSE-Zählweise: relative globale Serie → additive Chance mit Bereichszählern
+ENT-48 | Nutzer (Spielerfeedback User01 | XP ist nicht zu wenig; kein Farmnerf ohne Beschluss
+ENT-49 | Nutzer (Spielerfeedback User01 | CLARIFY statt Narrator-Token bei Unklarheit beibehalten
+ENT-50 | Nutzer (Spielerfeedback User07 | Board-Dopplung durch den Narrator tolerieren, solange keine relevante Zeit verloren geht
+ENT-51 | Nutzer (Spielerfeedback User07 | Keine Mikrooptimierung für wenige Tokens; Streaming ist keine Wartezeitlösung
+ENT-52 | Nutzer (Spielerfeedback User12 | Paraphrase der Spielerrede: beobachten
+ENT-53 | Arbeitsweise (01) | Abnahme über natürliche Spielfolgen statt nur grüner Einzeltests
+ENT-54 | Nutzer (30.11.) | Spielstände nur innerhalb eines Builds bis zur Beta
+ENT-55 | Nutzer (F11) | Keine eigene Smartphone-/Touch-Optimierung
+ENT-57 | Nutzer (Forschung B, 30.11.202 | Reisefenster: Halt nur bei Gefahr und tatsächlichem Hindernis
+ENT-58 | Nutzer (Forschung B, 30.11.202 | PULSE auf dem Überlandweg zum Dungeon und zurück
+ENT-59 | Nutzer (Forschung B, 30.11.202 | Dungeon-PULSE-Chance unverändert
+ENT-60 | Nutzer (Forschung B, 30.11.202 | Plausible Wiederbegegnung bekannter NPCs
+ENT-61 | Nutzer (Forschung B, 30.11.202 | Weicher Schutz laufender Gespräche
+ENT-62 | Nutzer (Forschung B, 30.11.202 | Wache und geschütztes Lager beeinflussen Gefahrenfolgen
+ENT-63 | Nutzer (Forschung B, 30.11.202 | Offene Stadtorte korrekt klassifizieren
+ENT-64 | Nutzer (Forschung B, 30.11.202 | Begrenzter Siedlungskalender, später
+ENT-65 | Nutzer (Forschung B, 30.11.202 | Gerüchte zuerst, Weltentwicklung schrittweise
+ENT-66 | Nutzer (Forschung B, 30.11.202 | Echte Fraktions- und NPC-Uhren zurückgestellt
+ENT-67 | Nutzer (Forschung B, 30.11.202 | Forschung B in das zentrale Register übernehmen
+ENT-68 | Nutzer (Forschung B, 30.11.202 | Weltverankerung passend und freiwillig
+ENT-69 | Nutzer (User21/.277, 30.11.202 | Organische Ortsentdeckung statt allgemeinem Regionswissen
+ENT-70 | Nutzer (User21/.277, 30.11.202 | Gewöhnlicher Geldanteil trotz reiner Sachbeutevereinbarung
+ENT-71 | Nutzer (User21/.277, 30.11.202 | Aktionsreiter beim Start erzählter Züge schließen
+ENT-72 | Nutzer (User21/.277, 30.11.202 | Redundante alte HUDs ausblenden, Weltwissen erhalten
+ENT-73 | Nutzer (Forschung D, 30.11.202 | Ein variabler Platz im Gildenboard
+ENT-74 | Nutzer (Forschung D, 30.11.202 | Stabile Questidentitäten bei Veröffentlichung binden
+ENT-75 | Nutzer (Forschung D, 30.11.202 | Optionale vordefinierte Teilstufe für geeignete Verträge
+ENT-76 | Nutzer (Forschung D, 30.11.202 | Erkundungsabgabe ist zugleich der Bericht
+ENT-77 | Nutzer (Forschung D, 30.11.202 | Optionale persönliche Vorhaben später
+ENT-78 | Nutzer (Forschung D, 30.11.202 | Vertragsspezifische gewaltfreie Lösungen später
+ENT-79 | Nutzer (Forschung D, 30.11.202 | Spezifisches Einzelziel vor allgemeiner Jagd; Tat einmal
+ENT-80 | Nutzer (Forschung D, 30.11.202 | Lieferung und Eskorte als neue Bausteine in Phase 2
+ENT-81 | Nutzer (Forschung D, 30.11.202 | Neue bedeutsame Abenteuerleistungen ohne Klassenwirkung aufzeichnen
+ENT-82 | Nutzer (Forschung D, 30.11.202 | Kausale Folgeaufträge aus belegtem Gildenwissen
+ENT-83 | Nutzer (Forschung D, 30.11.202 | Weitere Belohnungsarten später mit Forschung E
+ENT-84 | Nutzer (Forschung D, 30.11.202 | Fehlschlag: natürliche Weltfolgen statt künstlicher Strafen
+ENT-85 | Nutzer (Forschung D, 30.11.202 | Erkundung, Entdeckung und Aufklärung nach tatsächlichem Ziel unterscheiden
+ENT-86 | Nutzer (Forschung D, 30.11.202 | Nur vollständige Vertragserfüllung zählt zur Gildenbeförderung
+ENT-87 | Nutzer (Forschung C, 30.11.202 | Fehlende soziale Haltung nicht ausdrücklich anzeigen
+ENT-88 | Nutzer (Forschung C, 30.11.202 | Qualitative Haltungsnotizen getrennt von Kampfseite und Gewaltberechtigung
+ENT-89 | Nutzer (Forschung C, 30.11.202 | Persönlichkeit organisch aus tatsächlichem Spiel entwickeln
+ENT-90 | Nutzer (Forschung C, 30.11.202 | Gemeinsame Geschichte aus gebuchten Erlebnissen
+ENT-91 | Nutzer (Forschung C, 30.11.202 | Belegte ausgesprochene NPC-Absichten und Treffpunkte speichern
+ENT-92 | Nutzer (Forschung C, 30.11.202 | Ein optionaler Initiative-Anlass aus vorhandenen Weltbelegen
+ENT-93 | Nutzer (Forschung C, 30.11.202 | Automatische Salienz zuerst, NPC-Pin später bei Bedarf
+ENT-94 | Nutzer (Forschung C, 30.11.202 | Gezielte protokollierte Korrektur belegbar falscher Erinnerungen später
+ENT-95 | Nutzer (Forschung C, 30.11.202 | Zuneigung und Romantik als qualitative Facetten
+ENT-96 | Nutzer (Forschung C, 30.11.202 | Routineereignisse verdichten, besondere persönliche Momente erhalten
+ENT-97 | Nutzer (Forschung C, 30.11.202 | Eigene freiwillige Anliegen von Begleitern
+ENT-98 | Nutzer (Forschung C, 30.11.202 | Gemeinsame Geschichte bei Partyeinladungen berücksichtigen
+ENT-99 | Nutzer (Forschung E, 30.11.202 | Verteilte Begegnungen + optionales Bossgefolge
+ENT-100 | Nutzer (Forschung E, 30.11.202 | Neue anspruchsvollere Etagen/Dungeons für die obere Ranghälfte
+ENT-101 | Nutzer (Forschung E, 30.11.202 | Bestehende F1- und E2-Dungeons erhalten
+ENT-102 | Nutzer (Forschung E, 30.11.202 | Moderate Zahlenentwicklung plus qualitative Rangschwellen D–S
+ENT-103 | Nutzer (Forschung E, 30.11.202 | Waffenprogression etwa ×1,4 als langfristige Orientierung
+ENT-104 | Nutzer (Forschung E, 30.11.202 | Bedeutsame Taten aufzeichnen, Klassenwirkung später entscheiden
+ENT-105 | Nutzer (Forschung E, 30.11.202 | Meisterschaftstempo zunächst beobachten
+ENT-106 | Nutzer (Forschung E, 30.11.202 | Später außergewöhnliche individuelle Gruppenleistungen anerkennen
+ENT-107 | Nutzer (Forschung E, 30.11.202 | Plausible rangpassende Ausrüstung neu materialisierter E-NPCs
+ENT-108 | Nutzer (Forschung E, 30.11.202 | Weitere Begleiterentwicklung nach C-/E-Erfahrung entscheiden
+ENT-109 | Nutzer (Forschung E, 30.11.202 | Wirtschaftsrahmen W1/W2/W4/W5/W6 kombinieren
+ENT-110 | Nutzer (Forschung E, 30.11.202 | Einkommensdelle F→E erst nach natürlichem E-Spiel entscheiden
+ENT-111 | Nutzer (Forschung E, 30.11.202 | Questlevel von Dungeonaufträgen aus festem Etagenprofil ableiten
+ENT-112 | Nutzer (Forschung E, 30.11.202 | Wirtschaftlicher Rangfaktor etwa ×2,5 als spätere Orientierung
+ENT-113 | Nutzer (Forschung E, 30.11.202 | R-A für neue Questfamilien, alternative Belohnungen später
+ENT-114 | Nutzer (Forschung E, 30.11.202 | Optionale vordefinierte Teilstufe: 50 % Geld und 50 % Quest-XP
+ENT-115 | Nutzer (Forschung E, 30.11.202 | Gewöhnliche Gegenstandsbelohnungen im Vertragsrang, zunächst höchstens fine
+ENT-116 | Nutzer (User21-Fortsetzung R2- | First Strike für beide Seiten abgeschafft
+ENT-117 | Nutzer (Fachplan D, 30.11.2026 | Variabler Boardplatz: Ersatzjagd ohne zusätzlichen Aufruf
+ENT-118 | Nutzer (Fachplan D, 30.11.2026 | Questanker als reservierte Identität
+ENT-119 | Nutzer (Fachplan D, 30.11.2026 | Organisch erweiterbares Suchgebiet
+ENT-120 | Nutzer (Fachplan D, 30.11.2026 | Aufgabe und Teilabrechnung getrennt
+ENT-121 | Nutzer (Fachplan D, 30.11.2026 | Teilabrechnung nach angenommener Partnervergütung
+ENT-122 | Nutzer (Fachplan D, 30.11.2026 | Suchziel auch ohne bekannten Namen
+ENT-123 | Nutzer (Fachplan D, 30.11.2026 | Leistungsschlüssel mit konkretem Beleg und Leistungsbezug
+ENT-124 | Nutzer (Fachplan D, 30.11.2026 | Zunächst keine Gegenstandsbelohnung bei Teilabschluss
+ENT-125 | Nutzer (Fachplan D, 30.11.2026 | Enginegeprüfte und frei ausgestaltete Teilziele
+ENT-126 | Nutzer (Fachplan D, 30.11.2026 | Ermittlungen zuerst verankert, langfristig auch offen
+ENT-127 | Nutzer (Fachplan D, 30.11.2026 | Gewaltfreie Lösungen nur bei passenden Vertragszielen
+ENT-128 | Nutzer (Fachplan D, 30.11.2026 | Alte Liefer- und Eskortepfade erst nach Bewährung prüfen
+ENT-129 | Nutzer (Fachplan B, 30.11.2026 | Zuschauer an tatsächlich belebten offenen Stadtorten
+ENT-130 | Nutzer (Fachplan B, 30.11.2026 | Alaric kann ausdrücklich selbst Wache halten
+ENT-131 | Nutzer (Fachplan B, 30.11.2026 | Tatsächlich genutzter Wetterschutz bei Rast
+ENT-132 | Nutzer (Fachplan B, 30.11.2026 | Gerüchte aus allen plausiblen Wissensquellen
+ENT-133 | Nutzer (Fachplan B, 30.11.2026 | Offene Stadtorte über gespeichertes Merkmal klassifizieren
+ENT-134 | Nutzer (Fachplan B, 30.11.2026 | Mechanische PULSE-Grundlage vor Ereignisausbau separat abnehmen
+ENT-135 | Nutzer (Fachplan B, 30.11.2026 | Gildenwissen mit nachvollziehbarer öffentlicher oder direkter Quelle
+ENT-136 | Nutzer (Fachplan C, 30.11.2026 | Soziale Begegnung und belegte Persönlichkeitsentwicklung
+ENT-137 | Nutzer (Fachplan C, 30.11.2026 | Situationsabhängiges soziales Kontextbudget
+ENT-138 | Nutzer (Fachplan C, 30.11.2026 | Gemeinsame Kampferlebnisse und belegte kritische Zustände
+ENT-139 | Nutzer (Fachplan C, 30.11.2026 | Absichten im bestehenden Thread-Katalog
+ENT-140 | Nutzer (Fachplan C, 30.11.2026 | Abwesende Begleiter bei Relevanz kompakt erinnern
+ENT-141 | Nutzer (Fachplan C, 30.11.2026 | Gezielte Erinnerungskorrektur erst bei natürlichem Bedarf
+ENT-142 | Nutzer (Fachplan C, 30.11.2026 | Gemeinsame B/C-Hinweissperre nach Belegversion
+ENT-143 | Nutzer (Fachplan C, 30.11.2026 | Dauerfeindschaft und tatsächliche Gewaltfreigabe getrennt prüfen
+ENT-144 | Nutzer (Fachplan C, 30.11.2026 | Dauerhafte Rolle inhaltlich von Tätigkeit und Erfahrung trennen
+ENT-145 | Nutzer (Fachplan C, 30.11.2026 | Haltungsnotizen als datierte Perspektiven mit Geschichte
+ENT-146 | Nutzer (Fachplan C, 30.11.2026 | Erneute Einladung nur bei einladungsrelevanter Veränderung
+ENT-147 | Nutzer (Fachplan C, 30.11.2026 | Bekannte persönliche Informationen für den Spieler zugänglich halten
+ENT-148 | Nutzer (Forschung G, 30.11.202 | Weltverankerte mechanisch wertvolle Besonderheiten
+ENT-149 | Nutzer (Forschung G, 30.11.202 | Weltanker v1 plus Narratorführung und Inhalt
+ENT-150 | Nutzer (Forschung G, 30.11.202 | Seltene außergewöhnliche Individuen in Populationen
+ENT-151 | Nutzer (Forschung G, 30.11.202 | Individuelle Dungeonmerkmale und neue Dungeons
+ENT-152 | Nutzer (Forschung G, 30.11.202 | Unikatmerkmale unter bestehenden gemeinsamen Effektgrenzen
+ENT-153 | Nutzer (Forschung G, 30.11.202 | Freiwillige Anfertigung durch Handwerker
+ENT-154 | Nutzer (Forschung G, 30.11.202 | Meister und besondere Lernquellen
+ENT-155 | Nutzer (Forschung G, 30.11.202 | Siedlungseigenart vor Händlerfahrplänen und Kalender
+ENT-156 | Nutzer (Forschung G, 30.11.202 | Persönliche Vorhaben und sichtbare Lebensbilanz
+ENT-157 | Nutzer (Forschung G, 30.11.202 | Besondere Taten aus tatsächlichen Leistungen ohne Challenge-Bonus
+ENT-158 | Nutzer (Forschung G, 30.11.202 | Bossbeute zunächst natürlich beobachten
+ENT-159 | Nutzer (Forschung G, 30.11.202 | Feste Legenden mit historischen Spuren
+ENT-160 | Nutzer (Forschung G, 30.11.202 | Forschung G vollständig und kollisionsfrei im Register erhalten
+ENT-162 | Nutzer (Fachplan E, 30.11.2026 | Obere Etagen zunächst in neuen eigenständigen Dungeons
+ENT-163 | Nutzer (Fachplan E, 30.11.2026 | Schwere Körperpläne zunächst als Wächter oder Einzelgegner
+ENT-164 | Nutzer (Fachplan E, 30.11.2026 | Dungeons mit mehreren realistischen Spielweisen kalibrieren
+ENT-165 | Nutzer (Fachplan E, 30.11.2026 | Erste obere Etagen überwiegend mit ein bis zwei Gegnern pro Abschnitt
+ENT-166 | Nutzer (Fachplan E, 30.11.2026 | Kandidatenprofil vor schwierigeren Folgeetagen
+ENT-167 | Nutzer (Fachplan E, 30.11.2026 | Gelegentlich zunächst passendes Nahkampfgefolge beim Boss
+ENT-168 | Nutzer (Fachplan E, 30.11.2026 | Tränke und defensive Fähigkeiten natürlich beobachten
+ENT-169 | Nutzer (Fachplan E, 30.11.2026 | Feste Questreferenz W3-a aus unterer Bossgrenze
+ENT-170 | Nutzer (Fachplan E, 30.11.2026 | Rangpassende E-NPC-Erstausrüstung mit kalibrierbaren Qualitätsgewichten
+ENT-171 | Nutzer (Fachplan E, 30.11.2026 | Klassenwirkung neuer Taten bleibt offen
+ENT-172 | Nutzer (Fachplan E, 30.11.2026 | Einkommensdelle F→E weiter natürlich beobachten
+ENT-173 | Nutzer (Fachplan E, 30.11.2026 | Gemeinsame E/G-Architektur für Wirtschaft, Lernen und besondere Inhalte
+ENT-174 | Nutzer (Fachplan G, 30.11.2026 | Ein gemeinsamer Ankerbestand für D und G
+ENT-175 | Nutzer (Fachplan G, 30.11.2026 | Erste Weltanker handgeschrieben
+ENT-176 | Nutzer (Fachplan G, 30.11.2026 | Begrenzter erster Inhaltsumfang als Orientierung
+ENT-177 | Nutzer (Fachplan G, 30.11.2026 | Aktive, räumlich passende Umlandsuche
+ENT-178 | Nutzer (Fachplan G, 30.11.2026 | Erste besondere Fundstätten bis superior
+ENT-179 | Nutzer (Fachplan G, 30.11.2026 | Unikatmerkmalsbudget nach tatsächlicher Herkunft
+ENT-180 | Nutzer (Fachplan G, 30.11.2026 | Wertabhängiger Unikat-Wertrahmen statt fixer Aufschläge
+ENT-181 | Nutzer (Fachplan G, 30.11.2026 | Anfertigung mit belegtem Auftragszustand und tatsächlichem Ausfall
+ENT-182 | Nutzer (Fachplan G, 30.11.2026 | Individuelle Meisterbedingungen und freie Zustimmung
+ENT-183 | Nutzer (Fachplan G, 30.11.2026 | Stabile Händlerfahrpläne mit tatsächlich gebuchten Abweichungen
+ENT-184 | Nutzer (Fachplan G, 30.11.2026 | Herkunftsbezogene Fundprüfung später statt pauschaler Common-Grenze
+ENT-185 | Nutzer (Fachplan G, 30.11.2026 | Stabile Eigenarten auch für organisch entstandene Siedlungen
+ENT-186 | Nutzer (Fachplan G, 30.11.2026 | Hybride Zuordnung außergewöhnlicher Populationsindividuen
+ENT-187 | Nutzer (E-Kalibrierung V2, 30. | Bestehende Machtrangprogression erhalten, obere E-Inhalte zurückstellen
+ENT-188 | Nutzer (E-Kalibrierung V2, 30. | Rastfreiheit zunächst als freiwillige besondere Leistung
+ENT-189 | Nutzer (E-Kalibrierung V2, 30. | Gegnerpositionen aus Szene und tatsächlicher Annäherung
+ENT-190 | Nutzer (E-Kalibrierung V2, 30. | Fernkampfgefolge nach tatsächlicher Schwierigkeit und Ökologie
+ENT-191 | Nutzer (E-Kalibrierung V2, 30. | Startbandannahmen der Simulation von Produktregeln trennen
+ENT-192 | Nutzer (E-Kalibrierung V2, 30. | Individuelles Begleiterwachstum getrennt von Gruppensummen ausweisen
+ENT-193 | Nutzer (E-Kalibrierung V2, 30. | Rangübertritte aus Kampf- und Quest-XP getrennt vollständig erfassen
+ENT-194 | Nutzer (E-Kalibrierung V2, 30. | Gemischte Dungeonbegegnungen am echten Slotpfad abnehmen
+ENT-195 | Nutzer (Forschung I, 30.11.202 | Geografiemodell Gerüst und Wachstum
+ENT-196 | Nutzer (Forschung I, 30.11.202 | Organische Kenntnis der Startlandschaft
+ENT-197 | Nutzer (Forschung I, 30.11.202 | Nord- und Südrand offenlassen
+ENT-198 | Nutzer (Forschung I, 30.11.202 | Lokale Gewässer
+ENT-199 | Nutzer (Forschung I, 30.11.202 | Wegstufen W0–W5
+ENT-200 | Nutzer (Forschung I, 30.11.202 | Eigenart aller acht Inhaltssiedlungen
+ENT-201 | Nutzer (Forschung I, 30.11.202 | Katalog organischer Siedlungen
+ENT-202 | Nutzer (Forschung I, 30.11.202 | Einzeln bestätigte natürliche Kanonkandidaten
+ENT-203 | Nutzer (Forschung I, 30.11.202 | Kulturelle Reichsrichtungen
+ENT-204 | Nutzer (Forschung I, 30.11.202 | Kulturkarten im Lorebook
+ENT-205 | Nutzer (Forschung I, 30.11.202 | Kleinere Herrschaften offenlassen
+ENT-206 | Nutzer (Forschung I, 30.11.202 | Stadttext zu anderen Völkern
+ENT-207 | Nutzer (Forschung I, 30.11.202 | Einheitliche Gildensymbole
+ENT-208 | Nutzer (Forschung I, 30.11.202 | Eigene Wochentagsnamen
+ENT-209 | Nutzer (Forschung I, 30.11.202 | Intelligente Monster: Lore zuerst
+ENT-210 | Nutzer (Forschung I, 30.11.202 | Sapienzformen der Monsterreiche
+ENT-211 | Nutzer (Forschung I, 30.11.202 | Kobolde als eigenes Volk im Dominion
+ENT-212 | Nutzer (Forschung I, 30.11.202 | Gildenaufträge gegen Angehörige von Monsterreichen
+ENT-213 | Nutzer (Forschung I, 30.11.202 | Erste neue obere F-Dungeons
+ENT-214 | Nutzer (Forschung I, 30.11.202 | Dauerhaftes gewaltfreies Dungeonende zurückstellen
+ENT-215 | Nutzer (Forschung I, 30.11.202 | Einstiegsdungeons unverändert
+ENT-216 | Nutzer (Forschung I, 30.11.202 | Legenden zuerst als Überlieferungen
+ENT-217 | Nutzer (Forschung I, 30.11.202 | Erste Legenden L0–L3
+ENT-218 | Nutzer (Forschung I, 30.11.202 | Registervorschlag Forschung I übernehmen
+ENT-219 | Nutzer (Forschung I, 30.11.202 | Weltgerüst und Wissensgrenzen
+ENT-220 | Nutzer (Forschung I, 30.11.202 | Flexible Wegstufen ohne Pflichtzüge
+ENT-221 | Nutzer (Forschung I, 30.11.202 | Eine Siedlungsarchitektur G-K2
+ENT-222 | Nutzer (Forschung I, 30.11.202 | Sapienz und mechanische Autorität
+ENT-223 | Nutzer (Forschung I, 30.11.202 | Drei Zugänge als Gestaltungsheuristik
+ENT-224 | Nutzer (Forschung I, 30.11.202 | Legendenwahrheit und einmalige Funde verankern
+ENT-225 | Nutzer (Forschung I, 30.11.202 | E-Kalibrierung und Slotarchitektur
+ENT-226 | Nutzer (Forschung I, 30.11.202 | Lore und Kontext gegen Forschung F prüfen
+ENT-227 | Nutzer (Forschung I, 30.11.202 | Prompt-Hygiene ohne Vertragsverlust
+ENT-228 | Nutzer (Forschung J, 30.11.202 | Drei-Achsen-Rangarchitektur
+ENT-229 | Nutzer (Forschung J, 30.11.202 | Erste qualitative D-Familien
+ENT-230 | Nutzer (Forschung J, 30.11.202 | Eigenrang von Hindernissen und Proben
+ENT-231 | Nutzer (Forschung J, 30.11.202 | Kreaturenwahrnehmung nach Profil und Rang
+ENT-232 | Nutzer (Forschung J, 30.11.202 | Affordanzmatrix für Nichtkampf
+ENT-233 | Nutzer (Forschung J, 30.11.202 | Wirkungsspezifische Kontrollschwellen
+ENT-234 | Nutzer (Forschung J, 30.11.202 | Domain als Gesetzesfeld ohne Rangunterdrückung
+ENT-235 | Nutzer (Forschung J, 30.11.202 | Domain und Klassenmerkmal koexistieren
+ENT-236 | Nutzer (Forschung J, 30.11.202 | Organische D-Klassenentwicklung
+ENT-237 | Nutzer (Forschung J, 30.11.202 | Taten als mögliche spätere Entwicklungsbelege
+ENT-238 | Nutzer (Forschung J, 30.11.202 | Erste Gegnersignaturen
+ENT-239 | Nutzer (Forschung J, 30.11.202 | Tiergefährten und Beschwörungen zurückstellen
+ENT-240 | Nutzer (Forschung J, 30.11.202 | Unikatbudget nach Herkunft und Rang
+ENT-241 | Nutzer (Forschung J, 30.11.202 | Historischen Domain-Regeltext kennzeichnen
+ENT-242 | Nutzer (Forschung J, 30.11.202 | Vier Passive auch ab B als Planungsrichtung
+ENT-243 | Nutzer (Forschung J, 30.11.202 | S-Rang zunächst Welt-NPC-Ebene
+ENT-244 | Nutzer (Forschung J, 30.11.202 | Rangprofile als Leitbilder
+ENT-245 | Nutzer (Forschung J, 30.11.202 | Weltproben ohne PC-Skalierung
+ENT-246 | Nutzer (Forschung J, 30.11.202 | Allgemeine Kampfbausteine nicht künstlich an D binden
+ENT-247 | Nutzer (Forschung J, 30.11.202 | Echte Encounterpfade vor Balanceentscheidungen
+ENT-248 | Nutzer (Forschung J, 30.11.202 | Schutz und Ressourcen ohne kostenlose Zyklen
+ENT-249 | Nutzer (Forschung J, 30.11.202 | Wirkungsschwellen statt Rangimmunität
+ENT-250 | Nutzer (Forschung J, 30.11.202 | Domains erhalten Handlungsmöglichkeiten
+ENT-251 | Nutzer (Forschung J, 30.11.202 | Tatenbuch und Klassenwirkung trennen
+ENT-252 | Nutzer (Forschung J, 30.11.202 | Kontextkosten nach Forschung F
+ENT-253 | Nutzer (Forschung J, 30.11.202 | Sapienz und Kampfprofil nach Forschung I trennen
+ENT-254 | Nutzer (Forschung J, 30.11.202 | S-Entwicklung bleibt grundsätzlich offen
+ENT-256 | Nutzer (Forschung F, 30.11.202 | Narrator-Streaming als persönliche Einstellung
+ENT-257 | Nutzer (Forschung F, 30.11.202 | Cachefähige Providerroute kontrolliert vergleichen
+ENT-258 | Nutzer (Forschung F, 30.11.202 | 5.000 Nachrichten als technische Zielgröße
+ENT-259 | Nutzer (Forschung F, 30.11.202 | Historische Anzeigen kompakt speichern und rekonstruieren
+ENT-260 | Nutzer (Forschung F, 30.11.202 | Extractor-A/B nach gesonderter Budgetfreigabe
+ENT-261 | Nutzer (Forschung F, 30.11.202 | Situatives Kontextbudget und feste Anweisungen trennen
+ENT-262 | Nutzer (Forschung F, 30.11.202 | Eventlog und Fold als einzige mechanische Wahrheit
+ENT-263 | Nutzer (Forschung F, 30.11.202 | Offline-CPU und tatsächliche Hostwartezeit trennen
+ENT-264 | Nutzer (Forschung F, 30.11.202 | Revisions- und Persistenzschutz vollständig erhalten
+ENT-265 | Nutzer (Forschung F, 30.11.202 | Historische Anzeigen bei Bedarf rekonstruieren
+ENT-266 | Nutzer (Forschung F, 30.11.202 | Situationsabhängige Kontextpriorisierung
+ENT-267 | Nutzer (Forschung F, 30.11.202 | Katalogauswahl ohne Wissens- oder Handlungsverlust
+ENT-268 | Nutzer (Forschung F, 30.11.202 | Extractor-Kürzungen gegen aktuellen Produktstand prüfen
+ENT-269 | Nutzer (Forschung F, 30.11.202 | Gestaffelte Invariantenprüfung
+ENT-270 | Nutzer (Forschung F, 30.11.202 | Relevante Langzeitabnahme neuer Inhalte
+ENT-271 | Nutzer (Forschung F, 30.11.202 | Langzeitfähigkeit ohne Kampagnenlimit
+ENT-272 | Nutzer (Forschung F, 30.11.202 | Gemessene Kosten und semantische Qualität
+ENT-273 | Nutzer (.279-Auftrag K3, 30.11 | Zielwahl nach tatsächlicher Reichweite statt Verfolgung eines unerreichbaren letzten Angreifers
+ENT-274 | Nutzer (.279-Auftrag K2, 30.11 | Nicht buchbare Partyanteile bleiben Gespräch; keine Prozentvergütungsarchitektur
+ENT-275 | Nutzer (.279-Auftrag K4, U4, 3 | Kampflinie im HUD (B breit, D schmal, C Markierung) und Taktik im Aktionsentwurf
+ENT-276 | Nutzer (.279-Auftrag K1, 30.11 | Namenswissen aus einem Quellenmodell ohne Stellvertreterbelege
+ENT-277 | Nutzer (Fachplan I, 01.12.2026 | Größere reichsbezogene Namenspools
+ENT-278 | Nutzer (Fachplan I, 01.12.2026 | Einheitliches Gildenwappen und Plakette
+ENT-279 | Nutzer (Fachplan I, 01.12.2026 | Eigene Wochentage mit Engine-Zeile
+ENT-280 | Nutzer (Fachplan I, 01.12.2026 | Regionen als echte Elternorte
+ENT-281 | Nutzer (Fachplan I, 01.12.2026 | Bestehende Sieben-Tage-Kappe
+ENT-282 | Nutzer (Fachplan I, 01.12.2026 | Kurze Reichskultur und gezielte Teilkulturen
+ENT-283 | Nutzer (Fachplan I, 01.12.2026 | Region beim natürlichen Anlass kennenlernen
+ENT-284 | Nutzer (Fachplan I, 01.12.2026 | Gemischte deterministische Auswahl neuer Dungeoninhalte
+ENT-285 | Nutzer (Fachplan I, 01.12.2026 | Starterdungeons mechanisch unverändert bei späterer Sapienzarbeit
+ENT-286 | Nutzer (Fachplan I, 01.12.2026 | Stadttext anderer Völker
+ENT-287 | Nutzer (Fachplan I, 01.12.2026 | Alte Lieferbeispiele gemeinsam mit I-P0 bereinigen
+ENT-288 | Nutzer (Fachplan I, 01.12.2026 | Gewässernamen der Startregionen
+ENT-289 | Nutzer (Fachplan I, 01.12.2026 | Startregionen und sechs Inhaltskanten als Grundlage
+ENT-290 | Nutzer (Fachplan I, 01.12.2026 | Acht Siedlungsentwürfe als G-K2-Grundlage
+ENT-291 | Nutzer (Fachplan I, 01.12.2026 | Legenden L1/L2 zuerst als Überlieferung
+ENT-292 | Nutzer (Fachplan I, 01.12.2026 | Organische Wegkanten zunächst aus direkten Reisen
+ENT-293 | Nutzer (Fachplan I, 01.12.2026 | Eng begrenzter vorläufiger Board-Schutz
+ENT-294 | Nutzer (Fachplan I, 01.12.2026 | Wildnis-Reiseuntergrenze mit Wegnetz klären
+ENT-295 | Nutzer (Fachplan I, 01.12.2026 | Gemeinsame gemischte Contentauswahl
+ENT-296 | Nutzer (Fachplan I, 01.12.2026 | Regionshierarchie wahrt Wissen und Erreichbarkeit
+ENT-297 | Nutzer (Fachplan I, 01.12.2026 | Wegwissen braucht legitime Quelle
+ENT-298 | Nutzer (Fachplan I, 01.12.2026 | Flexible Wegstufen ohne Pflichtzüge
+ENT-299 | Nutzer (Fachplan I, 01.12.2026 | Kulturkarten als Tendenzen
+ENT-300 | Nutzer (Fachplan I, 01.12.2026 | Sapienz und Kampfverhalten getrennt
+ENT-301 | Nutzer (Fachplan I, 01.12.2026 | Board-Schutz ohne Speziesimmunität
+ENT-302 | Nutzer (Fachplan I, 01.12.2026 | Kontextkosten einschließlich World Info
+ENT-303 | Nutzer (Fachplan I, 01.12.2026 | Besondere Anker und gewöhnliche Funde unterscheiden
+ENT-304 | Nutzer (Fachplan I, 01.12.2026 | Risikoangemessene Contentabnahme
+ENT-305 | Nutzer (Fable-Code-Review, 01. | Erworbene Questvergütung unabhängig vom Austritt erhalten
+ENT-306 | Nutzer (Fable-Code-Review, 01. | Vereinbarte taktische Führung mit eigener Kampfhandlung kombinierbar
+ENT-307 | Nutzer (Fable-Code-Review, 01. | Gemeinsame Kampfgeometrie erst nach Klärung der Bewegungsregeln
+ENT-308 | Nutzer (Fable-Code-Review, 01. | Flächenangriff: Gegnerziel und räumliches Band unterscheiden
+ENT-309 | Nutzer (Fable-Code-Review, 01. | Typisierte Bedeutung und belegte Autorität statt wachsender Wortlisten
+ENT-310 | Nutzer (Fable-Code-Review, 01. | Kompakte passive Kampfpositionsübersicht
+ENT-311 | Nutzer (Fable-Code-Review, 01. | Ein autoritativer Reiseschritt für Halt und Fortsetzung
+ENT-312 | Nutzer (Fable-Code-Review, 01. | Temporäre PULSE-Verborgenheit getrennt von tatsächlicher Verborgenheit
+ENT-313 | Nutzer (Fable-Code-Review, 01. | Konsistente Mitreise und Eintrittsgruppe
+ENT-314 | Nutzer (Fable-Code-Review, 01. | Gemeinsames Namens- und Sprecherevidenzmodell
+ENT-315 | Nutzer (Fable-Code-Review, 01. | Questarbeit, Anspruch und Auszahlung austrittspfadunabhängig
+ENT-316 | Nutzer (Fable-Code-Review, 01. | Gute Produktpfade erhalten
+ENT-317 | Nutzer (Fable-Code-Review, 01. | Geometrieentscheidung getrennt von UI-Projektion
+ENT-318 | Nutzer (Fable-Code-Review, 01. | Strukturelle Fehler vor Content-Ausbau, Wartung gebündelt
+ENT-319 | Nutzer (Fachplan F, 01.12.2026 | Kontextarchitektur vor großer Persistenzoptimierung
+ENT-320 | Nutzer (Fachplan F, 01.12.2026 | Historische Anzeigen nach Bedarf rekonstruieren
+ENT-321 | Nutzer (Fachplan F, 01.12.2026 | Speicheranzahl nur mit gleichwertigem Integritätsnachweis senken
+ENT-322 | Nutzer (Fachplan F, 01.12.2026 | Kontextarchitektur mit messbarem zusätzlichem Budgetspielraum
+ENT-323 | Nutzer (Fachplan F, 01.12.2026 | Bekannte Personen mit legitimer Identitätsbindung auflösen
+ENT-324 | Nutzer (Fachplan F, 01.12.2026 | Anlass- und Hinweiszeilen situativ priorisieren
+ENT-325 | Nutzer (Fachplan F, 01.12.2026 | Ausrüstungsmarkt situationsabhängig statt pauschal
+ENT-326 | Nutzer (Fachplan F, 01.12.2026 | Bezahlten Extractor-A/B-Vergleich zurückstellen
+ENT-327 | Nutzer (Fachplan F, 01.12.2026 | Fold-Optimierung erst nach gemessenem Restbedarf
+ENT-328 | Nutzer (Fachplan F, 01.12.2026 | Optionaler Audit und gestaffelte Regressionen
+ENT-329 | Nutzer (Fachplan F, 01.12.2026 | Mechanischen actionPrefix mit Speicherform abstimmen
+ENT-330 | Nutzer (Fachplan F, 01.12.2026 | Geeignete Fallbacks ohne sicheren Browserkontext
+ENT-331 | Nutzer (Fachplan F, 01.12.2026 | Pflichtbudget ist Richtwert, kein Kürzungslimit
+ENT-332 | Nutzer (Fachplan F, 01.12.2026 | Semantisch relevante Kontextinhalte prüfen
+ENT-333 | Nutzer (Fachplan F, 01.12.2026 | Identität statt Namensgleichheit
+ENT-334 | Nutzer (Fachplan F, 01.12.2026 | Erreichbarkeit und Wachstum aller Katalogstufen
+ENT-335 | Nutzer (Fachplan F, 01.12.2026 | Diagnose- und Originaldaten zunächst erhalten
+ENT-336 | Nutzer (Fachplan F, 01.12.2026 | Historische Rekonstruktion im aktuellen Build absichern
+ENT-337 | Nutzer (Fachplan F, 01.12.2026 | Aktualitätsnachweis vor autoritativer Buchung
+ENT-338 | Nutzer (Fachplan F, 01.12.2026 | Gleichwertiger vollständiger Persistenzbeweis
+ENT-339 | Nutzer (Fachplan F, 01.12.2026 | Speicherform und actionPrefix gemeinsam planen
+ENT-340 | Nutzer (Fachplan F, 01.12.2026 | Kleine Bestandskorrekturen ohne Schutzabschwächung
+ENT-341 | Nutzer (Fachplan F, 01.12.2026 | Risikoangemessene Host- und Kontextmessung
+ENT-342 | Nutzer (Fachplan F, 01.12.2026 | Kleine A/B-Messung und absoluter Foldnutzen
+ENT-343 | Nutzer (Fachplan F, 01.12.2026 | Provider-Gesamtfenster und Engine-Teilbudget trennen
+ENT-344 | Nutzer (Dungeon-/Quest-Gegenre | Stabile Räumungsaufträge trotz fremder Räumung
+ENT-345 | Nutzer (Dungeon-/Quest-Gegenre | Return Stone bleibt persönlich
+ENT-346 | Nutzer (Dungeon-/Quest-Gegenre | Bestehende Dungeonbegegnung erneut erreichbar halten
+ENT-347 | Nutzer (Dungeon-/Quest-Gegenre | Abgelaufene Dungeonbegegnungen von Siegen trennen
+ENT-348 | Nutzer (Dungeon-/Quest-Gegenre | Stabile Identität der tatsächlich gültigen Etageninstanz
+ENT-349 | Nutzer (Dungeon-/Quest-Gegenre | Dungeonreise in tatsächlicher Wegreihenfolge
+ENT-350 | Nutzer (Dungeon-/Quest-Gegenre | Dauerhafte verdiente Räumungsgutschrift
+ENT-351 | Nutzer (Dungeon-/Quest-Gegenre | Weltbestand, Questveröffentlichung und Spielerwissen trennen
+ENT-352 | Nutzer (Dungeon-/Quest-Gegenre | Mechanisch notwendige Begegnungsreferenzen in F5 schützen
+ENT-353 | Nutzer (Dungeon-/Quest-Gegenre | Mechanische Historie bewahren und Wartung bündeln
+ENT-354 | Nutzer (Wirtschaft-/Gegenstand | Unabhängige Handelspositionen und ausdrücklich vereinbarte Pakete
+ENT-355 | Nutzer (Wirtschaft-/Gegenstand | Handel mit Begleitern aus tatsächlich persönlichem Besitz
+ENT-356 | Nutzer (Wirtschaft-/Gegenstand | Lernziele aufgeben und gleichwertige Quellen anerkennen
+ENT-357 | Nutzer (Wirtschaft-/Gegenstand | Attributpunkte nur außerhalb aktiven Kampfes verteilen
+ENT-358 | Nutzer (Wirtschaft-/Gegenstand | Bedingte Gegenstandsbenutzung an tatsächlichen Erwerb binden
+ENT-359 | Nutzer (Wirtschaft-/Gegenstand | Eindeutige Geldbeträge korrekt in ganze Kupfermünzen umrechnen
+ENT-360 | Nutzer (Wirtschaft-/Gegenstand | Gemeinsame Handelsgrenze für Auswahl, Paket, Menge und Bestand
+ENT-361 | Nutzer (Wirtschaft-/Gegenstand | Ausdrückliche Preisgrenzen niemals still verlieren
+ENT-362 | Nutzer (Wirtschaft-/Gegenstand | Munition pro tatsächlichem Besitzer einheitlich zählen und verbrauchen
+ENT-363 | Nutzer (Wirtschaft-/Gegenstand | Gegenstände auf erreichbaren Leichen regulär aufnehmen
+ENT-364 | Nutzer (Wirtschaft-/Gegenstand | Ausrüstungsprofil über alle tatsächlichen Besitzpfade erhalten
+ENT-365 | Nutzer (Wirtschaft-/Gegenstand | Typisierte Zahlungsevidenz und tatsächliche Quelle verbinden
+ENT-366 | Nutzer (Wirtschaft-/Gegenstand | Stapelanzeige und Zusammenführung nur bei mechanischer Gleichwertigkeit
+ENT-367 | Nutzer (Wirtschaft-/Gegenstand | Aktuellen Revisionspfad auf stille Absolutwertfehler prüfen
+ENT-368 | Nutzer (Wirtschaft-/Gegenstand | Bestehende Systemaktionsgrenzen, Legacy-Schutz und Balance erhalten
+ENT-369 | Nutzer (gemeinsamer Gegenrevie | Intelligente Gegner dürfen gefährliche Fernkämpfer gezielt verfolgen
+ENT-370 | Nutzer (gemeinsamer Gegenrevie | Sprint als allgemeine Ganzzugaktion über zwei legale Distanzbänder
+ENT-371 | Nutzer (gemeinsamer Gegenrevie | Nahkampfbindung, Abfangen und Gelegenheitsangriffe vorerst nicht einführen
+ENT-372 | Nutzer (gemeinsamer Gegenrevie | Bestehende Fluchtregel und Fluchtmalus unverändert lassen
+ENT-373 | Nutzer (gemeinsamer Gegenrevie | Gleiche Waffenwertetabelle für Spieler und NPCs
+ENT-374 | Nutzer (gemeinsamer Gegenrevie | Unspezifizierte Erstwaffe eines Abenteurers rangpassend ausstatten
+ENT-375 | Nutzer (gemeinsamer Gegenrevie | Auch ehemalige Abenteurer bei Erstausstattung rangpassend ausstatten
+ENT-376 | Nutzer (gemeinsamer Gegenrevie | Händlerangebote je Begegnung verbindlich halten
+ENT-377 | Nutzer (gemeinsamer Gegenrevie | Geeigneten Anfängerauftrag nur auf dem Startbrett garantieren
+ENT-378 | Nutzer (Gegenreview des .282-P | Mehrere Namensvettern explizit durch distinct_from ausschließen
+ENT-379 | Nutzer (Gegenreview des .282-P | Gleichnamige Gegenstände und Geschenke anhand vorhandener Belege unterscheiden
+ENT-380 | Nutzer (Gegenreview des .282-P | Startstadt einmalig kompakt vorstellen
+ENT-381 | Nutzer (Gegenreview des .282-P | Sprint in vorhandener Solo- und Gruppenkampfgeometrie
+ENT-382 | Nutzer (Gegenreview des .282-P | Taktisch intelligente Kreaturen in der Zielwahl berücksichtigen
+ENT-383 | Nutzer (Gegenreview des .282-P | Persönlichkeitsentwicklung von Händlerbegegnung trennen
+ENT-384 | Nutzer (Gegenreview des .282-P | Startbrettgarantie durch tatsächlich gültigen Ersatzpfad absichern
+ENT-385 | Nutzer (Gegenreview des Fachpl | Generische Nebenorte auch bei erneuter Ankunft rotieren
+ENT-386 | Nutzer (Gegenreview des Fachpl | Erzählte Siedlungen aus Dorf- und Kleinstadtmotiven darstellen
+ENT-387 | Nutzer (Gegenreview des Fachpl | Kompakte aufklappbare schwarz-goldene Audioleiste unter der Statusleiste
+ENT-388 | Nutzer (Gegenreview des Fachpl | Lagerfeuer und Regen bei tatsächlich belegter Situation automatisch hören
+ENT-389 | Nutzer (Gegenreview des Fachpl | Revisionsstabile Motivrotation aus bestätigten Szenen und Reiseabschnitten
+ENT-390 | Nutzer (Gegenreview des Fachpl | Bücherladen-, Friedhofs- und Moormotive kosmetisch automatisch erschließen
+ENT-391 | Nutzer (Gegenreview des Fachpl | Veraltete Medienladevorgänge und Audiowechsel sicher entwerten
+ENT-392 | Nutzer (Gegenreview des Fachpl | Dynamic-Audio-Konflikte auch während laufender Wiedergabe erkennen
+ENT-393 | Nutzer (Gegenreview des Fachpl | Lokale Medieninstallation und Entfernung mit Besitznachweis absichern
+ENT-394 | Nutzer (Auftrag Repository-Kon | Abnahmestrategie nach Änderungsart mit Testprofilen
+ENT-395 | Nutzer (Auftrag Repository-Kon | Rollierende aktive Replay-Referenz statt wachsender Abnahmekette
+ENT-396 | Nutzer (Auftrag Repository-Kon | Eine fortlaufend gepflegte Standardkampagne statt neuer Vollkampagne je Build
+ENT-397 | Nutzer (Auftrag Repository-Kon | Genau drei dauerhafte Branches; Archiv-Tag vor jeder Branchlöschung
+ENT-398 | Nutzer (Auftrag Repository-Kon | Keine GitHub Actions für Routineprüfungen
+ENT-399 | Nutzer (Restkorrekturauftrag I | Gasthaus über belegten Wirt nur kosmetisch erkennen
+ENT-400 | Nutzer (Klarstellung nach dem  | Offene Händlersuche erlaubt einen passenden erzählten Ladeneintritt
+ENT-401 | Nutzer (nach dem User24-Fixrev | Ausdrücklich begrenzten Weg bei lokaler Händlersuche vorerst beobachten
+ENT-402 | Nutzer (Auftrag .286 nach dem  | Offene Bewegungsautorität mit verbindlichen Ausnahmen als Produktregel
+ENT-403 | Implementierer im Nutzerauftra | Kontinuitätsregeln der Reise ohne Schalter: A1 eng, A3, A4, G1, B3, Q1, „let's“, JSON-Ausgleich, D1, D2
+ENT-405 | Implementierer im Nutzerauftra | Inventartor am aufgelösten Objekt; Wahrnehmung als Engine-Schritt
+ENT-406 | Nutzer (Auftrag .287 nach User | Gildenbrett beim gewährten Weg zur Halle als Weltbestand; ehrlicher Brettzustand für den Erzähler (QUEST-06)
+ENT-407 | Nutzer (Auftrag .287, Claude-G | Eine Ortsbeziehung „wo er ist“: offener Grund um ihn ist seine Szene; Weg zu einem Zeichen der eigenen Szene ohne arrive
+ENT-408 | Nutzer (Auftrag .287, GPT-Gege | Jagdsuche: ab dem ersten Versuch nur das Gesuchte, mit eigener Zeit, nach vergangener Zeit wiederholbar; statische Suche bleibt gesperrt (Patch 6)
+ENT-409 | Nutzer (Architekturdiskussion  | Neue Architektur: Engine für Mechanik, Narrator für Szenen; Weltgedächtnis und fehlertoleranter Spielfluss
+ENT-410 | Nutzer (Konkretisierung des We | Dauerhafte Orte und etablierte NPCs; gewöhnliche lokale Standpunkte bleiben Narration
+ENT-411 | Nutzer (Entscheidungen zum Arc | Architekturfachplan §13 als Grundlage der Umstrukturierung freigegeben
+ENT-412 | Nutzer (Entscheidungen zum Arc | Offene und gekoppelte Reisen im Hybridmodell
+ENT-413 | Nutzer (Entscheidungen zum Arc | Gegenangebot bei nicht darstellbarem Gebot; institutionelle Gebühren vereinfachen
+ENT-414 | Nutzer (Entscheidungen zum Arc | Kreaturen standardmäßig ausgewachsen; ausdrücklich erzählte Jungtiere erhalten
+ENT-415 | Nutzer (Entscheidungen zum Arc | Gezielter Test-Rückbau und Kanonbereinigung erst nach erfolgreicher Umsetzung
+ENT-416 | Nutzer (Entscheidungen zum Arc | Testmodell und Budget später; großer Atlas nach Architekturabnahme
+ENT-417 | Nutzer (Wirtschaftsdiskussion  | Einheitswährung Gold und kreative Angebote im gemeinsamen Handels-HUD
+ENT-418 | Nutzer (Fachplan Mechanikverbe | Jagd: Kreaturenfamilie statt wortgleicher Art; Lebensphase gemäß Extractorangabe (N1 B, N2 A, T10)
+ENT-419 | Nutzer (Fachplan Mechanikverbe | Jagd: stärkere Tiere oberhalb des Stufenfensters zählen bei allgemeinen Aufträgen (N3 B)
+ENT-420 | Nutzer (Fachplan Mechanikverbe | Jagd: allgemeine Säuberung im ganzen Umland bzw. Wildgebiet, besondere Aufträge am bezeichneten Ziel (N4 B)
+ENT-421 | Nutzer (Fachplan Mechanikverbe | Kampf: ausdrücklich gewählte zulässige Annäherung ausführen, unerreichbaren Angriff zurückstellen; Annäherung auch vor Kampfbeginn im HUD (N5 B)
+ENT-422 | Nutzer (Fachplan Mechanikverbe | Besitz: Gebrauch an Ort und Stelle ohne Besitzwechsel; Werkzeug wird nicht verbraucht (N6 A, T8)
+ENT-423 | Nutzer (Fachplan Mechanikverbe | Reise: Standardankunft der Engine auch an neuen GO-Zielen (N7 A, ursprüngliche Claude-Variante)
+ENT-424 | Nutzer (Fachplan Mechanikverbe | Reise: flache Reisezeit 15/60 Minuten und feste Routenzeiten bleiben (N8 A); Gebietsvergleich korrigieren
+ENT-425 | Nutzer (Fachplan Mechanikverbe | Geld: strukturierte Bestätigung statt weiterer Phrasenregeln bei tatsächlich offener Zustimmung (N9 B)
+ENT-426 | Nutzer (Fachplan Mechanikverbe | Test: tatsächliche HUD-Nutzung in kostenlosen Browserproben und künftigen natürlichen Läufen (N10 B)
+ENT-427 | Nutzer (Fachplan Mechanikverbe | Gezielte Mechanikentwicklungsrunde nach dem Naturtest auf K14 freigegeben
+ENT-428 | Nutzer (Auftrag „Designvereinf | Gildenregistrierung: klare Zustimmung zur bekannten Gebühr meldet an, sonst Registrierungskarte (D1 C)
+ENT-429 | Nutzer (Auftrag „Designvereinf | Händlerpreise: Händler dürfen Angebot und Preis ändern, geschützt ist der angenommene Kauf (D2 B)
+ENT-430 | Nutzer (Auftrag „Designvereinf | Allgemeiner Handel: Planer und Extraktor vertrauen, Karten nur bei Unklarem (D3 B)
+ENT-431 | Nutzer (Auftrag „Designvereinf | Bergungsaufträge: der Gegenstand zählt, nicht der Ort (D4 C mit Nutzerpräzisierung)
+ENT-432 | Nutzer (Auftrag „Designvereinf | Weltidentitäten: vorhandene IDs nutzen, keine neue Identitätsarchitektur, harmlose Dubletten hinnehmen (D5 B)
+ENT-433 | Nutzer (Auftrag „Designvereinf | HUD und Freitext: Widerspruch erklären statt selbst entscheiden, Planerrauschen blockiert nicht (D6 C)
+ENT-434 | Nutzer (Auftrag „Designvereinf | Abnahmestufen: persönlicher Entwicklungsspieltest getrennt von Produkt- und Beta-Abnahme (D7 B)
+ENT-435 | Nutzer (Nutzerentscheidungen E | Finanzleser für gezielte Vereinfachungen freigegeben (E1 C)
+ENT-436 | Nutzer (Nutzerentscheidungen E | Übergabe des Questgegenstands an den Gildenschreiber ist Abgabe (E2 A)
+ENT-437 | Nutzer (Nutzerentscheidungen E | Kampfbalance beibehalten (E3 A)
+ENT-438 | Nutzer (Nutzerentscheidungen E | Gewöhnliche Stückwaren ausreichend verfügbar (E4 B)
+ENT-439 | Nutzer (Nutzerentscheidungen E | Listenpreis gewöhnlicher Ausrüstung ist Orientierung (E5 B)
+ENT-440 | Nutzer (Nutzerentscheidungen E | Kauf des tatsächlichen Questgegenstands erlaubt (E6 B)
+ENT-441 | Nutzer (Auftrag „Gezielter Abs | Abschlusskorrektur N9: Priorisierung vor dem persönlichen Usertest
+ENT-442 | Nutzer (Auftrag „Gezielter Abs | Bergungsaufträge auf neuen Gildenbrettern vorübergehend pausiert (N9-04)
+ENT-443 | Nutzer (Auftrag „Avereth – N10 | Gewöhnliche Jagdsuche ohne PER-Probe; sichtbare Spuren ohne Probe verfolgen, fortgesetzte Jagd erreicht das Tier (N10-01)
+ENT-444 | Nutzer (Auftrag „Avereth – N10 | Initiative = floor(AGI + PER × 0,5) für Kämpfer mit Kernwerten (N10-02)
+ENT-445 | Nutzer (Auftrag „Avereth – N10 | PER skaliert präzise und Fernkampfangriffe: Piercing Thrust, Bow Shot und dynamische Fertigkeiten im selben Budget (N10-03)
+ENT-446 | Nutzer (Auftrag „Avereth – N10 | Suche ohne Würfel; PER-Probe nur für die gezielte Entdeckung wirklich verborgener Dinge (N10.1)
+ENT-447 | Nutzer (Auftrag „Avereth – Gez | User28: fünf gezielte Korrekturen – Handels-ID-Zuordnung über offene Verkäufe, Standardband MEDIUM, ACTIVE SCENE vorab eingesetzter Kreaturen, Band/Gegner-Anker im HUD, M
+ENT-448 | Nutzer (Auftrag „Avereth – Fac | User29 E1 = B: Annäherung ohne Pflichtziel, Sprint vor Kampfbeginn, bessere Startpositionen der Begleiter
+ENT-449 | Nutzer (Auftrag „Avereth – Fac | User29 E2 = C: vorübergehende NPC-Kampfhilfe per ausdrücklicher Absprache und per autonomer Entscheidung des NPC
+ENT-450 | Nutzer (Auftrag „Avereth – Fac | User29 E3 = B: bezahlte Heilung stellt einmalig 30 % MaxHP wieder her
+ENT-451 | Nutzer (Auftrag „Avereth – Fac | User29 E4 = C: STA bei Rast und Schlaf 50 %/h, zusätzlich 10 %/h gebuchter Reisezeit
+ENT-452 | Nutzer (Auftrag „Avereth – Fac | User29 E5 = C: Passive Annahme per Enginebefehl und HUD-Knopf, Freitext bleibt möglich
+ENT-453 | Nutzer (Auftrag „Avereth – Fac | User29 E6 = A: Gilde behält Anteile abwesender berechtigter Begleiter bei der Abgabe automatisch ein und verwahrt sie
+ENT-454 | Nutzer (Auftrag „Avereth – Fac | User29 E7 = C: kuratierter lokaler NPC-Namenspool (etwa 800–1.300 Einträge) mit kleiner Auswahl unbenutzter Namen für den Narrator
+ENT-455 | Nutzer (Auftrag „Avereth – Fac | Auswahl des großen User29-Verbesserungspatchs P01–P35; P03 (einheitliches relatives Bandsystem) nach den Kriterien des Nutzers zurückgestellt
+ENT-456 | Nutzer (Auftrag „Avereth – Use | User30 A3: Handel vollständig vereinfacht, mit den GPT-Präzisierungen
+ENT-457 | Nutzer (Auftrag „Avereth – Use | User30 A2: eine erzählte bedrohliche Gruppe sichtbarer Menschen wird zu einzelnen kampffähigen Gegnern, keine abstrakte Einheit
+ENT-458 | Nutzer (Auftrag „Avereth – Use | User30 A4/B2: natürliche Einzel- und Gruppenjagd; die Engine bestimmt die Gruppengröße vor der Antwort
+ENT-459 | Nutzer (Auftrag „Avereth – Use | Umfang des User30-Korrekturpatchs .289: A1–A4 und die einfachen B-Korrekturen B1, B3–B7 einschließlich Gruppenjagd
+ENT-460 | Nutzer (Auftrag „Avereth – Use | Keine XP-Senkung und kein allgemeiner Rebalance; stattdessen mehr natürlich vorkommende stärkere Gegner
+ENT-461 | Nutzer (Auftrag „Avereth – Use | Nächster persönlicher Usertest: eine neue Kampagne auf dem korrigierten Build .289
+ENT-462 | Nutzer (Auftrag „Avereth – Use | Temporärer XP-Faktor 1,5 für den persönlichen Test über eine Testeinstellung (Standard 1,0); keine Balanceänderung
+ENT-463 | Nutzer (P03, Fachplan §12 und  | P03 E1 – Eine Positionslinie für Solo, Party und vorübergehende Kampfhilfe
+ENT-464 | Nutzer (P03, Fachplan §12 und  | P03 E2 – Relative Rückzugsgrenze ohne feste Startwand
+ENT-465 | Nutzer (UI-Bedienprobe, Frage  | Kampf direkt auf der Bühne und alternativ über Liste oder Tastatur
+ENT-466 | Nutzer (UI-Bedienprobe, Frage  | Feste Lesespalte mit veränderbarer Größe
+ENT-467 | Nutzer (UI-Bedienprobe, Frage  | Grafische Attributverteilung zusätzlich zu #assign
+ENT-468 | Nutzer (UI-Bedienprobe, Frage  | Kompakter Grundstatus und situationsabhängige Karten
+ENT-469 | Nutzer (UI-Bedienprobe, Frage  | Gebuchte Ergebnisse schon während der Narration animieren
+ENT-470 | Nutzer (UI-Bedienprobe, Frage  | Bestehende Revisionen und Verlaufskontrollen von SillyTavern integrieren
+ENT-471 | Nutzer (Auftrag Bühnenrunde II | Ausdrücklich gewählte Gildenroutine direkt auf der Bühne buchen
+ENT-472 | Nutzer (Auftrag Bühnenrunde II | Redundante Reiter und alte Doppelanzeigen in der Bühne reduzieren
+ENT-473 | Nutzer (Auftrag Bühnenrunde II | Direkte Bühnenwege einschließlich Schleichen und eine ausdrückliche Punkteverteilung
+ENT-474 | Nutzer (Auftrag Bühnenrunde II | Lokaler Effektkanal und lesbare Quittungen bis zur Ablösung
+ENT-475 | Nutzer (Auftrag Bühnenrunde II | Durchgehende animierte Bühne während laufender Züge
+ENT-476 | Nutzer (Ergänzung zu Runde IV, | Kleine kosmetische Klassenwahl im Bühnenexperiment
+ENT-477 | Nutzer (persönliche Sichtprobe | Standardanimationen und Abschluss der ersten UI-Phase
+ENT-478 | Nutzer (Welterweiterung Phase  | Atlas mit festen Kontinent- und Landeskarten und hybriden Ortskarten
+ENT-479 | Nutzer (Mini-Abschlussauftrag  | Kontinent Avereth und zwei unabhängige Randgebiete
+ENT-480 | Nutzer (Abschlussentscheidung  | Beide Kontinentansichten dauerhaft erhalten und später umschaltbar machen
+ENT-481 | Nutzer (Nutzer-GPT-Diskussion  | Handelsvereinfachung als nachgelagerter Codex-Auftrag
+ENT-482 | Nutzer (Auftrag Welterweiterun | Sieben Kartenpaare angenommen und Fantasy-Abenteuer erweitern
+ENT-483 | Nutzer (Auftrag Welterweiterun | Lokale Dungeonziele, Kartenzoom und ausblendbare Legende
+ENT-484 | Nutzer (Auftrag Welterweiterun | Wildnis auf Ebene 3, übliche Gefahr und regionale Stadtvorlagen
+ENT-485 | Nutzer (Auftrag Atlas · Überar | Atlas mit vier Ebenen, Mein Standort und bekannten Auftragszielen
+ENT-486 | Nutzer (Übernahmeauftrag nach  | Handel 291 einschließlich Spielbühne auf der regulären Entwicklungslinie A0
+ENT-487 | Nutzer (abschließendes Feedbac | Heldenatelier beibehalten und Ausrüstungswechsel als gemeinsame Vorschau abschließen
+ENT-488 | Nutzer (nach GPT-Review und pe | Freigabe und Produktübernahme des vierstufigen Gesamtatlas auf A0
+ENT-489 | Nutzer (nach GPT-Review und pe | Heldenatelier mit gemeinsamer Ausrüstungsvorschau auf A0 übernehmen
+ENT-490 | Nutzer (Pflegeauftrag nach UI- | Gezielter Feinschliff an der integrierten Spielbühne
+ENT-491 | Nutzer nach GPT-Gegenreview | E1 B · Im Atlas die belegte Gebietsgefahr anzeigen
+ENT-492 | Nutzer nach GPT-Gegenreview | E2 A · Regionale Arten bei unveränderter Begegnungschance
+ENT-493 | Nutzer nach GPT-Gegenreview | E3 B · Gruppengröße nach Art, Habitat und konkreter Lage
+ENT-494 | Nutzer (Auftrag Questfamilieni | Lokale Gildenaufträge mit zehn zusätzlichen Familien für F und E
+ENT-495 | Nutzer (Abschluss Ausrüstungsf | Ausrüstung nach Qualität und Herkunft (I und II)
+ENT-496 | Nutzer (Abschluss Ausrüstungsf | Gemeinsame mechanische Effekte für F und E
+ENT-497 | Nutzer (Abschluss Ausrüstungsf | Auftragsarbeit und erlernbares Handwerk (III)
+ENT-498 | Nutzer (Abschluss Ausrüstungsf | Ausrüstungsforschung abgeschlossen, gemeinsamer Fachplan ausstehend
+ENT-499 | Nutzer (Umsetzungsauftrag Kamp | Kampfregie mit drei Stimmen
+ENT-500 | Nutzer (Umsetzungsauftrag Kamp | Kampfkommentar ohne Autorität, fail-soft
+ENT-501 | Nutzer (Umsetzungsauftrag Kamp | Kampfzeit in allen Modi
+ENT-502 | Nutzer (Umsetzungsauftrag Kamp | Spielermodi und Standard adaptive
+ENT-503 | Nutzer (N3 a, 17.12.2026) | Replay-Abweichungen der Kampfregie gezielt angenommen
+ENT-504 | Nutzer (Umsetzungsauftrag Hand | Preisautorität und lokaler Handel (HF1-A)
+ENT-505 | Nutzer (Umsetzungsauftrag Hand | Feilschen ohne Wirkung auf den Engine-Preis (HF2-A)
+ENT-506 | Nutzer (HF5 A und HF6 A im Ums | Stufe 3 des Handels bleibt aus: Rückfall HF6-A nach dem OpenRouter-Vergleich
+ENT-507 | Nutzer (Auftrag „Handelskorrek | Handel Stufe 3 umgesetzt: Zustimmung über das gemeinsame Angebotsbuch (Build .304)
+ENT-508 | Nutzer nach GPT-Gegenreview un | Atlas IV und funktionale Stadtviertel auf A0 übernehmen
+ENT-509 | Nutzer nach Sichtung und GPT-G | Weiterentwickelte Kampfbühne und Renderingarchitektur auf A0 übernehmen
+ENT-510 | Nutzer nach dem GPT-Gegenrevie | Nachtfalter selektiv in Atlas IV und die bestehende Kampfpartitur übernehmen
+ENT-511 | Nutzer nach dem GPT-Gegenrevie | Öffentliche NPC-Porträts und unterbrechbare Sprechblasen für Belege und Erzählung
+ENT-512 | Nutzer nach dem GPT-Gegenrevie | Gegenstandsdrehung und Explosionsansichten für Ausrüstung und Handwerk vormerken
+ENT-513 | Nutzer nach persönlicher Sicht | Englische NPC-Sprechblasen ausschließlich für bestätigte mechanische Interaktionen
+ENT-514 | Nutzer nach persönlicher Sicht | Zauberaufbau und Nachhall auf Element, Wirkung und Treffer abstimmen
+ENT-515 | Nutzer nach positiver abschlie | Nachtfalter als .308 auf A0 übernehmen und weitere spektakuläre Zauber mit den Rangerweiterungen entwickeln
+ENT-516 | Nutzer nach GPT-Gegenreview de | Ausrüstung I und II für F/E freigeben, einmalige Ebenenchance auf 20 % setzen
+ENT-517 | Nutzer mit dem Umsetzungsauftr | U36 auf A0 bündeln, Routinekämpfe lokal halten und Spieleroberfläche auf Englisch führen
+ENT-518 | Nutzer nach bestätigter positi | Rendering II für wiederholte Szenenwechsel auf A0 übernehmen
+ENT-519 | Nutzer mit ausdrücklichem Inte | PULSE II auf A0 übernehmen
+ENT-520 | Nutzer mit ausdrücklichem Inte | Fährte auf A0 als .315 für den persönlichen F/E-Spieltest übernehmen
+ENT-521 | Nutzerauftrag U37. Kleine Rege | U37 als zusammenhängenden F/E-Korrekturstand .316 auf A0 erproben

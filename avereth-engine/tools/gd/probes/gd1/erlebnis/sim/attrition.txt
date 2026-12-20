@@ -1,0 +1,45 @@
+{"build":"Rogue Dolch","L":3,"gegner":"2 Goblins ~L","siegquote":"100%","hpVerlustProKampf":"54%","kaempfeBisLeer":"1.9","runden":"5.0"}
+{"build":"Rogue Dolch","L":3,"gegner":"3 Woelfe ~L","siegquote":"100%","hpVerlustProKampf":"38%","kaempfeBisLeer":"2.6","runden":"4.0"}
+{"build":"Rogue Dolch","L":3,"gegner":"Goblin-Elite L+2","siegquote":"100%","hpVerlustProKampf":"53%","kaempfeBisLeer":"1.9","runden":"4.6"}
+{"build":"Rogue Dolch","L":3,"gegner":"REAL: 2 Dungeon-Minions L4","siegquote":"100%","hpVerlustProKampf":"66%","kaempfeBisLeer":"1.5","runden":"5.0"}
+{"build":"Rogue Dolch","L":3,"gegner":"REAL: 3 Woelfe L2 (Wildnis)","siegquote":"100%","hpVerlustProKampf":"31%","kaempfeBisLeer":"3.2","runden":"4.0"}
+{"build":"Rogue Dolch","L":8,"gegner":"2 Goblins ~L","siegquote":"100%","hpVerlustProKampf":"86%","kaempfeBisLeer":"1.2","runden":"5.0"}
+{"build":"Rogue Dolch","L":8,"gegner":"3 Woelfe ~L","siegquote":"100%","hpVerlustProKampf":"57%","kaempfeBisLeer":"1.8","runden":"4.0"}
+{"build":"Rogue Dolch","L":8,"gegner":"Goblin-Elite L+2","siegquote":"100%","hpVerlustProKampf":"76%","kaempfeBisLeer":"1.3","runden":"4.6"}
+{"build":"Rogue Dolch","L":8,"gegner":"REAL: 2 Dungeon-Minions L4","siegquote":"100%","hpVerlustProKampf":"14%","kaempfeBisLeer":"7.3","runden":"3.1"}
+{"build":"Rogue Dolch","L":8,"gegner":"REAL: 3 Woelfe L2 (Wildnis)","siegquote":"100%","hpVerlustProKampf":"22%","kaempfeBisLeer":"4.6","runden":"4.0"}
+{"build":"Rogue Dolch","L":13,"gegner":"2 Goblins ~L","siegquote":"3%","hpVerlustProKampf":"100%","kaempfeBisLeer":"1.0","runden":"4.0"}
+{"build":"Rogue Dolch","L":13,"gegner":"3 Woelfe ~L","siegquote":"100%","hpVerlustProKampf":"69%","kaempfeBisLeer":"1.5","runden":"4.0"}
+{"build":"Rogue Dolch","L":13,"gegner":"Goblin-Elite L+2","siegquote":"62%","hpVerlustProKampf":"91%","kaempfeBisLeer":"1.1","runden":"4.4"}
+{"build":"Rogue Dolch","L":13,"gegner":"REAL: 2 Dungeon-Minions L4","siegquote":"100%","hpVerlustProKampf":"9%","kaempfeBisLeer":"10.5","runden":"3.0"}
+{"build":"Rogue Dolch","L":13,"gegner":"REAL: 3 Woelfe L2 (Wildnis)","siegquote":"100%","hpVerlustProKampf":"18%","kaempfeBisLeer":"5.7","runden":"4.0"}
+{"build":"Warrior LongMeasure","L":3,"gegner":"2 Goblins ~L","siegquote":"100%","hpVerlustProKampf":"40%","kaempfeBisLeer":"2.5","runden":"3.2"}
+{"build":"Warrior LongMeasure","L":3,"gegner":"3 Woelfe ~L","siegquote":"100%","hpVerlustProKampf":"36%","kaempfeBisLeer":"2.8","runden":"3.0"}
+{"build":"Warrior LongMeasure","L":3,"gegner":"Goblin-Elite L+2","siegquote":"100%","hpVerlustProKampf":"69%","kaempfeBisLeer":"1.4","runden":"5.4"}
+{"build":"Warrior LongMeasure","L":3,"gegner":"REAL: 2 Dungeon-Minions L4","siegquote":"100%","hpVerlustProKampf":"64%","kaempfeBisLeer":"1.6","runden":"4.0"}
+{"build":"Warrior LongMeasure","L":3,"gegner":"REAL: 3 Woelfe L2 (Wildnis)","siegquote":"100%","hpVerlustProKampf":"20%","kaempfeBisLeer":"5.0","runden":"2.1"}
+{"build":"Warrior LongMeasure","L":8,"gegner":"2 Goblins ~L","siegquote":"100%","hpVerlustProKampf":"60%","kaempfeBisLeer":"1.7","runden":"3.5"}
+{"build":"Warrior LongMeasure","L":8,"gegner":"3 Woelfe ~L","siegquote":"100%","hpVerlustProKampf":"46%","kaempfeBisLeer":"2.2","runden":"2.9"}
+{"build":"Warrior LongMeasure","L":8,"gegner":"Goblin-Elite L+2","siegquote":"98%","hpVerlustProKampf":"77%","kaempfeBisLeer":"1.3","runden":"5.1"}
+{"build":"Warrior LongMeasure","L":8,"gegner":"REAL: 2 Dungeon-Minions L4","siegquote":"100%","hpVerlustProKampf":"24%","kaempfeBisLeer":"4.2","runden":"3.0"}
+{"build":"Warrior LongMeasure","L":8,"gegner":"REAL: 3 Woelfe L2 (Wildnis)","siegquote":"100%","hpVerlustProKampf":"10%","kaempfeBisLeer":"10.2","runden":"2.0"}
+{"build":"Warrior LongMeasure","L":13,"gegner":"2 Goblins ~L","siegquote":"100%","hpVerlustProKampf":"68%","kaempfeBisLeer":"1.5","runden":"3.6"}
+{"build":"Warrior LongMeasure","L":13,"gegner":"3 Woelfe ~L","siegquote":"100%","hpVerlustProKampf":"50%","kaempfeBisLeer":"2.0","runden":"2.8"}
+{"build":"Warrior LongMeasure","L":13,"gegner":"Goblin-Elite L+2","siegquote":"98%","hpVerlustProKampf":"79%","kaempfeBisLeer":"1.3","runden":"5.1"}
+{"build":"Warrior LongMeasure","L":13,"gegner":"REAL: 2 Dungeon-Minions L4","siegquote":"100%","hpVerlustProKampf":"8%","kaempfeBisLeer":"12.4","runden":"2.0"}
+{"build":"Warrior LongMeasure","L":13,"gegner":"REAL: 3 Woelfe L2 (Wildnis)","siegquote":"100%","hpVerlustProKampf":"5%","kaempfeBisLeer":"20.3","runden":"2.0"}
+{"build":"Mage","L":3,"gegner":"2 Goblins ~L","siegquote":"100%","hpVerlustProKampf":"29%","kaempfeBisLeer":"3.4","runden":"3.2"}
+{"build":"Mage","L":3,"gegner":"3 Woelfe ~L","siegquote":"100%","hpVerlustProKampf":"15%","kaempfeBisLeer":"6.8","runden":"3.0"}
+{"build":"Mage","L":3,"gegner":"Goblin-Elite L+2","siegquote":"100%","hpVerlustProKampf":"70%","kaempfeBisLeer":"1.4","runden":"5.4"}
+{"build":"Mage","L":3,"gegner":"REAL: 2 Dungeon-Minions L4","siegquote":"100%","hpVerlustProKampf":"52%","kaempfeBisLeer":"1.9","runden":"4.0"}
+{"build":"Mage","L":3,"gegner":"REAL: 3 Woelfe L2 (Wildnis)","siegquote":"100%","hpVerlustProKampf":"1%","kaempfeBisLeer":"128.6","runden":"2.1"}
+{"build":"Mage","L":8,"gegner":"2 Goblins ~L","siegquote":"100%","hpVerlustProKampf":"51%","kaempfeBisLeer":"2.0","runden":"3.4"}
+{"build":"Mage","L":8,"gegner":"3 Woelfe ~L","siegquote":"100%","hpVerlustProKampf":"21%","kaempfeBisLeer":"4.9","runden":"2.9"}
+{"build":"Mage","L":8,"gegner":"Goblin-Elite L+2","siegquote":"83%","hpVerlustProKampf":"89%","kaempfeBisLeer":"1.1","runden":"5.2"}
+{"build":"Mage","L":8,"gegner":"REAL: 2 Dungeon-Minions L4","siegquote":"100%","hpVerlustProKampf":"18%","kaempfeBisLeer":"5.6","runden":"3.0"}
+{"build":"Mage","L":8,"gegner":"REAL: 3 Woelfe L2 (Wildnis)","siegquote":"100%","hpVerlustProKampf":"0%","kaempfeBisLeer":"Infinity","runden":"2.0"}
+{"build":"Mage","L":13,"gegner":"2 Goblins ~L","siegquote":"98%","hpVerlustProKampf":"65%","kaempfeBisLeer":"1.5","runden":"3.5"}
+{"build":"Mage","L":13,"gegner":"3 Woelfe ~L","siegquote":"100%","hpVerlustProKampf":"25%","kaempfeBisLeer":"4.0","runden":"2.9"}
+{"build":"Mage","L":13,"gegner":"Goblin-Elite L+2","siegquote":"42%","hpVerlustProKampf":"99%","kaempfeBisLeer":"1.0","runden":"5.1"}
+{"build":"Mage","L":13,"gegner":"REAL: 2 Dungeon-Minions L4","siegquote":"100%","hpVerlustProKampf":"0%","kaempfeBisLeer":"Infinity","runden":"2.0"}
+{"build":"Mage","L":13,"gegner":"REAL: 3 Woelfe L2 (Wildnis)","siegquote":"100%","hpVerlustProKampf":"0%","kaempfeBisLeer":"Infinity","runden":"2.0"}

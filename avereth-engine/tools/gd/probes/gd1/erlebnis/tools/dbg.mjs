@@ -1,0 +1,25 @@
+const R='/home/user/Claude-AI-RPG-Game/avereth-engine';
+const fs=await import('node:fs');
+const { loadContentPack } = await import(R + '/src/content.js');
+const { startCampaign } = await import(R + '/src/engine.js');
+const { fold, applyEvent } = await import(R + '/src/state.js');
+const { selectClass, selectSkills } = await import(R + '/src/creation.js');
+const c = await loadContentPack(async n => JSON.parse(fs.readFileSync(R + '/content/' + n, 'utf8')));
+const s = fold(startCampaign(c, { seed: 1, ruleset: 2 }));
+const book=(s,ev)=>ev.forEach(e=>applyEvent(s,e));
+let r=selectClass(s,c,'warrior'); book(s,r.events); r=selectSkills(s,c,['warrior.heavy_slash','warrior.cleave'],'warrior.longsword'); console.log(r.errors); book(s,r.events);
+console.log(Object.keys(s.entities.pc.sheet.skills||{}), s.entities.pc.sheet.equipment);
+r = { s }; 
+const sr = fold(startCampaign(c, { seed: 1, ruleset: 2 })); let q=selectClass(sr,c,'rogue'); book(sr,q.events); q=selectSkills(sr,c,['rogue.long_lunge','rogue.twin_fang'],'rogue.dagger'); console.log(q.errors); book(sr,q.events); console.log(Object.keys(sr.entities.pc.sheet.skills||{}));
+const { awardXp } = await import(R + '/src/progression.js');
+const { deriveCharacter } = await import(R + '/src/derived.js');
+const { scaleCreature } = await import(R + '/src/npcgen.js');
+const { Dice } = await import(R + '/src/rng.js');
+const { initEncounter, attackAction } = await import(R + '/src/combat.js');
+const dv = deriveCharacter(s.entities.pc.sheet, c); Object.assign(s.entities.pc.sheet,{hp:dv.maxHp,mp:dv.maxMp,sta:dv.maxSta});
+const a=c.anchors.get('goblin'); s.entities.foe0={id:'foe0',kind:'creature',name:'g',anchor:'goblin',profile:scaleCreature(a,3,'normal',c),status:'alive',location:s.scene.location};
+s.scene.positions.foe0={band:'ENGAGED',cover:'none'}; s.scene.awareness.foe0='aware';
+const dice=new Dice(1); const enc=initEncounter(s,c,dice,{actor:'pc',target:'foe0',engage:true},[{id:'foe0',side:'hostile'}],'x',{c:true});
+const ctx={state:s,content:c,dice,enc,c:true};
+for(const sk of ['warrior.heavy_slash','warrior.cleave','warrior.basic_attack','weapon.longsword']) { const trial={...ctx,enc:structuredClone(ctx.enc),state:structuredClone(ctx.state),dice:new Dice(ctx.dice.seed,ctx.dice.n)}; let r; try{ r=attackAction(trial,'pc','foe0',sk,{}); }catch(e){ r={illegal:"EXC "+e.message}; } console.log(sk, r.illegal||'ok'); }
+console.log(Object.keys(enc.combatants.pc.fixed.actions));

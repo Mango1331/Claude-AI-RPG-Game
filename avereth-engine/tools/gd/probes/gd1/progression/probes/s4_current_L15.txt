@@ -1,0 +1,12 @@
+warrior L15 | (no class)                                                                       | wolf x3: 100% win, -89% HP, 6.8r | goblin x2: 100% win, -87% HP, 6.8r | bear elite: 55% win, -95% HP, 6.8r
+warrior L15 | Iron Warrior [E · Normal] — always: ATK +8, Martial STA costs -8%                | wolf x3: 100% win, -64% HP, 5.2r | goblin x2: 100% win, -81% HP, 6.3r | bear elite: 69% win, -94% HP, 6.7r
+warrior L15 | Swift Warrior [E · Normal] — always: Mobility STA costs -8%, Max STA +20         | wolf x3: 100% win, -89% HP, 6.8r | goblin x2: 100% win, -87% HP, 6.8r | bear elite: 55% win, -95% HP, 6.8r
+warrior L15 | Steadfast Warrior [E · Normal] — always: DEF +4, physical damage taken -8%       | wolf x3: 100% win, -68% HP, 6.8r | goblin x2: 100% win, -70% HP, 6.8r | bear elite: 91% win, -84% HP, 7.0r
+mage L15 | (no class)                                                                       | wolf x3: 100% win, -47% HP, 4.0r | goblin x2: 100% win, -60% HP, 4.9r | bear elite: 100% win, -67% HP, 5.0r
+mage L15 | Arcane Mage [E · Normal] — always: MATK +8, Arcane MP costs -8%                  | wolf x3: 100% win, -47% HP, 4.0r | goblin x2: 100% win, -60% HP, 4.9r | bear elite: 100% win, -65% HP, 4.9r
+mage L15 | Iron Mage [E · Normal] — always: ATK +8, Martial STA costs -8%                   | wolf x3: 100% win, -47% HP, 4.0r | goblin x2: 100% win, -60% HP, 4.9r | bear elite: 100% win, -67% HP, 5.0r
+mage L15 | Steadfast Mage [E · Normal] — always: DEF +4, physical damage taken -8%          | wolf x3: 100% win, -36% HP, 4.0r | goblin x2: 100% win, -49% HP, 4.9r | bear elite: 100% win, -57% HP, 5.0r
+rogue L15 | (no class)                                                                       | wolf x3: 100% win, -67% HP, 6.8r | goblin x2: 100% win, -69% HP, 6.8r | bear elite: 70% win, -91% HP, 7.2r
+rogue L15 | Keen Rogue [E · Normal] — always: ATK +8, Precision STA costs -8%                | wolf x3: 100% win, -49% HP, 5.7r | goblin x2: 100% win, -65% HP, 6.6r | bear elite: 100% win, -81% HP, 6.8r
+rogue L15 | Iron Rogue [E · Normal] — always: ATK +8, Martial STA costs -8%                  | wolf x3: 100% win, -49% HP, 5.7r | goblin x2: 100% win, -65% HP, 6.6r | bear elite: 100% win, -81% HP, 6.8r
+rogue L15 | Swift Rogue [E · Normal] — always: Mobility STA costs -8%, Max STA +20           | wolf x3: 100% win, -67% HP, 6.8r | goblin x2: 100% win, -69% HP, 6.8r | bear elite: 70% win, -91% HP, 7.2r

@@ -1,0 +1,12 @@
+== warrior L15 ({"STR":41,"VIT":41,"AGI":5,"INT":5,"PER":5,"WIL":5}), warrior.heavy_slash raw 81.5, HP 330 MP 60 STA 100
+  Iron Warrior [E · Normal] — always: ATK +8, Martial STA costs -8% | main raw 89.5 (9.8%), main cost -8%, HP 330 MP 60 STA 100 DEF 12
+  Swift Warrior [E · Normal] — always: Mobility STA costs -8%, Max STA +20 | main raw 81.5 (0.0%), main cost -0%, HP 330 MP 60 STA 120 DEF 12
+  Steadfast Warrior [E · Normal] — always: DEF +4, physical damage taken -8% | main raw 81.5 (0.0%), main cost -0%, HP 330 MP 60 STA 100 DEF 16
+== mage L15 ({"STR":5,"VIT":40,"AGI":5,"INT":41,"PER":5,"WIL":6}), mage.flame_lance raw 123.4, HP 325 MP 352 STA 100
+  Arcane Mage [E · Normal] — always: MATK +8, Arcane MP costs -8% | main raw 131.4 (6.5%), main cost -8%, HP 325 MP 352 STA 100 DEF 12
+  Iron Mage [E · Normal] — always: ATK +8, Martial STA costs -8% | main raw 123.4 (0.0%), main cost -0%, HP 325 MP 352 STA 100 DEF 12
+  Steadfast Mage [E · Normal] — always: DEF +4, physical damage taken -8% | main raw 123.4 (0.0%), main cost -0%, HP 325 MP 352 STA 100 DEF 16
+== rogue L15 ({"STR":5,"VIT":40,"AGI":41,"INT":5,"PER":6,"WIL":5}), rogue.long_lunge raw 79.5, HP 325 MP 60 STA 100
+  Keen Rogue [E · Normal] — always: ATK +8, Precision STA costs -8% | main raw 87.5 (10.1%), main cost -8%, HP 325 MP 60 STA 100 DEF 12
+  Iron Rogue [E · Normal] — always: ATK +8, Martial STA costs -8% | main raw 87.5 (10.1%), main cost -0%, HP 325 MP 60 STA 100 DEF 12
+  Swift Rogue [E · Normal] — always: Mobility STA costs -8%, Max STA +20 | main raw 79.5 (0.0%), main cost -8%, HP 325 MP 60 STA 120 DEF 12

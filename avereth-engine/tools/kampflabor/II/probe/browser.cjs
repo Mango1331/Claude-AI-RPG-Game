@@ -59,7 +59,7 @@ const fs=require('node:fs'),path=require('node:path');
         await select('attack','flee');await go();
         assert.equal(await read('round'),'Entkommen');
         for(const [order,result] of [['before','Gefallen'],['after','Sieg']]){
-            await tab.locator('[data-try^="furt/book"]').click();
+            await tab.locator('[data-try^="furt/book/load"]').click();
             await select('attack','mage.flame_lance');
             await select('extra','closerfoe0');
             await select('when',order);await go();
@@ -74,6 +74,16 @@ const fs=require('node:fs'),path=require('node:path');
         assert.match(await read('forecast'),/Durchdringt/);
         await go();
         assert.match(await read('events'),/umgangen/);
+        await tab.locator('[data-try*="/theft/"]').click();
+        await select('attack','mage.flame_lance');
+        await select('extra','closerfoe0');await go();
+        assert.match(await read('call'),/Kräuterraub/);
+        await go();
+        assert.match(await read('events'),/72 HP/);
+        assert.match(await read('cargo'),/0 \/ 3/);
+        await click('undo');
+        await select('extra','closerfoe0');await go();
+        assert.match(await read('cargo'),/2 \/ 3/);
         await tab.setViewportSize({width:375,height:840});
         for (const btn of await tab.locator('[data-try]').all()) {
             await btn.click();
@@ -96,7 +106,7 @@ const fs=require('node:fs'),path=require('node:path');
             }
             return n;
         });
-        assert.equal(count,572);
+        assert.equal(count,594);
         assert.deepEqual(errors,[]);
         assert.deepEqual(network,[]);
         console.log('OK · '+count+' starts, movement order, replay, two swarm endings, Zange, draw, refill, flee, mobile width, offline');

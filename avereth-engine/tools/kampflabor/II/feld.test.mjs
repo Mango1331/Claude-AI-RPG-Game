@@ -119,3 +119,24 @@ test('Reload preserves the pending cast. Flight with intact cargo is not victory
     assert.equal(fleeing.enc.field.stock,3);
     assert.equal(fleeing.enc.field.mark,undefined);
 });
+
+test('Boss sacrifices one attack to heal from remaining stock, or attacks normally in contact',()=>{
+    const shot={kind:'attack',target:'foe0',skill:'mage.flame_lance'};
+    const advance={phase:[{kind:'move',dir:'closer',target:'foe0'},shot]};
+    for (const close of [false,true]) {
+        const ctx=make(content,'furt','book','common')(64200,'theft');
+        const {enc}=ctx;
+        turn(ctx,null);
+        assert.equal(enc.field.steal,undefined);
+        turn(ctx,advance);
+        assert.equal(enc.field.steal.actor,'foe0');
+        const log=turn(ctx,close?advance:shot);
+        const casts=log.filter(r=>r.actor==='foe0');
+        assert.equal(casts.length,1);
+        assert.equal(casts[0].kind,close?'attack':'hold');
+        assert.equal(casts[0].heal,close?undefined:72);
+        assert.equal(enc.field.stock,close?2:0);
+        assert.equal(enc.combatants.pc.current.hp,close?107:159);
+        assert.equal(enc.field.steal,undefined);
+    }
+});

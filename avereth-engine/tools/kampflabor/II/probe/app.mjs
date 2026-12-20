@@ -5,7 +5,7 @@ import {validateActionSelection} from '../../../../src/action_input.js';
 import {Dice} from '../../../../src/rng.js';
 import {swarmCue} from '../schwarm/trait.mjs';
 import {warning} from '../../signal.mjs';
-import {variants,crosses,outcome} from '../feld.mjs';
+import {variants,crosses,outcome,bossRule} from '../feld.mjs';
 import {begin,play} from './start.mjs';
 
 const {pack,fighters,sites,samples}=window.labor,content=indexContent(pack);
@@ -25,7 +25,8 @@ const ends={win:'Sieg',death:'Gefallen',escape:'Gegner entkommen',surrender:'Auf
 const names={attack:'Angriff',move:'Schritt',sprint:'Sprint',flee:'Flucht',sidestep:'Ausweichen',hold:'Warten',refill:'Nachladen',switch_weapon:'Wechsel'};
 let ctx,past=[],major={},minor={},ready=null;
 const pc=()=>ctx.enc.combatants.pc;
-const goals=()=>variants[value('mode')]?.[1]||0;
+const rules=()=>['furt','turm'].includes(value('site'))?{...variants,theft:bossRule}:variants;
+const goals=()=>rules()[value('mode')]?.[1]||0;
 function reset() {
     if (!$('seed').reportValidity()) return;
     const kit=['frost','barbed'].includes(value('hero'));
@@ -140,6 +141,7 @@ function logline(r) {
     const step=r.move||r.after_move;
     if (step?.to!=null) actions.push(step.from+' → '+step.to);
     if (r.factor!=null) actions.push(Math.round(r.factor*100)+' %');
+    if(r.stolen) actions.push(dose(r.stolen)+' verbraucht', '+'+r.heal+' HP');
     if(r.kind==='flee') actions.push(r.escaped?'gelungen':'gehalten');
     if(r.why && r.trap) actions.push(r.why);
     if(r.cost) actions.push('−'+r.cost.amount+' '+r.cost.resource.toUpperCase());
@@ -192,7 +194,7 @@ function paint() {
     const goal=total>0?'Besiege beide Gegner und rette mindestens eine Dosis. Jeder gedeckte Treffer kostet eine Dosis, auch dein eigener.':
         total<0?'Die Brüstung zwischen 0 und 1 senkt Schaden in beide Richtungen um 25 %. Ein Schritt kann die Deckung aufheben.':
         enc.id==='knot'?'Vergleiche einzelne Treffer und Flächenschaden. Jeder Schwarm greift in seinem eigenen Zug an.':'Besiege beide Gegner. Im Kontakt ist eine Flucht unsicher.';
-    put('goal',goal);
+    put('goal',goal+(f.variant==='theft'?' Der verwundete Boss versucht einmal, die Kräuter zu stehlen.':''));
     const parties=Object.values(enc.combatants);
     $('cards').replaceChildren(...parties.map(c=>{
         const el=document.createElement('div'),id=c.id;
@@ -209,10 +211,11 @@ function paint() {
     const arrow=Object.entries(me.current.ammo||{}).filter(([,n])=>n).map(([k,n])=>n+' × '+me.current.arrows[k].name);
     put('kit',[weapon[me.fixed.weapon_family]||me.fixed.weapon_family,...arrow,...me.current.effects.map(e=>e.name)].filter(Boolean).join('   ·   '));
     let msg=done?ends[done]+(total>0?'  ·  '+(done==='win'&&f.stock?dose(f.stock)+' geliefert':'Keine Lieferung'):''):
+        f.steal?'Kräuterraub! Der Rufer will statt seines Angriffs alle übrigen Dosen für je '+Math.floor(enc.combatants.foe0.fixed.max_hp/10)+' HP verbrauchen. Im Kontakt mit ihm oder ohne Fracht greift er normal an.':
         f.mark?'Zangenblitz! Beim Zug des Rufers zählen 140 % Kraft, wenn '+label(f.hunter)+' dich im Kontakt hält. Sonst '+(f.trap==='weak'?'70 %.':'verfällt der Angriff.')+' Jenseits von Mittel verfehlt er.':
         enc.signal?warning(enc.signal):total>0?'Treffer über die Wagenkante zwischen 0 und 1 verursachen in beiden Richtungen '+pct+' % weniger Schaden.':'Du bist am Zug.';
     if (!done && total>0 && !f.stock && !f.mark && !enc.signal) msg='Der Wagen ist zerstört. Du kannst den Kampf noch gewinnen.';
-    put('call',msg);$('call').classList.toggle('alert',!!(f.mark||enc.signal||done));
+    put('call',msg);$('call').classList.toggle('alert',!!(f.steal||f.mark||enc.signal||done));
     $('form').hidden=!!done;
     $('undo').disabled=!past.length;
     $('events').replaceChildren(...enc.log.slice().reverse().map(logline));
@@ -225,7 +228,7 @@ function paint() {
 }
 function site(mode) {
     if (value('site')==='knot') fill('mode',{half:'Schwelle 50 %',fray:'Schwelle 70 %',double:'Doppelstich',plain:'GD5'},mode||'half');
-    else list('mode',variants,variants[mode]?mode:'load');
+    else list('mode',rules(),rules()[mode]?mode:'load');
     reset();
 }
 

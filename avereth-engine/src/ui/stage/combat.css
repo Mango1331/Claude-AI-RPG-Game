@@ -443,3 +443,17 @@
     .avs-combat .ac-actions:has([data-avs-action^="secure:"]) button {flex-basis:100px}
     .avs-combat .ac-actions [data-avs-action^="secure:"] svg {display:none}
 }
+
+/* The receipt overlays the ribbon. Keep its closed tab clear of the quest
+   and place even when the reading pane leaves little room for the field. */
+#avs-field:has(.ac-results details) .avs-ribbon > :is(#avs-place,#avs-pin) {
+    max-width:calc(50% - 160px);
+}
+.avs-combat.ac-results details:not([open]) {
+    max-width:min(320px,96%);white-space:nowrap;overflow:hidden;
+}
+.avs-combat.ac-results details:not([open]) summary {overflow:hidden;text-overflow:ellipsis}
+@container field (max-width: 840px) {
+    #avs-field:has(.ac-results details) .avs-ribbon {padding-top:40px}
+    #avs-field:has(.ac-results details) .avs-ribbon > :is(#avs-place,#avs-pin) {max-width:48%}
+}

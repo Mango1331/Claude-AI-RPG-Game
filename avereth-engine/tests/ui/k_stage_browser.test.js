@@ -39,4 +39,16 @@ test('Bell Vale in Chromium · visible warning, player draft, then committed rop
     await receipt.waitFor({state:'detached'});
     assert.equal(await page.evaluate(()=>window.__u38.state().encounter.field.stock),2);
     assert.equal(await page.locator('.ac-signal').count(),0);
+    for(const width of [760,1280,1440]){
+        await page.setViewportSize({width,height:900});
+        const summary=page.locator('.ac-results details');
+        const pin=page.locator('#avs-pin .avs-questpin');
+        await pin.waitFor({timeout:2000});
+        const a=await summary.boundingBox(), b=await pin.boundingBox();
+        if(process.env.AVERETH_K_SCREENSHOTS)await page.screenshot({path:'/tmp/k-after-'+width+'.png'});
+        assert.ok(a.y+a.height<=b.y || a.x+a.width<=b.x, 'collapsed turn summary must leave the quest readable at '+width);
+        await summary.locator('summary').click();
+        assert.equal(await summary.evaluate(el=>el.open),true);
+        await summary.locator('summary').click();
+    }
 });

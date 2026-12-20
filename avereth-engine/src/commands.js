@@ -548,6 +548,10 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
             // MV-07/GV-03 (.317): "later" is no turn and changes nothing; "renew" closes the open choice on his word when
             // his evidence has really changed (classRenewal), the new options come at his next safe regular turn
             case 'workshop': {
+                if (arg && !/^#workshop\s+[^#]+$/i.test(text.trim())) {
+                    panels.push('Confirm one workshop action at a time with the exact command shown.');
+                    break;
+                }
                 const r=workshop(s,content,arg);
                 if (r.events.length && s===state) s=clone(state);
                 for(const e of r.events) {applyEvent(s,e); events.push(e);}

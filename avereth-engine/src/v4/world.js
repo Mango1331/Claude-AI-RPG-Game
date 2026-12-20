@@ -2901,7 +2901,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     reject(d,'party_recovery','Only booked personal recovery changes a party profile.');break;
                 }
                 const serviced = (s.services || []).some((x) => x.turn === s.turn && !x.patient && ['lodging', 'meal'].includes(x.service));
-                if (who === 'pc' && !auth.rest && !serviced) { reject(d, 'recover', 'Alaric recovers only while resting or sleeping, or with lodging he paid for; a paid treatment is booked by the engine'); break; }
+                if (who === 'pc' && !auth.rest && (!serviced || auth.c)) { reject(d, 'recover', 'Alaric recovers only while resting or sleeping, or with lodging he paid for; a paid treatment is booked by the engine'); break; }
                 // Prototype C: his natural recovery for the rest or sleep is the engine's, booked with the turn
                 if (auth.stayDenied || (who === 'pc' && auth.c && auth.recovered)) { reject(d, 'engine_recovery', 'the engine already booked his recovery for the rest or sleep'); break; }
                 const amounts = {};

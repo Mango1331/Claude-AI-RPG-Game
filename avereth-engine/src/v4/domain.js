@@ -359,11 +359,11 @@ export function applyDomainEvent(state, e) {
             // Arch-Paket 2 (GPT-P1-03): the list keeps the last ten services and every claim still owed before them
             // (lastingClaim); a paid service is not lost because others came after it
             // Arch-P5 fix (GPT-P34-05): and how many pieces were bought of it (units, only above one)
-            const all = [...(state.services || []), { ...(d.id ? { id: d.id } : {}), ...(d.patient?{patient:d.patient}:{}), service: d.service, by: d.by ?? null, at: d.at ?? null, turn: d.turn ?? state.turn, minute: state.clock.minute, ...(sold || {}), ...(Number.isInteger(d.units) && d.units > 1 ? { units: d.units } : {}) }];
+            const all = [...(state.services || []), { ...(d.id ? { id: d.id } : {}), ...(d.patient?{patient:d.patient}:{}), service: d.service, ...(d.guest ? {guest:true,quest:d.quest} : {}), by: d.by ?? null, at: d.at ?? null, turn: d.turn ?? state.turn, minute: state.clock.minute, ...(sold || {}), ...(Number.isInteger(d.units) && d.units > 1 ? { units: d.units } : {}) }];
             state.services = all.filter((x, i) => i >= all.length - 10 || lastingClaim(x));
             // Arch-Paket 2 (§13.3.3): a room paid for is a status at the place he took it, for a day; no room place
             if (d.service === 'lodging' && d.at) state.lodging = { at: d.at, until: state.clock.minute + LODGING_MINUTES, by: d.by ?? null,
-                ...(d.holders ? {holders:[...d.holders]} : {}), ...(d.guest ? {guest:true} : {}) };
+                ...(d.holders ? {holders:[...d.holders]} : {}), ...(d.guest ? {guest:true,quest:d.quest} : {}) };
             break;
         }
         case 'quest.created': {
@@ -639,7 +639,7 @@ export function placePath(state, id) {
 export const belongsAt = (e) => e?.home ?? e?.at ?? null;
 /** Arch-Paket 2 (§13.3.3): lodging is a status at its place for a day (state.lodging {at, until}), read here alone. */
 export const LODGING_MINUTES = 1440;
-export const lodgedAt = (state, at) => !!state?.lodging && !!at && state.lodging.at === at && (state.clock?.minute ?? 0) <= state.lodging.until;
+export const lodgedAt = (state, at) => !!state?.lodging && !!at && state.lodging.at === at && (state.clock?.minute ?? 0) < state.lodging.until;
 /** AP-07: the place he lodges at now (his booked lodging that has not run out), or null. */
 export const lodgingPlace = (state) => state?.lodging?.at && state.places?.[state.lodging.at] && lodgedAt(state, state.lodging.at) ? state.lodging.at : null;
 /** AP-07: the words of his own room at his lodging ("my room", "upstairs", "our rented quarters"): one reading for the planner's

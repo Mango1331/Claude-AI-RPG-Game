@@ -1,4 +1,6 @@
 // House rights are independent of shelter and never learnt from the name of a place.
+import { formatClock } from '../util.js';
+import { knownPlace } from './place_book.js';
 import { guests } from '../party.js';
 import { sameSettlement, placeName } from './domain.js';
 import { fixedAddress } from './geography.js';
@@ -21,12 +23,13 @@ export function pausePlan(s, content, kind, minutes) {
     const exposure = townExposure(s,content);
     const open = ['street','open'].includes(exposure);
     if (p.closed === true) return result('This place is closed.',0);
-    if (onTheWay(s) || safety === 'dungeon' || open)
+    if (onTheWay(s) || safety === 'dungeon')
         return result('Free camp · interruption possible',1440);
     const room = s.lodging;
     const covered = room?.at === at && people.every(id => (room.holders || ['pc']).includes(id));
     if (covered && room.until > now && (room.until >= end || ['rest','sleep'].includes(kind)))
         return result((room.guest ? 'Guest right' : 'Room paid')+' · '+people.length+' covered',room.until-now);
+    if (open) return result('Free camp · interruption possible',1440);
     if (p.by === 'content' && p.owner === 'pc') return result('Your home',1440);
     const hall = p.tags?.includes('guild_hall');
     const shop = role !== 'inn' && shopJobs(role);
@@ -52,13 +55,14 @@ export function pausePlan(s, content, kind, minutes) {
 }
 
 export function stayAdvice(s,content,plan) {
-    const other = Object.values(s.places).find(p => p.id !== plan.at && p.known !== 'hidden' &&
+    const other = Object.values(s.places).find(p => p.id !== plan.at && knownPlace(s,p.id) && !p.closed &&
         fixedAddress(s,p.id)?.role === 'inn' && sameSettlement(s,p.id,plan.at));
     const way = other && arrivalFloor(s,content,plan.at,other.id);
     const offer = other && Object.values(s.offers || {}).find(o => o.at === other.id && !o.bid && o.status === 'open')
         ?.lines.find(l => l.service === 'lodging' && l.phase !== 'conditional');
     const target = other && way > 0 && plan.end > s.clock.minute+way ?
-        placeName(s,other.id)+' · travel '+way+' min, then '+(plan.end-s.clock.minute-way)+' min if uninterrupted · '+
+        placeName(s,other.id)+' · travel '+way+' min, arrive '+formatClock(s.clock.minute+way)+
+        ' · street interruptions possible · '+(plan.end-s.clock.minute-way)+' min left for '+plan.people.length+' if admitted · '+
         (offer?.price_gold != null ? 'quoted '+offer.price_gold+' G, reconfirm there' : 'ask for price there') : '';
     return [plan.label, plan.available > 0 && 'choose up to '+plan.available+' min',
         target, 'Free outdoor camp where accessible · interruptions possible'].filter(Boolean).join(' · ');

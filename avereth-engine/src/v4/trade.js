@@ -483,7 +483,7 @@ const MORE_NIGHTS = /\b(?:another|second|extra|one more|next|further) (?:night|n
  */
 export function paidLodging(s, at = s.scene?.at) {
     const now = s.clock?.minute ?? 0;
-    return (s.services || []).filter((x) => x.service === 'lodging' && x.by && x.at === at && now - (x.minute ?? 0) <= 1440).map((x) => {
+    return (s.services || []).filter((x) => x.service === 'lodging' && !x.guest && x.by && x.at === at && now - (x.minute ?? 0) < 1440).map((x) => {
         // .186 (GPT review of .185, R1): the service's own offer line (src/v4/domain.js), never the seller's last offer;
         // without it the bed is named as paid, with no price and no words of its own
         // .281: the position may since be settled (bought up), its words and price stay with the offer

@@ -23,6 +23,8 @@ for (const failure of ['none','before','after']) test('Commission â†’ custody â†
     const put=e=>{applyEvent(w,e);log.push(e);};
     const send=arg=>runCommands(w,c,'#workshop '+arg).events.forEach(put);
     const death=()=>put({t:'entity.status',d:{id:party,status:'dead'}});
+    assert.deepEqual(runCommands(w,c,'do not #workshop '+q.command).events,[]);
+    assert.deepEqual(runCommands(w,c,'#workshop '+q.command+' #status').events,[]);
     send(q.command);
     assert.equal(w.objects[id].qty,1);
     assert.equal(w.entities.pc.sheet.gold,500-q.order.gold);

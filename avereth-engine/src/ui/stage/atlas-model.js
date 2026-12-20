@@ -131,8 +131,9 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
         const row=atlasPlaces.get(p.atlas);
         if ((here || p.visited || p.known==='visited') && row?.type==='wild' && row.description) hints.push(row.description);
         hints.push(...(notes.get(p.id)||[]));
+        const trail = trailAt(s,p.id);
         entries.set(p.id, {
-            trail: trailAt(s,p.id),
+            trail: trail && {id:trail.id, text:trail.text, label:trail.label, active:trail.active},
             explore:here && canExplore(s,content,p.id),
             id: p.id, name, kind: p.kind,
             umlandFor: Object.hasOwn(places,p.umland_of) ? p.umland_of : null,

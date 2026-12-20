@@ -13,6 +13,7 @@ import { acceptContract, completeContract, impossibleEvents, listingsGone } from
 import { goalState, latchEvents, watchWindows, windowEvents } from '../../src/v4/objectives.js';
 import { nativeAction } from '../../src/v4/native_actions.js';
 import { fieldOptions, occupation, ward } from '../../src/v4/field.js';
+import { pausePlan } from '../../src/v4/stays.js';
 import { travelPlan } from '../../src/v4/routes.js';
 import { goalText, abandonContract } from '../../src/v4/guild.js';
 import { arrivalFloor, arrivalEvents } from '../../src/v4/arrival.js';
@@ -328,6 +329,7 @@ for (const mode of ['clear','escort','both','abandon']) test('Crossing · '+mode
     settle();
     assert.equal(completeContract(s,content,stale,emit).ok, false);
     assert.deepEqual(q.receipt.metPaths, mode === 'both' ? ['clear','escort'] : [mode]);
+    assert.equal(pausePlan(s,content,'sleep',480).ok,escort);
     assert.equal(q.receipt.chosenPath, mode === 'escort' ? 'escort' : 'clear');
     assert.equal(s.facts[q.receipt.reportFact].source.receiptId, q.id);
     assert.equal(travelPlan(JSON.parse(JSON.stringify(s)), content, hall, o.site).minutes, after.minutes);

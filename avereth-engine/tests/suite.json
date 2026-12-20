@@ -4,6 +4,7 @@
     "regeln": {
       "schutz": "Mechanische Kernregeln: Schadenskette, Initiative, XP und Stufen, Attributpunkte, Suche und Jagd ohne Wurf, Geometrie, Gruppenanteile, Lernen, Benutzen und Munition, Lager und Wache, Inhaltsintegrität.",
       "dateien": [
+        "tests/v4/gd5_chain.test.js",
         "tests/v4/gd5_foundations.test.js",
         "tests/scenarios/progression.test.js",
         "tests/unit/content.test.js",

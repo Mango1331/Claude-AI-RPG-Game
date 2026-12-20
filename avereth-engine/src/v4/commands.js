@@ -1862,6 +1862,12 @@ const HANDLERS = {
             return { status: 'clarify', reason: 'how long?', line: `CLARIFY — How long does he want to ${c.kind}? Name a duration ("for 2 hours") or an end ("until ${c.kind === 'sleep' ? 'morning' : 'evening'}").` };
         }
         const stayMinutes = envx?.c && (PAUSE_KINDS.has(c.kind) || LEARNING.has(c.kind)) && engineMinutes(content,s,c);
+        // A named wake-up after a journey belongs to the day chosen before departure.
+        if (stayMinutes && c.until && ctx.env.commands.some(x=>x.type==='go' && x.seq<c.seq) &&
+            s.clock.minute >= ctx.env.startMinute + untilMinutes(content,{clock:{minute:ctx.env.startMinute}},c.until)) {
+            ctx.auth.stayDenied = true;
+            return {status:'refused',reason:'target passed',line:'The chosen time has already passed on the way. Choose a new duration.'};
+        }
         const stay = stayMinutes && pausePlan(s,content,c.kind,stayMinutes);
         if (stay && !stay.ok) {
             ctx.auth.stayDenied = true;
@@ -3211,7 +3217,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     ctx.engineLines = [];
     const sorted = [...commands].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
     const ordered = envx.c ? deskWay(s, roomFirst(s, sorted)) : sorted;
-    ctx.env = { msg: envx.msg ?? s.turn, commands: ordered, text: envx.text || '' };
+    ctx.env = { startMinute:s.clock.minute, msg: envx.msg ?? s.turn, commands: ordered, text: envx.text || '' };
     // PULSE package A: this turn's one event window (src/v4/pulse.js); null outside a ruleset-2 planner campaign
     ctx.pulse = envx.skipPulse ? null : pulseBegin(s, content, ordered, envx);
     const overdrawn = envx.c && !s.encounter ? overdrawnDispositions(s, content, ordered) : new Set();

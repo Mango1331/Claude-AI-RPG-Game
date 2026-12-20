@@ -21,6 +21,7 @@ import { composerFunctions } from '../skill_composer.js';
 import { hallOf, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, placeName, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, lineage, sameFamily } from './domain.js';
 import { isV2 } from './contract_terms.js';
 import { contractKeys, contractId, bookOffer } from './quests/core.js';
+import { guests } from '../party.js';
 import { goalState, perfBase, windowEnd } from './objectives.js';
 import { blockOf, suppliesFor } from './quests/blocks.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
@@ -473,7 +474,7 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
     const shared = q.paths ? q.objectives.filter(o => q.paths.every(p => p.needs.includes(o.id))) : [];
     const choices = q.paths?.map(p => q.objectives.filter(o => p.needs.includes(o.id) && !shared.includes(o)).map(line).join(' + '));
     const goals = choices ? [...shared.map(line), choices.join(' OR ')].join('; ') : (q.objectives || []).map(line).join('; ');
-    const effect = q.passage ? ` · Clearing saves ${q.passage.detour - q.passage.minutes} min each way. Escort alone leaves the detour. One payment.` : '';
+    const effect = q.passage ? ` · Clearing saves ${q.passage.detour - q.passage.minutes} min each way. Escort alone leaves the detour. Scout delivered: guest beds here for 24 hours at turn-in if no current lodging. One payment.` : '';
     return ` — ${goals}${effect}${part}${taken}${g?.ready ? ' · READY for turn-in' : ''}`;
 }
 
@@ -987,6 +988,10 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
         ...(receipt ? { source: { kind: 'engine', questId: q.id, receiptId: q.id, paths: metPaths } } : {}) });
     // Teil C (N4, §8.5): the turn-in of a contract v2 is his report to the people at the counter
     if (v2) reportEvents(s, q).forEach(emit);
+    // A concrete issuer, location and group. Never replace an unexpired booking.
+    if (q.passage && metPaths?.includes('escort') && !(s.lodging?.until > s.clock.minute))
+        emit({ t:'service.granted', d:{ service:'lodging', guest:true, at:q.source.board, holders:guests(s),
+            by:deskStaff(s)[0] || null, turn:s.turn, quest:q.id } });
     return { ok: true, pay, xp, transfers, ready: !!q.ready, verification: q.ready_note || null, handed: check.consume.map((x) => (typeof x === 'object' ? x.id : x)), ...(v2 ? { result: check.result, tier: check.tier } : {}) };
 }
 

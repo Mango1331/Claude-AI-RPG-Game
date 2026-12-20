@@ -3,7 +3,8 @@ import { travelOptions, travelById, stealthOf, OUT_SHOWN } from './v4/travel_opt
 import { tradePartners } from './trade_input.js';
 import { installHub } from './ui/view/hub.js';
 import { restPlaceLine } from './ui/model/rest.js';
-import { restPreview } from './v4/commands.js';
+import { pausePlan } from './v4/stays.js';
+import { engineMinutes, restPreview } from './v4/commands.js';
 import { systemPreview, FOES } from './ui/model/system_actions.js';
 import { adminBlocked } from './v4/native_actions.js';
 import { talkDraft, teachDraft } from './ui/model/people.js';
@@ -213,7 +214,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // MV-17: when it ends and what it restores, on the engine's minutes and recovery (a window can still cut it)
         const until = restUntil()?.replace(/^until /, '') || null;
         const ahead = s?.entities?.pc?.sheet && (until || (Number.isInteger(n) && n >= 1 && n <= 1440)) ? restPreview(s, content(), { minutes: until ? null : n, until }) : null;
-        if (place) place.textContent = s?.entities?.pc?.sheet ? [restPlaceLine(s, content()), ahead].filter(Boolean).join(' · ') : '';
+        const m = ahead && engineMinutes(content(),s,{minutes:n,until});
+        const wait = m && pausePlan(s,content(),'wait',m);
+        startRest.disabled = !!reason || !m || !pausePlan(s,content(),'rest',m).ok;
+        const waitButton = rest.querySelector('#avereth-wait');
+        if (waitButton) waitButton.disabled = !!reason || !wait?.ok;
+        const waitingLine = wait && (wait.ok ? 'Wait '+m+' min · no recovery' : 'Wait unavailable · '+wait.label+' · limit '+wait.available+' min');
+        if (place) place.textContent = s?.entities?.pc?.sheet ? [restPlaceLine(s, content()), ahead, waitingLine].filter(Boolean).join(' · ') : '';
         return reason;
     }
     duration.onchange = () => { minutes.hidden = !!duration.value; updateRest(); };
@@ -225,7 +232,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     if (waiting) waiting.onclick = () => sendPause('wait');
     startRest.onclick = () => sendPause('rest');
     function sendPause(kind) {
-        if (!canRestHere(state()) || updateRest()) return;
+        if (!canRestHere(state()) || updateRest() || (kind==='wait' ? waiting : startRest)?.disabled) return;
         const field = textarea();
         field.value = '#'+kind+' ' + (restUntil() || restMinutes());
         field.dispatchEvent(new Event('input', {bubbles:true}));

@@ -27,6 +27,7 @@ import { fightGrowth } from './v4/growth.js';
 import { trialEvidence } from './v4/passive_growth.js';
 import { developmentEvents } from './v4/skill_growth.js';
 import { strikePressure, strikeId } from './v4/protection_impact.js';
+import { recordUtility } from './v4/direction_evidence.js';
 import { noteContribution, fightFeats } from './v4/feats.js';
 import { passiveSnapshot, skillCostAmount, combatPassive, effectiveStats } from './passives.js';
 import { rankRefusal, restoreOf, restoreEffect } from './v4/items.js';
@@ -1023,14 +1024,18 @@ export function skillAction(ctx, actorId, skillId, extra = {}) {
             const r = restoration(content, skill, level, ruleset, who(), cost);
             actor.current[r.resource] = r.after;
             record.restore = { resource: r.resource, amount: r.after - r.before, before: r.before, after: r.after };
+            if (actorId==='pc') recordUtility(ctx,skill,[],record.restore);
             record.effects.push(`${r.resource.toUpperCase()} +${r.after - r.before} (${r.before} -> ${r.after}/${r.max})`);
         } else if (eff.kind === 'reposition') {
+            const before = actorId==='pc' ? Object.values(enc.combatants).filter(c=>c.side==='hostile' && alive(c))
+                .map(foe=>[foe,distance(enc,actorId,foe.id)]) : [];
             const dir = extra.dir === 'closer' ? -1 : 1;
             if (mobility) {
                 placeActor(enc,actorId,mobility.to);
                 Object.assign(record,mobility,{focus:extra.target??null,dir:dir<0?'closer':'away'});
                 record.reposition=mobility.from+' → '+mobility.to;
             } else record.reposition = repositionPc(enc, actorId, dir, extra.target);
+            if (actorId==='pc') recordUtility(ctx,skill,before.filter(([foe,old])=>old!==distance(enc,actorId,foe.id)).map(([foe])=>foe));
             record.effects.push(`repositions ${record.reposition}`);
         }
     }

@@ -392,6 +392,15 @@ function noteActorUse(ctx, r, who) {
     const pp = (holder.pp ||= { used: {}, wait: null, threatened: false });
     const hostile = (id) => enc.combatants[id]?.side === 'hostile';
     if (r.actor !== who) {
+        // A tested ward on a friend is a real use, never a fictional attack on the provider.
+        // The usual PP requirement (an attack on the provider) is checked independently.
+        if (hostile(r.actor)) for (const strike of r.strikes || []) {
+            for (const p of strike.protectionImpact || []) {
+                if (p.provider===who && p.recipient!==who && p.reason!=='unattributed' && p.skillRef &&
+                    enc.combatants[who].fixed.actions?.[p.skillRef])
+                    pp.used[p.skillRef] ||= 'a defence tested on an ally';
+            }
+        }
         const onHim = r.kind === 'attack' && (r.strikes || []).some((s) => s.target === who);
         if (onHim && hostile(r.actor)) {
             pp.threatened = true;
@@ -415,8 +424,9 @@ function noteActorUse(ctx, r, who) {
         return;
     }
     // A minor is part of this turn: keep the major's defense/attack evidence until the opponent acts.
+    const protectingOther = r.protection && r.target && r.target!==who;
     if (r.phase_slot === 'minor') {
-        if (r.skill === 'warrior.guard' && ctx.content.rules.fe?.combat?.guardMinor && enc.combatants[who].fixed.actions[r.skill])
+        if (!protectingOther && r.skill === 'warrior.guard' && ctx.content.rules.fe?.combat?.guardMinor && enc.combatants[who].fixed.actions[r.skill])
             pp.minorGuard = r.skill;
         if (r.skill && r.reposition && enc.combatants[who].fixed.actions[r.skill])
             pp.used[r.skill] ||= 'a step that moved him';
@@ -458,7 +468,7 @@ function noteActorUse(ctx, r, who) {
         if (kinds.includes('reposition') && r.reposition) pp.used[skill.id] ||= 'a step that moved him';
         // Patch 9B-2: a heal or a restore that gave him something back is its effect, shown
         if (r.restore?.amount > 0) pp.used[skill.id] ||= `a ${r.restore.resource === 'hp' ? 'heal' : 'restore'} that gave him ${r.restore.amount} ${r.restore.resource.toUpperCase()}`;
-        if (kinds.some((k) => DEFENSE.has(k))) pp.wait = { skill: skill.id, kind: 'defense' };
+        if (!protectingOther && kinds.some((k) => DEFENSE.has(k))) pp.wait = { skill: skill.id, kind: 'defense' };
         else if (kinds.includes('next_attack_buff')) pp.wait = { skill: skill.id, kind: 'buff' };
     }
 }
@@ -490,7 +500,8 @@ function usePatterns(ctx, pp, skill, r) {
         if ((r.strikes || []).some((x) => x.cover)) mark(pp, skill.id, 'cover');
         if (skill.range?.band === 'MEDIUM' && enc.combatants[r.target]?.current.band === 'MEDIUM') mark(pp, skill.id, 'reach');
         pp.answer = skill.id;
-    } else if (r.kind === 'skill' && (skill.effects || []).some((e) => DEFENSE.has(e.kind))) {
+    } else if (r.kind === 'skill' && (!r.protection || r.target===r.actor) &&
+        (skill.effects || []).some((e) => DEFENSE.has(e.kind))) {
         pp.guarding = skill.id;
     }
 }

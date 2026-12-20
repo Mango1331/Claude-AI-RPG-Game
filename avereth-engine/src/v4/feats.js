@@ -4,12 +4,14 @@ import {rankOf} from '../derived.js';
 import { skillOf } from '../content.js';
 import { hash32, clone } from '../util.js';
 import { dungeonOf } from './dungeon.js';
+import { foldDirections, offensivePaths, recordDirectionImpact } from './direction_evidence.js';
 
 export const FEAT_TITLES = { giant: 'Giant Slayer', odds: 'Against the Odds', survival: 'Extraordinary Survival', development: 'Remarkable Development' };
 export const careerOf = (s) => s.career || { seen: {}, stats: {}, feats: {}, style: {} };
 
 /** Every actual HP loss is tracked before the encounter log is shortened. */
-export function noteContribution(ctx, attacker, target, lost, skill) {
+export function noteContribution(ctx, attacker, target, lost, skill, impacts=[], strikeIndex=0) {
+    recordDirectionImpact(ctx,attacker,target,lost,skill,impacts,strikeIndex);
     if (target.id==='pc' && target.fixed.armor_class && lost>0 && attacker.side==='hostile') {
         const book=(ctx.enc.career ||= { damage:{}, personal:{} });
         (book.practice ||= {})['armor.'+target.fixed.armor_class]=1;
@@ -66,17 +68,8 @@ function fightProofs(s,content,enc) {
         if(!k) continue;
         const f=rankOf(level,content)==='F' && k.rank==='F';
         if(hit.level < level-(f ? rule.offensive_f_levels_below ?? 4 : rule.levels_below ?? 2)) continue;
-        const tag=t=>k.tags?.includes(t), scales=stat=>k.attack?.scaling?.some(a=>a.stat===stat && a.coef>0);
-        const martial=tag('Martial') && scales('STR') && (id!=='weapon.strike'||['melee','heavy_melee'].includes(hit.family));
-        const precision=tag('Precision') || (k.weapon_attack && ['precision','bow'].includes(hit.family));
-        const magic=tag('Arcane') && (scales('INT') || scales('WIL') || scales('MATK'));
-        if(martial) add('offense',k,hit.family);
-        if(precision) add('precision',k,hit.family);
-        if(magic) add('arcane',k);
-        if(tag('Mobility') || (martial && scales('AGI') && s.entities.pc.sheet.stats.AGI>5)) add('mobility',k,hit.family);
-        if(tag('Control')) add('control',k);
-        if(!magic && (martial || precision)) add('weapon',k,hit.family);
-        if(magic && !martial && !precision) add('spell',k);
+        for (const path of offensivePaths(k,hit.family,s.entities.pc.sheet.stats.AGI>5))
+            add(path,k,['arcane','control','spell'].includes(path)?null:hit.family);
     }
     for(const id of Object.keys(enc.pp?.used || {})) {
         const k=skillOf(content,id,s);
@@ -161,10 +154,7 @@ export function applyCareerEvent(s, d) {
         return;
     }
     c.seen[d.source] = true;
-    for (const [key,last] of Object.entries(d.proofs || {})) {
-        const ledger=c.proofs ||= {};
-        ledger[key]={count:(ledger[key]?.count || 0)+1,source:d.source,...last};
-    }
+    foldDirections(c,d);
     for (const [k, n] of Object.entries(d.stats || {})) c.stats[k] = (c.stats[k] || 0) + n;
     for (const [k, n] of Object.entries(d.style || {})) c.style[k] = (c.style[k] || 0) + n;
     for (const f of d.feats || []) {

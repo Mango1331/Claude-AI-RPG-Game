@@ -39,14 +39,17 @@ export function startField(s,enc) {
 export function rememberField(s) {
     const enc=s.encounter,f=enc?.field;
     if (!f) return;
-    if (enc.combatants.pc.current.escaped || enc.combatants.pc.current.defeated) {
-        delete s.scene.fieldAccess;
-        return;
-    }
+    // The guard's fate survives withdrawal. Only successful control of the
+    // site can settle a living guard or preserve local positions.
+    const left=enc.combatants.pc.current.escaped || enc.combatants.pc.current.defeated;
     if (f.cargoRef) {
         const cargo=s.objects[f.cargoRef].fieldCargo;
         const guard=enc.combatants[cargo.guard]?.current;
-        if (guard && (guard.defeated || guard.surrendered || guard.escaped || guard.peace)) cargo.secured=true;
+        if (guard && (guard.defeated || (!left && (guard.surrendered || guard.escaped || guard.peace)))) cargo.secured=true;
+    }
+    if (left) {
+        delete s.scene.fieldAccess;
+        return;
     }
     const worldX=id=>f.origin+f.orientation*enc.line.x[id];
     const positions={};

@@ -140,6 +140,26 @@ test('Last dose absorbs the crossing even with a barrier. Full cover refuses it'
     assert.equal(encounter(ctx).field.stock,0);
 });
 
+test('GPT-327-01 · defeat clears positions, preserves the dead guard and never restores a lost dose',()=>{
+    for(const stock of [0,1,3]) {
+        const {state:s,enc}=wagon(), object=cargoStatus(s).cargoRef;
+        enc.field.stock=stock;
+        enc.combatants.pc.current.defeated=true;
+        enc.combatants.foe0.current.defeated=true;
+        for(const e of [{t:'encounter.started',d:{encounter:enc}},
+            {t:'entity.status',d:{id:'foe0',status:'dead'}},
+            {t:'resource.changed',d:{id:'pc',resource:'hp',value:0}},{t:'encounter.ended',d:{}}]) applyEvent(s,e);
+        assert.equal(cargoStatus(s).secured,true);
+        assert.equal(cargoStatus(s).stock,stock);
+        assert.equal(s.scene.fieldAccess,undefined);
+        const take=()=>previewOnCopy(structuredClone(s),c,{type:'take',object}).status;
+        assert.equal(take(),'refused');
+        applyEvent(s,{t:'resource.changed',d:{id:'pc',resource:'hp',value:1}});
+        assert.equal(take(),stock?'resolved':'refused');
+        assert.equal(cargoStatus(s).phase,stock?'site':'empty');
+    }
+});
+
 test('Recovery needs a secured site. Only the present clerk can take one sealed case, exactly once',()=>{
     const ctx=wagon(), {state:s,enc}=ctx;
     const {cargoRef:object,destination}=cargoStatus(s);

@@ -1,14 +1,16 @@
 // The Last Dose, deterministic host acceptance. No model or injected event after
 // the veteran's starting sheet. Alternate histories branch from serialized chat.
+import {scaleCreature} from '../../src/npcgen.js';
+import {previewOnCopy} from '../../src/v4/commands.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {all,whole,content as c,HALL,withForce,QUIET,settled,ACT} from './chain_lib.js';
 import {lastDose,hud,reload,skill} from './k_last_dose_lib.js';
-import {say,walk,outcomeOf} from './patch8_lib.js';
+import {inject,say,walk,outcomeOf} from './patch8_lib.js';
 import {onEditedV4,prepareGenerationAsync} from '../../src/v4/runtime.js';
 import {validateActionSelection} from '../../src/action_input.js';
 import {cargoStatus,fieldProblems} from '../../src/v4/battlefield.js';
-import {cargoReceiver} from '../../src/v4/field_cargo.js';
+import {cargoReceiver,recoveryBlocked} from '../../src/v4/field_cargo.js';
 import {secureChoice} from '../../src/v4/monster_patterns.js';
 import {goalState} from '../../src/v4/objectives.js';
 import {termsProblems} from '../../src/v4/contract_terms.js';
@@ -258,6 +260,7 @@ test('S3 · withdraw after Twin Shot, identity and wounds survive, one rematch w
         assert.ok(withdrawn.entities[foe].patternSpent);
         assert.ok(!withdrawn.scene.present.includes(foe));
         assert.equal(cargoStatus(withdrawn).secured,false);
+        assert.equal(previewOnCopy(structuredClone(withdrawn),c,{type:'take',object:one.cargoRef}).status,'refused');
         snapshot(g,'withdrawn');
         const at=withdrawn.scene.at,t=trailAt(withdrawn,at);
         assert.ok(t.active && t.ref===foe);
@@ -289,4 +292,57 @@ test('S3 · withdraw after Twin Shot, identity and wounds survive, one rematch w
             assert.equal(all(g,'rescue.departed').length,0);
         }
     }
+});
+
+
+test('GPT-327-01 · the guard falls before withdrawal, then a different foe guards the same three doses',async()=>{
+    const x=await lastDose({style:'guard',seed:3}), {g,foe,q}=x;
+    const s=g.state(), {cargoRef:object}=cargoStatus(s);
+    // Controlled wound and independent late arrival. Use real host actions from here.
+    const id='mon.test.boar', a=c.anchors.get('boar');
+    const enter={t:'scene.entered',d:{id,band:'SHORT'}};
+    inject(g,[
+        {t:'entity.updated',d:{id:foe,set:{profile:{...s.entities[foe].profile,hp:1}}}},
+        {t:'entity.created',d:{entity:{id,kind:'creature',name:a.name,anchor:a.id,status:'alive',
+            location:s.scene.location,profile:scaleCreature(a,4,'normal',c),threat:true}}},
+        enter,{t:'scene.awareness',d:{id,level:'aware'}}
+    ]);
+    for(let i=0;i<2;i++) await hud(g,shoot(x,skill.guard,true));
+    const during=g.state();
+    assert.ok(during.encounter?.combatants[foe]?.current.defeated);
+    assert.ok(during.encounter.combatants[id].current.hp>0);
+    for(let n=0;n<5 && g.state().encounter;n++) await hud(g,{kind:'flee'});
+    const fled=reload(g).state();
+    assert.ok(outcomeOf(g).ended.pc_escaped);
+    assert.equal(fled.entities[foe].status,'dead');
+    assert.equal(fled.scene.fieldAccess,undefined);
+    assert.equal(cargoStatus(fled).secured,true);
+    assert.equal(cargoStatus(fled).stock,3);
+    const denied=state=>assert.equal(previewOnCopy(structuredClone(state),c,{type:'take',object}).status,'refused');
+    denied(during);
+    if(!fled.scene.present.includes(id)) inject(g,[enter]);
+    const danger=reload(g).state();
+    assert.equal(recoveryBlocked(danger,danger.objects[object]),'foes');
+    denied(danger);
+    for(let n=0;n<5 && g.state().entities[id].status==='alive';n++)
+        await hud(g,{kind:'attack',target:id,skill:skill.guard,approach:true});
+    const clear=reload(g).state();
+    assert.equal(clear.entities[id].status,'dead');
+    assert.ok(!clear.encounter);
+    assert.equal(cargoStatus(clear).cargoRef,object);
+    assert.equal(cargoStatus(clear).stock,3);
+    assert.equal(recoveryBlocked(clear,clear.objects[object]),null);
+    assert.equal(all(g,'entity.status').filter(e=>e.d.id===foe && e.d.status==='dead').length,1);
+    const pending=structuredClone(clear);
+    pending.pending_combat=[{by:id}];
+    denied(pending);
+    await exchange(g,'take');
+    denied(reload(g).state());
+    await back(g);
+    await exchange(g,'give');
+    const delivered=reload(g).state(), to=cargoStatus(delivered).recipientRef;
+    assert.equal(previewOnCopy(structuredClone(delivered),c,{type:'give',object,to}).status,'refused');
+    assert.equal(all(g,'object.moved').filter(e=>e.d.fieldTransfer==='received').length,1);
+    const receipt=await settle(x,'quarry');
+    assert.deepEqual(receipt.metPaths,['medicine','quarry']);
 });

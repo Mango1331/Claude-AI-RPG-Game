@@ -30,6 +30,7 @@ export function recoveryBlocked(s,o) {
     const cargo=cargoStatus(s,o.source.anchor);
     if (!cargo || o.id!==cargo.cargoRef || cargo.phase!=='site' || cargo.at!==s.scene.at ||
         s.scene.passage || s.scene.place?.startsWith('On the way to ')) return 'kept';
+    if (s.entities.pc?.status!=='alive' || !(s.entities.pc.sheet?.hp>0)) return 'kept';
     if (!cargo.secured || s.encounter || s.pending_combat?.length || adminBlocked(s)) return 'foes';
     return null;
 }

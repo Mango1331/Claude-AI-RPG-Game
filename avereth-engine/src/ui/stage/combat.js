@@ -152,9 +152,9 @@ function planDetails(p,label) {
     for (const a of p.alternatives || []) lines.push('Instead next turn · '+a.name+' · '+
         (a.uses==null?'no resource cost':a.price+' '+a.resource.toUpperCase()+' × '+a.uses));
     for (const hit of p.strikes || []) lines.push(['#'+hit.ordinal,label(hit.id),hit.band,hit.condition,
-        hit.cover==='partial' && 'partial cover',hit.cover==='bypass' && 'ignores cover',
+        hit.fieldImpact?.spent && 'uses one dose',hit.cover==='partial' && 'partial cover',hit.cover==='bypass' && 'ignores cover',
         hit.protected && 'up to '+hit.barrier+' barrier'].filter(Boolean).join(' · '));
-    for (const guard of p.protection || []) lines.push([guard.condition,label(guard.recipient),guard.kind+' +'+guard.value].filter(Boolean).join(' · '));
+    for (const guard of p.protection || []) lines.push([guard.condition,label(guard.recipient),(guard.kind==='temp_def'?'DEF':'Barrier')+' +'+guard.value,'until your next turn',guard.rest!=null && 'replaces '+guard.rest].filter(Boolean).join(' · '));
     for (const delta of p.objectiveDelta || []) lines.push([delta.condition,delta.text].filter(Boolean).join(' · '));
     lines.push(...(p.notes || []));
     if (p.end?.condition) lines.push(p.end.condition);
@@ -191,7 +191,7 @@ function plan(a,cs,panel,projected,label) {
     const action=p.status==='legal' && a?.label;
     const changes=p.paths?.length?[]:(p.steps||[]).map(s=>label(s.id)+' '+path(s));
     const dose=p.restore && p.restore.resource.toUpperCase()+' '+p.restore.before+' → '+p.restore.after+' / '+p.restore.max;
-    const text=[...before,action,dose,...costs,times,risk && 'If active · '+threatText(risk,label),ref,action && impact?.reach && 'Range '+impact.reach,
+    const text=[...before,action,dose,...costs,times,p.objectiveDelta?.[0]?.text,risk && 'If active · '+threatText(risk,label),ref,action && impact?.reach && 'Range '+impact.reach,
         action && impact && [impact.band,...impact.targets.map(label)].filter(Boolean).join(' · '),
         ...after,...changes,warning,p.ahead?.length && 'May act first · '+p.ahead.map(label).join(', '),
         panel.move && 'Choose movement target',!a && 'Choose a figure or skill'].filter(Boolean);

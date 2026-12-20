@@ -113,3 +113,46 @@ test('K1 · different concealed creatures leave the same public prediction and n
     assert.deepEqual(draft(s,power),before);
     assert.equal(draft(s,{...power,target:hidden}).status,'refused');
 });
+
+test('K2 · projected cargo crosses once per actual visible contact in order, never spent on inspection',()=>{
+    const s=active(), e=s.encounter;
+    e.line.x[target]=1;
+    projectBands(e);
+    e.field={kind:'wagon',stock:3,capacity:3,orientation:1,origin:0,edge2:1,anchorRef:'anchor.w.test'};
+    const twin={...power,skill:'ranger.twin_shot'};
+    const p=draft(s,twin);
+    assert.deepEqual(p.strikes.map(x=>[x.cover,x.fieldImpact.before,x.fieldImpact.after]),[
+        ['partial',3,2],['partial',2,1]]);
+    assert.deepEqual([p.objectiveDelta[0].remainingMin,p.objectiveDelta[0].remainingMax],[1,2]);
+    assert.equal(e.field.stock,3);
+    const across=draft(s,phase({id:'go',kind:'move',dir:'closer',target},twin));
+    assert.deepEqual(across.strikes.map(h=>h.cover),['none','none']);
+    assert.deepEqual(across.objectiveDelta,[]);
+    e.field.stock=1;
+    assert.deepEqual(draft(s,twin).strikes.map(h=>h.cover),['partial','none']);
+});
+
+test('K3 · the announced branch follows the end position without acting or leaking a concealed cue',()=>{
+    const s=active(), e=s.encounter;
+    e.pending={[target]:{actor:target,id:'plan',patternRef:'sweep',targetRef:'pc'}};
+    assert.equal(draft(s,power).risks[0].branch,'attack');
+    const move={id:'step',kind:'move',dir:'away',direction:'left',target};
+    const p=draft(s,move);
+    assert.equal(p.risks[0].branch,'miss');
+    assert.equal(e.line.x.pc,0);
+    s.scene.concealed=[target];
+    const hide=draft(s,{id:'hold',kind:'hold'});
+    assert.deepEqual(hide.risks,[]);
+});
+
+test('K4 · planned Guard has the actual value, Sidestep explains distance and no projection writes effect IDs',()=>{
+    const s=active(), e=s.encounter;
+    const guard={kind:'skill',id:'g',skill:'warrior.guard'};
+    const before=structuredClone(e);
+    const p=draft(s,phase(guard,power));
+    assert.equal(p.protection[0].recipient,'pc');
+    assert.ok(p.protection[0].value>0);
+    assert.equal(p.protection[0].effectId,undefined);
+    assert.match(draft(s,{id:'step',kind:'sidestep'}).notes.join(' '),/distance/);
+    assert.deepEqual(e,before);
+});

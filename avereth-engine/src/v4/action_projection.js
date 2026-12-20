@@ -9,6 +9,8 @@ import { placeActor, relation, visibleToPc } from '../party_line.js';
 import { clone } from '../util.js';
 import { shotBonus, sortText } from './ammo.js';
 import { tradeObject } from './trade.js';
+import { projectFieldImpact, spendField } from './battlefield.js';
+import { patternBranch, visiblePatterns } from './monster_patterns.js';
 
 function stepRow(index, slot, kind, condition, resource, before, cost, after, data={}) {
     return {step:index+1,slot,kind,condition,resource,before,cost,change:after-before,after,...data};
@@ -96,7 +98,7 @@ function position(state,enc) {
     return {x:enc?.line?.x.pc ?? null,distances};
 }
 
-function knownThreats(state,content,enc,end) {
+function knownThreats(state,content,enc,end,plans,objectives) {
     const risks=[];
     if (!enc) return risks;
     for (const {id,band} of end.distances) {
@@ -109,7 +111,21 @@ function knownThreats(state,content,enc,end) {
             const check=attackAction({state,content,enc,c:true},id,'pc',null,{autoNormalMove:true,validateOnly:true});
             reach=check.illegal?'outside':check.move || check.moved?'step':'now';
         }
-        risks.push({id,band,reach,initiative:c.fixed.init});
+        const risk={id,band,reach,initiative:c.fixed.init};
+        const plan=plans.find(x=>x.actor===id && (x.targetRef==='pc' || x.patternRef==='raid'));
+        if (plan) {
+            const branch=patternBranch(plan,band);
+            const secured=branch.kind==='steal' && objectives.some(d=>d.kind==='secure' && d.intentId===plan.id);
+            risk.pattern=plan.patternRef;
+            risk.branch=secured?'stop':branch.kind;
+            risk.pct=secured?0:branch.pct;
+            risk.cue=secured?'Rope secured · grab fails':({
+                miss:'announced strike misses',stop:'rush jammed',steal:'exposed cargo',
+                attack:'announced strike',leap:'announced leap',
+            })[risk.branch];
+            if (risk.pct) risk.cue+=' · '+risk.pct+'%';
+        }
+        risks.push(risk);
     }
     return risks;
 }
@@ -119,14 +135,19 @@ function contacts(state,frame,profile) {
     const targets=record.targets.filter(id=>visibleToPc(state,id));
     if (!targets.length || !profile?.attack) return [];
     const struck=new Set();
+    // Isolate cargo state as well. If the second arrow is never released,
+    // the first crossing still counts. Independent AoE targets have no such gate.
+    const lane={...enc,field:enc.field && {...enc.field}};
     return strikeOrder(profile,targets).map((id,i)=>{
         const foe=enc.combatants[id], band=distance(enc,'pc',id);
         const conditional=struck.has(id);
         struck.add(id);
         const effects=foe.current.effects || [];
         const barrier=effects.reduce((n,e)=>n+(e.kind==='barrier'?e.hp:0),0);
-        const cover=partialCoverAt(foe,band) ? profile.attack.ignores_partial_cover?'bypass':'partial' : 'none';
-        return {id,ordinal:i+1,band,cover,protected:barrier>0,barrier,conditional,
+        const fieldImpact=projectFieldImpact(lane,'pc',id,profile.attack);
+        if (fieldImpact) spendField(lane,fieldImpact.spent);
+        const cover=fieldImpact || partialCoverAt(foe,band) ? profile.attack.ignores_partial_cover?'bypass':'partial' : 'none';
+        return {id,ordinal:i+1,band,cover,fieldImpact,protected:barrier>0,barrier,conditional,
             condition:conditional?'Only if still standing':null};
     });
 }
@@ -167,13 +188,27 @@ export function projectAction(state,content,sel,validated,projection) {
         const {act,record:r}=frame;
         condition=priorAttack && act.kind!=='switch_weapon'?'If combat continues':null;
         ledger.push(...projectStep(state,content,frame,condition));
-        if (r.protection && visibleToPc(state,r.protection.recipient)) protection.push({...r.protection,condition});
+        if (r.protection && visibleToPc(state,r.protection.recipient)) {
+            const {source,recipient,skillRef,kind,value,family,expires,replaces}=r.protection;
+            protection.push({source,recipient,skillRef,kind,value,family,expires,condition,
+                ...(replaces?{rest:replaces.rest,longer:replaces.longer}:{})});
+        }
+        if (r.kind==='sidestep' && r.change) notes.push(r.change);
         if (r.objectiveDelta) objectiveDelta.push({...r.objectiveDelta,condition});
         if (r.effects?.length && !r.protection) notes.push(...r.effects);
         if (r.kind==='attack') {
             priorAttack=true;
             const skill=act.item?itemEffectOf(content,tradeObject(state,content,act.item)):skillOf(content,act.skill,state);
             strikes=contacts(state,frame,skill);
+            const cargo=strikes.filter(h=>h.fieldImpact?.spent);
+            if (cargo.length) {
+                const {anchorRef,before}=cargo[0].fieldImpact;
+                const min=cargo.filter(h=>!h.conditional).length, max=cargo.length;
+                const remainder=before-max===before-min ? String(before-min) : (before-max)+'–'+(before-min);
+                const loss=min===max ? String(min) : min+'–'+max;
+                objectiveDelta.push({kind:'cargo',anchorRef,before,min,max,remainingMin:before-max,remainingMax:before-min,
+                    text:'Cargo at risk · −'+loss+' doses · '+remainder+' left if the attack lands'});
+            }
             follow=act.item?{item:act.item}: {skill,ammo:r.ammo};
         } else if (!follow && act.skill) follow={skill:skillOf(content,act.skill,state)};
         else if (!follow && act.item) follow={item:act.item};
@@ -198,6 +233,6 @@ export function projectAction(state,content,sel,validated,projection) {
     const end={...position(state,enc),condition};
     if (!enc && p.steps) end.distances=p.steps.filter(x=>visibleToPc(state,x.id)).map(x=>({id:x.id,band:x.to}));
     if (p.chase || intent?.kind==='flee') end.condition='Depends on the escape roll';
-    const risks=knownThreats(state,content,enc,end);
+    const risks=knownThreats(state,content,enc,end,visiblePatterns(state,initial),objectiveDelta);
     return {ledger,followUp:next,alternatives,end,risks,objectiveDelta,protection,strikes,notes};
 }

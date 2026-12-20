@@ -1,5 +1,5 @@
 import { ammoFromName } from './ammo.js';
-import { gearComparison } from '../gear_view.js';
+import { fittedSheet, gearComparison } from '../gear_view.js';
 import { mintGear, gearFeature } from '../gear.js';
 // How a thing behaves when Alaric uses it (Patch 3, live run of 18.10.2026: "I use the flint and steel to make a small
 // light" was read as an unknown skill, and the use command would have used the flint up; the boar meat was one thing,
@@ -15,7 +15,7 @@ import { mintGear, gearFeature } from '../gear.js';
 // keeps its `use` and, for food, `fresh_until`. A document or a trophy is kept, never used up.
 import { normText, slug, hash32 } from '../util.js';
 import { itemTemplateOf, restoreTemplateOf, weaponFamily } from '../content.js';
-import { armorLine, rankOf, rankIndex, deriveCharacter } from '../derived.js';
+import { armorLine, sheetSprintCost, sheetSneakPct, rankOf, rankIndex, deriveCharacter } from '../derived.js';
 import { composerFunctions, composeTags, composeAspects } from '../skill_composer.js';
 
 const cache = new WeakMap();
@@ -244,6 +244,11 @@ export function upgradeOver(state, content, p) {
     if (!p?.slot || rankRefusal(content, sheet.level, p)) return null;
     const worn = sheet.equipment?.[p.slot];
     const current = typeof worn === 'string' ? content.items.get(worn) : worn;
+    if (p.slot==='armor') {
+        const fitted=fittedSheet(sheet,p);
+        if (sheetSprintCost(fitted,content)>sheetSprintCost(sheet,content) ||
+            sheetSneakPct(fitted,content)<sheetSneakPct(sheet,content)) return null;
+    }
     const delta = ['atk','matk','def','mdef'].map(k => [k, (p[k] || 0) - (current?.[k] || 0)]);
     if (delta.some(([, d]) => d < 0) || !delta.some(([, d]) => d > 0)) return null;
     return delta.filter(([, d]) => d > 0).map(([k, d]) => `${k.toUpperCase()} +${d}`).join(' · ');

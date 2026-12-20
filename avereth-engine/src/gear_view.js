@@ -1,6 +1,7 @@
 // Pure projections for equipment, offers, rewards and the complete outfit draft.
 // A conditional line describes a labelled example. It never mutates or starts a fight.
-import { deriveCharacter, sheetNeed } from './derived.js';
+import { combatAmmo, pickSort } from './v4/ammo.js';
+import { affordableUses, deriveCharacter, sheetNeed, sheetSprintCost, sheetSneakPct } from './derived.js';
 import { skillOf } from './content.js';
 import { gearFeature, gearLimits, limitResources } from './gear.js';
 import { STRIKE_LIMITS, passiveTotals, passiveSnapshot, combatPassive, passiveRules, skillCostAmount, costReductionPct } from './passives.js';
@@ -15,7 +16,7 @@ export function gearComparison(s,content,p,who='pc') {
     if (!before || !p?.slot) return [];
     const next = fittedSheet(before,p);
     limitResources(next,gearLimits(next,content));
-    return compareEffects(s,content,before,next);
+    return compareEffects(s,content,before,next,{who});
 }
 
 function sample(sheet,content,def,skill) {
@@ -33,8 +34,48 @@ function sample(sheet,content,def,skill) {
     return always.stat[x.stat] + combat.stat[x.stat];
 }
 
-export function compareEffects(state,content,before,next,{bindings=true}={}) {
-    const result = [], caps = passiveRules(content).total;
+// Fitting and live combat share the current skill price, the named arrow sort
+// and the whole-turn sprint cost. Sprinting grants no free shot or recovery.
+function afterSprint(state,content,who,sh,price,skill) {
+    if (sh.sta<price) return {text:'cannot sprint'};
+    if (!skill) return {text:(sh.sta-price)+' STA'};
+    const need=sheetNeed(skill,sh,content);
+    if (need) return {text:'needs '+need};
+    const cost=skillCostAmount(content,skill,sh.skills[skill.id].prof,passiveTotals(sh,content).cost,true);
+    let loaded;
+    if (skill.ammo) {
+        const s={...state,entities:{...state.entities,[who]:{...state.entities[who],sheet:sh}}};
+        const q=combatAmmo(s,content,who);
+        const actor={name:'Archer',current:{...q,ammo_active:q.active}};
+        const pick=pickSort(content,actor,skill,null,{pc:true});
+        if (pick.illegal) return {text:'load or select arrows first'};
+        loaded=q.ammo[pick.key];
+    }
+    const n=affordableUses(sh.sta-price,cost,loaded,skill.ammo?.qty);
+    return {uses:n,text:(sh.sta-price)+' STA · '+(n==null?'no cost':n+'×')};
+}
+
+function compareBurden(state,content,who,before,next) {
+    if (![before.sta,next.sta].every(Number.isFinite)) return [];
+    const was=sheetSprintCost(before,content), now=sheetSprintCost(next,content);
+    const oldQuiet=sheetSneakPct(before,content), quiet=sheetSneakPct(next,content);
+    if (was===now && oldQuiet===quiet) return [];
+    const skills=Object.keys(next.skills || {}).map(id=>skillOf(content,id,state)).filter(skill=>
+        skill?.attack && skill.cost?.resource==='sta' && skill.cost.amount>0 && before.skills?.[skill.id]);
+    // Show one usable learned technique, preferring a change across a threshold.
+    const options=skills.filter(skill=>!sheetNeed(skill,next,content)).map(skill=>({
+        name:skill.name, old:afterSprint(state,content,who,before,was,skill), now:afterSprint(state,content,who,next,now,skill),
+    }));
+    const example=options.find(o=>o.old.uses!==o.now.uses) || options[0];
+    const a=example?.old || afterSprint(state,content,who,before,was);
+    const b=example?.now || afterSprint(state,content,who,next,now);
+    return ['Sprint '+was+' → '+now+' STA · whole turn',
+        'After sprint'+(example?' · '+example.name:'')+' · '+a.text+' → '+b.text,
+        'Stealth AGI near creatures '+oldQuiet+'% → '+quiet+'%'];
+}
+
+export function compareEffects(state,content,before,next,{bindings=true,who='pc'}={}) {
+    const result = compareBurden(state,content,who,before,next), caps = passiveRules(content).total;
     const costSkills = new Set();
     for (const slot of ['weapon','offhand','armor','clothing']) {
         const old = before.equipment?.[slot]?.profile, p = next.equipment?.[slot]?.profile;

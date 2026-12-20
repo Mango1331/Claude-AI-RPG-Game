@@ -3,7 +3,7 @@
 // No initiative, AI search, damage sample, arrow-conservation draw or chase.
 import { alive, arrowFor, attackAction, distance, orderedPhase, partialCoverAt, refillQuiver, strikeOrder } from '../combat.js';
 import { itemEffectOf, skillOf } from '../content.js';
-import { sheetSprintCost, weaponNeed } from '../derived.js';
+import { affordableUses, sheetSprintCost, weaponNeed } from '../derived.js';
 import { skillCostAmount } from '../passives.js';
 import { placeActor, relation, visibleToPc } from '../party_line.js';
 import { clone } from '../util.js';
@@ -71,18 +71,18 @@ export function followUp(content, pc, skill, ammo) {
     if (blocker || !known) return {skill:skill.id,uses:0,blocker:blocker?'Needs '+blocker:'Unavailable with current weapon'};
     const price=skillCostAmount(content,skill,known.prof,pc.fixed.passive?.cost,true);
     const resource=skill.cost?.resource;
-    const limit=price>0 ? Math.floor(pc.current[resource]/price) : Infinity;
-    const out={skill:skill.id,name:skill.name,price,resource,uses:Number.isFinite(limit)?limit:null};
+    const uses=n=>affordableUses(pc.current[resource],price,n,ammo?.used);
+    const out={skill:skill.id,name:skill.name,price,resource,uses:affordableUses(pc.current[resource],price)};
     if (ammo) {
         const {item,used}=ammo;
         const loaded=pc.current.ammo[item] || 0;
         out.ammo={item,loaded,perUse:used,reserve:pc.current.reserve?.[item] || 0};
-        out.uses=Math.min(limit,Math.floor(loaded/used));
+        out.uses=uses(loaded);
         const test=clone(pc);
         const check=refillQuiver({content,enc:{combatants:{pc:test}}},{ammo:item});
         if (!check.illegal) {
             out.afterRefill={slot:'minor',amount:check.refill.n,name:check.refill.name,
-                uses:Math.min(limit,Math.floor(test.current.ammo[item]/used))};
+                uses:uses(test.current.ammo[item])};
         } else out.refillBlocked=check.illegal;
     }
     return out;

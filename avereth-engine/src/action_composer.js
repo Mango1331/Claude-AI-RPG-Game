@@ -1,3 +1,4 @@
+import { sheetSneakPct } from './derived.js';
 import { installPartyPanel } from './ui_party.js';
 import { travelOptions, travelById, stealthOf, OUT_SHOWN } from './v4/travel_options.js';
 import { tradePartners } from './trade_input.js';
@@ -561,7 +562,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // MV-12: the same switch on a step of the scene outside a fight (a quiet approach, rolled by the engine)
         const quietStep=d?.selection.kind==='move' && !state().encounter && !state().pending_combat?.length;
         quiet.hidden=!((d?.selection.kind==='go' && d.stealth) || quietStep);
-        if(!quiet.hidden){quiet.querySelector('span').textContent=quietStep?'Sneak':d.stealth.label;quiet.querySelector('input').checked=!!d.selection.stealth;}
+        if(!quiet.hidden) {
+            const load=sheetSneakPct(s.entities.pc.sheet,content());
+            const hint=load?' · AGI '+load+'% near creatures':'';
+            quiet.querySelector('span').textContent=(quietStep?'Sneak':d.stealth.label)+hint;
+            quiet.title=load?'Armor affects stealth AGI only with a visible creature at MEDIUM or closer.':'';
+            quiet.querySelector('input').checked=!!d.selection.stealth;
+        }
         travel.querySelectorAll('[data-avereth-travel]').forEach(b=>b.setAttribute('aria-pressed',String(d?.selection.kind==='go' && d.optionKey===b.dataset.averethTravel)));
         const c=context(),u=c.chat.findLastIndex(m=>m.is_user),r=c.chat[u]?.extra?.avereth;
         controls.querySelector('#avereth-action-revise').hidden=!(d && r?.action_error && !r.events?.length);

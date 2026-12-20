@@ -2939,7 +2939,7 @@ function moveStep(s, content, c, ctx, emit, envx) {
     ctx.engineLines?.push(`MOVED — ${moved.map((x) => `${label(x.id)} ${x.from} → ${x.to}`).join(' · ')}`);
     if (c.manner?.kind === 'stealth' && !s.encounter && !s.pending_combat.length) {
         const r = bookStealth(s, content, envx.dice, emit, { what: 'movement stealth', at: s.scene.at, turn: s.turn, seq: c.seq });
-        ctx.engineLines.push(`STEALTH — ${r.check.success ? 'SUCCESS' : 'FAILURE'}${r.check.automatic ? ' (no observers, automatic)' : ` · d100 ${r.check.roll} / ${r.check.chance}%`}; use the engine observer awareness. No attack or further step was chosen.`);
+        ctx.engineLines.push(`STEALTH — ${r.check.success ? 'SUCCESS' : 'FAILURE'}${r.check.automatic ? ' (no observers, automatic)' : ` · d100 ${r.check.roll} / ${r.check.chance}%`}${r.check.note && !r.check.automatic?' · '+r.check.note:''}; use the engine observer awareness. No attack or further step was chosen.`);
         ctx.extra.push('LOCAL STEALTH — the existing one-band step and its Detection result are booked. Do not replace it with hiding in place, another movement or a guaranteed Ambush. Detection alone is not an attack.');
     }
     return { status: 'resolved', line: `MOVES — one step ${c.dir === 'away' ? 'back from' : 'closer to'} ${moved.map((x) => `${label(x.id)} (${x.from} → ${x.to})`).join(', ')}: the engine's distances now; tell the step and how they answer it, and put no one nearer or farther than this.` };

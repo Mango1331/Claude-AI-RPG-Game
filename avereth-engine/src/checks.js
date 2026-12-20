@@ -2,6 +2,7 @@
 // Situational modifiers (±10/20/35 %) on the same side add before multiplication (Core #8 example: 30 × 1.20 = 36).
 // The engine resolves the checks it can recognise deterministically (declared stealth); for other checks it issues
 // one pre-committed CHECK DIE per turn that the narrator must use (Core #9: one roll, never rerolled).
+import { sheetSneakPct } from './derived.js';
 import { num } from './util.js';
 import { effectiveStats } from './passives.js';
 import { companionsHere } from './knowledge.js';
@@ -49,9 +50,17 @@ export function stealthEvents(state, content, dice, { mods = [] } = {}) {
     }
     let best = observers[0];
     for (const id of observers) if (detectionScore(state, content, id) > detectionScore(state, content, best)) best = id;
+    // The trigger is a visible creature within tactical range. A civilian,
+    // a distant or hidden contact or an empty road cannot create this cue.
+    // The opposed roll still uses the best observer and is drawn exactly once.
+    const near=observers.some(id=>state.entities[id].kind==='creature' &&
+        !concealedOthers.includes(id) && ['ENGAGED','SHORT','MEDIUM'].includes(state.scene.positions?.[id]?.band));
+    const armor=near ? sheetSneakPct(state.entities.pc.sheet,content) : 0;
     const check = resolveCheck(dice, {
         label: `Stealth (AGI ${pc.stats.AGI}) vs Detection of ${state.entities[best].name || state.entities[best].descriptors?.[0] || best} (PER ${detectionScore(state, content, best)})`,
-        actor: pc.stats.AGI, opposition: detectionScore(state, content, best), actorMods: mods,
+        actor: pc.stats.AGI, opposition: detectionScore(state, content, best),
+        actorMods: armor ? [...mods,armor] : mods,
+        note: armor ? 'Nearby creature · armor '+armor+'% to stealth AGI' : null,
     });
     const events = [];
     if (check.success) {

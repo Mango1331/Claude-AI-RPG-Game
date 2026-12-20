@@ -3415,6 +3415,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 emit({ t: 'combat.pending_cleared', d: { by: p.by } });
             }
         }
+        if (r.check.note && !r.check.automatic) system.push(r.check.note);
         corrections.push(`${localStealth ? 'LOCAL' : 'ARRIVAL'} STEALTH — ${placeName(s, s.scene.at)}: ${r.check.success ? 'SUCCESS; use the engine concealment and observer awareness, not an earlier narrated discovery' : 'FAILURE; use the engine observer awareness. Detection alone is not an attack'}. No further movement or attack was chosen.`);
     }
     else if (stealthGos.some(g => g.manner?.scope === 'destination')) {

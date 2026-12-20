@@ -26,6 +26,13 @@ export function armorClass(piece) {
     const base = p?.family || p?.base;
     return ({light_armor:'Light',medium_armor:'Medium',heavy_armor:'Heavy'})[base] || null;
 }
+// A null count means that neither the price nor the load limits this action.
+// One named arrow sort at hand, never an assumed automatic reload.
+export function affordableUses(balance, price, loaded, perUse) {
+    const n=Math.min(price>0?Math.floor(balance/price):Infinity,perUse>0?Math.floor(loaded/perUse):Infinity);
+    return Number.isFinite(n) ? Math.max(0,n) : null;
+}
+
 export function sprintCost(category,strength) {
     return category==='Heavy' ? (strength>=15 ? 3 : 5) : category==='Medium' ? 2 : 0;
 }
@@ -33,12 +40,26 @@ export function sprintCost(category,strength) {
 export function sheetSprintCost(sheet,content) {
     return sprintCost(armorClass(itemOf(sheet?.equipment?.armor,content)),effectiveStats(sheet,content).STR);
 }
+// One situational Core #8 modifier on the opposed AGI contribution, never
+// a reduction of AGI itself, initiative, travel speed or passive concealment.
+export function armorSneakPct(category, strength) {
+    return category==='Heavy' ? (strength>=15 ? -20 : -35) : category==='Medium' ? -10 : 0;
+}
+export function sheetSneakPct(sheet,content) {
+    const category=armorClass(itemOf(sheet?.equipment?.armor,content));
+    return armorSneakPct(category,effectiveStats(sheet,content).STR);
+}
+
 export function armorLine(piece,sheet,content) {
     const category=armorClass(piece);
     if (!category) return '';
-    const str=sheet ? effectiveStats(sheet,content).STR : 0;
+    const fitted=sheet && piece.kind==='gear' ? {...sheet,equipment:{...sheet.equipment,armor:{profile:piece}}} : sheet;
+    const str=fitted ? effectiveStats(fitted,content).STR : 0;
+    const quiet=armorSneakPct(category,str);
     return category+' armor · combat sprint '+sprintCost(category,str)+' STA'+
-        (category==='Heavy' ? ' (5 below STR 15, 3 at STR 15+)' : '');
+        (category==='Heavy' ? ' (5 below STR 15, 3 at STR 15+)' : '')+
+        (quiet?' · stealth AGI '+quiet+'% near creatures (≤ MEDIUM)'+
+            (category==='Heavy'?' · −20% at STR 15+':''):' · no stealth penalty');
 }
 
 /**

@@ -173,3 +173,19 @@ export function commission(s,c,request) {
     if(delivery.refuse) return delivery;
     return {...q,...delivery,events:[...q.events,...rest.events,...delivery.events],inputs:3};
 }
+
+// A separate, explicit "pay this agreed price AND equip" action for gear only.
+// Both product commands succeed together or neither is returned. The ordinary
+// "collect" path remains available, including for a future, not yet wearable item.
+export function collectAndEquip(s,c,{id,price,equip},logLength) {
+    if(equip!==true) return refuse('no equip consent');
+    const r=collectOrder(s,c,id);
+    if(r.refuse) return r;
+    if(price!==r.price || r.profile.kind!=='gear') return refuse('no gear at these terms');
+    const copy=structuredClone(s);
+    for(const e of r.events) applyEvent(copy,e);
+    const changed=nativeAction(copy,c,'#equip '+r.piece,logLength+r.events.length);
+    if(changed.state?.entities.pc.sheet.equipment[r.profile.slot]?.object!==r.piece)
+        return refuse('not wearable');
+    return {...r,events:[...r.events,...changed.events],inputs:1};
+}

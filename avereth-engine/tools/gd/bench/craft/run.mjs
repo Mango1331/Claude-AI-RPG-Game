@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {start,styles,c,sheet,fight,shop,shelf,trade,sell,field,reload,native,maker,take} from './game.mjs';
-import {quoteCommission,placeOrder,collectOrder} from './order.mjs';
+import {quoteCommission,placeOrder,collectOrder,collectAndEquip} from './order.mjs';
 import {deriveCharacter} from '../../../../src/derived.js';
 
 const pairs=[[6,3,9],[12,3,14],[18,15,21],[24,15,28]];
@@ -35,6 +35,8 @@ const prep=(w,path,rank)=>{
     }
     native(w,'#rest 24h');
     assert.equal(w.s.clock.minute-minute,1440);
+    const at=w.log.length;
+    const batch=order && collectAndEquip(w.s,c,{id:q.id,price:q.price,equip:true},at);
     if(order) {
         const receipt=take(w,collectOrder(w.s,c,order.id));
         piece=receipt.piece;
@@ -48,11 +50,14 @@ const prep=(w,path,rank)=>{
     }
     assert.equal(sheet(w).gold,startGold+sold-paid);
     const profile=sheet(w).equipment.weapon.profile;
-    if(order) assert.deepEqual(profile,q.profile);
+    if(order) {
+        assert.deepEqual(profile,q.profile);
+        assert.deepEqual(batch.events,w.log.slice(at));
+    }
     const dv=deriveCharacter(sheet(w),c);
     reload(w);
     return {path,effect:profile?.effects?.[0]?.id||'-',quality:profile?.quality||'starter',
-            parts:order?.qty||0,credit:order?.credit||0,lag:order?.minutes||0,inputs:w.inputs-startInputs,
+            parts:order?.qty||0,credit:order?.credit||0,lag:order?.minutes||0,inputs:w.inputs-startInputs,joined:w.inputs-startInputs-(order?1:0),
             paid,sold,gold:sheet(w).gold,hp0:sheet(w).hp,hpCap:dv.maxHp,mpCap:dv.maxMp,staCap:dv.maxSta,mp0:sheet(w).mp,sta0:sheet(w).sta};
 };
 for(const [level,wolf,boar] of pairs) for(const style of Object.keys(styles)) {

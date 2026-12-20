@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
+import {deriveCharacter} from '../../../../src/derived.js';
 import {playerTurnV4} from '../../../../src/v4/turn.js';
 import {arrivalEvents} from '../../../../src/v4/arrival.js';
 import {staffCounter} from '../../../../src/v4/shop_staff.js';
 import {tradeDraft,tradePartners} from '../../../../src/trade_input.js';
 import {arrowChoices,quiverOf,sortOf} from '../../../../src/v4/ammo.js';
 import {start,c,sheet,fight,shop,shelf,trade,field,reload,native,maker,take,buyer,put} from './game.mjs';
-import {quoteCommission,placeOrder,collectOrder,commission,compareSale} from './order.mjs';
+import {quoteCommission,placeOrder,collectOrder,commission,compareSale,collectAndEquip} from './order.mjs';
 
 const result={refused:{},sale:{},waiting:{},repair:{},retry:{},trophy:[],arrows:[],armor:[]};
 const hunt=(seed,level,style,elite=false,funds)=>{
@@ -78,6 +79,8 @@ expectNo('gone',gone.s,s=>collectOrder(s,c,quote.id));
 const loss=structuredClone(w);
 change(loss,maker,{status:'dead'});
 expectNo('deadOnPickup',loss.s,s=>collectOrder(s,c,quote.id));
+expectNo('missingConsent',w.s,s=>collectAndEquip(s,c,{id:quote.id,price:quote.price},w.log.length));
+expectNo('wrongPrice',w.s,s=>collectAndEquip(s,c,{id:quote.id,price:1,equip:true},w.log.length));
 const piece=take(w,collectOrder(w.s,c,quote.id)).piece;
 expectNo('again',w.s,s=>collectOrder(s,c,quote.id));
 const pay=sheet(w).gold;
@@ -194,5 +197,19 @@ for(const level of [6,18]) {
     const a=fight(w,'boar',boar,'elite');
     reload(w);
     result.armor.push({level,effect:p.profile.effects[0].id,paid:p.price,hp:a.hp,won:a.won});
+}
+// A higher ceiling does not refill the bar at delivery.
+result.soft=[];
+for(const style of ['sword','staff']) {
+    const w=hunt(410,6,style);
+    const p=take(w,commission(w.s,c,req(w,style,'pelt')));
+    native(w,'#equip '+p.piece);
+    const resource=style==='staff'?'mp':'sta';
+    const cap=deriveCharacter(sheet(w),c)[style==='staff'?'maxMp':'maxSta'];
+    const now=sheet(w)[resource];
+    native(w,'#rest 1h');
+    assert(now<cap && cap===sheet(w)[resource]);
+    reload(w);
+    result.soft.push({style,resource,cap,now,afterOneHour:sheet(w)[resource]});
 }
 console.log(JSON.stringify(result,null,2));

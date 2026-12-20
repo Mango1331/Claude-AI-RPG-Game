@@ -27,6 +27,8 @@
     "early": "not ready",
     "gone": "maker unavailable",
     "deadOnPickup": "maker unavailable",
+    "missingConsent": "no equip consent",
+    "wrongPrice": "no gear at these terms",
     "again": "no pending order",
     "broke": "not enough coin",
     "closed": "the shop is closed",
@@ -435,5 +437,21 @@
     "paid": 298,
     "due": 1440,
     "elapsed": 2700
-  }
+  },
+  "soft": [
+    {
+      "style": "sword",
+      "resource": "sta",
+      "cap": 108,
+      "now": 100,
+      "afterOneHour": 108
+    },
+    {
+      "style": "staff",
+      "resource": "mp",
+      "cap": 182,
+      "now": 172,
+      "afterOneHour": 182
+    }
+  ]
 }

@@ -2,6 +2,53 @@
 
 **20.12.2026 · Technischer Kandidat, keine Produktfreigabe.** Die sechs Fachpläne laufen zusammen in der Produktarchitektur ab [A0 .326](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91). A0 bleibt an diesem Stand. Die vielen gekoppelten Änderungen und der ausdrückliche Prüfvorbehalt sind der Grund für den eigenen Branch `experiment/avereth-gd5-integration`. Die Versionsanzeige der Basis bleibt .326. Für Befunde immer den Commit mit angeben.
 
+## Korrektur und Endabnahme
+
+**Kandidat [70b22b3c](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/70b22b3cd384b792b30e841cac24338294d93cbc)** · [Änderungen seit der Gegenreview](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/ca5fd5a28c8f767723419265c937aa9feb656713...70b22b3cd384b792b30e841cac24338294d93cbc) · [Gesamtdiff seit A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91...70b22b3cd384b792b30e841cac24338294d93cbc) · [Bericht im Produktbaum](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/70b22b3cd384b792b30e841cac24338294d93cbc/avereth-engine/docs/GD5.md).
+
+Grundlage ist die [unabhängige Gegenreview](GPT_INTEGRATION_GEGENREVIEW.md) auf main bei `10521641`. Alle fünf Befunde wurden am Produktcode des geprüften Branchkopfs `ca5fd5a2` nachvollzogen. Der Nutzer hat R-A und R-B anschließend festgelegt. Diese Entscheidungen ersetzen die offenen Rastfragen im historischen Bericht. Keine Änderung der Gefahrenwahrscheinlichkeiten, Regenerationssätze, Questvergütung oder Versionsnummer.
+
+### Was im Spiel anders ist
+
+| Befund | Korrektur und Gegenprobe |
+|---|---|
+| GD5-GPT-01 | Ablehnungen werden mit Schrittnummer im gespeicherten Auftrag an die Antwortverarbeitung übergeben. Für ältere Aufträge zählen die gespeicherten Ablehnungsgründe. Die Halle um 22 Uhr verweigert Schlaf. Auch nach Laden buchen Meldungen über 5, 120 oder 480 Minuten weder Zeit noch Heilung. Eine erlaubte Tätigkeit oder ein bereits gegangener Weg bleibt bestehen. Wer um 05:58 Uhr aufbricht und nach 06:00 Uhr ankommt, schläft nicht automatisch bis zum nächsten Tag. |
+| GD5-GPT-02 | Charakteransicht und Heldenatelier zeigen die beiden Stile, ihre Wirkung und Kosten, den ersetzten Skill und die bleibende Proficiency. Jeder Stil wird einzeln bestätigt. Beide Varianten-IDs bezeichnen beim Ablehnen denselben Anspruch. `#skills` bietet dafür eine gemeinsame Absage an. Ein unspezifisches „I accept it“ bestimmt keinen Stil. Der P5-Fall Long Lunge prüft Auswahl, Vorschau, Planerzuordnung, Systembefehl, einmalige Ersetzung und Neuladen. |
+| GD5-GPT-03 | Der belegte Ladeninnenraum in Red Nails hat von 06 bis 19 Uhr geöffnet. Auch Arbeit, Handwerk und Erledigungen brauchen Zugang bis zum Ende. Die Grenze selbst ist als Endzeit erlaubt. Für nachträglich bestimmte Dauer gilt das belegte Zeitlimit. Zimmer, Gastrecht und bestätigter Betrieb sind von einer bloßen Adresse getrennt. |
+| GD5-GPT-04 | Ein Weg mit eigenem PULSE-Fenster endet vor einer ungeschützten Rast. Die nächste bewusste Wahl prüft die Rast am Ankunftsort. Bei einem echten Halt entfällt auch die Ankunft. Ohne eigenes Wegfenster bleiben Weg und Rast kombinierbar. Der Vorplatz einer unbesetzten Ladenadresse hat Straßenrisiko. Bei gebuchtem Zimmer ist keine gefährliche zweite Entscheidung nötig. |
+| GD5-GPT-05 | Ein abgelaufener Aushang bleibt im Verlauf, sperrt aber den Bericht nicht dauerhaft. Angebot und Buchung prüfen denselben gültigen Beleg, Rang, Zweig, Ort und zeitlichen Abstand. Ein ungültiger Beleg sowie ein gelisteter, aktiver, zurückgezogener, aufgegebener oder erledigter Nachfolger verhindern die erneute Buchung. Konkurrenz am selben Ort und Brettwahl gelten weiter. Keine Garantie eines Aushangs. |
+
+### Rastgrenzen und gespeicherter Zustand
+
+**[R-A · ENT-528](../../ideenregister/REGISTER.md#ent-528).** Je Entscheidung höchstens 1.440 Minuten. Eine vorab bekannte, unbedingte Kette gleicher Bedingungen wird als Ganzes geprüft. Überlange Einzelschritte werden abgewiesen. Würde ein weiterer Schritt das Fenster sprengen, bleiben bereits vollzogene Schritte bestehen. Eine spätere Verlängerung über die Grenze eröffnet ihr eigenes reguläres Fenster. Keine nachträgliche Wiederholung eines alten Wurfs.
+
+Die Nacht zählt ab der ersten tatsächlich eingeplanten Minute im Bereich 22:00 bis vor 06:00. Eine Rast bis genau 22:00 berührt die Nacht noch nicht. Mitternacht trennt die Nacht nicht. Das Fenster einer exponierten Wahl, die Nachtzeit enthält, benutzt die Nachtphase. Die nächste Wahl am selben Ort kann den Block bei gleicher Sicherheit lückenlos fortsetzen, sofern sie keine neue Nacht oder die 24-Stunden-Grenze überschreitet. Der Spielstand hält Beginn, Ende, letzte geprüfte Nacht und Schutz fest. Ortswechsel oder Unterbrechung beenden die Kette. Ältere Blöcke ohne Zeitgrenzen belegen keine geprüfte Nacht.
+
+- Ab 18:15 Uhr hat eine gemeinsame Planung von 15 + 60 + 405 Minuten dasselbe Fenster wie 480 Minuten. Bei einer Unterbrechung wird der zutreffende Schritt gekürzt. Erholung entsteht nur aus gebuchten Minuten.
+- Bei einzelnen Entscheidungen über 60 + 60 + 360 + 1.440 + 1.440 Minuten ergibt die ungestörte Regression vier Fenster. Die erste Stunde eröffnet das erste Fenster, die zweite verlängert es, der dritte Schritt erreicht die Nacht, die zwei weiteren Tage erhalten je ein Fenster. Das ist eine Funktionsprobe und keine Schätzung der Unterbrechungsrate.
+- Die Ankunftsprobe kombiniert zwei Seeds mit ruhigem und erzwungenem Ereignis. Ab 22 Uhr sind am Stadtplatz und am Stadtrand 5 + 475 Minuten möglich, bei Störung nur bis zum Schnitt. Am Vorplatz von Red Nails werden zunächst fünf Wegminuten und erst nach neuer Wahl 475 Minuten mit Straßenrisiko gebucht. Die Wildnis hat ihre eigenen Regeln. Das gedeckte Zimmer bleibt geschützt.
+
+**[R-B · ENT-529](../../ideenregister/REGISTER.md#ent-529).** Die Gildenhalle ist von 06:00 bis 22:00 öffentlich. Außerhalb dieser Zeit ist ein passendes Recht oder ein tatsächlich verfügbarer öffentlicher Schalter erforderlich. Ein bei Nacht anwesender, dienstfähiger und sichtbarer Schaltermitarbeiter belegt Betrieb bis zum Morgen. Ein Tagesbesuch sagt keine Nachtschicht voraus. Schalterbetrieb allein verleiht kein Schlafrecht. Bankruhe bleibt auf 120 Minuten je Halle und Tag innerhalb der öffentlichen Zeit begrenzt. Außenlager kosten weiterhin nichts.
+
+### Nachweise und Grenzen
+
+Die gezielten Auswahlen überlappen. Während der Korrektur bestanden 461/461 Prüfungen in 60 Dateien zu Welt, Spielerhoheit, Speicherständen und Quests. Die frühere Brettprobe wartete über Nacht in der Halle. Sie wartet nun draußen und kehrt zurück, alle Aussagen über den Brettlohn bleiben erhalten. Bei der letzten gezielten Auswahl bestanden 128/128 in 17 Dateien einschließlich der neuen Gegenproben.
+
+| Prüfung auf `70b22b3c` | Ergebnis |
+|---|---|
+| Engine · Node 24.22.1 · `npm run test:release` | 1.307/1.307 in 188 Dateien, 273,9 s. Null Fehler, Abbrüche, Skips oder TODOs. |
+| Host · SillyTavern 1.19.1 · `npm run smoke:st:isolated` | 81/81 in `campaign_current`, 203 s laut Hostbericht, null Seitenfehler. Chromium 156.0.8078.79. |
+
+Beide Vollprüfungen liefen je einmal und nacheinander. Der isolierte Host verwendet einen lokalen Mock. Fortsetzung, Überarbeitung und Bearbeiten mit erneutem Laden bestanden. Der frühere sporadische Befund [TECH-17](../../ideenregister/REGISTER.md#tech-17) trat dabei nicht auf. Das schließt sein Wiederauftreten nicht aus. Die Standardkampagne prüft die Anbindung in SillyTavern. Die gezielten Fachtests prüfen die konkreten GD5-Fälle einschließlich der beiden UI-Pfade und der gespeicherten Zustände. Die historischen Messdaten in [GD5_ABNAHME.json](GD5_ABNAHME.json) gehören zum Vorgängerstand.
+
+**Für die unabhängige Prüfung** sind die [Aufenthalts- und Reiseproben](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/70b22b3cd384b792b30e841cac24338294d93cbc/avereth-engine/tests/v4/gd5_stays.test.js), [Pausenketten](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/70b22b3cd384b792b30e841cac24338294d93cbc/avereth-engine/tests/v4/gd5_pulse.test.js), [P5-Entscheidung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/70b22b3cd384b792b30e841cac24338294d93cbc/avereth-engine/tests/v4/u38_bow_growth.test.js) und [Folgeaufträge](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/70b22b3cd384b792b30e841cac24338294d93cbc/avereth-engine/tests/v4/quest_field.test.js) der kürzeste Einstieg. Reproduzierbar mit `npm run test:quick -- gd5_stays gd5_pulse u38_bow_growth quest_field` in `avereth-engine`. Insbesondere den Übergang von einer spontanen Verlängerung zur neuen Nacht, die Belege bei gemischten Antwortschritten und die gemeinsame Ablehnung prüfen.
+
+Geskriptete Modellantworten und UI-Prüfungen belegen die geprüften Pfade. Natürliche Modellformulierungen, Bediengefühl und langfristige Balance sind damit weiter offen. Keine kostenpflichtigen Aufrufe, keine neue Massensimulation, keine private Installation, keine Zusammenführung. Die Entscheidung über eine Übernahme bleibt beim Nutzer.
+
+## Historischer Integrationsstand vor der Gegenreview
+
+Die folgenden Messwerte, Verweise und damaligen Prüffragen gehören zu `ca5fd5a2` und seinen Vorstufen. Für den aktuellen Kandidaten gilt der Nachtrag oben.
+
 [Entscheidungen](GD5_ENTSCHEIDUNGEN.md) · [GPT-Gegenreview](GPT_GEGENREVIEW_GD5.md) · [Register ab ENT-522](../../ideenregister/REGISTER.md#ent-522) · [Etappenberichte im Produktbaum](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ca5fd5a28c8f767723419265c937aa9feb656713/avereth-engine/docs/GD5.md)
 
 [Prüfcommit ca5fd5a2](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ca5fd5a28c8f767723419265c937aa9feb656713) · [Gesamtdiff seit A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91...ca5fd5a28c8f767723419265c937aa9feb656713) · [Zusatzprüfungen](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/ca5fd5a28c8f767723419265c937aa9feb656713/avereth-engine/tools/gd5_checks.mjs) · [Messdaten](GD5_ABNAHME.json)
@@ -45,7 +92,7 @@ Das Gasthaus bietet der aktuellen Gruppe ein gemeinsames Zimmer zum lokalen Tabe
 
 **R2.** Die Folge 15 + 60 + 405 in derselben Nachricht hat bei gleicher Lage dasselbe Zeitfenster wie 480 Minuten. Der Schnitt landet im betroffenen Schritt, die Regeneration rundet je wirklich gebuchtem Teil.
 
-Die Folge 60 + 60 + 360 + 1.440 + 1.440 als einzelne Befehle blieb im ruhigen Test bei einer Entscheidung für 3.360 Minuten. Das ist eine **offene Freigabefrage**. Eine spätere spontane Verlängerung kennt die erste Entscheidung noch nicht. Eine neue Grenze etwa nach einer vollen Nacht benötigt laut Gegenreview einen eigenen Nutzerbeschluss. Kein Stundenwurf.
+Die Folge 60 + 60 + 360 + 1.440 + 1.440 als einzelne Befehle blieb im ruhigen Test bei einer Entscheidung für 3.360 Minuten. Das war eine **offene Freigabefrage** und ist durch ENT-528 entschieden. Eine spätere spontane Verlängerung kennt die erste Entscheidung noch nicht. Der Nutzer hat die Grenze inzwischen festgelegt. Kein Stundenwurf.
 
 ### [B](GD5_B_REVIER.md) · ENT-523
 
@@ -99,13 +146,13 @@ Räumen entfernt auf der passenden Verbindung den Umwegfaktor 1,3, auf 5 Minuten
 
 **Zusatzprüfungen.** Eine reservierte Nacht in Pip & Pint ab der Gildenhalle um 22 Uhr bucht 5 + 475 Minuten. Ohne Buchung oder bei Abmarsch um 05:58 Uhr zum selben Ziel 06:00 Uhr vergehen nur 5 Minuten. Die Werkstattprüfung mit abwesendem Hersteller ließ nach dessen Tod an der unbesetzten Halle keine Einlösung zu. Nach Dienstantritt des Gildenpersonals war je nach Ausfallzeit genau einmal Erstattung oder Abholung möglich. Bei unverändertem Brettbestand und 128 unabhängig eingesetzten Datumswerten in Alderwatch waren 16 Angebote mit vollständigen Alternativen unter den gewählten Kandidaten. Das misst keine Wahrscheinlichkeit in einer fortlaufenden Kampagne.
 
-**Dauer einer Rast.** Am Startvorplatz ab 18:15 Uhr, je 128 Seeds und das Ende nach der ersten Unterbrechung, ergeben sich vier Unterbrechungen bei einer gewählten 480-Minuten-Pause. Bei erst nachträglich gewählten 60 + 60 + 360 oder 15 + 465 Minuten sowie bei zwei weiteren Tagen nach 60 + 60 + 360 jeweils eine. In jeder Reihe genau 128 Fenster. Dieser Ort und diese Zustände unterscheiden sich von der Wildnisprobe im GPT-Bericht. Der Vorteil der spontanen Verlängerung ist real. Für die spätere Wahl einer Grenze sollten eine abgeschlossene Nacht und ein ausdrückliches erneutes Aufschlagen des Lagers getrennt getestet werden.
+**Dauer einer Rast.** Am Startvorplatz ab 18:15 Uhr, je 128 Seeds und das Ende nach der ersten Unterbrechung, ergeben sich vier Unterbrechungen bei einer gewählten 480-Minuten-Pause. Bei erst nachträglich gewählten 60 + 60 + 360 oder 15 + 465 Minuten sowie bei zwei weiteren Tagen nach 60 + 60 + 360 jeweils eine. In jeder Reihe genau 128 Fenster. Dieser Ort und diese Zustände unterscheiden sich von der Wildnisprobe im GPT-Bericht. Diese historische Reihe erfasste den früheren Vorteil der spontanen Verlängerung. Abgeschlossene Nacht und Lagerwechsel sind jetzt eigene Gegenproben.
 
 **Ressourcen und Skalierung.** Der Atlas projiziert nur die sichtbare Spur. Für Routen werden belegte Passagen je Planer aus den Verträgen ermittelt. Auftragsangebote werden beim Aufruf am Schalter aus dem aktuellen Inventar gebildet. Keine stündliche Weltsimulation. Die zusätzlichen Durchläufe über Anker bei Zeitfortschritt und über Verträge für die Reiseplanung sollten mit alten, sehr großen Kampagnen profiliert werden. Der Pilot belegt funktionale Korrektheit in den genannten Fällen, keine Latenzgarantie.
 
-## Prüfpunkte für GPT und Fortsetzung
+## Ursprüngliche Prüfpunkte für GPT vor dem Korrekturauftrag
 
 1. Von der angegebenen Basis zum festen Prüfcommit vergleichen. In `avereth-engine` zuerst `npm run test:quick -- gd5 quest_field mv317_growth u38_bow_growth`, danach `node tools/gd5_checks.mjs` und `node tools/gd5_e2.mjs`. Vollprüfung und isolierter Host nach [01](../../01_ARBEITSWEISE_GPT_CODEX.md). Keine echte Modellverbindung und keine private Installation erforderlich. Für Wiederaufnahme am angegebenen Branchkopf beginnen und vorher beide Remote-Stände prüfen.
 2. Besonders kritisch sind Zugangswechsel, unbekannte Angebote, Gruppenwechsel und absolute Zielzeit, veraltete Fährten und Mehrdeutigkeit, persönliche Beteiligung von Unterstützern, sichtbare Antwortzeit des Anlaufs sowie Materialbindung, Ausfall vor und nach dem Termin und Wegzeit nach Abbruch. Die Tabellen nennen gezielte Stichproben. Sie belegen keine allgemeine Balance.
 3. Die neuen Auswahlfelder sind für bekannte Optionen bestimmt. Freie Handlungen laufen über die vorhandenen Planerbefehle und Prüfungen. Die Werkstatt verlangt für eine Zahlung die explizite Bestätigung über den Handel oder den exakt angezeigten Textbefehl. Narrator und Extractor dürfen keinen Auftrag, Wegvorteil, Lohn oder zusätzliche Beute erfinden. Eine Probe mit echten Modellen steht aus.
-4. Übernahme, Produktversionsnummer, Blockgrenze bei Dauerrast und weitere Verteilung der Inhalte bleiben gesonderte Entscheidungen. Kein Merge, keine Installation in einem persönlichen Profil, keine automatische Freigabe.
+4. Übernahme, Produktversionsnummer und weitere Verteilung der Inhalte bleiben gesonderte Entscheidungen. Die Blockgrenze ist seit ENT-528 entschieden. Kein Merge, keine Installation in einem persönlichen Profil, keine automatische Freigabe.

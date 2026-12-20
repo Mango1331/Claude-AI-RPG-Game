@@ -1,6 +1,6 @@
 # Fachplan D · Die Klasse, die ich mir erspiele
 
-> **Prüfstand 20.12.2026 · [ENT-524](../../ideenregister/REGISTER.md#ent-524)** · D1 B und D2 B. Wirkung und zwei qualifizierte Kampfquellen je Weg als Probe. Wunschplatz nur nach Verdienst. Long Lunge erhält bei entsprechender Entwicklung eine schützende Wahl. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
+> **Prüfstand 20.12.2026 · [ENT-524](../../ideenregister/REGISTER.md#ent-524)** · D1 B und D2 B. Wirkung und zwei qualifizierte Kampfquellen je Weg als Probe. Wunschplatz nur nach Verdienst. Long Lunge erhält bei entsprechender Entwicklung eine schützende Wahl. [Beide Ansichten](GD5_INTEGRATION.md#korrektur-und-endabnahme) bestätigen je einen Stil oder lehnen den Anspruch gemeinsam ab. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
 
 **Ziel.** Der Spieler kann schon vor dem Rangwechsel erklären, warum er eine Richtung einschlägt, welchen eigenen Versuch er als Nächstes unternehmen kann und was sich im Kampf tatsächlich ändert. Eine Absicht im Kopf darf die Wahl leiten. Das Spiel prüft, welche Erfahrung er wirklich gemacht hat.
 

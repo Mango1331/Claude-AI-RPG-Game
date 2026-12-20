@@ -2713,7 +2713,7 @@
     "durch": "Nutzer (Forschung B, 30.11.2026)",
     "hinweis": "Paket C bleibt Besitzstand; U7-B umgesetzt in .278 (B1)"
    },
-   "besitzstand": "Paket C .164, Dungeon .167; .278 B1 (U7, ENT-63/129/133): offene Stadtorte über gespeicherte Merkmale (Art, Tags, Quartier, arrive.open, zuletzt Name; Gebäudewort auch am Ende eines Namens) mit Straßenrahmen, keine sichere Unterkunft; Zuschauer nur an plausibel belebten Plätzen",
+   "besitzstand": "Paket C .164, Dungeon .167; .278 B1 (U7, ENT-63/129/133): offene Stadtorte über gespeicherte Merkmale (Art, Tags, Quartier, arrive.open, zuletzt Name; Gebäudewort auch am Ende eines Namens) mit Straßenrahmen, keine sichere Unterkunft; Zuschauer nur an plausibel belebten Plätzen. Auf dem GD5-Prüfstand zählen Nacht und 24-Stunden-Grenze. Eine ungeschützte Rast nach einem eigenen Reisefenster braucht eine neue Entscheidung.",
    "rest": "",
    "bedingung": "Umsetzung gesondert zu beauftragen.",
    "leitplanke": "Echte Innenräume bleiben geschützt, Siedlungsgrenze beachten; keine pauschale Wortliste, Nebenwirkungen gemeinsamer Ortsklassifikation prüfen.",
@@ -2731,7 +2731,8 @@
     "WELT-13",
     "ENT-311",
     "ENT-309",
-    "ENT-522"
+    "ENT-522",
+    "ENT-528"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11897,7 +11898,7 @@
     "hinweis": ""
    },
    "besitzstand": "#rest, „Bis zum Abend“, #go, Wege & Ziele; #rest mit Dauer/„until dawn“, „Bis zum Abend“, #go auf alle bekannten Ziele (D4), kombinierter Rückweg D10 .317 · Reisekarten nennen Ankunftszeit und Tagesabschnitt. Die Rast zeigt vorab Ende und Erholung und kennt #rest until noon, evening und night. Eine zu kurze Rast sagt das statt „voll“.",
-   "rest": "Auf dem GD5-Prüfstand #wait, gemeinsame Zugangskontrolle für Pausen und Übung, freie Außenrast. Offen bleiben Abnahme und weitergehende Komfortwege.",
+   "rest": "Auf dem GD5-Prüfstand #wait, gemeinsame Zugangskontrolle für stationäre Tätigkeiten, Gilde öffentlich 06–22 Uhr, freie Außenrast. Offen bleiben Übernahme und weitergehende Komfortwege.",
    "bedingung": "",
    "leitplanke": "kein Teleport (ENT-16); kein Teleport; Rast behält PULSE- und Zeitregeln",
    "einwaende": [],
@@ -11905,7 +11906,9 @@
    "forschung": "A/B",
    "codebelege": [],
    "siehe": [
-    "ENT-522"
+    "ENT-522",
+    "ENT-528",
+    "ENT-529"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -32165,6 +32168,61 @@
     [
      "GPT-Gegenreview",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GEGENREVIEW_GD5.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-528",
+   "titel": "GD5 R-A · Rastblock auf 24 Stunden begrenzen und jede neue Nacht prüfen",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag GD5-Korrektur und technische Endabnahme vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "Ein bewusst gewählter Rastblock umfasst höchstens 24 Stunden. Eine Verlängerung in eine noch ungeprüfte Nacht oder über die Blockgrenze braucht ein reguläres PULSE-Fenster. Keine stündlichen oder durch bloße Unterteilung erzeugten Würfe. Sichere Unterkunft, kostenlose Außenrast und Regeneration bleiben erhalten. Gilt für den GD5-Prüfstand ab A0 .326. Keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-522",
+    "WELT-03",
+    "WELT-11",
+    "ENT-451"
+   ],
+   "belege": [
+    [
+     "GD5-Korrektur",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "Unabhängige Gegenreview",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_INTEGRATION_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-529",
+   "titel": "GD5 R-B · Öffentliche Gildenzeit 06–22 Uhr",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag GD5-Korrektur und technische Endabnahme vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "Warten, Üben und andere stationäre Tätigkeiten brauchen für die gesamte Dauer Zugang. Nachts zählen nachgewiesenes Aufenthaltsrecht oder tatsächlicher Nachtbetrieb. Dienste bleiben nutzbar. Zugang allein gewährt kein Bett. Außenlager bleiben kostenlos. Gilt für den GD5-Prüfstand ab A0 .326. Keine Produktfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-522",
+    "UI-08",
+    "HANDEL-07"
+   ],
+   "belege": [
+    [
+     "GD5-Korrektur",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md"
+    ],
+    [
+     "Unabhängige Gegenreview",
+     "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_INTEGRATION_GEGENREVIEW.md"
     ]
    ]
   }

@@ -6,7 +6,9 @@ Der Nutzer übernimmt die Richtung des [GPT-Gegenreviews zu GD5](GPT_GEGENREVIEW
 
 | Kennung | Beauftragt | Register |
 |---|---|---|
-| R1, R2 | B, B · Hausrecht und PULSE separat, neue Dauergrenze offen | [ENT-522](../../ideenregister/REGISTER.md#ent-522) |
+| R1, R2 | B, B · Hausrecht und PULSE separat | [ENT-522](../../ideenregister/REGISTER.md#ent-522) |
+| R-A | Maximal 24 Stunden, jede neu erreichte Nacht prüfen, keine Zusatzwürfe bei Unterteilung | [ENT-528](../../ideenregister/REGISTER.md#ent-528) |
+| R-B | Gilde öffentlich 06–22 Uhr, sonst belegtes Recht oder Nachtbetrieb, auch für stationäre Arbeit | [ENT-529](../../ideenregister/REGISTER.md#ent-529) |
 | B1, B2 | B, B · freie Spur und Wundheilung | [ENT-523](../../ideenregister/REGISTER.md#ent-523) |
 | D1, D2 | B, B · verdiente Klasse und alternative Technik | [ENT-524](../../ideenregister/REGISTER.md#ent-524) |
 | A1 | B · angekündigter Anlauf im Duell | [ENT-525](../../ideenregister/REGISTER.md#ent-525) |

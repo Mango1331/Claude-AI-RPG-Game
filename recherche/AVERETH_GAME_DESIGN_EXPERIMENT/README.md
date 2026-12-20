@@ -1,6 +1,6 @@
 # Avereth – Game-Design-Experiment
 
-**[GD5 · Integrationsprüfung ab A0 .326](GD5_INTEGRATION.md)** · [Gegenreview der Fachpläne](GPT_GEGENREVIEW_GD5.md) · [Beschlüsse](GD5_ENTSCHEIDUNGEN.md). Eigenständiger Prüfstand, keine Freigabe.
+**[GD5 · Integrationsprüfung ab A0 .326](GD5_INTEGRATION.md)** · [Gegenreview der Integration](GPT_INTEGRATION_GEGENREVIEW.md) · [Korrekturen und Endabnahme](GD5_INTEGRATION.md#korrektur-und-endabnahme) · [Gegenreview der Fachpläne](GPT_GEGENREVIEW_GD5.md) · [Beschlüsse](GD5_ENTSCHEIDUNGEN.md). Eigenständiger Prüfstand, keine Freigabe.
 
 ## Fachplanung nach der GPT-Gegenreview
 

@@ -61,7 +61,7 @@
 ### WELT-03 · Gefahr bei Rast und Warten außerhalb sicherer Unterkunft
 
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (Paket C bleibt Besitzstand; U7-B umgesetzt in .278 (B1)) · **Forschung:** B
-- **Besitzstand:** Paket C .164, Dungeon .167; .278 B1 (U7, ENT-63/129/133): offene Stadtorte über gespeicherte Merkmale (Art, Tags, Quartier, arrive.open, zuletzt Name; Gebäudewort auch am Ende eines Namens) mit Straßenrahmen, keine sichere Unterkunft; Zuschauer nur an plausibel belebten Plätzen
+- **Besitzstand:** Paket C .164, Dungeon .167; .278 B1 (U7, ENT-63/129/133): offene Stadtorte über gespeicherte Merkmale (Art, Tags, Quartier, arrive.open, zuletzt Name; Gebäudewort auch am Ende eines Namens) mit Straßenrahmen, keine sichere Unterkunft; Zuschauer nur an plausibel belebten Plätzen. Auf dem GD5-Prüfstand zählen Nacht und 24-Stunden-Grenze. Eine ungeschützte Rast nach einem eigenen Reisefenster braucht eine neue Entscheidung.
 - **Beobachtung:** Fable F6: offene Ortsnamen ohne explizites open können als Gebäude gelten. Schutz/Sicherheit aus echten Ortsmerkmalen, gemeinsamer Fallback mit Ortsklassifikation. .280 (502b4c76): F6 behoben: das Kopfnomen des Namens entscheidet, gemeinsam mit dem Dach einer Pause draußen.
 - **Bedingung:** Umsetzung gesondert zu beauftragen.
 - **Leitplanke:** Echte Innenräume bleiben geschützt, Siedlungsgrenze beachten; keine pauschale Wortliste, Nebenwirkungen gemeinsamer Ortsklassifikation prüfen.
@@ -70,7 +70,7 @@
 - **Quellenhinweise aus Bericht D:** W7, 6a, U02/U04/U08
 - **Aliase:** `REG:WELT-03`
 - **Historische Kennungen:** `33.W7`, `S141.6a.rast`
-- **Siehe:** [WELT-11](#welt-11), [ENT-63](#ent-63), [WELT-13](#welt-13), [ENT-311](#ent-311), [ENT-309](#ent-309), [ENT-522](#ent-522)
+- **Siehe:** [WELT-11](#welt-11), [ENT-63](#ent-63), [WELT-13](#welt-13), [ENT-311](#ent-311), [ENT-309](#ent-309), [ENT-522](#ent-522), [ENT-528](#ent-528)
 - **Belege:** [Bericht D §3 (WELT-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U7](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u7) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review) · [Abnahme .280 (technische Restkorrekturen, 502b4c76)](../recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix) · [Integrationsprüfung GD5](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md)
 
 <a name="welt-04"></a>
@@ -2184,13 +2184,13 @@
 
 - **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer · **Forschung:** A/B
 - **Besitzstand:** #rest, „Bis zum Abend“, #go, Wege & Ziele; #rest mit Dauer/„until dawn“, „Bis zum Abend“, #go auf alle bekannten Ziele (D4), kombinierter Rückweg D10 .317 · Reisekarten nennen Ankunftszeit und Tagesabschnitt. Die Rast zeigt vorab Ende und Erholung und kennt #rest until noon, evening und night. Eine zu kurze Rast sagt das statt „voll“.
-- **Offener Rest:** Auf dem GD5-Prüfstand #wait, gemeinsame Zugangskontrolle für Pausen und Übung, freie Außenrast. Offen bleiben Abnahme und weitergehende Komfortwege.
+- **Offener Rest:** Auf dem GD5-Prüfstand #wait, gemeinsame Zugangskontrolle für stationäre Tätigkeiten, Gilde öffentlich 06–22 Uhr, freie Außenrast. Offen bleiben Übernahme und weitergehende Komfortwege.
 - **Beobachtung:** Fortschreibung 13.12.2026: P14/P30 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.
 - **Leitplanke:** kein Teleport (ENT-16); kein Teleport; Rast behält PULSE- und Zeitregeln
 - **Quellenhinweise aus Bericht D:** Q3
 - **Aliase:** `INV:H-A23`, `REG:UI-08`
 - **Historische Kennungen:** `33.Q3`, `S141.6.wait`, `S141.6.fasttravel`, `141.TRV.09`, `141.ALT.07`, `R245.rueckweg`, `RSTUI.rasthalt`, `SU15.rest`
-- **Siehe:** [ENT-522](#ent-522)
+- **Siehe:** [ENT-522](#ent-522), [ENT-528](#ent-528), [ENT-529](#ent-529)
 - **Belege:** [Codebeleg C07](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Codebeleg C08](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Kanon §9 F2](../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien) · [Bericht D §3 (UI-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung) · [User29-Verbesserungspatch, Fachplan (P14/P30, geplant, nicht umgesetzt)](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten) · [User29-Verbesserungspatch, Umsetzung und interne Abnahme (P14/P30, Experiment .288, nicht übernommen)](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Mechanik-Verknüpfung · Umsetzungsbericht .317](../recherche/AVERETH_MECHANIK_VERKNUEPFUNG_315/05_CLAUDE_UMSETZUNGSBERICHT.md) · [Integrationsprüfung GD5](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md)
 
 <a name="ui-09"></a>
@@ -7701,3 +7701,21 @@
 - **Inhalt/Grund:** E1 B. Ein vollständiger Weg genügt, einmalige Abrechnung, dauerhafte Wegwirkung und freiwillige Folge. E2 A gilt im Produkt. B nur getrennt prüfen, C als Vergleich rechnen. Implementierungsrichtung für den separaten GD5-Prüfstand ab A0 .326. Detailwerte vorläufig, keine Produktfreigabe.
 - **Siehe:** [QUEST-09](#quest-09), [QUEST-10](#quest-10), [QUEST-13](#quest-13)
 - **Belege:** [Integrationsprüfung GD5](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [Fachplan E](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_E_VERTRAEGE.md) · [GPT-Gegenreview](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GEGENREVIEW_GD5.md)
+
+<a name="ent-528"></a>
+
+### ENT-528 · GD5 R-A · Rastblock auf 24 Stunden begrenzen und jede neue Nacht prüfen
+
+- **Art:** festgelegt · **Entscheider:** Nutzerauftrag GD5-Korrektur und technische Endabnahme vom 20.12.2026 · **Gültigkeit:** gilt · **Seit:** 20.12.2026
+- **Inhalt/Grund:** Ein bewusst gewählter Rastblock umfasst höchstens 24 Stunden. Eine Verlängerung in eine noch ungeprüfte Nacht oder über die Blockgrenze braucht ein reguläres PULSE-Fenster. Keine stündlichen oder durch bloße Unterteilung erzeugten Würfe. Sichere Unterkunft, kostenlose Außenrast und Regeneration bleiben erhalten. Gilt für den GD5-Prüfstand ab A0 .326. Keine Produktfreigabe.
+- **Siehe:** [ENT-522](#ent-522), [WELT-03](#welt-03), [WELT-11](#welt-11), [ENT-451](#ent-451)
+- **Belege:** [GD5-Korrektur](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [Unabhängige Gegenreview](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_INTEGRATION_GEGENREVIEW.md)
+
+<a name="ent-529"></a>
+
+### ENT-529 · GD5 R-B · Öffentliche Gildenzeit 06–22 Uhr
+
+- **Art:** festgelegt · **Entscheider:** Nutzerauftrag GD5-Korrektur und technische Endabnahme vom 20.12.2026 · **Gültigkeit:** gilt · **Seit:** 20.12.2026
+- **Inhalt/Grund:** Warten, Üben und andere stationäre Tätigkeiten brauchen für die gesamte Dauer Zugang. Nachts zählen nachgewiesenes Aufenthaltsrecht oder tatsächlicher Nachtbetrieb. Dienste bleiben nutzbar. Zugang allein gewährt kein Bett. Außenlager bleiben kostenlos. Gilt für den GD5-Prüfstand ab A0 .326. Keine Produktfreigabe.
+- **Siehe:** [ENT-522](#ent-522), [UI-08](#ui-08), [HANDEL-07](#handel-07)
+- **Belege:** [GD5-Korrektur](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [Unabhängige Gegenreview](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_INTEGRATION_GEGENREVIEW.md)

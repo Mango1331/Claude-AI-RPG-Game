@@ -1,6 +1,6 @@
 # Fachplan E · Ein Versprechen, mehrere Wege
 
-> **Prüfstand 20.12.2026 · [ENT-527](../../ideenregister/REGISTER.md#ent-527)** · E1 B, E2 A. Feldfamilie open mit zwei vollen Wegen auf gemessenen Strecken. Die Eskorte verleiht einmal Gastrecht bei freiem Beleg. Eine spätere Bergung ist freiwillig. Preise bleiben gleich. E2 B ist isoliert ausgewertet. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
+> **Prüfstand 20.12.2026 · [ENT-527](../../ideenregister/REGISTER.md#ent-527)** · E1 B, E2 A. Feldfamilie open mit zwei vollen Wegen auf gemessenen Strecken. Die Eskorte verleiht einmal Gastrecht bei freiem Beleg. Eine spätere Bergung ist freiwillig. [Nach der Korrektur](GD5_INTEGRATION.md#korrektur-und-endabnahme) kann ein ausgelaufener Aushang bei intaktem Bedarf wieder in die reguläre Brettwahl kommen. Preise bleiben gleich. E2 B ist isoliert ausgewertet. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
 
 **Spielziel.** Wer dem Späher den Umweg zeigt, hat sein Versprechen erfüllt. Wer die Felsen räumt, kann später mit dem Wagen über den Pass. Der Spieler sieht vor Annahme, wem welche Lösung hilft, was gemeinsam bezahlt wird und was offen bleibt. Er darf nach der ersten Lieferung einfach weiterziehen.
 

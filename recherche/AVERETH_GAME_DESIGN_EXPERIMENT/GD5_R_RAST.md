@@ -1,6 +1,6 @@
 # Fachplan R · Wo komme ich bis zum Morgen unter?
 
-> **Prüfstand 20.12.2026 · [ENT-522](../../ideenregister/REGISTER.md#ent-522)** · R1 B und R2 B. Bankruhe im Pilot 06–22 Uhr für 120 Minuten je Halle und Tag. Ein Zeitfenster je geplanter Pausenkette. Unbegrenzt anschließende spontane Pausen bleiben ein offener Freigabepunkt. Die Regeneration folgt ENT-451. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
+> **Prüfstand 20.12.2026 · [ENT-522](../../ideenregister/REGISTER.md#ent-522)** · R1 B und R2 B. Bankruhe im Pilot 06–22 Uhr für 120 Minuten je Halle und Tag. Ein Zeitfenster je geplanter Pausenkette. [ENT-528 und ENT-529](GD5_INTEGRATION.md#korrektur-und-endabnahme) begrenzen den Block auf 24 Stunden und prüfen eine neue Nacht regulär. Die öffentliche Hallenzeit gilt auch für Warten, Übung und Arbeit. Nachts zählen ein gültiges Recht oder echter Nachtbetrieb. Die Regeneration folgt ENT-451. [Integration und Nachweise](GD5_INTEGRATION.md). Die folgenden Alternativen dokumentieren den ursprünglichen Plan. Neue Detailwerte sind vorläufig.
 
 **Empfehlung zur Wahl.** Den gewünschten Endzeitpunkt zur wichtigsten Angabe machen. In der Halle kurz ausruhen, am selben Ort ausdrücklich ein Bett nehmen, falls es eines gibt, oder einen bekannten Weg mit der verbleibenden Ruhezeit wählen. Draußen bleibt die ganze Nacht mit dem bestehenden Risiko möglich. Kein Pflichtfeuer, keine Müdigkeitsleiste, keine neue Uhr im Dungeon.
 

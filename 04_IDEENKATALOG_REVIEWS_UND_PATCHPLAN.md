@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-20:** 213 Einträge (48 umgesetzt, 78 teilweise, 85 nicht umgesetzt, 2 ungeklärt) · 527 Entscheidungen.
+**Stand 2026-12-20:** 213 Einträge (48 umgesetzt, 78 teilweise, 85 nicht umgesetzt, 2 ungeklärt) · 529 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -181,7 +181,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
 |---|---|---|---|---|
 | [UI-03](ideenregister/REGISTER.md#ui-03) | Ereignis- und Systemkarten (Zugkarte, Quest bereit, Clear, Level-up, Tod) | teilweise | beschlossen · Nutzer | Besondere Hinweise zu Swipe und Regenerate nach Spielende bleiben offen. |
-| [UI-08](ideenregister/REGISTER.md#ui-08) | Rast, Warten und Reise als Systemweg | teilweise | beschlossen · Nutzer | Auf dem GD5-Prüfstand #wait, gemeinsame Zugangskontrolle für Pausen und Übung, freie Außenrast. Offen bleiben Abnahme und weitergehende Komfortwege. |
+| [UI-08](ideenregister/REGISTER.md#ui-08) | Rast, Warten und Reise als Systemweg | teilweise | beschlossen · Nutzer | Auf dem GD5-Prüfstand #wait, gemeinsame Zugangskontrolle für stationäre Tätigkeiten, Gilde öffentlich 06–22 Uhr, freie Außenrast. Offen bleiben Übernahme und weitergehende Komfortwege. |
 | [UI-09](ideenregister/REGISTER.md#ui-09) | Vorschlagskarte „So übernehmen / Bearbeiten / Verwerfen“ statt Repairrunden; nachträgliches Ortswahlfeld | nicht umgesetzt | vorgeschlagen · Reviewer (Analyse .200) | Auswahlkarte nur bei echtem Konflikt; seit .200 nicht weiterverfolgt, Reparaturlast durch Claim+State .252 gesenkt; nur bei wieder belegter Reparaturlast |
 | [UI-18](ideenregister/REGISTER.md#ui-18) | E11 grafische Charaktererstellung | nicht umgesetzt | beschlossen · Nutzer (15.12.2026) | Die Auswahl wurde im Experiment persönlich gesichtet. Freigabe der Abschlussfassung und Übernahme in die reguläre .290 bleiben offen.; Die vorgefertigte Figur sofort übernehmen können. Nur die üblichen Erstellungsnachrichten senden. |
 | [UI-21](ideenregister/REGISTER.md#ui-21) | Welt-Swipe-Semantik: „letzte Antwort ersetzen“ vs. „anders erzählen“, sichtbarer Rücksprung | nicht umgesetzt | zur Entscheidung · Nutzer | – |
@@ -798,6 +798,8 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-525](ideenregister/REGISTER.md#ent-525) | GD5 A1 · Gerader Anlauf im Duell | festgelegt | Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026 | gilt |
 | [ENT-526](ideenregister/REGISTER.md#ent-526) | GD5 C1 und C2 · Anfertigungen mit gesichertem Anspruch | festgelegt | Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026 | gilt |
 | [ENT-527](ideenregister/REGISTER.md#ent-527) | GD5 E1 und E2 · Alternative Vollziele und getrennte Tarifprobe | festgelegt | Nutzerauftrag zur etappenweisen Integration von GD5 vom 20.12.2026 | gilt |
+| [ENT-528](ideenregister/REGISTER.md#ent-528) | GD5 R-A · Rastblock auf 24 Stunden begrenzen und jede neue Nacht prüfen | festgelegt | Nutzerauftrag GD5-Korrektur und technische Endabnahme vom 20.12.2026 | gilt |
+| [ENT-529](ideenregister/REGISTER.md#ent-529) | GD5 R-B · Öffentliche Gildenzeit 06–22 Uhr | festgelegt | Nutzerauftrag GD5-Korrektur und technische Endabnahme vom 20.12.2026 | gilt |
 
 ## Historische Quellen
 

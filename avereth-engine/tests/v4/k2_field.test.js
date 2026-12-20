@@ -53,3 +53,62 @@ test('Moving over the gap, an immediate return, and arrival from the other bank'
     assert.equal(fieldEdge(fresh),0.5);
     assert.ok(projectFieldImpact(fresh,'foe0','pc',{}));
 });
+
+import {establishAnchorEvents} from '../../src/v4/anchors.js';
+import {placeWagon} from '../../src/v4/field_cargo.js';
+import {cargoStatus, fieldProblems} from '../../src/v4/battlefield.js';
+import {orderedPhase} from '../../src/combat.js';
+
+function wagon({concealed=false}={}) {
+    const ctx=fight('vale-09c'), s=ctx.state, emit=e=>applyEvent(s,e);
+    const id='anchor.w.vale.thorn';
+    Object.assign(s.entities.foe0,{threat:false,special:id});
+    if (concealed) s.scene.concealed=['foe0'];
+    establishAnchorEvents(s,{id,kind:'being',place:'bank',owner:{kind:'world'},origin:'content',spec:{name:'Thornjaw'}})
+        .events.forEach(emit);
+    emit({t:'anchor.bound',d:{id,ref:'foe0',at:'bank',how:'search'}});
+    placeWagon(s,id,'foe0',emit);
+    ctx.enc=encounter(ctx);
+    return ctx;
+}
+test('A guarded wagon needs the actual visible trail. Neither map lookup nor a repeated visit creates stock',()=>{
+    assert.equal(fight('vale-09c').enc.field,undefined);
+    assert.equal(wagon({concealed:true}).enc.field,undefined);
+    const ctx=wagon(), {state:s,enc}=ctx;
+    assert.equal(enc.field.stock,3);
+    const shot={kind:'attack',target:'foe0',skill:spell};
+    const before=JSON.stringify(s), n=ctx.dice.n;
+    assert.ok(orderedPhase(ctx,[shot],{preview:true}).records);
+    assert.equal(JSON.stringify(s),before);
+    assert.equal(ctx.dice.n,n);
+    assert.equal(enc.field.stock,3);
+    const [hit]=orderedPhase(ctx,[shot]).records[0].strikes;
+    assert.equal(hit.fieldImpact.after,2);
+    assert.equal(cargoStatus(s).stock,3);
+    const e={t:'encounter.started',d:{encounter:enc}};
+    applyEvent(s,e);
+    applyEvent(s,{...e,t:'encounter.updated'});
+    assert.equal(cargoStatus(s).stock,2);
+    placeWagon(s,'anchor.w.vale.thorn','foe0',()=>assert.fail('duplicate shipment'));
+    assert.equal(encounter(ctx).field.stock,2);
+    assert.deepEqual(fieldProblems(s),[]);
+    assert.throws(()=>applyEvent(s,{t:'encounter.updated',d:{encounter:{...enc,field:{...enc.field,stock:3}}}}));
+});
+test('Last dose absorbs the crossing even with a barrier. Bypassing and full cover never spend it',()=>{
+    const ctx=wagon(),{enc,state:s}=ctx;
+    enc.field.stock=1;
+    const target=enc.combatants.foe0;
+    target.current.cover='full';
+    assert.ok(attackAction(ctx,'pc','foe0',spell).illegal);
+    assert.equal(enc.field.stock,1);
+    target.current.cover='none';
+    target.current.effects.push({kind:'barrier',hp:1000});
+    const hit=attackAction(ctx,'pc','foe0',spell).strikes[0];
+    assert.equal(hit.hp_after,hit.hp_before);
+    assert.equal(hit.fieldImpact.spent,1);
+    assert.equal(enc.field.stock,0);
+    assert.equal(attackAction(ctx,'foe0','pc',null).strikes[0].fieldImpact,undefined);
+    applyEvent(s,{t:'encounter.started',d:{encounter:enc}});
+    assert.equal(cargoStatus(s).phase,'empty');
+    assert.equal(encounter(ctx).field.stock,0);
+});

@@ -1,4 +1,4 @@
-import {rememberField} from './v4/battlefield.js';
+import {rememberField,foldField} from './v4/battlefield.js';
 import { limitResources } from './gear.js';
 import { syncSpectator } from './party_line.js';
 import { sharedFight } from './combat_roles.js';
@@ -326,6 +326,8 @@ export function applyEvent(state, e) {
             if(d.why==='travel')bookRoadWindows(state,d.minutes,d.travelSeq);
             if(d.why==='travel' && d.passage)state.scene.passage=clone(d.passage);
             state.clock.minute += d.minutes;
+            if (state.scene.fieldAccess && (d.why==='travel' || state.clock.minute-state.scene.fieldAccess.minute>=30))
+                delete state.scene.fieldAccess;
             // GD5 B2: only while away, medical progress is independent of how elapsed time was split.
             if (state.anchors) for (const a of Object.values(state.anchors)) {
                 if (a.spec?.kind !== 'population_special') continue;
@@ -534,12 +536,14 @@ export function applyEvent(state, e) {
             if (negotiationRevision(state)!==d.revision) throw Error('Surrender offer or custody changed since this decision.');
             break;
         case 'encounter.started':
+            foldField(state,d.encounter);
             state.encounter = clone(d.encounter);
             state.mode = 'combat';
             if (state.pulse) state.pulse.pause = null; // PULSE: a fight ends the pause block
             state.pending_intents = {}; // folded into the encounter's intents by the engine
             break;
         case 'encounter.updated': // full replacement after a resolution step (records carry the rolls)
+            foldField(state,d.encounter);
             state.encounter = clone(d.encounter);
             break;
         case 'encounter.ended':

@@ -1,3 +1,4 @@
+import {placeWagon} from './field_cargo.js';
 // Arch-Paket 3 (§13.4.5, §13.9; K0 quarry, simplified): a world hunt's search is rolled before the reply, and so is its
 // result: one animal of the sought population with an id and values in the area (habitat = that area), a fresh trail of
 // it, or nothing. The narrator tells where and how; the extractor is not needed for it. A contract alone finds nothing:
@@ -166,7 +167,10 @@ export function findIndividual(s, content, q, dice, emit) {
             source: { kind: 'engine', why: 'hunt' } } } });
         emit({ t: 'scene.entered', d: { id, band: 'MEDIUM' } });
         materialise(s, content, dice, emit, id);
-        if (t) emit({t:'anchor.bound',d:{id:t.id,key:'self',ref:id,at:q.area,turn:s.turn,how:'search'}});
+        if (t) {
+            emit({t:'anchor.bound',d:{id:t.id,key:'self',ref:id,at:q.area,turn:s.turn,how:'search'}});
+            placeWagon(s,t.id,id,emit);
+        }
     }
     return { kind: 'contact', ref: ids[0], ids };
 }

@@ -1,3 +1,4 @@
+import {fieldProblems} from './v4/battlefield.js';
 import { lineBand } from './party_line.js';
 import { validEncounterLevels, validPopulationLevels, questStep } from './v4/domain.js';
 import { isArea, populationsOf } from './v4/population.js';
@@ -343,7 +344,7 @@ export const STATE_REGIONS = {
     // by its binding; finds of the known stages, never by a report. (A contract's status steps are no state to check
     // here: the reducer takes only those of QUEST_STEPS, src/v4/domain.js questStep, and the Prüfer refuses the others)
     anchors(state, content, p) {
-        p.push(...anchorProblems(state));
+        p.push(...anchorProblems(state),...fieldProblems(state));
     },
     // .281 Etappe 12 Teil B (D1a; Fachplan D §3.6): a contract v2's terms (src/v4/contract_terms.js termsProblems): its
     // objectives of the closed list on anchors of the stock of the right kind, its tiers of its own objectives, its amounts

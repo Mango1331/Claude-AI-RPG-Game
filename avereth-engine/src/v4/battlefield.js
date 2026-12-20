@@ -1,6 +1,10 @@
 // A feature occupies a gap on the existing line, never a new combatant or a movement barrier.
 // edge2 and origin are world coordinates (doubled for the gap only). All clients use fieldEdge.
-const sites = {
+export const wagonRef='anchor.w.vale.bell_wagon';
+export const fieldSites = {
+    'vale-09c': {kind:'wagon',anchorRef:wagonRef,edge2:1,reverse:['vale-10b','town.crownheart'],
+        capacity:3,guard:'anchor.w.vale.thorn',destination:'loc.alderwatch.guild_hall',interactions:['secure'],
+        name:'Sealed Bell Vale medicine case',desc:'Recover the surviving doses for the clerk at the Alderwatch Guild hall.'},
     'vale-09b': {kind:'stone',anchorRef:'anchor.w.vale.pippin_stone',edge2:1,reverse:['vale-08a','town.pippin']},
 };
 
@@ -10,14 +14,17 @@ export function fieldEdge(enc) {
 }
 
 export function startField(s,enc) {
-    const at=s.scene.at, site=sites[s.places?.[at]?.atlas];
+    const at=s.scene.at, site=fieldSites[s.places?.[at]?.atlas];
     if (!site || !enc.line || s.scene.passage || s.scene.place?.startsWith('On the way to ')) return;
+    const cargo=site.kind==='wagon' ? cargoStatus(s,site.anchorRef) : null;
+    if (site.kind==='wagon' && (!cargo || cargo.at!==at)) return;
     const previous=s.places[s.scene.history?.at(-1)]?.atlas;
     const last=s.scene.fieldAccess;
     const near=last?.at===at && last.anchorRef===site.anchorRef && s.clock.minute-last.minute<30;
     const orientation=near ? last.orientation : site.reverse.includes(previous) ? -1 : 1;
     const origin=near ? last.origin : orientation===1 ? 0 : 1;
-    enc.field={anchorRef:site.anchorRef,kind:site.kind,edge2:site.edge2,origin,orientation,interactions:[]};
+    enc.field={anchorRef:site.anchorRef,kind:site.kind,edge2:site.edge2,origin,orientation,interactions:[...(site.interactions || [])],
+        ...(cargo ? {stock:cargo.phase==='site'?cargo.stock:0,capacity:cargo.capacity,cargoRef:cargo.cargoRef} : {})};
     // Keep an immediately continuing fight on its actual side. New bands, departures and
     // newly arrived actors keep their ordinary placement. No history of distant locations.
     if (near) for (const [id,x] of Object.entries(last.positions)) {
@@ -30,6 +37,12 @@ export function startField(s,enc) {
 export function rememberField(s) {
     const enc=s.encounter,f=enc?.field;
     if (!f) return;
+    if (f.cargoRef) {
+        const cargo=s.objects[f.cargoRef].fieldCargo;
+        const guard=enc.combatants[cargo.guard]?.current;
+        if (guard && !enc.combatants.pc.current.defeated && !enc.combatants.pc.current.escaped &&
+            (guard.defeated || guard.surrendered || guard.escaped || guard.peace)) cargo.secured=true;
+    }
     const worldX=id=>f.origin+f.orientation*enc.line.x[id];
     const positions={};
     for (const [id,c] of Object.entries(enc.combatants))
@@ -57,4 +70,51 @@ export function spendField(enc,qty) {
     const spent=Math.min(qty,f.stock);
     f.stock-=spent;
     return spent;
+}
+
+// One sealed object with a changing number of doses. Its inventory quantity is always one.
+// Carrying or delivering it can never reactivate cover at its former position.
+export function cargoStatus(s,ref=wagonRef) {
+    const a=s.anchors?.[ref], id=a?.bound?.self?.ref;
+    if (!id) return null;
+    const o=s.objects[id], lot=o?.fieldCargo, site=fieldSites[s.places[a.place]?.atlas];
+    if (!lot || site?.kind!=='wagon' || site.anchorRef!==ref || a.reserved!==id || o.source?.anchor!==ref ||
+        o.qty!==1 || !Number.isSafeInteger(lot.doses) || lot.doses<0 || lot.doses>site.capacity ||
+        s.anchors?.[site.guard]?.bound?.self?.ref!==lot.guard)
+        throw Error('Inconsistent field cargo '+ref);
+    const receipt=lot.receipt;
+    const phase=o.holder.loc===a.place && lot.doses ? 'site' :
+        o.holder.consumed==='broken' && !lot.doses ? 'empty' :
+        lot.doses && !receipt && o.holder.entity==='pc' ? 'carried' :
+        lot.doses && receipt && receipt.recipientRef===o.holder.entity && receipt.receivedAt===site.destination ? 'received' : null;
+    if (!phase || (!!receipt)!==(phase==='received')) throw Error('Inconsistent field cargo holder '+id);
+    return {anchorRef:ref,at:a.place,cargoRef:id,capacity:site.capacity,stock:lot.doses,phase,
+        guard:lot.guard,secured:!!lot.secured,destination:site.destination,...receipt};
+}
+
+// The encounter snapshot is a transaction. orderedPhase and preview never write the world.
+// A repeated snapshot sets the same remaining number. Only a refold can restore earlier stock.
+export function foldField(s,enc) {
+    const f=enc.field;
+    if (!f?.cargoRef) return;
+    const cargo=cargoStatus(s,f.anchorRef);
+    if (!cargo || cargo.cargoRef!==f.cargoRef || cargo.at!==s.scene.at || cargo.capacity!==f.capacity ||
+        !Number.isSafeInteger(f.stock) || f.stock<0 || f.stock>(cargo.phase==='site'?cargo.stock:0))
+        throw Error('Inconsistent wagon projection '+f.anchorRef);
+    if (cargo.phase!=='site') return;
+    const o=s.objects[cargo.cargoRef];
+    o.fieldCargo.doses=f.stock;
+    if (!f.stock) o.holder={consumed:'broken'};
+}
+
+export function fieldProblems(s) {
+    const errors=[];
+    for (const site of Object.values(fieldSites)) if (site.kind==='wagon') {
+        try {
+            const cargo=cargoStatus(s,site.anchorRef), f=s.encounter?.field;
+            if (f?.anchorRef===site.anchorRef && (!cargo || f.cargoRef!==cargo.cargoRef || f.capacity!==cargo.capacity ||
+                f.stock!==(cargo.phase==='site'?cargo.stock:0))) errors.push('Inconsistent wagon stock '+site.anchorRef);
+        } catch (e) { errors.push(e.message); }
+    }
+    return errors;
 }

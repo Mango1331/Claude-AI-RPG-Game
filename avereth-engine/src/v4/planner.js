@@ -292,6 +292,7 @@ export const LEARNING_RULES = [
     '- Activating a Skill Stone he holds (OBJECTS: Skill Stone · … holds …) now is use with its id; wanting to, asking about it or examining it is no command.',
     '- Training a lasting quality of himself NOW, not a technique (conditioning his body, sharpening his mind or senses, hardening his will, building strength or agility), is activity train or study with learn: the core stat it builds (STR strength, VIT toughness, AGI agility, INT mind, PER senses, WIL will), or the LEARNING id he goes on with.',
     '- CLASS CHOICE lists alternative evolved Classes offered by the engine. "I choose <offered name> as my class" is development.accept with that OPTION id (e.g. class.e.offense), never the group id dec.class.e or an invented dec.class.e.offense. Never choose for him. development.decline on its group or option postpones the same choice; it does not discard or reroll it. Questions and wishes book nothing.',
+    '- For paired Skill styles use the chosen style ID only when he explicitly names it. A decline closes BOTH styles. Passing over just one style or an ambiguous acceptance makes no choice.',
     '- A POSSIBLE PASSIVE or a POSSIBLE SKILL in the CATALOG is a development offered to him, not his yet: development.accept when he clearly takes it now (replace: for a Passive, the PASSIVES id he gives up for it, only when all his slots are held and he names one; else null), development.decline when he clearly lets it pass (passive.accept and passive.decline are older names of the same for a Passive). Thinking it over, asking about it or wanting it later is no command.',
     'Examples (another town): CATALOG: PRESENT: npc.tutor (Brannoc, sword tutor) · KNOWN SKILLS warrior.cleave (Cleave: attack · single target) · LEARNING learn.1 (guard (Defense) from Brannoc, 40/100 LP)',
     '- "*i spend the next two hours with Brannoc drilling the stance he shows me*" → {"commands":[{"seq":1,"type":"activity","kind":"train","what":"the stance Brannoc shows him","minutes":120,"until":null,"learn":"learn.1","teacher":"npc.tutor","tags":null,"aspects":null,"quote":"i spend the next two hours with Brannoc drilling the stance he shows me"}]}',
@@ -706,6 +707,17 @@ export function parsePlan(answer, vocab, ctx, message) {
             if (named.length === 1 && chosen.length === 1) c.offer = chosen[0].id;
             else if (named.length > 1) errors.push(`${at}: choose exactly one offered class name`);
             else if (options.length && /\bas my class\b/.test(words(c.quote)) && /^(?:dec\.)?class\./.test(c.offer || '')) errors.push(`${at}: that class name is not an offered option`);
+        }
+        if (['development.accept','passive.accept'].includes(type)) {
+            const styles = (ctx.catalog.skill_offers || []).filter(x=>x.claim);
+            const selected = styles.find(x=>x.id===c.offer);
+            if (selected) {
+                const quote = ' '+normText(c.quote || '').replace(/[!?.,]+$/,'')+' ';
+                const named = styles.filter(x=>x.claim===selected.claim &&
+                    [x.name,x.id].some(name=>quote.includes(' '+normText(name)+' ')));
+                if (named.length === 1 && inMessage(message,c.quote)) c.offer=named[0].id;
+                else errors.push(at+': name exactly one offered Skill style');
+            }
         }
         // Nutzertest D1 (ENT-428): a question how to register is no repair any more – guild.register only names the fee and
         // books nothing without his payment (commands.js); a destination is still never manufactured for him

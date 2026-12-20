@@ -67,14 +67,16 @@ export function growthAnswer(state, name, arg) {
     }
     const m = /^(accept|decline)(?:\s+(.+))?$/i.exec(String(arg || '').trim());
     if (!m) return null;
-    const offers = m[1].toLowerCase()==='accept' ? skillChoices(state) : skillOffers(state), ref = (m[2] || '').trim();
+    const ref = (m[2] || '').trim();
+    const decline = m[1].toLowerCase() === 'decline';
+    const offers = decline && !ref ? skillOffers(state) : skillChoices(state);
     if (!offers.length) return { refuse: 'No Skill is offered to him now. Nothing changes.' };
     const nameOf = (d) => d.skill?.name || d.what || d.id;
     const named = offers.filter((d) => normText(nameOf(d)) === normText(ref));
     const offer = !ref ? (offers.length === 1 ? offers[0] : null) : /^\d{1,2}$/.test(ref) ? offers[Number(ref) - 1] || null
         : offers.find((d) => d.id === ref) || (named.length === 1 ? named[0] : null);
     if (!offer) return { refuse: `${ref ? `No offered Skill "${ref.slice(0, 40)}".` : 'Which Skill?'} Name one: ${offers.map((d, i) => `${i + 1}. ${nameOf(d)} (${d.id})`).join('; ')}. Nothing changes.` };
-    return { command: { type: m[1].toLowerCase() === 'accept' ? 'development.accept' : 'development.decline', offer: offer.id } };
+    return { command: { type: m[1].toLowerCase() === 'accept' ? 'development.accept' : 'development.decline', offer: decline ? offer.parent || offer.id : offer.id } };
 }
 const objectQty = (arg) => { const m = /^(\S+)(?:\s+(\d{1,4}))?$/.exec(arg); return m ? { ref: m[1], qty: m[2] ? Number(m[2]) : null } : null; };
 const ofQty = (qty) => (qty ? { qty } : {});

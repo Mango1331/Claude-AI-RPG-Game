@@ -249,6 +249,14 @@ export function sheetHtml(m, g = null, ui = {}) {
                 // GV-03 (.317): new options only from really new evidence, on his word (the old ones close)
                 + (o.renew ? (c?.kind === 'class-renew' ? ask('class-renew', o.id, `Close these options and get new ones (${o.renew.join(', ')}) at your next safe turn?`, 'Yes, renew') : ' ' + button('New options…', { kind: 'small', data: { 'av-class-renew': o.id }, disabled: g.calm ? false : 'Unavailable in combat' }))
                     : o.renewWhy ? `<p class="av-dim">${esc('New options: ' + o.renewWhy + '.')}</p>` : '') });
+        if (o.kind === 'skill' && o.options) return card({
+            title: 'Choose one evolution', badges: [badge('Skill', 'gold')],
+            actions: o.options.map(x=>`<div class="av-option-row"><b>${esc(x.name)}</b> <small class="av-dim">${esc(x.text)} · ${esc(x.reason)}</small> `+
+                (c?.kind === 'accept' && c.id === x.id ? ask('accept',x.id,x.name+' permanently? The other style closes.','Yes, select')
+                    : button('Choose…',{kind:'small',data:{'av-accept':x.id},disabled:!g.calm && 'Unavailable in combat'}))+'</div>').join('') +
+                (c?.kind === 'decline' && c.id === o.id ? ask('decline',o.id,'Decline both styles permanently? Your Skill stays unchanged.','Yes, decline both')
+                    : button('Decline both…',{kind:'small',data:{'av-decline':o.id},disabled:!g.calm && 'Unavailable in combat'}))
+        });
         const accept = c?.kind === 'accept' && c.id === o.id
             ? ask('accept', o.id, `${o.name} as a permanent choice?${o.replace ? ' Permanently replaces this passive' : ''}`, 'Yes, accept', o.replace ? ` <select data-av-replace="${esc(o.id)}">${o.replace.map((p) => `<option value="${esc(p.id)}"${p.id === ui.replace ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>` : '')
             : button('Accept…', { kind: 'small', data: { 'av-accept': o.id }, disabled: o.blocked || (g.calm ? false : 'Unavailable in combat') });

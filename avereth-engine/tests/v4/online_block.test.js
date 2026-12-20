@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { registered, listed, content, act, answer, foes, CREATURE, HALL, stepLines, ACT, ANSWER } from './chain_lib.js';
-import { GO } from './patch8_lib.js';
+import { GO, walk } from './patch8_lib.js';
 import { deriveCharacter } from '../../src/derived.js';
 import { settlementOf } from '../../src/v4/domain.js';
 import { entityLabel, anyLabel, playerLabel } from '../../src/knowledge.js';
@@ -155,9 +155,11 @@ test('E6 review: read again on a later day in the hall, the listing carries the 
     const OFFERS = /OFFICIAL GUILD OFFERS \(engine listing[^\n]*\n((?:- [^\n]*\n|These [^\n]*\n?)*)/;
     const { g } = await registered();
     const notices = listed(g);
-    const night = await act(g, 'I wait in the hall until morning.', ACT('wait', { until: 'morning', quote: 'I wait in the hall until morning' }));
+    await walk(g,'loc.alderwatch');
+    const night = await act(g, 'I wait outside until morning.', ACT('wait', { until: 'morning', quote: 'I wait outside until morning' }));
     const minutes = Number(/(\d+) minutes pass/.exec(stepLines(night).join('\n'))?.[1]);
-    await answer(g, 'Alaric waits through the night on a bench.', ANSWER(1, { minutes, done: true }));
+    await answer(g, 'Alaric waits outside through the night.', ANSWER(1, { minutes, done: true }));
+    await walk(g,HALL);
     assert.equal(g.state().scene.at, HALL);
     const still = notices.filter((q) => g.state().quests[q.id].status === 'listed');
     assert.ok(still.length > 1, 'the notices of yesterday still hang');

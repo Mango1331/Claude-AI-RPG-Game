@@ -232,6 +232,7 @@ export function applyEvent(state, e) {
             break;
         case 'scene.moved': {
             const from = state.scene.at;
+            if (d.at && d.at !== from && state.pulse?.pause) state.pulse.pause = null;
             if (d.reset_present || (d.at && d.at !== from)) {
                 delete state.scene.focus;
                 delete state.scene.passage;

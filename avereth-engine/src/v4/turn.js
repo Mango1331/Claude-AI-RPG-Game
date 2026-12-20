@@ -37,6 +37,8 @@ function serializableAuth(auth) {
         go: auth.go, gos: auth.gos, roam: auth.roam, take: auth.take, takeNames: auth.takeNames || {},
         // .281 Etappe 5 (B15, ENT-358): the units a TAKE step of more than one takes (commands.js take), only when there are
         ...(auth.takeQty ? { takeQty: auth.takeQty } : {}), gather: auth.gather,
+        ...(auth.stayDenied ? { stayDenied:auth.stayDenied } : {}),
+        ...(auth.stayUntil ? { stayUntil:auth.stayUntil } : {}),
         rest: auth.rest, timeCap: auth.timeCap, ...(auth.journey ? { journey: auth.journey } : {}), ...(auth.road ? { road: auth.road } : {}), ...(auth.pulse ? { pulse: auth.pulse } : {}),
         // .281 Etappe 10 (Fachplan B §2.2, 2F): the turn's one hint {src, type, key, id}; the fold's lock reads it (state.js)
         ...(auth.hint ? { hint: auth.hint } : {}),

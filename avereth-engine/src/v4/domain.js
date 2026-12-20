@@ -152,7 +152,7 @@ function rememberPulse(st,d){
         st.counts[region] = d.open ? 0 : st.counts[region] + 1;
     }
     if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind, ...(d.encounter ? {family:d.encounter.family} : {}), ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}) }].slice(-4);
-    st.pause = d.exposure === 'pause' && !d.interrupt ? { at: d.at, turn: d.turn } : null;
+    st.pause = d.exposure === 'pause' && !d.interrupt ? { at: d.at, turn: d.turn, ...d.window } : null;
 }
 
 // The player record contains a forecast. A shorter reported journey may
@@ -193,7 +193,7 @@ export function applyDomainEvent(state, e) {
                         }
                     }else if(d.road.booked)bookRoadWindows(state,d.road.booked);
                 }else rememberPulse(st,d);
-            } else st.pause = { at: d.at, turn: d.turn };
+            } else st.pause = { at: d.at, turn: d.turn, ...d.window };
             break;
         }
         // the reply's diagnosis (src/v4/world.js). .281 Etappe 10 (Fachplan B §2.2): its motif (and what it was: motif_ref)

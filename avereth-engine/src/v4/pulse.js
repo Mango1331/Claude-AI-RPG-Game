@@ -33,7 +33,7 @@ import {travelPlan} from './routes.js';
 import {roadEvidence,roadWindows} from './road_exposure.js';
 import { hash32, normText, formatClock } from '../util.js';
 import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION, lodgedAt, seeksStronger } from './domain.js';
-import { dayPart, townExposure, headNoun, settlementSize } from './settlement.js';
+import { shopFront, dayPart, townExposure, headNoun, settlementSize } from './settlement.js';
 import { trueDungeonOf } from './dungeon.js';
 import { livingOf, floorAt, wanderSlot, companiesHere, encounterRoster, slotSay } from './living.js';
 import { sceneHandle } from './scene_handles.js';
@@ -128,6 +128,7 @@ export function sceneFrame(s, content, at = s.scene.at) {
 export function pauseSafety(s, content, at = s.scene.at, command = null) {
     const frame = sceneFrame(s, content, at);
     if (frame === 'dungeon') return 'dungeon';
+    if (shopFront(s,at)) return 'street';
     if (frame === 'inside') return townExposure(s, content, at) === 'inside' ? 'safe' : 'street';
     if (frame === 'street') return 'street';
     if (roofed(s, content, at)) return 'safe';
@@ -237,6 +238,7 @@ export function pulsePause(ctx, c, minutes, s) {
 export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice = null, parts = []) {
     const P = ctx.pulse;
     if (!P || !pausing(s, c) || !(minutes > 0)) return null;
+    if (!P.pauses.length) P.covered = new Set(parts.map(p=>p.seq));
     pulsePause(ctx, c, minutes, s);
     // a leg authorized earlier in the message is the first exposure (pulseFinish decides it); a second pause keeps the
     // first one's decision
@@ -538,12 +540,12 @@ function frameOf(s, content, exposure) {
     let frame, minute;
     if (exposure.type === 'travel') { frame = 'travel'; minute = exposure.leg.minute; }
     else if (exposure.type === 'pause') {
-        frame = sceneFrame(s, content);
-        // the day part covering most of the pause (no order of steps, no clock-dependent draw)
+        frame = shopFront(s,s.scene.at) ? 'street' : sceneFrame(s, content);
+        // An exposed plan touching night uses that phase once. Otherwise use the predominant phase.
         const count = { day: 0, evening: 0, night: 0 };
         for (let m = 0; m < exposure.pause.minutes; m += 15) count[phaseAt(exposure.pause.start + m)]++;
         minute = null;
-        exposure.phase = PHASES.reduce((a, b) => (count[b] > count[a] ? b : a), phaseAt(exposure.pause.start));
+        exposure.phase = exposure.window?.night != null && exposure.safety !== 'safe' ? 'night' : PHASES.reduce((a, b) => (count[b] > count[a] ? b : a), phaseAt(exposure.pause.start));
     } else { frame = sceneFrame(s, content); minute = s.clock.minute; }
     const phase = exposure.phase || phaseAt(minute);
     let base = R.base[frame][phase];
@@ -814,6 +816,20 @@ function lineFor(s, content, d, exposure, held, later) {
 const hardStop = (s, ctx) => ctx.resolutions.some((r) => HARD_STOP.has(r.type) && r.status === 'pending')
     || (s.decisions || []).some((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && x.turn === s.turn);
 
+// A night is identified by its 22:00 start, including the stretch past midnight.
+function pauseWindow(s, exposure) {
+    const {start, minutes} = exposure.pause;
+    const end = start + minutes;
+    const dusk = Math.floor((end-1-1320)/1440)*1440+1320;
+    const night = start < dusk + 480 ? dusk : null;
+    const prev = s.pulse?.pause;
+    const continued = !!prev && prev.at === s.scene.at && prev.turn === s.turn-1 &&
+        prev.end === start && end <= prev.start+1440 && prev.safety === exposure.safety &&
+        (night === null || prev.night === night);
+    return {start:continued ? prev.start : start, end, night:continued ? prev.night : night,
+        safety:exposure.safety, continued};
+}
+
 /** The dynamic exclusions after the handlers (the resolutions of this message). */
 function dynamicReason(s, ctx, ordered, exposure, early = false) {
     const P = ctx.pulse;
@@ -830,8 +846,7 @@ function dynamicReason(s, ctx, ordered, exposure, early = false) {
     // a pause claimed in its handler is booked: the message is not invalid (its own resolution follows)
     if (!early && ordered.length && !ctx.resolutions.some((r) => !['refused', 'clarify'].includes(r.status))) return 'invalid';
     if (P.sought.length && exposure.type !== 'travel') return 'sought';
-    const st = s.pulse;
-    if (exposure.type === 'pause' && st?.pause && st.pause.at === s.scene.at && st.pause.turn === s.turn - 1) return 'pause_block';
+    if (exposure.window?.continued) return 'pause_block';
     return null;
 }
 
@@ -910,7 +925,10 @@ function roadLine(s,d,to){
 function settle(s, content, ctx, emit, ordered, exposure, early = false) {
     const P = ctx.pulse;
     const R = content.rules.pulse;
-    if (exposure.type === 'pause') exposure.safety = pauseSafety(s, content, s.scene.at, exposure.command || null);
+    if (exposure.type === 'pause') {
+        exposure.safety = pauseSafety(s, content, s.scene.at, exposure.command || null);
+        exposure.window = pauseWindow(s,exposure);
+    }
     const target=exposure.leg?.go?.to;
     const plan=exposure.type==='travel' && typeof target==='string' && travelPlan(s,content,s.scene.at,target);
     const mapped=mappedRoad(plan);
@@ -945,7 +963,7 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
         const available = (k) => !dz || (k === 'danger' ? !!dz.slot : k === 'meeting' ? dz.companies.length > 0 : true);
         const kind = open ? (forced?.kind && !barred?.has(forced.kind) && available(forced.kind) ? forced.kind : kindOf(s, content, frame, phase, exposure, st.recent || [], dz)) : null;
         d = { v: PULSE_VERSION, turn: s.turn, at: s.scene.at, exposure: exposure.type, frame, phase, base: Math.round(base * 100) / 100, region, misses_before: count, p, roll, open: open && !!kind, kind, leg: exposure.leg?.seq ?? null,
-            ...(exposure.type === 'pause' ? { safety: exposure.safety } : {}), ...(dz ? { floor: dz.floor } : {}), ...(forced ? { forced: true } : {}),
+            ...(exposure.type === 'pause' ? { safety: exposure.safety, window:exposure.window } : {}), ...(dz ? { floor: dz.floor } : {}), ...(forced ? { forced: true } : {}),
             // tests and scripted host smokes only (rules.pulse.force.cue): the obstacle's cue instead of the roll's
             ...(forced?.cue ? { forced_cue: forced.cue } : {}) };
         // package B: an open danger in a Dungeon is its free minion slot, bound for this reply with the draw
@@ -993,7 +1011,7 @@ function emitDecision(s, content, emit, out) {
     const w = out.d?.wander;
     if (w) emit({ t: 'dungeon.ahead', d: { id: w.dungeon, ahead: { turn: s.turn, cycle: w.cycle, floor: w.floor, slot: w.slot, ref: w.ref, wander: true } } });
     // a later turn of the same pause block keeps the block going (no draw, no streak change)
-    else if (out.reason === 'pause_block') emit({ t: 'pulse.pause', d: { at: s.scene.at, turn: s.turn } });
+    else if (out.reason === 'pause_block') emit({ t: 'pulse.pause', d: { at: s.scene.at, turn: s.turn, window:out.exposure.window } });
 }
 
 /** After the handlers: the one decision of this message, its event, its line and auth.pulse. */

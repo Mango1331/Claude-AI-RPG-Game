@@ -342,7 +342,43 @@ for (const mode of ['clear','escort','both','abandon']) test('Crossing · '+mode
     assert.deepEqual(bookOffer(s,content,need(),follow,'quest.ledger',emit),{id:'quest.ledger'});
     assert.equal(leads().length,0);
     assert.equal(s.quests['quest.ledger'].status,'listed');
-    assert.equal(bookOffer(s,content,need(),follow,'quest.clone',emit).error,'stale report');
+    const noDuplicate = ()=>{
+        assert.equal(leads().length,0);
+        assert.equal(bookOffer(s,content,need(),follow,'quest.clone',emit).error,'stale report');
+    };
+    noDuplicate();
+    const end=Math.max(...Object.values(s.quests).map(x=>x.source?.listed?.until || 0));
+    advance((end+1-today(s))*1440);
+    listingsGone(s,['quest.ledger'],'expired','board',emit);
+    assert.equal(s.quests['quest.ledger'].status,'expired');
+    const fact=s.facts[q.receipt.reportFact];
+    fact.until=s.clock.minute;
+    noDuplicate();
+    delete fact.until;
+    assert.equal(leads().length,1);
+    const fresh={...leads()[0],family:'recover'};
+    assert.equal(offerWhy(worldView(s,content,need()),fresh,boundKeys(s)),null);
+    const id='quest.ledger2';
+    assert.deepEqual(bookOffer(s,content,need(),fresh,id,emit),{id});
+    noDuplicate();
+    if(mode==='escort') {
+        listingsGone(s,[id],'withdrawn','board',emit);
+        noDuplicate();
+    } else {
+        const ledger=s.quests[id];
+        assert.ok(acceptContract(s,content,ledger,emit).ok);
+        noDuplicate();
+        if(mode==='clear') abandonContract(s,ledger,emit);
+        else {
+            const anchor=ledger.anchors[ledger.objectives.find(x=>x.block==='RECOVER').anchor];
+            go(s.anchors[anchor].place);
+            bindAnchorEvents(s,anchor,{how:'search',holder:{entity:'pc'}}).events.forEach(emit);
+            go(hall);
+            assert.ok(completeContract(s,content,ledger,emit,{c:true}).ok);
+        }
+        advance(1440);
+        noDuplicate();
+    }
     assert.equal(q.status,'completed');
 });
 

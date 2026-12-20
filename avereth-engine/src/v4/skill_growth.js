@@ -269,7 +269,7 @@ export function offerSkills(state, content, drafts, entries = {}) {
             continue;
         }
         events.push(...ev2);
-        offers.push({ key: d.key, decision: id, name: def.name, text: developmentText(def), why: ev.why, ...(d.replaces ? { replaces: base?.name || d.replaces } : {}) });
+        offers.push({ key: d.key, decision: id, name: def.name, text: developmentText(def) + (alternative ? ' OR '+developmentText(alternative.skill)+' · choose one or decline both' : ''), why: ev.why, ...(d.replaces ? { replaces: base?.name || d.replaces } : {}) });
     }
     return { events, offers };
 }
@@ -279,7 +279,7 @@ export function offerSkills(state, content, drafts, entries = {}) {
 /** The open Skill offer a command names (its id; null: the one open, when there is exactly one). */
 function offerOf(s, ref) {
     const all = skillOffers(s);
-    if (typeof ref === 'string') return all.find((d) => d.id === ref) || null;
+    if (typeof ref === 'string') return all.find((d) => d.id === ref || d.alternative?.id === ref) || null;
     return all.length === 1 ? all[0] : null;
 }
 
@@ -294,7 +294,7 @@ export function acceptSkill(s, content, ref) {
     if (choice?.parent) ref=choice.parent;
     const offer = offerOf(s, ref);
     if (offer?.alternative && !choice) return no('choose one of the two styles explicitly');
-    if (!offer) return no(skillOffers(s).length ? `which of the offered Skills: ${skillOffers(s).map((d) => `${d.skill.name} (${d.id})`).join(' or ')}` : 'no Skill is offered to him');
+    if (!offer) return no(skillOffers(s).length ? `which of the offered Skills: ${skillChoices(s).map((d) => `${d.skill.name} (${d.id})`).join(' or ')}` : 'no Skill is offered to him');
     if (inFight(s)) return no('not in a fight: he decides on it once the fight is over');
     const ev = evidenceOf(s)[offer.evidence];
     if (!ev || ev.status !== 'offered') return no(`${offer.skill.name} is no longer offered`);
@@ -353,7 +353,7 @@ export function declineSkill(s, content, ref) {
     const offer = offerOf(s, ref);
     if (!offer) return { refuse: 'no such offer', line: `NOTHING TO DECLINE — ${skillOffers(s).length ? `which of ${skillOffers(s).map((d) => d.skill.name).join(' or ')}?` : 'no Skill is offered to him'}` };
     const events = [{ t: 'growth.decided', d: { key: offer.evidence, status: 'declined' } }, { t: 'decision.closed', d: { id: offer.id, status: 'declined' } }];
-    return { events, line: `DECLINES — ${offer.skill.name}: he lets this development pass; it does not come back from these fights.${offer.replaces ? ` ${offer.replaces_name} stays his as it is.` : ''} Nothing about him changes.` };
+    return { events, line: `DECLINES — ${offer.skill.name}${offer.alternative ? " and "+offer.alternative.skill.name+" (both styles)" : ""}: he lets this development pass; it does not come back from these fights.${offer.replaces ? ` ${offer.replaces_name} stays his as it is.` : ''} Nothing about him changes.` };
 }
 
 // ------------------------------------------------------------------------------------------------ texts
@@ -361,7 +361,9 @@ export function declineSkill(s, content, ref) {
 export function skillOfferLines(state, content) {
     const sheet = state.entities?.pc?.sheet;
     if (!sheet) return [];
-    const lines = skillChoices(state).map((d) => `POSSIBLE SKILL — ${developmentText(d.skill)}${d.replaces ? ` · it would replace ${d.replaces_name} (his Proficiency kept; ${d.replaces_name} his no longer) · previously ${developmentText(skillOf(content,d.replaces,state))} · P${sheet.skills[d.replaces]?.prof || 1} kept, 0 PP` : ' · a new Skill beside his others'} · not his yet: accept or decline it (${d.id})`);
+    const lines = skillChoices(state).map((d) => `POSSIBLE SKILL — ${developmentText(d.skill)}${d.replaces ? ` · it would replace ${d.replaces_name} (his Proficiency kept; ${d.replaces_name} his no longer) · previously ${developmentText(skillOf(content,d.replaces,state))} · P${sheet.skills[d.replaces]?.prof || 1} kept, 0 PP` : ' · a new Skill beside his others'} · ${d.alternative ? 'choose one · #skills accept '+d.id : 'not his yet: accept or decline it ('+d.id+')'}`);
+    for (const d of skillOffers(state)) if (d.alternative)
+        lines.push(`Decline both styles permanently and keep ${d.replaces_name}: #skills decline ${d.id}`);
     for (const h of sheet.skill_history || []) lines.push(`- evolved: ${h.name || skillOf(content, h.id, state)?.name || h.id} → ${skillOf(content, h.evolved_to, state)?.name || h.evolved_to}`);
     return lines;
 }

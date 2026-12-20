@@ -20,18 +20,19 @@ export function offers({ model: { growth: g }, s, c, act, action, ask, note, sel
     if (!g.offers.length) return '<div class="bb-scroll" tabindex="0">' + title('Growth', 'No open offer') + summary + '</div>';
     return browse(g.offers, o => o.name, type, o => {
         const later = o.kind === 'class';
+        const paired = o.kind === 'skill' && o.options?.length > 1;
         const replacement = o.replace && select('Permanently give up', 'replacement', o.replace);
         const chosen = () => replacement?.current();
         const take = x => ask(`${x.name} as your final choice?${chosen() ? ' This replaces ' + chosen().name + ' permanently.' : ''}`,
             'Yes, select', () => action('accept', x.id, chosen()?.id || null));
         const decline = () => ask(later ? 'Defer your class choice? You can choose later with #class.' :
-            o.name + ' permanently? This offer will not return.', later ? 'Yes, later' : 'Yes, decline', () => action('decline', o.id));
+            paired ? 'Decline both styles permanently? Your Skill stays unchanged.' : o.name + ' permanently? This offer will not return.', later ? 'Yes, later' : 'Yes, decline', () => action('decline', o.id));
         return title(type(o), o.name) + note(o.text) + note(o.reason) + note(o.blocked) +
             (g.calm ? '' : note('Choose after combat.')) +
             (replacement?.html || '') +
             (o.options || [o]).map(x => `<section class="bb-rule">${x !== o ? `<h4>${esc(x.name)}</h4><p>${esc(x.text)}</p><p>${esc(x.reason)}</p>` : ''}
             ${act(later ? 'Choose…' : 'Accept…', () => take(x), 'bb-highlight', !g.calm || o.blocked || (replacement && !chosen()))}</section>`).join('') +
-            act(later ? 'Later' : 'Decline…', decline, '', !g.calm) + summary;
+            act(later ? 'Later' : paired ? 'Decline both…' : 'Decline…', decline, '', !g.calm) + summary;
     }, { empty: 'No pending decisions.' });
 }
 

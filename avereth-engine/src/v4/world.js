@@ -717,7 +717,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let fightLeft = fightTurn ? 0 : Math.max(0, Number(untoldFightMin) || 0);
     let timeUsed = booked;
     const actions = (outcome.resolutions || []).filter(r => ['resolved','authorized'].includes(r.status));
-    const activities = actions.filter(r => r.type === 'activity');
+    // Older pending turns retained the resolution, but not the denial in auth.
+    const denied = new Set([...(Array.isArray(auth.stayDenied) ? auth.stayDenied : []),
+        ...(outcome.resolutions || []).filter(r=>r.type==='activity' && r.status==='refused' &&
+            ['stay','target passed','pause after travel'].includes(r.reason)).map(r=>r.seq)].map(String));
+    const deniedStay = denied.size > 0 || auth.stayDenied === true;
+    const activities = actions.filter(r => r.type === 'activity' && !denied.has(String(r.seq)));
+    const remainingStay = seq => Math.max(0,(auth.stayUntil?.[seq] ?? Infinity)-s.clock.minute);
+    let deferredUsed = 0;
+    const deferred = () => activities.filter(r=>r.status==='authorized' && expected[r.seq]?.done !== false)
+        .reduce((n,r)=>Math.max(n, Math.min(remainingStay(r.seq),(expected[r.seq]?.minutes || 0)-deferredUsed)),0);
     // Arch-P3 (§13.4.4): a turn with a way of his – the engine's flat travel time per arrival stands for the told way
     const journeyTime = explicitTravel && !s.encounter && (auth.gos || []).length > 0;
     // Arch-P3/4 fix (§13.4.4): the time the reply tells of the way itself (a span during travel; an untagged span of a turn
@@ -2032,7 +2041,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         switch (d.type) {
             case 'time': {
-                if (auth.stayDenied && d.during !== 'travel' && d.during !== 'event') { reject(d,'time_authority','Stay not granted'); break; }
                 if (fightTurn && Number(d.minutes) > 0) { reject(d, 'time_authority', 'a fight round\'s time is the engine\'s (ten seconds a round, booked when the fight ends); the story books none'); break; }
                 // Arch-P3 (§13.4.4): the reply's time is credited first against what this turn already booked – the activities
                 // and the travel the engine booked at command time (auth.booked_min) and the flat travel time of each arrival
@@ -2071,6 +2079,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     reject(d, 'time_authority', 'Event minutes need an open event and a narrated delay.');
                     break;
                 }
+                // Time deltas have no command id. Only independently supported steps can add
+                // minutes after a denial. The travel/event labels alone confer no authority.
+                if (want && (deniedStay || auth.stayUntil) && !eventTime && !(journeyTime && d.during === 'travel')
+                    && want > deferred() && !(ordinaryAction && actions.some(r=>['equip','use'].includes(r.type)))) {
+                    reject(d,'time_authority','Stay not granted for these minutes');
+                    break;
+                }
                 const incidental = content.rules.time.engine_clock.go_min_same_settlement;
                 // Arch-P3/4 fix (§13.4.4; pre-P3 onRoad/localWay): in a travel turn the engine's time of a way replaces the told
                 // way time: a span told as the way's (during travel) adds nothing beyond it; the reply's first anonymous span is
@@ -2107,6 +2122,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 } else if (m > 0) {
                     emit({ t:'time.advanced', d:{ minutes:m, why:eventTime ? 'event' : 'narration' } });
                     timeUsed += m;
+                    if (!eventTime && !localWay) deferredUsed += m;
                     if (localWay && !eventTime) toldWay += m;
                 }
                 break;
@@ -2903,7 +2919,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const serviced = (s.services || []).some((x) => x.turn === s.turn && !x.patient && ['lodging', 'meal'].includes(x.service));
                 if (who === 'pc' && !auth.rest && (!serviced || auth.c)) { reject(d, 'recover', 'Alaric recovers only while resting or sleeping, or with lodging he paid for; a paid treatment is booked by the engine'); break; }
                 // Prototype C: his natural recovery for the rest or sleep is the engine's, booked with the turn
-                if (auth.stayDenied || (who === 'pc' && auth.c && auth.recovered)) { reject(d, 'engine_recovery', 'the engine already booked his recovery for the rest or sleep'); break; }
+                if (who === 'pc' && (deniedStay || (auth.c && auth.recovered))) { reject(d, 'engine_recovery', 'the engine already booked his recovery for the rest or sleep'); break; }
                 const amounts = {};
                 if (d.hp) amounts.hp = d.hp;
                 if (d.sta) amounts.sta = d.sta;
@@ -3094,7 +3110,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     for (const [k, type] of Object.entries(outcome.expected_keys || {})) {
         const e = expected[k];
         if (!e) continue;
-        if (!auth.stayDenied && type === 'activity' && !(timeUsed - wayUsed) && Number.isInteger(e.minutes) && e.minutes > 0) {
+        if (type === 'activity' && !denied.has(k) && !(timeUsed - wayUsed) && Number.isInteger(e.minutes) && e.minutes > 0 &&
+            (!(deniedStay || auth.stayUntil) || (e.done !== false && e.minutes <= remainingStay(k) && activities.some(r=>String(r.seq)===k)))) {
             const m = Math.min(e.minutes, Math.max(0, cap - timeUsed));
             if (m > 0) { emit({ t: 'time.advanced', d: { minutes: m, why: 'activity' } }); timeUsed += m; }
         }

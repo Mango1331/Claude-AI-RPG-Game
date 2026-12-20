@@ -51,7 +51,7 @@ export function composeAspects(content, aspects = null) {
  * completion a Skill offered to him).
  */
 export function takenNames(content, state) {
-    const offered = (state?.decisions || []).flatMap((d) => (d.kind === 'passive' ? [d.passive?.name] : d.kind === 'skill' ? [d.skill?.name] : []));
+    const offered = (state?.decisions || []).flatMap((d) => (d.kind === 'passive' ? [d.passive?.name] : d.kind === 'skill' ? [d.skill?.name,d.alternative?.skill?.name].filter(Boolean) : []));
     return new Set([...skillNames(content, state), ...Object.values(state?.passive_defs || {}).map((p) => normText(p.name)), ...offered.filter(Boolean).map(normText)]);
 }
 
@@ -84,7 +84,7 @@ function freeId(content, state, name) {
     const slug = normText(name).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 36) || 'skill';
     const base = `dyn.${/^[a-z]/.test(slug) ? slug : `s_${slug}`}`;
     // 9C completion: and none a Skill offered to him holds
-    const offered = new Set((state?.decisions || []).filter((d) => d.kind === 'skill').map((d) => d.skill?.id));
+    const offered = new Set((state?.decisions || []).filter((d) => d.kind === 'skill').flatMap((d) => [d.skill?.id,d.alternative?.skill?.id].filter(Boolean)));
     const used = (id) => content.skills.has(id) || !!state?.skill_defs?.[id] || offered.has(id);
     for (const id of [base, ...[2, 3, 4, 5, 6, 7, 8, 9].map((k) => `${base}_${k}`)]) if (!used(id)) return id;
     return null;

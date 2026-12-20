@@ -136,15 +136,17 @@ for(const fast of [false,true]) {
     }
 }
 
-// Characterise the unresolved multi-day decision without changing the hazard rate.
+// An extension into a new night gets a fresh window unless interrupted earlier.
 for(const parts of [[480],[60,60,360],[15,465],[60,60,360,1440,1440]]){
     const base=(await campaign(c,{seed:7})).state();
     base.clock.minute=1095;
-    let windows=0,stops=0;
+    let windows=0,stops=0,expected=0;
     for(let i=1;i<=128;i++){
         let s=structuredClone(base);
         s.rng.seed=s.meta.seed=i;
-        for(const minutes of parts) {
+        for(const [index,minutes] of parts.entries()) {
+            // Fixed cases above: the first choice, the step crossing 22:00 and each subsequent day.
+            if (!index || s.clock.minute < 1320 && s.clock.minute+minutes > 1320 || minutes===1440) expected++;
             const r=nativeAction(s,c,'#rest '+minutes,20+s.turn);
             const rolls=r.events.filter(e=>e.t==='pulse.rolled');
             windows+=rolls.length;
@@ -152,7 +154,7 @@ for(const parts of [[480],[60,60,360],[15,465],[60,60,360,1440,1440]]){
             s=r.state;
         }
     }
-    assert.equal(windows,128);
+    assert.equal(windows,expected);
     console.log('Separate pauses, starting 18:15',parts,windows,'windows',stops,'interruptions');
 }
 

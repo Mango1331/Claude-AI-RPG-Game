@@ -4,7 +4,8 @@ import { knownPlace } from './place_book.js';
 import { guests } from '../party.js';
 import { sameSettlement, placeName } from './domain.js';
 import { fixedAddress } from './geography.js';
-import { townExposure, shopJobs, tradeOpenNow } from './settlement.js';
+import { staffedDesk } from './shop_staff.js';
+import { shopFront, townExposure, shopJobs, tradeOpenNow } from './settlement.js';
 import { heldThreats, pauseSafety } from './pulse.js';
 import { arrivalFloor, onTheWay } from './arrival.js';
 
@@ -16,6 +17,8 @@ export function pausePlan(s, content, kind, minutes) {
     const result = (label, available, seat) => ({
         at, end, people, label, seat, available, ok: minutes > 0 && minutes <= available,
     });
+    if (['rest','sleep','wait'].includes(kind) && minutes > 1440)
+        return result('Choose at most 24 hours per pause',1440);
     if (!p || s.encounter || s.pending_combat?.length || heldThreats(s).length)
         return result('Resolve the situation here first.',0);
     const safety = pauseSafety(s,content);
@@ -29,21 +32,24 @@ export function pausePlan(s, content, kind, minutes) {
     const covered = room?.at === at && people.every(id => (room.holders || ['pc']).includes(id));
     if (covered && room.until > now && (room.until >= end || ['rest','sleep'].includes(kind)))
         return result((room.guest ? 'Guest right' : 'Room paid')+' · '+people.length+' covered',room.until-now);
+    if (shopFront(s,at)) return result('Shop frontage · free roadside camp · possible interruption',1440);
     if (open) return result('Free camp · interruption possible',1440);
     if (p.by === 'content' && p.owner === 'pc') return result('Your home',1440);
     const hall = p.tags?.includes('guild_hall');
     const shop = role !== 'inn' && shopJobs(role);
-    const inside = hall || role === 'inn' || (shop ? p.open === false || p.kind === 'interior' ||
-        s.scene.present.some(id=>s.entities[id]?.source?.why==='shop' && s.entities[id].at===at)
-        : exposure === 'inside');
+    const inside = hall || role === 'inn' || shop || exposure === 'inside';
     if (!inside) {
-        if (shop) return result('Shop frontage · free roadside camp · possible interruption',1440);
         return result(safety === 'safe' ? 'Free shelter' : 'Free camp · interruption possible',1440);
     }
     const day = now - now % 1440;
-    const access = shop ? tradeOpenNow(s) ? day+1140-now : 0 : 1440;
-    if (!access) return result('Shop closed · opens at 06:00',0);
-    if (!['rest','sleep'].includes(kind)) return result('Stay · no recovery',access);
+    const publicHall = now >= day+bench.start && now < day+bench.end;
+    // A staffed desk observed at night proves current service, never a bed or tomorrow's shift.
+    const nightDesk = hall && !publicHall && staffedDesk(s);
+    const access = hall ? publicHall ? day+bench.end-now : nightDesk ?
+        day+bench.start+(now >= day+bench.end ? 1440 : 0)-now : 0
+        : shop ? tradeOpenNow(s) ? day+1140-now : 0 : 1440;
+    if (!access) return result(hall ? 'Guild closed · public hours 06:00–22:00' : 'Shop closed · opens at 06:00',0);
+    if (!['rest','sleep'].includes(kind)) return result((nightDesk ? 'Night desk' : hall ? 'Guild until 22:00' : 'Stay')+' · no recovery',access);
     if (kind === 'rest' && (hall || p.by === 'content' && p.tags?.includes('bench'))) {
         const used = s.benches?.[at];
         const left = bench.minutes - (used?.day === day ? used.minutes : 0);

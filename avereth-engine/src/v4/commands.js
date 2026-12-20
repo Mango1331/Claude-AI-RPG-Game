@@ -64,13 +64,13 @@ import { itemEffectOf, skillOf } from '../content.js';
 import { learningActivity, stoneActivation, openGoals, inFight } from './growth.js';
 import { effectiveStats } from '../passives.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
-import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
+import { acceptSkill, declineSkill, developmentOffers, skillChoices } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 
 import { foreignOwner, PRICE_TOLD, paidWorkLine, treatmentText, redeemTreatment, paidServices, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, unitsText, bookSale, bidSale, bidText, tradeTermsWhy, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle, tacticalHere } from './scene_handles.js';
 import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field_action.js';
-import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, selfPractice, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
+import { pauseSafety, pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, selfPractice, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, keyOf, placeState, featuresAt } from './features.js';
@@ -265,7 +265,7 @@ function pauseParts(s, content, c, ordered) {
             step.watch !== c.watch || step.shelter !== c.shelter) break;
         const view = {...s,clock:{minute:s.clock.minute+offset}};
         const minutes = engineMinutes(content,view,step);
-        if (!minutes) break;
+        if (!minutes || offset + minutes > 1440) break;
         const plan = pausePlan(view,content,step.kind,minutes);
         if (!plan.ok || (plan.seat && seats + minutes > plan.available)) break;
         if (plan.seat) seats += minutes;
@@ -1861,17 +1861,31 @@ const HANDLERS = {
         if (envx?.c && PAUSE_KINDS.has(c.kind) && !engineMinutes(content, s, c)) {
             return { status: 'clarify', reason: 'how long?', line: `CLARIFY — How long does he want to ${c.kind}? Name a duration ("for 2 hours") or an end ("until ${c.kind === 'sleep' ? 'morning' : 'evening'}").` };
         }
-        const stayMinutes = envx?.c && (PAUSE_KINDS.has(c.kind) || LEARNING.has(c.kind)) && engineMinutes(content,s,c);
+        const stationary = envx?.c && (PAUSE_KINDS.has(c.kind) || LEARNING.has(c.kind) ||
+            ['work','craft','errand'].includes(c.kind));
+        const stayMinutes = stationary && engineMinutes(content,s,c);
+        const denyStay = (reason,line) => {
+            (ctx.auth.stayDenied ??= []).push(c.seq);
+            return {status:'refused',reason,line};
+        };
         // A named wake-up after a journey belongs to the day chosen before departure.
-        if (stayMinutes && c.until && ctx.env.commands.some(x=>x.type==='go' && x.seq<c.seq) &&
+        if (stayMinutes && c.until && c.until !== 'done' && ctx.env.commands.some(x=>x.type==='go' && x.seq<c.seq) &&
             s.clock.minute >= ctx.env.startMinute + untilMinutes(content,{clock:{minute:ctx.env.startMinute}},c.until)) {
-            ctx.auth.stayDenied = true;
-            return {status:'refused',reason:'target passed',line:'The chosen time has already passed on the way. Choose a new duration.'};
+            return denyStay('target passed','The chosen time has already passed on the way. Choose a new duration.');
         }
-        const stay = stayMinutes && pausePlan(s,content,c.kind,stayMinutes);
-        if (stay && !stay.ok) {
-            ctx.auth.stayDenied = true;
-            return {status:'refused',reason:'stay',line:'No time booked here. '+stayAdvice(s,content,stay)};
+        // Local timed gathering/search in a building also uses its hours. A way
+        // or trade search has its own travel/arrival authority.
+        const localTask = envx?.c && ['gather','search'].includes(c.kind) && !c.via && !ctx.searchAt &&
+            (s.places[s.scene.at]?.tags?.includes('guild_hall') || s.places[s.scene.at]?.open === false);
+        const stay = (stationary || localTask) && pausePlan(s,content,c.kind,localTask ? engineMinutes(content,s,c) || 1 : stayMinutes || 1);
+        if (stay && !stay.ok) return denyStay('stay','No time booked here. '+stayAdvice(s,content,stay));
+        if (stay && (!stayMinutes || localTask) && stay.available < 1440) (ctx.auth.stayUntil ??= {})[c.seq] = s.clock.minute + stay.available;
+        if (stayMinutes && (PAUSE_KINDS.has(c.kind) || selfPractice(s,c))) {
+            if (ctx.pulse?.legs.length && pauseSafety(s,content,s.scene.at,c) !== 'safe')
+                return denyStay('pause after travel','Stop on arrival. No pause or recovery yet. Choose the exposed pause separately here.');
+            if ((ctx.pauseMinutes || 0) + stayMinutes > 1440 ||
+                (ctx.pulse?.pauses.length && !ctx.pulse.covered?.has(c.seq)))
+                return denyStay('stay','Choose a separate pause. One continuous plan covers at most 24 hours under the same conditions.');
         }
         // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second roll
         // and nothing more to find (src/v4/features.js); another focus or method is a new search
@@ -1929,6 +1943,7 @@ const HANDLERS = {
             const practice = selfPractice(s, c);
             const cut = practice && planned > 0 && ctx.pulse ? pulseClaimPause(s, content, ctx, emit, c, planned, ctx.env.commands, envx?.dice || null) : null;
             const minutes = cut && !cut.at_end ? cut.after_min : planned;
+            if (practice) ctx.pauseMinutes = (ctx.pauseMinutes || 0) + minutes;
             if (minutes !== planned) r = learningActivity(s, content, c, minutes, s.clock.minute);
             emit({ t: 'time.advanced', d: { minutes, why: c.kind } });
             ctx.auth.booked_min = (ctx.auth.booked_min || 0) + minutes;
@@ -1992,6 +2007,7 @@ const HANDLERS = {
         const planned = envx?.c && c.kind !== 'search' ? engineMinutes(content, s, c) : null;
         // package C: a pause cut short in the middle books the minutes before the cut, never more and never less than 15
         const booked = cut && !cut.at_end ? cut.after_min : planned;
+        if (pause) ctx.pauseMinutes = (ctx.pauseMinutes || 0) + booked;
         if (find && !booked) return { status: 'resolved', cap, line: find.line };
         if (booked) {
             emit({ t: 'time.advanced', d: { minutes: booked, why: c.kind } });
@@ -2472,7 +2488,7 @@ const HANDLERS = {
     // Patch 9C-2c (src/v4/passive_growth.js): his answer to a development the engine offers him (a POSSIBLE PASSIVE);
     // 9C completion: the older names of development.accept/decline, for a Passive (an offered Skill's id goes there too)
     'passive.accept'(s, content, c, ctx, emit, envx) {
-        if (skillOffers(s).some((d) => d.id === c.offer)) return HANDLERS['development.accept'](s, content, c, ctx, emit, envx);
+        if (skillChoices(s).some((d) => d.id === c.offer)) return HANDLERS['development.accept'](s, content, c, ctx, emit, envx);
         if (!envx?.c) return { status: 'refused', reason: 'not here', line: 'NO NEW PASSIVE — no development is offered to him.' };
         const r = acceptPassive(s, content, c.offer ?? null, c.replace ?? null);
         if (r.refuse) return { status: 'refused', reason: r.refuse, line: r.line };
@@ -2481,7 +2497,7 @@ const HANDLERS = {
         return { status: 'resolved', line: r.line, display: r.display };
     },
     'passive.decline'(s, content, c, ctx, emit, envx) {
-        if (skillOffers(s).some((d) => d.id === c.offer)) return HANDLERS['development.decline'](s, content, c, ctx, emit, envx);
+        if (skillChoices(s).some((d) => d.id === c.offer)) return HANDLERS['development.decline'](s, content, c, ctx, emit, envx);
         if (!envx?.c) return { status: 'refused', reason: 'not here', line: 'NOTHING TO DECLINE — no development is offered to him.' };
         if (classSelection(s, c.offer) || (!c.offer && classOffer(s) && !developmentOffers(s).length)) return { status: 'resolved', line: 'CLASS CHOICE POSTPONED — the same options stay available in #class; nothing about him changes.' };
         const r = declinePassive(s, content, c.offer ?? null);
@@ -2501,7 +2517,7 @@ const HANDLERS = {
         }
         const all = [...developmentOffers(s), ...(classOffer(s) ? [classOffer(s)] : [])];
         const d = typeof c.offer === 'string' ? all.find(x=>x.id===c.offer || x.alternative?.id===c.offer) : all.length===1 && !all[0].alternative ? all[0] : null;
-        if (!d) return { status: 'refused', reason: all.length ? 'which offer?' : 'no offer', line: `NOTHING TO ACCEPT — ${all.length ? `which of the offered developments: ${all.map((x) => `${x.kind === 'class' ? 'E class choice' : x.kind === 'skill' ? x.skill.name : x.passive.name} (${x.id})`).join(' or ')}` : 'no development is offered to him'}. Nothing changes.` };
+        if (!d) return { status: 'refused', reason: all.length ? 'which offer?' : 'no offer', line: `NOTHING TO ACCEPT — ${all.length ? `which of the offered developments: ${all.flatMap(x=>x.alternative ? [x,{...x,...x.alternative}] : [x]).map((x) => `${x.kind === 'class' ? 'E class choice' : x.kind === 'skill' ? x.skill.name : x.passive.name} (${x.id})`).join(' or ')}` : 'no development is offered to him'}. Nothing changes.` };
         if (d.kind === 'passive') return HANDLERS['passive.accept'](s, content, { ...c, offer: d.id }, ctx, emit, envx);
         const r = acceptSkill(s, content, c.offer || d.id);
         if (r.refuse) return { status: 'refused', reason: r.refuse, line: r.line };
@@ -2513,7 +2529,7 @@ const HANDLERS = {
         if (!envx?.c) return { status: 'refused', reason: 'not here', line: 'NOTHING TO DECLINE — no development is offered to him.' };
         if (classSelection(s, c.offer) || (!c.offer && classOffer(s) && !developmentOffers(s).length)) return { status: 'resolved', line: 'CLASS CHOICE POSTPONED — the same options stay available in #class; nothing about him changes.' };
         const all = [...developmentOffers(s), ...(classOffer(s) ? [classOffer(s)] : [])];
-        const d = typeof c.offer === 'string' ? all.find((x) => x.id === c.offer) : all.length === 1 ? all[0] : null;
+        const d = typeof c.offer === 'string' ? all.find((x) => x.id === c.offer || x.alternative?.id === c.offer) : all.length === 1 ? all[0] : null;
         if (!d) return { status: 'refused', reason: all.length ? 'which offer?' : 'no offer', line: `NOTHING TO DECLINE — ${all.length ? `which of ${all.map((x) => (x.kind === 'class' ? 'E class choice' : x.kind === 'skill' ? x.skill.name : x.passive.name)).join(' or ')}?` : 'no development is offered to him'}` };
         if (d.kind === 'passive') return HANDLERS['passive.decline'](s, content, { ...c, offer: d.id }, ctx, emit, envx);
         const r = declineSkill(s, content, d.id);

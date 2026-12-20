@@ -14,7 +14,15 @@ import { scaleCreature } from '../../src/npcgen.js';
 import { playerTurn } from '../../src/engine.js';
 import { weaponNeed, actionsOf } from '../../src/derived.js';
 import { availableActions } from '../../src/action_input.js';
-import { skillEvidence, skillDrafts, offerSkills, acceptSkill } from '../../src/v4/skill_growth.js';
+import {systemPreview} from '../../src/ui/model/system_actions.js';
+import {nativeAction} from '../../src/v4/native_actions.js';
+import {playerTurnV4} from '../../src/v4/turn.js';
+import {withContentSkills,planContext,parsePlan,mapPlan} from '../../src/v4/planner.js';
+import {buildCatalog} from '../../src/v4/catalog.js';
+import {growthModel} from '../../src/ui/model/growth.js';
+import {sheetHtml} from '../../src/ui/view/hub.js';
+import {offers as atelier} from '../../src/ui/stage/books-hero.js';
+import { skillOfferLines, skillEvidence, skillDrafts, offerSkills, acceptSkill } from '../../src/v4/skill_growth.js';
 import { composeSkill, techniqueOf, developSkill } from '../../src/skill_composer.js';
 import { skillOf, findSkill } from '../../src/content.js';
 import { defineSkill, skillDefErrors } from '../../src/skills.js';
@@ -218,6 +226,53 @@ test('GD5 · one P5 Long Lunge claim, efficient attack or physical guard, no dou
     assert.ok(o.skill.cost.amount<o.alternative.skill.cost.amount);
     assert.ok(o.alternative.skill.effects.some(e=>e.kind==='post_attack_temp_def'));
     assert.deepEqual(o.alternative.skill.weapon_families,o.skill.weapon_families);
+    const reload=x=>JSON.parse(JSON.stringify(x));
+    const g=growthModel(reload(s),c);
+    const sheet=confirm=>sheetHtml({rows:[]},g,{confirm});
+    const lines=skillOfferLines(s,c).join('\n');
+    assert.equal(lines.split('#skills decline').length,2);
+    assert.match(sheet({kind:'decline',id:o.id}),/Decline both styles/);
+    const clicks=[],actions=[];
+    const html=atelier({s,c,model:{growth:g},note:t=>t||'',title:(_,name)=>name,
+        browse:(rows,name,type,render)=>render(rows.find(x=>x.id===o.id)),
+        act:(label,fn)=>{if(['Accept…','Decline both…'].includes(label)) clicks.push(fn); return label;},
+        ask:(text,yes,fn)=>{assert.match(text,/final choice|both styles/);fn();},
+        action:(op,id)=>actions.push([op,id])});
+    assert.equal(clicks.length,3);
+    const ctx=withContentSkills(planContext(s,c,buildCatalog(s,c,{c:true})),c,s);
+    const parse=quote=>parsePlan(JSON.stringify({commands:[{seq:1,type:'development.accept',
+        offer:o.id,replace:null,quote}]}),c.commandVocab,ctx,quote);
+    assert.ok(parse('I accept it.').errors?.length);
+    for(const [index,x] of [o,o.alternative].entries()) {
+        assert.ok(lines.includes('#skills accept '+x.id));
+        assert.ok(html.includes(x.skill.name) && sheet().includes(x.skill.name));
+        assert.ok(sheet().includes('data-av-accept="'+x.id+'"'));
+        assert.ok(sheet({kind:'accept',id:x.id}).includes('data-av-accept-yes="'+x.id+'"'));
+        clicks[index]();
+        assert.deepEqual(actions.at(-1),['accept',x.id]);
+        for(const type of ['development.accept','development.decline']) {
+            const preview=systemPreview(s,c,{type,offer:x.id});
+            assert.ok(preview.ok,preview.reason);
+        }
+        const text='I choose '+x.skill.name+'.';
+        const parsed=parse(text);
+        assert.equal(parsed.commands?.[0].offer,x.id,JSON.stringify(parsed.errors));
+        const mapped=mapPlan(parsed.commands,ctx,c,text,s);
+        const story=playerTurnV4(reload(s),c,text,{c:true,commands:mapped.commands});
+        for (const r of [story,nativeAction(reload(s),c,'#skills accept '+x.id,10)]) {
+            assert.equal(r.events.filter(e=>e.t==='skill.evolved').length,1);
+            const t=reload(r.state),skills=t.entities.pc.sheet.skills;
+            assert.equal(skills[x.skill.id].prof,5);
+            assert.ok(!skills[id]);
+            assert.ok(acceptSkill(t,c,o.id).refuse && acceptSkill(t,c,o.alternative.id).refuse);
+        }
+        const decline=reload(nativeAction(reload(s),c,'#skills decline '+x.id,10).state);
+        assert.ok(decline.entities.pc.sheet.skills[id]);
+        assert.equal(decline.growth.evidence[o.evidence].status,'declined');
+        assert.ok(acceptSkill(decline,c,o.id).refuse && acceptSkill(decline,c,o.alternative.id).refuse);
+    }
+    clicks[2]();
+    assert.deepEqual(actions.at(-1),['decline',o.id]);
     const chosen=acceptSkill(s,c,o.alternative.id);
     assert.ok(chosen.events,chosen.refuse);
     book(chosen.events);

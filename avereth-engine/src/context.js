@@ -161,7 +161,7 @@ export function pcLine(state, content, { combat = !!state.encounter, items = tru
     if (offered.length) lines.push(`Offered to him, NOT his (he decides; tell no change in him from it): ${offered.map((d) => passiveText(d.passive)).join('; ')}`);
     // 9C completion: nor is a Skill offered to him
     const skillsOffered = skillOffers(state);
-    if (skillsOffered.length) lines.push(`Skills offered to him, NOT his (he decides; he cannot use them): ${skillsOffered.map((d) => `${d.skill.name}${d.replaces ? ` (would replace ${d.replaces_name})` : ''}`).join('; ')}`);
+    if (skillsOffered.length) lines.push(`Skills offered to him, NOT his (he decides; he cannot use them): ${skillsOffered.map((d) => `${d.skill.name}${d.alternative ? " OR "+d.alternative.skill.name+" (one choice, decline both together)" : ""}${d.replaces ? ` (would replace ${d.replaces_name})` : ''}`).join('; ')}`);
     if (items) lines.push(`Carried: ${joinList(inv)} | Coin ${formatGold(s.gold)}`);
     return lines.join('\n');
 }

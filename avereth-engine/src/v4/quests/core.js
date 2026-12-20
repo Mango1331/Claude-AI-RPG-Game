@@ -424,14 +424,19 @@ export function boundConflict(s, q) {
  * Why an offer may not hang, or null (Fachplan §4.2): its level outside the rank's band, an identity of it bound, a level
  * cleared in the instance that stands, a head resolved or taken there, a thing handed to the Guild or gone for good.
  */
+// Only an expired notice leaves the same need open. A taken, abandoned,
+// withdrawn or fulfilled contract must never generate a second commission.
+export function openReport(s, need, q) {
+    const r=q?.receipt, fact=s.facts?.[r?.reportFact];
+    return !!q?.passage?.atlas && q.status === 'completed' && q.rank === need.rank &&
+        r?.questId === q.id && r.branch === need.branch && fact?.source?.receiptId === q.id &&
+        !fact.until && Math.floor(r.minute / 1440) + 1 < need.day &&
+        !Object.values(s.quests).some(x => x.source?.predecessor === q.id && x.status !== 'expired');
+}
 function predecessorWhy(s, need, o) {
     if (!o.predecessor) return null;
-    const q=s.quests[o.predecessor], r=q?.receipt, fact=s.facts[r?.reportFact];
-    if (!r || q.status !== 'completed' || q.rank !== need.rank || r.branch !== need.branch ||
-        fact?.source?.receiptId !== q.id || fact.until || Math.floor(r.minute / 1440) + 1 >= need.day ||
-        !o.parts.every(p => p.site?.atlas === q.passage?.atlas) ||
-        Object.values(s.quests).some(x => x.source?.predecessor === q.id)) return 'stale report';
-    return null;
+    const q=s.quests[o.predecessor];
+    return openReport(s,need,q) && o.parts.every(p=>p.site?.atlas===q.passage.atlas) ? null : 'stale report';
 }
 export function offerWhy(w, o, bound) {
     if (!Number.isInteger(o.level) || !inRank(w.content, w.rank, o.level)) return `level ${o.level} is not ${w.rank} work`;

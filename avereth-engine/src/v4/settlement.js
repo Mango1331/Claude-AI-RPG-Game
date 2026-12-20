@@ -241,6 +241,14 @@ const counters = {
 
 export const shopJobs = role => Object.hasOwn(counters, role) ? counters[role] : null;
 
+// A directory entry alone does not put the visitor behind the shop door.
+export function shopFront(s, at) {
+    const p = s.places?.[at], role = p && fixedAddress(s,at)?.role;
+    return !!shopJobs(role) && role !== 'inn' && !lodgedAt(s,at) &&
+        p.open !== false && p.kind !== 'interior' && !s.scene.present.some(id =>
+            s.entities[id]?.source?.why === 'shop' && s.entities[id].at === at);
+}
+
 // Only mapped public counters have advertised hours. Private deals, inns and the Guild keep their own terms.
 // CP316-02 (.317): the seller's trade as the counter reads it (tradeOf: his typed trade, else the known role and the
 // place's own trade), so an older public trader closes with his shop too; a person with no trade (a private deal), the

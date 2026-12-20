@@ -27,7 +27,7 @@ function knownParty(state,content) {
 export function combatView(state,revision,content,{relativeTo='pc',menu=availableActions(state,content)}={}) {
     const enc=state.encounter, seen=id=>visibleToPc(state,id);
     const targets=new Set(menu.targets.map(t=>t.id));
-    const label=id=>id==='pc'?'Alaric':actionLabel(state,content,id);
+    const label=id=>id==='pc'?(state.entities?.pc?.name || 'You'):actionLabel(state,content,id);
     const line=enc?.line, origin=seen(relativeTo) && Number.isFinite(line?.x[relativeTo])?relativeTo:'pc';
     // As in the original combat HUD, an individual can be addressed directly
     // even if the tactical shortlist excludes them. This grants no band or

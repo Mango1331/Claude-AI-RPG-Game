@@ -14,12 +14,12 @@ const actionNames={
     flee:'Retreat',item:'Item used',negotiation:'Negotiation',negotiation_answer:'Response'
 };
 const signed=n=>n>0?'+'+n:String(n).replace('-','−');
-const summary=e=>e.pcDead?'Alaric is dead':e.pcEscaped?'Alaric escaped':e.reason==='negotiated'?'Agreement':
+const summary=(e,hero)=>e.pcDead?hero+' is dead':e.pcEscaped?hero+' escaped':e.reason==='negotiated'?'Agreement':
     e.escaped?.length?'Combat over':e.defeated?.length?'Victory':'Combat over';
 
 function describe(e,name,item) {
     const prefix=e.actor?name(e.actor)+' · ':'';
-    if(e.kind==='end')return summary(e)+(e.xp?' · +'+e.xp+' XP':'');
+    if(e.kind==='end')return summary(e,name('pc'))+(e.xp?' · +'+e.xp+' XP':'');
     if(e.kind==='path' || e.kind==='approach') {
         const path=[e.from,e.via,e.to].filter(n=>n!=null).map(n=>Number.isFinite(n)?signed(n):n);
         return prefix+path.join(' → ')+(e.focus?' · Reference '+name(e.focus):'');

@@ -7,10 +7,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadContent, ROOT } from '../helpers.js';
+import { gunzipSync } from 'node:zlib';
+import { loadContent, loadProductContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
-import { foldChat, rec } from '../../src/host.js';
-import { applyExtraction, prepareGenerationAsync, processReplyAny, reopenExtraction, rereadableReply, runExtraction } from '../../src/v4/runtime.js';
+import { foldChat, rec, turnBlock } from '../../src/host.js';
+import { LLM, applyExtraction, prepareGenerationAsync, processReplyAny, reopenExtraction, rereadableReply, runExtraction } from '../../src/v4/runtime.js';
 import { DVS_RULES, hintCardItems, hintPanelLines, pCorrections, replyHints } from '../../src/v4/reply_hints.js';
 import { worldPanel } from '../../src/display.js';
 import { turnChanges } from '../../src/ui/model/turn_changes.js';
@@ -173,6 +174,37 @@ test('Arch-P4: a transport error gets the one emergency retry as well; a refused
     assert.deepEqual(tried, ['extract'], 'no automatic new request after a cancelled one');
     assert.equal(y.changed, true);
     assert.equal(rec(h.chat[k]).extraction.status, 'failed');
+});
+
+// Online run 19.12.2026 (BERICHT.md 5.7): every extractor call of the browser run stopped at its length limit with all 4000
+// tokens spent on reasoning and no text; the emergency retry repeated the first call's user message with the same budget
+// and no word of it (ledger calls 0017/0020, 0025/0026) and ran out the same way
+test('Arch-P4: an empty first answer that ran out of room (finish length) gets its one emergency retry with the nudge and more room; one that stopped keeps the plain retry', async () => {
+    const reading = async (finish) => {
+        const g = await walking();
+        const id = pending(g);
+        const asked = [];
+        const x = await runExtraction(g.chat, id, content, async (req) => {
+            asked.push(req);
+            return req.purpose === 'extract'
+                ? { content: '', finish_reason: finish, usage: { completion_tokens: 4000, completion_tokens_details: { reasoning_tokens: 4000 } } }
+                : { content: ANSWER_STEP_1, finish_reason: 'stop' };
+        });
+        assert.deepEqual(asked.map((r) => r.purpose), ['extract', 'extract_emergency'], 'one primary call, one emergency retry, nothing more');
+        assert.equal(x.applied, true);
+        assert.equal(rec(g.chat[id]).extraction.recovery, 'empty');
+        return asked;
+    };
+    const [first, retry] = await reading('length');
+    assert.equal(first.maxTokens, LLM.extract.maxTokens);
+    assert.ok(retry.maxTokens > first.maxTokens, `the retry gets more room than the call that ran out (${retry.maxTokens})`);
+    assert.equal(retry.messages.length, 3);
+    assert.deepEqual(retry.messages.at(-1), { role: 'user', content: 'Your previous answer was empty. Answer now with the JSON Lines alone, at once and short: every asked answer line and only what the reply plainly establishes. Do not deliberate.' });
+    // an empty answer that stopped on its own: the retry as before (the emergency contract, its budget, no nudge)
+    const [plain, again] = await reading('stop');
+    assert.equal(again.maxTokens, LLM.extract.maxTokens);
+    assert.deepEqual(again.messages, retry.messages.slice(0, 2), 'the same emergency request, without the nudge');
+    assert.equal(again.messages[1].content, plain.messages[1].content);
 });
 
 // ------------------------------------------------------------------------------------------------ guards
@@ -354,6 +386,65 @@ test('Arch-P4: the next narrator\'s correction block keeps only P corrections (a
     assert.match(next.context.text, /moved 12 gold that Alaric does not have/);
     assert.doesNotMatch(next.context.text, /there is no Guild branch in Lowmere/);
     assert.doesNotMatch(next.context.text, /Hal is absent from the confirmed scene/);
+});
+
+// Online run 19.12.2026 (BERICHT.md 5.7), the browser run as recorded (fixtures/online1912_browser1.jsonl.gz, messages
+// 0–27): msg 18 tells the hunt's search and its world reading failed (both calls ran out of room); msgs 19–26 are local
+// steps with receipts (the search done again finds the quarry, the fight, the walk back, the turn-in); msg 27 asks the
+// clerk for work, a told turn whose narrator requests still carried msg 18's line on "action 1"
+const B1 = gunzipSync(fs.readFileSync(new URL('./fixtures/online1912_browser1.jsonl.gz', import.meta.url))).toString().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const product = await loadProductContent();
+const OPEN_STEP = /left open what happened to|world reading of the last reply failed/;
+const LOOK = () => ({ mes: 'I look around.', is_user: true, is_system: false, extra: {} });
+/** Msgs 0–18 with msg 18 read again by this build, failing as it did online. */
+async function readAgain() {
+    const chat = structuredClone(B1.slice(0, 19));
+    assert.equal(reopenExtraction(chat, 18, product), true);
+    const x = await runExtraction(chat, 18, product, async () => ({ content: '', finish_reason: 'length' }));
+    assert.equal(x.failed, 'no JSON text in extractor response');
+    return chat;
+}
+
+test('Online run 19.12.2026: a failed world reading names the step it left unbooked as the reader\'s failure, with its action line; the next told turn hears it', async () => {
+    const chat = await readAgain();
+    assert.deepEqual(rec(chat[18]).corrections, ['The world reading of the last reply failed: its action 1 (SEARCHES lantern mouse for a while) is not booked; the engine treats it as not done.']);
+    const next = [...chat, LOOK()];
+    assert.match(turnBlock(next, 19, product, {}).context.text, /^- The world reading of the last reply failed: its action 1 \(SEARCHES lantern mouse for a while\) is not booked; the engine treats it as not done\.$/m);
+});
+
+test('Online run 19.12.2026: the line on a step left not done expires once a later input booked that kind of step; every other correction of the reply stays', async () => {
+    // as recorded (the line in its old words), with one more correction of that reply
+    const recorded = structuredClone(B1);
+    rec(recorded[18]).corrections.push('An engine notice of that reply stays.');
+    const { context, errors } = turnBlock(recorded, 27, product, {});
+    assert.deepEqual(errors, []);
+    assert.doesNotMatch(context.text, OPEN_STEP, 'the search was done again and found the quarry: no "action 1" left open for the clerk question');
+    assert.match(context.text, /^- An engine notice of that reply stays\.$/m);
+    assert.match(context.text, /BOOKED SINCE THE LAST REPLY/);
+    // msg 18 read again by this build (the line in its new words), the recorded local steps after it
+    const again = [...await readAgain(), ...structuredClone(B1.slice(19))];
+    assert.doesNotMatch(turnBlock(again, 27, product, {}).context.text, OPEN_STEP);
+    // nothing booked in between: the very next told turn keeps the line (in the old words as well)
+    assert.match(turnBlock([...structuredClone(B1.slice(0, 19)), LOOK()], 19, product, {}).context.text, /^- Your last reply left open what happened to: action 1; the engine treats it as not done\.$/m);
+    // a step of another kind booked in between (a rest) settles nothing
+    const rest = { mes: 'I rest.', is_user: true, is_system: true, extra: { avereth: { v: 4, events: [
+        { t: 'cmd.interpreted', d: { commands: [{ seq: 1, type: 'activity', kind: 'rest' }] } }, { t: 'cmd.resolved', d: { seq: 1, type: 'activity', status: 'resolved' } }] } } };
+    assert.match(turnBlock([...await readAgain(), rest, LOOK()], 20, product, {}).context.text, /^- The world reading of the last reply failed: its action 1 \(SEARCHES lantern mouse for a while\) is not booked/m);
+    // a typed search of the same kind whose telling never came (no receipt: authorized, not booked) settles nothing either
+    assert.match(turnBlock([...await readAgain(), structuredClone(B1[17]), LOOK()], 20, product, {}).context.text, OPEN_STEP, 'a told search whose narration never arrived booked nothing');
+    for (const change of [
+        events => events.find(e => e.t === 'check.recorded').d.at = 'loc.elsewhere',
+        events => events.splice(events.findIndex(e => e.t === 'scene.entered'), 1),
+        events => events.splice(events.findIndex(e => e.t === 'time.advanced'), 1),
+    ]) {
+        const attempted = structuredClone(B1[19]);
+        change(rec(attempted).events);
+        assert.match(turnBlock([...await readAgain(), attempted, LOOK()], 20, product, {}).context.text, OPEN_STEP);
+    }
+    // a HUD search for another quarry settles nothing
+    const other = structuredClone(B1[19]);
+    for (const e of other.extra.avereth.events) if (e.t === 'cmd.interpreted') for (const c of e.d.commands) c.what = 'glass heron';
+    assert.match(turnBlock([...await readAgain(), other, LOOK()], 20, product, {}).context.text, OPEN_STEP, 'a search for another quarry settles nothing');
 });
 
 // ------------------------------------------------------------------------------------------------ the hints (a)–(d)

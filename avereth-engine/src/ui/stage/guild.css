@@ -200,7 +200,7 @@
     line-height: 1.24;
 }
 .avs-questpin .g-pin-text strong { font-family: var(--avs-serif); font-size: 1.17em; }
-.avs-questpin .g-pin-text span { font-size: 13px; color: var(--avs-dim); }
+.avs-questpin .g-pin-text span { font-size: 14px; color: var(--avs-dim); }
 
 @container guild (max-width: 900px) {
     .avs-guild .g-toolbar { padding: .55em .75em; gap: .4em; }
@@ -239,7 +239,7 @@
 .g-pin-tools { display: grid; align-content: stretch; gap: 4px; }
 .g-pin-tools .g-quick {
     border: 1px solid #aa8d5caa; border-radius: 5px;
-    background: var(--avs-panel); font: inherit; font-size: 13px;
+    background: var(--avs-panel); font: inherit; font-size: 14px;
     color: var(--avs-gold); cursor: pointer; min-height: 31px; padding: 4px 9px;
 }
 .g-pin-tools .g-quick:focus-visible { outline: 2px solid var(--avs-gold); outline-offset: 1px; }

@@ -62,9 +62,17 @@ export function playSequence(overlay,api,result,arrange){
     speed.onchange=()=>api.setPace?.(Number(speed.value));
     const markers=root.querySelector('.ac-beats');
     const queue=root.querySelector('.ac-queue');
+    let roundShown=null;
     for(const entry of entries) {
         const li=document.createElement('li');
-        li.textContent=(entry.round!=null?'R'+entry.round+' · ':'')+entry.text;
+        li.dataset.kind=entry.kind;
+        if(entry.round!=null && entry.round!==roundShown){
+            const heading=document.createElement('strong');
+            heading.textContent=entry.round===0?'Opening':'Round '+entry.round;
+            li.append(heading);
+            roundShown=entry.round;
+        }
+        li.append(document.createTextNode(entry.text));
         list.append(li);
     }
     for(const beat of score) {

@@ -8,6 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent, Game } from '../helpers.js';
+import { skillDetails } from '../../src/commands.js';
 import { applyEvent } from '../../src/state.js';
 import { scaleCreature } from '../../src/npcgen.js';
 import { playerTurn } from '../../src/engine.js';
@@ -15,7 +16,7 @@ import { weaponNeed, actionsOf } from '../../src/derived.js';
 import { availableActions } from '../../src/action_input.js';
 import { skillEvidence, skillDrafts, offerSkills, acceptSkill } from '../../src/v4/skill_growth.js';
 import { composeSkill, techniqueOf, developSkill } from '../../src/skill_composer.js';
-import { skillOf } from '../../src/content.js';
+import { skillOf, findSkill } from '../../src/content.js';
 import { defineSkill, skillDefErrors } from '../../src/skills.js';
 import { itemProfile } from '../../src/v4/items.js';
 import { teacherWeapon } from '../../src/v4/growth.js';
@@ -284,4 +285,35 @@ test('Different catalogue techniques can reach E side by side even with matching
         }
         assert.deepEqual(skillDrafts(s, c), []);
     }
+});
+
+test('GPT-324-01/02 · legacy Razor Cut offers and names inherit only missing weapon families', () => {
+    const s = rogue('Evasive Step + Fan of Blades'), sh = s.entities.pc.sheet;
+    const id = 'rogue.razor_cut';
+    sh.level = 15;
+    sh.skills[id] = {prof:5,pp:0};
+    const book = events => events.forEach(e => applyEvent(s,e));
+    for (const fight of ['one','two']) book([{t:'growth.noted',d:{fight,marks:{[id]:{prof:5,patterns:[]}}}}]);
+    book(skillEvidence(s,c));
+    book(offerSkills(s,c,skillDrafts(s,c)).events);
+    const offer = s.decisions.find(d => d.replaces === id);
+    offer.skill.weapon_families = ['heavy'];
+    assert.match(acceptSkill(s,c,offer.id).refuse, /retain/);
+    delete offer.skill.weapon_families;
+    const result = acceptSkill(s,c,offer.id);
+    assert.ok(result.events, result.refuse);
+    book(result.events);
+    assert.equal(offer.skill.weapon_families, undefined);
+    assert.ok(!sh.skills[id] && sh.skills[offer.skill.id].prof === 5);
+    assert.ok(!s.decisions.some(d => d.id === offer.id));
+    assert.ok(acceptSkill(s,c,offer.id).refuse);
+    assert.deepEqual(s.skill_defs[offer.skill.id].weapon_families, K(id).weapon_families);
+    const saved = structuredClone(s);
+    delete saved.skill_defs[offer.skill.id].weapon_families;
+    const byName = findSkill(c,offer.skill.name,null,saved);
+    assert.deepEqual(byName, skillOf(c,offer.skill.id,saved));
+    const details = skillDetails(saved,c,offer.skill.name);
+    assert.equal(details,skillDetails(saved,c,offer.skill.id));
+    assert.match(details,/Requires a dagger or a sword/);
+    assert.equal(saved.skill_defs[offer.skill.id].weapon_families, undefined);
 });

@@ -13,6 +13,7 @@ import { tradeDraft } from '../trade_input.js';
 import { localTradePanel, tradeLocalOf, untoldTrade } from './counter.js';
 import { huntComment } from './quarry.js';
 import { guildRoutine, localGuildPanel, readArrivalBoard } from './guild_routine.js';
+import { localTravel } from './local_travel.js';
 import { nativeAction } from './native_actions.js';
 import { localApproach } from './travel_continuation.js';
 // Runtime V4 on a chat transcript (docs/RUNTIME_V4_PLAN.md §3): the host side of a V4 campaign. The same message
@@ -980,6 +981,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                     r.command = { panels: [lines.join('\n')], llm: null };
                 }
             }
+            if (!specialTurn(r)) localTravel({ before, r, outcome, settings, content, input:actionInput });
             if (mode !== 'narrated' && !r.action_error && outcome?.kind === 'combat') {
                 const t1 = Date.now();
                 const done = after(before, r.events);
@@ -1340,15 +1342,20 @@ export function readableAnswer(p, { negotiation = false } = {}) {
 }
 
 /** The emergency contract's request (§13.7.4: person, creature, object, place, halt, dead); the full one where the
- * extractor offers none. */
-function emergencyMessages(req, reply) {
+ * extractor offers none. ranOut: the first answer ran out of room before any line (runExtraction); it carries
+ * extract.js's nudge for an empty previous answer ("… Do not deliberate."), as the planner's retry carries PLAN_RAN_OUT. */
+function emergencyMessages(req, reply, { ranOut = false } = {}) {
     if (req.negotiation) return req.messages;
     try {
-        return extractorRequest(req.vocab, { catalog: req.catalog, actions: req.actions, player: req.player, expectedKeys: req.expectedKeys, reply, startScene: req.startScene }, { emergency: true })?.messages || req.messages;
+        return extractorRequest(req.vocab, { catalog: req.catalog, actions: req.actions, player: req.player, expectedKeys: req.expectedKeys, reply, startScene: req.startScene }, { emergency: true, ...(ranOut ? { previous: '', errors: ['ran out of room'] } : {}) })?.messages || req.messages;
     } catch {
         return req.messages;
     }
 }
+// Online run 19.12.2026 (BERICHT.md 5.7): every extractor call of the browser run ended at finish 'length' with all of its
+// 4000 tokens spent on reasoning and no text; the emergency retry went out with the same budget and no word of it and ran
+// out the same way. A retry after such an answer gets the nudge and this room (the planner's recovery, planMessage)
+export const EXTRACT_RAN_OUT_TOKENS = 6000;
 
 /**
  * Arch-Paket 4 (§13.7.4): read reply id with the extractor – one call with the full contract. An answer with at least one
@@ -1390,18 +1397,19 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
     let ms = 0;
     // one call: {parsed} with a usable answer, else {error, retryable, kind} (kind: what the emergency retry recovers from,
     // kept as the record's recovery for the runner's observation: transport, empty, invalid)
-    const read = async (messages, purpose) => {
+    const read = async (messages, purpose, overrides = {}) => {
         const outgoing = compactOutput
             ? [{ ...messages[0], content: messages[0].content + '\n' + COMPACT }, ...messages.slice(1)]
             : messages;
-        const response = await ask(llm, outgoing, purpose);
+        const response = await ask(llm, outgoing, purpose, overrides);
         calls.push(response.call);
         ms += response.ms;
         if (!response.ok && response.error !== 'no answer') return { error: response.error, retryable: !!response.retryable, kind: 'transport' };
         // Arch-P5 fix (GPT-P34-06): an empty answer is never a report (a report of nothing is its explicit line, extract.js
         // NOTHING_LINE): it has no usable line, the emergency retry's case (§13.7.4), whatever the steps ask
+        // (online run 19.12.2026, BERICHT.md 5.7: one that stopped at its length limit ran out of room, ranOut)
         if (!response.content?.trim())
-            return { error: 'no JSON text in extractor response', retryable: true, kind: 'empty' };
+            return { error: 'no JSON text in extractor response', retryable: true, kind: 'empty', ...(response.call?.finish === 'length' ? { ranOut: true } : {}) };
         const p = req.negotiation ? parseNegotiation(req.state,content,response.content,chat[id].mes)
             : parseExtraction(response.content, req.vocab, req.ids, req.expectedKeys,
                 { sceneRequired: req.sceneRequired, startScene: req.startScene, state: req.state, content, explicitArrivals: req.sceneRequired, reply: chat[id].mes });
@@ -1423,7 +1431,10 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
         emergency = true;
         recovery = got.kind;
         const first = got;
-        got = await read(emergencyMessages(req, chat[id].mes), 'extract_emergency');
+        // online run 19.12.2026 (BERICHT.md 5.7): an empty first answer that ran out of room gets the nudge and more room
+        // (EXTRACT_RAN_OUT_TOKENS); an empty answer that simply stopped, and an offer's reaction, keep the plain retry
+        const ranOut = !!first.ranOut && !req.negotiation;
+        got = await read(emergencyMessages(req, chat[id].mes, { ranOut }), 'extract_emergency', ranOut ? { maxTokens: EXTRACT_RAN_OUT_TOKENS } : {});
         if (!current()) return stale();
         if (!got.parsed && !got.error) got.error = first.error;
         if (!got.parsed && !got.dropped?.length && first.dropped?.length) got.dropped = first.dropped;
@@ -1446,6 +1457,18 @@ function parseNegotiation(state,content,text,prose) {
 
 /** The steps of the player's message whose answer the reply left open (never a way: it arrives by default, Arch-P3). */
 const leftOpen = (keys) => `Your last reply left open what happened to: ${keys.map((k) => `action ${k}`).join(', ')}; the engine treats it as not done.`;
+/**
+ * Online run 19.12.2026 (BERICHT.md 5.7): the steps a failed world reading left unbooked (failedExtraction). The reader
+ * failed, not the reply (browser run msg 18: the told hunt had shown the search, and "your last reply left open" blamed
+ * it); each step is named with the head of its action line, so the narrator knows which one it was.
+ */
+const unread = (steps) => `The world reading of the last reply failed: its ${steps.map(({ k, label }) => `action ${k}${label ? ` (${label})` : ''}`).join(', ')} ${steps.length > 1 ? 'are' : 'is'} not booked; the engine treats ${steps.length > 1 ? 'them' : 'it'} as not done.`;
+/** The head of step k's action line in an outcome (its verb and object: "SEARCHES lantern mouse for a while"), or null. */
+function stepLabel(outcome, k) {
+    const line = (outcome?.actions || []).find((l) => String(l).startsWith(`${k}. `));
+    const head = line ? String(line).split('\n')[0].replace(/^\d+\.\s*/, '').split(/[.:;]\s|\s\(/)[0].trim() : '';
+    return head.length > 60 ? `${head.slice(0, 60).replace(/\s+\S*$/, '')} …` : head || null;
+}
 
 /** Kampfregie: what the fight ends of local rounds between the last told reply and reply id granted (grantSnapshot). */
 // Handel Stufe 1.7 (Vertrag V5, one reader): and what local trades since then brought him (trade_local.grants, the same
@@ -1511,7 +1534,7 @@ function failedExtraction(chat, id, content, state, r, { hash, ms, error, hud, c
     const corrections = [...res.corrections];
     const keys = state.last?.outcome?.expected_keys || {};
     const open = Object.keys(keys).filter((k) => keys[k] !== 'go' && !OPTIONAL_ANSWERS.has(keys[k]));
-    if (open.length) corrections.push(leftOpen(open));
+    if (open.length) corrections.push(unread(open.map((k) => ({ k, label: stepLabel(state.last.outcome, k) }))));
     const view = display(msg, content, state, { ...res, events, incomplete }, hud);
     setRec(msg, {
         v: RECORD_V4, events, text_hash: hash, corrections, extraction, ...narration,

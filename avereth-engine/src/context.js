@@ -48,7 +48,7 @@ import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arriva
 import { profileOf, sourceText, gearText, gearMarketText, restoreText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
 import { sectionExits } from './v4/sections.js';
-import { travelTargetLines } from './v4/movement.js';
+import { travelTargetLines, streetsWay } from './v4/movement.js';
 
 const COMPACT_ROW_LIMIT = 170;
 export const DEFAULT_RULES_BUDGET = 800;
@@ -550,10 +550,13 @@ function stateNow(state, content, outcome) {
     const groups = new Set(b.hp.map((h) => state.entities[h.id]?.group).filter(Boolean));
     const before = (state.scene.present || []).filter((id) => !fought.has(id) && groups.has(state.entities[id]?.group) && state.entities[id].status === 'dead');
     const pc = b.hp.find((h) => h.id === 'pc');
+    // online run 19.12.2026 (BERICHT.md 5.7, calls 0015 and 0068): the board is the fight's snapshot from before a level-up
+    // at its end, so it said "Alaric 72/85 HP" under a head of "HP 72/95"; his maximum is the one of his sheet now
+    const pcMax = state.entities.pc?.sheet ? deriveCharacter(state.entities.pc.sheet, content).maxHp : pc?.max;
     const bits = [
         ...b.hp.filter((h) => h.id !== 'pc').map((h) => `${name(h.id)} ${fate(h)}${!h.state && state.scene.awareness[h.id] ? `; ${state.scene.awareness[h.id]} of Alaric` : ''}`),
         ...before.map((id) => `${sceneHandle(state, content, id)} DEAD (earlier)`),
-        `Alaric ${pc?.state === 'defeated' ? 'DOWN' : `${pc?.hp}/${pc?.max} HP`}`,
+        `Alaric ${pc?.state === 'defeated' ? 'DOWN' : `${pc?.hp}/${pcMax} HP`}`,
         outcome.ended ? 'fight OVER' : state.encounter?.negotiation ? 'awaiting negotiation result' : 'fight goes on, Alaric\'s Turn',
     ];
     return `STATE NOW — BINDING (end the reply so; no other foe): ${bits.join(' · ')}.${b.hp.some(h => h.id !== 'pc' && !h.state && state.scene.awareness[h.id] === 'aware') ? ' Current combat awareness supersedes earlier arrival/entry stealth; not proof of exact visual contact or identity.' : ''}`;
@@ -1257,7 +1260,7 @@ export function buildContext(state, content, opts = {}) {
         // one this turn's reading shows when the reply brings him to the hall (its conditional: arrival and reading in one
         // reply, no extra turn; the reading line says he sees none of it if the reply does not reach the hall)
         const reading = new Set((opts.outcome?.conditionals || []).filter((k) => k?.kind === 'board').flatMap((k) => k.listings || []));
-        const official = [...known.filter(q => q.status === 'active' || ((q.shown || reading.has(q.id)) && listedToday(state, q) && q.source?.branch === branch)),
+        const official = [...known.filter(q => q.status === 'active' || ((q.shown || reading.has(q.id)) && listedToday(state, q) && q.source?.branch === branch && (!hall || q.source.board === hall))),
             ...known.filter(q => ['completed','expired','abandoned'].includes(q.status) && (q.status !== 'expired' || q.shown) && (hallOf(state, state.scene.at) || mentioned(q.title, normText(input)))).slice(-3)];
         if (hall || QUEST_RE.test(input) || known.some(q => mentioned(q.title,normText(input))) ||
             opts.outcome?.resolutions?.some(r => /^(?:quest|guild|board)\./.test(r.type))) {
@@ -1265,7 +1268,19 @@ export function buildContext(state, content, opts = {}) {
             const cap = Number.isFinite(opts.outcome?.auth?.timeCap) ? opts.outcome.auth.timeCap : content.rules.time.default_cap_min;
             const later = !hallOf(state, state.scene.at) && today({ clock: { minute: state.clock.minute + cap } }) !== today(state);
             const posted = hall ? boardState(state, hall, reading, later, official.some((q) => q.status === 'listed')) : null;
-            const listing = [...official.map(q => `- ${q.id}: ${q.title} [${q.status}]`), ...(posted ? [`- ${posted}`] : [])];
+            // online run 19.12.2026 (BERICHT.md 5.7, calls 0024, 0044, 0048): once the titles were listed nothing forbade the
+            // story's own payouts and fresh notices ("The capture pays best" while it paid least; "Four new ones went up");
+            // with the titles the listing carries that rule, and where he read this hall's board today (here, or by this
+            // turn's reading) each notice's reward as the engine has it, the number his HUD shows
+            const readToday = q => {
+                if (q.status !== 'listed' || !hall || q.source?.board !== hall || hallOf(state,state.scene.at) !== hall) return false;
+                const minute = (q.last_read || q.shown)?.minute;
+                return reading.has(q.id) || (Number.isFinite(minute) && today({clock:{minute}}) === today(state));
+            };
+            const reward = (q) => (readToday(q) && Number.isFinite(q.payout_gold) ? ` — reward ${formatGold(q.payout_gold)}` : '');
+            const titled = official.filter((q) => q.status === 'listed');
+            const listing = [...official.map(q => `- ${q.id}: ${q.title} [${q.status}]${reward(q)}`), ...(posted ? [`- ${posted}`] : []),
+                ...(titled.length ? [`These [listed] notices are today's, as the engine has them: none is new, fresh or just posted. State or compare no payout, client, deadline or goal of theirs but the engine's${titled.some((q) => reward(q)) ? ' (each reward as listed here)' : ''}.`] : [])];
             // .281 F5a (§3.3.2): the rule text in the rules allowance; the listing (mandatory) keeps its authority sentence
             add('guild_rules', guildRule, 0);
             add('guild_authority', `OFFICIAL GUILD OFFERS (engine listing; only [listed] contracts are selectable, and one becomes Alaric's only by an ACCEPTS line of the engine):\n${listing.join('\n') || '- No official listings established.'}`, 0);
@@ -1318,7 +1333,7 @@ export function buildContext(state, content, opts = {}) {
         // Arch-Paket 3 (§13.4.5): the populations of the areas that matter now – where he is, where this turn's ways go, and
         // the areas of his active hunts
         const goals=(opts.outcome?.auth?.gos || []).filter(g=>!g.after && !g.guide && state.places[g.to] && !['unknown','false'].includes(state.places[g.to].known)).map(g=>g.to);
-        const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input);
+        const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input,content);
         if (brief) add('world_area',brief,0);
         const populations = localPops(state,goals,input);
         if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — fixed independently of Alaric; do not rescale, rename or replace them to make a contract easy. New individuals there use this supported kind, not unrelated weak wildlife. No mandatory attack or automatic spawn.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}${p.regional ? `, typically ${p.group.join('-')}, ${p.sign}.` : '; count and risk follow the actual encounter/contract, not his level.'}`).join('\n')}`, 0);
@@ -1765,15 +1780,21 @@ function journeyLine(state, here) {
  */
 function wayTimeLine(state, content, outcome) {
     if (!outcome?.auth?.c || !Number.isFinite(state.clock?.minute)) return '';
-    let from = state.scene.at, minutes = 0;
+    let from = state.scene.at, minutes = 0, out = true;
     for (const g of outcome.auth.gos || []) {
         if (g.booked) continue;
         if (g.halt || g.nearby || typeof g.to !== 'string' || !state.places?.[g.to] || dungeonOf(state, g.to) || trueDungeonOf(state, g.to) || dungeonOf(state, from)) return '';
-        if (g.to !== from) minutes += arrivalFloor(state, content, from, g.to);
+        if (g.to !== from) {
+            minutes += arrivalFloor(state, content, from, g.to);
+            // online run 19.12.2026: a way out into the streets of his town is no road (movement.js streetsWay)
+            if (!streetsWay(state, content, g.to, from)) out = false;
+        }
         from = g.to;
     }
     if (!minutes) return '';
-    return `WAY TIME — the engine books ${minutes} minutes on the road for this way: he arrives at about ${formatClock(state.clock.minute + minutes).replace(/^Day \d+, /, '')}. Let the way's length and the light match it.`;
+    const at = formatClock(state.clock.minute + minutes).replace(/^Day \d+, /, '');
+    if (out) return `WAY TIME — the engine books ${minutes} minutes for the way out into the streets: he is out in them at about ${at}. Let the way's length and the light match it.`;
+    return `WAY TIME — the engine books ${minutes} minutes on the road for this way: he arrives at about ${at}. Let the way's length and the light match it.`;
 }
 
 function whereLines(state, input, opts, content, notHere = null) {

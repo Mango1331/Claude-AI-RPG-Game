@@ -511,9 +511,9 @@
 
 /* ---- E4: the turn card under an answer (display only) -------------------------------------------------------------- */
 #chat .av-turncard { margin: .45em var(--mes-right-spacing, 30px) .1em 0; padding: .35em .5em; border: 1px solid var(--av-line); border-left: 3px solid var(--av-gold); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.95), rgba(21,18,14,.95)); color: var(--av-ink); font-size: .86em; }
-#chat .av-turncard-head { font-family: var(--av-head); color: var(--av-gold); font-size: .82em; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .25em; }
+#chat .av-turncard-head { font-family: var(--av-head); color: var(--av-gold); font-size: max(13px, .92em); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .25em; }
 #chat .av-turncard-chips { display: flex; flex-wrap: wrap; gap: .25em .35em; }
-#chat .av-turncard .av-chip { background: rgba(0,0,0,.18); }
+#chat .av-turncard .av-chip { font-size: max(14px, 1em); line-height: 1.4; background: rgba(0,0,0,.18); }
 #chat .av-turncard-details > summary { font-size: .9em; }
 #chat .mes:has(~ .mes[is_user="false"]:not([is_system="true"])) .av-turncard { opacity: .8; }
 

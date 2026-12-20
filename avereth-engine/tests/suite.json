@@ -84,6 +84,7 @@
         "tests/v4/r281_dungeon_lifecycle.test.js",
         "tests/v4/stage_guild_recall.test.js",
         "tests/v4/stage_guild_routine.test.js",
+        "tests/v4/local_travel.test.js",
         "tests/v4/mv317_trade_quests.test.js",
         "tests/v4/u38_trade.test.js"
       ]
@@ -155,6 +156,7 @@
         "tests/v4/action_persistence.test.js",
         "tests/v4/action_request_control.test.js",
         "tests/v4/arch4_failsoft.test.js",
+        "tests/v4/online_block.test.js",
         "tests/v4/arch5_gegenproben.test.js",
         "tests/v4/campaign_current.test.js",
         "tests/v4/g4_revision_timing.test.js",

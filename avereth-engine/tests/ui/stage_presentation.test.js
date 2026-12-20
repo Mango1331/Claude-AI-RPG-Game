@@ -139,3 +139,19 @@ test('U36 · keep the journey across a missing busy flag before receipt, cancel 
         }
     }
 });
+
+test('Local walk plays from the departure map and finishes once without a host job. Revision cancels.', async () => {
+    for(const replace of [false,true]){
+        const {screen:s,api,chat,sequence}=setup();
+        s.start(chat,1);
+        s.commit({chat,index:1,localWalk:true,selection:{kind:'go'},before:{at:'start'},after:{at:'end'},events:['moved']});
+        s.update({...api,pace:100},null);
+        assert.ok(s.plan());
+        assert.deepEqual(s.departure(),{at:'start'});
+        if(replace)chat[1]={...chat[1]};
+        await new Promise(resolve=>setTimeout(resolve,35));
+        s.update(api,null);
+        assert.deepEqual(sequence,replace?['travel','On the way','cancel']:['travel','On the way','end',['moved']]);
+        assert.equal(s.plan(),null);
+    }
+});

@@ -13,7 +13,7 @@ import { assertSandbox, sandboxRoot, acquireLock, ST_PINS, PORTS } from './sandb
 let tour;
 // Kampfregie (.303, Fachplan 12 P6): the targeted modes kampfregie and kommentar of isolated.mjs play their probe as this
 // stage mode's journey, with the probe's mock answers (a smoke, not an exploration: same setup, guard and teardown)
-const PROBES = { AVERETH_SMOKE_KAMPFREGIE: './kampfregie_smoke.mjs', AVERETH_SMOKE_KOMMENTAR: './kommentar_smoke.mjs' };
+const PROBES = { AVERETH_SMOKE_LOCAL_TRAVEL: './local_travel_smoke.mjs', AVERETH_SMOKE_KAMPFREGIE: './kampfregie_smoke.mjs', AVERETH_SMOKE_KOMMENTAR: './kommentar_smoke.mjs' };
 const probeFile = Object.entries(PROBES).find(([k]) => process.env[k] === '1')?.[1];
 const probe = probeFile ? (await import(probeFile)).probe : null;
 export const mockWindows=()=>tour?.windows || [];

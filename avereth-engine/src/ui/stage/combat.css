@@ -205,9 +205,13 @@
     max-height:96%;overflow:auto;color:var(--avs-ink,#fff9e8);background:#09151af2;
     border:1px solid #e3c18487;border-radius:4px;padding:4px 10px;box-shadow:0 6px 25px #0006;
 }
-.avs-combat.ac-results summary {color:var(--ac-accent);cursor:pointer;font-size:13px}
+.avs-combat.ac-results summary {color:var(--ac-accent);cursor:pointer;font-size:14px}
 .avs-combat.ac-results details[open] {width:min(97%,520px)}
-.avs-combat.ac-results ol {padding-left:22px;line-height:1.55;margin:9px 0}
+.avs-combat.ac-results ol {list-style:none;padding:0;line-height:1.5;margin:6px 0;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.avs-combat.ac-results li {padding:3px 4px}
+.avs-combat.ac-results li strong {display:block;color:var(--ac-accent);border-top:1px solid var(--ac-line);padding:5px 0;margin-top:3px}
+.avs-combat.ac-results li[data-kind=hit] {margin-inline-start:1em;padding-inline-start:.7em;border-inline-start:2px solid var(--ac-accent);color:#f4dfc2}
+.avs-combat.ac-results li[data-kind=end] {margin-top:5px;font-weight:bold;color:var(--ac-cyan)}
 .avs-combat .ac-cinema {
     container:arena / size;position:absolute;inset:0;overflow:hidden;isolation:isolate;
     background:linear-gradient(180deg,#040b10c9 0%,#09132340 23%,#05131c00 51%,#07101688 76%,#040c13f7 100%),

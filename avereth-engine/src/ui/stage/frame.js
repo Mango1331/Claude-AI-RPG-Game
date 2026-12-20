@@ -562,6 +562,7 @@ export function installStage({context,composer,enabled,projection,content,record
             const combat=!!opened || events.some(e=>e.t==='outcome.recorded' && e.d?.outcome?.kind==='combat');
             const step=!combat && chat[index].is_user && events.some(e=>e.t==='scene.position') &&
                 events.some(e=>e.t==='cmd.interpreted' && e.d.commands?.some(c=>c.type==='move'));
+            const localWalk=!narrated && !!r?.travel_local && events.some(e=>e.t==='scene.moved' && e.d.at===r.travel_local.to);
             const display=step || combat || events.some(e=>['xp.changed','level.up','dungeon.cleared','quest.status','coin.changed',
                 'guild.registered','guild.promoted','encounter.ended','skill.learned','skill.evolved','class.evolved','passive.gained','object.moved',
                 'object.created','decision.opened'].includes(e.t));
@@ -572,8 +573,8 @@ export function installStage({context,composer,enabled,projection,content,record
             if(before.failures?.length || after.failures?.length)return;
             const left=leaving && !document.hidden && modules.rewards?.arrowsLeft?.(before.state,after.state,events) || null;
             if(left && !display)notify(left);
-            if(!display && !narrated && !events.some(e=>['transaction.completed','service.granted','board.shown'].includes(e.t))){waits.cancel();return;}
-            const receipt={chat,index,message:chat[index],events,opened,combat,step,previousRevision:rev,
+            if(!display && !narrated && !localWalk && !events.some(e=>['transaction.completed','service.granted','board.shown'].includes(e.t))){waits.cancel();return;}
+            const receipt={chat,index,message:chat[index],events,opened,combat,step,localWalk,previousRevision:rev,
                 selection:r?.action_input?.selection,narrated,before:before.state,after:after.state};
             if(chat[index].is_user){
                 waits.commit(receipt);

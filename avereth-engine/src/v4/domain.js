@@ -548,6 +548,8 @@ export function applyDomainEvent(state, e) {
             for (const id of d.listings || []) {
                 const q = state.quests[id];
                 if (q && !q.shown) q.shown = { turn: state.turn, minute: state.clock.minute };
+                // every reading, not only the first (a notice hangs for days: context.js reads today's from the last)
+                if (q) q.last_read = { turn: state.turn, minute: state.clock.minute };
             }
             break;
         // audit only: the record of what was interpreted, resolved, applied or refused (board.failed: a board of the

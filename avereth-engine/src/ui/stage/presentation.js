@@ -7,6 +7,7 @@ export function presentation(host, modules, sound) {
     function cancel(){
         const previous=ctrl;
         clearTimeout(owner?.gap);
+        clearTimeout(owner?.arrival);
         owner?.activity?.cancel();
         owner=ctrl=null;
         try{previous?.cancel();}finally{host.replaceChildren();}
@@ -22,7 +23,7 @@ export function presentation(host, modules, sound) {
     }
     function commit(receipt){
         if(!current(receipt.chat) || receipt.index!==owner.index)return;
-        if(!receipt.narrated){cancel();return;}
+        if(!receipt.narrated && !receipt.localWalk){cancel();return;}
         owner.receipt=receipt;
         if(receipt.selection?.kind==='hunt.search' || receipt.events?.some(e=>e.t==='cmd.interpreted' && e.d.commands?.some(c=>c.kind==='search')) || receipt.after?.last?.outcome?.search_checks?.some(c=>c.quarry))owner.gesture='trail';
     }
@@ -58,6 +59,12 @@ export function presentation(host, modules, sound) {
         if(!current(chat) || !matches(chat,owner.handoff) || !matches(chat,reply) ||
             (reply && reply.message.mes!==reply.text) || api.motion==='off')return cancel();
         if(owner.done)return;
+        // Already booked on the user message, no narration or extractor handoff.
+        // Keep the departure map until the short walk ends. Never delay input.
+        if(receipt?.localWalk){
+            if(owner.background)return cancel();
+            phase='On the way';
+        }
         if(reply){
             if(!ctrl)return cancel();
             owner.done=true;
@@ -94,10 +101,11 @@ export function presentation(host, modules, sound) {
             const view={...api,phase,before,selection:receipt?.selection,
                 events:receipt?.events || [],sfx:sound.scope(),onDone};
             const plan=receipt && voyage.voyagePlan({...view,state:before},view.selection);
+            if(receipt?.localWalk && !plan)return cancel();
             owner.plan=plan;
             if(plan){
                 owner.departed=performance.now();
-                plan.panSeconds=Math.min(55,Math.max(8,expectedSeconds-4));
+                plan.panSeconds=receipt.localWalk ? 1 : Math.min(55,Math.max(8,expectedSeconds-4));
             }
             const el=host.ownerDocument.createElement('div');
             el.className='avs-passage';el.dataset.travel=String(!!plan);
@@ -105,6 +113,16 @@ export function presentation(host, modules, sound) {
             owner.played=receipt;
             ctrl=plan?voyage.playVoyage(el,{...view,state:before,plan}):
                 interlude.playInterlude(el,{...view,state:receipt?.after || state});
+            if(receipt?.localWalk && owner===lock){
+                owner.arrival=setTimeout(()=>{
+                    if(owner!==lock)return;
+                    if(!current(chat) || globalThis.document?.hidden)return onDone();
+                    owner.done=true;
+                    owner.plan=null;
+                    ctrl.finish({...api,state:receipt.after,events:receipt.events});
+                    api.update?.();
+                },api.motion==='reduced' ? 240 : 1000/(api.pace || 1));
+            }
         }else if(owner.phase!==phase)ctrl.update(phase);
         if(owner){
             const ambient=!ctrl?.trade && host.firstElementChild?.dataset?.travel==='false';

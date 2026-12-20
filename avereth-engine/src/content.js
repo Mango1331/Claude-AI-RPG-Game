@@ -285,20 +285,24 @@ export function itemEffectOf(content, thing) {
 export function skillOf(content, id, state = null) {
     const defs = state?.skill_defs;
     const own=defs && Object.prototype.hasOwnProperty.call(defs,id) ? defs[id] : null;
+    return own ? resolvedSkill(content, own) : content.skills.get(id) || null;
+}
+
+export function resolvedSkill(content, own) {
     // A .323 save may already contain an evolution of a formerly unrestricted
     // cut. Resolve the catalogue binding without changing the saved definition.
-    if (own?.base_skill && !own.weapon_families) {
+    if (own?.base_skill && own.weapon_families === undefined) {
         const families=content.skills.get(own.base_skill)?.weapon_families;
         if (families) return {...own,weapon_families:families};
     }
-    return own || content.skills.get(id) || null;
+    return own;
 }
 
 /** Patch 9B-1: the Skills of a name, static and this campaign's dynamic ones (normalized name). */
 export function skillsNamed(content, name, state = null) {
     const key = normText(name);
     const own = Object.values(state?.skill_defs || {}).filter((s) => normText(s.name) === key);
-    return [...own, ...(content.skillsByName.get(key) || [])];
+    return [...own.map(def => resolvedSkill(content, def)), ...(content.skillsByName.get(key) || [])];
 }
 
 /** The names of all Skills a campaign can name (normalized): the content's and its dynamic ones. */

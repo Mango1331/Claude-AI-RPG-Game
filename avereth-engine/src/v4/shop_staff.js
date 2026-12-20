@@ -6,7 +6,7 @@ import {tradeOf} from './counter.js';
 import {fixedAddress} from './geography.js';
 import {shopJobs, tradeOpenNow} from './settlement.js';
 import {hallOf, membership} from './domain.js';
-import {DESK_ROLE} from './guild.js';
+import {DESK_ROLE, deskStaff} from './guild.js';
 
 function postStaff(s, emit, id, occupation, why, trade) {
     const at=s.scene.at;
@@ -60,6 +60,12 @@ function onDuty(s,e) {
         s.scene.awareness[e.id]!=='unaware' && role && (!role.visibility || role.visibility==='public') && DESK_ROLE.test(role.o);
 }
 
+// The player and the scene must agree on one available public attendant.
+export function staffedDesk(s) {
+    const staff=hallStaff(s,s.scene.at);
+    return staff.length===1 && onDuty(s,staff[0]) && deskStaff(s).includes(staff[0].id);
+}
+
 // "Registrar" and "clerk" can refer to the same person. Only a sole public
 // attendant can bind, and only the anonymous routine may gain a new name.
 export function guildAttendant(s, line) {
@@ -77,12 +83,12 @@ export function guildAttendant(s, line) {
 // A saved visit with no clerk can recover on the next ordinary reply.
 export function staffGuildDesk(s, emit, arrival) {
     const hall=s.scene.at;
-    if (!hall || hallOf(s,hall)!==hall || membership(s) || !quiet(s) ||
+    if (!hall || hallOf(s,hall)!==hall || !quiet(s) ||
         (!arrival && !s.places[hall].visited)) return;
     const id=deskId(hall);
     const staff=hallStaff(s,hall);
     if (!staff.length) {
-        if (!s.entities[id]) postStaff(s,emit,id,'Guild clerk','guild_desk');
+        if (!membership(s) && !s.entities[id]) postStaff(s,emit,id,'Guild clerk','guild_desk');
         return;
     }
     // Never fill a hidden, ambiguous or explicitly vacant post with a second

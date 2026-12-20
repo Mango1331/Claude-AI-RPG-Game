@@ -43,7 +43,7 @@ import { statusModel } from './src/ui/model/status.js';
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, combatNarration: COMBAT_DEFAULT.mode, xpMultiplier: 1, settingsRev: SETTINGS_REV };
+const DEFAULTS = { enabled: true, compactHistory: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, combatNarration: COMBAT_DEFAULT.mode, travelNarration: 'visited', xpMultiplier: 1, settingsRev: SETTINGS_REV };
 const LLM_TIMEOUT_MS = 120000;
 
 let content = null;
@@ -846,6 +846,10 @@ function mountSettings() {
     <div class="inline-drawer-content">
       <label class="avereth-row"><input type="checkbox" id="avereth_enabled"> Engine active</label>
       ${secureContextNote()}
+      <label class="avereth-row" title="Only walks selected without extra text on familiar routes can resolve locally. First visits and events are always narrated.">Travel narration <select id="avereth_travelnarration">
+        <option value="visited">Summarize familiar walks</option>
+        <option value="always">Narrate every journey</option>
+      </select></label>
       <label class="avereth-row" title="Combat narration for HUD actions. Adaptive reserves full narration for story events and significant opponents. Routine rounds resolve locally. Optional commentary can follow. Narrated tells every round. Mechanical shows the stage and a summary. Custom text, negotiations, death and character development still get narration. Without the stage, only Mechanical skips routine narration.">Combat narration <select id="avereth_combatnarration">
         <option value="adaptive">Adaptive (story moments and highlights)</option>
         <option value="narrated">Narrated (every round)</option>
@@ -907,6 +911,7 @@ function mountSettings() {
         });
     };
     bind('avereth_enabled', 'enabled');
+    bind('avereth_travelnarration', 'travelNarration', String);
     bind('avereth_combatnarration', 'combatNarration', String);
     bind('avereth_catalogcaps', 'catalogCaps');
     bind('avereth_hintslot', 'hintSlot');

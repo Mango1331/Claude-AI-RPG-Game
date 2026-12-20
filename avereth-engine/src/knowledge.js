@@ -1141,7 +1141,39 @@ export function perceivers(state) {
 export function entityLabel(state, id) {
     const e = state.entities[id];
     if (!e) return id;
-    return e.name || (e.descriptors && e.descriptors[0] ? `the ${e.descriptors[0]}` : id);
+    return e.name || (e.descriptors && e.descriptors[0] ? `the ${lookLabel(e)}` : id);
+}
+
+// the stored cut of a descriptor (delta.js, world.js: 40 characters)
+const DESCRIPTOR_CUT = 40;
+const TRAILING_SMALL_WORD = /\s+(?:the|a|an|and|or|of|with|at|in|on|to|by|for|from|its|his|her|their)$/i;
+/**
+ * The look of one without a name, for "the <look>". Online run 19.12.2026 (BERICHT.md 5.7; run1 calls 15–43, run2 calls
+ * 59–78): a descriptor is stored cut at 40 characters and may bring its own article, so the facts the narrator read were
+ * "the the biggest of them, heavy-shouldered, i status dead" and "the rat-shaped, two hand-spans long, wide ea". No second
+ * article; a cut descriptor ends at a word boundary (its last word is whole where the traits, the whole description,
+ * go on with a space or a mark), and at its last whole clause where the cut fell inside one.
+ */
+export function lookLabel(e, d = e?.descriptors?.[0]) {
+    const raw = String(d ?? '').trim();
+    let text = raw;
+    // cut where the stored descriptor was (lookOf passes a look whose ref letter it dropped: a cut "…and a g" comes in
+    // as 38 characters); a descriptor the whole description ends with is whole however long it is
+    const cut = raw.length >= DESCRIPTOR_CUT || (!!raw && (e?.descriptors || []).some((x) => String(x).length >= DESCRIPTOR_CUT && lookText(x) === raw));
+    const whole = String(e?.traits || '').toLowerCase();
+    const told = !!raw && whole.startsWith(raw.toLowerCase());
+    if (cut && !(told && whole.length === raw.length)) {
+        const next = told ? whole.charAt(raw.length) : '';
+        // shorter than the cut: lookText already dropped the cut word's one letter, its last word is whole
+        const wordWhole = raw.length < DESCRIPTOR_CUT || (!!next && /[^\p{L}\p{N}'-]/u.test(next));
+        if (!wordWhole) text = text.replace(/\s*[^\s,;:]*$/, '');
+        const clauseWhole = /[,;:]$/.test(text) || (!!next && wordWhole && /[,;:.]/.test(next));
+        text = text.replace(/[\s,;:]+$/, '');
+        if (!clauseWhole && /[,;:]/.test(text)) text = text.replace(/[,;:][^,;:]*$/, '');
+        while (TRAILING_SMALL_WORD.test(text)) text = text.replace(TRAILING_SMALL_WORD, '');
+    }
+    const bare = (x) => x.replace(/^(?:the|a|an)\s+/i, '').replace(/[\s,;:]+$/, '');
+    return bare(text) || bare(raw);
 }
 
 /**
@@ -1150,10 +1182,10 @@ export function entityLabel(state, id) {
  */
 export function lookOf(e) {
     const own = new Set(normText(e.name || '').split(' ').filter(Boolean));
-    // a ref's index is no look: "rat_a", "rat_2" are a rat
-    return (e.descriptors || []).map((d) => String(d).replace(/[_.]+/g, ' ').replace(/\s*\d+$/, '').replace(/\s+[a-z]$/i, '').trim())
-        .find((d) => d && !normText(d).split(' ').every((w) => own.has(w))) || null;
+    return (e.descriptors || []).map(lookText).find((d) => d && !normText(d).split(' ').every((w) => own.has(w))) || null;
 }
+// a descriptor as a look: a ref's index is no look ("rat_a", "rat_2" are a rat)
+const lookText = (d) => String(d).replace(/[_.]+/g, ' ').replace(/\s*\d+$/, '').replace(/\s+[a-z]$/i, '').trim();
 
 /**
  * How the player can name an entity: its name as far as the story has said it (known_name: the part said so far, ''
@@ -1165,7 +1197,7 @@ export function playerLabel(state, id) {
     if (!e || e.known_name === undefined || e.known_name === null) return entityLabel(state, id);
     if (e.known_name) return e.known_name;
     const look = lookOf(e);
-    return look ? `the ${look}` : e.kind === 'creature' ? 'a creature' : 'a stranger';
+    return look ? `the ${lookLabel(e, look)}` : e.kind === 'creature' ? 'a creature' : 'a stranger';
 }
 
 /** Label for an entity id OR a content location/faction id (used when rendering facts). */
@@ -1173,10 +1205,11 @@ export function anyLabel(state, content, id) {
     const e = state.entities[id];
     // Patch 3 (live 18.10.2026: four wolves of one pack were each "the lean grey-brown wolves at the ivy-hung q" in the
     // facts the narrator and the extractor read): an unnamed creature that shares its look with another one is shown
-    // with its scene handle ("Wolf B"). A view at read time; no record keeps it
+    // with its scene handle ("Wolf B"). A view at read time; no record keeps it. The look compared is the one shown
+    // (lookLabel ends a cut descriptor at its last whole clause: two wolves cut differently can read the same)
     if (e && !e.name && e.kind === 'creature' && e.descriptors?.[0]) {
-        const look = normText(e.descriptors[0]);
-        if (Object.values(state.entities).some((x) => x.id !== id && x.kind === 'creature' && !x.name && normText(x.descriptors?.[0] || '') === look)) {
+        const look = normText(lookLabel(e));
+        if (Object.values(state.entities).some((x) => x.id !== id && x.kind === 'creature' && !x.name && x.descriptors?.[0] && normText(lookLabel(x)) === look)) {
             return `${entityLabel(state, id)} (${sceneHandle(state, content, id)})`;
         }
     }

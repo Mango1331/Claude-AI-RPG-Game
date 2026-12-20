@@ -196,7 +196,7 @@ function field(v,panel,api,cs,a,p,cast) {
         tracks+=empty;
         const start=tracks+1;
         tracks+=people.length;
-        const position=exact?'x '+signed(x):f.id==='pc'?'Alaric':'';
+        const position=exact?'x '+signed(x):f.id==='pc'?f.label:'';
         const text=exact?f.band+(f.steps?' ('+signed(f.dx)+')':''):f.id==='pc'?'':f.band || 'Unknown';
         const inReach=reach && !(p?.paths||[]).some(m=>m.when==='before') && v.origin==='pc' && f.band && bandRank(f.band)<=bandRank(reach);
         const destination=exact && p?.paths?.some(m=>m.to===x);

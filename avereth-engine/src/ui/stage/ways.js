@@ -44,6 +44,9 @@ export function shortcuts(state, travel) {
             glyph = 'exit'; label = 'Leave'; priority = 4;
         } else if (o.scope === 'action' && o.group === 'here' && dest?.kind === 'interior' && dest.parent === here?.id) {
             glyph = 'door'; label = dest.name; priority = 5;
+        } else if (o.kind==='go' && o.to===previous && o.group==='here' && !site.complex) {
+            glyph='steps'; route='back'; label='Back'; priority=3;
+            detail=o.label+(o.minutes!=null?' · '+o.minutes+' min':'');
         } else continue;
         ways.push({key:o.key,glyph,route:route || glyph,label,priority,detail,title:[o.label,o.sub].filter(Boolean).join(' · ')});
     }

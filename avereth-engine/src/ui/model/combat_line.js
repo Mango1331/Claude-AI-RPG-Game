@@ -67,7 +67,7 @@ export function combatLine(state, label) {
         const c = enc.combatants[id];
         const was = Number.isFinite(before[id]) && before[id] !== line.x[id] ? before[id] : null;
         return {
-            id, label: id === 'pc' ? 'Alaric' : label(id), side: id === 'pc' ? 'pc' : c.side, x: line.x[id],
+            id, label: id === 'pc' ? (state.entities?.pc?.name || 'You') : label(id), side: id === 'pc' ? 'pc' : c.side, x: line.x[id],
             hp: c?.current.hp ?? null, max: c?.fixed.max_hp ?? null, toPc: id === 'pc' ? null : lineBand(line, 'pc', id),
             before: was, beforeBand: was === null ? null : lineBand({ x: { pc: line.x.pc, at: was } }, 'pc', 'at'), moveOnly: moveOnly.has(id),
         };

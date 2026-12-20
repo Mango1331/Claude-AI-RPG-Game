@@ -14,6 +14,7 @@ import { applyEvent, emptyState } from './state.js';
 import { startCampaign, turnContext } from './engine.js';
 import { endHistoryMark } from './v4/turn_end.js';
 import { AFTER_TRAVEL_TYPES } from './v4/commands.js';
+import { placeName } from './v4/domain.js';
 import { hash32, clone, hasTrackerBlocks, stripTrackerBlocks, ENGINE_VERSION } from './util.js';
 
 import { combatChronicle } from './v4/combat_truth.js';
@@ -297,11 +298,13 @@ export function lastToldIndex(chat, u) {
     return q;
 }
 
+/** A local walk (local_travel.js) between reply p and input u. */
+const walkedSince = (chat, p, u) => chat.slice(Math.max(p, -1) + 1, u).some((m) => m?.is_user && activeMessage(m) && !m.avereth_unplayed && rec(m)?.travel_local);
 /** The turn end (§4.9) of the last story reply at or before reply index p, past System answers; null without one. */
-function lastStoryEnd(chat, p) {
+function lastStoryEnd(chat, p, u) {
     let q = p;
     while (q >= 0 && rec(chat[q])?.system_answer) q = lastReplyIndex(chat, q);
-    return q >= 0 ? rec(chat[q])?.end || null : null;
+    return q >= 0 && !walkedSince(chat,q,u) ? rec(chat[q])?.end || null : null;
 }
 
 /** The engine block for player message u: the state after that message, the reply before it, the host's settings. */
@@ -330,10 +333,19 @@ function outfitChange(chat, u, p, state, content) {
 // resolved step, else the booked events of a native step. A paid #pay card keeps its own line (paidCardFacts), a change
 // of outfit its own (outfitChange); a refused or waiting step booked nothing and is not named.
 const RECEIPT_DIRECTION = /\s*\([^()]*\b(?:tell|narrate|display\w*|mention)\b[^()]*\)/gi;
+const RECEIPT_CHARS = 200;
+// online run 19.12.2026 (BERICHT.md 5.7, calls 0007, 0027, 0055): the registration's receipt was cut at 200 characters
+// inside its last clause ("he receives his …"), so the Guild plate he got was never named. A long first sentence first
+// loses its asides in parentheses, the steps' explanations; one still too long ends at its last whole clause (a word
+// boundary where it has none), never between a verb and its object.
 function receiptLine(line) {
     const text = String(line).split('\n')[0].replace(/^\d+\.\s*/, '').replace(RECEIPT_DIRECTION, '').replace(/\s+—\s+[A-Z ]+:$/, '.').trim();
-    const first = /^.*?[.!](?=\s|$)/.exec(text)?.[0] || text;
-    return first.length > 200 ? `${first.slice(0, 200).replace(/\s+\S*$/, '')} …` : first;
+    let first = /^.*?[.!](?=\s|$)/.exec(text)?.[0] || text;
+    if (first.length > RECEIPT_CHARS) first = first.replace(/\s*\([^()]*\)/g, '');
+    if (first.length <= RECEIPT_CHARS) return first;
+    const cut = first.slice(0, RECEIPT_CHARS);
+    const clause = cut.replace(/[;,][^;,]*$/, '');
+    return `${clause !== cut && clause.length > RECEIPT_CHARS / 2 ? clause : cut.replace(/\s+\S*$/, '')} …`;
 }
 function nativeReceipt(s, events) {
     const out = [];
@@ -357,6 +369,12 @@ export function bookedSince(chat, p, u, state) {
         if (!events.length || events.some((e) => String(e.t).startsWith('creation.')) || (rec(m)?.command && events.some((e) => e.t === 'decision.closed' && e.d?.expect))) continue;
         // Handel Stufe 1.7: a local trade with its receipt has its own block (tradeSinceBlock, from the last told reply)
         if (rec(m)?.trade_local) continue;
+        // local travel (local_travel.js, only with travelNarration 'visited'): the walk has no reply that told it
+        if (rec(m)?.travel_local) {
+            const t = rec(m).travel_local;
+            lines.push(`He walked to ${placeName(state, t.to)} (${t.minutes} min on the way).`);
+            continue;
+        }
         if (rec(m)?.command && events.some(e => e.t === 'scene.position')) continue;
         for (const e of events) {
             if (e.t === 'entity.updated' && e.d.set?.custody === 'pc')
@@ -391,6 +409,35 @@ export function tradeSinceBlock(chat, p, u) {
     return `LOCAL TRADE SINCE THE LAST REPLY (Alaric's clicks at the counter, booked by the engine with a receipt and no reply; they stand as done: the goods and the coin changed hands; nobody offers, asks for, pays or hands them over again)${lines.length > shown.length ? `, the last ${shown.length} of ${lines.length}` : ''}:\n${shown.map((l) => `- ${l}`).join('\n')}`;
 }
 
+// Expire prompt advice only. The original correction and the ledger are immutable.
+// A local hunt can supersede an unread search, but only with real contact at the
+// same site. Authorization, another quarry or an unrelated receipt prove nothing.
+const OPEN_STEPS = /^(?:The world reading of the last reply failed: its|Your last reply left open what happened to:) action (\d+)/;
+function staleStepAdvice(chat, p, u, line) {
+    const match = OPEN_STEPS.exec(line);
+    if (!match) return false;
+    const played = m => m?.is_user && activeMessage(m) && !m.avereth_unplayed;
+    const later = chat.slice(p + 1, u).filter(m => played(m) && messageEvents(m).some(e => e.t === 'turn.begun'));
+    // Same horizon as BOOKED SINCE. Never claim these old steps succeeded.
+    if (later.length > 4) return true;
+    if (!later.length || /\baction \d/.test(line.slice(match[0].length))) return false;
+    const seq = Number(match[1]);
+    const search = events => {
+        const cmd = events.findLast(e => e.t === 'cmd.interpreted')?.d.commands?.find(c => c.seq === seq);
+        const check = events.find(e => e.t === 'check.recorded' && e.d.seq === seq && e.d.hunt && e.d.search)?.d;
+        return cmd?.type === 'activity' && cmd.kind === 'search' && cmd.what && cmd.what === check?.what && check.at ? check : null;
+    };
+    const input = chat.slice(0, p).findLast(played);
+    const old = input && search(messageEvents(input));
+    return !!old && later.some(m => {
+        const events = messageEvents(m), next = search(events);
+        return rec(input)?.action_input?.selection?.quest === rec(m)?.action_input?.selection?.quest &&
+            next?.at === old.at && next.what === old.what && next.result?.kind === 'contact' &&
+            next.result.ids?.some(id => events.some(e => e.t === 'scene.entered' && e.d.id === id)) &&
+            events.some(e => e.t === 'time.advanced' && e.d.why === 'activity' && e.d.minutes > 0);
+    });
+}
+
 export function turnBlock(chat, u, content, settings = {}) {
     const r = rec(chat[u]);
     const { state, errors, failures } = foldChat(chat, u + 1);
@@ -415,10 +462,11 @@ export function turnBlock(chat, u, content, settings = {}) {
     const context = turnContext(state, content, {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,
-        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...booked, ...restCut, ...(prev && !prev.system_answer ? pCorrections(prev) : [])],
+        corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}${hudSelectionLine(r.action_input)}`] : []), ...notExecuted, ...outfitChange(chat,u,p,state,content), ...paidCards, ...booked, ...restCut, ...(prev && !prev.system_answer ? pCorrections(prev).filter((c) => !staleStepAdvice(chat, p, u, c)) : [])],
         // Fachplan Reise/Ort/Szene §4.9 (E1, AK3): the turn end of the last story reply, for WHERE and its bridge
         // (src/v4/turn_end.js); a System answer asked in between (about that very line) does not take it away
-        lastEnd: lastStoryEnd(chat, p),
+        // (a local walk since then moved him on: that reply's end no longer says where he is, nor what he missed)
+        lastEnd: lastStoryEnd(chat, p, u),
         lastReply: p >= 0 ? chat[p].mes : '',
         chronicle: (state.encounter || state.last?.outcome?.kind === 'combat') ? combatChronicle(chat.slice(0, u + 1), messageEvents) : null,
         combatSince,

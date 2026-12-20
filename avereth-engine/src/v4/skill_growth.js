@@ -23,7 +23,7 @@
 //              growth.decided, decision.closed
 //
 // Nothing here calls an LLM or a die; a reload, a swipe or a replay reads the booked events.
-import { skillOf } from '../content.js';
+import { skillOf, resolvedSkill } from '../content.js';
 import { clone, hash32 } from '../util.js';
 import { defineSkill, learnSkill, skillFightQualifies, skillDefErrors, rankBar } from '../skills.js';
 import { developSkill, STEPS, STEP_ORDER, techniqueShape } from '../skill_composer.js';
@@ -277,7 +277,7 @@ export function acceptSkill(s, content, ref) {
     const ev = evidenceOf(s)[offer.evidence];
     if (!ev || ev.status !== 'offered') return no(`${offer.skill.name} is no longer offered`);
     const sheet = s.entities.pc.sheet;
-    const def = offer.skill;
+    const def = offer.replaces && offer.replaces === offer.skill.base_skill ? resolvedSkill(content, offer.skill) : offer.skill;
     const from = offer.replaces ? sheet.skills[offer.replaces] : null;
     if (offer.replaces && !from) return no(`he no longer has ${offer.replaces_name || offer.replaces}`);
     if (offer.replaces && (from.prof || 1) < 5) return no(`${offer.replaces_name} is not at P5`);

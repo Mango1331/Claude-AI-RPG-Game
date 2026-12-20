@@ -4,7 +4,7 @@ import { naturalText } from '../action_text.js';
 import { applyEvent } from '../state.js';
 import { previewCommand } from './commands.js';
 import { hallOf, listedToday, listingsOf, membership, settlementOf } from './domain.js';
-import { slipMarks } from './guild.js';
+import { deskStaff, slipMarks } from './guild.js';
 
 const ROUTINES = ['guild.register', 'guild.promote', 'quest.accept', 'quest.turn_in', 'board.read'];
 
@@ -15,6 +15,10 @@ export function guildRoutine(input, state, content) {
         || !ROUTINES.includes(input.selection?.kind) || !hallOf(state, state.scene.at)
         || input.text !== naturalText(input.selection, state, content)) return null;
     if (input.selection.kind === 'quest.accept' && !state.quests?.[input.selection.quest]?.shown) return null;
+    // A public board needs no attendant. Leave an empty or ambiguous
+    // counter to narration, including a member asking for a promotion.
+    if (['quest.accept','quest.turn_in','guild.promote'].includes(input.selection.kind) &&
+        deskStaff(state).length !== 1) return null;
     return input.selection;
 }
 
@@ -30,7 +34,10 @@ export function readArrivalBoard(before, result, content) {
     const read = previewCommand(s, content, { type: 'board.read', rank });
     if (read.status !== 'resolved' || !read.events.some(e => e.t === 'board.shown')) return;
     for (const e of read.events) applyEvent(s, e);
-    result.events.splice(result.events.length - 1, 0, ...read.events); // before extract.applied
+    // A local walk has no extraction marker. Keep all other events in order.
+    const last = result.events.at(-1)?.t;
+    const index = result.events.length - (last === 'extract.applied' || last === 'extract.failed' ? 1 : 0);
+    result.events.splice(index, 0, ...read.events);
 }
 
 function receipt(selection, state, events) {

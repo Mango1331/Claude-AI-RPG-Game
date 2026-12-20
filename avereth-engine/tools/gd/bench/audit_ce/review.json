@@ -1,0 +1,191 @@
+{
+  "receipts": [
+    {
+      "state": "open",
+      "n": 12,
+      "received": 0,
+      "loss": 12
+    },
+    {
+      "state": "accepted",
+      "n": 12,
+      "received": 12,
+      "loss": 0
+    }
+  ],
+  "market": [
+    {
+      "quality": "superior",
+      "n": 288,
+      "control": 269,
+      "choice": 275,
+      "switches": [
+        "sword/6/411/1",
+        "sword/24/410/0",
+        "sword/24/413/0",
+        "sword/24/418/0",
+        "sword/24/419/0",
+        "sword/24/421/0"
+      ]
+    },
+    {
+      "quality": "fine",
+      "n": 96,
+      "control": 94,
+      "choice": 96,
+      "switches": [
+        "dagger/6/416/0",
+        "dagger/6/420/0"
+      ]
+    }
+  ],
+  "bear": {
+    "normal sword": {
+      "n": 48,
+      "win0": 48,
+      "win1": 48,
+      "only0": 0,
+      "only1": 0,
+      "moreEntry1": -46,
+      "lessCost1": -50,
+      "faster0": 10,
+      "faster1": 0
+    },
+    "elite sword": {
+      "n": 48,
+      "win0": 0,
+      "win1": 0,
+      "only0": 0,
+      "only1": 0,
+      "moreEntry1": -45,
+      "lessCost1": 0,
+      "faster0": 0,
+      "faster1": 0
+    },
+    "normal dagger": {
+      "n": 48,
+      "win0": 48,
+      "win1": 48,
+      "only0": 0,
+      "only1": 0,
+      "moreEntry1": -50,
+      "lessCost1": -42,
+      "faster0": 5,
+      "faster1": 0
+    },
+    "elite dagger": {
+      "n": 48,
+      "win0": 6,
+      "win1": 3,
+      "only0": 3,
+      "only1": 0,
+      "moreEntry1": -51,
+      "lessCost1": 0,
+      "faster0": 0,
+      "faster1": 0
+    },
+    "normal shortbow": {
+      "n": 48,
+      "win0": 48,
+      "win1": 48,
+      "only0": 0,
+      "only1": 0,
+      "moreEntry1": 71,
+      "lessCost1": -8,
+      "faster0": 1,
+      "faster1": 0
+    },
+    "elite shortbow": {
+      "n": 48,
+      "win0": 17,
+      "win1": 15,
+      "only0": 2,
+      "only1": 0,
+      "moreEntry1": 70,
+      "lessCost1": 0,
+      "faster0": 0,
+      "faster1": 0
+    },
+    "normal staff": {
+      "n": 48,
+      "win0": 48,
+      "win1": 48,
+      "only0": 0,
+      "only1": 0,
+      "moreEntry1": -116,
+      "lessCost1": 52,
+      "faster0": 5,
+      "faster1": 0
+    },
+    "elite staff": {
+      "n": 48,
+      "win0": 35,
+      "win1": 35,
+      "only0": 0,
+      "only1": 0,
+      "moreEntry1": -116,
+      "lessCost1": 173,
+      "faster0": 2,
+      "faster1": 0
+    }
+  },
+  "openBow": {
+    "normal": {
+      "n": 24,
+      "win0": 24,
+      "win1": 24,
+      "only0": 0,
+      "only1": 0,
+      "moreEntry1": 71,
+      "lessCost1": 0,
+      "faster0": 0,
+      "faster1": 0
+    },
+    "elite": {
+      "n": 24,
+      "win0": 15,
+      "win1": 13,
+      "only0": 2,
+      "only1": 0,
+      "moreEntry1": 70,
+      "lessCost1": 0,
+      "faster0": 0,
+      "faster1": 0
+    }
+  },
+  "boards": [
+    {
+      "rank": "F",
+      "boards": 65,
+      "local": 7,
+      "follow": 5,
+      "two": 5,
+      "issues": 0
+    },
+    {
+      "rank": "E",
+      "boards": 65,
+      "local": 14,
+      "follow": 11,
+      "two": 5,
+      "issues": 0
+    }
+  ],
+  "routes": {
+    "n": 10,
+    "guideFasterByTen": 10,
+    "explicitOrInGoal": 0,
+    "waitActions": [
+      2,
+      2,
+      2,
+      6,
+      6,
+      6,
+      8,
+      12,
+      12,
+      14
+    ]
+  }
+}

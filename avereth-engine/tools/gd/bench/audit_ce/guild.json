@@ -1,0 +1,846 @@
+{
+  "summary": [
+    {
+      "rank": "F",
+      "boards": 65,
+      "local": 7,
+      "follow": 5,
+      "two": 5,
+      "issues": 0
+    },
+    {
+      "rank": "E",
+      "boards": 65,
+      "local": 14,
+      "follow": 11,
+      "two": 5,
+      "issues": 0
+    }
+  ],
+  "rows": [
+    {
+      "rank": "F",
+      "seed": 101,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 102,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 103,
+      "local": "full",
+      "follow": "full",
+      "wait": 1345,
+      "waitActions": 2,
+      "pay": 45,
+      "xp": 115,
+      "minutes": 50,
+      "inputs": 7,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 40,
+      "both": 50
+    },
+    {
+      "rank": "F",
+      "seed": 104,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 105,
+      "local": "full",
+      "follow": "not listed",
+      "wait": 9985
+    },
+    {
+      "rank": "F",
+      "seed": 106,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 107,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 108,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 109,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 110,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 111,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 112,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 113,
+      "local": "full",
+      "follow": "full",
+      "wait": 1345,
+      "waitActions": 2,
+      "pay": 45,
+      "xp": 115,
+      "minutes": 50,
+      "inputs": 7,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 40,
+      "both": 50
+    },
+    {
+      "rank": "F",
+      "seed": 114,
+      "local": "full",
+      "follow": "full",
+      "wait": 4225,
+      "waitActions": 6,
+      "pay": 45,
+      "xp": 115,
+      "minutes": 50,
+      "inputs": 11,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 40,
+      "both": 50
+    },
+    {
+      "rank": "F",
+      "seed": 115,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 116,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 117,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 118,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 119,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 120,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 121,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 122,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 123,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 124,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 125,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 126,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 127,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 128,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 129,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 130,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 131,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 132,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 133,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 134,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 135,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 136,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 137,
+      "local": "full",
+      "follow": "full",
+      "wait": 4225,
+      "waitActions": 6,
+      "pay": 45,
+      "xp": 115,
+      "minutes": 50,
+      "inputs": 11,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 40,
+      "both": 50
+    },
+    {
+      "rank": "F",
+      "seed": 138,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 139,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 140,
+      "local": "full",
+      "follow": "not listed",
+      "wait": 9985
+    },
+    {
+      "rank": "F",
+      "seed": 141,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 142,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 143,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 144,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 145,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 146,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 147,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 148,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 149,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 150,
+      "local": "full",
+      "follow": "full",
+      "wait": 4225,
+      "waitActions": 6,
+      "pay": 45,
+      "xp": 115,
+      "minutes": 50,
+      "inputs": 11,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 40,
+      "both": 50
+    },
+    {
+      "rank": "F",
+      "seed": 151,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 152,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 153,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 154,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 155,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 156,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 157,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 158,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 159,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 160,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 161,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 162,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 163,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 164,
+      "local": "not listed"
+    },
+    {
+      "rank": "F",
+      "seed": 165,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 101,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 102,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 103,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 104,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 105,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 106,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 107,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 108,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 109,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 110,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 111,
+      "local": "full",
+      "follow": "full",
+      "wait": 8545,
+      "waitActions": 12,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 610,
+      "inputs": 19,
+      "choice": false,
+      "explicitOrInGoal": false
+    },
+    {
+      "rank": "E",
+      "seed": 112,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 113,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 114,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 115,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 116,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 117,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 118,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 119,
+      "local": "full",
+      "follow": "not listed",
+      "wait": 9985
+    },
+    {
+      "rank": "E",
+      "seed": 120,
+      "local": "full",
+      "follow": "full",
+      "wait": 5665,
+      "waitActions": 8,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 610,
+      "inputs": 14,
+      "choice": false,
+      "explicitOrInGoal": false
+    },
+    {
+      "rank": "E",
+      "seed": 121,
+      "local": "full",
+      "follow": "full",
+      "wait": 5665,
+      "waitActions": 8,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 1390,
+      "inputs": 16,
+      "choice": false,
+      "explicitOrInGoal": false
+    },
+    {
+      "rank": "E",
+      "seed": 122,
+      "local": "full",
+      "follow": "full",
+      "wait": 1345,
+      "waitActions": 2,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 610,
+      "inputs": 7,
+      "choice": false,
+      "explicitOrInGoal": false
+    },
+    {
+      "rank": "E",
+      "seed": 123,
+      "local": "full",
+      "follow": "full",
+      "wait": 8545,
+      "waitActions": 12,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 1130,
+      "inputs": 20,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 1120,
+      "both": 1130
+    },
+    {
+      "rank": "E",
+      "seed": 124,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 125,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 126,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 127,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 128,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 129,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 130,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 131,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 132,
+      "local": "full",
+      "follow": "full",
+      "wait": 9985,
+      "waitActions": 14,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 1130,
+      "inputs": 22,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 1120,
+      "both": 1130
+    },
+    {
+      "rank": "E",
+      "seed": 133,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 134,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 135,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 136,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 137,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 138,
+      "local": "full",
+      "follow": "full",
+      "wait": 8545,
+      "waitActions": 12,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 1130,
+      "inputs": 18,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 1120,
+      "both": 1130
+    },
+    {
+      "rank": "E",
+      "seed": 139,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 140,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 141,
+      "local": "full",
+      "follow": "full",
+      "wait": 1345,
+      "waitActions": 2,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 610,
+      "inputs": 8,
+      "choice": false,
+      "explicitOrInGoal": false
+    },
+    {
+      "rank": "E",
+      "seed": 142,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 143,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 144,
+      "local": "full",
+      "follow": "full",
+      "wait": 5665,
+      "waitActions": 8,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 1130,
+      "inputs": 14,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 1120,
+      "both": 1130
+    },
+    {
+      "rank": "E",
+      "seed": 145,
+      "local": "full",
+      "follow": "full",
+      "wait": 9985,
+      "waitActions": 14,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 610,
+      "inputs": 19,
+      "choice": false,
+      "explicitOrInGoal": false
+    },
+    {
+      "rank": "E",
+      "seed": 146,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 147,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 148,
+      "local": "full",
+      "follow": "full",
+      "wait": 1345,
+      "waitActions": 2,
+      "pay": 380,
+      "xp": 1690,
+      "minutes": 1130,
+      "inputs": 9,
+      "choice": true,
+      "explicitOrInGoal": false,
+      "guide": 1120,
+      "both": 1130
+    },
+    {
+      "rank": "E",
+      "seed": 149,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 150,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 151,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 152,
+      "local": "full",
+      "follow": "not listed",
+      "wait": 9985
+    },
+    {
+      "rank": "E",
+      "seed": 153,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 154,
+      "local": "full",
+      "follow": "not listed",
+      "wait": 9985
+    },
+    {
+      "rank": "E",
+      "seed": 155,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 156,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 157,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 158,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 159,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 160,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 161,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 162,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 163,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 164,
+      "local": "not listed"
+    },
+    {
+      "rank": "E",
+      "seed": 165,
+      "local": "not listed"
+    }
+  ]
+}

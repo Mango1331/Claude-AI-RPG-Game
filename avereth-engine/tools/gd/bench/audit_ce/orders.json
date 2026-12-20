@@ -1,0 +1,242 @@
+[
+  {
+    "level": 6,
+    "base": "sword",
+    "state": "open",
+    "action": "decline",
+    "status": "declined",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 6,
+    "base": "sword",
+    "state": "open",
+    "action": "reprice",
+    "status": "repriced",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 6,
+    "base": "sword",
+    "state": "accepted",
+    "action": "decline",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 298,
+    "piece": true
+  },
+  {
+    "level": 6,
+    "base": "sword",
+    "state": "accepted",
+    "action": "reprice",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 298,
+    "piece": true
+  },
+  {
+    "level": 6,
+    "base": "quiver",
+    "state": "open",
+    "action": "decline",
+    "status": "declined",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 6,
+    "base": "quiver",
+    "state": "open",
+    "action": "reprice",
+    "status": "repriced",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 6,
+    "base": "quiver",
+    "state": "accepted",
+    "action": "decline",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 133,
+    "piece": true
+  },
+  {
+    "level": 6,
+    "base": "quiver",
+    "state": "accepted",
+    "action": "reprice",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 133,
+    "piece": true
+  },
+  {
+    "level": 6,
+    "base": "arrow",
+    "state": "open",
+    "action": "decline",
+    "status": "declined",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 6,
+    "base": "arrow",
+    "state": "open",
+    "action": "reprice",
+    "status": "repriced",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 6,
+    "base": "arrow",
+    "state": "accepted",
+    "action": "decline",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 90,
+    "piece": true
+  },
+  {
+    "level": 6,
+    "base": "arrow",
+    "state": "accepted",
+    "action": "reprice",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 90,
+    "piece": true
+  },
+  {
+    "level": 18,
+    "base": "sword",
+    "state": "open",
+    "action": "decline",
+    "status": "declined",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 18,
+    "base": "sword",
+    "state": "open",
+    "action": "reprice",
+    "status": "repriced",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 18,
+    "base": "sword",
+    "state": "accepted",
+    "action": "decline",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 724,
+    "piece": true
+  },
+  {
+    "level": 18,
+    "base": "sword",
+    "state": "accepted",
+    "action": "reprice",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 724,
+    "piece": true
+  },
+  {
+    "level": 18,
+    "base": "quiver",
+    "state": "open",
+    "action": "decline",
+    "status": "declined",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 18,
+    "base": "quiver",
+    "state": "open",
+    "action": "reprice",
+    "status": "repriced",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 18,
+    "base": "quiver",
+    "state": "accepted",
+    "action": "decline",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 332,
+    "piece": true
+  },
+  {
+    "level": 18,
+    "base": "quiver",
+    "state": "accepted",
+    "action": "reprice",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 332,
+    "piece": true
+  },
+  {
+    "level": 18,
+    "base": "arrow",
+    "state": "open",
+    "action": "decline",
+    "status": "declined",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 18,
+    "base": "arrow",
+    "state": "open",
+    "action": "reprice",
+    "status": "repriced",
+    "partSpent": 1,
+    "paid": 0,
+    "piece": false
+  },
+  {
+    "level": 18,
+    "base": "arrow",
+    "state": "accepted",
+    "action": "decline",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 230,
+    "piece": true
+  },
+  {
+    "level": 18,
+    "base": "arrow",
+    "state": "accepted",
+    "action": "reprice",
+    "status": "accepted",
+    "partSpent": 1,
+    "paid": 230,
+    "piece": true
+  }
+]

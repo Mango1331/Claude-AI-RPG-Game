@@ -209,7 +209,9 @@ function field(v,panel,api,cs,a,p,cast) {
     const impact=p?.status==='legal'?p.impact:null;
     const reach=impact?.reach || (a?.skill && skillOf(api.content,a.skill,api.state)?.range?.band);
     const list=panel.list;
-    const visible=combatCast(v,{list,selected:current,affected:impact?.targets});
+    const terrain=v.line?.field || p?.openingField;
+    const visible=combatCast(v,{list,selected:current,affected:impact?.targets}).map(f=>
+        terrain?.positions?.[f.id]!=null?{...f,x:terrain.positions[f.id]}:f);
     const active=visible.filter(f=>!states[f.status]);
     const inactive=visible.filter(f=>states[f.status]);
     function figure(f) {
@@ -248,16 +250,16 @@ function field(v,panel,api,cs,a,p,cast) {
         grid.get(col).push(f);
     }
     const lanes=[...grid].sort(([x],[y])=>typeof x==='number'?typeof y==='number'?x-y:-1:typeof y==='number'?1:bandRank(x)-bandRank(y));
-    const marker=markerHtml(v.line?.field,p,list);
+    const marker=markerHtml(terrain,p,list);
     let last=null,tracks=0,placed=false;
     const slots=list?[]:lanes.map(([x,people])=>{
         const f=people[0],exact=f.x!=null;
         const gap=exact && last!=null && x-last>1?`<span class="ac-gap" title="${x-last} Steps between positions">↔${x-last}</span>`:'';
         const empty=exact && last!=null?Math.min(3,Math.max(0,x-last-1)):0;
-        const insert=marker && !placed && exact && x>v.line.field.edge;
+        const insert=marker && !placed && exact && x>terrain.edge;
         if(exact)last=x;
         // A marker can occupy an existing visual spacer. It never counts as a step.
-        const cell=tracks+1+(insert && empty && v.line.field.edge>x-1 ? empty-1 : 0);
+        const cell=tracks+1+(insert && empty && terrain.edge>x-1 ? empty-1 : 0);
         if(insert)placed=true;
         tracks+=insert?Math.max(1,empty):empty;
         const start=tracks+1;

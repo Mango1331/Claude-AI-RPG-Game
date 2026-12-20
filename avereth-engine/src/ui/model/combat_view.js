@@ -113,6 +113,14 @@ export function preview(state,revision,content,draft) {
     const paths=p.paths || [p.move && {...p.move,when:'before'},p.after_move && {...p.after_move,when:'after'}].filter(Boolean);
     const x=paths.findLast(m=>m.when==='before')?.to ?? enc?.line?.x.pc ?? null;
     const extra=projectAction(state,content,sel,v,projection);
+    // On selection before initiative there is no committed encounter yet.
+    // Reuse the opening projection, exposing neither bystanders nor their stats.
+    if (!enc && projection.enc?.field && strike) {
+        const ids=['pc',...new Set([strike.target,...(p.targets || [])])];
+        const positions=Object.fromEntries(ids.filter(id=>visibleToPc(state,id) &&
+            Number.isFinite(projection.enc.line.x[id])).map(id=>[id,projection.enc.line.x[id]]));
+        extra.openingField={...fieldView(projection.enc),positions};
+    }
     const costs=extra.ledger.filter(row=>['sta','mp','hp'].includes(row.resource) && row.cost>0)
         .map(row=>({amount:row.cost,resource:row.resource}));
     return clone({status:p.approach_only?'approach_only':'legal',reason:p.attack_not_made??null,paths,steps:p.steps||[],

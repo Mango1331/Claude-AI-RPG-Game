@@ -1,3 +1,4 @@
+import {cargoNote,cargoStatus} from '../../v4/battlefield.js';
 import { rescueLine } from '../../v4/rescue.js';
 // Read-only projections for the stage books.
 import { formatClock, hash32 } from '../../util.js';
@@ -38,6 +39,12 @@ export function journal(s, content) {
     const journeys=Object.values(s.rescues || {}).filter(r=>label(r.personRef) && label(r.goalRef)).map(r=>({
         subject:r.personRef,other:r.goalRef,text:rescueLine(s,r,label(r.personRef)),
         when:when(r.metAt??r.agreedAt),stance:'Passage'}));
+    const cargo=cargoStatus(s);
+    // This note follows the single physical object the player saw. Quest path
+    // and payment remain separately legible on the contract, if there is one.
+    if (cargo && label(cargo.at)) journeys.push({
+        subject:cargo.at,other:cargo.phase==='received' && label(cargo.recipientRef)?cargo.recipientRef:null,
+        text:label(cargo.at)+' · '+cargoNote(s),when:when(cargo.minute),stance:'Shipment'});
     return journeys.concat(knowledgeOf(s, 'pc').flatMap(row => {
         if (!label(row.s) || !label(row.o)) return [];
         const text = propText(s, row, content, label);

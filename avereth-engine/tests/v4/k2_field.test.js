@@ -26,7 +26,8 @@ import {previewOnCopy} from '../../src/v4/commands.js';
 import {staffGuildDesk} from '../../src/v4/shop_staff.js';
 
 import {combatLine} from '../../src/ui/model/combat_line.js';
-import {resultView} from '../../src/ui/model/combat_view.js';
+import {journal} from '../../src/ui/stage/books-model.js';
+import {preview,resultView} from '../../src/ui/model/combat_view.js';
 import {inventoryModel, presentModel} from '../../src/ui/model/panes.js';
 import {markerHtml} from '../../src/ui/stage/battlefield.js';
 import {stageSlots} from '../../src/ui/stage/combat-timeline.js';
@@ -345,6 +346,13 @@ test('Free hunt through chat, real journey and inventory. No registration, activ
     const nearby=()=>presentModel(g.state(),c).ground.find(o=>o.id===object);
     assert.equal(cargoStatus(g.state()).stock,3);
     assert.equal(nearby().take,false);
+    const note=s=>journal(s,c).find(x=>x.stance==='Shipment')?.text;
+    assert.match(note(g.state()),/3 of 3.*guarded/);
+    const opening=preview(g.state(),1,c,{base_revision:1,encounter:null,selection:{id:'bolt',kind:'attack',target,skill:spell}});
+    assert.equal(opening.status,'legal');
+    assert.equal(opening.openingField.stock,3);
+    assert.deepEqual(opening.openingField.positions,{pc:0,[target]:2});
+    assert.equal(opening.objectiveDelta.find(d=>d.kind==='cargo').remainingMin,2);
     await say(g,'I strike Thornjaw with Flame Lance.',{type:'use_skill',skill:spell,target});
     await g.reply('Thornjaw falls.');
     assert.equal(g.state().entities[target].status,'dead');
@@ -370,6 +378,7 @@ test('Free hunt through chat, real journey and inventory. No registration, activ
     await g.reply('The sealed case rests in his pack.');
     assert.equal(cargoStatus(g.state()).phase,'carried');
     assert.equal(sheet().inventory[object],1);
+    assert.match(note(g.state()),/Carrying 2 of 3/);
     assert.ok(!nearby());
     await walk(g,'loc.alderwatch',{text:'I return to Alderwatch.'});
     await walk(g,'loc.town.alderwatch.at11',{text:'I enter the smithy.'});
@@ -404,6 +413,7 @@ test('Free hunt through chat, real journey and inventory. No registration, activ
     assert.equal(cargoStatus(reload).recipientRef,to);
     assert.equal(reload.entities.pc.sheet.inventory[object],undefined);
     assert.equal(reload.guild.membership,null);
+    assert.match(note(reload),/received 2 of 3/);
     assert.ok(!Object.values(reload.quests).some(q=>q.fieldJob || q.status==='active' || q.receipt));
     assert.deepEqual(balance(),afterHunt);
     assert.equal(validateActionSelection(give(to),reload,c).ok,false);

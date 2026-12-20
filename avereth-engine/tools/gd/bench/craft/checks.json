@@ -1,0 +1,439 @@
+{
+  "refused": {
+    "sold": "unavailable material",
+    "owned": "unavailable material",
+    "quest": "unavailable material",
+    "marked": "unavailable material",
+    "paid": "unavailable material",
+    "fictional": "unknown origin",
+    "falseValue": "unknown origin",
+    "wrongPiece": "unknown origin",
+    "outside": "outside F/E",
+    "dead": "maker unavailable",
+    "remote": "maker unavailable",
+    "threat": "unsafe",
+    "combat": "unsafe",
+    "pending": "unsafe",
+    "committed": "unavailable material",
+    "duplicateId": "id occupied",
+    "invalidPattern": "unsupported effect",
+    "invented": "unsupported article",
+    "wrongMaker": "workshop required",
+    "wrongProfession": "workshop required",
+    "tooFew": "quantity",
+    "stale": "changed quote",
+    "budget": "insufficient gold",
+    "duplicate": "existing line",
+    "early": "not ready",
+    "gone": "maker unavailable",
+    "deadOnPickup": "maker unavailable",
+    "again": "no pending order",
+    "broke": "not enough coin",
+    "closed": "the shop is closed",
+    "soldTrophyF": "unavailable material",
+    "soldTrophyE": "unavailable material"
+  },
+  "sale": {
+    "material": "obj.loot.wolf.fang.f",
+    "price": 298,
+    "credit": 2,
+    "sale": [
+      {
+        "party": "npc.parts",
+        "gold": 2
+      }
+    ]
+  },
+  "waiting": {
+    "minutes": 1440,
+    "practicePP": 18,
+    "paid": 298,
+    "resale": 130,
+    "net": -168
+  },
+  "repair": {
+    "open": {
+      "status": "declined",
+      "refuseBuy": "no binding price",
+      "material": 2,
+      "received": false
+    },
+    "accepted": {
+      "status": "accepted",
+      "refuseBuy": "This offer is no longer available here.",
+      "material": 2,
+      "received": true
+    }
+  },
+  "retry": {
+    "other": "obj.t2.superior_f_rank_sword",
+    "short": 185,
+    "recovered": 315,
+    "paid": 298,
+    "balance": 17,
+    "piece": "obj.gd_c.1.0"
+  },
+  "trophy": [
+    {
+      "rank": "F",
+      "id": "obj.reward.enct1.monwolf_460.1",
+      "effects": [
+        "rampart_v1",
+        "ambush_v1",
+        "breath_v1",
+        "balance_v1"
+      ],
+      "bid": 12,
+      "credit": 25,
+      "paid": 275,
+      "origin": {
+        "kind": "order",
+        "label": "F-Rank wolf Trophy · Beren"
+      },
+      "won": true,
+      "hp": 18
+    },
+    {
+      "rank": "E",
+      "id": "obj.reward.enct1.monwolf_460.1",
+      "effects": [
+        "rampart_v1",
+        "ambush_v1",
+        "breath_v1",
+        "balance_v1"
+      ],
+      "bid": 37,
+      "credit": 75,
+      "paid": 655,
+      "origin": {
+        "kind": "order",
+        "label": "E-Rank wolf Trophy · Beren"
+      },
+      "won": false,
+      "hp": 0
+    }
+  ],
+  "arrows": [
+    {
+      "level": 6,
+      "mode": "plain",
+      "inputs": 1,
+      "paid": 0,
+      "credit": 0,
+      "bonus": 0,
+      "key": "standard_arrow",
+      "fired": 6,
+      "special": 0,
+      "recovered": 3,
+      "load": {
+        "standard_arrow": 16
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 28,
+      "sta": 52,
+      "first": 31
+    },
+    {
+      "level": 6,
+      "mode": "quiver",
+      "inputs": 4,
+      "paid": 133,
+      "credit": 2,
+      "bonus": 0,
+      "key": "standard_arrow",
+      "fired": 6,
+      "special": 0,
+      "recovered": 1,
+      "load": {
+        "standard_arrow": 14
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 28,
+      "sta": 52,
+      "first": 31
+    },
+    {
+      "level": 6,
+      "mode": "arrow",
+      "inputs": 5,
+      "paid": 90,
+      "credit": 0,
+      "bonus": 2,
+      "key": "ammo:arrow:f:superior:piercing",
+      "fired": 6,
+      "special": 1,
+      "recovered": 3,
+      "load": {
+        "standard_arrow": 17
+      },
+      "reserve": {
+        "ammo:arrow:f:superior:piercing": 9
+      },
+      "won": true,
+      "hp": 28,
+      "sta": 52,
+      "first": 35
+    },
+    {
+      "level": 6,
+      "mode": "reload",
+      "inputs": 6,
+      "paid": 90,
+      "credit": 0,
+      "bonus": 2,
+      "key": "ammo:arrow:f:superior:piercing",
+      "fired": 6,
+      "special": 6,
+      "recovered": 4,
+      "load": {
+        "ammo:arrow:f:superior:piercing": 8,
+        "standard_arrow": 9
+      },
+      "reserve": {
+        "standard_arrow": 10
+      },
+      "won": true,
+      "hp": 28,
+      "sta": 52,
+      "first": 35
+    },
+    {
+      "level": 6,
+      "mode": "mismatch",
+      "inputs": 8,
+      "paid": 223,
+      "credit": 2,
+      "bonus": 2,
+      "key": "ammo:arrow:f:superior:piercing",
+      "fired": 6,
+      "special": 6,
+      "recovered": 4,
+      "load": {
+        "ammo:arrow:f:superior:piercing": 8,
+        "standard_arrow": 19
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 28,
+      "sta": 52,
+      "first": 35
+    },
+    {
+      "level": 6,
+      "mode": "match",
+      "inputs": 8,
+      "paid": 223,
+      "credit": 2,
+      "bonus": 3,
+      "key": "ammo:arrow:f:superior:piercing",
+      "fired": 5,
+      "special": 5,
+      "recovered": 3,
+      "load": {
+        "ammo:arrow:f:superior:piercing": 8,
+        "standard_arrow": 19
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 59,
+      "sta": 60,
+      "first": 36
+    },
+    {
+      "level": 6,
+      "mode": "frost",
+      "inputs": 8,
+      "paid": 223,
+      "credit": 2,
+      "bonus": 3,
+      "key": "ammo:arrow:f:superior:frost",
+      "fired": 6,
+      "special": 6,
+      "recovered": 4,
+      "load": {
+        "ammo:arrow:f:superior:frost": 4,
+        "standard_arrow": 19,
+        "ammo:arrow:f:superior": 4
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 28,
+      "sta": 52,
+      "first": 34
+    },
+    {
+      "level": 18,
+      "mode": "plain",
+      "inputs": 1,
+      "paid": 0,
+      "credit": 0,
+      "bonus": 0,
+      "key": "standard_arrow",
+      "fired": 5,
+      "special": 0,
+      "recovered": 3,
+      "load": {
+        "standard_arrow": 17
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 152,
+      "sta": 65,
+      "first": 62
+    },
+    {
+      "level": 18,
+      "mode": "quiver",
+      "inputs": 4,
+      "paid": 332,
+      "credit": 6,
+      "bonus": 0,
+      "key": "standard_arrow",
+      "fired": 5,
+      "special": 0,
+      "recovered": 1,
+      "load": {
+        "standard_arrow": 15
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 152,
+      "sta": 65,
+      "first": 62
+    },
+    {
+      "level": 18,
+      "mode": "arrow",
+      "inputs": 5,
+      "paid": 230,
+      "credit": 0,
+      "bonus": 5,
+      "key": "ammo:arrow:e:superior:piercing",
+      "fired": 5,
+      "special": 1,
+      "recovered": 3,
+      "load": {
+        "standard_arrow": 18
+      },
+      "reserve": {
+        "ammo:arrow:e:superior:piercing": 9
+      },
+      "won": true,
+      "hp": 152,
+      "sta": 65,
+      "first": 71
+    },
+    {
+      "level": 18,
+      "mode": "reload",
+      "inputs": 6,
+      "paid": 230,
+      "credit": 0,
+      "bonus": 5,
+      "key": "ammo:arrow:e:superior:piercing",
+      "fired": 5,
+      "special": 5,
+      "recovered": 3,
+      "load": {
+        "ammo:arrow:e:superior:piercing": 8,
+        "standard_arrow": 9
+      },
+      "reserve": {
+        "standard_arrow": 10
+      },
+      "won": true,
+      "hp": 152,
+      "sta": 65,
+      "first": 71
+    },
+    {
+      "level": 18,
+      "mode": "mismatch",
+      "inputs": 8,
+      "paid": 562,
+      "credit": 6,
+      "bonus": 5,
+      "key": "ammo:arrow:e:superior:piercing",
+      "fired": 5,
+      "special": 5,
+      "recovered": 3,
+      "load": {
+        "ammo:arrow:e:superior:piercing": 8,
+        "standard_arrow": 19
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 152,
+      "sta": 65,
+      "first": 71
+    },
+    {
+      "level": 18,
+      "mode": "match",
+      "inputs": 8,
+      "paid": 562,
+      "credit": 6,
+      "bonus": 7,
+      "key": "ammo:arrow:e:superior:piercing",
+      "fired": 5,
+      "special": 5,
+      "recovered": 3,
+      "load": {
+        "ammo:arrow:e:superior:piercing": 8,
+        "standard_arrow": 19
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 152,
+      "sta": 65,
+      "first": 72
+    },
+    {
+      "level": 18,
+      "mode": "frost",
+      "inputs": 8,
+      "paid": 542,
+      "credit": 26,
+      "bonus": 7,
+      "key": "ammo:arrow:e:superior:frost",
+      "fired": 5,
+      "special": 5,
+      "recovered": 3,
+      "load": {
+        "ammo:arrow:e:superior:frost": 5,
+        "standard_arrow": 19,
+        "ammo:arrow:e:superior": 3
+      },
+      "reserve": {},
+      "won": true,
+      "hp": 152,
+      "sta": 65,
+      "first": 69
+    }
+  ],
+  "armor": [
+    {
+      "level": 6,
+      "effect": "bridge_v1",
+      "paid": 196,
+      "hp": 5,
+      "won": true
+    },
+    {
+      "level": 18,
+      "effect": "bridge_v1",
+      "paid": 553,
+      "hp": 78,
+      "won": true
+    }
+  ],
+  "public": {
+    "maker": "npc.shop_97f4580a_arcane",
+    "at": "loc.town.stadt_bild.public.arcane",
+    "paid": 298,
+    "due": 1440,
+    "elapsed": 2700
+  }
+}

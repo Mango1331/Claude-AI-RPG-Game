@@ -53,7 +53,7 @@ const prep=(w,path,rank)=>{
     reload(w);
     return {path,effect:profile?.effects?.[0]?.id||'-',quality:profile?.quality||'starter',
             parts:order?.qty||0,credit:order?.credit||0,lag:order?.minutes||0,inputs:w.inputs-startInputs,
-            paid,sold,gold:sheet(w).gold,mpCap:dv.maxMp,staCap:dv.maxSta,mp0:sheet(w).mp,sta0:sheet(w).sta};
+            paid,sold,gold:sheet(w).gold,hp0:sheet(w).hp,hpCap:dv.maxHp,mpCap:dv.maxMp,staCap:dv.maxSta,mp0:sheet(w).mp,sta0:sheet(w).sta};
 };
 for(const [level,wolf,boar] of pairs) for(const style of Object.keys(styles)) {
     const rank=level<15?'F':'E',band=['staff','shortbow'].includes(style)?'MEDIUM':'ENGAGED';
@@ -75,7 +75,7 @@ for(const [level,wolf,boar] of pairs) for(const style of Object.keys(styles)) {
                 const b=structuredClone(w),inputs=b.inputs;
                 const {strikes,won,...result}=fight(b,'boar',boar,'elite',band,hidden);
                 reload(b);
-                rows.push({style,rank,level,wolf,boar,seed,fangs,huntXP:hunt.xp,huntPP:hunt.pp,huntActions:hunt.actions,
+                rows.push({style,rank,level,wolf,boar,seed,fangs,huntXP:hunt.xp,huntPP:hunt.pp,huntActions:hunt.actions,huntInputs:fork.inputs,
                     ...setup,hidden:+hidden,rng:rng.n,won:+won,...result,levelEnd:sheet(b).level,
                     entry:strikes[0]??0,damage:strikes.reduce((x,y)=>x+y,0),fieldInputs:b.inputs-inputs});
             }

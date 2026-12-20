@@ -59,6 +59,7 @@ export function start(seed,level,style,funds=level<15?445:985) {
         put(w,...offerClass(w.s,c,classDrafts(w.s,c)).events);
         const choice=w.s.decisions.find(d=>d.kind==='class').options.find(o=>o.direction===direction);
         put(w,...acceptClass(w.s,c,choice.id).events);
+        assert(w.log.some(e=>e.t==='class.evolved' && e.d.profile.direction===direction));
     }
     const dv=deriveCharacter(sheet(w),c);
     put(w,coinMove(w.s,{id:'pc',delta:funds-sheet(w).gold,why:'lab budget'}));
@@ -104,7 +105,7 @@ export const sell=w=>{
 
 // Fixed policy: declare one legal attack at known range, then select only at
 // live PC turns. No step, no lookahead, no simulated upcoming opponent damage.
-export function fight(w,anchor,level,type='normal',band='ENGAGED',opening=false) {
+export function fight(w,anchor,level,type='normal',band='ENGAGED',opening=false,shots=null) {
     const target='mon.'+anchor+'_'+w.seed;
     const profile=scaleCreature(c.anchors.get(anchor),level,type,c);
     put(w,{t:'entity.created',d:{entity:{id:target,kind:'creature',name:null,descriptors:[anchor],anchor,species:anchor,
@@ -112,7 +113,7 @@ export function fight(w,anchor,level,type='normal',band='ENGAGED',opening=false)
         {t:'scene.entered',d:{id:target,band,cover:'none'}},{t:'scene.awareness',d:{id:target,level:opening?'unaware':'aware'}});
     const before=w.log.length, prior=cumulativeXp(sheet(w),c);
     const costs=[],strikes=[];
-    let i=0;
+    let i=0,fired=0;
     do {
         assert(++i<30,'combat cap');
         if(w.s.encounter) assert.equal(w.s.encounter.current,'pc');
@@ -123,6 +124,8 @@ export function fight(w,anchor,level,type='normal',band='ENGAGED',opening=false)
         if(i===1) assert.equal(r.outcome.started.ambush,opening);
         assert(!r.outcome.illegal && !r.outcome.records.some(x=>x.illegal));
         for(const row of r.outcome.records.filter(x=>x.actor==='pc')) {
+            fired+=row.ammo?.used||0;
+            if(shots && row.ammo?.used) shots.push(row.ammo.item);
             if(row.cost) costs.push(row.cost.amount);
             strikes.push(...(row.strikes||[]).map(x=>x.hp_before-x.hp_after));
         }
@@ -131,7 +134,7 @@ export function fight(w,anchor,level,type='normal',band='ENGAGED',opening=false)
     const won=w.s.entities[target].status==='dead';
     assert((won && sheet(w).hp>0) || (!won && sheet(w).hp===0),'unclassified terminal');
     const lying=w.s.arrows_lying;
-    const fired=events.find(e=>e.t==='ammo.recoverable')?.d.fired || 0;
+    if(won && fired) assert.equal(events.find(e=>e.t==='ammo.recoverable')?.d.fired,fired);
     const returned=won && lying?.arrows?.reduce((n,a)=>n+a.qty,0) || 0;
     if(returned) {
         const amount=quiverOf(w.s,c).total;

@@ -11,7 +11,7 @@ import { arrivalFloor, onTheWay } from './arrival.js';
 
 const bench = { start:360, end:1320, minutes:120 };
 
-export function pausePlan(s, content, kind, minutes) {
+export function pausePlan(s, content, kind, minutes, {indoorsOnly = false} = {}) {
     const at = s.scene.at, p = s.places[at], now = s.clock.minute;
     const people = guests(s), end = now + minutes;
     const result = (label, available, seat) => ({
@@ -19,12 +19,19 @@ export function pausePlan(s, content, kind, minutes) {
     });
     if (['rest','sleep','wait'].includes(kind) && minutes > 1440)
         return result('Choose at most 24 hours per pause',1440);
-    if (!p || s.encounter || s.pending_combat?.length || heldThreats(s).length)
-        return result('Resolve the situation here first.',0);
-    const safety = pauseSafety(s,content);
     const role = fixedAddress(s,at)?.role;
     const exposure = townExposure(s,content);
     const open = ['street','open'].includes(exposure);
+    const hall = p?.tags?.includes('guild_hall');
+    const shop = role !== 'inn' && shopJobs(role);
+    const front = shopFront(s,at);
+    const inside = !front && !open && (hall || role === 'inn' || shop || exposure === 'inside');
+    // Local searching and gathering need house rights only inside. Outside
+    // they retain their own duration, threat and hunting rules.
+    if (indoorsOnly && !inside && !p?.closed) return null;
+    if (!p || s.encounter || s.pending_combat?.length || heldThreats(s).length)
+        return result('Resolve the situation here first.',0);
+    const safety = pauseSafety(s,content);
     if (p.closed === true) return result('This place is closed.',0);
     if (onTheWay(s) || safety === 'dungeon')
         return result('Free camp · interruption possible',1440);
@@ -32,19 +39,17 @@ export function pausePlan(s, content, kind, minutes) {
     const covered = room?.at === at && people.every(id => (room.holders || ['pc']).includes(id));
     if (covered && room.until > now && (room.until >= end || ['rest','sleep'].includes(kind)))
         return result((room.guest ? 'Guest right' : 'Room paid')+' · '+people.length+' covered',room.until-now);
-    if (shopFront(s,at)) return result('Shop frontage · free roadside camp · possible interruption',1440);
+    if (front) return result('Shop frontage · free roadside camp · possible interruption',1440);
     if (open) return result('Free camp · interruption possible',1440);
     if (p.by === 'content' && p.owner === 'pc') return result('Your home',1440);
-    const hall = p.tags?.includes('guild_hall');
-    const shop = role !== 'inn' && shopJobs(role);
-    const inside = hall || role === 'inn' || shop || exposure === 'inside';
     if (!inside) {
         return result(safety === 'safe' ? 'Free shelter' : 'Free camp · interruption possible',1440);
     }
     const day = now - now % 1440;
     const publicHall = now >= day+bench.start && now < day+bench.end;
-    // A staffed desk observed at night proves current service, never a bed or tomorrow's shift.
-    const nightDesk = hall && !publicHall && staffedDesk(s);
+    // After midnight the current night began on the previous calendar day.
+    const nightStart = day + bench.end - (now < day+bench.start ? 1440 : 0);
+    const nightDesk = hall && !publicHall && staffedDesk(s,{postedSince:nightStart});
     const access = hall ? publicHall ? day+bench.end-now : nightDesk ?
         day+bench.start+(now >= day+bench.end ? 1440 : 0)-now : 0
         : shop ? tradeOpenNow(s) ? day+1140-now : 0 : 1440;

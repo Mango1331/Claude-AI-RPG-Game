@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {loadProductContent} from '../helpers.js';
 import {campaign,walk} from './patch8_lib.js';
 import {nativeAction} from '../../src/v4/native_actions.js';
-import {staffGuildDesk} from '../../src/v4/shop_staff.js';
+import {foldChat} from '../../src/host.js';
+import {staffedDesk,staffGuildDesk} from '../../src/v4/shop_staff.js';
 import {recoveryEvents} from '../../src/v4/commands.js';
 import {playerTurnV4,replyTurnV4} from '../../src/v4/turn.js';
 import {counterOffers,tradePartners,tradeDraft} from '../../src/trade_input.js';
@@ -175,6 +176,130 @@ test('Arrival, real innkeeper, confirmed service and sleep with inclusive last m
     r.events.forEach(e=>applyEvent(copy,e));
     assert.deepEqual(t.lodging,copy.lodging);
 });
+async function visit(at) {
+    const g=await campaign(c,{seed:7});
+    await walk(g,town);
+    await walk(g,at);
+    const s=g.state();
+    assert.equal(s.scene.at,at);
+    assert.equal(s.clock.minute,550);
+    return g;
+}
+
+function localTask(s,kind,minutes) {
+    const quote='I '+kind+' the room.';
+    return playerTurnV4(s,c,quote,{c:true,commands:[
+        {seq:1,type:'activity',kind,what:'the room',quote,...(minutes ? {minutes} : {})}
+    ]});
+}
+
+function taskReply(r,minutes) {
+    const prose='He spends '+minutes+' minutes looking around the room.';
+    const expected=r.outcome.expected_keys[1] ? {1:{minutes,done:true}} : {};
+    return replyTurnV4(JSON.parse(JSON.stringify(r.state)),c,{expected,deltas:[
+        {seq:1,type:'time',during:'scene',minutes,evidence:prose}
+    ]},{prose});
+}
+
+function checkClosedShop(s) {
+    assert.equal(pausePlan(s,c,'work',480).available,0);
+    for(const kind of ['gather','search']) for(const minutes of [480,null]) {
+        const r=localTask(s,kind,minutes);
+        assert.equal(r.outcome.resolutions[0].reason,'stay',kind+' '+minutes);
+        assert.equal(time(r),0);
+        const a=taskReply(r,5);
+        assert.equal(time(a),0);
+        assert.ok(a.events.some(e=>e.t==='delta.rejected' && e.d.rule==='time_authority'));
+    }
+}
+
+test('GD5-K-01 · real Red Nails visit, closing time and subsequent local activities',async()=>{
+    const g=await visit(shop);
+    const initial=g.state();
+    assert.equal(initial.places[shop].kind,'site');
+    assert.equal(initial.places[shop].open,undefined);
+    const smith=initial.scene.present.find(id=>initial.entities[id]?.source?.why==='shop');
+    assert.equal(initial.entities[smith].at,shop);
+    await g.player('#wait 590');
+    const s=g.state();
+    assert.equal(s.clock.minute,1140);
+    assert.ok(s.scene.present.includes(smith));
+    checkClosedShop(s);
+});
+
+test('GD5-K-01 · explicit interior and frontage, guest right and exact minute of closure',async()=>{
+    const g=await visit(shop);
+    await g.player('#wait 585');
+    const last=g.state();
+    assert.equal(last.clock.minute,1135);
+    for(const kind of ['gather','search']) {
+        const untilClose=localTask(last,kind,5);
+        assert.equal(taskReply(untilClose,5).state.clock.minute,1140);
+        assert.equal(localTask(last,kind,6).outcome.resolutions[0].reason,'stay');
+        const open=localTask(last,kind);
+        assert.equal(time(taskReply(open,5)),5);
+        assert.equal(time(taskReply(open,6)),0);
+    }
+    const front=here(shop,1140);
+    for(const flags of [{kind:'interior'},{open:false}]) {
+        const inside=structuredClone(front);
+        Object.assign(inside.places[shop],flags);
+        checkClosedShop(inside);
+        inside.lodging={guest:true,holders:['pc'],at:shop,until:1150};
+        for(const kind of ['gather','search']) {
+            assert.equal(taskReply(localTask(inside,kind,10),10).state.clock.minute,1150);
+            assert.equal(localTask(inside,kind,11).outcome.resolutions[0].reason,'stay');
+        }
+    }
+    for(const kind of ['gather','search']) {
+        const r=localTask(front,kind,5);
+        assert.equal(taskReply(r,5).state.clock.minute,1145);
+    }
+    assert.equal(time(act(front,'#rest 30')),30);
+});
+
+test('GD5-K-02 · daytime clerk stays present at closing without granting night access, even after refold',async()=>{
+    const g=await visit(hall);
+    const initial=g.state();
+    const clerk=initial.scene.present.find(id=>initial.entities[id]?.source?.why==='guild_desk');
+    assert.ok(clerk && staffedDesk(initial));
+    await g.player('#wait 770');
+    assert.equal(g.state().clock.minute,1320);
+    for(let i=0;i<2;i++) {
+        await g.player('#wait until dawn');
+        const {state:s,errors}=foldChat(JSON.parse(JSON.stringify(g.chat)));
+        assert.deepEqual(errors,[]);
+        assert.equal(s.clock.minute,1320);
+        assert.ok(s.scene.present.includes(clerk) && staffedDesk(s));
+        assert.equal(pausePlan(s,c,'wait',480).available,0);
+        assert.equal(time(act(s,'#wait 1')),0);
+        assert.equal(time(plan(s,{kind:'work',minutes:30})),0);
+    }
+    const guest=g.state();
+    guest.lodging={guest:true,holders:['pc'],at:hall,until:1800};
+    assert.equal(time(act(guest,'#wait until dawn')),480);
+    assert.equal(time(act(guest,'#rest 480')),480);
+});
+
+test('GD5-K-02 · a desk posted this night covers midnight but grants no bed or future shift',()=>{
+    const s=here(hall);
+    staffGuildDesk(s,e=>applyEvent(s,e),true);
+    const late=act(s,'#wait 150').state;
+    assert.equal(late.clock.minute,1470);
+    assert.equal(time(act(late,'#wait until dawn')),330);
+    assert.equal(time(act(late,'#wait 331')),0);
+    assert.equal(time(act(late,'#rest 30')),0);
+    const noProof=structuredClone(s);
+    const clerk=noProof.scene.present.find(id=>id!=='pc');
+    const posting=Object.values(noProof.facts).find(f=>f.s===clerk && f.p==='occupation');
+    delete posting.since;
+    assert.ok(staffedDesk(noProof));
+    assert.equal(time(act(noProof,'#wait 5')),0);
+    const tomorrow=structuredClone(s);
+    tomorrow.clock.minute+=1440;
+    assert.equal(time(act(tomorrow,'#wait until dawn')),0);
+});
+
 test('Known shop inside, outside and immediate danger',()=>{
     const s=structuredClone(city);
     s.scene.at='loc.town.alderwatch.at11';

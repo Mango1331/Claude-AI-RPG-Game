@@ -65,9 +65,14 @@ function onDuty(s,e) {
 }
 
 // The player and the scene must agree on one available public attendant.
-export function staffedDesk(s) {
+export function staffedDesk(s, {postedSince} = {}) {
     const staff=hallStaff(s,s.scene.at);
-    return staff.length===1 && onDuty(s,staff[0]) && deskStaff(s).includes(staff[0].id);
+    if (staff.length!==1 || !onDuty(s,staff[0]) || !deskStaff(s).includes(staff[0].id)) return false;
+    // Counter interactions only need the attendant. Overnight access also needs
+    // a posting in this night, recorded by the existing occupation fact.
+    if (postedSince == null) return true;
+    const posted=truth(s,staff[0].id,'occupation')[0]?.since?.minute;
+    return Number.isInteger(posted) && postedSince <= posted && posted <= s.clock.minute;
 }
 
 // "Registrar" and "clerk" can refer to the same person. Only a sole public

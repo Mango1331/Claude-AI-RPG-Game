@@ -1873,11 +1873,14 @@ const HANDLERS = {
             s.clock.minute >= ctx.env.startMinute + untilMinutes(content,{clock:{minute:ctx.env.startMinute}},c.until)) {
             return denyStay('target passed','The chosen time has already passed on the way. Choose a new duration.');
         }
-        // Local timed gathering/search in a building also uses its hours. A way
-        // or trade search has its own travel/arrival authority.
-        const localTask = envx?.c && ['gather','search'].includes(c.kind) && !c.via && !ctx.searchAt &&
-            (s.places[s.scene.at]?.tags?.includes('guild_hall') || s.places[s.scene.at]?.open === false);
-        const stay = (stationary || localTask) && pausePlan(s,content,c.kind,localTask ? engineMinutes(content,s,c) || 1 : stayMinutes || 1);
+        // See the search rules below. A search at an unconfirmed destination
+        // does not require access to the building he is leaving.
+        const awayFrom = !!envx?.c && c.kind === 'search' && !ctx.searchAt && !!settlementOf(s, s.scene.at) && !dungeonOf(s, s.scene.at)
+            && ctx.auth.gos.some((g) => g.nearby && !g.booked && !g.within && (g.seq ?? 0) < (c.seq ?? 0))
+            && !huntSearch(s, content, s.scene.at, String(c.what || c.quote || 'the area'));
+        const localTask = envx?.c && ['gather','search'].includes(c.kind) && !c.via && !ctx.searchAt && !awayFrom;
+        const stay = localTask ? pausePlan(s,content,c.kind,engineMinutes(content,s,c) || 1,{indoorsOnly:true})
+            : stationary && pausePlan(s,content,c.kind,stayMinutes || 1);
         if (stay && !stay.ok) return denyStay('stay','No time booked here. '+stayAdvice(s,content,stay));
         if (stay && (!stayMinutes || localTask) && stay.available < 1440) (ctx.auth.stayUntil ??= {})[c.seq] = s.clock.minute + stay.available;
         if (stayMinutes && (PAUSE_KINDS.has(c.kind) || selfPractice(s,c))) {
@@ -1898,9 +1901,6 @@ const HANDLERS = {
         // Dungeon (§12.6: a move within an area is nothing – the walkway's end, the far bank are the area he is in), after a
         // way to a part of the place he is in (go.within), after a way to a known place (ctx.searchAt) and without a way: only
         // in a settlement is a place not known yet another place than the one he stands in (a street, a shop, a hall)
-        const awayFrom = !!envx?.c && c.kind === 'search' && !ctx.searchAt && !!settlementOf(s, s.scene.at) && !dungeonOf(s, s.scene.at)
-            && ctx.auth.gos.some((g) => g.nearby && !g.booked && !g.within && (g.seq ?? 0) < (c.seq ?? 0))
-            && !huntSearch(s, content, s.scene.at, String(c.what || c.quote || 'the area'));
         const before = envx?.c && envx.dice && c.kind === 'search' && !awayFrom ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
         // .287 (GPT-U26-06): a hunt goes on – the same search for living beings, some time later (pulse.js searchGoesOn)
         const huntOn = !!before && (!!before.quarry?.special || searchGoesOn(s, content, before, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')));

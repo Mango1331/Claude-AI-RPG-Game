@@ -6,6 +6,8 @@
 
 **A0 .328–.331 · gezielter Integrationstest GD5 und K1–K5** · [Bericht und Bilder](openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md) · [Originale, Kosten und Replay](openrouter-20261220-a0-328/README.md). Kontrollierte ST-Ausgangslagen, keine persönliche Testserie.
 
+**User40 · persönlicher Test .333, Rogue/Reedwatch, Glassmere bis L10/F.** [Originalreview](user-20261220-191349-333/REVIEW.md) · [Originale/Manifest](user-20261220-191349-333/originale/MANIFEST.json). Vier volle Vertragsabgaben, 9 als Siege gebuchte Encounters (einer davon unzulässiger Kadaver-Kampf), 393 Gold. U40-01 bis 06: Dungeon-Wahrnehmung/Gruppenreaktion, persistente Pfeilaktion, Fangregie, Atlas-Gefahr/Gebietsreise, freie Populationsjagd und bekämpfbarer Kadaver. Persönliche Abnahme offen; keine Produktänderung.
+
 **User39 · Glassmere, Waybinder .323** · [GPT-Erstbefund](user-20261219-170625-323/GPT_USERFEEDBACK_ERSTBEFUND.md) · [Korrekturen und technische Abnahme .324](user-20261219-170625-323/CODEX_INTEGRATION_324.md). [GPT-GO zur Fortsetzung auf .324](user-20261219-170625-323/GPT_GEGENREVIEW_324.md). Offline-Nachbau anhand dokumentierter Deltas; persönliche Originale hier nicht archiviert, Installation nicht bestätigt.
 
 **User38 · persönlicher Test .320, Rogue/Bogen bis L9/F.** [Originalreview](user-20261219-100943-320/REVIEW.md) · [U38 .321](user-20261219-100943-320/CLAUDE_U38_UMSETZUNG_321.md) · [Integration .322](user-20261219-100943-320/CODEX_INTEGRATION_322.md).

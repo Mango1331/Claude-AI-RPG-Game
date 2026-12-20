@@ -1,0 +1,67 @@
+{
+  "run": "U40",
+  "build": "4.3.0-c.6.6.333",
+  "reference_commit": "c4b17571ccfc50b50a1566b3cfc5236309d60f1f",
+  "reference_note": "Build aus allen 88 Exportzeilen; Referenzcommit remote A0, kein Installations-Commit im Export.",
+  "seed": 350007905,
+  "files": [
+    {
+      "source": "Avereth Engine Test v4 - 2026-12-20@19h13m49s283ms.jsonl",
+      "raw_bytes": 1206635,
+      "raw_sha256": "aedeaf21ffc83e0f3accbe3a4436a362bd8d7d6498436298c373a2a5f7b6f7b3",
+      "archive": "chat.original.jsonl.gz",
+      "archive_bytes": 153867,
+      "archive_sha256": "607e220706b3d150c0176b0949147cf538f78c276f77cf721c5c954a604ad453",
+      "decoded_sha256": "aedeaf21ffc83e0f3accbe3a4436a362bd8d7d6498436298c373a2a5f7b6f7b3",
+      "description": "byte-identisch",
+      "parts": [
+        {
+          "name": "chat.original.jsonl.gz",
+          "bytes": 153867,
+          "sha256": "607e220706b3d150c0176b0949147cf538f78c276f77cf721c5c954a604ad453",
+          "git_sha": "92bf6024f9e53a1922b1e427e5d14a35b9132af5"
+        }
+      ]
+    },
+    {
+      "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-20@19h13m49s283ms_].json",
+      "raw_bytes": 616163,
+      "raw_sha256": "3ef0cf35159a75d1c6ac962e99e97b3cbf54de4e0ca3683efcb28aa2ad286c94",
+      "archive": "events.original.json.gz",
+      "archive_bytes": 75451,
+      "archive_sha256": "1bf51a39d96f02383b05a5a413fb57fde3df3bac8a13faeab0bcef0da2fc9909",
+      "decoded_sha256": "3ef0cf35159a75d1c6ac962e99e97b3cbf54de4e0ca3683efcb28aa2ad286c94",
+      "description": "byte-identisch",
+      "parts": [
+        {
+          "name": "events.original.json.gz",
+          "bytes": 75451,
+          "sha256": "1bf51a39d96f02383b05a5a413fb57fde3df3bac8a13faeab0bcef0da2fc9909",
+          "git_sha": "616c025ed879c808cf244dc15d3004c67d8b057b"
+        }
+      ]
+    },
+    {
+      "source": "Userfeedback Spielgefühl(20261220-192643).txt",
+      "raw_bytes": 1214,
+      "raw_sha256": "964a8cf0986773654b05bd30256155fb2e035a99b05380617dff43872034304a",
+      "archive": "Userfeedback Spielgefühl(20261220-192643).txt",
+      "archive_bytes": 1214,
+      "archive_sha256": "964a8cf0986773654b05bd30256155fb2e035a99b05380617dff43872034304a",
+      "decoded_sha256": "964a8cf0986773654b05bd30256155fb2e035a99b05380617dff43872034304a",
+      "description": "byte-identisch",
+      "parts": [
+        {
+          "name": "Userfeedback Spielgefühl(20261220-192643).txt",
+          "bytes": 1214,
+          "sha256": "964a8cf0986773654b05bd30256155fb2e035a99b05380617dff43872034304a",
+          "git_sha": "b2c9e0dae378d748d0d5cafb604a628ec27a5df3"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    "ST-Konsolenlog",
+    "Screenshots/Video"
+  ]
+}

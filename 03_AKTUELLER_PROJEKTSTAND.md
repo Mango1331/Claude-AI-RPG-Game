@@ -12,7 +12,7 @@
 | Kampfforschung I + II · abgeschlossen | `experiment/avereth-kampflabor` · [`8fe3d41d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8fe3d41d0cd743bf90ee8a8c9943b109b6f64fae) ab GD5 · [Berichte, Gegenreviews und Gegenproben](recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) |
 | Eigener Client – Referenz, kein Auftrag | `experiment/avereth-open-architecture` · [`fd2484f0`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fd2484f031eab715f06935810325353c1afe1f2b) · [GPT-Review](recherche/AVERETH_OPEN_ARCHITECTURE/GPT_GEGENREVIEW.md) |
 
-A0 `4.3.0-c.6.6.333` · Planner `plan-c2.3-handover`, Extractor `extract-6.5-continuity`. [Bericht und Nachweise](testrun_10b/openrouter-20261220-a0-328/KORREKTUR_333.md). **GPT-GO zur persönlichen Spielprobe auf .333.** Persönliche Abnahme und tatsächliche Installation stehen aus.
+A0 `4.3.0-c.6.6.333` · Planner `plan-c2.3-handover`, Extractor `extract-6.5-continuity`. [Bericht und Nachweise](testrun_10b/openrouter-20261220-a0-328/KORREKTUR_333.md). **GPT-GO zur persönlichen Spielprobe auf .333.** U40 belegt tatsächlich gespielten Build .333 (lokaler Installations-Git-SHA nicht unabhängig belegt). Persönliche Abnahme steht aus.
 
 ## Stand 20.12.2026
 
@@ -38,6 +38,8 @@ Engine ist Autorität für Mechanik, Schutzfolgen, Zustand und Weltgedächtnis; 
 4. Zurückgestellt: Feilschwurf/Handelsrest, Preis-/Ökonomiefragen, weltweites Revier, Questhäufigkeiten, Bühnen-/Hardwarebeobachtung und Codekonsolidierung Phase 2. Siehe [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) und Register; keine Beauftragung. Eigenständiger Client bleibt Experiment, C/D-Ränge und Feldschlachten später.
 
 ## Letzter persönlicher Usertest
+
+[U40 .333 Glassmere/Rogue-Reedwatch](testrun_10b/user-20261220-191349-333/REVIEW.md): persönliche Spielprobe bis L10/F, vier volle Questabgaben, 393 Gold. [Originale und Manifest](testrun_10b/user-20261220-191349-333/originale/MANIFEST.json). U40-01–06: Dungeon-Gruppenwahrnehmung, Pfeil-CTA, Fangregie, Atlas-Zugang, freier Jagdloop, Kadaver-Kampf; technische Integration .333 bleibt, keine persönliche Gesamtfreigabe. Umsetzung offen.
 
 [U39 .323 Glassmere/Waybinder](testrun_10b/user-20261219-170625-323/GPT_USERFEEDBACK_ERSTBEFUND.md): .324-Korrektur und [GPT-GO zur Fortsetzung](testrun_10b/user-20261219-170625-323/GPT_GEGENREVIEW_324.md); persönliche Originale nicht auf main, kein Nachweis Installation .324/.326. [U38 .320 Rogue/Bogen](testrun_10b/user-20261219-100943-320/REVIEW.md) bis L9/F; [U37 .315](testrun_10b/user-20261218-221805-315/REVIEW.md) L17/E, Proven, sechs Verträge. Vollständige Quellen im [Runindex](testrun_10b/README.md). Umfangreichere E-Erfahrung weiter offen.
 

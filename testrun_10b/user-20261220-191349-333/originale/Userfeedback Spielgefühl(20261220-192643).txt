@@ -1,0 +1,9 @@
+3 unaware ich kämpfe gegen einen und die anderen 2 reagieren nicht. beim rausgehen aus dem dungeon bin ich nicht geschlichen was heißt die Gegner an denen ich vorbei reingeschlihcen bin hätten mich bemerken sollen. 
+
+wenn ich beim Level up screen auf statpoints zuerts klicke ist die Möglichkeit pfeile aufzuheben nicht mehr da. könnte man am selben ort unten bei den anderen Buttons die immer in der mitte untern bei der bühne sind hin machen
+
+lebend fangen hat keine Animation.
+
+Gefahrenstufen der gebiete werden immer noch nicht im Atlas angezeigt. macht es unnötig anstrengend herauszufinden wo man jagen sollte mit seinem Level. man kann auch immer nicht im Atlas einfach zu einem gebiet reisen statt nur zu dingen im gebiet die man kennt. das war alles schon mal Feedback verstehe nicht wie wir das verloren haben.
+
+die freie welt fühlt sich nach nichts an in den Jagden die ich tue. einzelne schwache Gegner immer wieder der selbe Hunting text. ein button für jagen könnten wir auch noch machen der quasie die suche anhand der Population des gebietes macht. aber die Population und das jagen damit in gebieten was eigentlich schon alles da sein sollte fühlt sich leer und nach nichts an. 

@@ -1,0 +1,176 @@
+{
+  "goThenRest": {
+    "start": 4200,
+    "end": 4680,
+    "at": "loc.town.alderwatch.at12",
+    "eligibleBedAtStart": false,
+    "times": [
+      [
+        "travel",
+        5
+      ],
+      [
+        "rest",
+        475
+      ]
+    ],
+    "hp": 207,
+    "mp": 60,
+    "sta": 100,
+    "roll": "travel",
+    "cut": null,
+    "pp": [],
+    "training": null
+  },
+  "bed45": {
+    "start": 4200,
+    "end": 4680,
+    "at": "loc.town.alderwatch.at12",
+    "eligibleBedAtStart": true,
+    "times": [
+      [
+        "rest",
+        480
+      ]
+    ],
+    "hp": 210,
+    "mp": 60,
+    "sta": 100,
+    "roll": "pause",
+    "cut": null,
+    "pp": [],
+    "training": null
+  },
+  "bed0": {
+    "start": 4200,
+    "end": 4680,
+    "at": "loc.town.alderwatch.at12",
+    "eligibleBedAtStart": true,
+    "times": [
+      [
+        "rest",
+        480
+      ]
+    ],
+    "hp": 210,
+    "mp": 60,
+    "sta": 100,
+    "roll": "pause",
+    "cut": null,
+    "pp": [],
+    "training": null
+  },
+  "split": {
+    "start": 4290,
+    "end": 4350,
+    "at": "loc.westmoor.pale_wicks",
+    "eligibleBedAtStart": false,
+    "times": [
+      [
+        "train",
+        60
+      ]
+    ],
+    "hp": 10,
+    "mp": 0,
+    "sta": 0,
+    "roll": "pause",
+    "cut": null,
+    "pp": [],
+    "training": {
+      "2": 30,
+      "3": 30
+    }
+  },
+  "finish": {
+    "start": 4350,
+    "end": 4380,
+    "at": "loc.westmoor.pale_wicks",
+    "eligibleBedAtStart": false,
+    "times": [
+      [
+        "train",
+        30
+      ]
+    ],
+    "hp": 10,
+    "mp": 0,
+    "sta": 0,
+    "roll": "pause_block",
+    "cut": null,
+    "pp": [
+      18
+    ],
+    "training": {
+      "2": 30,
+      "3": 60
+    }
+  },
+  "midnight": {
+    "start": 4260,
+    "end": 4320,
+    "at": "loc.westmoor.pale_wicks",
+    "eligibleBedAtStart": false,
+    "times": [
+      [
+        "train",
+        60
+      ]
+    ],
+    "hp": 10,
+    "mp": 0,
+    "sta": 0,
+    "roll": "pause",
+    "cut": null,
+    "pp": [
+      18
+    ],
+    "training": {
+      "2": 60
+    }
+  },
+  "cut": {
+    "start": 4200,
+    "end": 4231,
+    "at": "loc.westmoor.pale_wicks",
+    "eligibleBedAtStart": false,
+    "times": [
+      [
+        "train",
+        31
+      ]
+    ],
+    "hp": 10,
+    "mp": 0,
+    "sta": 0,
+    "roll": "pause",
+    "cut": 31,
+    "pp": [],
+    "training": {
+      "2": 31
+    }
+  },
+  "ordinary": {
+    "start": 4200,
+    "end": 4260,
+    "at": "loc.westmoor.pale_wicks",
+    "eligibleBedAtStart": false,
+    "times": [
+      [
+        "train",
+        60
+      ]
+    ],
+    "hp": 10,
+    "mp": 0,
+    "sta": 0,
+    "roll": "pause",
+    "cut": null,
+    "pp": [
+      18
+    ],
+    "training": {
+      "2": 60
+    }
+  }
+}

@@ -981,7 +981,7 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
     }, q, ...(v2 ? [pay] : []));
     const reportFact = `f.pc.completed.${q.id}`;
     const receipt = metPaths && { questId: q.id, branch: q.source.branch, termsVersion: q.terms_v, result: check.result,
-        chosenPath: metPaths[0], metPaths, perf: check.perf, consumed: check.consume, payRefs: { quest: q.id, gold: pay, transfers },
+        chosenPath: (q.fieldJob && q.paths.find(p=>p.needs[0]===goals.full?.[0])?.key) || metPaths[0], metPaths, perf: check.perf, consumed: check.consume, payRefs: { quest: q.id, gold: pay, transfers },
         xpRefs: { quest: q.id, xp }, reportFact, turn: s.turn, minute: s.clock.minute };
     emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: 'completed', at: s.scene.at, step, ...(receipt ? { receipt } : {}), ...(v2 ? { result: check.result, tier: check.tier, perf: check.perf || [] } : {}) } });
     recordFact(s, emit, { p: 'completed_contract', o: q.title, id: reportFact,

@@ -84,6 +84,7 @@
         "tests/v4/mech_hunt.test.js",
         "tests/v4/p3h_hunt_area.test.js",
         "tests/v4/quest_families.test.js",
+        "tests/v4/k_field_jobs.test.js",
         "tests/v4/quest_field.test.js",
         "tests/v4/r281_dungeon_lifecycle.test.js",
         "tests/v4/stage_guild_recall.test.js",

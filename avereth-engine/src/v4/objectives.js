@@ -174,7 +174,17 @@ export function goalState(s, content, q) {
     };
     const allocations = full.map(allocate);
     const meets = (ids, a) => ids.every(id => (a[id] || st[id])?.met);
-    const metAt = full.findIndex((alt, i) => alt.length && meets(alt, allocations[i]));
+    let metAt = full.findIndex((alt, i) => alt.length && meets(alt, allocations[i]));
+    // An incident has independent one-event paths. First achieved wins even when both
+    // are met at the desk. A tie stays in the posted order. Never reorder stored terms.
+    if (q.fieldJob && metAt >= 0) {
+        const when = i => q.latched?.[full[i][0]];
+        for(let i=metAt+1; i<full.length; i++) {
+            if(!meets(full[i],allocations[i])) continue;
+            const a=when(i), b=when(metAt);
+            if(a && b && (a.turn<b.turn || (a.turn===b.turn && a.seq<b.seq))) metAt=i;
+        }
+    }
     // D4: the performance of a met goal is its stored tier's objectives as far as they are met (a REACH he did make counts
     // as before; one he did not make is no condition of it)
     const stored = isV2(q) ? (q.tiers?.full || [])[metAt] : null;

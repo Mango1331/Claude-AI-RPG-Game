@@ -192,6 +192,10 @@ test('299 · combat through the shared composer, no implicit draft, reset and ex
             await p.waitForFunction(()=>document.querySelector('#avs-scene').getAnimations({subtree:true})
                 .some(a=>a.playState==='running' && a.effect.getTiming().iterations===Infinity));
         }
+        const result=p.locator('.ac-results.ac-done details');
+        await result.locator('summary').click();
+        assert.deepEqual(await result.locator('li strong').allInnerTexts(),['Opening']);
+        assert.match(await result.innerText(),/HP [0-9]+ → [0-9]+/);
         assert.equal(await p.locator('.ac-cinema').count(),0);
         assert.ok(await empty());
     }

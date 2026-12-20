@@ -11,13 +11,27 @@ export async function probe({page,idle,seed,shot,check,details,calls,status}) {
     await page.click('#avs-pin [data-avs-guild=travel]');
     check.override = await page.isVisible('#avereth-action-narrate-row');
     await shot('walk-draft');
+    // The overlay can disappear between two Playwright round trips. Capture
+    // both milestones in the rendering page, before sending the action.
+    await page.evaluate(()=>{
+        const seen = window.walkProbe = {goal:'',moved:false};
+        const observer = new MutationObserver(()=>{
+            const trip = document.querySelector('.avv-journey');
+            if(!trip)return;
+            const goal = document.querySelector('.ap-map .ap-goal');
+            if(goal?.getClientRects().length && goal.innerText)seen.goal = goal.innerText;
+            if(trip.dataset.result==='moved')seen.moved=true;
+            if(seen.moved && seen.goal)observer.disconnect();
+        });
+        observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-result']});
+    });
     await page.click('#avereth-action-send');
-    await page.waitForSelector('.avv-journey');
-    await page.waitForSelector('.ap-map .ap-goal');
-    check.tripMap = /Guild hall/.test(await page.innerText('.ap-map .ap-goal'));
+    await page.waitForFunction(()=>window.walkProbe.goal);
     await shot('walk-trip');
-    await page.waitForSelector('.avv-journey[data-result=moved]');
-    check.moved = true;
+    await page.waitForFunction(()=>window.walkProbe.moved);
+    details.animation = await page.evaluate(()=>window.walkProbe);
+    check.tripMap = /Guild hall/.test(details.animation.goal);
+    check.moved = details.animation.moved;
     await idle();
     const after = await status();
     details.return = {before,after};

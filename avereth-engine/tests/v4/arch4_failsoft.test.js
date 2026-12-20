@@ -180,19 +180,19 @@ test('Arch-P4: a transport error gets the one emergency retry as well; a refused
 // tokens spent on reasoning and no text; the emergency retry repeated the first call's user message with the same budget
 // and no word of it (ledger calls 0017/0020, 0025/0026) and ran out the same way
 test('Arch-P4: an empty first answer that ran out of room (finish length) gets its one emergency retry with the nudge and more room; one that stopped keeps the plain retry', async () => {
-    const reading = async (finish) => {
+    const reading = async (finish, text='') => {
         const g = await walking();
         const id = pending(g);
         const asked = [];
         const x = await runExtraction(g.chat, id, content, async (req) => {
             asked.push(req);
             return req.purpose === 'extract'
-                ? { content: '', finish_reason: finish, usage: { completion_tokens: 4000, completion_tokens_details: { reasoning_tokens: 4000 } } }
+                ? { content: text, finish_reason: finish, usage: { completion_tokens: 4000, completion_tokens_details: { reasoning_tokens: 4000 } } }
                 : { content: ANSWER_STEP_1, finish_reason: 'stop' };
         });
         assert.deepEqual(asked.map((r) => r.purpose), ['extract', 'extract_emergency'], 'one primary call, one emergency retry, nothing more');
         assert.equal(x.applied, true);
-        assert.equal(rec(g.chat[id]).extraction.recovery, 'empty');
+        assert.equal(rec(g.chat[id]).extraction.recovery, text ? 'invalid' : 'empty');
         return asked;
     };
     const [first, retry] = await reading('length');
@@ -200,7 +200,10 @@ test('Arch-P4: an empty first answer that ran out of room (finish length) gets i
     assert.ok(retry.maxTokens > first.maxTokens, `the retry gets more room than the call that ran out (${retry.maxTokens})`);
     assert.equal(retry.messages.length, 3);
     assert.deepEqual(retry.messages.at(-1), { role: 'user', content: 'Your previous answer was empty. Answer now with the JSON Lines alone, at once and short: every asked answer line and only what the reply plainly establishes. Do not deliberate.' });
-    // an empty answer that stopped on its own: the retry as before (the emergency contract, its budget, no nudge)
+    // Invalid text at the limit and an empty stop both keep the usual emergency request.
+    const [,invalid] = await reading('length','invalid text');
+    assert.equal(invalid.maxTokens, LLM.extract.maxTokens);
+    assert.deepEqual(invalid.messages, retry.messages.slice(0, 2));
     const [plain, again] = await reading('stop');
     assert.equal(again.maxTokens, LLM.extract.maxTokens);
     assert.deepEqual(again.messages, retry.messages.slice(0, 2), 'the same emergency request, without the nudge');

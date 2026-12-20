@@ -34,6 +34,7 @@ function describe(e,name,item) {
     }
     const label=e.signal || (e.chase?(e.caught?'Chase · caught':'Chase · it got away'):e.escaped?'escaped':e.fleeing?'flees':e.skillName || (e.item && item(e.item)) || actionNames[e.kind] || 'Action');
     return prefix+[label,e.target && name(e.target),e.band,
+        e.protection && '+'+e.protection.value+(e.protection.family==='ward'?' barrier':' DEF')+' until the source acts again',
         e.link && (e.link.mode==='ward'?'Linked Ward '+e.link.cap+' HP':'Linked Pierce'),
         e.bonusCost && '−'+e.bonusCost.amount+' '+e.bonusCost.resource.toUpperCase(),
         e.cost?.amount && '−'+e.cost.amount+' '+e.cost.resource.toUpperCase(),
@@ -75,7 +76,7 @@ export function combatResult(api) {
         // contact retains the fletching without spending the stack twice.
         const head=e.ammo?.info?.effect?.id;
         if(motion?.shape==='bow' && ['piercing','barbed','frost'].includes(head))motion.fletching=head;
-        const barrier=e.actor==='pc' && skill?.effects?.some(x=>x.kind==='barrier');
+        const barrier=e.actor==='pc' && (!e.protection || e.target===e.actor) && skill?.effects?.some(x=>x.kind==='barrier');
         return {...e,text:describe(e,name,item),...(barrier ? {barrier:true} : {}),...(motion ? {motion} : {})};
     });
     const ward=survivingWard({...result,timeline},after);
@@ -123,7 +124,7 @@ export function battleScore(result) {
             while(timeline[i+1]?.kind==='hit' && timeline[i+1].actor===e.actor)hits.push(timeline[++i]);
             if(hits.length>1 && hits.every(h=>h.target===hits[0].target)) {
                 for(const [index,hit] of hits.entries()) {
-                    const event=index?{...e,cost:null,ammo:null,restore:null,
+                    const event=index?{...e,cost:null,ammo:null,restore:null,bonusCost:null,link:null,
                         text:(e.skillName || 'Attack')+' · Hit '+(index+1)+'/'+hits.length}:e;
                     // The engine pays once after the last strike. Keep earlier impacts at their paid cost.
                     const beat=e.recovery && index<hits.length-1 ? {...event,recovery:undefined} : event;

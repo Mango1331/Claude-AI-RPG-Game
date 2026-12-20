@@ -1,3 +1,4 @@
+import {useJourneyCompanion} from "./journey_reader.js";
 import {cargoNote} from './battlefield.js';
 import { partySummary } from '../party.js';
 import { settledShares, openOf } from '../party_rewards.js';
@@ -31,7 +32,7 @@ import { anchorsHere } from './anchors.js';
 import { dungeonOf, trueDungeonOf, roomKnown, exitsFrom, exitText, dungeonText, nearDungeons } from './dungeon.js';
 import { sectionExits } from './sections.js';
 import { marksOf } from './movement.js';
-import { catalogLines as livingLines, useJourneyCompanion } from './living.js';
+import { catalogLines as livingLines } from './living.js';
 import { currentThreads } from '../threads.js';
 import { passivesOf, passiveSlots, passiveText } from '../passives.js';
 import { passiveOffers } from './passive_growth.js';

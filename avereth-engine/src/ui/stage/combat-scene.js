@@ -182,6 +182,12 @@ export function createScene(host,api,result,score,variant) {
                 if(pool && Number.isFinite(change.after))pool.value=change.after;
             }
             if((e.shimmer || e.link?.mode==='ward') && from.hero)glint(from.face,api.motion);
+            if(e.kind==='steal' && from.pools.hp && Number.isFinite(e.after)) {
+                from.pools.hp.value=e.after;
+                add(from.number,'small','ac-aid','+'+e.healed+' HP');
+            }
+            const beneficiary=e.protection && units.get(e.target);
+            if(beneficiary)add(beneficiary.number,'small','ac-aid','+'+e.protection.value+(e.protection.family==='ward'?' ward':' DEF'));
             from.refresh();
         }
         for(const h of b.hits) {
@@ -282,7 +288,8 @@ export function createScene(host,api,result,score,variant) {
                 a.body.style.opacity=String(1-clamp(Math.sin(Math.PI*clamp((t-b.recipe.windup)/(contact-b.recipe.windup)))*1.6));
             if(e.kind==='enter' && !api.framing?.has(a.f.id) && b.enter.some(en=>en.actor===a.f.id))a.node.style.opacity=a.hud.style.opacity=String(reduced?1:clamp(progress*3));
             if(e.escaped && a===from)a.node.style.opacity=a.hud.style.opacity=String(reduced?0:1-clamp((progress-.4)*2));
-            if(hit && !reduced) {
+            const helped=impact && (e.kind==='steal' && from===a || e.protection && e.target===a.f.id);
+            if((hit || helped) && !reduced) {
                 const life=clamp((t-contact)/1380);
                 const rise=Math.min(a.height*.24,64);
                 a.number.style.transform=`translate(-50%,${-8-rise*Math.sqrt(life)}px) scale(${1+.18*Math.sin(Math.PI*clamp(life*5))})`;

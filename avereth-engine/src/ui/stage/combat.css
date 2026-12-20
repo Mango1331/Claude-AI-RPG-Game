@@ -427,3 +427,19 @@
 .avs-combat .ac-cover-play {position:absolute;top:88%;z-index:2;pointer-events:none;transform-origin:50% 100%}
 .avs-combat .ac-cover-play b {white-space:nowrap;background:#131d25d9;border-radius:4px;padding:2px 6px}
 .avs-combat .ac-cover-play svg {width:clamp(43px,12cqw,124px);height:auto;max-height:25cqh}
+
+/* A telegraph can span two lines in a shared window. Keep controls on their own row. */
+.avs-combat .ac-signal {
+    padding:4px 8px;flex:none;color:#ffe5be;border-left:3px solid #ee9e56;
+    background:linear-gradient(90deg,#40221cf5,#171915ef);font-weight:550;line-height:1.28;
+}
+.avs-combat [data-telegraph] .ac-art {transform-origin:center 85%;filter:drop-shadow(0 1px 6px #f28a43b0)}
+.avs-combat [data-telegraph="spring"] .ac-art {scale:1.07 .88}
+.avs-combat [data-telegraph="sweep"] .ac-art {rotate:-6deg}
+.avs-combat [data-telegraph="raid"] .ac-art {rotate:7deg}
+.avs-combat .ac-number .ac-aid {display:block;color:#a8ffe1;white-space:nowrap;font:bold 17px Georgia,serif}
+.avs-combat .ac-actions [data-avs-action^="secure:"] {order:-1;border-color:#ee9e56;color:#ffe5be}
+@container combat (width < 560px) {
+    .avs-combat .ac-actions:has([data-avs-action^="secure:"]) button {flex-basis:100px}
+    .avs-combat .ac-actions [data-avs-action^="secure:"] svg {display:none}
+}

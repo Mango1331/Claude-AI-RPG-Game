@@ -47,7 +47,8 @@ function header(v,panel) {
     const orderList=order.map(f=>`<span data-role="${f.role}" ${v.current===f.id?'aria-current="step"':''}>${v.current===f.id?'▸ ':''}${esc(f.label)} <b>${esc(f.initiative)}</b></span>`).join('');
     const origins=v.line?v.figures.filter(f=>f.x!=null && ['companion','helper','ally'].includes(f.role) && f.status==='active'):[];
     const perspective=origins.length?`<label>Distance to <select data-avs-origin aria-label="Distance to">${[v.figures.find(f=>f.id==='pc'),...origins].map(f=>`<option value="${esc(f.id)}" ${f.id===v.origin?'selected':''}>${esc(f.label)}</option>`).join('')}</select></label>`:'';
-    return `<div class="ac-head"><strong>${title}</strong>${v.patterns.map(p=>'<strong role="status">'+esc(v.figures.find(f=>f.id===p.actor)?.label)+' · '+esc(p.cue)+'</strong>').join('')}${perspective}${button('data-avs-list',panel.list?'Figures':(v.encounter || v.menu.tactical) && v.figures.some(f=>f.role==='spectator')?'List · including bystanders':'List',panel.list)}</div>
+    return `<div class="ac-head"><strong>${title}</strong>${perspective}${button('data-avs-list',panel.list?'Figures':(v.encounter || v.menu.tactical) && v.figures.some(f=>f.role==='spectator')?'List · including bystanders':'List',panel.list)}</div>
+        ${v.patterns.map(p=>'<div class="ac-signal" role="status">'+esc(v.figures.find(f=>f.id===p.actor)?.label)+' · '+esc(p.cue)+'</div>').join('')}
         ${orderList?`<div class="ac-order" tabindex="0" aria-label="Initiative"><b>Initiative</b>${orderList}</div>`:''}`;
 }
 
@@ -232,7 +233,8 @@ function field(v,panel,api,cs,a,p,cast) {
         const reference=role==='hostile'?active.find(x=>x.id==='pc'):active.find(x=>x.role==='hostile');
         const left=f.x!=null && reference?.x!=null && reference.x!==f.x?f.x>reference.x:role==='hostile' || art.kind==='monster';
         const flip=!list && (left?-1:1)!==basis;
-        const attrs=`data-avs-figure="${esc(id)}" data-continuity="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
+        const cue=v.patterns.find(p=>p.actor===id);
+        const attrs=`${cue?'data-telegraph="'+esc(cue.patternRef)+'" ':''}data-avs-figure="${esc(id)}" data-continuity="${esc(id)}" data-role="${role}"${affected?' data-impact':''}${chosen?' data-chosen':''}${move?' data-step':''}`;
         return button(attrs,`<span class="ac-art" aria-hidden="true"${flip?' data-flip':''}></span><span class="ac-caption"><b>${esc(label)}</b>
             ${f.awareness?perception(f.awareness):''}<small>${esc(tag)}</small>${list || !v.line || f.x==null?`<small>${esc(place)}</small>`:''}${health(f.pools?.hp)}${f.swarm?'<strong>'+esc(f.swarm)+'</strong>':''}
             ${flag?`<strong>${flag}</strong>`:''}</span>`,selectable?panel.move?move:chosen:null,!selectable || (api.planning ? !a?.skill || !cs.targets.some(t=>t.id===id) : api.blocked || cs.busy));

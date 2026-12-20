@@ -153,6 +153,7 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
     for(const r of (outcome.records||[]).slice(outcome.shown||0)) {
         if(!seen(r.actor))continue;
         const actor={actor:r.actor,
+            ...(r.departure?{signal:r.why}:{}),
             ...(r.anchorRef?{anchorRef:r.anchorRef,intentId:r.intentId,signal:r.why}:{}),
             ...(r.branch==='steal'?{stolen:r.stolen,healed:r.healed,before:r.before,after:r.after,fieldImpact:r.fieldImpact}:{}),
             ...(r.pattern ? {pattern:r.pattern,branch:r.branch,signal:r.why} : {}),
@@ -165,6 +166,8 @@ export function resultView(state,revision,{events=[],opened=null,previousRevisio
         };
         walk(r.move || r,'before');
         add(r.kind,{...actor,target:seen(r.target)?r.target??null:null,skill:r.skill??null,skillName:r.skill_name??null,band:r.area_band??r.band??null,
+            ...(r.protection && r.target===r.protection.recipient && seen(r.target) ?
+                {protection:{family:r.protection.family,value:r.protection.value}} : {}),
             ...(r.link ? {link:r.link,bonusCost:r.bonusCost} : {}),
             cost:r.cost??null,ammo:r.ammo??null,restore:r.restore??null,item:r.item??null,used_up:r.used_up??null,
             ...(r.actor==='pc' && (r.siphon_change || r.refund) ? {recovery:[r.siphon_change,r.refund].filter(Boolean)} : {}),

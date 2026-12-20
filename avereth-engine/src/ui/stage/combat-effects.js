@@ -98,11 +98,14 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const magic = spells.has(fx);
     const ward = fx === 'ward' || fx === 'focus';
     const attack = e.kind === 'attack';
-    const restore=e.restore;
-    const healing=elapsed>=contact && (e.kind==='item'||e.kind==='skill') && restore?.resource==='hp' &&
+    // Cast at the source, complete the shield at the booked, public recipient.
+    const recipient=e.protection && e.target!==e.actor ? actors.find(a=>a.id===e.target) : source;
+    const restore=e.kind==='steal' ? {resource:'hp',amount:e.healed,before:e.before,after:e.after} : e.restore;
+    const healing=elapsed>=contact && (e.kind==='item'||e.kind==='skill'||e.kind==='steal') && restore?.resource==='hp' &&
         Number.isFinite(restore.before) && Number.isFinite(restore.after) &&
         restore.amount>0 && restore.after-restore.before===restore.amount;
     if(fx==='blink'&&(e.kind!=='path'||!Number.isFinite(e.from)||!Number.isFinite(e.to)||e.from===e.to))return;
+    if(e.kind==='secure' || !recipient)return;
     if (!healing && !attack && !ward && !movement.has(fx) && !defense.has(fx) && fx !== 'blink') return;
     // IDs survive filtering, including when a cast member is absent. Legacy
     // projections without IDs pass the target array in exact strike order.
@@ -132,6 +135,18 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
     const lit = (magic || ward || healing || fx==='blink') && age < 1.55;
     const w = lit && (c.canvas.clientWidth || c.canvas.width);
     const h = lit && (c.canvas.clientHeight || c.canvas.height);
+    if (recipient!==source && flight>0 && age<.35) {
+        const x=hand.x+(recipient.x-hand.x)*flight, y=hand.y+(recipient.y-hand.y)*flight;
+        c.save();
+        c.globalAlpha*=.85*(1-ease(age/.35));
+        c.strokeStyle=colors[2];
+        c.lineWidth=2;
+        c.beginPath();
+        c.moveTo(hand.x,hand.y);
+        c.quadraticCurveTo((hand.x+x)/2,Math.min(hand.y,y)-r*.48,x,y);
+        c.stroke();
+        c.restore();
+    }
     signature(c,data);
     if (magic || ward) {
         if (fx!=='spark' && parts.charge !== 'off') ambient(c, data, w, h);
@@ -141,11 +156,11 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
             const focused=parts.barrier==='lens';
             const fade=ease(age/(focused?1.52:1.13));
             const power=ease(wind*.18+flight*.82)*(1-fade);
-            barrier(c,source,colors,power,data.time,focused,false,fade);
+            barrier(c,recipient,colors,power,data.time,focused,false,fade);
         } else if (parts.wave !== 'off') wave(c,data,contacts);
         else if (!ward) projectile(c, data);
     } else if (fx === 'blink') blink(c, data);
-    else if (defense.has(fx)) {if(!['sight','feint'].includes(data.variant))defend(c, data);}
+    else if (defense.has(fx)) {if(!['sight','feint'].includes(data.variant))defend(c, {...data,source:recipient});}
     else if (movement.has(fx)) footwork(c, data);
     else if (attack) {
         steel(c, data);
@@ -159,6 +174,8 @@ export function paintBattle(c, beat, elapsed, source, target, variant, actors = 
             barrier(c,source,ink('ward','arcane'),ease(age/.26)*(1-fade),data.time,false,false,fade);
         }else defend(c,{...data,fx:'guarded',r:r*1.14});
     }
+    if (e.link?.mode==='ward' && age>=0 && targets.length)
+        barrier(c,source,ink('ward','arcane'),ease(age/.15)*(1-ease(age/1.1)),data.time,false,false,ease(age/1.1));
     if (healing) mend(c,source,ink('mend'),age/Math.min(.94,(duration-contact)*.001));
     if (age >= 0) for (const [i,actor] of targets.entries()) {
         const hit = contacts[i];

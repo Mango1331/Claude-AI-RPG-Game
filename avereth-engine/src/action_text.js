@@ -47,6 +47,7 @@ function step(s, state, content) {
             return `try to use ${clean(o?.name) || 'it'}${s.target && s.target !== 'pc' ? ` on ${who(s.target)}` : ''}`;
         }
         case 'switch_weapon': return 'draw '+clean(state.objects?.[s.object]?.name || content.items.get(s.object.slice(5))?.name || 'my weapon');
+        case 'secure': return 'secure the wagon rope';
         case 'sidestep': return 'try to sidestep';
         case 'hold': return 'hold position and wait';
         case 'flee': return s.together ? 'try to get us away' : 'try to get away';

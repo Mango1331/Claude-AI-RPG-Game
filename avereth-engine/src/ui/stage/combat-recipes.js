@@ -149,6 +149,11 @@ function design(e,actor,key) {
     if (e.kind==='enter') return ['enter','action'];
     if (e.kind==='end') return [!e.pcDead && !e.pcEscaped && e.reason!=='negotiated' &&
         !e.escaped?.length && e.defeated?.length ? 'victory' : 'idle','action'];
+    if (e.kind==='secure') return ['guard','action'];
+    if (e.kind==='steal') return ['quick','action'];
+    if (e.kind==='attack' && e.pattern==='swarm') return ['fang','action'];
+    if (e.kind==='attack' && e.pattern==='sweep') return ['heavy','action'];
+    if (e.kind==='attack' && e.pattern==='spring' && e.branch==='leap') return ['lunge','action'];
     if (e.kind==='sidestep') return ['sidestep','action'];
     if (e.kind==='path' && !e.skill) return [e.via!=null || e.step==='sprint' ? 'run' : 'walk','action'];
     if (!['attack','skill','path'].includes(e.kind)) return ['idle','action'];

@@ -1,3 +1,4 @@
+import {journeyCompanion} from "./journey_reader.js";
 import { conjureEvents } from './ammo.js';
 import {designs} from './regional_dungeons.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
@@ -694,8 +695,6 @@ function leaderEvents(s, x) {
  */
 // The journey companion (an escort's charge) comes from catalog.js journeyReady; catalog.js imports this module and sets
 // the finder when it loads, so no import cycle reaches the schema modules at load time.
-let journeyCompanion = () => null;
-export function useJourneyCompanion(fn) { journeyCompanion = fn; }
 export function entryCompany(s, { c = null, extra = [], alone = false } = {}) {
     // .281 (Kanon R2-04, ENT-313): a step he takes explicitly alone (go.solo, commands.js travelsAlone) takes nobody in
     // with him: who would be counted stays, so the step's entry check counts him only (until .280 his followers were

@@ -1,0 +1,827 @@
+{
+ "source": "847f303c314b31bb338311dc940e0e41f8fa3371f2c3cfc746aae55ee042a494",
+ "summary": {
+  "spirit": {
+   "rankWins": 16,
+   "altWins": 16,
+   "moreHpRank": 0,
+   "moreHpAlt": 0,
+   "lessMpRank": 16,
+   "lessMpAlt": 0,
+   "fasterRank": 0,
+   "fasterAlt": 0
+  },
+  "goblin_shaman": {
+   "rankWins": 16,
+   "altWins": 16,
+   "moreHpRank": 3,
+   "moreHpAlt": 1,
+   "lessMpRank": 16,
+   "lessMpAlt": 0,
+   "fasterRank": 3,
+   "fasterAlt": 0
+  }
+ },
+ "rows": [
+  {
+   "seed": 9951,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9951,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 44.14,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 69.31,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9951,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 44.14,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 69.31,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9952,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9952,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 39.66,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 67.59,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9952,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 39.66,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 67.59,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9953,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9953,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 61.72,
+     "mpUsed": 20,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 68.62,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9953,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 61.72,
+     "mpUsed": 24,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 68.62,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9954,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9954,
+     21
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 44.14,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 70.69,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9954,
+     21
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 44.14,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 70.69,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9955,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9955,
+     21
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 43.45,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 68.28,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9955,
+     21
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 43.45,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 3,
+     "hp": 51.38,
+     "mpUsed": 36,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9956,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9956,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 54.48,
+     "mpUsed": 20,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 62.76,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9956,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 54.48,
+     "mpUsed": 24,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 62.76,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9957,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9957,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 42.41,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 70.34,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9957,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 42.41,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 3,
+     "hp": 53.1,
+     "mpUsed": 36,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9958,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9958,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 36.55,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 3,
+     "hp": 47.59,
+     "mpUsed": 30,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9958,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 36.55,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 3,
+     "hp": 47.93,
+     "mpUsed": 36,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9959,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9959,
+     21
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 37.93,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 3,
+     "hp": 49.31,
+     "mpUsed": 30,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9959,
+     21
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 37.93,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 3,
+     "hp": 49.31,
+     "mpUsed": 36,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9960,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9960,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 60.34,
+     "mpUsed": 20,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 67.24,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9960,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 60.34,
+     "mpUsed": 24,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 67.24,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9961,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9961,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 43.45,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 3,
+     "hp": 53.45,
+     "mpUsed": 30,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9961,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 43.45,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 3,
+     "hp": 53.45,
+     "mpUsed": 36,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9962,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9962,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 43.45,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 69.31,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9962,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 43.45,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 69.31,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9963,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9963,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 61.38,
+     "mpUsed": 20,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 68.62,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9963,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 61.38,
+     "mpUsed": 24,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 68.62,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9964,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9964,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 61.72,
+     "mpUsed": 20,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 68.97,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9964,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 61.72,
+     "mpUsed": 24,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 68.97,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9965,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9965,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 61.03,
+     "mpUsed": 20,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 68.28,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9965,
+     24
+    ],
+    "spirit": {
+     "turns": 2,
+     "hp": 61.03,
+     "mpUsed": 24,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 68.28,
+     "mpUsed": 24,
+     "won": true
+    }
+   }
+  },
+  {
+   "seed": 9966,
+   "days": 13,
+   "regular": {
+    "skill": "dyn.ascendant_thunderstone",
+    "rank": "E",
+    "before": [
+     15,
+     290,
+     352,
+     9966,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 45.52,
+     "mpUsed": 30,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 2,
+     "hp": 70,
+     "mpUsed": 20,
+     "won": true
+    }
+   },
+   "alternative": {
+    "skill": "dyn.guarded_thunderstone",
+    "rank": "F",
+    "before": [
+     15,
+     290,
+     352,
+     9966,
+     24
+    ],
+    "spirit": {
+     "turns": 3,
+     "hp": 45.52,
+     "mpUsed": 36,
+     "won": true
+    },
+    "goblin_shaman": {
+     "turns": 3,
+     "hp": 54.48,
+     "mpUsed": 36,
+     "won": true
+    }
+   }
+  }
+ ]
+}

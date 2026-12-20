@@ -1,0 +1,368 @@
+{
+ "source": "847f303c314b31bb338311dc940e0e41f8fa3371f2c3cfc746aae55ee042a494",
+ "health": {
+  "routeCount": 80,
+  "changed": 64,
+  "matched": 320,
+  "cells": 80,
+  "comparisons": {
+   "15 personal": {
+    "pairs": 80,
+    "changedSkill": 64,
+    "extraWin": 11,
+    "lost": 0,
+    "neverUsed": 0
+   },
+   "15 press": {
+    "pairs": 80,
+    "changedSkill": 64,
+    "extraWin": 11,
+    "lost": 0,
+    "neverUsed": 16
+   },
+   "26 personal": {
+    "pairs": 80,
+    "changedSkill": 64,
+    "extraWin": 12,
+    "lost": 0,
+    "neverUsed": 0
+   },
+   "26 press": {
+    "pairs": 80,
+    "changedSkill": 64,
+    "extraWin": 15,
+    "lost": 0,
+    "neverUsed": 16
+   }
+  },
+  "gates": {
+   "weak": {
+    "rows": 160,
+    "baselinePP": 0,
+    "widePP": 2304,
+    "practicePP": 2304
+   },
+   "near": {
+    "rows": 160,
+    "baselinePP": 2304,
+    "widePP": 2304,
+    "practicePP": 2304
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "bolt",
+   "allocation": {
+    "INT": 5
+   },
+   "seed": 88451,
+   "foe": 1,
+   "skill": "mage.arcane_bolt",
+   "fights": [
+    {
+     "level": 14,
+     "xp": 60,
+     "pp": [],
+     "actions": [
+      "mage.arcane_bolt"
+     ]
+    }
+   ],
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 5,
+    "INT": 76,
+    "PER": 5,
+    "WIL": 6
+   },
+   "A0": [
+    "arcane",
+    "offense"
+   ],
+   "D": [
+    "arcane",
+    "endurance"
+   ],
+   "reasons": [
+    "Known Arcane Bolt · INT 76 · training potential",
+    "General option · VIT 5"
+   ]
+  },
+  {
+   "id": "bolt",
+   "allocation": {
+    "INT": 5
+   },
+   "seed": 88451,
+   "foe": 12,
+   "skill": "mage.arcane_bolt",
+   "fights": [
+    {
+     "level": 14,
+     "xp": 780,
+     "pp": [
+      [
+       "mage.arcane_bolt",
+       18
+      ]
+     ],
+     "actions": [
+      "mage.arcane_bolt"
+     ]
+    },
+    {
+     "level": 14,
+     "xp": 780,
+     "pp": [
+      [
+       "mage.arcane_bolt",
+       18
+      ]
+     ],
+     "actions": [
+      "mage.arcane_bolt"
+     ]
+    }
+   ],
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 5,
+    "INT": 76,
+    "PER": 5,
+    "WIL": 6
+   },
+   "A0": [
+    "arcane",
+    "offense"
+   ],
+   "D": [
+    "arcane",
+    "endurance"
+   ],
+   "reasons": [
+    "Arcane Bolt in 2 qualifying fights",
+    "General option · VIT 5"
+   ]
+  },
+  {
+   "id": "thrust",
+   "allocation": {
+    "PER": 5
+   },
+   "seed": 88451,
+   "foe": 12,
+   "skill": "rogue.piercing_thrust",
+   "fights": [
+    {
+     "level": 14,
+     "xp": 780,
+     "pp": [
+      [
+       "rogue.piercing_thrust",
+       18
+      ]
+     ],
+     "actions": [
+      "rogue.piercing_thrust"
+     ]
+    },
+    {
+     "level": 14,
+     "xp": 780,
+     "pp": [
+      [
+       "rogue.piercing_thrust",
+       18
+      ]
+     ],
+     "actions": [
+      "rogue.piercing_thrust",
+      "rogue.piercing_thrust"
+     ]
+    }
+   ],
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 76,
+    "WIL": 5
+   },
+   "A0": [
+    "precision",
+    "offense",
+    "mobility"
+   ],
+   "D": [
+    "precision",
+    "endurance"
+   ],
+   "reasons": [
+    "Piercing Thrust in 2 qualifying fights",
+    "General option · VIT 5"
+   ]
+  },
+  {
+   "id": "iron",
+   "allocation": {
+    "STR": 5
+   },
+   "seed": 88451,
+   "foe": 12,
+   "skill": "warrior.heavy_slash",
+   "fights": [
+    {
+     "level": 14,
+     "xp": 780,
+     "pp": [
+      [
+       "warrior.heavy_slash",
+       18
+      ]
+     ],
+     "actions": [
+      "warrior.heavy_slash",
+      "warrior.heavy_slash"
+     ]
+    },
+    {
+     "level": 14,
+     "xp": 780,
+     "pp": [
+      [
+       "warrior.heavy_slash",
+       18
+      ]
+     ],
+     "actions": [
+      "warrior.heavy_slash",
+      "warrior.heavy_slash"
+     ]
+    }
+   ],
+   "stats": {
+    "STR": 76,
+    "VIT": 6,
+    "AGI": 5,
+    "INT": 5,
+    "PER": 5,
+    "WIL": 5
+   },
+   "A0": [
+    "offense",
+    "defense"
+   ],
+   "D": [
+    "offense",
+    "endurance"
+   ],
+   "reasons": [
+    "Heavy Slash in 2 qualifying fights",
+    "General option · VIT 6"
+   ]
+  },
+  {
+   "id": "auditThunder",
+   "allocation": {
+    "INT": 3,
+    "VIT": 2
+   },
+   "seed": 9921,
+   "foe": 12,
+   "skill": "mage.thunderstone",
+   "fights": [
+    {
+     "level": 14,
+     "xp": 780,
+     "pp": [
+      [
+       "mage.thunderstone",
+       18
+      ]
+     ],
+     "actions": [
+      "mage.thunderstone",
+      "mage.thunderstone"
+     ]
+    },
+    {
+     "level": 14,
+     "xp": 780,
+     "pp": [
+      [
+       "mage.thunderstone",
+       18
+      ]
+     ],
+     "actions": [
+      "mage.thunderstone",
+      "mage.thunderstone"
+     ]
+    }
+   ],
+   "stats": {
+    "STR": 5,
+    "VIT": 33,
+    "AGI": 5,
+    "INT": 48,
+    "PER": 5,
+    "WIL": 6
+   },
+   "A0": [
+    "arcane",
+    "offense",
+    "defense"
+   ],
+   "D": [
+    "arcane",
+    "endurance"
+   ],
+   "reasons": [
+    "Thunderstone in 2 qualifying fights",
+    "General option · VIT 33"
+   ]
+  },
+  {
+   "id": "thrust",
+   "allocation": {
+    "INT": 5
+   },
+   "seed": 88451,
+   "foe": 1,
+   "skill": "rogue.piercing_thrust",
+   "fights": [
+    {
+     "level": 14,
+     "xp": 60,
+     "pp": [],
+     "actions": [
+      "rogue.piercing_thrust"
+     ]
+    }
+   ],
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 75,
+    "PER": 6,
+    "WIL": 5
+   },
+   "A0": [
+    "precision",
+    "offense",
+    "mobility"
+   ],
+   "D": [
+    "endurance"
+   ],
+   "reasons": [
+    "General option · VIT 5"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1808 @@
+{
+ "source": "847f303c314b31bb338311dc940e0e41f8fa3371f2c3cfc746aae55ee042a494",
+ "summary": {
+  "n": 64,
+  "bothHits": 64,
+  "changedCrit": 13,
+  "hpBetter": 6,
+  "hpWorse": 0,
+  "usualWins": 40,
+  "controlWins": 40,
+  "newWins": 0,
+  "lost": 0
+ },
+ "rows": [
+  {
+   "seed": 12200,
+   "rank": "F1",
+   "usual": {
+    "hp": 26.429,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     57,
+     2
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 26.429,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     57,
+     2
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 12201,
+   "rank": "F1",
+   "usual": {
+    "hp": 22.143,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     34,
+     81
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 22.143,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     34,
+     81
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 12202,
+   "rank": "F1",
+   "usual": {
+    "hp": 14.286,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     58,
+     70
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 14.286,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     58,
+     70
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 12203,
+   "rank": "F1",
+   "usual": {
+    "hp": 42.143,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     2,
+     21
+    ],
+    "critical": 2
+   },
+   "control": {
+    "hp": 25.714,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     2,
+     21
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 12204,
+   "rank": "F1",
+   "usual": {
+    "hp": 42.143,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     10,
+     51
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 42.143,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     10,
+     51
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 12205,
+   "rank": "F1",
+   "usual": {
+    "hp": 21.429,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     91,
+     17
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 21.429,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     91,
+     17
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 12206,
+   "rank": "F1",
+   "usual": {
+    "hp": 25,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     62,
+     66
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 25,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     62,
+     66
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 12207,
+   "rank": "F1",
+   "usual": {
+    "hp": 40.714,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     5,
+     30
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 40.714,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     5,
+     30
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 12208,
+   "rank": "F1",
+   "usual": {
+    "hp": 28.571,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     19,
+     66
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 28.571,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     19,
+     66
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 12209,
+   "rank": "F1",
+   "usual": {
+    "hp": 42.857,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     25,
+     84
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 22.857,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     25,
+     84
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 12210,
+   "rank": "F1",
+   "usual": {
+    "hp": 45,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     19,
+     28
+    ],
+    "critical": 2
+   },
+   "control": {
+    "hp": 45,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     19,
+     28
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 12211,
+   "rank": "F1",
+   "usual": {
+    "hp": 42.143,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     41,
+     24
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 24.286,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     41,
+     24
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 12212,
+   "rank": "F1",
+   "usual": {
+    "hp": 40.714,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     17,
+     26
+    ],
+    "critical": 2
+   },
+   "control": {
+    "hp": 21.429,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     17,
+     26
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 12213,
+   "rank": "F1",
+   "usual": {
+    "hp": 25,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     14,
+     85
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 25,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     14,
+     85
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 12214,
+   "rank": "F1",
+   "usual": {
+    "hp": 41.429,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     56,
+     94
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 41.429,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     56,
+     94
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 12215,
+   "rank": "F1",
+   "usual": {
+    "hp": 25,
+    "checks": [
+     0.29,
+     0.29
+    ],
+    "rolls": [
+     75,
+     58
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 25,
+    "checks": [
+     0.19,
+     0.19
+    ],
+    "rolls": [
+     75,
+     58
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13400,
+   "rank": "F2",
+   "usual": {
+    "hp": 4.651,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     67,
+     35
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 4.651,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     67,
+     35
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13401,
+   "rank": "F2",
+   "usual": {
+    "hp": 4.651,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     61,
+     87
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 4.651,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     61,
+     87
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13402,
+   "rank": "F2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     76,
+     10
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     76,
+     10
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 13403,
+   "rank": "F2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     93,
+     25
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     93,
+     25
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13404,
+   "rank": "F2",
+   "usual": {
+    "hp": 4.651,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     31,
+     49
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 4.651,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     31,
+     49
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13405,
+   "rank": "F2",
+   "usual": {
+    "hp": 5.581,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     19,
+     57
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 5.581,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     19,
+     57
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 13406,
+   "rank": "F2",
+   "usual": {
+    "hp": 22.326,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     58,
+     12
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 22.326,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     58,
+     12
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 13407,
+   "rank": "F2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     13,
+     38
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     13,
+     38
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 13408,
+   "rank": "F2",
+   "usual": {
+    "hp": 6.512,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     35,
+     74
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 6.512,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     35,
+     74
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13409,
+   "rank": "F2",
+   "usual": {
+    "hp": 8.372,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     84,
+     60
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 8.372,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     84,
+     60
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13410,
+   "rank": "F2",
+   "usual": {
+    "hp": 3.256,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     86,
+     89
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 3.256,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     86,
+     89
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13411,
+   "rank": "F2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     37,
+     29
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     37,
+     29
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13412,
+   "rank": "F2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     54,
+     90
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     54,
+     90
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13413,
+   "rank": "F2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     1,
+     64
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     1,
+     64
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 13414,
+   "rank": "F2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     45,
+     81
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     45,
+     81
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 13415,
+   "rank": "F2",
+   "usual": {
+    "hp": 4.651,
+    "checks": [
+     0.3,
+     0.3
+    ],
+    "rolls": [
+     23,
+     4
+    ],
+    "critical": 2
+   },
+   "control": {
+    "hp": 4.651,
+    "checks": [
+     0.2,
+     0.2
+    ],
+    "rolls": [
+     23,
+     4
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 14600,
+   "rank": "E1",
+   "usual": {
+    "hp": 22.09,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     12,
+     20
+    ],
+    "critical": 2
+   },
+   "control": {
+    "hp": 22.09,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     12,
+     20
+    ],
+    "critical": 2
+   }
+  },
+  {
+   "seed": 14601,
+   "rank": "E1",
+   "usual": {
+    "hp": 6.866,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     18,
+     90
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 6.866,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     18,
+     90
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 14602,
+   "rank": "E1",
+   "usual": {
+    "hp": 5.075,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     98,
+     23
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 5.075,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     98,
+     23
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 14603,
+   "rank": "E1",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     16,
+     75
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     16,
+     75
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 14604,
+   "rank": "E1",
+   "usual": {
+    "hp": 7.761,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     98,
+     36
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 7.761,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     98,
+     36
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 14605,
+   "rank": "E1",
+   "usual": {
+    "hp": 6.866,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     81,
+     63
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 6.866,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     81,
+     63
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 14606,
+   "rank": "E1",
+   "usual": {
+    "hp": 4.478,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     68,
+     42
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 4.478,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     68,
+     42
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 14607,
+   "rank": "E1",
+   "usual": {
+    "hp": 14.328,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     27,
+     50
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 14.328,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     27,
+     50
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 14608,
+   "rank": "E1",
+   "usual": {
+    "hp": 8.06,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     81,
+     2
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 8.06,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     81,
+     2
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 14609,
+   "rank": "E1",
+   "usual": {
+    "hp": 6.866,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     42,
+     42
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 6.866,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     42,
+     42
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 14610,
+   "rank": "E1",
+   "usual": {
+    "hp": 8.955,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     59,
+     9
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 8.955,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     59,
+     9
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 14611,
+   "rank": "E1",
+   "usual": {
+    "hp": 0.299,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     97,
+     41
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0.299,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     97,
+     41
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 14612,
+   "rank": "E1",
+   "usual": {
+    "hp": 24.478,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     3,
+     25
+    ],
+    "critical": 2
+   },
+   "control": {
+    "hp": 6.866,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     3,
+     25
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 14613,
+   "rank": "E1",
+   "usual": {
+    "hp": 2.985,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     9,
+     43
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 2.985,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     9,
+     43
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 14614,
+   "rank": "E1",
+   "usual": {
+    "hp": 4.776,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     42,
+     72
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 4.776,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     42,
+     72
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 14615,
+   "rank": "E1",
+   "usual": {
+    "hp": 23.582,
+    "checks": [
+     0.31,
+     0.31
+    ],
+    "rolls": [
+     23,
+     97
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 6.567,
+    "checks": [
+     0.21,
+     0.21
+    ],
+    "rolls": [
+     23,
+     97
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 15800,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     11,
+     52
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     11,
+     52
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 15801,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     23,
+     1
+    ],
+    "critical": 2
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     23,
+     1
+    ],
+    "critical": 2
+   }
+  },
+  {
+   "seed": 15802,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     41,
+     36
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     41,
+     36
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 15803,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     35,
+     80
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     35,
+     80
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 15804,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     33,
+     72
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     33,
+     72
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 15805,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     80,
+     74
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     80,
+     74
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 15806,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     86,
+     21
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     86,
+     21
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 15807,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     50,
+     59
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     50,
+     59
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 15808,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     69,
+     42
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     69,
+     42
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 15809,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     1,
+     48
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     1,
+     48
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 15810,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     72,
+     97
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     72,
+     97
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 15811,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     4,
+     9
+    ],
+    "critical": 2
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     4,
+     9
+    ],
+    "critical": 2
+   }
+  },
+  {
+   "seed": 15812,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     89,
+     100
+    ],
+    "critical": 0
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     89,
+     100
+    ],
+    "critical": 0
+   }
+  },
+  {
+   "seed": 15813,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     69,
+     20
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     69,
+     20
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 15814,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     80,
+     15
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     80,
+     15
+    ],
+    "critical": 1
+   }
+  },
+  {
+   "seed": 15815,
+   "rank": "E2",
+   "usual": {
+    "hp": 0,
+    "checks": [
+     0.33,
+     0.33
+    ],
+    "rolls": [
+     3,
+     83
+    ],
+    "critical": 1
+   },
+   "control": {
+    "hp": 0,
+    "checks": [
+     0.23,
+     0.23
+    ],
+    "rolls": [
+     3,
+     83
+    ],
+    "critical": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "source": "U37 continuation-01 through i181",
+ "initial": [
+  {
+   "prof": 3,
+   "pp": 44
+  },
+  {
+   "prof": 3,
+   "pp": 26
+  }
+ ],
+ "elapsed": 5820,
+ "practice": 540,
+ "idle": 5280,
+ "results": [
+  {
+   "prefer": false,
+   "sequence": [
+    "rogue.razor_cut",
+    "rogue.long_lunge"
+   ],
+   "practiced": [
+    {
+     "id": "rogue.razor_cut",
+     "day": 4,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 4,
+     "pp": 18,
+     "prof": 3
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 5,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 5,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 6,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 6,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 7,
+     "pp": 18,
+     "prof": 5
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 7,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 8,
+     "pp": 18,
+     "prof": 5
+    }
+   ],
+   "offered": [
+    [
+     7,
+     "Ascendant Razor Cut"
+    ],
+    [
+     8,
+     "Ascendant Long Lunge"
+    ]
+   ]
+  },
+  {
+   "prefer": false,
+   "sequence": [
+    "rogue.long_lunge",
+    "rogue.razor_cut"
+   ],
+   "practiced": [
+    {
+     "id": "rogue.long_lunge",
+     "day": 4,
+     "pp": 18,
+     "prof": 3
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 4,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 5,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 5,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 6,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 6,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 7,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 7,
+     "pp": 18,
+     "prof": 5
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 8,
+     "pp": 18,
+     "prof": 5
+    }
+   ],
+   "offered": [
+    [
+     7,
+     "Ascendant Razor Cut"
+    ],
+    [
+     8,
+     "Ascendant Long Lunge"
+    ]
+   ]
+  },
+  {
+   "prefer": true,
+   "sequence": [
+    "rogue.razor_cut",
+    "rogue.long_lunge"
+   ],
+   "practiced": [
+    {
+     "id": "rogue.razor_cut",
+     "day": 4,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 4,
+     "pp": 18,
+     "prof": 3
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 5,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 5,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 6,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 6,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 7,
+     "pp": 18,
+     "prof": 5
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 7,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 8,
+     "pp": 18,
+     "prof": 5
+    }
+   ],
+   "offered": [
+    [
+     7,
+     "Ascendant Razor Cut"
+    ],
+    [
+     8,
+     "Ascendant Long Lunge"
+    ]
+   ]
+  },
+  {
+   "prefer": true,
+   "sequence": [
+    "rogue.long_lunge",
+    "rogue.razor_cut"
+   ],
+   "practiced": [
+    {
+     "id": "rogue.long_lunge",
+     "day": 4,
+     "pp": 18,
+     "prof": 3
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 4,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 5,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 5,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 6,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 6,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 7,
+     "pp": 18,
+     "prof": 4
+    },
+    {
+     "id": "rogue.razor_cut",
+     "day": 7,
+     "pp": 18,
+     "prof": 5
+    },
+    {
+     "id": "rogue.long_lunge",
+     "day": 8,
+     "pp": 18,
+     "prof": 5
+    }
+   ],
+   "offered": [
+    [
+     7,
+     "Ascendant Razor Cut"
+    ],
+    [
+     8,
+     "Ascendant Long Lunge"
+    ]
+   ]
+  }
+ ]
+}

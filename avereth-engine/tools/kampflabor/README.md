@@ -26,3 +26,7 @@ Vorab festgelegt für die Bestätigung mit Seeds 8100–8131. Hauptvergleich `te
 ## Journal 4 · Geleit
 
 [Schutz weitergeben](geleit/README.md) mit 15.840 Gefechten über Pilot, Hauptprobe und knappe Reserve. Beim Mage überleben in der Hauptprobe 804 statt 637 Paare von 960. Zugleich gehen acht persönliche Siege verloren. Freiwilliges Schützen weiter untersuchen. Automatisches Nachrücken aus der zweiten Reihe verwerfen. Ein erster Beleg, dass ein reiner Siegzähler die wichtigste Änderung verdecken kann.
+
+## Journal 5 · der nächste Raum
+
+[Der echte Anlauf von Split Tusk](rush/README.md) und [242 vollständige Spielbögen ab Erstellung](verlauf/README.md). Im Rush-Versuch besiegt eine bereits vorher festgelegte Routine den Elitekeiler in 288/288 Duellen mit Warnung. In der Kampagne machte dieselbe gesparte Lanze auf einem Weg den nächsten Raum billiger und auf einem anderen Weg den Unterschied zwischen Tod und Auszahlung. Der Vorsprung der einfachen Sparregel bestätigte sich auf neuen Brettern nicht. Beim Weiterentwickeln zählen Folgekosten und mindestens ein gezielter Gegenfall.

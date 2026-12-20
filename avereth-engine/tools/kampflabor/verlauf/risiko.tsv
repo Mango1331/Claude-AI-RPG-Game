@@ -1,0 +1,31 @@
+Zug	Minute	Wahl	Ort	Level	HP	MP	STA	Gold	Kampfprotokoll
+1	540	Mage	loc.alderwatch.verge	1	80	60	100	50	—
+2	540	Waybinder: Flame Lance + Arcane Wave	loc.alderwatch.verge	1	80	72	100	50	—
+3	545	go loc.alderwatch.guild_hall	loc.alderwatch.guild_hall	1	80	72	100	50	—
+4	545	guild.register	loc.alderwatch.guild_hall	1	80	72	100	30	—
+5	545	board.read	loc.alderwatch.guild_hall	1	80	72	100	30	—
+6	545	quest.accept quest.cider_vole_hunt_at_alderwatch_countryside	loc.alderwatch.guild_hall	1	80	72	100	30	—
+7	580	go loc.alderwatch.umland	loc.alderwatch.umland	1	80	72	100	30	—
+8	590	hunt.search quest.cider_vole_hunt_at_alderwatch_countryside	loc.alderwatch.umland	1	80	72	100	30	—
+9	600	hunt.search quest.cider_vole_hunt_at_alderwatch_countryside	loc.alderwatch.umland	1	80	72	100	30	—
+10	601	mage.flame_lance	loc.alderwatch.umland	2	80	56	100	30	1 mon.cider_vole.hunt.9 sprint 2 → 1 → 0 / 1 pc Flame Lance ENGAGED mon.cider_vole.hunt.9 −23
+11	636	go loc.alderwatch.guild_hall	loc.alderwatch.guild_hall	2	80	58	100	30	—
+12	636	quest.turn_in quest.cider_vole_hunt_at_alderwatch_countryside	loc.alderwatch.guild_hall	2	80	58	100	60	—
+12	636	#assign INT 5	loc.alderwatch.guild_hall	2	80	58	100	60	—
+13	696	#rest 60	loc.alderwatch.guild_hall	2	85	74	100	60	—
+14	696	quest.accept quest.clear_old_crown_catacombs_level_1	loc.alderwatch.guild_hall	2	85	74	100	60	—
+15	711	go loc.old_crown_catacombs	loc.old_crown_catacombs	2	85	75	100	60	—
+16	726	go loc.old_crown_catacombs	loc.old_crown_catacombs.l1_s1	2	85	76	100	60	—
+17	726	mage.arcane_wave	loc.old_crown_catacombs.l1_s1	2	45	62	100	60	1 mon.old_crown_catacombs_c1_l1_e1_1 sprint 2 → 1 → 0 / 1 mon.old_crown_catacombs_c1_l1_e1_2 sprint 2 → 1 → 0 / 1 mon.old_crown_catacombs_c1_l1_e1_3 sprint 2 → 1 → 0 / 1 pc Arcane Wave ENGAGED mon.old_crown_catacombs_c1_l1_e1_1 −27 mon.old_crown_catacombs_c1_l1_e1_2 −32 mon.old_crown_catacombs_c1_l1_e1_3 −30 / 2 mon.old_crown_catacombs_c1_l1_e1_1 Bony strike ENGAGED pc −17 / 2 mon.old_crown_catacombs_c1_l1_e1_2 Bony strike ENGAGED pc −13 / 2 mon.old_crown_catacombs_c1_l1_e1_3 Bony strike ENGAGED pc −10
+18	727	mage.arcane_wave	loc.old_crown_catacombs.l1_s1	4	45	48	100	60	2 pc Arcane Wave ENGAGED mon.old_crown_catacombs_c1_l1_e1_1 −27 mon.old_crown_catacombs_c1_l1_e1_2 −16 mon.old_crown_catacombs_c1_l1_e1_3 −6
+18	727	#assign INT 10	loc.old_crown_catacombs.l1_s1	4	45	48	100	60	—
+19	742	go on	loc.old_crown_catacombs.l1_s2	4	45	51	100	60	—
+20	757	go on	loc.old_crown_catacombs.l1_s3	4	45	53	100	60	—
+21	758	mage.flame_lance	loc.old_crown_catacombs.l1_s3	5	45	37	100	60	1 mon.old_crown_catacombs_c1_l1_e2 sprint 2 → 1 → 0 / 1 pc Flame Lance ENGAGED mon.old_crown_catacombs_c1_l1_e2 −48
+21	758	#assign INT 5	loc.old_crown_catacombs.l1_s3	5	45	37	100	60	—
+22	773	go on	loc.old_crown_catacombs.l1_s4	5	45	40	100	60	—
+23	773	mage.flame_lance	loc.old_crown_catacombs.l1_s4	5	16	24	100	60	1 mon.old_crown_catacombs_c1_l1_e3 sprint 2 → 1 → 0 / 1 pc Flame Lance ENGAGED mon.old_crown_catacombs_c1_l1_e3 −75 / 2 mon.old_crown_catacombs_c1_l1_e3 Bony strike ENGAGED pc −29
+24	774	mage.flame_lance	loc.old_crown_catacombs.l1_s4	6	16	8	100	60	2 pc Flame Lance ENGAGED mon.old_crown_catacombs_c1_l1_e3 −51
+24	774	#assign INT 5	loc.old_crown_catacombs.l1_s4	6	16	8	100	60	—
+25	789	go loc.alderwatch.guild_hall	loc.alderwatch.guild_hall	6	16	12	100	60	—
+26	789	quest.turn_in quest.clear_old_crown_catacombs_level_1	loc.alderwatch.guild_hall	7	16	12	100	260	—

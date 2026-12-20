@@ -1,0 +1,1371 @@
+[
+  {
+    "seed": 2,
+    "cls": "Warrior",
+    "arm": "old",
+    "host": {
+      "level": 17,
+      "xp": 1690,
+      "hp": 85,
+      "gold": 398,
+      "minute": 575,
+      "completed": 1
+    },
+    "start": 398,
+    "pick": "class.e.offense",
+    "normal": {
+      "group": [
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 18,
+      "outcome": "won",
+      "hp": 95.4,
+      "mp": 60,
+      "sta": 80,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 5,
+      "response": null,
+      "xp": 290,
+      "pp": 0,
+      "value": 11,
+      "special": [],
+      "inputs": 10,
+      "minute": 1351
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 18,
+      "end": 18,
+      "outcome": "won",
+      "hp": 83.9,
+      "mp": 60,
+      "sta": 46,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 7,
+      "response": [
+        "warrior.heavy_slash+warrior.guard",
+        false,
+        false
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 22,
+      "special": [],
+      "inputs": 15,
+      "minute": 1362
+    },
+    "offer": "Rampart · superior F-Rank sword",
+    "price": 297,
+    "plain": {
+      "cash": 414,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 18,
+        "outcome": "won",
+        "hp": 95.5,
+        "mp": 60,
+        "sta": 94,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 3,
+        "response": null,
+        "xp": 900,
+        "pp": 0,
+        "value": 24,
+        "special": [],
+        "inputs": 24,
+        "minute": 3186
+      }
+    },
+    "work": {
+      "cash": 115,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 18,
+        "outcome": "won",
+        "hp": 95.5,
+        "mp": 60,
+        "sta": 94,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 3,
+        "response": null,
+        "xp": 900,
+        "pp": 0,
+        "value": 24,
+        "special": [],
+        "inputs": 28,
+        "minute": 4626
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "cls": "Warrior",
+    "arm": "local",
+    "host": {
+      "level": 17,
+      "xp": 57,
+      "hp": 85,
+      "gold": 45,
+      "minute": 575,
+      "completed": 1
+    },
+    "start": 45,
+    "pick": "class.e.offense",
+    "normal": {
+      "group": [
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 17,
+      "outcome": "won",
+      "hp": 95.4,
+      "mp": 60,
+      "sta": 80,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 5,
+      "response": null,
+      "xp": 290,
+      "pp": 0,
+      "value": 11,
+      "special": [],
+      "inputs": 10,
+      "minute": 1351
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 17,
+      "outcome": "won",
+      "hp": 85.2,
+      "mp": 60,
+      "sta": 46,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 7,
+      "response": [
+        "warrior.heavy_slash+warrior.guard",
+        false,
+        false
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 22,
+      "special": [],
+      "inputs": 15,
+      "minute": 1362
+    },
+    "offer": "Rampart · superior F-Rank sword",
+    "price": 297,
+    "plain": {
+      "cash": 61,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 17,
+        "end": 18,
+        "outcome": "won",
+        "hp": 95.1,
+        "mp": 60,
+        "sta": 94,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 3,
+        "response": null,
+        "xp": 900,
+        "pp": 18,
+        "value": 24,
+        "special": [],
+        "inputs": 24,
+        "minute": 3186
+      }
+    },
+    "work": {
+      "blocked": "insufficient gold"
+    }
+  },
+  {
+    "seed": 2,
+    "cls": "Warrior",
+    "arm": "field",
+    "host": {
+      "level": 18,
+      "xp": 47,
+      "hp": 165,
+      "gold": 425,
+      "minute": 3050,
+      "completed": 2
+    },
+    "start": 425,
+    "pick": "class.e.offense",
+    "normal": {
+      "group": [
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 18,
+      "end": 18,
+      "outcome": "won",
+      "hp": 95.9,
+      "mp": 60,
+      "sta": 80,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 5,
+      "response": null,
+      "xp": 290,
+      "pp": 0,
+      "value": 11,
+      "special": [],
+      "inputs": 10,
+      "minute": 3826
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 18,
+      "end": 18,
+      "outcome": "won",
+      "hp": 87.4,
+      "mp": 60,
+      "sta": 46,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 7,
+      "response": [
+        "warrior.heavy_slash+warrior.guard",
+        false,
+        false
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 22,
+      "special": [],
+      "inputs": 15,
+      "minute": 3837
+    },
+    "offer": "Rampart · superior F-Rank sword",
+    "price": 297,
+    "plain": {
+      "cash": 441,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 18,
+        "outcome": "won",
+        "hp": 95.9,
+        "mp": 60,
+        "sta": 94,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 3,
+        "response": null,
+        "xp": 900,
+        "pp": 0,
+        "value": 24,
+        "special": [],
+        "inputs": 23,
+        "minute": 5268
+      }
+    },
+    "work": {
+      "cash": 142,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 18,
+        "outcome": "won",
+        "hp": 95.9,
+        "mp": 60,
+        "sta": 94,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 3,
+        "response": null,
+        "xp": 900,
+        "pp": 0,
+        "value": 24,
+        "special": [],
+        "inputs": 27,
+        "minute": 6708
+      }
+    }
+  },
+  {
+    "seed": 14,
+    "cls": "Warrior",
+    "arm": "old",
+    "host": {
+      "level": 17,
+      "xp": 1690,
+      "hp": 85,
+      "gold": 398,
+      "minute": 575,
+      "completed": 1
+    },
+    "start": 398,
+    "pick": "class.e.offense",
+    "normal": {
+      "group": [
+        [
+          10,
+          "normal",
+          "-"
+        ],
+        [
+          11,
+          "normal",
+          "-"
+        ],
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 18,
+      "outcome": "won",
+      "hp": 77.5,
+      "mp": 60,
+      "sta": 24,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 13,
+      "response": null,
+      "xp": 955,
+      "pp": 0,
+      "value": 36,
+      "special": [],
+      "inputs": 14,
+      "minute": 1352
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 18,
+      "end": 18,
+      "outcome": "won",
+      "hp": 61.8,
+      "mp": 60,
+      "sta": 4,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash",
+        "warrior.basic_attack"
+      ],
+      "moves": 5,
+      "response": [
+        "warrior.heavy_slash",
+        false,
+        false
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 50,
+      "special": [
+        "fine F-Rank mace"
+      ],
+      "inputs": 19,
+      "minute": 1363
+    },
+    "offer": "Rampart · superior F-Rank sword",
+    "price": 297,
+    "plain": {
+      "cash": 434,
+      "third": {
+        "group": [
+          [
+            17,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 19,
+        "outcome": "won",
+        "hp": 92.7,
+        "mp": 60,
+        "sta": 80,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 5,
+        "response": null,
+        "xp": 1020,
+        "pp": 33,
+        "value": 24,
+        "special": [],
+        "inputs": 29,
+        "minute": 3186
+      }
+    },
+    "work": {
+      "cash": 135,
+      "third": {
+        "group": [
+          [
+            17,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 19,
+        "outcome": "won",
+        "hp": 93.6,
+        "mp": 60,
+        "sta": 94,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 3,
+        "response": null,
+        "xp": 1020,
+        "pp": 18,
+        "value": 24,
+        "special": [],
+        "inputs": 32,
+        "minute": 4626
+      }
+    }
+  },
+  {
+    "seed": 14,
+    "cls": "Warrior",
+    "arm": "local",
+    "host": {
+      "level": 17,
+      "xp": 57,
+      "hp": 85,
+      "gold": 45,
+      "minute": 575,
+      "completed": 1
+    },
+    "start": 45,
+    "pick": "class.e.offense",
+    "normal": {
+      "group": [
+        [
+          10,
+          "normal",
+          "-"
+        ],
+        [
+          11,
+          "normal",
+          "-"
+        ],
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 17,
+      "outcome": "won",
+      "hp": 77.5,
+      "mp": 60,
+      "sta": 24,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 13,
+      "response": null,
+      "xp": 955,
+      "pp": 0,
+      "value": 36,
+      "special": [],
+      "inputs": 14,
+      "minute": 1352
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 17,
+      "outcome": "won",
+      "hp": 62.8,
+      "mp": 60,
+      "sta": 4,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash",
+        "warrior.basic_attack"
+      ],
+      "moves": 5,
+      "response": [
+        "warrior.heavy_slash",
+        false,
+        false
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 50,
+      "special": [
+        "fine F-Rank mace"
+      ],
+      "inputs": 19,
+      "minute": 1363
+    },
+    "offer": "Rampart · superior F-Rank sword",
+    "price": 297,
+    "plain": {
+      "cash": 81,
+      "third": {
+        "group": [
+          [
+            17,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 17,
+        "end": 18,
+        "outcome": "won",
+        "hp": 92.3,
+        "mp": 60,
+        "sta": 80,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 5,
+        "response": null,
+        "xp": 1020,
+        "pp": 33,
+        "value": 24,
+        "special": [],
+        "inputs": 29,
+        "minute": 3186
+      }
+    },
+    "work": {
+      "blocked": "insufficient gold"
+    }
+  },
+  {
+    "cls": "Warrior",
+    "seed": 14,
+    "arm": "field",
+    "missing": true
+  },
+  {
+    "seed": 2,
+    "cls": "Rogue",
+    "arm": "old",
+    "host": {
+      "level": 17,
+      "xp": 1690,
+      "hp": 80,
+      "gold": 398,
+      "minute": 575,
+      "completed": 1
+    },
+    "start": 398,
+    "pick": "class.e.precision",
+    "normal": {
+      "group": [
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 18,
+      "outcome": "won",
+      "hp": 100,
+      "mp": 60,
+      "sta": 86,
+      "arrows": 2,
+      "steps": [
+        "rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 2,
+      "response": null,
+      "xp": 290,
+      "pp": 0,
+      "value": 11,
+      "special": [],
+      "inputs": 9,
+      "minute": 1351
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 18,
+      "end": 18,
+      "outcome": "won",
+      "hp": 88.9,
+      "mp": 60,
+      "sta": 65,
+      "arrows": 3,
+      "steps": [
+        "rogue.reedline_shot",
+        "away+rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 4,
+      "response": [
+        "away+rogue.reedline_shot",
+        true,
+        true
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 22,
+      "special": [],
+      "inputs": 13,
+      "minute": 1362
+    },
+    "offer": "Rampart · superior F-Rank shortbow",
+    "price": 297,
+    "plain": {
+      "cash": 414,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 18,
+        "outcome": "won",
+        "hp": 100,
+        "mp": 60,
+        "sta": 93,
+        "arrows": 1,
+        "steps": [
+          "rogue.reedline_shot"
+        ],
+        "moves": 1,
+        "response": null,
+        "xp": 900,
+        "pp": 0,
+        "value": 24,
+        "special": [],
+        "inputs": 21,
+        "minute": 3186
+      }
+    },
+    "work": {
+      "cash": 115,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 18,
+        "outcome": "won",
+        "hp": 100,
+        "mp": 60,
+        "sta": 93,
+        "arrows": 1,
+        "steps": [
+          "rogue.reedline_shot"
+        ],
+        "moves": 1,
+        "response": null,
+        "xp": 900,
+        "pp": 0,
+        "value": 24,
+        "special": [],
+        "inputs": 25,
+        "minute": 4626
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "cls": "Rogue",
+    "arm": "local",
+    "host": {
+      "level": 17,
+      "xp": 57,
+      "hp": 80,
+      "gold": 45,
+      "minute": 575,
+      "completed": 1
+    },
+    "start": 45,
+    "pick": "class.e.precision",
+    "normal": {
+      "group": [
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 17,
+      "outcome": "won",
+      "hp": 100,
+      "mp": 60,
+      "sta": 86,
+      "arrows": 2,
+      "steps": [
+        "rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 2,
+      "response": null,
+      "xp": 290,
+      "pp": 0,
+      "value": 11,
+      "special": [],
+      "inputs": 9,
+      "minute": 1351
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 17,
+      "outcome": "won",
+      "hp": 90.3,
+      "mp": 60,
+      "sta": 65,
+      "arrows": 3,
+      "steps": [
+        "rogue.reedline_shot",
+        "away+rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 4,
+      "response": [
+        "away+rogue.reedline_shot",
+        true,
+        true
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 22,
+      "special": [],
+      "inputs": 13,
+      "minute": 1362
+    },
+    "offer": "Rampart · superior F-Rank shortbow",
+    "price": 297,
+    "plain": {
+      "cash": 61,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 17,
+        "end": 18,
+        "outcome": "won",
+        "hp": 100,
+        "mp": 60,
+        "sta": 93,
+        "arrows": 1,
+        "steps": [
+          "rogue.reedline_shot"
+        ],
+        "moves": 1,
+        "response": null,
+        "xp": 900,
+        "pp": 18,
+        "value": 24,
+        "special": [],
+        "inputs": 21,
+        "minute": 3186
+      }
+    },
+    "work": {
+      "blocked": "insufficient gold"
+    }
+  },
+  {
+    "seed": 2,
+    "cls": "Rogue",
+    "arm": "field",
+    "host": {
+      "level": 18,
+      "xp": 47,
+      "hp": 160,
+      "gold": 425,
+      "minute": 3050,
+      "completed": 2
+    },
+    "start": 425,
+    "pick": "class.e.precision",
+    "normal": {
+      "group": [
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 18,
+      "end": 18,
+      "outcome": "won",
+      "hp": 100,
+      "mp": 60,
+      "sta": 86,
+      "arrows": 2,
+      "steps": [
+        "rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 2,
+      "response": null,
+      "xp": 290,
+      "pp": 0,
+      "value": 11,
+      "special": [],
+      "inputs": 9,
+      "minute": 3826
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 18,
+      "end": 18,
+      "outcome": "won",
+      "hp": 90.7,
+      "mp": 60,
+      "sta": 65,
+      "arrows": 3,
+      "steps": [
+        "rogue.reedline_shot",
+        "away+rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 4,
+      "response": [
+        "away+rogue.reedline_shot",
+        true,
+        true
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 22,
+      "special": [],
+      "inputs": 13,
+      "minute": 3837
+    },
+    "offer": "Rampart · superior F-Rank shortbow",
+    "price": 297,
+    "plain": {
+      "cash": 441,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 18,
+        "outcome": "won",
+        "hp": 100,
+        "mp": 60,
+        "sta": 93,
+        "arrows": 1,
+        "steps": [
+          "rogue.reedline_shot"
+        ],
+        "moves": 1,
+        "response": null,
+        "xp": 900,
+        "pp": 0,
+        "value": 24,
+        "special": [],
+        "inputs": 20,
+        "minute": 5268
+      }
+    },
+    "work": {
+      "cash": 142,
+      "third": {
+        "group": [
+          [
+            15,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 18,
+        "outcome": "won",
+        "hp": 100,
+        "mp": 60,
+        "sta": 93,
+        "arrows": 1,
+        "steps": [
+          "rogue.reedline_shot"
+        ],
+        "moves": 1,
+        "response": null,
+        "xp": 900,
+        "pp": 0,
+        "value": 24,
+        "special": [],
+        "inputs": 24,
+        "minute": 6708
+      }
+    }
+  },
+  {
+    "seed": 14,
+    "cls": "Rogue",
+    "arm": "old",
+    "host": {
+      "level": 17,
+      "xp": 1690,
+      "hp": 80,
+      "gold": 398,
+      "minute": 575,
+      "completed": 1
+    },
+    "start": 398,
+    "pick": "class.e.precision",
+    "normal": {
+      "group": [
+        [
+          10,
+          "normal",
+          "-"
+        ],
+        [
+          11,
+          "normal",
+          "-"
+        ],
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 18,
+      "outcome": "won",
+      "hp": 62.2,
+      "mp": 60,
+      "sta": 58,
+      "arrows": 6,
+      "steps": [
+        "rogue.reedline_shot",
+        "rogue.reedline_shot",
+        "rogue.reedline_shot",
+        "rogue.reedline_shot",
+        "rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 6,
+      "response": null,
+      "xp": 955,
+      "pp": 0,
+      "value": 36,
+      "special": [],
+      "inputs": 13,
+      "minute": 1351
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 18,
+      "end": 18,
+      "outcome": "won",
+      "hp": 50.5,
+      "mp": 60,
+      "sta": 37,
+      "arrows": 3,
+      "steps": [
+        "rogue.reedline_shot",
+        "away+rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 4,
+      "response": [
+        "away+rogue.reedline_shot",
+        true,
+        true
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 50,
+      "special": [
+        "fine F-Rank rapier"
+      ],
+      "inputs": 17,
+      "minute": 1362
+    },
+    "offer": "Rampart · superior F-Rank shortbow",
+    "price": 297,
+    "plain": {
+      "cash": 434,
+      "third": {
+        "group": [
+          [
+            16,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 19,
+        "outcome": "won",
+        "hp": 100,
+        "mp": 60,
+        "sta": 93,
+        "arrows": 1,
+        "steps": [
+          "rogue.reedline_shot"
+        ],
+        "moves": 1,
+        "response": null,
+        "xp": 960,
+        "pp": 18,
+        "value": 24,
+        "special": [],
+        "inputs": 25,
+        "minute": 3186
+      }
+    },
+    "work": {
+      "cash": 135,
+      "third": {
+        "group": [
+          [
+            16,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 18,
+        "end": 19,
+        "outcome": "won",
+        "hp": 100,
+        "mp": 60,
+        "sta": 93,
+        "arrows": 1,
+        "steps": [
+          "rogue.reedline_shot"
+        ],
+        "moves": 1,
+        "response": null,
+        "xp": 960,
+        "pp": 18,
+        "value": 24,
+        "special": [],
+        "inputs": 29,
+        "minute": 4626
+      }
+    }
+  },
+  {
+    "seed": 14,
+    "cls": "Rogue",
+    "arm": "local",
+    "host": {
+      "level": 17,
+      "xp": 57,
+      "hp": 80,
+      "gold": 45,
+      "minute": 575,
+      "completed": 1
+    },
+    "start": 45,
+    "pick": "class.e.precision",
+    "normal": {
+      "group": [
+        [
+          10,
+          "normal",
+          "-"
+        ],
+        [
+          11,
+          "normal",
+          "-"
+        ],
+        [
+          9,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 17,
+      "outcome": "won",
+      "hp": 62.2,
+      "mp": 60,
+      "sta": 58,
+      "arrows": 6,
+      "steps": [
+        "rogue.reedline_shot",
+        "rogue.reedline_shot",
+        "rogue.reedline_shot",
+        "rogue.reedline_shot",
+        "rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 6,
+      "response": null,
+      "xp": 955,
+      "pp": 0,
+      "value": 36,
+      "special": [],
+      "inputs": 13,
+      "minute": 1351
+    },
+    "single": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 17,
+      "end": 17,
+      "outcome": "won",
+      "hp": 51.3,
+      "mp": 60,
+      "sta": 37,
+      "arrows": 3,
+      "steps": [
+        "rogue.reedline_shot",
+        "away+rogue.reedline_shot",
+        "rogue.reedline_shot"
+      ],
+      "moves": 4,
+      "response": [
+        "away+rogue.reedline_shot",
+        true,
+        true
+      ],
+      "xp": 525,
+      "pp": 0,
+      "value": 50,
+      "special": [
+        "fine F-Rank rapier"
+      ],
+      "inputs": 17,
+      "minute": 1362
+    },
+    "offer": "Rampart · superior F-Rank shortbow",
+    "price": 297,
+    "plain": {
+      "cash": 81,
+      "third": {
+        "group": [
+          [
+            16,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 17,
+        "end": 18,
+        "outcome": "won",
+        "hp": 100,
+        "mp": 60,
+        "sta": 86,
+        "arrows": 2,
+        "steps": [
+          "rogue.reedline_shot",
+          "rogue.reedline_shot"
+        ],
+        "moves": 2,
+        "response": null,
+        "xp": 960,
+        "pp": 18,
+        "value": 24,
+        "special": [],
+        "inputs": 26,
+        "minute": 3186
+      }
+    },
+    "work": {
+      "blocked": "insufficient gold"
+    }
+  },
+  {
+    "cls": "Rogue",
+    "seed": 14,
+    "arm": "field",
+    "missing": true
+  }
+]

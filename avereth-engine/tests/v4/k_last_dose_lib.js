@@ -51,7 +51,7 @@ export async function hud(g,choice) {
     const s=g.state(), selection={id:'dose.'+g.chat.length,...choice};
     const check=validateActionSelection(selection,s,content);
     assert.ok(check.ok,JSON.stringify([choice,check.reason]));
-    const text=naturalText(selection,s,content) || choice.label;
+    const text=naturalText(selection,s,content) || choice.label || (choice.kind==='secure'?'I secure the wagon rope.':choice.kind);
     const input={v:1,id:selection.id,revision:1,selection,mode:'hud_roleplay',
         base_revision:actionPrefix(g.chat),text,label:text,generated:true};
     g.chat.push({is_user:true,mes:text,extra:{avereth_action_input:input}});

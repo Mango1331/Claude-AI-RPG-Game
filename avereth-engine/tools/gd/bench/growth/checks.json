@@ -1,0 +1,407 @@
+{
+  "quick": {
+    "stats": {
+      "STR": 76,
+      "VIT": 6,
+      "AGI": 5,
+      "INT": 5,
+      "PER": 5,
+      "WIL": 5
+    },
+    "a0": [
+      "class.e.offense",
+      "class.e.mobility",
+      "class.e.defense"
+    ],
+    "d": [
+      [
+        "class.e.offense",
+        "Known Quick Slash · STR 76 · training potential"
+      ],
+      [
+        "class.e.endurance",
+        "General option · VIT 6"
+      ]
+    ],
+    "f": {
+      "level": 14,
+      "anchor": "rat",
+      "target": 1,
+      "band": "SHORT",
+      "type": "normal",
+      "actions": [
+        "warrior.quick_slash"
+      ],
+      "round": 2,
+      "won": true,
+      "outcome": "won",
+      "hp": 98,
+      "mp": 60,
+      "sta": 95,
+      "arrows": 0,
+      "xp": 60,
+      "pp": [],
+      "marks": {},
+      "loot": 2
+    }
+  },
+  "thrust": {
+    "stats": {
+      "STR": 5,
+      "VIT": 5,
+      "AGI": 6,
+      "INT": 5,
+      "PER": 76,
+      "WIL": 5
+    },
+    "a0": [
+      "class.e.precision",
+      "class.e.offense",
+      "class.e.mobility"
+    ],
+    "d": [
+      [
+        "class.e.precision",
+        "Known Piercing Thrust · PER 76 · training potential"
+      ],
+      [
+        "class.e.endurance",
+        "General option · VIT 5"
+      ]
+    ],
+    "f": {
+      "level": 14,
+      "anchor": "rat",
+      "target": 1,
+      "band": "SHORT",
+      "type": "normal",
+      "actions": [
+        "rogue.piercing_thrust"
+      ],
+      "round": 2,
+      "won": true,
+      "outcome": "won",
+      "hp": 100,
+      "mp": 60,
+      "sta": 91,
+      "arrows": 0,
+      "xp": 60,
+      "pp": [],
+      "marks": {},
+      "loot": 2
+    }
+  },
+  "bolt": {
+    "stats": {
+      "STR": 5,
+      "VIT": 5,
+      "AGI": 5,
+      "INT": 76,
+      "PER": 5,
+      "WIL": 6
+    },
+    "a0": [
+      "class.e.arcane",
+      "class.e.offense"
+    ],
+    "d": [
+      [
+        "class.e.arcane",
+        "Known Arcane Bolt · INT 76 · training potential"
+      ],
+      [
+        "class.e.endurance",
+        "General option · VIT 5"
+      ]
+    ],
+    "f": {
+      "level": 14,
+      "anchor": "rat",
+      "target": 1,
+      "band": "SHORT",
+      "type": "normal",
+      "actions": [
+        "mage.arcane_bolt"
+      ],
+      "round": 2,
+      "won": true,
+      "outcome": "won",
+      "hp": 97.93,
+      "mp": 582,
+      "sta": 100,
+      "arrows": 0,
+      "xp": 60,
+      "pp": [],
+      "marks": {},
+      "loot": 2
+    }
+  },
+  "renew": {
+    "chain": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 78.46,
+        "mp": 234,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 88.46,
+        "mp": 244,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 90.55,
+        "mp": 260,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 90.91,
+        "mp": 262,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 2,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 15,
+        "anchor": "boar",
+        "target": 15,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike"
+        ],
+        "round": 7,
+        "won": true,
+        "outcome": "won",
+        "hp": 26.21,
+        "mp": 296,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 955,
+        "pp": [],
+        "marks": {
+          "weapon.strike": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 15,
+        "anchor": "boar",
+        "target": 15,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike"
+        ],
+        "round": 7,
+        "won": true,
+        "outcome": "won",
+        "hp": 28.97,
+        "mp": 296,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 955,
+        "pp": [],
+        "marks": {
+          "weapon.strike": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 16,
+        "anchor": "boar",
+        "target": 15,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike"
+        ],
+        "round": 7,
+        "won": true,
+        "outcome": "won",
+        "hp": 31.8,
+        "mp": 312,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 955,
+        "pp": [],
+        "marks": {
+          "weapon.strike": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "class.e.arcane",
+      "class.e.endurance"
+    ],
+    "now": [
+      "class.e.arcane",
+      "class.e.offense",
+      "class.e.hybrid"
+    ],
+    "newProof": [
+      "Arcane · Arcane Bolt in 4 qualifying fights",
+      "Spellbound · Repeated weapon techniques and attack magic",
+      "Iron · Weapon Strike in 3 qualifying fights"
+    ],
+    "accepted": "Spellbound Mage",
+    "revision": true
+  },
+  "practiceOnly": {
+    "plan": {
+      "days": 12,
+      "gain": 18,
+      "remaining": 200,
+      "marks": 0,
+      "line": "Quick Slash · P1 · 200 PP to P5 · 12 practice days at 60 min per day · 0 recorded fights"
+    },
+    "prof": 5,
+    "proof": [],
+    "offers": []
+  }
+}

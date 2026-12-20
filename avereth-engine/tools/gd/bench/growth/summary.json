@@ -1,0 +1,1916 @@
+{
+  "contrasts": {
+    "quick E1 personal": {
+      "plus": 7,
+      "minus": 0,
+      "hp": 3.77,
+      "sta": -14.63,
+      "mp": 0
+    },
+    "quick E1 press": {
+      "plus": 7,
+      "minus": 0,
+      "hp": 3.77,
+      "sta": 0,
+      "mp": 0
+    },
+    "quick E2 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": -14.75,
+      "mp": 0
+    },
+    "quick E2 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0.88,
+      "mp": 0
+    },
+    "iron E1 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "iron E1 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "iron E2 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "iron E2 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "thrust E1 personal": {
+      "plus": 1,
+      "minus": 0,
+      "hp": 13.84,
+      "sta": -5.63,
+      "mp": 0
+    },
+    "thrust E1 press": {
+      "plus": 1,
+      "minus": 0,
+      "hp": 13.84,
+      "sta": -5.63,
+      "mp": 0
+    },
+    "thrust E2 personal": {
+      "plus": 3,
+      "minus": 0,
+      "hp": 0.69,
+      "sta": -14.13,
+      "mp": 0
+    },
+    "thrust E2 press": {
+      "plus": 6,
+      "minus": 0,
+      "hp": 1.04,
+      "sta": -15,
+      "mp": 0
+    },
+    "lunge E1 personal": {
+      "plus": 2,
+      "minus": 0,
+      "hp": 20.47,
+      "sta": -5.25,
+      "mp": 0
+    },
+    "lunge E1 press": {
+      "plus": 2,
+      "minus": 0,
+      "hp": 20.47,
+      "sta": -5.25,
+      "mp": 0
+    },
+    "lunge E2 personal": {
+      "plus": 5,
+      "minus": 0,
+      "hp": 20.39,
+      "sta": -6.25,
+      "mp": 0
+    },
+    "lunge E2 press": {
+      "plus": 5,
+      "minus": 0,
+      "hp": 20.39,
+      "sta": -6.25,
+      "mp": 0
+    },
+    "sword E1 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "sword E1 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "sword E2 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "sword E2 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "bow E1 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 9.31,
+      "sta": -6.25,
+      "mp": 0
+    },
+    "bow E1 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 9.31,
+      "sta": -6.25,
+      "mp": 0
+    },
+    "bow E2 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 15.47,
+      "sta": -5.25,
+      "mp": 0
+    },
+    "bow E2 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 15.47,
+      "sta": -5.25,
+      "mp": 0
+    },
+    "bolt E1 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 3.84,
+      "sta": 0,
+      "mp": -5.25
+    },
+    "bolt E1 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "bolt E2 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 1.04,
+      "sta": 0,
+      "mp": -6.75
+    },
+    "bolt E2 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "stone E1 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 2.16,
+      "sta": 0,
+      "mp": -8
+    },
+    "stone E1 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 2.16,
+      "sta": 0,
+      "mp": -8
+    },
+    "stone E2 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 1.76,
+      "sta": 0,
+      "mp": -9.5
+    },
+    "stone E2 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 1.76,
+      "sta": 0,
+      "mp": -9.5
+    },
+    "blend E1 personal": {
+      "plus": 1,
+      "minus": 0,
+      "hp": 21.91,
+      "sta": 0,
+      "mp": 1.13
+    },
+    "blend E1 press": {
+      "plus": 1,
+      "minus": 0,
+      "hp": 21.91,
+      "sta": 0,
+      "mp": 1.13
+    },
+    "blend E2 personal": {
+      "plus": 4,
+      "minus": 0,
+      "hp": 20.7,
+      "sta": 0,
+      "mp": -1.5
+    },
+    "blend E2 press": {
+      "plus": 4,
+      "minus": 0,
+      "hp": 20.7,
+      "sta": 0,
+      "mp": -1.5
+    },
+    "knight E1 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0.52,
+      "sta": 0,
+      "mp": -10.88
+    },
+    "knight E1 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    },
+    "knight E2 personal": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 4.23,
+      "sta": 0,
+      "mp": -8.38
+    },
+    "knight E2 press": {
+      "plus": 0,
+      "minus": 0,
+      "hp": 0,
+      "sta": 0,
+      "mp": 0
+    }
+  },
+  "source_sha256": "847f303c314b31bb338311dc940e0e41f8fa3371f2c3cfc746aae55ee042a494",
+  "engine": "A0 .326",
+  "node": "v24.22.1",
+  "seeds": [
+    7401,
+    7402,
+    7403,
+    7404,
+    7405,
+    7406,
+    7407,
+    7408
+  ],
+  "counts": {
+    "gate": 640,
+    "farm": 24,
+    "build": 320,
+    "follow": 640,
+    "other": 160,
+    "swift": 96,
+    "reach": 48,
+    "swiftSetup": 96
+  },
+  "gate": {
+    "F1 weak quick": {
+      "n": 8,
+      "xp": 480,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "F1 near quick": {
+      "n": 8,
+      "xp": 2480,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "F1 weak thrust": {
+      "n": 8,
+      "xp": 480,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "F1 near thrust": {
+      "n": 8,
+      "xp": 2480,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "F1 weak bolt": {
+      "n": 8,
+      "xp": 480,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "F1 near bolt": {
+      "n": 8,
+      "xp": 2480,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "F1 weak sword": {
+      "n": 8,
+      "xp": 480,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 0,
+      "practice": 0
+    },
+    "F1 near sword": {
+      "n": 8,
+      "xp": 2480,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 0,
+      "practice": 0
+    },
+    "F1 weak stone": {
+      "n": 8,
+      "xp": 480,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "F1 near stone": {
+      "n": 8,
+      "xp": 2480,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "F2 weak quick": {
+      "n": 8,
+      "xp": 960,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "F2 near quick": {
+      "n": 8,
+      "xp": 6240,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "F2 weak thrust": {
+      "n": 8,
+      "xp": 960,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "F2 near thrust": {
+      "n": 8,
+      "xp": 6240,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "F2 weak bolt": {
+      "n": 8,
+      "xp": 960,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "F2 near bolt": {
+      "n": 8,
+      "xp": 6240,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "F2 weak sword": {
+      "n": 8,
+      "xp": 960,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 0,
+      "practice": 0
+    },
+    "F2 near sword": {
+      "n": 8,
+      "xp": 6240,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 0,
+      "practice": 0
+    },
+    "F2 weak stone": {
+      "n": 8,
+      "xp": 960,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "F2 near stone": {
+      "n": 8,
+      "xp": 6240,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "E1 weak quick": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "E1 near quick": {
+      "n": 8,
+      "xp": 9280,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "E1 weak thrust": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "E1 near thrust": {
+      "n": 8,
+      "xp": 9280,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "E1 weak bolt": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "E1 near bolt": {
+      "n": 8,
+      "xp": 9280,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "E1 weak sword": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 0,
+      "practice": 0
+    },
+    "E1 near sword": {
+      "n": 8,
+      "xp": 9280,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 0,
+      "practice": 0
+    },
+    "E1 weak stone": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "E1 near stone": {
+      "n": 8,
+      "xp": 9280,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "E2 weak quick": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "E2 near quick": {
+      "n": 8,
+      "xp": 12640,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "E2 weak thrust": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "E2 near thrust": {
+      "n": 8,
+      "xp": 12640,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "E2 weak bolt": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "E2 near bolt": {
+      "n": 8,
+      "xp": 12640,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    },
+    "E2 weak sword": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 0,
+      "practice": 0
+    },
+    "E2 near sword": {
+      "n": 8,
+      "xp": 12640,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 0,
+      "practice": 0
+    },
+    "E2 weak stone": {
+      "n": 8,
+      "xp": 7200,
+      "wins": 8,
+      "baseline": 0,
+      "wide": 144,
+      "practice": 144
+    },
+    "E2 near stone": {
+      "n": 8,
+      "xp": 12640,
+      "wins": 8,
+      "baseline": 144,
+      "wide": 144,
+      "practice": 144
+    }
+  },
+  "repeat": {
+    "evolution": {
+      "n": 72,
+      "again": 53,
+      "quiet": 0
+    },
+    "breakthrough": {
+      "n": 8,
+      "again": 0,
+      "quiet": 0
+    }
+  },
+  "routes": {
+    "quick": {
+      "before": [
+        "offense",
+        "mobility",
+        "defense"
+      ],
+      "after": [
+        "mobility",
+        "offense",
+        "endurance"
+      ],
+      "hours": 8,
+      "steps": {
+        "closing": 8
+      },
+      "alternative": 8,
+      "names": [
+        "Rushing Quick Slash"
+      ]
+    },
+    "iron": {
+      "before": [
+        "offense",
+        "defense"
+      ],
+      "after": [
+        "offense",
+        "endurance"
+      ],
+      "hours": 8,
+      "steps": {
+        "rank": 8
+      },
+      "alternative": 0,
+      "names": [
+        "Ascendant Heavy Slash"
+      ]
+    },
+    "thrust": {
+      "before": [
+        "precision",
+        "offense",
+        "mobility"
+      ],
+      "after": [
+        "precision",
+        "endurance"
+      ],
+      "hours": 8,
+      "steps": {
+        "closing": 8
+      },
+      "alternative": 8,
+      "names": [
+        "Rushing Piercing Thrust"
+      ]
+    },
+    "lunge": {
+      "before": [
+        "precision",
+        "mobility",
+        "offense"
+      ],
+      "after": [
+        "mobility",
+        "precision",
+        "endurance"
+      ],
+      "hours": 8,
+      "steps": {
+        "riposte": 8
+      },
+      "alternative": 8,
+      "names": [
+        "Guarded Long Lunge"
+      ]
+    },
+    "sword": {
+      "before": [
+        "offense",
+        "precision",
+        "defense"
+      ],
+      "after": [
+        "offense",
+        "endurance"
+      ],
+      "hours": 0,
+      "steps": {
+        "riposte": 8
+      },
+      "alternative": 0,
+      "names": [
+        "Guarded Iron Strike"
+      ]
+    },
+    "bow": {
+      "before": [
+        "precision",
+        "offense",
+        "defense"
+      ],
+      "after": [
+        "precision",
+        "endurance"
+      ],
+      "hours": 8,
+      "steps": {
+        "reach": 8
+      },
+      "alternative": 8,
+      "names": [
+        "Far Reedline Shot"
+      ]
+    },
+    "bolt": {
+      "before": [
+        "arcane",
+        "offense",
+        "defense"
+      ],
+      "after": [
+        "arcane",
+        "endurance"
+      ],
+      "hours": 8,
+      "steps": {
+        "riposte": 8
+      },
+      "alternative": 8,
+      "names": [
+        "Guarded Arcane Bolt"
+      ]
+    },
+    "stone": {
+      "before": [
+        "arcane",
+        "offense",
+        "defense"
+      ],
+      "after": [
+        "arcane",
+        "endurance"
+      ],
+      "hours": 13,
+      "steps": {
+        "riposte": 8
+      },
+      "alternative": 8,
+      "names": [
+        "Guarded Thunderstone"
+      ]
+    },
+    "blend": {
+      "before": [
+        "offense",
+        "arcane",
+        "hybrid"
+      ],
+      "after": [
+        "arcane",
+        "offense",
+        "hybrid"
+      ],
+      "hours": 21,
+      "steps": {
+        "riposte": 8
+      },
+      "alternative": 8,
+      "names": [
+        "Guarded Runic Bolt"
+      ]
+    },
+    "knight": {
+      "before": [
+        "arcane",
+        "offense",
+        "hybrid"
+      ],
+      "after": [
+        "arcane",
+        "offense",
+        "hybrid"
+      ],
+      "hours": 10,
+      "steps": {
+        "riposte": 8
+      },
+      "alternative": 8,
+      "names": [
+        "Guarded Arcane Bolt"
+      ]
+    }
+  },
+  "rank": {
+    "quick E1 personal standard": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 93.5,
+      "mp": 60,
+      "turns": 5.88,
+      "uses": 4.88
+    },
+    "quick E1 press standard": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 78.88,
+      "mp": 60,
+      "turns": 5.88,
+      "uses": 0
+    },
+    "quick E2 personal standard": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 94.5,
+      "mp": 60,
+      "turns": 5.63,
+      "uses": 4.63
+    },
+    "quick E2 press standard": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 78.88,
+      "mp": 60,
+      "turns": 5.88,
+      "uses": 0
+    },
+    "quick E1 personal personalized": {
+      "n": 8,
+      "wins": 7,
+      "hp": 3.77,
+      "sta": 78.88,
+      "mp": 60,
+      "turns": 5.88,
+      "uses": 5.88
+    },
+    "quick E1 press personalized": {
+      "n": 8,
+      "wins": 7,
+      "hp": 3.77,
+      "sta": 78.88,
+      "mp": 60,
+      "turns": 5.88,
+      "uses": 5.88
+    },
+    "quick E2 personal personalized": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 79.75,
+      "mp": 60,
+      "turns": 5.75,
+      "uses": 5.75
+    },
+    "quick E2 press personalized": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 79.75,
+      "mp": 60,
+      "turns": 5.75,
+      "uses": 5.75
+    },
+    "iron E1 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 49.03,
+      "sta": 80.63,
+      "mp": 60,
+      "turns": 3.88,
+      "uses": 3.88
+    },
+    "iron E1 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 49.03,
+      "sta": 80.63,
+      "mp": 60,
+      "turns": 3.88,
+      "uses": 3.88
+    },
+    "iron E2 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 36.39,
+      "sta": 78.13,
+      "mp": 60,
+      "turns": 4.38,
+      "uses": 4.38
+    },
+    "iron E2 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 36.39,
+      "sta": 78.13,
+      "mp": 60,
+      "turns": 4.38,
+      "uses": 4.38
+    },
+    "iron E1 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 49.03,
+      "sta": 80.63,
+      "mp": 60,
+      "turns": 3.88,
+      "uses": 3.88
+    },
+    "iron E1 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 49.03,
+      "sta": 80.63,
+      "mp": 60,
+      "turns": 3.88,
+      "uses": 3.88
+    },
+    "iron E2 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 36.39,
+      "sta": 78.13,
+      "mp": 60,
+      "turns": 4.38,
+      "uses": 4.38
+    },
+    "iron E2 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 36.39,
+      "sta": 78.13,
+      "mp": 60,
+      "turns": 4.38,
+      "uses": 4.38
+    },
+    "thrust E1 personal standard": {
+      "n": 8,
+      "wins": 7,
+      "hp": 7.97,
+      "sta": 60.63,
+      "mp": 60,
+      "turns": 5.63,
+      "uses": 4.63
+    },
+    "thrust E1 press standard": {
+      "n": 8,
+      "wins": 7,
+      "hp": 7.97,
+      "sta": 60.63,
+      "mp": 60,
+      "turns": 5.63,
+      "uses": 4.63
+    },
+    "thrust E2 personal standard": {
+      "n": 8,
+      "wins": 3,
+      "hp": 0.36,
+      "sta": 62.38,
+      "mp": 60,
+      "turns": 5.38,
+      "uses": 4.38
+    },
+    "thrust E2 press standard": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 63.25,
+      "mp": 60,
+      "turns": 5.25,
+      "uses": 0
+    },
+    "thrust E1 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 21.81,
+      "sta": 55,
+      "mp": 60,
+      "turns": 5,
+      "uses": 5
+    },
+    "thrust E1 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 21.81,
+      "sta": 55,
+      "mp": 60,
+      "turns": 5,
+      "uses": 5
+    },
+    "thrust E2 personal personalized": {
+      "n": 8,
+      "wins": 6,
+      "hp": 1.04,
+      "sta": 48.25,
+      "mp": 60,
+      "turns": 5.75,
+      "uses": 5.75
+    },
+    "thrust E2 press personalized": {
+      "n": 8,
+      "wins": 6,
+      "hp": 1.04,
+      "sta": 48.25,
+      "mp": 60,
+      "turns": 5.75,
+      "uses": 5.75
+    },
+    "lunge E1 personal standard": {
+      "n": 8,
+      "wins": 6,
+      "hp": 5.26,
+      "sta": 86.25,
+      "mp": 60,
+      "turns": 5.63,
+      "uses": 5.63
+    },
+    "lunge E1 press standard": {
+      "n": 8,
+      "wins": 6,
+      "hp": 5.26,
+      "sta": 86.25,
+      "mp": 60,
+      "turns": 5.63,
+      "uses": 5.63
+    },
+    "lunge E2 personal standard": {
+      "n": 8,
+      "wins": 3,
+      "hp": 0.44,
+      "sta": 86.25,
+      "mp": 60,
+      "turns": 5.63,
+      "uses": 5.63
+    },
+    "lunge E2 press standard": {
+      "n": 8,
+      "wins": 3,
+      "hp": 0.44,
+      "sta": 86.25,
+      "mp": 60,
+      "turns": 5.63,
+      "uses": 5.63
+    },
+    "lunge E1 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 25.73,
+      "sta": 81,
+      "mp": 60,
+      "turns": 4.88,
+      "uses": 4.88
+    },
+    "lunge E1 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 25.73,
+      "sta": 81,
+      "mp": 60,
+      "turns": 4.88,
+      "uses": 4.88
+    },
+    "lunge E2 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 20.83,
+      "sta": 80,
+      "mp": 60,
+      "turns": 5,
+      "uses": 5
+    },
+    "lunge E2 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 20.83,
+      "sta": 80,
+      "mp": 60,
+      "turns": 5,
+      "uses": 5
+    },
+    "sword E1 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 42.16,
+      "sta": 72,
+      "mp": 60,
+      "turns": 4,
+      "uses": 4
+    },
+    "sword E1 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 42.16,
+      "sta": 72,
+      "mp": 60,
+      "turns": 4,
+      "uses": 4
+    },
+    "sword E2 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 27.47,
+      "sta": 67.63,
+      "mp": 60,
+      "turns": 4.63,
+      "uses": 4.63
+    },
+    "sword E2 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 27.47,
+      "sta": 67.63,
+      "mp": 60,
+      "turns": 4.63,
+      "uses": 4.63
+    },
+    "sword E1 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 42.16,
+      "sta": 72,
+      "mp": 60,
+      "turns": 4,
+      "uses": 4
+    },
+    "sword E1 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 42.16,
+      "sta": 72,
+      "mp": 60,
+      "turns": 4,
+      "uses": 4
+    },
+    "sword E2 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 27.47,
+      "sta": 67.63,
+      "mp": 60,
+      "turns": 4.63,
+      "uses": 4.63
+    },
+    "sword E2 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 27.47,
+      "sta": 67.63,
+      "mp": 60,
+      "turns": 4.63,
+      "uses": 4.63
+    },
+    "bow E1 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 40.04,
+      "sta": 69.25,
+      "mp": 60,
+      "turns": 5.13,
+      "uses": 5.13
+    },
+    "bow E1 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 40.04,
+      "sta": 69.25,
+      "mp": 60,
+      "turns": 5.13,
+      "uses": 5.13
+    },
+    "bow E2 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 28.3,
+      "sta": 66.25,
+      "mp": 60,
+      "turns": 5.63,
+      "uses": 5.63
+    },
+    "bow E2 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 28.3,
+      "sta": 66.25,
+      "mp": 60,
+      "turns": 5.63,
+      "uses": 5.63
+    },
+    "bow E1 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 49.35,
+      "sta": 63,
+      "mp": 60,
+      "turns": 4.63,
+      "uses": 4.63
+    },
+    "bow E1 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 49.35,
+      "sta": 63,
+      "mp": 60,
+      "turns": 4.63,
+      "uses": 4.63
+    },
+    "bow E2 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 43.76,
+      "sta": 61,
+      "mp": 60,
+      "turns": 4.88,
+      "uses": 4.88
+    },
+    "bow E2 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 43.76,
+      "sta": 61,
+      "mp": 60,
+      "turns": 4.88,
+      "uses": 4.88
+    },
+    "bolt E1 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 55.95,
+      "sta": 100,
+      "mp": 382,
+      "turns": 3.25,
+      "uses": 3.25
+    },
+    "bolt E1 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 51.55,
+      "sta": 100,
+      "mp": 355.5,
+      "turns": 3.5,
+      "uses": 0
+    },
+    "bolt E2 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 52.5,
+      "sta": 100,
+      "mp": 645,
+      "turns": 3.38,
+      "uses": 3.38
+    },
+    "bolt E2 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 47.97,
+      "sta": 100,
+      "mp": 617.63,
+      "turns": 3.63,
+      "uses": 0
+    },
+    "bolt E1 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 59.78,
+      "sta": 100,
+      "mp": 376.75,
+      "turns": 3.13,
+      "uses": 3.13
+    },
+    "bolt E1 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 51.55,
+      "sta": 100,
+      "mp": 355.5,
+      "turns": 3.5,
+      "uses": 0
+    },
+    "bolt E2 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 53.54,
+      "sta": 100,
+      "mp": 638.25,
+      "turns": 3.38,
+      "uses": 3.38
+    },
+    "bolt E2 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 47.97,
+      "sta": 100,
+      "mp": 617.63,
+      "turns": 3.63,
+      "uses": 0
+    },
+    "stone E1 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 40.73,
+      "sta": 100,
+      "mp": 312,
+      "turns": 4,
+      "uses": 4
+    },
+    "stone E1 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 40.73,
+      "sta": 100,
+      "mp": 312,
+      "turns": 4,
+      "uses": 4
+    },
+    "stone E2 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 23.21,
+      "sta": 100,
+      "mp": 524.5,
+      "turns": 4.75,
+      "uses": 4.75
+    },
+    "stone E2 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 23.21,
+      "sta": 100,
+      "mp": 524.5,
+      "turns": 4.75,
+      "uses": 4.75
+    },
+    "stone E1 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 42.89,
+      "sta": 100,
+      "mp": 304,
+      "turns": 4,
+      "uses": 4
+    },
+    "stone E1 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 42.89,
+      "sta": 100,
+      "mp": 304,
+      "turns": 4,
+      "uses": 4
+    },
+    "stone E2 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 24.97,
+      "sta": 100,
+      "mp": 515,
+      "turns": 4.75,
+      "uses": 4.75
+    },
+    "stone E2 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 24.97,
+      "sta": 100,
+      "mp": 515,
+      "turns": 4.75,
+      "uses": 4.75
+    },
+    "blend E1 personal standard": {
+      "n": 8,
+      "wins": 7,
+      "hp": 2.75,
+      "sta": 100,
+      "mp": 242.88,
+      "turns": 5.88,
+      "uses": 5.88
+    },
+    "blend E1 press standard": {
+      "n": 8,
+      "wins": 7,
+      "hp": 2.75,
+      "sta": 100,
+      "mp": 242.88,
+      "turns": 5.88,
+      "uses": 5.88
+    },
+    "blend E2 personal standard": {
+      "n": 8,
+      "wins": 4,
+      "hp": 1.39,
+      "sta": 100,
+      "mp": 421.5,
+      "turns": 5.5,
+      "uses": 5.5
+    },
+    "blend E2 press standard": {
+      "n": 8,
+      "wins": 4,
+      "hp": 1.39,
+      "sta": 100,
+      "mp": 421.5,
+      "turns": 5.5,
+      "uses": 5.5
+    },
+    "blend E1 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 24.66,
+      "sta": 100,
+      "mp": 244,
+      "turns": 5,
+      "uses": 5
+    },
+    "blend E1 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 24.66,
+      "sta": 100,
+      "mp": 244,
+      "turns": 5,
+      "uses": 5
+    },
+    "blend E2 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 22.09,
+      "sta": 100,
+      "mp": 420,
+      "turns": 5,
+      "uses": 5
+    },
+    "blend E2 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 22.09,
+      "sta": 100,
+      "mp": 420,
+      "turns": 5,
+      "uses": 5
+    },
+    "knight E1 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 27.58,
+      "sta": 100,
+      "mp": 253.25,
+      "turns": 4.75,
+      "uses": 4.75
+    },
+    "knight E1 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 25.47,
+      "sta": 100,
+      "mp": 218,
+      "turns": 4.88,
+      "uses": 0
+    },
+    "knight E2 personal standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 23.27,
+      "sta": 100,
+      "mp": 428.13,
+      "turns": 4.88,
+      "uses": 4.88
+    },
+    "knight E2 press standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 25.74,
+      "sta": 100,
+      "mp": 396,
+      "turns": 4.75,
+      "uses": 0
+    },
+    "knight E1 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 28.1,
+      "sta": 100,
+      "mp": 242.38,
+      "turns": 4.88,
+      "uses": 4.88
+    },
+    "knight E1 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 25.47,
+      "sta": 100,
+      "mp": 218,
+      "turns": 4.88,
+      "uses": 0
+    },
+    "knight E2 personal personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 27.5,
+      "sta": 100,
+      "mp": 419.75,
+      "turns": 4.75,
+      "uses": 4.75
+    },
+    "knight E2 press personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 25.74,
+      "sta": 100,
+      "mp": 396,
+      "turns": 4.75,
+      "uses": 0
+    }
+  },
+  "distance": {
+    "quick standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 46.23,
+      "sta": 101,
+      "mp": 60,
+      "turns": 4,
+      "opens": 0,
+      "steps": 8
+    },
+    "quick personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 60.59,
+      "sta": 97.25,
+      "mp": 60,
+      "turns": 3.25,
+      "opens": 8,
+      "steps": 16
+    },
+    "thrust standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 63.84,
+      "sta": 79,
+      "mp": 60,
+      "turns": 3,
+      "opens": 0,
+      "steps": 16
+    },
+    "thrust personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 63.84,
+      "sta": 73,
+      "mp": 60,
+      "turns": 3,
+      "opens": 8,
+      "steps": 16
+    },
+    "bow standard": {
+      "n": 8,
+      "wins": 8,
+      "hp": 62.24,
+      "sta": 82,
+      "mp": 60,
+      "turns": 3,
+      "opens": 8,
+      "steps": 8
+    },
+    "bow personalized": {
+      "n": 8,
+      "wins": 8,
+      "hp": 62.24,
+      "sta": 76,
+      "mp": 60,
+      "turns": 3,
+      "opens": 8,
+      "steps": 0
+    }
+  },
+  "class": {
+    "quick other offense": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 73.5,
+      "mp": 60,
+      "turns": 5.88
+    },
+    "quick untrained mobility": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 93.5,
+      "mp": 60,
+      "turns": 5.88
+    },
+    "iron other offense": {
+      "n": 8,
+      "wins": 8,
+      "hp": 32.97,
+      "sta": 76.25,
+      "mp": 60,
+      "turns": 4.75
+    },
+    "iron untrained offense": {
+      "n": 8,
+      "wins": 8,
+      "hp": 32.97,
+      "sta": 76.25,
+      "mp": 60,
+      "turns": 4.75
+    },
+    "thrust other precision": {
+      "n": 8,
+      "wins": 3,
+      "hp": 0.99,
+      "sta": 59.75,
+      "mp": 60,
+      "turns": 5.75
+    },
+    "thrust untrained precision": {
+      "n": 8,
+      "wins": 3,
+      "hp": 0.99,
+      "sta": 59.75,
+      "mp": 60,
+      "turns": 5.75
+    },
+    "lunge other precision": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 66.25,
+      "mp": 60,
+      "turns": 5.63
+    },
+    "lunge untrained mobility": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 86.25,
+      "mp": 60,
+      "turns": 5.63
+    },
+    "sword other offense": {
+      "n": 8,
+      "wins": 5,
+      "hp": 1.98,
+      "sta": 100,
+      "mp": 60,
+      "turns": 5.75
+    },
+    "sword untrained offense": {
+      "n": 8,
+      "wins": 5,
+      "hp": 1.98,
+      "sta": 100,
+      "mp": 60,
+      "turns": 5.75
+    },
+    "bow other precision": {
+      "n": 8,
+      "wins": 6,
+      "hp": 12.71,
+      "sta": 62.5,
+      "mp": 60,
+      "turns": 6.25
+    },
+    "bow untrained precision": {
+      "n": 8,
+      "wins": 6,
+      "hp": 12.71,
+      "sta": 62.5,
+      "mp": 60,
+      "turns": 6.25
+    },
+    "bolt other offense": {
+      "n": 8,
+      "wins": 8,
+      "hp": 33.23,
+      "sta": 100,
+      "mp": 368.63,
+      "turns": 4.38
+    },
+    "bolt untrained arcane": {
+      "n": 8,
+      "wins": 8,
+      "hp": 38.79,
+      "sta": 100,
+      "mp": 375,
+      "turns": 4.13
+    },
+    "stone other offense": {
+      "n": 8,
+      "wins": 6,
+      "hp": 5.99,
+      "sta": 100,
+      "mp": 286,
+      "turns": 5.5
+    },
+    "stone untrained arcane": {
+      "n": 8,
+      "wins": 8,
+      "hp": 19.74,
+      "sta": 100,
+      "mp": 297,
+      "turns": 5
+    },
+    "blend other arcane": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 100,
+      "mp": 248.75,
+      "turns": 5.88
+    },
+    "blend untrained hybrid": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 100,
+      "mp": 242.88,
+      "turns": 5.88
+    },
+    "knight other arcane": {
+      "n": 8,
+      "wins": 7,
+      "hp": 8.45,
+      "sta": 100,
+      "mp": 245.38,
+      "turns": 5.63
+    },
+    "knight untrained hybrid": {
+      "n": 8,
+      "wins": 7,
+      "hp": 8.45,
+      "sta": 100,
+      "mp": 239.75,
+      "turns": 5.63
+    }
+  },
+  "swift": {
+    "lunge later normal": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 60.63,
+      "mp": 60,
+      "turns": 5.63,
+      "cost": 7,
+      "maxSta": 100,
+      "def": 10
+    },
+    "lunge mobility normal": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 86.25,
+      "mp": 60,
+      "turns": 5.63,
+      "cost": 6,
+      "maxSta": 120,
+      "def": 10
+    },
+    "lunge precision normal": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 66.25,
+      "mp": 60,
+      "turns": 5.63,
+      "cost": 6,
+      "maxSta": 100,
+      "def": 10
+    },
+    "lunge later rare": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 54,
+      "mp": 60,
+      "turns": 5.75,
+      "cost": 8,
+      "maxSta": 100,
+      "def": 10
+    },
+    "lunge mobility rare": {
+      "n": 8,
+      "wins": 1,
+      "hp": 0.09,
+      "sta": 92.13,
+      "mp": 60,
+      "turns": 6.13,
+      "cost": 7,
+      "maxSta": 135,
+      "def": 16
+    },
+    "lunge precision rare": {
+      "n": 8,
+      "wins": 4,
+      "hp": 2.54,
+      "sta": 93.88,
+      "mp": 60,
+      "turns": 5.88,
+      "cost": 7,
+      "maxSta": 135,
+      "def": 10
+    },
+    "quick later normal": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 72.5,
+      "mp": 60,
+      "turns": 5.88,
+      "cost": 4,
+      "maxSta": 100,
+      "def": 10
+    },
+    "quick mobility normal": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 93.5,
+      "mp": 60,
+      "turns": 5.88,
+      "cost": 4,
+      "maxSta": 120,
+      "def": 10
+    },
+    "quick offense normal": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 73.5,
+      "mp": 60,
+      "turns": 5.88,
+      "cost": 4,
+      "maxSta": 100,
+      "def": 10
+    },
+    "quick later rare": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 67.63,
+      "mp": 60,
+      "turns": 5.88,
+      "cost": 5,
+      "maxSta": 100,
+      "def": 10
+    },
+    "quick mobility rare": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 101.13,
+      "mp": 60,
+      "turns": 6.38,
+      "cost": 5,
+      "maxSta": 135,
+      "def": 16
+    },
+    "quick offense rare": {
+      "n": 8,
+      "wins": 0,
+      "hp": 0,
+      "sta": 108,
+      "mp": 60,
+      "turns": 6,
+      "cost": 4,
+      "maxSta": 135,
+      "def": 10
+    }
+  }
+}

@@ -1,0 +1,2498 @@
+[
+  {
+    "style": "quick",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 78.87,
+        "mp": 60,
+        "sta": 85,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.quick_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.quick_slash": {
+            "prof": 1,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash"
+        ],
+        "round": 5,
+        "won": true,
+        "outcome": "won",
+        "hp": 68.68,
+        "mp": 60,
+        "sta": 80,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.quick_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.quick_slash": {
+            "prof": 1,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 81.07,
+        "mp": 60,
+        "sta": 85,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.quick_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.quick_slash": {
+            "prof": 1,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash"
+        ],
+        "round": 5,
+        "won": true,
+        "outcome": "won",
+        "hp": 71.07,
+        "mp": 60,
+        "sta": 84,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.quick_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.quick_slash": {
+            "prof": 2,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "offense",
+      "mobility",
+      "defense"
+    ],
+    "after": [
+      "mobility",
+      "offense",
+      "endurance"
+    ],
+    "primary": "warrior.quick_slash",
+    "proof": [
+      "Swift · Quick Slash in 4 qualifying fights",
+      "Iron · Quick Slash in 4 qualifying fights"
+    ],
+    "progress": {
+      "prof": 2,
+      "pp": 22
+    },
+    "plan": {
+      "days": 8,
+      "gain": 18,
+      "remaining": 128,
+      "marks": 4,
+      "line": "Quick Slash · P2 · 128 PP to P5 · 8 practice days at 60 min per day · 4 recorded fights"
+    },
+    "log": [
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ]
+    ],
+    "ordinary": {
+      "sid": "dyn.ascendant_quick_slash",
+      "step": "rank",
+      "name": "Ascendant Quick Slash",
+      "kind": "evolution",
+      "proof": [
+        "enc.t10r",
+        "enc.t14r"
+      ],
+      "rank": "E",
+      "cost": 5,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.rushing_quick_slash",
+      "step": "closing",
+      "name": "Rushing Quick Slash",
+      "kind": "evolution",
+      "proof": [
+        "enc.t10r",
+        "enc.t14r"
+      ],
+      "rank": "F",
+      "cost": 8,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "opt": [
+      {
+        "skill": "warrior.quick_slash",
+        "normal": "rank",
+        "alternative": "closing",
+        "why": "Quick Slash at P5 · closing in 2 qualifying fights · Swift",
+        "name": "Rushing Quick Slash",
+        "rank": "F",
+        "cost": {
+          "resource": "sta",
+          "amount": 8
+        },
+        "proof": [
+          "enc.t10r",
+          "enc.t14r"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "iron",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.heavy_slash",
+          "warrior.heavy_slash"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 81.51,
+        "mp": 60,
+        "sta": 86,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.heavy_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.heavy_slash": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.heavy_slash",
+          "warrior.heavy_slash"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 81.89,
+        "mp": 60,
+        "sta": 86,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.heavy_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.heavy_slash": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.heavy_slash",
+          "warrior.heavy_slash"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 83.93,
+        "mp": 60,
+        "sta": 86,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.heavy_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.heavy_slash": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.heavy_slash",
+          "warrior.heavy_slash"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 85,
+        "mp": 60,
+        "sta": 88,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.heavy_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.heavy_slash": {
+            "prof": 2,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "offense",
+      "defense"
+    ],
+    "after": [
+      "offense",
+      "endurance"
+    ],
+    "primary": "warrior.heavy_slash",
+    "proof": [
+      "Iron · Heavy Slash in 4 qualifying fights"
+    ],
+    "progress": {
+      "prof": 2,
+      "pp": 22
+    },
+    "plan": {
+      "days": 8,
+      "gain": 18,
+      "remaining": 128,
+      "marks": 4,
+      "line": "Heavy Slash · P2 · 128 PP to P5 · 8 practice days at 60 min per day · 4 recorded fights"
+    },
+    "log": [
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ]
+    ],
+    "ordinary": {
+      "sid": "dyn.ascendant_heavy_slash",
+      "step": "rank",
+      "name": "Ascendant Heavy Slash",
+      "kind": "evolution",
+      "proof": [
+        "enc.t7r",
+        "enc.t10r"
+      ],
+      "rank": "E",
+      "cost": 7,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.ascendant_heavy_slash",
+      "step": "rank",
+      "name": "Ascendant Heavy Slash",
+      "kind": "evolution",
+      "proof": [
+        "enc.t7r",
+        "enc.t10r"
+      ],
+      "rank": "E",
+      "cost": 7,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "opt": []
+  },
+  {
+    "style": "thrust",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "rogue.piercing_thrust",
+          "rogue.piercing_thrust",
+          "rogue.piercing_thrust"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 77.31,
+        "mp": 60,
+        "sta": 73,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.piercing_thrust",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.piercing_thrust": {
+            "prof": 1,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "rogue.piercing_thrust",
+          "rogue.piercing_thrust",
+          "rogue.piercing_thrust"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 79.23,
+        "mp": 60,
+        "sta": 73,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.piercing_thrust",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.piercing_thrust": {
+            "prof": 1,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "rogue.piercing_thrust",
+          "rogue.piercing_thrust"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 90.18,
+        "mp": 60,
+        "sta": 82,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.piercing_thrust",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.piercing_thrust": {
+            "prof": 1,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "rogue.piercing_thrust",
+          "rogue.piercing_thrust",
+          "rogue.piercing_thrust"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 80,
+        "mp": 60,
+        "sta": 76,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.piercing_thrust",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.piercing_thrust": {
+            "prof": 2,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "precision",
+      "offense",
+      "mobility"
+    ],
+    "after": [
+      "precision",
+      "endurance"
+    ],
+    "primary": "rogue.piercing_thrust",
+    "proof": [
+      "Keen · Piercing Thrust in 4 qualifying fights"
+    ],
+    "progress": {
+      "prof": 2,
+      "pp": 22
+    },
+    "plan": {
+      "days": 8,
+      "gain": 18,
+      "remaining": 128,
+      "marks": 4,
+      "line": "Piercing Thrust · P2 · 128 PP to P5 · 8 practice days at 60 min per day · 4 recorded fights"
+    },
+    "log": [
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ]
+    ],
+    "ordinary": {
+      "sid": "dyn.ascendant_piercing_thrust",
+      "step": "rank",
+      "name": "Ascendant Piercing Thrust",
+      "kind": "evolution",
+      "proof": [
+        "enc.t9r",
+        "enc.t12r"
+      ],
+      "rank": "E",
+      "cost": 9,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.rushing_piercing_thrust",
+      "step": "closing",
+      "name": "Rushing Piercing Thrust",
+      "kind": "evolution",
+      "proof": [
+        "enc.t9r",
+        "enc.t12r"
+      ],
+      "rank": "F",
+      "cost": 11,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "opt": [
+      {
+        "skill": "rogue.piercing_thrust",
+        "normal": "rank",
+        "alternative": "closing",
+        "why": "Piercing Thrust at P5 · closing in 2 qualifying fights · Keen",
+        "name": "Rushing Piercing Thrust",
+        "rank": "F",
+        "cost": {
+          "resource": "sta",
+          "amount": 11
+        },
+        "proof": [
+          "enc.t9r",
+          "enc.t12r"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "lunge",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "rogue.long_lunge",
+          "rogue.long_lunge",
+          "rogue.long_lunge"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 77.31,
+        "mp": 60,
+        "sta": 76,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.long_lunge",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.long_lunge": {
+            "prof": 1,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "rogue.long_lunge",
+          "rogue.long_lunge",
+          "rogue.long_lunge"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 79.23,
+        "mp": 60,
+        "sta": 76,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.long_lunge",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.long_lunge": {
+            "prof": 1,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "rogue.long_lunge",
+          "rogue.long_lunge",
+          "rogue.long_lunge"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 80.73,
+        "mp": 60,
+        "sta": 76,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.long_lunge",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.long_lunge": {
+            "prof": 1,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "rogue.long_lunge",
+          "rogue.long_lunge",
+          "rogue.long_lunge"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 79.64,
+        "mp": 60,
+        "sta": 79,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.long_lunge",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.long_lunge": {
+            "prof": 2,
+            "patterns": [
+              "closing",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "precision",
+      "mobility",
+      "offense"
+    ],
+    "after": [
+      "mobility",
+      "precision",
+      "endurance"
+    ],
+    "primary": "rogue.long_lunge",
+    "proof": [
+      "Swift · Long Lunge in 4 qualifying fights",
+      "Keen · Long Lunge in 4 qualifying fights"
+    ],
+    "progress": {
+      "prof": 2,
+      "pp": 22
+    },
+    "plan": {
+      "days": 8,
+      "gain": 18,
+      "remaining": 128,
+      "marks": 4,
+      "line": "Long Lunge · P2 · 128 PP to P5 · 8 practice days at 60 min per day · 4 recorded fights"
+    },
+    "log": [
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ]
+    ],
+    "ordinary": {
+      "sid": "dyn.ascendant_long_lunge",
+      "step": "rank",
+      "name": "Ascendant Long Lunge",
+      "kind": "evolution",
+      "proof": [
+        "enc.t9r",
+        "enc.t13r"
+      ],
+      "rank": "E",
+      "cost": 8,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.guarded_long_lunge",
+      "step": "riposte",
+      "name": "Guarded Long Lunge",
+      "kind": "evolution",
+      "proof": [
+        "enc.t9r",
+        "enc.t13r"
+      ],
+      "rank": "F",
+      "cost": 10,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "opt": [
+      {
+        "skill": "rogue.long_lunge",
+        "normal": "rank",
+        "alternative": "riposte",
+        "why": "Long Lunge at P5 · riposte in 2 qualifying fights · Swift",
+        "name": "Guarded Long Lunge",
+        "rank": "F",
+        "cost": {
+          "resource": "sta",
+          "amount": 10
+        },
+        "proof": [
+          "enc.t9r",
+          "enc.t13r"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "sword",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 65.38,
+        "mp": 60,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [],
+        "marks": {
+          "weapon.strike": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 68.08,
+        "mp": 60,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [],
+        "marks": {
+          "weapon.strike": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 67.64,
+        "mp": 60,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [],
+        "marks": {
+          "weapon.strike": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 69.09,
+        "mp": 60,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [],
+        "marks": {
+          "weapon.strike": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "offense",
+      "precision",
+      "defense"
+    ],
+    "after": [
+      "offense",
+      "endurance"
+    ],
+    "primary": "weapon.strike",
+    "proof": [
+      "Iron · Weapon Strike in 4 qualifying fights"
+    ],
+    "plan": null,
+    "log": [],
+    "ordinary": {
+      "sid": "dyn.guarded_iron_strike",
+      "step": "riposte",
+      "name": "Guarded Iron Strike",
+      "kind": "breakthrough",
+      "proof": [
+        "enc.t2r",
+        "enc.t6r",
+        "enc.t10r"
+      ],
+      "rank": "F",
+      "cost": 8,
+      "moreAfterDecline": 0,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.guarded_iron_strike",
+      "step": "riposte",
+      "name": "Guarded Iron Strike",
+      "kind": "breakthrough",
+      "proof": [
+        "enc.t2r",
+        "enc.t6r",
+        "enc.t10r"
+      ],
+      "rank": "F",
+      "cost": 8,
+      "moreAfterDecline": 0,
+      "quiet": 0
+    },
+    "opt": []
+  },
+  {
+    "style": "bow",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "rogue.reedline_shot",
+          "rogue.reedline_shot",
+          "rogue.reedline_shot"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 88.85,
+        "mp": 60,
+        "sta": 76,
+        "arrows": 3,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.reedline_shot",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.reedline_shot": {
+            "prof": 1,
+            "patterns": [
+              "reach",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "rogue.reedline_shot",
+          "rogue.reedline_shot",
+          "rogue.reedline_shot"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 88.08,
+        "mp": 60,
+        "sta": 76,
+        "arrows": 3,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.reedline_shot",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.reedline_shot": {
+            "prof": 1,
+            "patterns": [
+              "reach",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "rogue.reedline_shot",
+          "rogue.reedline_shot",
+          "rogue.reedline_shot"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 90.18,
+        "mp": 60,
+        "sta": 76,
+        "arrows": 3,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.reedline_shot",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.reedline_shot": {
+            "prof": 1,
+            "patterns": [
+              "reach",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "rogue.reedline_shot",
+          "rogue.reedline_shot",
+          "rogue.reedline_shot"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 89.45,
+        "mp": 60,
+        "sta": 79,
+        "arrows": 3,
+        "xp": 780,
+        "pp": [
+          [
+            "rogue.reedline_shot",
+            18
+          ]
+        ],
+        "marks": {
+          "rogue.reedline_shot": {
+            "prof": 2,
+            "patterns": [
+              "reach",
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "precision",
+      "offense",
+      "defense"
+    ],
+    "after": [
+      "precision",
+      "endurance"
+    ],
+    "primary": "rogue.reedline_shot",
+    "proof": [
+      "Keen · Reedline Shot in 4 qualifying fights"
+    ],
+    "progress": {
+      "prof": 2,
+      "pp": 22
+    },
+    "plan": {
+      "days": 8,
+      "gain": 18,
+      "remaining": 128,
+      "marks": 4,
+      "line": "Reedline Shot · P2 · 128 PP to P5 · 8 practice days at 60 min per day · 4 recorded fights"
+    },
+    "log": [
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ]
+    ],
+    "ordinary": {
+      "sid": "dyn.ascendant_reedline_shot",
+      "step": "rank",
+      "name": "Ascendant Reedline Shot",
+      "kind": "evolution",
+      "proof": [
+        "enc.t9r",
+        "enc.t13r"
+      ],
+      "rank": "E",
+      "cost": 8,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.far_reedline_shot",
+      "step": "reach",
+      "name": "Far Reedline Shot",
+      "kind": "evolution",
+      "proof": [
+        "enc.t9r",
+        "enc.t13r"
+      ],
+      "rank": "F",
+      "cost": 10,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "opt": [
+      {
+        "skill": "rogue.reedline_shot",
+        "normal": "rank",
+        "alternative": "reach",
+        "why": "Reedline Shot at P5 · reach in 2 qualifying fights · Keen",
+        "name": "Far Reedline Shot",
+        "rank": "F",
+        "cost": {
+          "resource": "sta",
+          "amount": 10
+        },
+        "proof": [
+          "enc.t9r",
+          "enc.t13r"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "bolt",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 88.46,
+        "mp": 340,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 90,
+        "mp": 340,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 88.73,
+        "mp": 364,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 90.55,
+        "mp": 366,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 2,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "arcane",
+      "offense",
+      "defense"
+    ],
+    "after": [
+      "arcane",
+      "endurance"
+    ],
+    "primary": "mage.arcane_bolt",
+    "proof": [
+      "Arcane · Arcane Bolt in 4 qualifying fights"
+    ],
+    "progress": {
+      "prof": 2,
+      "pp": 22
+    },
+    "plan": {
+      "days": 8,
+      "gain": 18,
+      "remaining": 128,
+      "marks": 4,
+      "line": "Arcane Bolt · P2 · 128 PP to P5 · 8 practice days at 60 min per day · 4 recorded fights"
+    },
+    "log": [
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ]
+    ],
+    "ordinary": {
+      "sid": "dyn.ascendant_arcane_bolt",
+      "step": "rank",
+      "name": "Ascendant Arcane Bolt",
+      "kind": "evolution",
+      "proof": [
+        "enc.t7r",
+        "enc.t10r"
+      ],
+      "rank": "E",
+      "cost": 10,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.guarded_arcane_bolt",
+      "step": "riposte",
+      "name": "Guarded Arcane Bolt",
+      "kind": "evolution",
+      "proof": [
+        "enc.t7r",
+        "enc.t10r"
+      ],
+      "rank": "F",
+      "cost": 12,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "opt": [
+      {
+        "skill": "mage.arcane_bolt",
+        "normal": "rank",
+        "alternative": "riposte",
+        "why": "Arcane Bolt at P5 · riposte in 2 qualifying fights · Arcane",
+        "name": "Guarded Arcane Bolt",
+        "rank": "F",
+        "cost": {
+          "resource": "mp",
+          "amount": 12
+        },
+        "proof": [
+          "enc.t7r",
+          "enc.t10r"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "stone",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "mage.thunderstone",
+          "mage.thunderstone"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 77.69,
+        "mp": 288,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.thunderstone",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.thunderstone": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "mage.thunderstone",
+          "mage.thunderstone"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 77.69,
+        "mp": 288,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.thunderstone",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.thunderstone": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "mage.thunderstone",
+          "mage.thunderstone"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 79.27,
+        "mp": 308,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.thunderstone",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.thunderstone": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "mage.thunderstone",
+          "mage.thunderstone"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 80.73,
+        "mp": 308,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.thunderstone",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.thunderstone": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "arcane",
+      "offense",
+      "defense"
+    ],
+    "after": [
+      "arcane",
+      "endurance"
+    ],
+    "primary": "mage.thunderstone",
+    "proof": [
+      "Arcane · Thunderstone in 4 qualifying fights"
+    ],
+    "progress": {
+      "prof": 1,
+      "pp": 72
+    },
+    "plan": {
+      "days": 13,
+      "gain": 18,
+      "remaining": 228,
+      "marks": 4,
+      "line": "Thunderstone · P1 · 228 PP to P5 · 13 practice days at 60 min per day · 4 recorded fights"
+    },
+    "log": [
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        11,
+        18
+      ],
+      [
+        12,
+        18
+      ],
+      [
+        13,
+        18
+      ],
+      [
+        14,
+        18
+      ],
+      [
+        15,
+        18
+      ]
+    ],
+    "ordinary": {
+      "sid": "dyn.ascendant_thunderstone",
+      "step": "rank",
+      "name": "Ascendant Thunderstone",
+      "kind": "evolution",
+      "proof": [
+        "enc.t7r",
+        "enc.t10r"
+      ],
+      "rank": "E",
+      "cost": 12,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.guarded_thunderstone",
+      "step": "riposte",
+      "name": "Guarded Thunderstone",
+      "kind": "evolution",
+      "proof": [
+        "enc.t7r",
+        "enc.t10r"
+      ],
+      "rank": "F",
+      "cost": 14,
+      "moreAfterDecline": 1,
+      "quiet": 0
+    },
+    "opt": [
+      {
+        "skill": "mage.thunderstone",
+        "normal": "rank",
+        "alternative": "riposte",
+        "why": "Thunderstone at P5 · riposte in 2 qualifying fights · Arcane",
+        "name": "Guarded Thunderstone",
+        "rank": "F",
+        "cost": {
+          "resource": "mp",
+          "amount": 14
+        },
+        "proof": [
+          "enc.t7r",
+          "enc.t10r"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "blend",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash"
+        ],
+        "round": 6,
+        "won": true,
+        "outcome": "won",
+        "hp": 44.53,
+        "mp": 252,
+        "sta": 75,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.quick_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.quick_slash": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "dyn.runic_bolt",
+          "dyn.runic_bolt",
+          "dyn.runic_bolt"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 77.74,
+        "mp": 231,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "dyn.runic_bolt",
+            9
+          ]
+        ],
+        "marks": {
+          "dyn.runic_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash",
+          "warrior.quick_slash"
+        ],
+        "round": 6,
+        "won": true,
+        "outcome": "won",
+        "hp": 53.93,
+        "mp": 268,
+        "sta": 75,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "warrior.quick_slash",
+            18
+          ]
+        ],
+        "marks": {
+          "warrior.quick_slash": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "dyn.runic_bolt",
+          "dyn.runic_bolt",
+          "dyn.runic_bolt"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 80.71,
+        "mp": 247,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "dyn.runic_bolt",
+            9
+          ]
+        ],
+        "marks": {
+          "dyn.runic_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "offense",
+      "arcane",
+      "hybrid"
+    ],
+    "after": [
+      "arcane",
+      "offense",
+      "hybrid"
+    ],
+    "primary": "dyn.runic_bolt",
+    "proof": [
+      "Arcane · Runic Bolt in 2 qualifying fights",
+      "Spellbound · Repeated weapon techniques and attack magic",
+      "Iron · Quick Slash in 2 qualifying fights"
+    ],
+    "progress": {
+      "prof": 1,
+      "pp": 18
+    },
+    "plan": {
+      "days": 21,
+      "gain": 9,
+      "remaining": 182,
+      "marks": 2,
+      "line": "Runic Bolt · P1 · 182 PP to P5 · 21 practice days at 60 min per day · 2 recorded fights"
+    },
+    "log": [
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        17,
+        9
+      ],
+      [
+        18,
+        9
+      ],
+      [
+        19,
+        9
+      ],
+      [
+        20,
+        9
+      ],
+      [
+        21,
+        9
+      ],
+      [
+        22,
+        9
+      ],
+      [
+        23,
+        9
+      ]
+    ],
+    "ordinary": {
+      "sid": "dyn.ascendant_runic_bolt",
+      "step": "rank",
+      "name": "Ascendant Runic Bolt",
+      "kind": "evolution",
+      "proof": [
+        "enc.t7r",
+        "enc.t17r"
+      ],
+      "rank": "E",
+      "cost": 8,
+      "moreAfterDecline": 0,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.guarded_runic_bolt",
+      "step": "riposte",
+      "name": "Guarded Runic Bolt",
+      "kind": "evolution",
+      "proof": [
+        "enc.t7r",
+        "enc.t17r"
+      ],
+      "rank": "F",
+      "cost": 9,
+      "moreAfterDecline": 0,
+      "quiet": 0
+    },
+    "opt": [
+      {
+        "skill": "dyn.runic_bolt",
+        "normal": "rank",
+        "alternative": "riposte",
+        "why": "Runic Bolt at P5 · riposte in 2 qualifying fights · Spellbound",
+        "name": "Guarded Runic Bolt",
+        "rank": "F",
+        "cost": {
+          "resource": "mp",
+          "amount": 9
+        },
+        "proof": [
+          "enc.t7r",
+          "enc.t17r"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "knight",
+    "seed": 7401,
+    "trail": [
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike"
+        ],
+        "round": 6,
+        "won": true,
+        "outcome": "won",
+        "hp": 43.46,
+        "mp": 264,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [],
+        "marks": {
+          "weapon.strike": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 2
+      },
+      {
+        "level": 13,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 4,
+        "won": true,
+        "outcome": "won",
+        "hp": 77.69,
+        "mp": 234,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "SHORT",
+        "type": "normal",
+        "actions": [
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike",
+          "weapon.strike"
+        ],
+        "round": 6,
+        "won": true,
+        "outcome": "won",
+        "hp": 48.36,
+        "mp": 280,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [],
+        "marks": {
+          "weapon.strike": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      },
+      {
+        "level": 14,
+        "anchor": "boar",
+        "target": 12,
+        "band": "MEDIUM",
+        "type": "normal",
+        "actions": [
+          "mage.arcane_bolt",
+          "mage.arcane_bolt"
+        ],
+        "round": 3,
+        "won": true,
+        "outcome": "won",
+        "hp": 89.45,
+        "mp": 260,
+        "sta": 100,
+        "arrows": 0,
+        "xp": 780,
+        "pp": [
+          [
+            "mage.arcane_bolt",
+            18
+          ]
+        ],
+        "marks": {
+          "mage.arcane_bolt": {
+            "prof": 1,
+            "patterns": [
+              "riposte"
+            ]
+          }
+        },
+        "loot": 0
+      }
+    ],
+    "before": [
+      "arcane",
+      "offense",
+      "hybrid"
+    ],
+    "after": [
+      "arcane",
+      "offense",
+      "hybrid"
+    ],
+    "primary": "mage.arcane_bolt",
+    "proof": [
+      "Arcane · Arcane Bolt in 2 qualifying fights",
+      "Spellbound · Repeated weapon techniques and attack magic",
+      "Iron · Weapon Strike in 2 qualifying fights"
+    ],
+    "progress": {
+      "prof": 1,
+      "pp": 36
+    },
+    "plan": {
+      "days": 10,
+      "gain": 18,
+      "remaining": 164,
+      "marks": 2,
+      "line": "Arcane Bolt · P1 · 164 PP to P5 · 10 practice days at 60 min per day · 2 recorded fights"
+    },
+    "log": [
+      [
+        3,
+        18
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        11,
+        18
+      ],
+      [
+        12,
+        18
+      ]
+    ],
+    "ordinary": {
+      "sid": "dyn.ascendant_arcane_bolt",
+      "step": "rank",
+      "name": "Ascendant Arcane Bolt",
+      "kind": "evolution",
+      "proof": [
+        "enc.t8r",
+        "enc.t18r"
+      ],
+      "rank": "E",
+      "cost": 10,
+      "moreAfterDecline": 0,
+      "quiet": 0
+    },
+    "selected": {
+      "sid": "dyn.guarded_arcane_bolt",
+      "step": "riposte",
+      "name": "Guarded Arcane Bolt",
+      "kind": "evolution",
+      "proof": [
+        "enc.t8r",
+        "enc.t18r"
+      ],
+      "rank": "F",
+      "cost": 12,
+      "moreAfterDecline": 0,
+      "quiet": 0
+    },
+    "opt": [
+      {
+        "skill": "mage.arcane_bolt",
+        "normal": "rank",
+        "alternative": "riposte",
+        "why": "Arcane Bolt at P5 · riposte in 2 qualifying fights · Spellbound",
+        "name": "Guarded Arcane Bolt",
+        "rank": "F",
+        "cost": {
+          "resource": "mp",
+          "amount": 12
+        },
+        "proof": [
+          "enc.t8r",
+          "enc.t18r"
+        ]
+      }
+    ]
+  }
+]

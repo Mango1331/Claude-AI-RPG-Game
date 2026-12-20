@@ -1,0 +1,121 @@
+{
+  "records": 1924,
+  "source": "U37 continuation-01, class decision at i169, lab branch from i181",
+  "xpMultiplier": 1.5,
+  "finalLevel": 17,
+  "original": [
+    "precision",
+    "offense",
+    "mobility"
+  ],
+  "baseline": [
+    "class.e.precision",
+    "class.e.offense",
+    "class.e.mobility"
+  ],
+  "alternative": [
+    "class.e.precision",
+    "class.e.mobility",
+    "class.e.endurance"
+  ],
+  "proof": [
+    "Keen · Long Lunge / Razor Cut / Basic Attack in 8 qualifying fights",
+    "Swift · Long Lunge in 7 qualifying fights"
+  ],
+  "heldClass": "class.e.precision",
+  "practice": [
+    {
+      "sid": "rogue.razor_cut",
+      "startPoint": {
+        "prof": 3,
+        "pp": 44
+      },
+      "plan": {
+        "days": 4,
+        "gain": 18,
+        "remaining": 56,
+        "marks": 4,
+        "line": "Razor Cut · P3 · 56 PP to P5 · 4 practice days at 60 min per day · 4 recorded fights"
+      },
+      "log": [
+        [
+          4,
+          60,
+          18
+        ],
+        [
+          5,
+          60,
+          18
+        ],
+        [
+          6,
+          60,
+          18
+        ],
+        [
+          7,
+          60,
+          18
+        ]
+      ],
+      "normal": [
+        "Ascendant Razor Cut"
+      ],
+      "style": [
+        "Ascendant Razor Cut"
+      ],
+      "suggestions": [],
+      "learned": "dyn.ascendant_razor_cut"
+    },
+    {
+      "sid": "rogue.long_lunge",
+      "startPoint": {
+        "prof": 3,
+        "pp": 26
+      },
+      "plan": {
+        "days": 5,
+        "gain": 18,
+        "remaining": 74,
+        "marks": 7,
+        "line": "Long Lunge · P3 · 74 PP to P5 · 5 practice days at 60 min per day · 7 recorded fights"
+      },
+      "log": [
+        [
+          4,
+          60,
+          18
+        ],
+        [
+          5,
+          60,
+          18
+        ],
+        [
+          6,
+          60,
+          18
+        ],
+        [
+          7,
+          60,
+          18
+        ],
+        [
+          8,
+          60,
+          18
+        ]
+      ],
+      "normal": [
+        "Ascendant Long Lunge"
+      ],
+      "style": [
+        "Ascendant Long Lunge"
+      ],
+      "suggestions": [],
+      "learned": "dyn.ascendant_long_lunge"
+    }
+  ]
+}

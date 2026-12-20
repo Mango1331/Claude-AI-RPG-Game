@@ -16,7 +16,7 @@ import {itemProfile} from '../../../../src/v4/items.js';
 import {finalizeGrowth} from '../../../../src/v4/growth.js';
 import {developmentFeats} from '../../../../src/v4/feats.js';
 import {view,pick,requireValid,result} from '../combat/harness.mjs';
-import {outlook} from './path.mjs';
+import {validateState} from '../../../../src/validate.js';
 
 export const content=await load();
 const copy=x=>JSON.parse(JSON.stringify(x));
@@ -28,6 +28,7 @@ export const styles={
     sword:['rogue',['rogue.long_lunge','rogue.piercing_thrust'],{STR:3,VIT:2},'offense'],
     bow:['rogue',['rogue.reedline_shot','ranger.power_shot'],{AGI:1,PER:2,VIT:2},'precision'],
     bolt:['mage',['mage.arcane_bolt','mage.flame_lance'],{INT:3,VIT:2},'arcane'],
+    stone:['mage',['mage.thunderstone','mage.forked_ember'],{INT:2,WIL:1,VIT:2},'arcane'],
     blend:['warrior',['warrior.quick_slash','warrior.wake_cut'],{INT:2,STR:1,VIT:2},'hybrid'],
     knight:['mage',['mage.arcane_bolt','mage.flame_lance'],{INT:2,STR:1,VIT:2},'hybrid'],
 };
@@ -73,6 +74,13 @@ export class Run {
         const loaded=fold(copy(this.events));
         assert.deepEqual(copy(loaded),copy(this.s));
         this.s=loaded;
+        assert.deepEqual(validateState(this.s,content),[]);
+    }
+    // Controlled E2 transfer, never counted as earned XP.
+    jump(level) {
+        const diff=level*(level-1)-this.sh.level*(this.sh.level-1);
+        this.book(awardXp(this.sh,diff/2*content.rules.progression.xp_to_next_per_level-this.sh.xp,content,'GD3 E2 transfer fixture'));
+        this.points(); this.recover();
     }
     points() {
         const n=this.sh.free_points;
@@ -178,5 +186,5 @@ export function approach(style,index,run) {
     return run.primary;
 }
 export function rangeFor(sid) {
-    return sid==='mage.arcane_bolt'||sid==='rogue.reedline_shot'||sid.startsWith('skill.')?'MEDIUM':'SHORT';
+    return sid==='mage.arcane_bolt'||sid==='rogue.reedline_shot'||sid.startsWith('dyn.')?'MEDIUM':'SHORT';
 }

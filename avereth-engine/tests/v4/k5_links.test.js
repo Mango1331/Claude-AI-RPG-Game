@@ -5,6 +5,8 @@ import { book, recruit, train, trained, fight } from '../../tools/sim/k5/fixture
 import { availableActions, validateActionSelection } from '../../src/action_input.js';
 import { playerTurn } from '../../src/engine.js';
 import { definePassive, gainPassive } from '../../src/passives.js';
+import { character } from '../../tools/sim/combat.mjs';
+import { Dice } from '../../src/rng.js';
 import { deriveCharacter } from '../../src/derived.js';
 import { learnSkill } from '../../src/skills.js';
 import { scaleCreature } from '../../src/npcgen.js';
@@ -13,12 +15,12 @@ import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { ensureCampaign, foldChat, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
-import { damagePreview, runCombat, orderedPhase, endEncounterEvents } from '../../src/combat.js';
+import { damagePreview, runCombat, orderedPhase, endEncounterEvents, joinHelper, skillAction } from '../../src/combat.js';
 import { skillOf } from '../../src/content.js';
-import { linkBook, linkOptions, linkRole, linkText, selectLink, linkNotes } from '../../src/v4/links.js';
+import { linkBook, linkOptions, linkRole, linkText, selectLink, linkNotes, linkReceipt } from '../../src/v4/links.js';
 import { acceptSkill, skillEvidence, skillDrafts, offerSkills } from '../../src/v4/skill_growth.js';
 import { classPaths } from '../../src/v4/class_growth.js';
-import { resultView } from '../../src/ui/model/combat_view.js';
+import { preview, resultView } from '../../src/ui/model/combat_view.js';
 
 const c=await loadProductContent(), reload=x=>JSON.parse(JSON.stringify(x));
 const beast=['armored_beast',15,'ENGAGED','elite'];
@@ -165,6 +167,59 @@ for (const bow of [false,true]) test('K5.4 full linked phase, save, HUD, text, r
             assert.ok(!validateActionSelection(sel,folded,c).ok);
         }
     }
+});
+
+test('FP-03/06 · linked and transferred wards share one clock, value and source after renewal',()=>{
+    const s=opening(trained(c)), enc=s.encounter, helper='npc.ise';
+    const mage=character(c,{class:'mage',level:15,skills:['mage.arcane_ward','mage.arcane_bolt']});
+    s.entities[helper]={id:helper,kind:'npc',name:'Ise',status:'alive',sheet:mage.entities.pc.sheet,at:s.scene.at};
+    s.scene.present.push(helper);
+    s.scene.positions[helper]={band:'SHORT',cover:'none'};
+    joinHelper(enc,s,c,{id:helper,via:'agreement'},{c:true});
+    const ctx={state:s,content:c,enc,c:true,dice:Dice.from(s)};
+    const protect=()=>skillAction(ctx,helper,'mage.arcane_ward',{target:'pc'});
+    const barriers=()=>enc.combatants.pc.current.effects.filter(e=>e.kind==='barrier');
+    const old=protect().protection;
+    assert.ok(old.value>6);
+    const selection=linkFor(s,'ward'), before=reload(s);
+    const draft=preview(s,'r',c,{base_revision:'r',scene:s.scene.at,encounter:enc.id,selection});
+    assert.equal(draft.status,'legal',draft.reason);
+    const [projected]=draft.protection;
+    assert.deepEqual([projected.family,projected.rest,projected.longer],['ward',old.value,true]);
+    assert.match(availableActions(s,c).actions.find(a=>a.link?.mode==='ward').label,/replaces/);
+    assert.deepEqual(reload(s),before);
+    const {mapped}=validateActionSelection(selection,s,c);
+    const hit=orderedPhase(ctx,mapped.intent.phase).records[0];
+    assert.match(linkReceipt(hit),/replaces/);
+    assert.deepEqual(hit.link.replaces,{rest:old.value,longer:true});
+    assert.deepEqual(barriers().map(e=>[e.family,e.hp,e.source,e.effectId]),[['ward',6,'pc',hit.link.effectId]]);
+    assert.notEqual(hit.link.effectId,old.effectId);
+    // A fresh stronger helper Ward also replaces the link, even on an earlier save.
+    const linked=reload(barriers()[0]);
+    for (const family of ['ward','linked_ward']) {
+        enc.combatants.pc.current.effects=[{...linked,family}];
+        const fresh=protect().protection;
+        assert.equal(fresh.replaces.rest,6);
+        assert.deepEqual(barriers().map(e=>[e.family,e.hp,e.source,e.effectId]),[['ward',old.value,helper,fresh.effectId]]);
+    }
+});
+
+test('FP-06 · no benefit from renewing a stronger ward on the same clock, no price or lost window',()=>{
+    const s=opening(trained(c)), enc=s.encounter;
+    const selection=linkFor(s,'ward');
+    const {mapped}=validateActionSelection(selection,s,c);
+    enc.combatants.pc.current.effects.push({kind:'barrier',family:'ward',source:'pc',recipient:'pc',hp:8,value:9,
+        expires:'start_of_source_next_turn',round:enc.round});
+    const dice=Dice.from(s), n=dice.n, before=reload(s);
+    assert.deepEqual(availableActions(s,c).actions.filter(a=>a.link).map(a=>a.link.mode),['pierce']);
+    assert.match(validateActionSelection(selection,s,c).reason,/Already protected/);
+    assert.match(orderedPhase({state:s,enc,content:c,c:true,dice},mapped.intent.phase).illegal,/Already protected/);
+    assert.equal(dice.n,n);
+    assert.deepEqual(reload(s),before);
+    enc.combatants.pc.current.effects.at(-1).hp=1;
+    const next=validateActionSelection(selection,s,c);
+    assert.ok(next.ok,next.reason);
+    assert.deepEqual(next.preview.link.replaces,{rest:1,longer:false});
 });
 
 test('K5.4 invalid or interrupted use never spends the open choice or RNG',()=>{

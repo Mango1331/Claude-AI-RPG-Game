@@ -287,7 +287,7 @@ test('K5 · a link costs both resources once, previews the one-off benefit and c
                 assert.equal(p.strikes.length,1);
                 if (mode==='ward') {
                     const [ward]=p.protection;
-                    assert.deepEqual([ward.recipient,ward.family,ward.value],['pc','linked_ward',hit.link.cap]);
+                    assert.deepEqual([ward.recipient,ward.family,ward.value],['pc','ward',hit.link.cap]);
                     assert.equal(ward.effectId,undefined);
                 } else {
                     assert.match(p.notes.join(' '),/Linked Pierce/);

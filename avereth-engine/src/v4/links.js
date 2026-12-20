@@ -1,6 +1,6 @@
 // K5. Growth owns the proof, the player chooses a pair, and an encounter owns
 // the single response opportunity. The narration and UI never grant a modifier.
-import { protectiveEffect } from './protection.js';
+import { protectiveEffect, renewProtection } from './protection.js';
 import { skillOf } from '../content.js';
 import { hash32 } from '../util.js';
 import { canFight, visibleToPc } from '../party_line.js';
@@ -161,6 +161,10 @@ export function linkNotes(state,content,enc,combination) {
     });
 }
 
+function renewalText(replaces) {
+    return replaces?' · replaces '+replaces.rest+' barrier HP'+(replaces.longer?' for longer protection':''):'';
+}
+
 export function linkOptions(state,content,enc=state.encounter) {
     const w=enc?.link;
     if (!w || enc.current!=='pc' || enc.negotiation || w.actor!=='pc' || w.dueOwnTurn!==enc.pp?.linkTurn+1 ||
@@ -171,10 +175,15 @@ export function linkOptions(state,content,enc=state.encounter) {
     const next=pair.skills.find(k=>k.id===w.nextSkill);
     if (!source || !next || source===next) return [];
     const {pct,cap,fee}=pair.profile;
+    const {illegal,replaces}=renewProtection(enc,'pc','pc','ward',cap);
+    // Keep the former provider private. A longer duration may replace a
+    // stronger barrier, so announce the trade before charging either price.
+    const renewal=illegal ? {illegal} : replaces ? {replaces:{rest:replaces.rest,longer:replaces.longer}} : {};
     return ['pierce','ward'].map(mode=>({
+        ...(mode==='ward' ? renewal : {}),
         kind:'attack',target:w.target,skill:next.id,link:{mode,window:w.window},
         bonusCost:{resource:source.cost.resource,amount:fee},cap,pct,
-        label:next.name+' · '+(mode==='pierce'?'Linked Pierce +'+pct+'% (max '+cap+')':'Linked Ward '+cap+' HP')+
+        label:next.name+' · '+(mode==='pierce'?'Linked Pierce +'+pct+'% (max '+cap+')':'Linked Ward '+cap+' HP'+renewalText(replaces))+
             ' · +'+fee+' '+source.cost.resource.toUpperCase()+' · full turn'
     }));
 }
@@ -187,15 +196,16 @@ export function checkLink({state,content,enc},actor,target,skill,extra) {
     const candidate=linkOptions(state,content,enc).find(a=>a.link.mode===l.mode && a.target===target &&
         a.skill===skill && a.link.window===l.window);
     if (!candidate) return {illegal:'This link is no longer available. Review the current target and skills.'};
-    const {bonusCost,cap,pct}=candidate;
+    if (candidate.illegal) return {illegal:candidate.illegal};
+    const {bonusCost,cap,pct,replaces}=candidate;
     if (!(enc.combatants.pc.current[bonusCost.resource]>=bonusCost.amount))
         return {illegal:'A linked attack also costs '+bonusCost.amount+' '+bonusCost.resource.toUpperCase()+'.'};
-    return {bonusCost,link:{mode:l.mode,cap,pct}};
+    return {bonusCost,link:{mode:l.mode,cap,pct,...(replaces?{replaces}:{})}};
 }
 
 export function linkedWard(enc,skill,cap) {
     return protectiveEffect(enc,'pc','pc',skill,{kind:'barrier',value:cap,hp:cap,source:'pc',
-        expires:'start_of_source_next_turn',name:'Linked Ward',round:enc.round},'linked_ward');
+        expires:'start_of_source_next_turn',name:'Linked Ward',round:enc.round},'ward');
 }
 
 // A narrow deterministic shortcut for the one bound target. Exact phrases only:
@@ -206,6 +216,7 @@ export function linkText(state,content,text) {
     const mode=/pierce|durchschlag/i.test(m[1] || m[2])?'pierce':'ward';
     const a=linkOptions(state,content).find(x=>x.link.mode===mode);
     if (!a) return {refuse:'No open link for that choice.'};
+    if (a.illegal) return {refuse:a.illegal};
     const {kind,target,skill,link}=a;
     return {kind,target,skill,link,id:'link.'+link.window};
 }
@@ -213,6 +224,6 @@ export function linkText(state,content,text) {
 export function linkReceipt(r) {
     if (!r.link || !r.bonusCost) return '';
     const b=r.bonusCost;
-    return ' · '+(r.link.mode==='ward'?'Linked Ward '+r.link.cap+' until your next turn':'Linked Pierce')+
+    return ' · '+(r.link.mode==='ward'?'Linked Ward '+r.link.cap+' until your next turn'+renewalText(r.link.replaces):'Linked Pierce')+
         ' · '+b.resource.toUpperCase()+' '+b.before+'→'+b.after;
 }

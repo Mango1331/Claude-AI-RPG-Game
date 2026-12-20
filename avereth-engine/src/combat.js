@@ -3,7 +3,7 @@ import {startField, projectFieldImpact, spendField} from './v4/battlefield.js';
 import {combatMinutes} from './v4/combat_time.js';
 import { previewOnCopy } from './v4/commands.js';
 import { sharedFight, beginParticipation, hasPartner } from './combat_roles.js';
-import { protectionFamily, protectiveEffect, pruneProtection, reachProtection, renewProtection } from './v4/protection.js';
+import { effectFamily, protectionFamily, protectiveEffect, pruneProtection, reachProtection, renewProtection } from './v4/protection.js';
 export { protectiveEffect };
 import { fighters } from './party.js';
 import { startLine, memberX, projectMove, placeActor, relation, visibleToPc, canFight, protectedPair, renewedTerms, lineTarget, lineBand, projectBands, projectedStep, stepLine } from './party_line.js';
@@ -968,7 +968,7 @@ function postAttackDef(content, state, eff, actor, skill) {
 function addEffect(c, eff) {
     // same named effect does not stack magnitude (Core #13): replace, keep the stronger value
     const same = c.current.effects.find(e => e.kind===eff.kind &&
-        (e.family ? e.family===eff.family : e.name===eff.name));
+        (e.family ? effectFamily(e)===eff.family : e.name===eff.name));
     if (same && eff.family) {
         c.current.effects[c.current.effects.indexOf(same)]=eff;
         return;

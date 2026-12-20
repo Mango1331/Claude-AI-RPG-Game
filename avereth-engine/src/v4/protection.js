@@ -39,12 +39,16 @@ export function protectiveEffect(enc,source,recipient,skill,eff,family) {
         revision:skill.revision ?? hash32(JSON.stringify(skill)),...(family?{family}:{})};
 }
 
+// Earlier drafts wrote a separate tag for the linked version of Ward.
+// Compare old effects without mutating the saved encounter on inspection.
+export const effectFamily=e=>e.family==='linked_ward'?'ward':e.family;
+
 // A refresh replaces the *whole* package. We never keep someone else's
 // magnitude on the new clock. Equal or weaker protection may buy more time:
 // the later source turn in the cyclic order is the later expiry. Identical
 // remaining duration and strength do not justify charging for another cast.
 export function renewProtection(enc,source,recipient,family,value) {
-    const old=enc.combatants[recipient].current.effects.find(e=>e.family===family);
+    const old=enc.combatants[recipient].current.effects.find(e=>effectFamily(e)===family);
     if(!old)return {};
     const rest=old.hp ?? old.value;
     const after=id=>{

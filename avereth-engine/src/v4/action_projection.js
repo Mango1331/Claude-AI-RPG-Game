@@ -229,7 +229,8 @@ export function projectAction(state,content,sel,validated,projection) {
                 link={...r.link,bonusCost:{...r.bonusCost}};
                 if (link.mode==='ward') {
                     protection.push({source:'pc',recipient:'pc',skillRef:skill.id,kind:'barrier',value:link.cap,
-                        family:'linked_ward',expires:'start_of_source_next_turn',condition:'After the strike'});
+                        family:'ward',expires:'start_of_source_next_turn',condition:'After the strike',
+                        ...link.replaces});
                 } else notes.push('Linked Pierce · +'+link.pct+'% · at most +'+link.cap+' damage');
                 notes.push('Consumes the open link and the whole turn. Repeat counts use the ordinary skill.');
             }

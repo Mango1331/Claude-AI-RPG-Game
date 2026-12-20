@@ -41,9 +41,9 @@ export function* matrix() {
         }
 }
 
-export function fixture(content, cell) {
+export function fixture(content, cell, profile=builds[cell.build]) {
     const {scene,build,level,quality,band,foes} = cell;
-    const [cls,weapon,armor,direction,stats,...skills] = builds[build];
+    const [cls,weapon,armor,direction,stats,...skills] = profile;
     const state = character(content,{class:cls,level,stats,skills,...level>=15?{evolution:'normal',direction}:{}});
     const sh = state.entities.pc.sheet;
     if (quality !== 'starter') for (const base of [weapon,armor]) {

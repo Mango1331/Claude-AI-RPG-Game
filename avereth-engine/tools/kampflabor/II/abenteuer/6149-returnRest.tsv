@@ -1,0 +1,40 @@
+Zug	Minute	Eingabe	Ort	Level	HP	STA	Gold	Pfeile	Präzision	Kampf
+1	540	Rogue	loc.alderwatch.verge	1	80	100	50		0	—
+2	540	Reedwatch: Reedline Shot + Power Shot	loc.alderwatch.verge	1	80	100	50	20	0	—
+3	545	Go loc.alderwatch.guild_hall	loc.alderwatch.guild_hall	1	80	100	50	20	0	—
+4	545	guild.register	loc.alderwatch.guild_hall	1	80	100	30	20	0	—
+5	545	board.read	loc.alderwatch.guild_hall	1	80	100	30	20	0	—
+6	545	Bounty on the Gallery Warden	loc.alderwatch.guild_hall	1	80	100	30	20	0	—
+7	550	Go loc.town.alderwatch.at10	loc.town.alderwatch.at10	1	80	100	30	20	0	—
+8	550	I buy 1 × Healing Potion from Alchemist for 24 gold in total.	loc.town.alderwatch.at10	1	80	100	6	20	0	—
+9	565	Go loc.old_crown_catacombs	loc.old_crown_catacombs	1	80	100	6	20	0	—
+10	580	Go inside	loc.old_crown_catacombs.l1_s1	1	80	100	6	20	0	—
+11	580	ranger.power_shot Restless Skeleton A unknown	loc.old_crown_catacombs.l1_s1	1	80	88	6	19	0	1 pc Power Shot mon.old_crown_catacombs_c1_l1_e1_1 −30 / 1 mon.old_crown_catacombs_c1_l1_e1_1 sprint closing distance / 1 mon.old_crown_catacombs_c1_l1_e1_2 sprint closing distance / 1 mon.old_crown_catacombs_c1_l1_e1_3 sprint closing distance
+12	580	ranger.power_shot Restless Skeleton A aware	loc.old_crown_catacombs.l1_s1	1	63	76	6	18	0	2 pc Power Shot mon.old_crown_catacombs_c1_l1_e1_1 −12 / 2 mon.old_crown_catacombs_c1_l1_e1_2 Bony strike pc −9 / 2 mon.old_crown_catacombs_c1_l1_e1_3 Bony strike pc −8
+13	580	ranger.power_shot Restless Skeleton B aware	loc.old_crown_catacombs.l1_s1	1	56	64	6	17	0	3 pc Power Shot mon.old_crown_catacombs_c1_l1_e1_2 −36 / 3 mon.old_crown_catacombs_c1_l1_e1_3 Bony strike pc −7
+14	581	ranger.power_shot Restless Skeleton C aware	loc.old_crown_catacombs.l1_s1	3	56	52	6	16	1	4 pc Power Shot mon.old_crown_catacombs_c1_l1_e1_3 −30
+14	581	#assign AGI 10	loc.old_crown_catacombs.l1_s1	3	56	52	6	16	1	—
+15	581	#quiver recover	loc.old_crown_catacombs.l1_s1	3	56	52	6	17	1	—
+16	596	Go on	loc.old_crown_catacombs.l1_s2	3	56	54	6	17	1	—
+17	611	Go on	loc.old_crown_catacombs.l1_s3	3	56	57	6	17	1	—
+18	611	ranger.power_shot Skeletal Gravekeeper A unknown	loc.old_crown_catacombs.l1_s3	3	56	45	6	16	1	1 pc Power Shot mon.old_crown_catacombs_c1_l1_e2 −49 / 1 mon.old_crown_catacombs_c1_l1_e2 sprint closing distance
+19	612	ranger.power_shot Skeletal Gravekeeper A aware	loc.old_crown_catacombs.l1_s3	4	56	33	6	15	2	2 pc Power Shot mon.old_crown_catacombs_c1_l1_e2 −5
+19	612	#assign AGI 5	loc.old_crown_catacombs.l1_s3	4	56	33	6	15	2	—
+20	612	#quiver recover	loc.old_crown_catacombs.l1_s3	4	56	33	6	16	2	—
+21	627	Go on	loc.old_crown_catacombs.l1_s4	4	56	35	6	16	2	—
+22	627	ranger.power_shot Gallery Warden unknown	loc.old_crown_catacombs.l1_s4	4	56	23	6	15	2	1 pc Power Shot mon.old_crown_catacombs_c1_l1_e3 −53 / 1 mon.old_crown_catacombs_c1_l1_e3 sprint closing distance
+23	627	ranger.power_shot Gallery Warden aware	loc.old_crown_catacombs.l1_s4	4	29	11	6	14	2	2 pc Power Shot mon.old_crown_catacombs_c1_l1_e3 −50 / 2 mon.old_crown_catacombs_c1_l1_e3 Bony strike pc −27
+24	627	Flee	loc.old_crown_catacombs.l1_s4	4	1	11	6	14	2	3 pc flee held in melee: he does not get away (escape d100 99 > 85) / 3 mon.old_crown_catacombs_c1_l1_e3 Bony strike pc −28
+25	628	Flee	loc.old_crown_catacombs.l1_s4	4	1	11	6	14	2	4 pc flee breaks away from melee (escape d100 58 <= 85)
+26	643	Go loc.old_crown_catacombs	loc.old_crown_catacombs	4	1	14	6	14	2	—
+27	658	Go loc.alderwatch.guild_hall	loc.alderwatch.guild_hall	4	1	16	6	14	2	—
+28	778	#rest 120	loc.alderwatch.guild_hall	4	20	100	6	14	2	120 min / HP +19 / STA +84
+29	793	Go loc.old_crown_catacombs	loc.old_crown_catacombs	4	20	100	6	14	2	—
+30	808	Go inside	loc.old_crown_catacombs.l1_s1	4	20	100	6	14	2	—
+31	823	Go loc.old_crown_catacombs.l1_s2	loc.old_crown_catacombs.l1_s2	4	20	100	6	14	2	—
+32	838	Go loc.old_crown_catacombs.l1_s3	loc.old_crown_catacombs.l1_s3	4	20	100	6	14	2	—
+33	853	Go loc.old_crown_catacombs.l1_s4	loc.old_crown_catacombs.l1_s4	4	20	100	6	14	2	—
+34	854	ranger.power_shot Gallery Warden unknown	loc.old_crown_catacombs.l1_s4	5	20	88	6	13	3	1 pc Power Shot mon.old_crown_catacombs_c1_l1_e3 −23
+34	854	#assign AGI 5	loc.old_crown_catacombs.l1_s4	5	20	88	6	13	3	—
+35	869	Go loc.alderwatch.guild_hall	loc.alderwatch.guild_hall	5	20	90	6	13	3	—
+36	869	quest.turn_in	loc.alderwatch.guild_hall	6	20	90	171	13	3	—

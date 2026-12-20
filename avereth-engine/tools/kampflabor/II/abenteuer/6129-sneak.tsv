@@ -1,0 +1,28 @@
+Zug	Minute	Eingabe	Ort	Level	HP	STA	Gold	Pfeile	Präzision	Kampf
+1	540	Rogue	loc.alderwatch.verge	1	80	100	50		0	—
+2	540	Reedwatch: Reedline Shot + Power Shot	loc.alderwatch.verge	1	80	100	50	20	0	—
+3	545	Go loc.alderwatch.guild_hall	loc.alderwatch.guild_hall	1	80	100	50	20	0	—
+4	545	guild.register	loc.alderwatch.guild_hall	1	80	100	30	20	0	—
+5	545	board.read	loc.alderwatch.guild_hall	1	80	100	30	20	0	—
+6	545	Bounty on the Gallery Warden	loc.alderwatch.guild_hall	1	80	100	30	20	0	—
+7	550	Go loc.town.alderwatch.at10	loc.town.alderwatch.at10	1	80	100	30	20	0	—
+8	550	I buy 1 × Healing Potion from Alchemist for 24 gold in total.	loc.town.alderwatch.at10	1	80	100	6	20	0	—
+9	565	Go loc.old_crown_catacombs	loc.old_crown_catacombs	1	80	100	6	20	0	—
+10	580	Sneak inside	loc.old_crown_catacombs.l1_s1	1	80	100	6	20	0	—
+11	581	ranger.power_shot Restless Skeleton A unaware	loc.old_crown_catacombs.l1_s1	2	80	88	6	19	1	0 pc Hinterhalt Power Shot mon.old_crown_catacombs_c1_l1_e1_1 −48
+12	582	ranger.power_shot Restless Skeleton B unaware	loc.old_crown_catacombs.l1_s1	3	80	76	6	18	2	0 pc Hinterhalt Power Shot mon.old_crown_catacombs_c1_l1_e1_2 −42
+13	583	ranger.power_shot Restless Skeleton C unaware	loc.old_crown_catacombs.l1_s1	3	80	64	6	17	3	0 pc Hinterhalt Power Shot mon.old_crown_catacombs_c1_l1_e1_3 −30
+13	583	#assign AGI 10	loc.old_crown_catacombs.l1_s1	3	80	64	6	17	3	—
+14	583	#quiver recover	loc.old_crown_catacombs.l1_s1	3	80	64	6	19	3	—
+15	598	Sneak on	loc.old_crown_catacombs.l1_s2	3	80	66	6	19	3	—
+16	613	Sneak on	loc.old_crown_catacombs.l1_s3	3	80	69	6	19	3	—
+17	614	ranger.power_shot Skeletal Gravekeeper A unaware	loc.old_crown_catacombs.l1_s3	4	80	57	6	18	4	0 pc Hinterhalt Power Shot mon.old_crown_catacombs_c1_l1_e2 −42
+17	614	#assign AGI 5	loc.old_crown_catacombs.l1_s3	4	80	57	6	18	4	—
+18	614	#quiver recover	loc.old_crown_catacombs.l1_s3	4	80	57	6	19	4	—
+19	629	Sneak on	loc.old_crown_catacombs.l1_s4	4	80	59	6	19	4	—
+20	629	ranger.power_shot Gallery Warden unaware	loc.old_crown_catacombs.l1_s4	4	80	47	6	18	4	0 pc Hinterhalt Power Shot mon.old_crown_catacombs_c1_l1_e3 −83
+21	630	ranger.power_shot Gallery Warden aware	loc.old_crown_catacombs.l1_s4	5	80	35	6	17	5	1 pc Power Shot mon.old_crown_catacombs_c1_l1_e3 −33
+21	630	#assign AGI 5	loc.old_crown_catacombs.l1_s4	5	80	35	6	17	5	—
+22	630	#quiver recover	loc.old_crown_catacombs.l1_s4	5	80	35	6	19	5	—
+23	645	Go loc.alderwatch.guild_hall	loc.alderwatch.guild_hall	5	80	38	6	19	5	—
+24	645	quest.turn_in	loc.alderwatch.guild_hall	6	80	38	171	19	5	—

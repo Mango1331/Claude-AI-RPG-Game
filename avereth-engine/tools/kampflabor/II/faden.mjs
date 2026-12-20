@@ -6,14 +6,17 @@ import {attackAction,combatTargets} from '../../../src/combat.js';
 import {choose} from '../fights.mjs';
 import assert from 'node:assert/strict';
 
+// In this standalone follow-up process only, change how the same free points are spent.
+const agile=process.argv[2]==='agile';
+const follow=agile||process.argv[2]==='paired';
 const c=await load();
 const rows=[];
 for (const site of ['steg','zoll','furt','nebel']) for(const quality of ['common','fine']) {
-    const scenario=sample(c,site,'reed',quality);
+    const scenario=sample(c,site,agile?'agile':'reed',quality);
     for(const mode of ['plain','load','echo']) for(const priority of ['power','reed','line'])
     for(const after of ['stay','evade','close']) {
         const row={site,quality,mode,priority,after,n:24,win:0,delivery:0,doses:0,hp:0,arrows:0,sta:0,round:0,bypass:0};
-        for(let seed=40200;seed<40224;seed++) {
+        for(let seed=follow?40300:40200;seed<(follow?40324:40224);seed++) {
             const ctx=begin(c,scenario,seed,mode),{enc}=ctx;
             while(!outcome(enc)) {
                 assert.ok(enc.round<60);

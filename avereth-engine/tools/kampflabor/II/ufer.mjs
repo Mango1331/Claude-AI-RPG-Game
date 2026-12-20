@@ -13,9 +13,9 @@ export const sites = {
 };
 export const heroes={shield:'Warrior · Schwert',wall:'Warrior · Panzer',knife:'Rogue · Dolch',bow:'Rogue · Bogen',book:'Mage · Runenbuch',staff:'Mage · Stab'};
 const at=x=>['ENGAGED','SHORT','MEDIUM','LONG'][Math.abs(x)];
-export function make(content,scene,build,quality) {
+export function make(content,scene,build,quality,profile) {
     const [,level,caster,beast,x,y]=sites[scene];
-    const load=fixture(content,{scene,build,quality,level,band:at(y),foes:[[caster[0],caster[1],caster[2],at(x)],beast]});
+    const load=fixture(content,{scene,build,quality,level,band:at(y),foes:[[caster[0],caster[1],caster[2],at(x)],beast]},profile);
     return (seed,mode)=>{
         const ctx=load(seed);
         placeActor(ctx.enc,'foe1',y);

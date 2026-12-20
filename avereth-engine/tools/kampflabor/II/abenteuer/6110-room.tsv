@@ -1,0 +1,14 @@
+Zug	Minute	Eingabe	Ort	Level	HP	STA	Gold	Pfeile	Präzision	Kampf
+1	540	Rogue	loc.alderwatch.verge	1	80	100	50		0	—
+2	540	Reedwatch: Reedline Shot + Power Shot	loc.alderwatch.verge	1	80	100	50	20	0	—
+3	545	Go loc.alderwatch.guild_hall	loc.alderwatch.guild_hall	1	80	100	50	20	0	—
+4	545	guild.register	loc.alderwatch.guild_hall	1	80	100	30	20	0	—
+5	545	board.read	loc.alderwatch.guild_hall	1	80	100	30	20	0	—
+6	545	Bounty on the Gallery Warden	loc.alderwatch.guild_hall	1	80	100	30	20	0	—
+7	550	Go loc.town.alderwatch.at10	loc.town.alderwatch.at10	1	80	100	30	20	0	—
+8	550	I buy 1 × Healing Potion from Alchemist for 24 gold in total.	loc.town.alderwatch.at10	1	80	100	6	20	0	—
+9	565	Go loc.old_crown_catacombs	loc.old_crown_catacombs	1	80	100	6	20	0	—
+10	580	Sneak inside	loc.old_crown_catacombs.l1_s1	1	80	100	6	20	0	—
+11	580	ranger.power_shot Restless Skeleton A aware	loc.old_crown_catacombs.l1_s1	1	48	88	6	19	0	1 mon.old_crown_catacombs_c1_l1_e1_1 sprint closing distance / 1 mon.old_crown_catacombs_c1_l1_e1_2 sprint closing distance / 1 pc Power Shot mon.old_crown_catacombs_c1_l1_e1_1 −29 / 1 mon.old_crown_catacombs_c1_l1_e1_3 sprint closing distance / 2 mon.old_crown_catacombs_c1_l1_e1_1 Bony strike pc −17 / 2 mon.old_crown_catacombs_c1_l1_e1_2 Bony strike pc −15
+12	580	ranger.power_shot Restless Skeleton A aware	loc.old_crown_catacombs.l1_s1	1	24	76	6	18	0	2 pc Power Shot mon.old_crown_catacombs_c1_l1_e1_1 −25 / 2 mon.old_crown_catacombs_c1_l1_e1_3 Bony strike pc −10 / 3 mon.old_crown_catacombs_c1_l1_e1_2 Bony strike pc −14
+13	581	ranger.power_shot Restless Skeleton B aware	loc.old_crown_catacombs.l1_s1	1	0	64	6	17	0	3 pc Power Shot mon.old_crown_catacombs_c1_l1_e1_2 −32 / 3 mon.old_crown_catacombs_c1_l1_e1_3 Bony strike pc −9 / 4 mon.old_crown_catacombs_c1_l1_e1_2 Bony strike pc −15

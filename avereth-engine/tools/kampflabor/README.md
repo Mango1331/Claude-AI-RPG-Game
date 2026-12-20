@@ -1,5 +1,9 @@
 # Offene Kampfforschung · Avereth
 
+**[Forschungsbericht mit Entscheidungen und Grenzen](BERICHT.md)** · [Spielprobe zum lokalen Öffnen](Spielprobe.html) · [Reproduktion](METHODE.md)
+
+591.744 simulierte Kämpfe und 242 vollständige Offline-Spielbögen. Der wichtigste Vergleich misst, was die Spielerentscheidung bei denselben Gegnerregeln bringt. Das Journal dokumentiert auch verworfene Versuche und Korrekturen.
+
 Arbeitsbranch `experiment/avereth-kampflabor`, ab [418d98af](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/418d98af5fbfe6df99265c36a1729395a3241df7) direkt nach 70b22b3c. GD5 mit Anschlusskorrekturen, gleiche Versionsanzeige wie A0 .326. Forschungsauftrag ohne Produktübernahme, Kanonänderung oder Modellaufrufe.
 
 ## Journal 1 · vor der Messung
@@ -44,3 +48,8 @@ Die vollständige Wiederholung nach Ergänzung der Anwesenheitsliste reproduzier
 ## Journal 8 · die eigene Ausweichbewegung
 
 Die [Zusatzprobe](layer.csv) umfasst 11.520 Kämpfe. Evasive Step gegen mehrere Angreifer oder den Hieb vorzuziehen rettet mit dem Dolch netto 19 Kämpfe. Mit dem Bogen gehen netto 20 verloren. Im Ogerduo ist der Effekt stark, für das gesamte Feld taugt diese Faustregel wenig. Die [Methodenübersicht](METHODE.md) dokumentiert Skripte und Datenformate.
+
+
+## Abschluss
+
+Der [Forschungsbericht](BERICHT.md) enthält die Ergebnisse und Grenzen. Die Prüfung umfasst die letzte [GD5-Endabnahme](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/d5d4da8f064cba6316b23ecd3966c0ea6551b806/recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GD5_ENDABNAHME.md). Der Experimentbranch bleibt separat. Keine Freigabe und kein Merge.

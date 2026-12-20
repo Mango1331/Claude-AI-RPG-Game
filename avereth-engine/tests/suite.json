@@ -98,6 +98,7 @@
       "dateien": [
         "tests/v4/gd5_rush.test.js",
         "tests/v4/k_opening.test.js",
+        "tests/v4/k4_protection.test.js",
         "tests/v4/k1_direction.test.js",
         "tests/v4/k2_field.test.js",
         "tests/v4/ammo318.test.js",

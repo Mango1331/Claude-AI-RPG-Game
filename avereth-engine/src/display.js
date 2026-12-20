@@ -342,7 +342,7 @@ export function worldPanel(state, content, reply = {}) {
  * A fight the reply's report started (or someone joining it): the fixed order, the Turns before Alaric's first one
  * (engine.js openCommitted), everyone's HP, and who acts next.
  */
-import { visibleToPc } from './party_line.js';
+import { visibleToPc, observedRecord } from './party_line.js';
 import { offerCard } from './v4/items.js';
 function visibleBoard(state,b) {
     if(!b || !state.scene?.concealed?.length)return b;
@@ -352,8 +352,7 @@ function visibleBoard(state,b) {
         ...(b.first?{first:{before:b.first.before.filter(seen),ambush:seen(b.first.ambush)?b.first.ambush:null}}:{})};
 }
 function visibleRecords(state,records) {
-    return records.filter(r=>visibleToPc(state,r.actor) && visibleToPc(state,r.target))
-        .map(r=>r.strikes?{...r,strikes:r.strikes.filter(k=>visibleToPc(state,k.target))}:r);
+    return records.map(r=>observedRecord(state,r)).filter(Boolean);
 }
 function openedLines(state, content, op) {
     const b = visibleBoard(state,op.board);
@@ -539,7 +538,7 @@ function progressText(p, state, content) {
 }
 
 function recordLines(name, r) {
-    const who = `${name(r.actor)}${r.turned ? ` (turns on Alaric, ${r.turned})` : ''}`;
+    const who = r.unseen ? 'Unseen source' : `${name(r.actor)}${r.turned ? ` (turns on Alaric, ${r.turned})` : ''}`;
     // only Alaric's resources are shown; NPC costs stay in #combat / #audit
     const cost = r.actor === 'pc' && r.cost ? ` · ${r.cost.resource.toUpperCase()} ${r.cost.before} - ${r.cost.amount} = ${r.cost.after}` : '';
     const ammo = r.ammo ? ` · ${shotText(r.ammo)}${r.arrow_effect ? ` · ${r.arrow_effect.name}: ${name(r.arrow_effect.target)} ${r.arrow_effect.text}` : ''}` : r.item ? ` · ${String(r.item_name || 'item').replace(/[<>`]/g, '')} ${r.used_up || 'used up'}` : '';

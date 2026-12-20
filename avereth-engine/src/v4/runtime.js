@@ -1032,7 +1032,9 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                     // engine's, also when it is spent or sold before that reply (combat_director.js grantSnapshot)
                     const grants = outcome.ended ? grantSnapshot(end.state, r.events) : [];
                     r.command = { panels: [localCombatPanel(end.state, content, cue, { stage: settings.combatStage !== false, world, clock })], llm: null };
-                    r.combat_local = { v: DIRECTOR_VERSION, mode, reason: cue.reason, ...(seen.length ? { beats: seen } : {}), ...(world.length ? { world } : {}),
+                    // Fold each local round through the visibility it had when resolved.
+                    const concealed=done.scene.concealed?.filter(id=>id!=='pc' && (before.encounter?.combatants[id] || done.encounter?.combatants[id]));
+                    r.combat_local = { v: DIRECTOR_VERSION, ...(concealed?.length ? {concealed} : {}), mode, reason: cue.reason, ...(seen.length ? { beats: seen } : {}), ...(world.length ? { world } : {}),
                         ...(grants.length ? { grants } : {}), ...(clock ? { minutes: clock.d.minutes } : {}), ...(cue.voice === 'comment' ? { voice: 'comment' } : {}), end_ms: end.ms, ms: Date.now() - t1 };
                 } else if (cue.beats.length) r.combat_cue = { v: DIRECTOR_VERSION, mode, reason: cue.reason, beats: cue.beats };
             }

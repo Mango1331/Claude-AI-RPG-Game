@@ -1,4 +1,4 @@
-import {visibleToPc} from '../party_line.js';
+import {visibleToPc,observedRecord} from '../party_line.js';
 import {visiblePatterns} from './monster_patterns.js';
 import {fieldContactText} from './battlefield.js';
 // Kampfregie (.303, Fachplan 12 of the research "Hybride Kampfarchitektur").
@@ -140,7 +140,7 @@ export const BEATS = [
     // a fight that opens against people who can be talked to: their first reaction is story
     { id: 'opening', weight: 'beat', test: ({ opening, after, name }) => {
         if (!opening) return [];
-        const talkers = negotiators(after);
+        const talkers = negotiators(after).filter(c=>visibleToPc(after,c.id));
         return talkers.length ? [{ id: 'opening', text: `the fight opens against ${talkers.map((c) => name(c.id)).join(', ')}, who can be talked to` }] : [];
     } },
     // someone joined, left (escaped, surrendered, stood down) or changed sides
@@ -207,9 +207,11 @@ export const BEATS = [
 
 /** Beats of one round (all modes compute them; the mode decides what they do). */
 export function combatBeats(before, after, outcome, { content = null, end = null } = {}) {
-    const enc1 = after?.encounter || null;
+    const known=enc=>!enc || !after?.scene?.concealed?.length ? enc :
+        {...enc,combatants:Object.fromEntries(Object.entries(enc.combatants).filter(([id])=>visibleToPc(after,id)))};
+    const enc1 = known(after?.encounter || null);
     const opening = !before?.encounter && !!enc1;
-    const enc0 = before?.encounter || (enc1 ? baseline(enc1, before) : null);
+    const enc0 = known(before?.encounter || (enc1 ? baseline(enc1, before) : null));
     const labels = { ...(before?.encounter ? Object.fromEntries(Object.values(before.encounter.combatants).map((c) => [c.id, c.label])) : {}), ...(outcome?.board?.labels || {}) };
     const name = (id) => (id === 'pc' ? 'Alaric' : labels[id] || enc1?.combatants?.[id]?.label || after?.entities?.[id]?.name || after?.entities?.[id]?.species || id);
     return BEATS.flatMap((b) => b.test({ before, after, outcome, enc0, enc1, opening, name, content, end }).map((x) => ({ weight: b.weight, ...x, beat: b.id })));
@@ -342,7 +344,7 @@ export function localCombatPanel(state, content, cue, { stage = true, world = []
     // a fight that starts or someone who joins it: its line as the full panel has it (who acts first is on the stage)
     const lines = [head, ...full.filter((l) => /^COMBAT (?:START|—)/.test(l))];
     const byRound = new Map();
-    for (const r of o.records || []) if (visibleToPc(state,r.actor)) (byRound.get(r.round) || byRound.set(r.round, []).get(r.round)).push(r);
+    for (const r of (o.records || []).map(x=>observedRecord(state,x)).filter(Boolean)) (byRound.get(r.round) || byRound.set(r.round, []).get(r.round)).push(r);
     for (const [k, rs] of [...byRound].sort((a, b) => a[0] - b[0])) {
         const own = rs.filter((r) => r.actor === 'pc').map((r) => stepText(r, labels)).filter(Boolean);
         // (who fell to his own step is marked † in it already)
@@ -378,7 +380,7 @@ export function localCombatPanel(state, content, cue, { stage = true, world = []
 
 // ------------------------------------------------------------------------------------------ the untold rounds
 
-const L = (labels, id) => (id === 'pc' ? 'Alaric' : labels?.[id] || id);
+const L = (labels, id) => (id === null ? 'Unseen source' : id === 'pc' ? 'Alaric' : labels?.[id] || id);
 /** The HP a strike took: its damage less what a barrier absorbed (combat.js: hp_after = hp_before - (final - absorbed)). */
 const lost = (s) => (Number.isFinite(s.hp_before) && Number.isFinite(s.hp_after) ? s.hp_before - s.hp_after : Math.max(0, (s.final || 0) - (s.absorbed || 0)));
 function stepText(r, labels) {
@@ -490,6 +492,7 @@ function endLines(last, labels, skillName, { compact = false, world = [] } = {})
         return [`The fight ENDED (untold): ${FATE_SHORT(fates) || 'over'}${pc && !e.pc_dead ? `; Alaric ${pc.hp}/${pc.max} HP` : ''}${e.xp_awarded ? `; +${e.xp_awarded} XP` : ''}${last.levelups?.length ? `; LEVEL UP -> ${last.levelups.join(', ')}` : ''}${things ? `; ${things} loot or reward line${things > 1 ? 's' : ''}, already in his pack (no new find)` : ''}${world.length ? `; ${world.join('; ')}` : ''}.`];
     }
     const out = [`The fight ENDED in these rounds (no reply has told its end): ${fates.join(', ') || 'over'}${pc && !e.pc_dead ? `; Alaric ${pc.hp}/${pc.max} HP (${COND(pc.hp, pc.max)})` : ''}${e.xp_awarded ? `; +${e.xp_awarded} XP${shares}` : ''}${last.levelups?.length ? `; LEVEL UP -> ${last.levelups.join(', ')} (+5 free Stat Points each; resources are not refilled)` : ''}${pp.length ? `; Skill Proficiency ${pp.join(', ')}` : ''}${lp.length ? `; Learning Progress ${lp.join(', ')}` : ''}.`];
+    if (e.helperOnly?.length) out.push('Defeated by helpers alone · '+e.helperOnly.map(id=>L(labels,id)).join(', ')+'. No personal defeat or XP for Alaric from these opponents.');
     if (last.rewardLines?.length) out.push(`SPECIAL REWARD (engine-booked, already in his pack; no new find): ${last.rewardLines.join('; ')}.`);
     if (last.loot?.length) out.push(`LOOT (automatic at the fight's end, already in his pack; it took no time; no new find): ${last.loot.join(', ')}.`);
     if (world.length) out.push(`BOOKED AT ITS END (the engine's; already in effect): ${world.join('; ')}.`);
@@ -499,7 +502,13 @@ function endLines(last, labels, skillName, { compact = false, world = [] } = {})
 /** One fight's lines: older rounds folded, the last `late` rounds step by step, its end (compact: endLines). */
 function fightLines(fight, labels, skillName, { late, pairs, compact = false }) {
     const byRound = new Map();
-    for (const x of fight) for (const r of x.outcome.records || []) (byRound.get(r.round) || byRound.set(r.round, []).get(r.round)).push(r);
+    for (const x of fight) {
+        const view={scene:{concealed:x.local?.concealed}};
+        for (const record of x.outcome.records || []) {
+            const r=observedRecord(view,record);
+            if (r) (byRound.get(r.round) || byRound.set(r.round, []).get(r.round)).push(r);
+        }
+    }
     const keys = [...byRound.keys()].sort((a, b) => a - b);
     const early = keys.slice(0, Math.max(0, keys.length - late)), shown = keys.slice(early.length);
     const lines = [];
@@ -524,9 +533,11 @@ function fightLines(fight, labels, skillName, { late, pairs, compact = false }) 
         const steps = byRound.get(k).map((r) => stepText(r, labels)).filter(Boolean);
         if (steps.length) lines.push(`- R${k === 0 ? '0 (opening)' : k}: ${steps.join(' · ')}`);
     }
-    const last = fight.at(-1).outcome;
+    const {outcome:last,local}=fight.at(-1);
+    const publicEnd=last.board && local?.concealed?.length ? {...last,
+        board:{...last.board,hp:last.board.hp?.filter(h=>!local.concealed.includes(h.id))}} : last;
     const world = [...new Set(fight.flatMap((x) => x.local?.world || []))];
-    if (last.ended) lines.push(...endLines(last, labels, skillName, { compact, world }).map((l) => `- ${l}`));
+    if (last.ended) lines.push(...endLines(publicEnd, labels, skillName, { compact, world }).map((l) => `- ${l}`));
     else if (world.length) lines.push(`- BOOKED IN THESE ROUNDS (the engine's; already in effect): ${world.join('; ')}.`);
     return { lines, rounds: keys };
 }
@@ -627,8 +638,7 @@ export function commentRequest(before, after, outcome, content, { previous = nul
     const side = (id) => enc[id]?.side || (id === 'pc' ? 'pc' : after?.party?.members?.[id] ? 'ally' : 'hostile');
     const seen=id=>visibleToPc(after,id);
     const hp = new Map((outcome?.board?.hp || []).filter(h=>seen(h.id)).map((h) => [h.id, h]));
-    const records = (outcome?.records || []).filter(r=>seen(r.actor) && seen(r.target))
-        .map(r=>r.strikes ? {...r,strikes:r.strikes.filter(s=>seen(s.target))} : r);
+    const records = (outcome?.records || []).map(r=>observedRecord(after,r)).filter(Boolean);
     const ids = [...new Set(['pc', ...hp.keys(), ...records.flatMap((r) => [r.actor, ...(r.strikes || []).map((s) => s.target)]).filter(Boolean)])];
     const skillLook = (r) => { const k = r.skill ? skillOf(content, r.skill, after) : null; const t = String(k?.type_text || '').replace(/\s*\([^)]*\)/g, '').trim(); return t ? ` (${plain(t, 40).toLowerCase().replace(/ \/ /g, ', ')})` : ''; };
     // a look in whole parts ("lean man in a patched jerkin, dice cup in hand"), as many as fit; no rank or level of the rules
@@ -662,7 +672,7 @@ export function commentRequest(before, after, outcome, content, { previous = nul
     const role = (id) => (id === 'pc' ? "the player's character" : side(id) === 'ally' ? 'at his side' : side(id) === 'hostile' ? `foe${['elite', 'boss'].includes(enc[id]?.fixed?.type) ? `, ${enc[id].fixed.type}` : ''}` : side(id));
     const fighters = ids.map((id) => { const l = look(id), n = now(id); return `- ${name(id)} (${role(id)})${l ? `: ${l}` : ''}${n ? `; now ${n}` : ''}`; });
     const step = (r) => {
-        const who = name(r.actor);
+        const who = r.unseen ? 'Unseen source' : name(r.actor);
         if (r.kind === 'attack') {
             const hits = (r.strikes || []).map((s) => {
                 const max = hp.get(s.target)?.max ?? enc[s.target]?.fixed?.max_hp;

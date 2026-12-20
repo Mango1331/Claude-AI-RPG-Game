@@ -7,6 +7,18 @@ export function relation(line, from, to) {
 }
 export const lineBand = (line,a,b) => relation(line,a,b).band;
 export const visibleToPc = (s,id) => id==='pc' || !s?.scene?.concealed?.includes(id);
+// A hit still happened when its source went out of sight. Keep the receipt
+// for visible recipients without the attacker's ID, technique or movement.
+export function observedRecord(state,r) {
+    if (!state?.scene?.concealed?.length) return r;
+    const seen=id=>visibleToPc(state,id);
+    if (!seen(r.target)) return null;
+    const strikes=r.strikes?.filter(s=>seen(s.target));
+    if (r.strikes?.length && !strikes.length) return null;
+    if (seen(r.actor)) return strikes ? {...r,strikes} : r;
+    if (r.kind!=='attack' || !strikes?.length) return null;
+    return {round:r.round,actor:null,unseen:true,kind:'attack',skill_name:'strike',strikes};
+}
 // Keep a spectator's actual side and raw distance when a projected band is written back.
 export function syncSpectator(enc, id, band, left=false) {
     const line=enc?.line;

@@ -1,6 +1,6 @@
 import {rescueLine} from './v4/rescue.js';
 import {fieldView,fieldContactText} from './v4/battlefield.js';
-import {visibleToPc} from './party_line.js';
+import {visibleToPc,observedRecord} from './party_line.js';
 import {visiblePatterns,swarmCue} from './v4/monster_patterns.js';
 import { linkReceipt } from './v4/links.js';
 import { sharedFight } from './combat_roles.js';
@@ -465,7 +465,10 @@ export function combatBlock(state, content = null, { hudSpeech = false } = {}) {
 /** One line per resolved step, with rolls, so the narration can follow exactly (and the player can audit). */
 export function recordLine(state, r, name = (id) => fightLabel(state, id), content = null) {
     // Prototype C (4.3.0-c.6.6.6, review): someone who was no foe of his and now fights him, and why
-    const who = `${name(r.actor)}${r.turned ? ` (turns on Alaric, ${r.turned})` : ''}`;
+    if (r.kind==='steal' && !visibleToPc(state,r.actor)) return fieldContactText(r.fieldImpact)+' · source unseen.';
+    r=observedRecord(state,r);
+    if (!r) return '';
+    const who = r.unseen ? 'Unseen source' : `${name(r.actor)}${r.turned ? ` (turns on Alaric, ${r.turned})` : ''}`;
     if (r.kind === 'attack') {
         const parts = [];
         if (r.pattern) parts.push(r.why);
@@ -638,16 +641,13 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
         if (ap?.opened) lines.push(`Alaric's step closer toward ${who(ap.target)} opens the fight (${who(ap.target)} sees him come and is hostile): his declared Turn, the step with the attack, is played in Initiative order as the engine lines show.`);
         if (outcome.started) lines.push(`${outcome.started.joined ? outcome.started.reason : `Combat starts${outcome.c ? ' — ENTRY, BEFORE the attack' : ''} (${outcome.started.reason})`}. Turn order: ${outcome.started.order}.`);
         for (const r of outcome.records) {
-            if ((r.pattern || r.rush) && !visibleToPc(state,r.actor)) {
-                if (r.kind==='steal') lines.push('- '+fieldContactText(r.fieldImpact)+' · source unseen.');
-                continue;
-            }
             const label=id=>{
                 const name=fightLabel(state,id,outcome.board?.labels);
                 const npc=state.entities[id], weapon=npc?.sheet?.equipment?.weapon;
                 return r.kind==='attack' && r.actor===id && npc?.kind==='npc' && weapon?.name ? name+' ('+weapon.name+')' : name;
             };
-            lines.push('- '+recordLine(state,r,label,outcome.c ? content : null));
+            const line=recordLine(state,r,label,outcome.c ? content : null);
+            if (line) lines.push('- '+line);
         }
         // Prototype C (4.3.0-c.6.6.7): where everyone stands once these steps are done; a place they left is behind them
         const stand = outcome.c && outcome.records.length && outcome.board ? outcome.board.hp.filter((h) => h.id !== 'pc' && h.band && !h.state && visibleToPc(state,h.id)) : [];
@@ -669,7 +669,7 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
         } else if (!state.encounter?.negotiation && outcome.next) lines.push(`- Next: ${outcome.next}. Stop the narration at Alaric's decision.`);
         const failure=outcome.records.some(r=>visibleToPc(state,r.actor) && (r.branch==='miss' || r.rush==='miss'));
         if (failure) lines.push('A committed move that fell short dealt no damage. Show that failure separately.');
-        if (outcome.records.length && !state.encounter?.negotiation) lines.push(`Narrate exactly these resolved steps in order: the same number of attacks/projectiles, every one landing with the damage given${failure?' (only recorded hits connect)':' (no misses, grazes or dodges)'}, no extra movement, attacks or combatants${outcome.ended ? '' : hudSpeech ? ', with player-supplied speech and brief NPC reactions but no extra mechanical actions' : ', and no dialogue (combat silence; it overrides any habit of opening with speech)'}.${report(' Then write the fact report.')}`);
+        if (outcome.records.length && !state.encounter?.negotiation) lines.push(`Narrate exactly these resolved steps in order: the same number of attacks/projectiles, ${failure?'only recorded hits connect for the given damage':'every one landing with the damage given (no misses, grazes or dodges)'}, no extra movement, attacks or combatants${outcome.ended ? '' : hudSpeech ? ', with player-supplied speech and brief NPC reactions but no extra mechanical actions' : ', and no dialogue (combat silence; it overrides any habit of opening with speech)'}.${report(' Then write the fact report.')}`);
         // Patch 8.1 (§8, live 21.10.2026 10:17: Glass Beetle A at 1/38 HP "burst apart", and a beetle dead a turn before
         // "fled"): the state these steps leave, the last line of the mechanics, one entry per fighter
         if (outcome.c && outcome.board) lines.push(stateNow(state, content, outcome));

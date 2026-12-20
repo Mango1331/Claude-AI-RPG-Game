@@ -5,7 +5,7 @@ import {loadProductContent} from '../helpers.js';
 import {campaign} from './patch8_lib.js';
 import {readTurn} from '../../src/ir.js';
 import {recordLine} from '../../src/context.js';
-import {commentRequest} from '../../src/v4/combat_director.js';
+import {commentRequest,combatSinceBlock} from '../../src/v4/combat_director.js';
 import {applyEvent} from '../../src/state.js';
 import {arrivalEvents} from '../../src/v4/arrival.js';
 import {chartedTrip} from '../../src/v4/atlas_access.js';
@@ -82,6 +82,16 @@ test('FP-04 · hidden from PC still follows through, no intent leaked',()=>{
     const a=runCombat(x,hold).records.at(-1);
     assert.equal(a.branch,'attack');
     assert.ok(a.strikes[0].final);
+    const line=recordLine(x.state,a,id=>id);
+    assert.match(line,/Unseen source.*damage.*pc HP/);
+    const board={hp:[{id:'foe0',hp:50,max:80}],labels:{foe0:'Hidden Fangs'}};
+    const outcome={records:[a],board};
+    const comment=commentRequest(x.state,x.state,outcome,c).facts;
+    const later=combatSinceBlock([{outcome,local:{concealed:['foe0']}}]);
+    for (const text of [line,comment,later]) {
+        assert.match(text,/Unseen source/);
+        assert.doesNotMatch(text,/Hidden Fangs|foe0|spring/i);
+    }
 });
 test('Commitment never retargets or revives after the target, contact rights or the slot are lost',()=>{
     for (const change of [x=>x.enc.combatants.pc.current.cover='full',

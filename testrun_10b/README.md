@@ -1,6 +1,6 @@
 # Avereth – aktuelle Testbasis
 
-**Vorbereitung (noch kein Lauf): [World Explorer – freier Wildnis-/Weltnaturtest ohne Gilde](vorbereitung-world-explorer/README.md)** · opt-in Runnerprofil, lokaler Codex-Spieler, drei Kampagnen vorbereitet; Offline-Prüfungen bestanden, Live-Budget und abschließender Start nach U40-Gegenreview offen.
+**Vorbereitung (noch kein Lauf): [World Explorer – freier Wildnis-/Weltnaturtest ohne Gilde](vorbereitung-world-explorer/README.md)** · opt-in Runnerprofil, lokaler Codex-Spieler, drei Kampagnen vorbereitet; [.334 GPT-GO als Laufbasis](user-20261220-191349-333/GPT_GEGENREVIEW_334.md); Overlay erneut offline 4/4, echte isolierte ST-Pilotprobe und Nutzerbudget vor Live offen.
 
 **A0 .333 · Restkorrektur** · [GPT-332 und Host-Gegenproben](openrouter-20261220-a0-328/KORREKTUR_333.md)
 
@@ -8,7 +8,7 @@
 
 **A0 .328–.331 · gezielter Integrationstest GD5 und K1–K5** · [Bericht und Bilder](openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md) · [Originale, Kosten und Replay](openrouter-20261220-a0-328/README.md). Kontrollierte ST-Ausgangslagen, keine persönliche Testserie.
 
-**User40 · persönlicher Test .333, Rogue/Reedwatch, Glassmere bis L10/F.** [Originalreview](user-20261220-191349-333/REVIEW.md) · [Originale/Manifest](user-20261220-191349-333/originale/MANIFEST.json). Vier volle Vertragsabgaben, 9 als Siege gebuchte Encounters (einer davon unzulässiger Kadaver-Kampf), 393 Gold. U40-01 bis 06: Dungeon-Wahrnehmung/Gruppenreaktion, persistente Pfeilaktion, Fangregie, Atlas-Gefahr/Gebietsreise, freie Populationsjagd und bekämpfbarer Kadaver. Persönliche Abnahme offen; keine Produktänderung.
+**User40 · persönlicher Test .333, Rogue/Reedwatch, Glassmere bis L10/F.** [Originalreview](user-20261220-191349-333/REVIEW.md) · [Originale/Manifest](user-20261220-191349-333/originale/MANIFEST.json). Vier volle Vertragsabgaben, 9 als Siege gebuchte Encounters (einer davon unzulässiger Kadaver-Kampf), 393 Gold. U40-01 bis 06: Dungeon-Wahrnehmung/Gruppenreaktion, persistente Pfeilaktion, Fangregie, Atlas-Gefahr/Gebietsreise, freie Populationsjagd und bekämpfbarer Kadaver. [.334-Korrektur](user-20261220-191349-333/KORREKTUR_334.md) · [GPT-Gegenreview .334](user-20261220-191349-333/GPT_GEGENREVIEW_334.md). Persönliche Abnahme offen; keine Produktänderung durch GPT.
 
 **User39 · Glassmere, Waybinder .323** · [GPT-Erstbefund](user-20261219-170625-323/GPT_USERFEEDBACK_ERSTBEFUND.md) · [Korrekturen und technische Abnahme .324](user-20261219-170625-323/CODEX_INTEGRATION_324.md). [GPT-GO zur Fortsetzung auf .324](user-20261219-170625-323/GPT_GEGENREVIEW_324.md). Offline-Nachbau anhand dokumentierter Deltas; persönliche Originale hier nicht archiviert, Installation nicht bestätigt.
 

@@ -101,7 +101,7 @@ function position(state,enc) {
 // Project the public grab, not the thief's AI. If the thief gets a turn,
 // repeated contacts targeting it cannot have been cancelled by its death.
 // The actual healing also depends on HP after the strike, never rolled here.
-function raidRisk(plan,band,field,objectives,strikes) {
+function raidRisk(plan,band,enc,objectives,strikes) {
     const {id,anchorRef}=plan;
     const cargo=objectives.find(d=>d.kind==='cargo' && d.anchorRef===anchorRef);
     const min=cargo?.remainingMin ?? plan.stock;
@@ -113,7 +113,11 @@ function raidRisk(plan,band,field,objectives,strikes) {
     if (branch==='stop') return {branch:'secured',pct,cue:'Rope secured · grab blocked'};
     const condition=min ? '' : ' · only if cargo remains';
     if (branch==='attack') return {branch,pct,cue:'Bite in contact · '+pct+'%'+condition};
-    const cap=raidHealingLimit(plan,{stock:max,capacity:field.capacity});
+    // Only the already visible commitment can supply its locked reference.
+    // The public cue intentionally omits internal plan and cargo metadata.
+    const pending=enc.pending?.[plan.actor];
+    if (pending?.id!==id) return {branch:'lost',pct:0,cue:'Grab no longer pending'};
+    const cap=raidHealingLimit(pending,{stock:max,capacity:enc.field.capacity});
     const healMax=strikes.some(h=>h.id===plan.actor) ? cap : Math.min(plan.healing,cap);
     const loss=min===max ? max : min+'–'+max;
     const cue='Steals '+loss+' dose'+(max===1?'':'s')+' · heals up to '+healMax+' HP'+condition;
@@ -138,7 +142,7 @@ function knownThreats(state,content,enc,end,plans,objectives,strikes) {
         const plan=plans.find(x=>x.actor===id && (x.targetRef==='pc' || x.patternRef==='raid'));
         if (plan?.patternRef==='raid') {
             risk.pattern=plan.patternRef;
-            Object.assign(risk,raidRisk(plan,band,enc.field,objectives,strikes));
+            Object.assign(risk,raidRisk(plan,band,enc,objectives,strikes));
         } else if (plan) {
             const branch=patternBranch(plan,band);
             risk.pattern=plan.patternRef;

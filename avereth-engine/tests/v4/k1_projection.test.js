@@ -235,6 +235,14 @@ test('G1 · a crossing can exhaust the cargo before the grab, including a condit
         assert.equal(p.objectiveDelta[1]?.healMax,played.at(-1).healed);
         assert.equal(open.encounter.field.stock,stock);
     }
+    // A saved announcement keeps its own reference. The public prediction
+    // publishes only the resulting limit, never the private commitment.
+    const saved=structuredClone(open);
+    Object.assign(saved.encounter.pending[thief],{reference:54,sourceRef:'private-source'});
+    const projected=draft(saved,shot);
+    assert.equal(projected.objectiveDelta[1].healMax,18);
+    assert.equal(execute(saved,shot).outcome.records.at(-1).healed,18);
+    assert.ok(!JSON.stringify(projected).includes('private-source'));
     const twin=draft(open,{...shot,skill:'ranger.twin_shot'});
     assert.deepEqual([twin.objectiveDelta[0].remainingMin,twin.objectiveDelta[0].remainingMax],[0,1]);
     assert.equal(twin.risks[0].branch,'lost');

@@ -23,6 +23,7 @@ import { effectValue, flatEffectValue, noteUse, fightProgress, ppMissed, restora
 import { fightGrowth } from './v4/growth.js';
 import { trialEvidence } from './v4/passive_growth.js';
 import { developmentEvents } from './v4/skill_growth.js';
+import { strikePressure } from './v4/protection_impact.js';
 import { noteContribution, fightFeats } from './v4/feats.js';
 import { passiveSnapshot, skillCostAmount, combatPassive, effectiveStats } from './passives.js';
 import { rankRefusal, restoreOf, restoreEffect } from './v4/items.js';
@@ -37,6 +38,7 @@ export function characterCombatant(state, id, content, side) {
     const e = state.entities[id];
     const s = e.sheet;
     const dv = deriveCharacter(s, content);
+    const armor = itemOf(s.equipment?.armor,content);
     // Patch 9B-2: his Passives as the fight sees them (lasting ones are in dv already; resistances, cost reductions and
     // the combat Passives with their conditions); none, no field: a snapshot without Passives is the one of before
     const passive = passiveSnapshot(s, content);
@@ -46,7 +48,9 @@ export function characterCombatant(state, id, content, side) {
             level: s.level, rank: dv.rank, class: s.class, ...(s.evolution ? { evolution: { id:s.evolution.id, name:s.evolution.name, rank:s.evolution.rank, quality:s.evolution.quality } } : {}), stats: { ...effectiveStats(s, content) }, max_hp: dv.maxHp, max_mp: dv.maxMp,
             max_sta: dv.maxSta, atk: dv.atk, matk: dv.matk, def: dv.def, mdef: dv.mdef, init: dv.init, type: 'normal',
             // Patch 9A: his learned Skills and the plain attack of the weapon he holds (src/derived.js actionsOf)
-            armor_class: armorClass(itemOf(s.equipment?.armor,content)),
+            armor_class: armorClass(armor),
+            ...(armor && {armor_direct:{id:armor.object || armor.id || armor.base || null, name:armor.name || 'Armour',
+                def:armor.def || 0, mdef:armor.mdef || 0}}),
             actions: actionsOf(s, content, rulesetOf(state), state),
             ...handsOf(s, content),
             temperament: e.card?.temperament || s.generated?.temperament || null,
@@ -488,11 +492,12 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     let defense = (magical ? target.fixed.mdef + will : target.fixed.def) + tempDefense(target, magical) + (guard ? guard.stat[magical ? 'MDEF' : 'DEF'] : 0);
     // .318: a piercing arrow ignores some of the target's DEF; a frost arrow's DEF loss never makes it negative
     if (opts.pierce && !magical) { defense -= opts.pierce; steps.push(`Piercing ignores ${opts.pierce} DEF`); }
+    const pressure = strikePressure(ctx,attacker,target,opts,power,defense,magical);
     defense = Math.max(0, defense);
-    const postDef = num(Math.max(power - defense, power * content.rules.damage.defense_floor_share));
+    const postDef = pressure.postDef;
     steps.push(`${magical ? 'MDEF' : 'DEF'} ${defense}: max(${power}-${defense}, ${power}×0.10) = ${postDef}`);
     const variance = dice.variance(`variance ${attacker.id}->${target.id}`); // variance is per target and strike
-    let dmg = num(postDef * variance);
+    let dmg = pressure.times(variance);
     steps.push(`×${variance} variance = ${dmg}`);
     let critP = fe ? feCrit(content, attacker, opts) : null;
     let c;
@@ -503,13 +508,13 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     if (critP) {
         if (c) {
             rec.crit = { ambush: c.kind.startsWith('ambush'), kind: c.kind, multiplier: c.mult, chance: critP.chance, sources: critP.sources };
-            dmg = num(dmg * c.mult);
+            dmg = pressure.times(c.mult);
             steps.push(`×${c.mult} ${c.kind} Crit = ${dmg}`);
         } else if (critP.capable) rec.crit_chance = critP.chance;
     } else if (opts.ambush) {
         const m = content.rules.crit.multiplier;
         rec.crit = { ambush: true, multiplier: m };
-        dmg = num(dmg * m);
+        dmg = pressure.times(m);
         steps.push(`×${m} Ambush Crit = ${dmg}`);
     }
     const impact = projectFieldImpact(ctx.enc,attacker.id,target.id,attack);
@@ -524,14 +529,14 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
         } else {
             const pct = content.rules.cover.partial_damage_reduction_pct;
             rec.cover = `-${pct}%`;
-            dmg = num(dmg * (1 - pct / 100));
+            dmg = pressure.times(1 - pct / 100, impact || target.current.cover === 'partial' ? null : effectsOf(target,'sidestep')[0]);
             steps.push(`${impact || target.current.cover === 'partial' ? 'Partial Cover' : 'Sidestep'} -${pct}% = ${dmg}`);
         }
     }
     for (const e of target.current.effects) {
         const pct = reductionPct(e);
         if (!pct) continue;
-        dmg = num(dmg * (1 - pct / 100));
+        dmg = pressure.times(1 - pct / 100, e);
         // .318: a barbed arrow's wound (a negative reduction) makes the target take more
         const signed = pct > 0 ? `-${pct}%` : `+${-pct}%`;
         rec.reduced = (rec.reduced || []).concat(`${e.name || 'defence'} ${signed}`);
@@ -539,29 +544,30 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     }
     const endure = effectsOf(target, 'damage_reduction_next')[0];
     if (endure && dmg > 0) {
-        dmg = num(dmg * (1 - endure.pct / 100));
+        dmg = pressure.times(1 - endure.pct / 100, endure);
         steps.push(`Endure -${endure.pct}% = ${dmg}`);
         target.current.effects = target.current.effects.filter((e) => e !== endure);
     }
     const resist = guard ? guard.resist[magical ? 'magical' : 'physical'] : 0;
     if (resist) {
-        dmg = num(dmg * (1 - resist / 100));
+        dmg = pressure.times(1 - resist / 100);
         rec.resisted = resist;
         steps.push(`${magical ? 'magical' : 'physical'} resistance -${resist}% = ${dmg}`);
     }
     const gap = fe?.combat ? feGap(fe.combat, attacker, target) : 0;
     if (gap) {
-        dmg = num(dmg * Math.max(0, 1 + gap / 100));
+        dmg = pressure.times(Math.max(0, 1 + gap / 100));
         rec.level_gap_pct = gap;
         steps.push(`Level ${gap > 0 ? '+' : ''}${gap}% = ${dmg}`);
     }
-    let final = Math.max(1, roundHalfUp(dmg));
+    const final = pressure.finalDamage();
     steps.push(`round once = ${final}`);
     if (opts.preview) return final;
     // BARRIER then HP
     let absorbed = 0;
     for (const b of effectsOf(target, 'barrier')) {
         const take = Math.min(b.hp, final - absorbed);
+        pressure.absorb(b, final - absorbed, take);
         b.hp -= take;
         absorbed += take;
         if (b.hp <= 0) target.current.effects = target.current.effects.filter((e) => e !== b);
@@ -570,7 +576,8 @@ function resolveStrike(ctx, attacker, target, attack, opts) {
     if (absorbed) steps.push(`Barrier absorbs ${absorbed}`);
     const hpBefore = target.current.hp;
     target.current.hp = Math.max(0, hpBefore - (final - absorbed));
-    noteContribution(ctx, attacker, target, hpBefore - target.current.hp, opts.skill);
+    if (pressure.impacts.length) rec.protectionImpact = pressure.impacts;
+    noteContribution(ctx, attacker, target, hpBefore - target.current.hp, opts.skill, pressure.impacts, opts.strikeIndex ?? 0);
     Object.assign(rec, { power, defense, post_def: postDef, variance, final, absorbed, hp_before: hpBefore, hp_after: target.current.hp, steps });
     if (target.current.hp === 0) {
         target.current.defeated = true;
@@ -830,8 +837,7 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         // same named effect does not stack (Core #13)
         const fx = ammoUsed && arrow.info.effect?.kind !== 'pierce' ? arrow.info.effect : null;
         const strike = (foe) => {
-            opts.strikeIndex = record.strikes.length;
-            const hit = resolveStrike(ctx, actor, foe, skill.attack, opts);
+            const hit = resolveStrike(ctx, actor, foe, skill.attack, {...opts, strikeIndex:record.strikes.length});
             record.strikes.push(hit);
             if (!fx || !alive(foe)) return;
             const name = `${fx.name} Arrow`, mark = { source: actorId, expires: 'end_of_source_next_turn', name, round: enc.round };

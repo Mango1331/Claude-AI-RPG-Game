@@ -1,0 +1,385 @@
+{
+  "engine": "4.3.0-c.6.6.326",
+  "road": {
+    "day": {
+      "n": 200,
+      "danger": 11,
+      "passing": 54,
+      "traceOnTrip": 13,
+      "newThreadAtAuthorization": 0
+    },
+    "night": {
+      "n": 200,
+      "danger": 27,
+      "passing": 45,
+      "traceOnTrip": 20,
+      "newThreadAtAuthorization": 0
+    },
+    "dangerDayNight": {
+      "0/0": 163,
+      "1/0": 10,
+      "1/1": 1,
+      "0/1": 26
+    }
+  },
+  "pause": {
+    "n": 400,
+    "open": 87,
+    "cut60": 54,
+    "cut480": 54,
+    "cutSheltered480": 48,
+    "danger": 19,
+    "seen": 13,
+    "recovery60": "HP 1→9/80, MP 0→10/72, STA 0→50/100",
+    "recovery480": "HP 1→65/80, MP 0→72/72, STA 0→100/100",
+    "travel60": [
+      [
+        "mp",
+        3
+      ],
+      [
+        "sta",
+        10
+      ]
+    ]
+  },
+  "atlas": {
+    "landmarks": {
+      "R": 26,
+      "F": 39,
+      "H": 30,
+      "site": 53
+    },
+    "regional": {
+      "4-7": 219,
+      "15-17": 118,
+      "8-11": 201,
+      "1-3": 123,
+      "18-21": 45,
+      "12-14": 153,
+      "1-1": 9,
+      "22-25": 12
+    },
+    "bookedUpper": [
+      {
+        "atlas": "cael-14c",
+        "species": "storm griffin",
+        "levels": [
+          26,
+          29
+        ],
+        "group": [
+          1,
+          2
+        ]
+      },
+      {
+        "atlas": "cael-12e",
+        "species": "reed bulwark",
+        "levels": [
+          26,
+          29
+        ],
+        "group": [
+          1,
+          1
+        ]
+      },
+      {
+        "atlas": "dusk-05c",
+        "species": "bell wraith",
+        "levels": [
+          26,
+          29
+        ],
+        "group": [
+          1,
+          2
+        ]
+      }
+    ],
+    "regionalFloors": {
+      "F": 6,
+      "E": 5
+    },
+    "dungeons": [
+      [
+        "loc.mossback_warrens",
+        {
+          "min": "F",
+          "max": "E"
+        }
+      ],
+      [
+        "loc.glimmerdeep_grotto",
+        {
+          "min": "F",
+          "max": "F"
+        }
+      ],
+      [
+        "loc.old_crown_catacombs",
+        {
+          "min": "F",
+          "max": "E"
+        }
+      ]
+    ],
+    "validD": false,
+    "alderwatchSites": 9,
+    "recoveryCandidates": 7
+  },
+  "time": {
+    "openGoods": [
+      [
+        359,
+        false
+      ],
+      [
+        360,
+        true
+      ],
+      [
+        1139,
+        true
+      ],
+      [
+        1140,
+        false
+      ]
+    ],
+    "windows": {
+      "guard": [
+        {
+          "judge": "by",
+          "end": 360
+        },
+        {
+          "judge": "hold",
+          "end": 480
+        }
+      ],
+      "rescue": [
+        {
+          "judge": "by",
+          "end": 720
+        }
+      ],
+      "interrupt": [
+        {
+          "judge": "by",
+          "end": 360
+        }
+      ],
+      "drive": [
+        {
+          "judge": "at",
+          "end": 480
+        }
+      ],
+      "capture": [
+        null
+      ]
+    },
+    "items": [
+      [
+        "Travel Rations",
+        {
+          "use": "food",
+          "unit": "portion",
+          "fresh_until": 20160
+        }
+      ],
+      [
+        "Lamp Oil",
+        {
+          "use": "consumable"
+        }
+      ],
+      [
+        "Bedroll",
+        {
+          "use": "tool"
+        }
+      ],
+      [
+        "Waterskin",
+        {
+          "use": "tool"
+        }
+      ]
+    ],
+    "supply": [
+      [
+        20160,
+        null
+      ],
+      [
+        20161,
+        "spoiled"
+      ]
+    ]
+  },
+  "odds": {
+    "scores": [
+      5,
+      6,
+      10
+    ],
+    "d100": [
+      {
+        "level": 30,
+        "focus": 78,
+        "focused": [
+          93,
+          92,
+          88
+        ],
+        "base": [
+          50,
+          45,
+          33
+        ]
+      },
+      {
+        "level": 45,
+        "focus": 115,
+        "focused": [
+          95,
+          95,
+          92
+        ],
+        "base": [
+          50,
+          45,
+          33
+        ]
+      },
+      {
+        "level": 90,
+        "focus": 228,
+        "focused": [
+          97,
+          97,
+          95
+        ],
+        "base": [
+          50,
+          45,
+          33
+        ]
+      }
+    ]
+  },
+  "search": {
+    "dest": "loc.alder_head.crownless_horns",
+    "populations": [
+      [
+        "frost worm",
+        [
+          15,
+          17
+        ]
+      ],
+      [
+        "crag ibex",
+        [
+          4,
+          7
+        ]
+      ]
+    ],
+    "searches": [
+      {
+        "focus": "local landmarks",
+        "status": "authorized",
+        "sought": [],
+        "hunt": false,
+        "engineQuarry": false,
+        "found": null,
+        "roll": null,
+        "events": [
+          "check.recorded",
+          "cmd.resolved",
+          "pulse.rolled"
+        ]
+      },
+      {
+        "focus": "wildlife tracks",
+        "status": "authorized",
+        "sought": [],
+        "hunt": false,
+        "engineQuarry": false,
+        "found": null,
+        "roll": null,
+        "events": [
+          "check.recorded",
+          "cmd.resolved",
+          "pulse.rolled"
+        ]
+      },
+      {
+        "focus": "something stronger",
+        "status": "authorized",
+        "sought": [
+          {
+            "population": "loc.alder_head.crownless_horns#frost worm",
+            "strongest": true
+          }
+        ],
+        "hunt": true,
+        "engineQuarry": false,
+        "found": null,
+        "roll": null,
+        "events": [
+          "check.recorded",
+          "cmd.resolved"
+        ]
+      }
+    ]
+  },
+  "startBand": [
+    {
+      "id": "mage10-wolf8x3-ENGAGED",
+      "n": 200,
+      "hpLossPercent": 91.884
+    },
+    {
+      "id": "mage10-wolf8x3-LONG",
+      "n": 200,
+      "hpLossPercent": 45.852
+    }
+  ],
+  "m208": {
+    "originalBuild": "4.3.0-c.6.6.315",
+    "originalM209": [
+      "turn.begun",
+      "cmd.interpreted",
+      "scene.position",
+      "scene.position",
+      "scene.position",
+      "scene.position",
+      "scene.position",
+      "cmd.resolved",
+      "outcome.recorded",
+      "memory.recorded",
+      "pulse.outcome"
+    ],
+    "bands": {
+      "LONG": 5
+    },
+    "awareness": {
+      "aware": 5
+    },
+    "now": [
+      "turn.begun",
+      "encounter.started",
+      "ammo.loaded",
+      "outcome.recorded"
+    ],
+    "actions": {
+      "move": 1,
+      "sprint": 5
+    }
+  }
+}

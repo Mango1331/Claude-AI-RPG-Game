@@ -1,0 +1,318 @@
+{
+  "advancement": [
+    {
+      "i": 178,
+      "level": 15,
+      "eligible": false,
+      "next": "Proven",
+      "reason": "4/5 Novice contracts completed",
+      "text": "Guild Rank Novice · 4/5 Novice contracts · Power Rank E (Proven needs E)"
+    },
+    {
+      "i": 200,
+      "level": 15,
+      "eligible": true,
+      "next": "Proven",
+      "text": "Guild Rank Novice · 5/5 Novice contracts · Power Rank E (Proven needs E)"
+    },
+    {
+      "i": 201,
+      "level": 15,
+      "eligible": false,
+      "next": "Veteran",
+      "reason": "0/5 Proven contracts completed",
+      "text": "Guild Rank Proven · 0/5 Proven contracts · Power Rank E (Veteran needs D)"
+    }
+  ],
+  "all": {
+    "accepted": 5,
+    "abandoned": 5,
+    "goldBefore": 30,
+    "goldAfter": 30,
+    "duplicateHuntBlocked": true,
+    "facts": 5
+  },
+  "runs": [
+    {
+      "family": "supply",
+      "rank": "Novice",
+      "seed": 7,
+      "xpFactor": 1,
+      "start": 545,
+      "before": {
+        "gold": 30,
+        "minute": 545,
+        "level": 1
+      },
+      "steps": [
+        {
+          "kind": "quest.accept",
+          "minutes": 545,
+          "gold": 30,
+          "response": "panels",
+          "pulse": false
+        },
+        {
+          "kind": "go",
+          "minutes": 560,
+          "gold": 30,
+          "response": "context",
+          "pulse": false
+        },
+        {
+          "kind": "trade.accept",
+          "minutes": 560,
+          "gold": 27,
+          "response": "context",
+          "pulse": true
+        },
+        {
+          "kind": "go",
+          "minutes": 575,
+          "gold": 27,
+          "response": "context",
+          "pulse": false
+        },
+        {
+          "kind": "quest.turn_in",
+          "minutes": 575,
+          "gold": 72,
+          "response": "panels",
+          "pulse": false
+        }
+      ],
+      "inputsSinceAcceptance": 5,
+      "minutes": 30,
+      "qty": 3,
+      "gross": 45,
+      "net": 42,
+      "xp": 225,
+      "level": 2,
+      "reload": true,
+      "secondTurnInRejected": true
+    },
+    {
+      "family": "capture",
+      "rank": "Novice",
+      "seed": 7,
+      "xpFactor": 1,
+      "start": 545,
+      "before": {
+        "gold": 30,
+        "minute": 545,
+        "level": 1
+      },
+      "steps": [
+        {
+          "kind": "quest.accept",
+          "minutes": 545,
+          "gold": 30,
+          "response": "panels",
+          "pulse": false
+        },
+        {
+          "kind": "go",
+          "minutes": 580,
+          "gold": 30,
+          "response": "context",
+          "pulse": false
+        },
+        {
+          "kind": "catch",
+          "minutes": 590,
+          "rollCount": 1,
+          "result": "[SYSTEM // FIELD]\nCapture alive · river slime · AGI 5 vs easy 3: 62.5% (d100 98) → FAILURE"
+        },
+        {
+          "kind": "catch",
+          "minutes": 600,
+          "rollCount": 2,
+          "result": "[SYSTEM // FIELD]\nCapture alive · river slime · AGI 5 vs easy 3: 62.5% (d100 81) → FAILURE"
+        },
+        {
+          "kind": "catch",
+          "minutes": 610,
+          "rollCount": 3,
+          "result": "[SYSTEM // FIELD]\nCapture alive · river slime · AGI 5 vs easy 3: 62.5% (d100 81) → FAILURE"
+        },
+        {
+          "kind": "catch",
+          "minutes": 620,
+          "rollCount": 4,
+          "result": "[SYSTEM // FIELD]\nCapture alive · river slime · AGI 5 vs easy 3: 62.5% (d100 45) → SUCCESS"
+        },
+        {
+          "kind": "go",
+          "minutes": 655,
+          "gold": 30,
+          "response": "context",
+          "pulse": false
+        },
+        {
+          "kind": "quest.turn_in",
+          "minutes": 655,
+          "gold": 75,
+          "response": "panels",
+          "pulse": false
+        }
+      ],
+      "inputsSinceAcceptance": 8,
+      "minutes": 110,
+      "qty": 0,
+      "gross": 45,
+      "net": 45,
+      "xp": 135,
+      "level": 2,
+      "reload": true,
+      "secondTurnInRejected": true
+    },
+    {
+      "family": "interrupt",
+      "rank": "Novice",
+      "seed": 7,
+      "xpFactor": 1,
+      "start": 545,
+      "before": {
+        "gold": 30,
+        "minute": 545,
+        "level": 1
+      },
+      "steps": [
+        {
+          "kind": "quest.accept",
+          "minutes": 545,
+          "gold": 30,
+          "response": "panels",
+          "pulse": false
+        },
+        {
+          "kind": "go",
+          "minutes": 565,
+          "gold": 30,
+          "response": "context",
+          "pulse": null
+        },
+        {
+          "kind": "clear",
+          "minutes": 575,
+          "rollCount": 0,
+          "result": "[SYSTEM // FIELD]\nMAKES HARMLESS — the false signal, \"Remove · the false signal\": 10 minutes of work. It stays so."
+        },
+        {
+          "kind": "go",
+          "minutes": 595,
+          "gold": 30,
+          "response": "context",
+          "pulse": null
+        },
+        {
+          "kind": "quest.turn_in",
+          "minutes": 595,
+          "gold": 85,
+          "response": "panels",
+          "pulse": false
+        }
+      ],
+      "inputsSinceAcceptance": 5,
+      "minutes": 50,
+      "qty": 0,
+      "gross": 55,
+      "net": 55,
+      "xp": 150,
+      "level": 2,
+      "reload": true,
+      "secondTurnInRejected": true
+    },
+    {
+      "family": "supply",
+      "rank": "Proven",
+      "seed": 387896609,
+      "xpFactor": 1.5,
+      "start": 5147,
+      "before": {
+        "gold": 862,
+        "minute": 9120,
+        "level": 15
+      },
+      "steps": [
+        {
+          "kind": "rest",
+          "minutes": 6240
+        },
+        {
+          "kind": "board.read",
+          "minutes": 6240,
+          "gold": 862,
+          "response": "panels",
+          "pulse": null
+        },
+        {
+          "kind": "rest",
+          "minutes": 7680
+        },
+        {
+          "kind": "board.read",
+          "minutes": 7680,
+          "gold": 862,
+          "response": "panels",
+          "pulse": null
+        },
+        {
+          "kind": "rest",
+          "minutes": 9120
+        },
+        {
+          "kind": "board.read",
+          "minutes": 9120,
+          "gold": 862,
+          "response": "panels",
+          "pulse": null
+        },
+        {
+          "kind": "quest.accept",
+          "minutes": 9120,
+          "gold": 862,
+          "response": "panels",
+          "pulse": false
+        },
+        {
+          "kind": "go",
+          "minutes": 9135,
+          "gold": 862,
+          "response": "context",
+          "pulse": false
+        },
+        {
+          "kind": "trade.accept",
+          "minutes": 9135,
+          "gold": 850,
+          "response": "panels",
+          "pulse": false
+        },
+        {
+          "kind": "go",
+          "minutes": 9150,
+          "gold": 850,
+          "response": "context",
+          "pulse": true
+        },
+        {
+          "kind": "quest.turn_in",
+          "minutes": 9150,
+          "gold": 1230,
+          "response": "panels",
+          "pulse": false
+        }
+      ],
+      "inputsSinceAcceptance": 5,
+      "minutes": 30,
+      "qty": 12,
+      "gross": 380,
+      "net": 368,
+      "xp": 2535,
+      "level": 17,
+      "reload": true,
+      "secondTurnInRejected": true
+    }
+  ]
+}

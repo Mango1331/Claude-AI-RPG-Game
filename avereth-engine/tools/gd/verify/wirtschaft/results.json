@@ -1,0 +1,688 @@
+{
+  "version": "4.3.0-c.6.6.326",
+  "craft": {
+    "material": "F-Rank Cider Vole Tail",
+    "profiles": [
+      {
+        "name": "fine wolf-fang dagger",
+        "bare": 8,
+        "balanced": 14
+      },
+      {
+        "name": "masterwork boar-tusk spear",
+        "bare": 10,
+        "balanced": 18
+      },
+      {
+        "name": "runed bone sword",
+        "bare": 12,
+        "balanced": 22
+      }
+    ],
+    "attempts": [
+      {
+        "qty": 2,
+        "done": false,
+        "status": "refused",
+        "consumed": 0,
+        "made": 0
+      },
+      {
+        "qty": 1,
+        "done": false,
+        "status": "resolved",
+        "consumed": 0,
+        "made": 0
+      },
+      {
+        "qty": 1,
+        "done": true,
+        "status": "resolved",
+        "consumed": 1,
+        "made": 1,
+        "atk": 14,
+        "origin": "find"
+      }
+    ]
+  },
+  "haggle": [
+    {
+      "name": "fine F-Rank dagger",
+      "before": 140,
+      "after": 140,
+      "spent": 0
+    },
+    {
+      "name": "fine E-Rank dagger",
+      "before": 15,
+      "after": 10,
+      "spent": 10,
+      "attack": 20
+    }
+  ],
+  "hallSafety": "safe",
+  "loot": {
+    "packContract": {
+      "pay_gold": 380,
+      "xp": 1553
+    },
+    "min": 34,
+    "max": 46,
+    "mean": 39.75,
+    "packs": [
+      42,
+      36,
+      36,
+      46,
+      36,
+      38,
+      36,
+      40,
+      38,
+      44,
+      40,
+      38,
+      36,
+      38,
+      42,
+      40,
+      42,
+      40,
+      42,
+      38,
+      36,
+      42,
+      38,
+      42,
+      40,
+      42,
+      42,
+      42,
+      36,
+      34,
+      36,
+      42,
+      40,
+      44,
+      34,
+      40,
+      38,
+      44,
+      42,
+      40,
+      42,
+      36,
+      42,
+      34,
+      44,
+      42,
+      42,
+      38,
+      40,
+      40,
+      40,
+      40,
+      40,
+      44,
+      36,
+      40,
+      40,
+      40,
+      40,
+      42,
+      44,
+      42,
+      38,
+      36
+    ],
+    "venomByKind": [
+      {
+        "species": "beetle",
+        "venom": 0
+      },
+      {
+        "species": "venomous spider",
+        "venom": 32
+      },
+      {
+        "species": "harmless spider",
+        "venom": 0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "level": 12,
+      "rank": "F",
+      "hunt": [
+        360,
+        490,
+        620
+      ],
+      "captureRing1_4": [
+        {
+          "pay_gold": 400,
+          "xp": 1620
+        },
+        {
+          "pay_gold": 460,
+          "xp": 1620
+        }
+      ],
+      "clear": {
+        "pay_gold": 525,
+        "xp": 1800
+      },
+      "wolfSaleMean": 9.71875,
+      "attack": 22,
+      "price": 480,
+      "effects": 1,
+      "heal": [
+        "16 HP",
+        "80 HP"
+      ]
+    },
+    {
+      "level": 14,
+      "rank": "F",
+      "hunt": [
+        360,
+        490,
+        620
+      ],
+      "captureRing1_4": [
+        {
+          "pay_gold": 400,
+          "xp": 1890
+        },
+        {
+          "pay_gold": 460,
+          "xp": 1890
+        }
+      ],
+      "clear": {
+        "pay_gold": 525,
+        "xp": 2100
+      },
+      "wolfSaleMean": 9.71875,
+      "attack": 22,
+      "price": 480,
+      "effects": 1,
+      "heal": [
+        "16 HP",
+        "80 HP"
+      ]
+    },
+    {
+      "level": 15,
+      "rank": "E",
+      "hunt": [
+        310,
+        355,
+        400
+      ],
+      "captureRing1_4": [
+        {
+          "pay_gold": 235,
+          "xp": 1350
+        },
+        {
+          "pay_gold": 285,
+          "xp": 1350
+        }
+      ],
+      "clear": {
+        "pay_gold": 440,
+        "xp": 2138
+      },
+      "wolfSaleMean": 27.296875,
+      "attack": 31,
+      "price": 1200,
+      "effects": 1,
+      "heal": [
+        "28 HP",
+        "141 HP"
+      ]
+    },
+    {
+      "level": 29,
+      "rank": "E",
+      "hunt": [
+        535,
+        625,
+        710
+      ],
+      "captureRing1_4": [
+        {
+          "pay_gold": 415,
+          "xp": 2610
+        },
+        {
+          "pay_gold": 505,
+          "xp": 2610
+        }
+      ],
+      "clear": {
+        "pay_gold": 770,
+        "xp": 4133
+      },
+      "wolfSaleMean": 27.296875,
+      "attack": 31,
+      "price": 1200,
+      "effects": 1,
+      "heal": [
+        "28 HP",
+        "141 HP"
+      ]
+    },
+    {
+      "level": 30,
+      "rank": "D",
+      "hunt": [
+        600,
+        700,
+        800
+      ],
+      "captureRing1_4": [
+        {
+          "pay_gold": 740,
+          "xp": 4500
+        },
+        {
+          "pay_gold": 740,
+          "xp": 4500
+        }
+      ],
+      "clear": {
+        "pay_gold": 700,
+        "xp": 4500
+      },
+      "wolfSaleMean": 80.03125,
+      "attack": 29,
+      "price": 580,
+      "effects": 0,
+      "heal": [
+        "75 HP",
+        "75 HP"
+      ]
+    },
+    {
+      "level": 45,
+      "rank": "C",
+      "hunt": [
+        600,
+        700,
+        800
+      ],
+      "captureRing1_4": [
+        {
+          "pay_gold": 740,
+          "xp": 6750
+        },
+        {
+          "pay_gold": 740,
+          "xp": 6750
+        }
+      ],
+      "clear": {
+        "pay_gold": 700,
+        "xp": 6750
+      },
+      "wolfSaleMean": 238.234375,
+      "attack": 37,
+      "price": 962,
+      "effects": 0,
+      "heal": [
+        "98 HP",
+        "98 HP"
+      ]
+    },
+    {
+      "level": 104,
+      "rank": "S",
+      "hunt": [
+        600,
+        700,
+        800
+      ],
+      "captureRing1_4": [
+        {
+          "pay_gold": 740,
+          "xp": 15600
+        },
+        {
+          "pay_gold": 740,
+          "xp": 15600
+        }
+      ],
+      "clear": {
+        "pay_gold": 700,
+        "xp": 15600
+      },
+      "wolfSaleMean": 6408.15625,
+      "attack": 63,
+      "price": 2772,
+      "effects": 0,
+      "heal": [
+        "165 HP",
+        "165 HP"
+      ]
+    }
+  ],
+  "premiums": [
+    {
+      "rank": "F",
+      "base": 260,
+      "conditional": 300,
+      "always": 335,
+      "workshop": 400
+    },
+    {
+      "rank": "E",
+      "base": 650,
+      "conditional": 730,
+      "always": 800,
+      "workshop": 930
+    }
+  ],
+  "supplies": [
+    {
+      "name": "Scorchburst scroll",
+      "kind": "attack",
+      "guide": 29,
+      "price": null
+    },
+    {
+      "name": "Healing potion",
+      "kind": "restore",
+      "guide": 24,
+      "price": 24
+    },
+    {
+      "name": "Mana potion",
+      "kind": "restore",
+      "guide": 20,
+      "price": 20
+    },
+    {
+      "name": "Stamina tonic",
+      "kind": "restore",
+      "guide": 15,
+      "price": 15
+    }
+  ],
+  "sensitivity": [
+    {
+      "build": "favored",
+      "foe": {
+        "anchor": "wolf",
+        "level": 8,
+        "count": 3
+      },
+      "quality": "common",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 50,
+      "rounds": 7,
+      "hp": 29.44,
+      "drunk": 0,
+      "outcomes": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    },
+    {
+      "build": "favored",
+      "foe": {
+        "anchor": "wolf",
+        "level": 8,
+        "count": 3
+      },
+      "quality": "fine",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 50,
+      "rounds": 7,
+      "hp": 29.44,
+      "drunk": 0,
+      "outcomes": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    },
+    {
+      "build": "favored",
+      "foe": {
+        "anchor": "wolf",
+        "level": 8,
+        "count": 3
+      },
+      "quality": "superior",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 50,
+      "rounds": 7,
+      "hp": 29.44,
+      "drunk": 0,
+      "outcomes": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    },
+    {
+      "build": "favored",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 9
+      },
+      "quality": "common",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 50,
+      "rounds": 7.6,
+      "hp": 25.06,
+      "drunk": 0,
+      "outcomes": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    },
+    {
+      "build": "favored",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 9
+      },
+      "quality": "fine",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 50,
+      "rounds": 7,
+      "hp": 42.5,
+      "drunk": 0,
+      "outcomes": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    },
+    {
+      "build": "favored",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 9
+      },
+      "quality": "superior",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 50,
+      "rounds": 6.1,
+      "hp": 67.06,
+      "drunk": 0,
+      "outcomes": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    },
+    {
+      "build": "favored",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 10
+      },
+      "quality": "common",
+      "potion": false,
+      "first": 5000,
+      "n": 50,
+      "wins": 1,
+      "rounds": 8,
+      "hp": 0.02,
+      "drunk": 0,
+      "outcomes": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLWLLLLLLLLLLLLLLLLLLLLL"
+    },
+    {
+      "build": "favored",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 10
+      },
+      "quality": "common",
+      "potion": true,
+      "first": 5000,
+      "n": 50,
+      "wins": 49,
+      "rounds": 8.02,
+      "hp": 22.46,
+      "drunk": 50,
+      "outcomes": "WWWWWLWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+    },
+    {
+      "build": "str3vit1",
+      "foe": {
+        "anchor": "wolf",
+        "level": 8,
+        "count": 3
+      },
+      "quality": "common",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 0,
+      "rounds": 4.74,
+      "hp": 0,
+      "drunk": 0,
+      "outcomes": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+    },
+    {
+      "build": "str3vit1",
+      "foe": {
+        "anchor": "wolf",
+        "level": 8,
+        "count": 3
+      },
+      "quality": "fine",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 2,
+      "rounds": 4.9,
+      "hp": 0.1,
+      "drunk": 0,
+      "outcomes": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLWLLWLLLLLLLLLLLLLLLLLL"
+    },
+    {
+      "build": "str3vit1",
+      "foe": {
+        "anchor": "wolf",
+        "level": 8,
+        "count": 3
+      },
+      "quality": "superior",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 27,
+      "rounds": 4.96,
+      "hp": 14.38,
+      "drunk": 0,
+      "outcomes": "LLWWWWWLLLWLWLLLLWLWLLLLWLWWWWLWWWWWLLWWWWWLLWLLWW"
+    },
+    {
+      "build": "str3vit1",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 9
+      },
+      "quality": "common",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 39,
+      "rounds": 6.06,
+      "hp": 8.64,
+      "drunk": 0,
+      "outcomes": "LWWWLWWWWWWWLWWWWWLWWWLWWWWLWWWLWWWWWWWLWWWWWLLWLW"
+    },
+    {
+      "build": "str3vit1",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 9
+      },
+      "quality": "fine",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 42,
+      "rounds": 6,
+      "hp": 9.6,
+      "drunk": 0,
+      "outcomes": "LWWWWWWWWWWWWWWWWWLWWWLWWWWLWWWLWWWWWWWLWWWWWLLWWW"
+    },
+    {
+      "build": "str3vit1",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 9
+      },
+      "quality": "superior",
+      "potion": false,
+      "first": 1000,
+      "n": 50,
+      "wins": 44,
+      "rounds": 5.62,
+      "hp": 21.42,
+      "drunk": 0,
+      "outcomes": "LWWWWWWWWWLWWWWWWWLWWWLWWWWWWWWWWWWWWWWLWWWWWLWWWW"
+    },
+    {
+      "build": "str3vit1",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 10
+      },
+      "quality": "common",
+      "potion": false,
+      "first": 5000,
+      "n": 50,
+      "wins": 0,
+      "rounds": 6.02,
+      "hp": 0,
+      "drunk": 0,
+      "outcomes": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+    },
+    {
+      "build": "str3vit1",
+      "foe": {
+        "anchor": "boar",
+        "type": "elite",
+        "level": 10
+      },
+      "quality": "common",
+      "potion": true,
+      "first": 5000,
+      "n": 50,
+      "wins": 0,
+      "rounds": 6.94,
+      "hp": 0,
+      "drunk": 50,
+      "outcomes": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+    }
+  ]
+}

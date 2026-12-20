@@ -1,0 +1,606 @@
+{
+  "halls": 8,
+  "turnover": {
+    "total": 796,
+    "partial": 0,
+    "paths": 0,
+    "noDeadline": 622,
+    "windows": [
+      "interrupt",
+      "guard",
+      "rescue",
+      "drive"
+    ],
+    "counts": {
+      "hunt": 269,
+      "clear": 33,
+      "supply": 71,
+      "recover": 80,
+      "reclaim": 61,
+      "head": 16,
+      "interrupt": 39,
+      "open": 29,
+      "guard": 57,
+      "capture": 44,
+      "rescue": 25,
+      "drive": 53,
+      "escort": 19
+    },
+    "boards": {
+      "loc.alderwatch|Novice": {
+        "notices": 46,
+        "titles": 25,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 6,
+        "hunts": 12
+      },
+      "loc.alderwatch|Proven": {
+        "notices": 50,
+        "titles": 18,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 7
+      },
+      "loc.alderwatch|Veteran": {
+        "notices": 0,
+        "titles": 0,
+        "empty": 30,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 0
+      },
+      "loc.glassmere|Novice": {
+        "notices": 50,
+        "titles": 25,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 10
+      },
+      "loc.glassmere|Proven": {
+        "notices": 50,
+        "titles": 12,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 2,
+        "hunts": 13
+      },
+      "loc.glassmere|Veteran": {
+        "notices": 0,
+        "titles": 0,
+        "empty": 30,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 0
+      },
+      "loc.ashbridge|Novice": {
+        "notices": 50,
+        "titles": 30,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 1,
+        "hunts": 13
+      },
+      "loc.ashbridge|Proven": {
+        "notices": 50,
+        "titles": 18,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 5,
+        "hunts": 13
+      },
+      "loc.ashbridge|Veteran": {
+        "notices": 0,
+        "titles": 0,
+        "empty": 30,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 0
+      },
+      "loc.crownheart|Novice": {
+        "notices": 50,
+        "titles": 30,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 4,
+        "hunts": 12
+      },
+      "loc.crownheart|Proven": {
+        "notices": 50,
+        "titles": 21,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 3,
+        "hunts": 17
+      },
+      "loc.crownheart|Veteran": {
+        "notices": 0,
+        "titles": 0,
+        "empty": 30,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 0
+      },
+      "loc.asterhall|Novice": {
+        "notices": 50,
+        "titles": 30,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 2,
+        "hunts": 12
+      },
+      "loc.asterhall|Proven": {
+        "notices": 50,
+        "titles": 15,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 6,
+        "hunts": 13
+      },
+      "loc.asterhall|Veteran": {
+        "notices": 0,
+        "titles": 0,
+        "empty": 30,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 0
+      },
+      "loc.blackgate|Novice": {
+        "notices": 50,
+        "titles": 29,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 3,
+        "hunts": 10
+      },
+      "loc.blackgate|Proven": {
+        "notices": 50,
+        "titles": 18,
+        "empty": 0,
+        "beyondTwo": 0,
+        "supply": 3,
+        "hunts": 14
+      },
+      "loc.blackgate|Veteran": {
+        "notices": 0,
+        "titles": 0,
+        "empty": 30,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 0
+      },
+      "loc.cinder_throne|Novice": {
+        "notices": 50,
+        "titles": 18,
+        "empty": 0,
+        "beyondTwo": 3,
+        "supply": 9,
+        "hunts": 21
+      },
+      "loc.cinder_throne|Proven": {
+        "notices": 50,
+        "titles": 19,
+        "empty": 0,
+        "beyondTwo": 30,
+        "supply": 9,
+        "hunts": 41
+      },
+      "loc.cinder_throne|Veteran": {
+        "notices": 0,
+        "titles": 0,
+        "empty": 30,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 0
+      },
+      "loc.thornheart|Novice": {
+        "notices": 50,
+        "titles": 17,
+        "empty": 0,
+        "beyondTwo": 3,
+        "supply": 9,
+        "hunts": 20
+      },
+      "loc.thornheart|Proven": {
+        "notices": 50,
+        "titles": 8,
+        "empty": 0,
+        "beyondTwo": 30,
+        "supply": 9,
+        "hunts": 41
+      },
+      "loc.thornheart|Veteran": {
+        "notices": 0,
+        "titles": 0,
+        "empty": 30,
+        "beyondTwo": 0,
+        "supply": 0,
+        "hunts": 0
+      }
+    }
+  },
+  "novice": {
+    "hunts": 222,
+    "nameOnly": 111,
+    "matched": 102,
+    "capturePairs": 112,
+    "higherGold": 34,
+    "higherXP": 33,
+    "rewards": {
+      "hunt": {
+        "n": 65,
+        "gold": 180.92,
+        "xp": 776.85
+      },
+      "recover": {
+        "n": 21,
+        "gold": 107.38,
+        "xp": 488.33
+      },
+      "reclaim": {
+        "n": 8,
+        "gold": 157.5,
+        "xp": 637.5
+      },
+      "guard": {
+        "n": 8,
+        "gold": 287.5,
+        "xp": 1143.75
+      },
+      "rescue": {
+        "n": 14,
+        "gold": 127.86,
+        "xp": 600
+      },
+      "escort": {
+        "n": 10,
+        "gold": 103,
+        "xp": 510
+      },
+      "capture": {
+        "n": 42,
+        "gold": 154.88,
+        "xp": 630
+      },
+      "drive": {
+        "n": 5,
+        "gold": 136,
+        "xp": 660
+      },
+      "open": {
+        "n": 7,
+        "gold": 89.29,
+        "xp": 471.43
+      },
+      "interrupt": {
+        "n": 7,
+        "gold": 89.29,
+        "xp": 471.43
+      },
+      "composite": {
+        "n": 3,
+        "gold": 115,
+        "xp": 450
+      },
+      "clear": {
+        "n": 1,
+        "gold": 200,
+        "xp": 750
+      },
+      "head": {
+        "n": 1,
+        "gold": 165,
+        "xp": 1125
+      }
+    }
+  },
+  "proven": {
+    "hunts": 93,
+    "nameOnly": 26,
+    "matched": 18,
+    "capturePairs": 10,
+    "higherGold": 0,
+    "higherXP": 0,
+    "rewards": {
+      "hunt": {
+        "n": 33,
+        "gold": 381.82,
+        "xp": 1550.61
+      },
+      "clear": {
+        "n": 1,
+        "gold": 605,
+        "xp": 2850
+      },
+      "head": {
+        "n": 1,
+        "gold": 565,
+        "xp": 4500
+      },
+      "recover": {
+        "n": 1,
+        "gold": 380,
+        "xp": 1690
+      },
+      "reclaim": {
+        "n": 7,
+        "gold": 400,
+        "xp": 2250
+      },
+      "guard": {
+        "n": 4,
+        "gold": 400,
+        "xp": 2250
+      },
+      "rescue": {
+        "n": 1,
+        "gold": 400,
+        "xp": 2250
+      },
+      "escort": {
+        "n": 1,
+        "gold": 400,
+        "xp": 2250
+      },
+      "capture": {
+        "n": 5,
+        "gold": 291,
+        "xp": 1404
+      },
+      "drive": {
+        "n": 6,
+        "gold": 297.5,
+        "xp": 1643
+      },
+      "open": {
+        "n": 4,
+        "gold": 400,
+        "xp": 2250
+      },
+      "interrupt": {
+        "n": 4,
+        "gold": 400,
+        "xp": 2250
+      }
+    }
+  },
+  "scale": [
+    [
+      14,
+      {
+        "pay_gold": 360,
+        "xp": 1575
+      },
+      {
+        "pay_gold": 620,
+        "xp": 2100
+      }
+    ],
+    [
+      15,
+      {
+        "pay_gold": 310,
+        "xp": 1352
+      },
+      {
+        "pay_gold": 400,
+        "xp": 1800
+      }
+    ],
+    [
+      29,
+      {
+        "pay_gold": 535,
+        "xp": 2612
+      },
+      {
+        "pay_gold": 710,
+        "xp": 3480
+      }
+    ],
+    [
+      30,
+      {
+        "pay_gold": 600,
+        "xp": 3375
+      },
+      {
+        "pay_gold": 800,
+        "xp": 4500
+      }
+    ],
+    [
+      45,
+      {
+        "pay_gold": 600,
+        "xp": 5065
+      },
+      {
+        "pay_gold": 800,
+        "xp": 6750
+      }
+    ],
+    [
+      104,
+      {
+        "pay_gold": 600,
+        "xp": 11700
+      },
+      {
+        "pay_gold": 800,
+        "xp": 15600
+      }
+    ]
+  ],
+  "wild": 782,
+  "f": 625,
+  "maxWild": 25,
+  "high": [
+    [
+      "loc.needle_coast.stormspines",
+      "storm griffin",
+      [
+        26,
+        29
+      ]
+    ],
+    [
+      "loc.cress_pools.the_outer_shell",
+      "reed bulwark",
+      [
+        26,
+        29
+      ]
+    ],
+    [
+      "loc.copper_sedge.blind_bells",
+      "bell wraith",
+      [
+        26,
+        29
+      ]
+    ]
+  ],
+  "dungeons": {
+    "loc.mossback_warrens": {
+      "slots": [
+        3,
+        2
+      ],
+      "days": 3
+    },
+    "loc.glimmerdeep_grotto": {
+      "slots": [
+        3
+      ],
+      "days": 3
+    },
+    "loc.old_crown_catacombs": {
+      "slots": [
+        3,
+        2
+      ],
+      "days": 3
+    }
+  },
+  "regional": {
+    "dusk.scarp-hold": [
+      3
+    ],
+    "dusk.howling-cleft": [
+      3,
+      2
+    ],
+    "vale.bellwater-crypt": [
+      2
+    ],
+    "vale.blind-ledger": [
+      3
+    ],
+    "cael.singing-seam": [
+      3
+    ],
+    "cael.crayfish-vault": [
+      3
+    ],
+    "ash.nine-furnaces": [
+      3
+    ],
+    "fang.heartwell": [
+      3
+    ],
+    "nord.frozen-fold": [
+      2
+    ],
+    "sued.thirteenth-gate": [
+      3
+    ]
+  },
+  "special": {
+    "elite": {
+      "first": {
+        "chance": 0.25,
+        "types": {
+          "gear": 50,
+          "potions": 30,
+          "material": 20
+        },
+        "quality": {
+          "fine": 90,
+          "superior": 10
+        },
+        "stone": 0
+      },
+      "repeat": {
+        "chance": 0.25,
+        "types": {
+          "gear": 50,
+          "potions": 30,
+          "material": 20
+        },
+        "quality": {
+          "fine": 90,
+          "superior": 10
+        },
+        "stone": 0
+      }
+    },
+    "guardian": {
+      "first": {
+        "chance": 1,
+        "types": {
+          "gear": 65,
+          "potions": 20,
+          "material": 15
+        },
+        "quality": {
+          "fine": 50,
+          "superior": 48,
+          "exceptional": 2
+        },
+        "stone": 0.02
+      },
+      "repeat": {
+        "chance": 0.35,
+        "types": {
+          "gear": 65,
+          "potions": 20,
+          "material": 15
+        },
+        "quality": {
+          "fine": 75,
+          "superior": 25
+        },
+        "stone": 0.01
+      }
+    },
+    "boss": {
+      "first": {
+        "chance": 1,
+        "types": {
+          "gear": 100
+        },
+        "quality": {
+          "superior": 90,
+          "exceptional": 10
+        },
+        "stone": 0.06
+      },
+      "repeat": {
+        "chance": 0.6,
+        "types": {
+          "gear": 70,
+          "potions": 30
+        },
+        "quality": {
+          "fine": 60,
+          "superior": 37,
+          "exceptional": 3
+        },
+        "stone": 0.03
+      }
+    }
+  }
+}

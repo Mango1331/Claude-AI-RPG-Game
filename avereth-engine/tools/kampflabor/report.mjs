@@ -62,12 +62,33 @@ function group(data,cell,meta) {
     assert.equal(groups.size,meta.count);
     return groups;
 }
+// Exploratory competitiveness: equal prefix before first signal, distinct orders
+// in at least half the starts, a minimum win rate and a bounded gap from best.
+const routes=[];
+const commonPrefix=['press','stay','leave','read','focus','jab','answer'];
+function viability(data,tag) {
+    const starts=[...data.values()].flatMap(g=>names.map(n=>g[n]));
+    const lines=commonPrefix.map(p=>starts.map(t=>t['tell.'+p]));
+    const victories=lines.map(r=>r.reduce((n,k)=>n+win(k),0));
+    const best=Math.max(...victories);
+    for(const tolerance of [0,3,6]) {
+        const eligible=victories.map(n=>n>=starts.length/2 && n>=best-tolerance);
+        const distinct=[];
+        for(const [i,row] of lines.entries()) for(let j=0;j<i;j++) {
+            if (!eligible[i] || !eligible[j]) continue;
+            const count=row.filter((r,k)=>r.choice!==lines[j][k].choice).length;
+            if(count>=starts.length/2) distinct.push(commonPrefix[j]+'+'+commonPrefix[i]);
+        }
+        routes.push({...tag,tolerance,best,eligible:eligible.filter(Boolean).length,pairs:distinct.length,examples:distinct.join('|')});
+    }
+}
 const names=['sweep','spring'];
 for (const [k,cell] of [...matrix()].entries()) {
     const tag={scene:cell.scene,build:cell.build,quality:cell.quality};
     const p=read(pilot,k), c=read(confirmation,k);
     group(p,cell,inputs[0]);
     const data=group(c,cell,inputs[1]);
+    viability(data,tag);
     digests.push({...tag,calibration:p.sha256,confirmation:c.sha256});
     // Freeze a blind policy from 4 other seeds × both lead patterns. Ties: total
     // remaining HP, then original order. Never select on a confirmation outcome.
@@ -136,6 +157,7 @@ const split=(m,fields)=>[...m].map(([key,row])=>({...Object.fromEntries(key.spli
 rowsOut('totals',split(totals,['slice','plan']));
 rowsOut('pairs',split(pairs,['slice','a','b']));
 rowsOut('switch',choices);
+rowsOut('routes',routes);
 rowsOut('cells',cellStats);
 rowsOut('digests',digests);
 write('meta',{inputs,firstTenDoubleReversals:cross.slice(0,10)});

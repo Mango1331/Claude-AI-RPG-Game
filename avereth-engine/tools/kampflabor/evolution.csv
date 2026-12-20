@@ -1,0 +1,37 @@
+scene,start,skill,n,wins,exclusive,moreHPonCommonWins,uses,cost,totalSTA,totalHP,turns
+hunt,full,Ascendant Long Lunge,64,64,0,0,186,6,1116,16502,250
+hunt,full,Guarded Long Lunge,64,64,0,64,128,8,1024,18987,192
+hunt,full,Matched Guard,64,64,0,64,186,8,1488,16750,250
+hunt,24,Ascendant Long Lunge,64,64,0,0,186,6,1116,16502,250
+hunt,24,Guarded Long Lunge,64,64,0,64,128,8,1024,18987,192
+hunt,24,Matched Guard,64,64,0,64,186,8,1488,16750,250
+lair,full,Ascendant Long Lunge,64,40,0,0,385,6,2310,1733,385
+lair,full,Guarded Long Lunge,64,64,24,40,320,8,2560,7180,320
+lair,full,Matched Guard,64,53,13,40,398,8,3184,2252,398
+lair,24,Ascendant Long Lunge,64,4,0,0,256,6,1536,68,393
+lair,24,Guarded Long Lunge,64,36,32,4,192,8,1536,797,408
+lair,24,Matched Guard,64,1,0,0,192,8,1536,4,409
+den,full,Ascendant Long Lunge,64,1,0,0,261,6,1566,71,261
+den,full,Guarded Long Lunge,64,43,42,1,306,8,2448,3194,306
+den,full,Matched Guard,64,1,0,1,278,8,2224,83,278
+den,24,Ascendant Long Lunge,64,1,0,1,255,6,1530,71,261
+den,24,Guarded Long Lunge,64,41,40,0,192,8,1536,1650,347
+den,24,Matched Guard,64,1,0,0,192,8,1536,46,261
+chief,full,Ascendant Long Lunge,64,64,0,2,348,6,2088,9049,348
+chief,full,Guarded Long Lunge,64,64,0,59,253,8,2024,11239,253
+chief,full,Matched Guard,64,64,0,64,348,8,2784,9507,348
+chief,24,Ascendant Long Lunge,64,64,0,2,256,6,1536,7436,376
+chief,24,Guarded Long Lunge,64,64,0,62,192,8,1536,11129,307
+chief,24,Matched Guard,64,64,0,14,192,8,1536,4982,427
+horde,full,Ascendant Long Lunge,64,1,0,0,353,6,2118,3,353
+horde,full,Guarded Long Lunge,64,46,45,1,415,8,3320,700,415
+horde,full,Matched Guard,64,43,42,1,425,8,3400,377,425
+horde,24,Ascendant Long Lunge,64,0,0,0,256,6,1536,0,325
+horde,24,Guarded Long Lunge,64,0,0,0,192,8,1536,0,329
+horde,24,Matched Guard,64,0,0,0,192,8,1536,0,329
+casters,full,Ascendant Long Lunge,64,64,0,0,254,6,1524,8478,254
+casters,full,Guarded Long Lunge,64,64,0,9,246,8,1968,9084,246
+casters,full,Matched Guard,64,64,0,0,254,8,2032,8478,254
+casters,24,Ascendant Long Lunge,64,64,0,0,254,6,1524,8478,254
+casters,24,Guarded Long Lunge,64,64,0,9,192,8,1536,9084,246
+casters,24,Matched Guard,64,64,0,0,192,8,1536,7977,264

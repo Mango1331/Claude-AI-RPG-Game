@@ -6,7 +6,7 @@
 
 1. **Abgeschlossen:** neue Reise-/Ortsarchitektur, .289-Konsolidierung, P03-Kampfgeometrie, erste UI-/Bühnenphase, Weltkarte/Atlas, F/E-Questfamilien, Handel Stufe 3, Kampfregie, Testarchitektur 2.0, Codekonsolidierung Phase 1. [Etappenindex](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md); weitere beauftragte Weiterentwicklungen bis A0 .326 dort.
 2. **Technisch abgenommen, Übernahme offen:** GD5 (Rast, freie Jagd, Klassen-/Skillentwicklung, Anlauf, Werkstatt und Questalternativen) auf separatem Integrationsbranch. [Endabnahme](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GD5_ENDABNAHME.md). Details und Produktfreigabe in 03.
-3. **Aktuelle Forschung:** offene Kampfforschung (Codex) auf getrennter GD5-Basis. Kreative Ideen, echte Entscheidungen, Gegneridentität, verschiedene Builds/Spielstile, Prototypen und umfangreiche, vergleichbare Experimente. Keine automatische Übernahme. Nach Abschluss Gegenreview, Nutzerwahl und ggf. Fachplan/Integration.
+3. **Forschung abgeschlossen:** offene Kampfforschung auf GD5, [GPT-Gegenreview](recherche/AVERETH_KAMPFLABOR/GPT_GEGENREVIEW.md). Ziel: lesbare Gegner, Vorschau, Unterstützung, dynamische Skillentwicklung. Nutzerwahl und ggf. Fachpläne/Integration, keine automatische Übernahme.
 4. **Persönliche Spielabnahme:** F/E-Spielerfahrung, neue Mechanikverbindungen und Balance. Reguläre Übernahme, Produktversionsnummer, Testfreigabe und tatsächliche Installation getrennt behandeln.
 5. **Weitere große Etappen erst nach Nutzerentscheidung:** neue Spielinhalte und D/C, größere Gegnergruppen und Feldschlachten, weiterführende Weltentwicklung, eigenständiger Client. Kein neuer Rewrite oder automatisch umfassender Balanceauftrag.
 

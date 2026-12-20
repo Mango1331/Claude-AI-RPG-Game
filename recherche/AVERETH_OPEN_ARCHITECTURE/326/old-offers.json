@@ -1,0 +1,32 @@
+{
+  "from": "65b5d6212d204c3098549ac965643cc2df69a528",
+  "to": "0f4fcb4c42590e5da72e155bc881ac9ca50f0f91",
+  "results": [
+    {
+      "name": "Guarded Razor Cut",
+      "base": "rogue.razor_cut",
+      "replaces": null,
+      "families": [
+        "precision",
+        "melee"
+      ],
+      "proficiency": 1,
+      "reloaded": true,
+      "repeatRefused": true,
+      "problems": []
+    },
+    {
+      "name": "Ascendant Guarded Razor Cut",
+      "base": "rogue.razor_cut",
+      "replaces": "dyn.guarded_razor_cut",
+      "families": [
+        "precision",
+        "melee"
+      ],
+      "proficiency": 5,
+      "reloaded": true,
+      "repeatRefused": true,
+      "problems": []
+    }
+  ]
+}

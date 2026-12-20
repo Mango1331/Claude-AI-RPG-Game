@@ -4,6 +4,11 @@
 
 ## Stand 20.12.2026
 
+**A0 .326 · Skill-Kompatibilität und Gildenschalter** · [Abnahme und Update](recherche/AVERETH_OPEN_ARCHITECTURE/INTEGRATION_326.md) · [`0f4fcb4`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0f4fcb4c42590e5da72e155bc881ac9ca50f0f91)
+
+- GPT-325-01 und -02 korrigiert. Ältere Kombinationen und dynamische Weiterentwicklungen bleiben an ihre Waffen gebunden. Mechanische Schalteraktionen erfordern eine verfügbare Person, das öffentliche Brett bleibt frei zugänglich.
+- Release **1.278/1.278**, isolierte SillyTavern-Kampagne **81/81**. Ab .325 den Erweiterungsordner vollständig ersetzen.
+
 **A0 .325 · Vertraute Wege in SillyTavern** · [Integration, Prüfberichte, Vergleich und Update](recherche/AVERETH_OPEN_ARCHITECTURE/INTEGRATION_325.md) · [`47d63d4`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/47d63d409a376eb1556a2ee390ffbe676bcb3f84)
 
 - Gewöhnliche, bereits gegangene HUD-Wege können lokal abschließen. „Narrate journey“ gilt für den einzelnen Weg, „Narrate every journey“ dauerhaft. Neue Ziele, PULSE-Ereignisse, Dungeons und frei formulierte Handlungen bleiben erzählt.

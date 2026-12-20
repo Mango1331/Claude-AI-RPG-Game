@@ -1,10 +1,8 @@
 // Patch 9D: compact lifetime facts, not narrator claims or a second combat log.
-import { skillFightQualifies } from '../skills.js';
-import {rankOf} from '../derived.js';
 import { skillOf } from '../content.js';
 import { hash32, clone } from '../util.js';
 import { dungeonOf } from './dungeon.js';
-import { foldDirections, offensivePaths, recordDirectionImpact } from './direction_evidence.js';
+import { directionProofs, foldDirections, recordDirectionImpact } from './direction_evidence.js';
 
 export const FEAT_TITLES = { giant: 'Giant Slayer', odds: 'Against the Odds', survival: 'Extraordinary Survival', development: 'Remarkable Development' };
 export const careerOf = (s) => s.career || { seen: {}, stats: {}, feats: {}, style: {} };
@@ -60,29 +58,6 @@ export function personalDefeats(content, enc) {
 }
 
 /** The engine's own result of one finished fight. Old fights without contribution data give no invented credit. */
-function fightProofs(s,content,enc) {
-    const proofs={}, level=enc.combatants.pc.fixed.level;
-    const add=(path,k,family)=>{ proofs[path] ||= {skill:k?.name || 'Heavy armour',family:family || null}; };
-    for(const [id,hit] of Object.entries(enc.career.impacts || {})) {
-        const k=skillOf(content,id,s), rule=content.rules.proficiency.award.challenge;
-        if(!k) continue;
-        const f=rankOf(level,content)==='F' && k.rank==='F';
-        if(hit.level < level-(f ? rule.offensive_f_levels_below ?? 4 : rule.levels_below ?? 2)) continue;
-        for (const path of offensivePaths(k,hit.family,s.entities.pc.sheet.stats.AGI>5))
-            add(path,k,['arcane','control','spell'].includes(path)?null:hit.family);
-    }
-    for(const id of Object.keys(enc.pp?.used || {})) {
-        const k=skillOf(content,id,s);
-        if (!k || k.attack || k.item || !skillFightQualifies(s,content,enc,id)) continue;
-        if(k.tags.includes('Mobility')) add('mobility',k);
-        if(k.tags.includes('Defense') || enc.pp.used[id]==='a defense under attack') add('defense',k);
-        if(k.tags.includes('Control')) add('control',k);
-        if(k.tags.includes('Arcane')) add('arcane',k);
-    }
-    if(enc.career.practice?.['armor.Heavy']) add('defense');
-    return proofs;
-}
-
 export function fightFeats(s, content, enc) {
     if (!enc?.career || careerOf(s).seen?.[`fight:${enc.id}`]) return [];
     const pc = enc.combatants.pc;
@@ -115,7 +90,9 @@ export function fightFeats(s, content, enc) {
         add('survival', { start: t.start, low: t.low }); stats.dangerous_wins = 1;
     }
     stats.extraordinary_wins = feats.length ? 1 : 0;
-    return [{ t: 'career.recorded', d: { source, stats, feats, style, proofs:won && personal.length ? fightProofs(s,content,enc) : {} } }];
+    const {proofs,rejected}=directionProofs(s,content,enc,won,personal);
+    return [{ t:'career.recorded', d:{source,stats,feats,style,proofs,
+        ...(rejected.includes('unknown-origin') && {unknownDanger:true})} }];
 }
 
 /** An accepted mechanical Skill evolution is development; PP and mere names are not. */

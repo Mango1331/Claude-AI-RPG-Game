@@ -11,7 +11,8 @@ export function offers({ model: { growth: g }, s, c, act, action, ask, note, sel
     const summary = '<h4>Class progression</h4>' + information.map(note).join('') +
         (g.tendencies?.length ? '<h4>Current tendencies · may change</h4>' + g.tendencies.map(note).join('') : '') +
         (g.practice?.length ? note('Used in victories · '+g.practice.join(' · ')) : '') +
-        (!s.entities.pc.sheet.evolution && !classOffer(s) ? '<details><summary>Prepare a path · two qualifying wins per style</summary>'+
+        (!s.entities.pc.sheet.evolution && !classOffer(s) ? '<details><summary>Prepare a path · two distinct dangers per style</summary>'+
+            note('Practice and proficiency can grow without a path. Prove a style against a worthy foe you defeat in victory, or protect an ally through victory or a successful breakout. A pack counts once per style.')+
             classPaths(s).map(x=>note(x.name+' · '+(x.earned?'earned':x.how)+(x.id==='endurance'?'':' · '+x.n+'/2')+
                 ' · '+x.stat+' invested +'+x.invested+(x.last?' · '+x.last:''))+
                 act(x.preferred?'Clear preference':'Prefer '+x.name,()=>action('preferClass',x.preferred?'none':x.id))).join('')+'</details>' : '')+

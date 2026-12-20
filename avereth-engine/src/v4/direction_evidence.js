@@ -99,7 +99,7 @@ function completed(enc, hit, won, personal) {
 
 // Shadow and product use the same filter. One best instance per provider/path/origin.
 // B1 includes every positive direct mitigation. B2 measures intentional protection only.
-export function directionProofs(s,content,enc,won,personal,mode='B1') {
+export function directionProofs(s,content,enc,won,personal,mode='B1v') {
     const proofs={}, seen=new Set(), rejected=new Set();
     const evidence = enc.career?.evidence || [];
     // A real rescue should explain the direction even when passive armour also qualifies.

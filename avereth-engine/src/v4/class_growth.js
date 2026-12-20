@@ -39,12 +39,18 @@ const paths = {
     offense:['STR','Land a STR weapon strike or STR Martial attack'],
     precision:['PER','Hit with a bow, precision weapon or Precision technique'],
     mobility:['AGI','Use Mobility or an agile Martial attack with AGI above 5'],
-    defense:['VIT','Defend under attack or withstand a hit in heavy armour'],
+    defense:['VIT','Reduce a challenging strike yourself or for a safely rescued ally. Armour alone must stop as much as partial cover or avert a lethal hit'],
     arcane:['INT','Use an effective Arcane attack or ward'],
     control:['WIL','Apply a Control technique'],
     hybrid:['INT','Prove separate weapon and spell uses twice each'],
     endurance:['VIT','Reach VIT 5'],
 };
+
+function proofLabel(proof) {
+    if (!proof) return undefined;
+    const how = {rescue:'ally protected',guard:'active defence',armor:'substantial armour protection'};
+    return how[proof.kind] ? proof.skill+' · '+how[proof.kind] : proof.skill;
+}
 
 export function classPaths(s) {
     const sh=s.entities.pc.sheet, proof=careerOf(s).proofs || {};
@@ -53,7 +59,7 @@ export function classPaths(s) {
         const n=id==='hybrid' ? Math.min(count('weapon'),count('spell')) : count(id);
         const earned=id==='endurance' ? sh.stats.VIT>=5 : n>=2;
         return {id,name:WORDS[id],stat,how,n,earned,preferred:sh.preference===id,
-            last:proof[id]?.skill,invested:sh.invested?.[stat] || 0,deeds:(s.deeds || []).filter(d=>d.stat===stat).length};
+            last:proofLabel(proof[id]),invested:sh.invested?.[stat] || 0,deeds:(s.deeds || []).filter(d=>d.stat===stat).length};
     }).sort((a,b)=>b.n-a.n || b.deeds-a.deeds || b.invested-a.invested || a.id.localeCompare(b.id));
 }
 
@@ -84,9 +90,9 @@ export function directionReason(direction, evidence) {
         precision:['PER','Precision'], mobility:['AGI','Mobility','Agile'], arcane:['INT','Arcane'],
         control:['WIL','Control'], hybrid:[null,'Arcane','Martial','Precision','Strike'], endurance:['VIT']
     })[direction] || [];
-    const label = {'armor.Heavy':'Heavy armor wins',Strike:'STR weapon wins',Agile:'Agile technique wins',offense:'Attacking',defense:'Defending'};
+    const label = {'armor.Heavy':'Heavy armour practice',Strike:'STR weapon wins',Agile:'Agile technique wins',offense:'Attacking',defense:'Defending'};
     const p=evidence?.proofs?.[direction];
-    return [direction, p && p.skill+' · '+p.count+' qualifying wins',evidence?.invested?.[stat] && stat+' invested +'+evidence.invested[stat], ...tags.flatMap(t => style[t] ? [(label[t] || t)+' ×'+style[t]] :
+    return [direction, p && proofLabel(p)+' · '+p.count+' qualifying contributions',evidence?.invested?.[stat] && stat+' invested +'+evidence.invested[stat], ...tags.flatMap(t => style[t] ? [(label[t] || t)+' ×'+style[t]] :
         known[t] ? [known[t]+' known '+t] : []), attributes[stat] && stat+' '+attributes[stat]].filter(Boolean).join(' · ');
 }
 

@@ -1,5 +1,7 @@
 # Kampfforschung II · Was ist den Sieg wert?
 
+[**Forschungsbericht und Empfehlungen**](BERICHT.md) · [Kampf frei spielen](Spielprobe.html) · [Zehn Reiseverläufe vergleichen](Reise.html) · [Anleitung und Prüfung](PROBEN.md)
+
 ## 01 · Ausgangspunkt und Prüfplan
 
 Fortsetzung auf `experiment/avereth-kampflabor` ab [cdd567b3](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/cdd567b39101d8f4ccbfb368f71b42d01890ca17) nach dem [GPT-Gegenreview auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0284681df53ecf9e6f835315a79af66b1a190b90/recherche/AVERETH_KAMPFLABOR/GPT_GEGENREVIEW.md). [Teil I](../BERICHT.md) bleibt die fachlich abgenommene Grundlage. Keine Übernahme ins Produkt und keine Modellaufrufe.
@@ -58,3 +60,7 @@ Die Zange gibt dem Spieler in vielen Gefechten einen kostenlosen Zug. [Ein weite
 [Ergebnisse der Uferreihe](UFER.md) und [Zählprüfung](bilanz.mjs). Gegen den Boss am Wagen hilft der erzwungene Kontakt der Lieferung, kostet aber häufig das Leben. Bei der Routine fallen drei Verluste von Lieferungen weg, sobald der Held im bestehenden Kontakt seine bisherige Abwehr behalten darf. In der Kombination mit verzögertem Schutz überleben von 768 Starts nur noch 349 statt 462, dafür gelingen 349 statt 231 Lieferungen. Eine Alternative für Fernkämpfer fehlt.
 
 Die neuen Daten enthalten 281.784 Vergleichskämpfe einschließlich einzelner Piloten und Kalibrierungen. Wiederholungen und die 673 Begegnungen in den 223 Abenteuern sind separat. Alle 4.608 Datenzeilen des Uferhauptlaufs wurden in vier getrennten Seedbereichen erneut berechnet und stimmen nach Addition überein. Paarprobe und alle drei Bogenläufe stimmen byteweise. Die Browserprobe enthält jetzt auch den Kräuterdieb und beide Attributvarianten des Bogens. Alle 594 geprüften Startkombinationen zeigen eine Vorschau oder eine Ablehnung.
+
+## 09 · Abschluss und Übergabe
+
+[Der Bericht](BERICHT.md) bewertet die beiden Forschungsstände gemeinsam. [Die Prüfanleitung](PROBEN.md) beschreibt beide Offline-Dateien, die Browserprüfungen und die Herkunft der Zahlen. Beide HTML-Dateien wurden aus den abgelegten Quellen erneut identisch erzeugt. Die Laborprüfungen beider Teile bestehen mit 56/56, die reguläre Suite mit 1.311/1.311. Keine persönliche Langzeitstudie. Keine Freigabe zur Übernahme.

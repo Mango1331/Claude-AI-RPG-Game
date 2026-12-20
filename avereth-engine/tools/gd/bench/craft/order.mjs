@@ -39,7 +39,7 @@ function workshop(s,c,maker,at,trade) {
 export function quoteCommission(s,c,{maker,material,base,variant='choice',effect}) {
     const m=s.objects[material];
     if(!['choice','bulk'].includes(variant)) return refuse('variant');
-    if(m?.holder?.entity!=='pc' || m.kind!=='resource' || m.owner || m.source?.proceeds || m.source?.paid_each!=null ||
+    if(!m || m.id!==material || !m.source?.encounter || m.holder?.entity!=='pc' || m.kind!=='resource' || m.owner || m.source?.proceeds || m.source?.paid_each!=null ||
         m.delivery_origin || m.for_quests?.length || m.marks?.length || m.effect || !Number.isSafeInteger(m.value_gold) ||
         m.value_gold<1 || !Number.isSafeInteger(m.qty) || Object.values(s.offers).some(o=>o.status==='open' &&
             o.lines.some(l=>l.object===material)) || s.decisions.some(d=>d.kind==='sale'&&d.object===material))
@@ -47,9 +47,9 @@ export function quoteCommission(s,c,{maker,material,base,variant='choice',effect
     const foe=s.entities[m.source?.foe];
     const trophy=m.source?.how==='special_reward' && m.id.startsWith('obj.reward.') && !!rewardTier(foe||{}) &&
         foe.status==='dead' && foe.looted && m.rank===foe.profile.rank;
-    const body=c.monsters.loot.anchors[m.anchor];
-    if(!trophy && (!lootStackOf(m) || !m.source.encounter ||
-        !(body?.materials||body||[]).some(a=>a.key===m.material))) return refuse('unknown origin');
+    const body=c.monsters.loot.anchors[m.anchor], parts=body?.materials||body;
+    if(!trophy && (!lootStackOf(m) || !m.material || !Array.isArray(parts) ||
+        !parts.some(a=>a.key===m.material))) return refuse('unknown origin');
     const rank=m.rank, quality='superior', qty=variant==='bulk'?3:1;
     if(!['F','E'].includes(rank)) return refuse('outside F/E');
     if(m.qty<qty) return refuse('quantity');

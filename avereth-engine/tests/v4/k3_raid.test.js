@@ -276,3 +276,22 @@ test('Uncertain, quoted or negated use never takes the shortcut. No consequence 
     const command={seq:1,type:'secure',quote,healed:999,anchorRef:'other'};
     assert.ok(parsePlan(JSON.stringify({commands:[command]}),c.commandVocab,ctx,quote).errors.length>0);
 });
+
+test('A mistaken planner cannot spend the major or play just the move on a disputed rope order',async()=>{
+    for(const [mes,quote] of [['“Secure the rope!” I shout.','Secure the rope'],
+        ['„Sichere das Seil!“, rufe ich.','Sichere das Seil'],
+        ['I ask her to secure the rope.','secure the rope'],
+        ['I consider securing the rope.','securing the rope'],
+        ['I shoot the wolf.','I shoot the wolf'],
+        ['Ich sichere das Seil nicht.','Ich sichere das Seil']]) {
+        assert.equal(guardCommands(mes,[{seq:1,type:'secure',quote}]).kept.length,0,mes);
+    }
+    const chat=await transcript(), before=foldChat(chat).state;
+    chat.push({is_user:true,mes:'I do not secure the rope. I step away from Thornjaw.'});
+    const result=await prepareGenerationAsync(chat,c,{settings:{planner:true},llm:async()=>JSON.stringify({
+        commands:[{seq:1,type:'secure',quote:'secure the rope'},
+            {seq:2,type:'move',dir:'away',target:id,quote:'I step away from Thornjaw'}]
+    })});
+    assert.equal(result.action,'not_executed');
+    assert.deepEqual(foldChat(chat).state,before);
+});

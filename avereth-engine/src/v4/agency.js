@@ -46,7 +46,7 @@ export const COMMITMENTS = new Set(['secure', 'pay', 'trade', 'give', 'drop', 'u
 
 /** The verbs that express a command's own act (for the negation and plan checks, not for recognising commands). */
 export const LEMMAS = {
-    secure:['secure','securing','pull','pulling','tighten','tightening','tug','tugging','tie','tying'],
+    secure:['secure','securing','pull','pulling','tighten','tightening','tug','tugging','tie','tying','fasten','lash','cinch','yank','sichere','sichern','ziehe','ziehen','spanne','spannen','binde','binden'],
     'journey.continue': ['ready', 'go', 'leave', 'depart', 'set off', 'continue'],
     go: ['approach', 'go', 'goes', 'going', 'went', 'head', 'heading', 'walk', 'walking', 'travel', 'travelling', 'traveling', 'ride', 'riding', 'return', 'returning', 'be at', 'set off', 'leave', 'leaving'],
     activity: ['sleep', 'sleeping', 'rest', 'resting', 'wait', 'waiting', 'work', 'working', 'train', 'training', 'gather', 'gathering', 'search', 'searching', 'study', 'studying', 'craft', 'crafting', 'learn', 'learning', 'practise', 'practising', 'practice', 'practicing', 'drill', 'drilling'],
@@ -429,6 +429,17 @@ export function guardCommands(message, commands, context = {}, { language = true
         if (REPORTED_TRADE.has(type) && reported(type, evidence) && ownSpeech(message, evidence)) { drop(c, 'retrospective', 'his own quoted words report a trade that is done'); continue; }
         if (planned(parts, type)) { drop(c, 'plan', 'the evidence plans it for later'); continue; }
         if (negated(text, type)) { drop(c, 'negation', 'the evidence negates it'); continue; }
+        if (type==='secure') {
+            // A real verb and its object must share the player's evidence. A
+            // command to a companion cannot spend Alaric's main action.
+            const rope=/\b(?:rope|cord|line|tarp|(?:wagen|sicherungs)?seil|plane)\b/;
+            const deed=new RegExp('\\b(?:'+lemmaRe(type)+')\\b');
+            const holdsBack=/\b(?:nicht|nie|niemals|vielleicht|wenn|später|bitte|überlege|consider|imagine|might|maybe|wonder|if|ask|tell|order|please|could you|can you|would you)\b/;
+            if (!rope.test(evidence) || !deed.test(evidence) || holdsBack.test(text) ||
+                ownSpeech(message.replace(/[„«»]/g,'"'),evidence)) {
+                drop(c,'no_evidence','no direct act on the wagon rope'); continue;
+            }
+        }
         if (type === 'development.accept' && parts.every((p) => /\b(?:i'd|i would|i want|i wish|i hope)\s+(?:really\s+)?(?:(?:like|love)\s+)?to\s+(?:choose|select|pick|accept|take|embrace)\b/.test(p.text))) { drop(c, 'wish', 'the evidence only wishes to choose a development'); continue; }
         if (type === 'activity' && LEARNING_KINDS.has(c.kind) && WISH.test(evidence)) { drop(c, 'wish', 'the evidence wishes or asks to learn; no lesson happens now'); continue; }
         // Patch 9C-2b: wanting to use a Skill Stone is no activation

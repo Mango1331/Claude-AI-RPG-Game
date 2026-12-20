@@ -360,6 +360,11 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     }
     if (!actionInput) pl.commands = splitPartyDeparture(before, msg.mes, pl.commands);
     const guarded = guardCommands(msg.mes, pl.commands.filter(c=>!hud?.bound.includes(c.seq)), guardContext(before, content, catalog));
+    if (ctx.fight && guarded.dropped.some(x=>x.command.type==='secure')) {
+        // Do not play half of a disputed turn or silently substitute a hold.
+        plan.dropped=guarded.dropped.map(x=>({type:x.command.type,rule:x.rule,quote:x.command.quote}));
+        return actionRefused(inputHash,'No turn spent. State your action directly, or select it in combat.',{plan,interp});
+    }
     if(hud)guarded.kept=[...guarded.kept,...pl.commands.filter(c=>hud.bound.includes(c.seq))].sort((a,b)=>a.seq-b.seq);
     const partySteps = guarded.kept.filter(c=>c.type==='party');
     const pc = !actionInput && !guarded.dropped.length && partySteps.length===1 && partySteps[0];

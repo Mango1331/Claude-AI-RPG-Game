@@ -618,6 +618,13 @@ function onDefeat(ctx, target, record) {
                 members:Object.keys(enc.participation).filter(id => enc.participation[id].to == null &&
                     !enc.combatants[id].current.escaped && !enc.combatants[id].current.defeated),
             };
+            // I3: only the XP of this helper-only defeat is withheld.
+            // Neither consume the shared pool nor fabricate a personal kill.
+            // Personal credit also covers a hit before a helper joined.
+            if(helperNow(enc,record.actor) && !target.current.partyHelped && !(enc.career?.personal?.[target.id]>0)) {
+                (enc.helperOnly ||= []).push(target.id);
+                return;
+            }
             enc.pending_xp += target.fixed.defeat_xp;
             // Prototype C (4.3.0-c.6.6.6): an area attack may defeat several at once; the record shows all they add
             record.pending_xp_added = (ctx.c ? record.pending_xp_added || 0 : 0) + target.fixed.defeat_xp;
@@ -2377,11 +2384,12 @@ export function endEncounterEvents(state, content, enc) {
     const summary = {
         defeated: enc.defeated.filter(id => id !== 'pc' && !enc.participation?.[id]),
         escaped: enc.escaped.slice(), xp_awarded: shares.pc || 0,
+        ...(enc.helperOnly?.length?{helperOnly:enc.helperOnly.slice()}:{}),
         ...(enc.participation ? {xp_pool:pool, xp_shares:shares} : {}),
         ...(enc.negotiatedEnd ? {reason:'negotiated',agreements:enc.agreements} : sharedFight(enc) ? {reason:pc.current.defeated?'pc_dead':pc.current.escaped?'withdrawal':'resolved',agreements:enc.agreements || []}:{}),
         pc_dead: pc.current.defeated, pc_escaped: !!pc.current.escaped,
     };
-    const earned = enc.defeated.filter(id => !enc.participation?.[id] && (!enc.combatants[id].current.surrendered || enc.combatants[id].current.xp_counted));
+    const earned = enc.defeated.filter(id => !enc.helperOnly?.includes(id) && !enc.participation?.[id] && (!enc.combatants[id].current.surrendered || enc.combatants[id].current.xp_counted));
     const reason = `Combat XP (${earned.map(id => `${enc.combatants[id].name} ${enc.combatants[id].fixed.defeat_xp}`).join(', ')})`;
     for (const [who, amount] of Object.entries(shares)) if (amount)
         events.push(...awardXp(state.entities[who].sheet, amount, content, reason, who));

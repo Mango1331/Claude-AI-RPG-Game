@@ -526,7 +526,8 @@ function endLines(state, content, name, e, levelups = [], loot = null, rewardLin
     const lp = (e.lp || []).map((l) => sys(`LEARNING +${l.lp} LP ${l.goal} → ${l.total}/${l.need}${l.total >= l.need ? ' (complete)' : ''}`));
     // GV-08 (.317): a technique he used without PP, and why (XP and PP have different gates)
     const missed = (e.pp_missed || []).map((m) => sys(`NO PP — ${m.name}: ${m.why}`));
-    return [sys(`COMBAT END${fates.length ? ` — ${fates.join(', ')}` : ''}${xp}`), ...got, ...rewardLines.map(sys), ...pp, ...missed, ...lp, ...levelups.map((lv) => sys(`LEVEL UP → ${lv} (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2`))];
+    const assisted=(e.helperOnly || []).map(id=>sys('NO XP — '+name(id)+' fell to a helper alone. A hit or effective protection by your party would count.'));
+    return [sys(`COMBAT END${fates.length ? ` — ${fates.join(', ')}` : ''}${xp}`), ...assisted, ...got, ...rewardLines.map(sys), ...pp, ...missed, ...lp, ...levelups.map((lv) => sys(`LEVEL UP → ${lv} (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2`))];
 }
 
 /** Patch 9B-1: one Skill's Proficiency Progress: "+18 PP Razor Cut → P1 18/75", a promotion named. */

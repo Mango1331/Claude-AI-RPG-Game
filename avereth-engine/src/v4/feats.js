@@ -10,6 +10,13 @@ export const careerOf = (s) => s.career || { seen: {}, stats: {}, feats: {}, sty
 /** Every actual HP loss is tracked before the encounter log is shortened. */
 export function noteContribution(ctx, attacker, target, lost, skill, impacts=[], strikeIndex=0) {
     recordDirectionImpact(ctx,attacker,target,lost,skill,impacts,strikeIndex);
+    // K4 I3. This narrow gate applies only to a kill by a voluntary
+    // outsider. Credit risk answered with an effective action even against
+    // a weak foe. A class threshold would turn this into a level gate.
+    const active=id=>ctx.enc.participation ? ctx.enc.participation[id] && ctx.enc.participation[id].to==null : id==='pc';
+    if(attacker.side==='hostile' && impacts.some(p=>active(p.provider) && p.kind!=='armor' &&
+        p.effectId && p.reason!=='unattributed' && (p.hpSaved>0 || p.statSaved>0)))
+        attacker.current.partyHelped=true;
     if (target.id==='pc' && target.fixed.armor_class && lost>0 && attacker.side==='hostile') {
         const book=(ctx.enc.career ||= { damage:{}, personal:{} });
         (book.practice ||= {})['armor.'+target.fixed.armor_class]=1;
@@ -21,6 +28,7 @@ export function noteContribution(ctx, attacker, target, lost, skill, impacts=[],
     const recovered=Math.min(target.current.uncreditedHeal || 0,lost);
     if (recovered) target.current.uncreditedHeal-=recovered;
     const credit=lost-recovered;
+    if(credit>0 && attacker.id!=='pc' && active(attacker.id))target.current.partyHelped=true;
     book.damage[target.id] = (book.damage[target.id] || 0) + credit;
     if (attacker.id !== 'pc') return;
     book.personal[target.id] = (book.personal[target.id] || 0) + credit;

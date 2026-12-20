@@ -232,3 +232,72 @@ test('K4.4 · actual recipient, wrong place, revocation and an existing conflict
     assert.ok(joined.state.encounter.helpers[person]);
     assert.ok(!joined.state.encounter.participation[person]);
 });
+
+import {humanSheet} from '../../src/npcgen.js';
+import {npcTemplate} from '../../src/content.js';
+import {attackAction,skillAction,joinHelper,endEncounterEvents} from '../../src/combat.js';
+
+// Regression I1 → I3. On 74f60fdaf three fresh rats gave the PC 3 × 60 XP
+// even though every battle ended before the selected escape reached his slot.
+test('I3 · repeatable helper-only defeats buy neither XP nor personal career credit',async()=>{
+    const s=setup(c,{id:'k4i',pc:{level:1,class:'warrior',skills:['warrior.heavy_slash','warrior.guard']},
+        band:'ENGAGED',opponent:{anchor:'rat',level:1}},41).state;
+    const who='npc.ise',rat=structuredClone(s.entities.foe0);
+    delete s.entities.foe0;
+    const sheet=humanSheet(npcTemplate(c,2,'guard'),{class:'warrior',level:12},c);
+    book(s,[{t:'entity.created',d:{entity:{id:who,status:'alive',kind:'npc',name:'Ise',at:s.scene.at,location:s.scene.location,sheet}}},
+        {t:'scene.entered',d:{id:who,band:'ENGAGED'}},{t:'scene.awareness',d:{id:who,level:'aware'}}]);
+    for(let i=1;i<=3;i++){
+        const id='mon.rat_'+i;
+        book(s,[{t:'entity.created',d:{entity:{...rat,id}}},{t:'scene.entered',d:{id,band:'ENGAGED'}},{t:'scene.awareness',d:{id,level:'aware'}}]);
+        const help=await partyControl(s,c,{act:'help',ref:who,source:'Ise, please help.',revision:'r'+i},msgs=>{
+            const {request}=JSON.parse(msgs[1].content);
+            return {content:JSON.stringify({request,who,decision:'accept'})};
+        });
+        book(s,help.events);
+        book(s,fight(s,{kind:'engage',targets:[id]}).events);
+        const turn=fight(reload(s),{kind:'flee'});
+        const {ended,records}=turn.outcome;
+        assert.deepEqual(records.map(r=>r.actor),[who]);
+        assert.deepEqual(ended.helperOnly,[id]);
+        assert.equal(ended.xp_awarded,0);
+        assert.equal(ended.xp_pool,0);
+        book(s,[...turn.events,combatClock(turn.outcome)]);
+        assert.equal(s.entities[id].status,'dead');
+        assert.equal(s.entities[id].party_resolution.actor,who);
+        assert.equal(s.career.stats.foes_defeated,0);
+        assert.equal(s.entities.pc.sheet.xp,0);
+        assert.equal(s.helpers[who],undefined);
+        const repeat=fight(reload(s),{...hit,target:id});
+        assert.ok(!repeat.events.some(e=>e.t==='xp.changed'));
+    }
+});
+
+test('I3 · a tested Ward earns the full shared XP of its attacker, never that of the other helper-only kill',()=>{
+    for(const tested of [true,false]){
+        const x=setup(c,{id:'k4-share',band:'ENGAGED',opponent:{anchor:'boar',type:'normal',level:14,count:2},
+            pc:{level:14,class:'mage',skills:['mage.arcane_bolt','mage.arcane_ward']}},31);
+        const {state:s,enc:e}=x;
+        s.entities[person]={id:person,kind:'npc',name:'Ise',status:'alive',sheet:structuredClone(s.entities.pc.sheet),at:s.scene.at};
+        s.scene.present.push(person,'foe0','foe1');
+        s.scene.positions[person]={band:'ENGAGED',cover:'none'};
+        joinHelper(e,s,c,{id:person,via:'agreement'},{c:true});
+        e.round=1;
+        const cast=skillAction(x,'pc','mage.arcane_ward',{target:person});
+        assert.ok(cast.protection);
+        e.log.push(cast);
+        if(tested) {
+            const blow=attackAction(x,'foe0',person);
+            assert.ok(blow.strikes[0].absorbed>0);
+            e.log.push(blow);
+        }
+        for(const target of ['foe0','foe1']){
+            e.combatants[target].current.hp=5;
+            e.log.push(attackAction(x,person,target,'mage.arcane_bolt'));
+        }
+        const {summary}=endEncounterEvents(s,c,e);
+        assert.deepEqual(summary.helperOnly,tested?['foe1']:['foe0','foe1']);
+        assert.equal(summary.xp_awarded,tested?e.combatants.foe0.fixed.defeat_xp:0);
+        assert.equal(summary.xp_shares[person],undefined);
+    }
+});

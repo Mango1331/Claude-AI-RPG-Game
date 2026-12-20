@@ -1,0 +1,110 @@
+[
+ {
+  "build": "Rogue L6 Blindside",
+  "variante": "A heute: freie Rast, PER 5",
+  "tod": "0%",
+  "rastenProLauf": "0.30",
+  "hinterhalteProLauf": "2.65",
+  "bossAlarmiert": "0%",
+  "hpAmEnde": "97%"
+ },
+ {
+  "build": "Rogue L6 Blindside",
+  "variante": "B keine Rast im Dungeon",
+  "tod": "6%",
+  "rastenProLauf": "0.00",
+  "hinterhalteProLauf": "2.61",
+  "bossAlarmiert": "0%",
+  "hpAmEnde": "87%"
+ },
+ {
+  "build": "Rogue L6 Blindside",
+  "variante": "C Unruhe-Uhr (Rast +2, Fehlschlag +1, ab 3 wach + Verstaerkung)",
+  "tod": "19%",
+  "rastenProLauf": "0.31",
+  "hinterhalteProLauf": "2.38",
+  "bossAlarmiert": "20%",
+  "hpAmEnde": "94%"
+ },
+ {
+  "build": "Rogue L6 Blindside",
+  "variante": "D Uhr + Wahrnehmung skaliert mit Gegnerstufe",
+  "tod": "36%",
+  "rastenProLauf": "0.53",
+  "hinterhalteProLauf": "1.77",
+  "bossAlarmiert": "36%",
+  "hpAmEnde": "78%"
+ },
+ {
+  "build": "Warrior L6 LongMeasure",
+  "variante": "A heute: freie Rast, PER 5",
+  "tod": "0%",
+  "rastenProLauf": "1.00",
+  "hinterhalteProLauf": "1.46",
+  "bossAlarmiert": "0%",
+  "hpAmEnde": "59%"
+ },
+ {
+  "build": "Warrior L6 LongMeasure",
+  "variante": "B keine Rast im Dungeon",
+  "tod": "40%",
+  "rastenProLauf": "0.00",
+  "hinterhalteProLauf": "1.46",
+  "bossAlarmiert": "0%",
+  "hpAmEnde": "54%"
+ },
+ {
+  "build": "Warrior L6 LongMeasure",
+  "variante": "C Unruhe-Uhr (Rast +2, Fehlschlag +1, ab 3 wach + Verstaerkung)",
+  "tod": "28%",
+  "rastenProLauf": "0.26",
+  "hinterhalteProLauf": "1.36",
+  "bossAlarmiert": "26%",
+  "hpAmEnde": "44%"
+ },
+ {
+  "build": "Warrior L6 LongMeasure",
+  "variante": "D Uhr + Wahrnehmung skaliert mit Gegnerstufe",
+  "tod": "44%",
+  "rastenProLauf": "0.39",
+  "hinterhalteProLauf": "0.89",
+  "bossAlarmiert": "39%",
+  "hpAmEnde": "26%"
+ },
+ {
+  "build": "Mage L6",
+  "variante": "A heute: freie Rast, PER 5",
+  "tod": "54%",
+  "rastenProLauf": "1.00",
+  "hinterhalteProLauf": "1.46",
+  "bossAlarmiert": "0%",
+  "hpAmEnde": "100%"
+ },
+ {
+  "build": "Mage L6",
+  "variante": "B keine Rast im Dungeon",
+  "tod": "64%",
+  "rastenProLauf": "0.00",
+  "hinterhalteProLauf": "1.36",
+  "bossAlarmiert": "0%",
+  "hpAmEnde": "60%"
+ },
+ {
+  "build": "Mage L6",
+  "variante": "C Unruhe-Uhr (Rast +2, Fehlschlag +1, ab 3 wach + Verstaerkung)",
+  "tod": "88%",
+  "rastenProLauf": "1.23",
+  "hinterhalteProLauf": "0.90",
+  "bossAlarmiert": "74%",
+  "hpAmEnde": "100%"
+ },
+ {
+  "build": "Mage L6",
+  "variante": "D Uhr + Wahrnehmung skaliert mit Gegnerstufe",
+  "tod": "98%",
+  "rastenProLauf": "1.50",
+  "hinterhalteProLauf": "0.53",
+  "bossAlarmiert": "88%",
+  "hpAmEnde": "100%"
+ }
+]

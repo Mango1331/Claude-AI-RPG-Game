@@ -1,0 +1,375 @@
+== WELT-04 | nicht umgesetzt | zurückgestellt | Nutzer (Forschung B, 30.11.2026)
+  T: Begrenzte NPC- und Fraktionsuhren
+  R: wenige Uhren je Region mit kleinen engine-eigenen Folgen
+== WELT-05 | teilweise | beschlossen | Nutzer (Forschung B, 30.11.2026)
+  T: Gerüchte und Wissensweitergabe außerhalb der Szene
+  R: Kontaktgebundene optionale Gerüchte aus belegten öffentlichen lokalen Vorgängen mit plausibler Quelle und Zeit; echte Weitergabe erst bei erzähltem Vorgang buchen.
+== WELT-07 | teilweise | beschlossen | Nutzer (Forschung G, 30.11.2026)
+  T: Erkundungs- und Fundvielfalt außerhalb von Kämpfen
+  R: L2 Fundvariation, seltene ortsgebundene Funde, Elite-/Minibossmaterial; Weltanker v1 und sichtbare Funde ohne unnötigen Suchwurf.
+  W: User01/02/04/07 (Höhlen, Banditenlager, Campplündern)
+== WELT-08 | teilweise | vorgeschlagen | Reviewer (Monsteranalyse 28.10.)
+  T: Monster-Sapienz, Lageanlässe, Populationen, sapiente Anführer, Monsterkulturen
+  R: Kreaturen im Kampf stets sapient:false; Paket C (C1–C4); Sapienz mit Beleg, Lageanlässe, sapiente Anführer, Artkarte M-E
+== WELT-10 | nicht umgesetzt | gewünscht | Nutzer (Spielerfeedback)
+  T: Fail-forward bei Hindernissen; faire, vorher erkennbare Natur- und Sturzgefahren
+  W: User09
+== WELT-12 | teilweise | beschlossen | Nutzer (Forschung B, 30.11.2026)
+  T: PULSE: bekannte Personen bevorzugen; Gespräche vor neuen Anlässen schützen
+  R: Wiederbegegnung reisender Rollen (Fuhrmann, Händler) unterwegs nur über eine typisierte Quelle möglich (Entscheidungsbedarf Etappe 10; keine Wortliste über occupation, ENT-309); schwere Verletzung außerhalb des Kampfes als Zustandshinweis nicht typisiert.
+== WELT-13 | teilweise | gewünscht | Nutzer
+  T: Städte-Grundgerüst / Stadtgenerator; Offline-Prüfung des Ortsgraphen
+  R: Generator für Mauer/Distrikte, Ortsgraph-Prüfung; größenabhängige Viertel als späteres Paket
+== WELT-14 | nicht umgesetzt | vorgeschlagen | Reviewer (Gegenreview .275 §9)
+  T: Obhut von Bodenobjekten als Zustand (Diebstahl, Fundsachen, Lager)
+== WELT-15 | teilweise | zurückgestellt | Nutzer (Forschung B, 30.11.2026)
+  T: PULSE Paket D: Auswertung und Feinjustierung
+  R: Weitere natürliche Auswertung; Abklingzeit/Häufung, Stadt-danger nachts, Reset nach Kampf, Lernen als geeigneter Zug, „Rast, dann Reise“ weiterhin nicht beschlossen. U2 ersetzt F1-a als künftige Zielregel, siehe WELT-02. Diagnose zu Arten, Weltbelegen, Anknüpfung und tatsächlichen Folgen als Auswert
+== WELT-16 | teilweise | vorgeschlagen | Katalog (141er)
+  T: Fremde Abenteurergruppen und wiederkehrende Abenteurer
+  R: wiederkehrende Abenteurer außerhalb von Dungeons
+== WELT-17 | nicht umgesetzt | vorgeschlagen | Nutzer (PULSE-Designidee User19)
+  T: Routenbewertung / Gefahrenkarte (sicherer, normaler, gefährlicher Weg)
+  R: braucht kanonische Geografie, Verkehr und Wachen
+== WELT-18 | nicht umgesetzt | zurückgestellt | Reviewer (Claude 15.11.)
+  T: Wetter und Ressourcen als PULSE-Modifikatoren
+== WELT-21 | nicht umgesetzt | beschlossen | Nutzer (Forschung B, 30.11.2026)
+  T: Markttage, Feste und Händlerzüge als begrenzter Siedlungskalender
+  R: Wenige konsistent abgeleitete besondere lokale Tage aus Seed, Siedlung und Spieltag.
+== WELT-22 | nicht umgesetzt | beschlossen | Nutzer (Forschung B, 30.11.2026)
+  T: Abgeleitete Entwicklungsstände offener Angelegenheiten
+  R: Nach Gerüchten schrittweise situationsgebundene Entwicklungsanlässe aus vorhandenem Thread und verstrichener Spielzeit ableiten.
+== WELT-24 | teilweise | beschlossen | Nutzer (Forschung G, 30.11.2026)
+  T: Weltanker: verborgene Fundstätten, Besonderheiten und Legenden als Weltbestand
+  R: Weltanker unabhängig von Gildenaufträgen (G-M1 Fundstätten, außergewöhnliche Individuen, Meister, Händler, Legenden): stabile, nicht beliebig neu erzeugbare Weltidentitäten mit Inhalt aus geschlossenem Gebietsrang-Katalog (Ausrüstung, Material, Trank, Wissen, Lehrquelle, später echter Dungeon); Hinw
+  W: User01, User02, User04, User07 (Loot außerhalb von Kämpfen, Banditenverstecke, Wunder in der Welt)
+== WELT-25 | teilweise | beschlossen | Nutzer (Forschung G, 30.11.2026)
+  T: Siedlungseigenart: feste lokale Identität jeder Siedlung
+  R: Crownheart (Wochentage, I-P1), Cinder Throne und Thornheart (Monstersitz, Gewerbe, M-S offen); Katalog organisch entstandener Siedlungen (O-G12-A); Lesen von institutions, site und trades; Zeilenlänge beobachten.
+  W: User21 (Glassmere als Großstadt erkennbar)
+== WELT-26 | nicht umgesetzt | zurückgestellt | Reviewer (GPT, Forschung G, 30.11.2026)
+  T: Freiwillige Zwischenzeit auf ausdrücklichen Spielerwunsch
+  R: G-42: längere Zwischenzeit für Lernen, Erholung oder Aufenthalt; keine erzwungenen Zeitsprünge oder automatische Hintergrundsimulation.
+== WELT-27 | nicht umgesetzt | zurückgestellt | Reviewer (GPT, Forschung G, 30.11.2026)
+  T: Regionale Folgen besonderer Bossereignisse
+  R: G-43: lokale erzählerische Folgen gebuchter Bossereignisse, später ggf. mechanisch bei gesondertem Nachweis. Keine automatische Weltänderung durch bloßen Zeitablauf.
+== NPC-04 | teilweise | beschlossen | Nutzer (Forschung C, 30.11.2026)
+  T: Salienz und Beziehungsentwicklung wichtiger NPCs (zweistufiges Gedächtnis, E4)
+  R: Salienzstufe nach mehreren sozialen Spannen („≥ 2 Spannen“) nicht gebaut; Pin bleibt zurückgestellt (NPC-05).
+== NPC-05 | nicht umgesetzt | zurückgestellt | Nutzer (Forschung C, 30.11.2026)
+  T: Spieler markiert wichtige NPCs (`#npc pin`)
+  R: Später optionaler #npc pin ausschließlich für Kontextpriorität, sichtbar/aufhebbar; keine zusätzlichen Erinnerungen, Beziehung oder Begegnungsquote.
+  W: User01 (Befehl zum Merken wichtiger NPCs)
+== NPC-06 | nicht umgesetzt | beschlossen | Nutzer (Forschung C, 30.11.2026)
+  T: NPC-Eigeninitiative mit kleinen gebuchten Folgen (E5)
+  R: Über NPC-16 umsetzen: ausgesprochene Absichten, Treffpunkte und ein optionaler geteilter Hinweisplatz; glaubwürdige Entwicklungen bei Wiederkehr nach WELT-22, nur tatsächliche neue Weltvorgänge buchen.
+== NPC-07 | nicht umgesetzt | zurückgestellt | Nutzer (Forschung C, 30.11.2026)
+  T: Plausible kleine Tagesroutinen
+  R: wenige typische Orte/Zeiten für Stammpersonal
+== NPC-08 | teilweise | beschlossen | Nutzer (Forschung C, 30.11.2026)
+  T: NPC-Gedächtnis einsehbar und gezielt korrigierbar
+  R: Protokollierte Korrektur nachweislich falscher, dem Spieler sichtbarer gemeinsamer Erinnerung oder Absprache, Herkunft/Revision/Historie erhalten. Vor Umsetzung zwischen falscher Buchung, strittiger Deutung und tatsächlicher Verpflichtung unterscheiden. Kein Löschen echter Schuld, Zusage oder negati
+== NPC-10 | nicht umgesetzt | zurückgestellt | Nutzer (Forschung C, 30.11.2026)
+  T: Bogen-Gedächtnis: verdichtete Beziehungsgeschichte an Szenenbrüchen
+  R: Event mit Quell-IDs, verfällt mit Quelle
+== NPC-11 | teilweise | zurückgestellt | Reviewer (GPT/Claude)
+  T: Kontinuitäts-Restbefunde (P3, nur bei natürlichem Befund)
+  R: belegfreier enter-Pfad (D12), Teillieferung relevant (V-2), Schalterbuchung ohne Verb (V-3), „last meaningful“ (K3), parteilose Absprachen (K5), unbenannte NPCs (K6), U19-P1–P3, getrennter Verbündeter nach Sichtverlust; NPC-Ressourcen im Gespräch, Identitätsbeschreibung, Awareness, met_evidence
+== NPC-12 | nicht umgesetzt | beschlossen | Nutzer (Forschung C, 30.11.2026)
+  T: Reichweite von Flirt und Romantik; bewusstes Verblassen unwichtiger Momente
+  R: Qualitative Facetten nach NPC-15; Routinen deterministisch verdichten, persönliche und außergewöhnliche Momente einzeln erhalten (NPC-13/14).
+== NPC-16 | teilweise | beschlossen | Nutzer (Forschung C, 30.11.2026)
+  T: Ausgesprochene Absichten, Treffpunkte und ein optionaler Initiative-Hinweis
+  R: Anlass warned (Warnung) nicht gebaut; „außer Hörweite“ ohne typisierte Quelle (Gegenreview 2 Nr. 16, Entscheidungsbedarf); Planfenster nach Ankunfts- statt Aufbruchszeit (Gegenreview 2 Nr. 17, als Grenze dokumentiert); abgeleitete Weiterentwicklung mit WELT-22.
+  W: User02, User16, User18 (NPC greift Angelegenheit selbst auf)
+== PARTY-02 | nicht umgesetzt | gewünscht | Nutzer (Spielerfeedback)
+  T: Party-Onboarding: wann und wie einladen
+  W: User18
+== PARTY-04 | nicht umgesetzt | zurückgestellt | Nutzer
+  T: P7: Party-Rückübersetzung im X-Vertrag vereinfachen
+== PARTY-05 | teilweise | vorgeschlagen | Fachplan/Reviewer
+  T: Begleiter: Abfangen, Warten, Obergrenze, eigenes Wachstum, Nachlass, E-Söldner
+  R: Party-Obergrenze, Wachstum der Begleiter, E-Söldner, Mehrfacheinladung in einem Zug
+== PARTY-06 | teilweise | beschlossen | Nutzer (Forschung C, 30.11.2026)
+  T: Soziale Begleiterschicht: eigene Anliegen, Beziehungskontext bei Einladung, Wiedersehen
+  R: C-3 Schritt 3.4 (Notizen zwischen Begleitern, erzählte Vorwarnung vor einem Bruch; eigene Entscheidung); Spieleransicht des ausgesprochenen Anliegens (ENT-147 erlaubt sie) nicht gebaut; quantitative Entwicklung mit E.
+  W: User21 („wenn es um Schüler oder Gefährten geht“)
+== PARTY-07 | teilweise | beschlossen | Nutzer (Forschung E, 30.11.2026)
+  T: Rangpassende Ausrüstung neu materialisierter E-NPCs
+  R: F-Kits ohne Profil-Schnappschuss bleiben technischer Rest; Stärke neuer E-Abenteurer und F-Gegner mit Qualitätswaffen beobachten.
+== PARTY-08 | nicht umgesetzt | zurückgestellt | Reviewer (GPT, Forschung G, 30.11.2026)
+  T: Reit- und Begleittiere als freiwillige spätere Möglichkeit
+  R: G-40: domestizierte Tiere/Monster oder Reittier; eigener Party-/Reisefachplan nötig, keine Mechanik freigegeben.
+== KAMPF-02 | teilweise | beschlossen | Nutzer
+  T: Flucht und Verfolgung (Chase)
+  R: natürliche End-to-End-Abnahme (C0), Optionen C1–C3; natürliche End-to-End-Abnahme; Fluchtwerte/Gruppenmalus
+== KAMPF-04 | nicht umgesetzt | vorgeschlagen | Reviewer (Monsteranalyse 28.10.)
+  T: Signaturbaukasten: Status, Resistenz/Schwäche, angekündigte Angriffe, Flug, Rudeltaktik, Bossphasen
+  R: zuerst ein konterbarer Signaturtyp; zuerst ein Signaturtyp mit Gegenmöglichkeit
+== KAMPF-05 | nicht umgesetzt | vorgeschlagen | Reviewer (Recherche 28.10.)
+  T: Summons
+  R: Hypothese: ein Wesen, Befehl kostet Minor
+== KAMPF-06 | teilweise | zurückgestellt | Kanon
+  T: Erweiterte AoE (Mehrband, Sektor, Geometrie)
+  R: einzelne Mehrband-Skills
+== KAMPF-07 | teilweise | zurückgestellt | Nutzer
+  T: Kapitulation, Verhandlung und Zusatzwurf
+  R: Zusatz-/Verhandlungswurf, Verhandlung mit Monstern (an WELT-08), mehrstufige Abreden
+  W: User13
+== KAMPF-08 | teilweise | zurückgestellt | Nutzer
+  T: Stealth außerhalb des Kampfes: S2 heimliche Suche/TAKE und weitere leise Handlungen
+  R: S2 heimliche Suche/TAKE, leises Überwinden von Hindernissen (attempt mit Detection), heimliches drop/give/use
+  W: User07
+== KAMPF-10 | teilweise | gewünscht | Nutzer (Spielerfeedback)
+  T: Bewegliche, verwundbare Gegner (z. B. Magier) gegen Fernkampf-Dominanz
+  R: einzelne schwache Arten mit eigener Mobilitätsfähigkeit; Kampfdauer nach S1/S2 in der natürlichen Abnahme beobachten
+  W: User05
+== KAMPF-11 | nicht umgesetzt | vorgeschlagen | Reviewer (Codex/Claude .208)
+  T: Kampfbalance-Prüfpunkte: Sidestep-Dominanz, Blink-Zweck, Solo-Aktionsverhältnis, Cleave+Guard
+  R: Prüfplan ohne Zahländerung
+== KAMPF-12 | teilweise | vorgeschlagen | Fachplan .192
+  T: Kampfbewegung: Angriff mit Annäherung, Teilbewegung außerhalb des Kampfes, Konter/Lauer, volle Ambush-Phase
+  R: Entscheidungskarte „reicht nicht“ (A), Teilbewegung (B), Konter/Lauer (C), Ambush-Kombination; Varianten A/B ohne Umsetzungsnachweis; Konter/Lauer in keinem Build
+== KAMPF-13 | nicht umgesetzt | vorgeschlagen | Fachplan (Kampfwerte .71/.72)
+  T: Fluchtmalus −10 → −5 je weiterem Verfolger; Gruppen-Burst
+== KAMPF-14 | nicht umgesetzt | vorgeschlagen | Fachplan .208
+  T: Echte ortsgebundene Deckung als PC-Nebenaktion
+== KAMPF-15 | nicht umgesetzt | zurückgestellt | Fachplan (Main/Minor)
+  T: Aktionsökonomie-Erweiterungen: Flucht plus defensive Nebenaktion, spätere Minor-Skills, schnellerer Nahkampf
+== MON-01 | teilweise | beschlossen | Nutzer
+  T: Monsterkörper, Bewaffnungsquelle und anatomische Beute
+  R: A1-β (Körperteilvokabular), A2-4 (Ausrüstung in DUNGEON AHEAD), Kreatur-Fernkampf D2, Standard-Loadouts, Entwaffnen; A2-4 (zurückgestellt), Fernkampfreichweite bewaffneter Kreaturen, Standard-Loadouts als Option
+== MON-04 | nicht umgesetzt | gewünscht | Nutzer (Spielerfeedback)
+  T: Stärkere Floor- und Endbosse
+  W: User04, User06
+== MON-05 | nicht umgesetzt | zur Entscheidung | Nutzer
+  T: Artkonsistenz, Artkarte, Content-Ehrlichkeit; Nutzerentscheidungen der Monsteranalyse
+  R: A3 Artkonsistenz, A4 Elite-Text ohne Mechanik, M-E Artkarte; acht Entscheidungen plus zehn Fragen unbeantwortet
+== MON-06 | nicht umgesetzt | zurückgestellt | Nutzer (Bossloot U1–U11)
+  T: Bossloot-Erweiterungen: Schatzkammer/Hort, benannte Unikate, Passive Stone ab E, höherer Rang, menschliche Elite
+== MON-07 | nicht umgesetzt | beschlossen | Nutzer (Forschung G, 30.11.2026)
+  T: Außergewöhnliche Individuen in Populationen (Populationsbesonderheit, Rang-Irrläufer)
+  R: Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Mögliche
+  W: User04 („einzelne high Level f Gegner“, „es ist zu einfach“)
+== PROG-01 | teilweise | beschlossen | Nutzer
+  T: F→E-Balance, XP und Startwerte
+  R: natürliche Beobachtung in User21; Kaufkraft beobachten, Materialwert-Drift vor D, F-fine-Schild E-Beobachtung in längerer natürlicher Kampagne: Klassen, PP/Evolution, XP-Teilung, Eröffnung/Hinterhalt, Solo/Party, Rast/Verbrauchsmittel und tatsächliche Kaufkraft. F-fine-Schild ist bereits belegter Be
+== PROG-02 | nicht umgesetzt | zurückgestellt | Nutzer
+  T: Ränge D–S, B+-Passivkapazität, Wirtschaft vor D
+  R: Qualitative Rangrichtung und D-Waffen-/Preistabelle beschlossen, konkrete D–S-Mechanik nicht freigegeben (PROG-13/14). Wirtschaftsrahmen HANDEL-09; offene Materialkalibrierung, Skill-Ranggrenzen D–S, B+-Passivkapazität, Rare Defense und E-Einstiege je Startstadt gesondert prüfen.
+== PROG-05 | teilweise | vorgeschlagen | Reviewer (Recherche 28.10.)
+  T: Eigene Welteffektarten für Skills (über ability_world hinaus)
+  R: typisierte kreative Welteffektarten (Licht, Barriere, Objekte bewegen, Wege öffnen); Aspekte ohne Enginewirkung; Effekt-Tags (Licht, Barriere, Aufdecken) auf vorhandene Delta-Typen über Hindernisse hinaus
+== PROG-07 | teilweise | vorgeschlagen | Katalog (141er)
+  T: Skill-Synergien und Elitefähigkeiten
+  R: Allgemeine Skill-Synergien/Elitefähigkeiten über diesen Durchbruch hinaus nicht spezifiziert oder beschlossen. Kein separates Synergiesystem beauftragt.
+== PROG-08 | teilweise | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Tatenbuch: bedeutsame Taten als Entwicklungsbeleg
+  R: bedeutsame Taten als Entwicklungsbeleg (solo, Erstbezwingung, Stufenabstand); Tatenbuchstufen für Siege über Höherstufige Phase 2: echte bedeutsame Abenteuerleistungen mit stabilen Tatschlüsseln einmal aufzeichnen; nicht jeden Botengang als außergewöhnliche Tat. Keine automatische neue Wirkung auf c
+  W: User04
+== PROG-09 | nicht umgesetzt | zur Entscheidung | Nutzer
+  T: E-Einstiege je Startstadt (Glassmere, Alderwatch, Ashbridge)
+== PROG-10 | teilweise | vorgeschlagen | Roadmap 21.11.
+  T: NPC-Wachstum: Statangleichung und Rare+
+  R: Rare+-Wachstum, NPC-Lernvorhaben, Annahme von Klassen-/Passive-Angeboten; Rare+-Statwachstum: .195 „keine neue Regel“, späterer Wunsch ungeklärt NPC-Signatur-Evolutionen, weitere Lern-/Kauf- und Rare+-Entwicklung gesondert nach C-/E-Daten; keine Stat-/Levelangleichung am PC.
+== PROG-11 | nicht umgesetzt | beschlossen | Nutzer (Forschung E, 30.11.2026)
+  T: Dungeonetagen für die obere Bandhälfte (F L10–14, E L25–29)
+  R: Zusätzliche statisch etablierte anspruchsvollere F-/E-Etagen oder Dungeons; M1 als Grundrichtung, optional artgerechtes einzelnes Bossgefolge, kein starres Fünf-Kämpfe-Profil. Bestehende Etagen behalten ihre Profile.
+== PROG-12 | nicht umgesetzt | zurückgestellt | Nutzer (Forschung E, 30.11.2026)
+  T: Einkommensdelle am F→E-Übergang (Proven L15–17 unter Novice L12–14)
+  R: Richtwertdifferenz beobachten; weder Proven-Lohn jetzt anheben noch Delle endgültig festschreiben. Alternative 300–450 cp bleibt Vorschlag.
+== PROG-13 | nicht umgesetzt | beschlossen | Nutzer (Forschung E, 30.11.2026)
+  T: D-Waffen- und Preistabelle vor jeder D-Freigabe
+  R: Explizite vollständige D-Waffentabelle je Qualität und Familie, D-Preistabelle, Prüfung von Rüstung, Schild, Beuteprofilen, Profilauflösung und Handel. Waffen etwa ×1,4, Wirtschaft etwa ×2,5 als Orientierung.
+== PROG-14 | nicht umgesetzt | beschlossen | Nutzer (Forschung E, 30.11.2026)
+  T: Qualitative Rangschwellen D–S statt linearer Fortschreibung (Modell R2)
+  R: Moderate Zahlen mit qualitativen Unterschieden; D mögliche Vertiefung, C außergewöhnliche Technik/regionale Bedeutung, B Half-Divine und mögliche neue Mechanik, A/S Seltenheit/Weltwirkung als Leitbilder.
+== PROG-16 | nicht umgesetzt | beschlossen | Nutzer (Forschung G, 30.11.2026)
+  T: Meister und besondere Lehrquellen als Weltanker
+  R: Wenige feste Lehrpersonen mit besonderer Technik (E-Rang oder seltene Disziplin) an festen Orten, mit eigener im Spiel ausgesprochener Bedingung; die Engine prüft nur Belegbares (Tat, P-Stufe, bezeugte Handlung, Lehrzusage) über bestehende Lehrerprüfung. Dazu Lehrstätten (Akademie, Tempel) und Lehrq
+== QUEST-01 | teilweise | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Neue Abenteuer- und Questfamilien (Aufklärung, Schutz, Rettung, Beschaffung/Bergung, organische Abenteuer)
+  R: Natürliche Bewährung, generische Frachtübergabe, Folgeaufträge, Tatenbuch und weitergehende Belohnungen bleiben gesonderte Themen.
+  W: U37 · Kurze Routinejagd und klare Fortschritte bei erhaltener rangübergreifender Wahl.
+== QUEST-02 | teilweise | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Delivery/Escort-Angebote gezielt reaktivieren
+  R: Generische Lieferung mit Empfänger-ID, Gildenfracht mit Provenienz und autorisierter Übergabe als Quittung.
+== QUEST-03 | nicht umgesetzt | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Überlappende Jagden und Spezialziele ohne Doppelcredit
+  R: Einzelziel und Populationsjagd parallel, jeder Kill nur einmal. Nur zuvor tatsächlich anrechenbare Einzelziele aus der allgemeinen Zählmenge entfernen (Alter/Level/Population/Zeit/Mitwirkung); Annahme, Tod und Ende in Ereignisreihenfolge, kein Neuverteilen nach Abbruch. Nichtexklusive unabhängige Au
+== QUEST-04 | teilweise | vorgeschlagen | Roadmap
+  T: Dungeonvielfalt (Varianten, seltene Ereignisse, Resetvarianten)
+  R: Varianten, Hort-Abschnitt, natürliche Ebenen-/Bossbelege E-D1/D2/D3: zusätzliche anspruchsvollere obere F-/E-Etagen mit verteilten Begegnungen und optionalem artgerechtem Gefolge in PROG-11; bestehende Etagenprofile unverändert. Andere Varianten und Hort eigene offene Themen.
+== QUEST-05 | teilweise | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Boardzusammensetzung, Qualitätsfilter, Folgetag
+  R: Regionale Verteilung, Fristen und Einstieg im Naturspiel beobachten.
+  W: User07
+== QUEST-06 | teilweise | beschlossen | Nutzer (Auftrag .287 nach User26-Review und GPT-Gegenreview 
+  T: Board bei Ankunft erzeugen; Gerüchte als Auftragsinspiration
+  R: Gerüchte als Inspiration und kausale Folgeaufträge aus Gildenwissen siehe QUEST-10.
+  W: User18; User23: Board schon beim Gildenbetreten erzeugen, damit Erzählung und andere Abenteurer keine unpassenden Aufträge vorwegnehmen.
+== QUEST-09 | teilweise | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Höhere Aufträge: Pflicht-/optionale/alternative Meilensteine, alternative Lösungswege
+  R: FIND (Phase 1, D1b); BRING/HANDOVER/DEFEAT_ONE Phase 2; GUARD/LEARN und spezifische gewaltfreie Ergebnisse Phase 3; alternative Vollbedingungen; begrenzte Gegenstandsbelohnungen (QUEST-13/QUEST-01).
+== QUEST-10 | nicht umgesetzt | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Board mit Weltbezug: kausale Folgeaufträge, regionale Identität
+  R: ID-gebundene kurze lokale Anliegen aus belegtem Wissen der zuständigen Gilde (auch glaubwürdig weitergegebene öffentliche Gerüchte) als optionale Eingabe für höchstens einen Folgeauftrag je Board; regionale Identität weiterentwickeln. Weiterhin bestehende Lage nach Aufgabe neu ausschreibbar, ohne Do
+== QUEST-12 | nicht umgesetzt | beschlossen | Nutzer (Forschung D, 30.11.2026)
+  T: Persönliche Vorhaben: ausdrücklich gesetzte Ziele ohne Privatquest
+  R: Optional ein selbst gewähltes Ziel auf vorhandenen IDs/Mechanik, als Orientierung und ggf. Tatenbuch; Erkenntnis oder erreichte Lage ist Abschluss ohne Gildenabgabe.
+== QUEST-14 | teilweise | beschlossen | Nutzer (Forschung E, 30.11.2026)
+  T: Questlevel einer Etagenräumung aus der Etage ableiten
+  R: Questtyp je Ebene aus belegter Schwierigkeit: das Feld floors[n].reference.qtype fehlt in Inhalt und establishEvents (E2), daher derzeit immer standard.
+== HANDEL-01 | teilweise | zurückgestellt | Kanon
+  T: Engine-Shops mit Katalog als Alternativentwurf; Standardsortiment
+  R: Vollständiger Engine-Katalog-Shop mit Standardsortiment als Alternativentwurf; endliche Lager; Designfragen D1–D6 des Fachplans nicht gegen .304 abgeglichen.
+== HANDEL-02 | teilweise | beschlossen | Nutzer
+  T: Bekannte Boards und Angebote ohne erneute Erzählung
+  R: erneutes Lesen ohne Erzählung; shop.read (Paket B)
+== HANDEL-03 | teilweise | gewünscht | Nutzer
+  T: Kleinzahlungen ohne zweite Bestätigung, Ausgabengrenze, Standardtavernen
+  R: Kleinzahlung ohne Kartenbestätigung, #buy
+  W: User08, User12
+== HANDEL-04 | teilweise | gewünscht | Nutzer (Spielerfeedback)
+  T: Erstgebot direkt verbindlich; eine Preisquelle und Preistransparenz
+  R: Erstgebot als einzige Preisquelle über Begegnungen hinweg und Preistransparenz nicht gebaut; ein Paket ohne vorherige Bestellung fällt unter den Preis der stehenden Position (OR282-C01-Grenze)
+  W: User12
+== HANDEL-05 | teilweise | vorgeschlagen | Fachplan Handels-HUD .207
+  T: Mengenwahl: frei gemischte Mengen, Stapel, Teilmengen, Rest eines Angebots, Warenkorb über Angebote
+  R: Übernahme der gewählten Teilmenge in die freie Verhandlung bleibt offen.
+== HANDEL-06 | nicht umgesetzt | zurückgestellt | Fachplan (Finanz)
+  T: Engine-Ankauf für Standardloot; native Kaufkarte
+== HANDEL-07 | teilweise | zurückgestellt | Nutzer
+  T: Preis-/Planner-Belegpaket P1a–e/P1g, Rabattsperre mit geprüftem Betrag, pay ohne Verbliste (E-2), Schlaf nur mit Buchung (E-4)
+  R: Weitgehend abgelöst: seit .304 bindet der Engine-Preis, ein erzählter Nachlass ändert ihn nicht (ENT-505), und die Zustimmung prüft das Angebotsbuch ohne Wortlisten (ENT-507). Einzelabgleich P1a–e/P1g und P9 gegen .304 nicht dokumentiert.
+== HANDEL-08 | nicht umgesetzt | beschlossen | Nutzer (Abschluss Ausrüstungsforschung, 16.12.2026)
+  T: Handwerk/Crafting aus Trophäen und Materialien
+  R: Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe ohne Grindvorgabe. In größeren Städten geeignete Handwerker mit besonderen Bestellungen und gegebenenfalls Ausführungs- oder Merkmalswahl. Langfristig erlernbares Schmieden und Verzaubern sowie eigene Herstellung, Verbesserung u
+== HANDEL-09 | nicht umgesetzt | beschlossen | Nutzer (Forschung E, 30.11.2026)
+  T: Wirtschaftsrahmen D+: einheitlicher Rangfaktor, Sortiment nach Ort, seltene Spitzenstücke, freiwillige Senken
+  R: W1/W2/W4/W5/W6: konsistente Rangrichtwerte, ortsabhängiges Sortiment, glaubwürdig seltene Spitzenware, freiwillige Dienste/Lernen/Anfertigung/Zugang und Materialverwendung; etwa ×2,5 als Orientierung bis B.
+== PLAN-01 | nicht umgesetzt | gewünscht | Nutzer (Spielerfeedback)
+  T: Mehrere Absichten in einer Nachricht zuverlässig umsetzen
+  W: User12, User18
+== PLAN-02 | nicht umgesetzt | gewünscht | Nutzer (Spielerfeedback)
+  T: Smalltalk nicht als Mechanik deuten
+  W: User02, User12
+== PLAN-03 | nicht umgesetzt | zurückgestellt | Nutzer
+  T: G1: Planner-Regeln für fehlenden GO und Halt an der Schwelle
+  R: fehlender GO, Halt vor Tür; Wiederöffnungskriterium für Variante C
+== PLAN-05 | nicht umgesetzt | vorgeschlagen | Reviewer (Fable/Opus/Claude)
+  T: Agency-Guard und Validierungsreste (P5/P6, Angriffsautorität als Quellentabelle, owner-Feld, Ablehnungsvertrag, Eröffnungslage, Suche am Ziel)
+  R: Guard einfrieren, messen, Regeln entfernen oder halten; Angriffsautorität als positive Quelle
+== PLAN-06 | teilweise | beschlossen | Nutzer
+  T: Narratorfreiheit und tolerantere Weltfolgen statt Sonderfall-Validatoren
+  R: weitere Routineautonomie (Mitgehen in Nebenräume, Fakten ohne Wortlautbeweis); erweiterte Routineautonomie, „Anders erzählen“ als eigene Bedienung
+== PLAN-07 | nicht umgesetzt | zurückgestellt | Nutzer
+  T: Eine Ankunftsantwort je Schritt (A4)
+== WELT-28 | nicht umgesetzt | beschlossen | Nutzer (Forschung I, 30.11.2026)
+  T: Regionsgerüst und Wegnetz mit Wegstufen (Gerüst + organisches Wachstum)
+  R: Wenige kanonische Landschaften (Ortsart region, im Startbaum unknown) je Reich; feste Wegkanten mit Wegstufe W0–W5 statt Kilometern für Hauptwege; organische Orte hängen sich mit near an Landschaft/Siedlung; organische Wegkanten entstehen beim ersten gereisten Abschnitt und gelten für Hin- und Rückw
+== WELT-29 | teilweise | beschlossen | Nutzer (Forschung I, 30.11.2026)
+  T: Reichsrichtungen, Teilkulturen und Kulturkarten als Lore
+  R: Abnahme und Installation von v0.15; Engine-Zeile für den Wochentag als spätere kleine Erweiterung (ENT-279, kein Auftrag); regionale Namensmuster zunächst natürlich erproben, keine Namensregel im Vertrag (Nutzerbewertung 06.12.2026); weitere Teilkulturen nur bei Bedarf.
+== WELT-30 | teilweise | beschlossen | Nutzer (Forschung I, 30.11.2026)
+  T: Legendeninhalte als Überlieferungen vor dem Legendenanker
+  R: L0 und L3 mit I-P6; L4–L6 in Reserve; Weltwahrheit erst über G-L2/D3-Anker; Überreste als Weltanker (G-M1).
+== MON-09 | teilweise | beschlossen | Nutzer (Forschung I, 30.11.2026)
+  T: Artkarten als Lore mit Sapienzstufe, getrennt vom Körperplan
+  R: Abnahme und Installation; Brettschutz I-M4 Stufe 1 und mechanische Sapienz (M-S1/M-S2) nur mit eigenem Auftrag; weitere Arten bei Bedarf.
+== PROG-17 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Rang von Hindernissen, Fundstätten und Proben statt fester Schwierigkeit
+  R: Merkmale und Proben tragen einen Rang; Schwierigkeit relativ zum Rang. J01: feste very_hard-Proben gelingen ab D zu 84–88 %, bei S zu 93–95 %.
+== MON-08 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Rangbezogene Wahrnehmung von Kreaturen (Profilwert oder Wahrnehmungssignatur)
+  R: Kreaturen ohne PER nutzen den Vorschlagswert 5 (checks.js); Heimlichkeit gegen Kreaturen gelingt ab D zu 94 %, bei S zu 97,5 % (J01).
+== KAMPF-18 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Verbündetenziel für bestehende Schutz-, Heil- und Stärkungswirkungen
+  R: temp_def, barrier, heal, restore, next_attack_buff auf Verbündete (B-01); größter Hebel im Katalog (J03).
+== KAMPF-19 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Abfangen und Linie halten als Schutzrolle
+  R: Dazwischentreten (Reaktion mit Umleitung, B-04/B-05), Linie halten (B-21) auf der Partylinie; messbare Schutzbeiträge für E-K3.
+== KAMPF-20 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Zustände und Kontrolle mit Wirkungsschwelle nach Rang
+  R: geschlossene Zustandsliste (B-02), erzwungene Bewegung (B-03), Schwelle je Wirkung (B-19), keine globale Resistenz.
+== PROG-18 | nicht umgesetzt | beschlossen | Nutzer (Forschung J, 30.11.2026)
+  T: Domain als angekündigtes Gesetzesfeld ohne numerische Rangunterdrückung (Architektur)
+  R: B+, Ankündigung, ein Gesetz aus geschlossener Regelstellenliste, Unterhalt, Kollaps, Zusammenstoß; J05 13/13; J02: core.19-Unterdrückung entwertet niedrigere Ränge.
+== HANDEL-10 | teilweise | beschlossen | Nutzer (Auftrag „Designvereinfachungen, nutzerorientierter O
+  T: Zusage zur Gildengebühr: Gebührenkarte im HUD oder Lesart von Zustimmung und Übergabe mit genau dem Gebührenbetrag
+  R: Übernahme in einen regulären Stand (nicht beschlossen; A0 `851f6278` unverändert).
+== HANDEL-11 | nicht umgesetzt | abgelehnt | Nutzer (Auftrag „Designvereinfachungen, nutzerorientierter O
+  T: Preiswächter „kein höherer Preis in derselben Begegnung“: eine Regel „dieselbe Ware“
+== QUEST-15 | teilweise | beschlossen | Nutzer (Auftrag „Designvereinfachungen, nutzerorientierter O
+  T: Bergungsverträge: erzählter Fund außerhalb des Suchgebiets oder als Kopie des reservierten Gegenstands
+  R: Natürliche Bewährung der neuen Angebote. Übergabe, Kauf und Bindung gesondert bewerten (QUEST-16 bis QUEST-18).
+== WELT-31 | teilweise | beschlossen | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor pe
+  T: Gesehene, nicht bekämpfte Anwesende fehlen nach Rückzug und Rückkehr (RETURN-01)
+  R: Natürliche Bewährung steht aus (persönlicher Usertest).
+== WELT-32 | teilweise | beschlossen | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor pe
+  T: Ortskontinuität: bekannte Orte, Zimmer und Höfe entstehen als neue Orte (Ortsdrift)
+  R: Elternwahl erzählter Orte (P3-M-43003-N8 #25 Steinbruchweg als Stadtort, N4-M-42009 #15 Heilerhütte unter dem Mühlhof) und die Wiederverwendungsquote (N8 11/20) nicht neu gemessen; harmlose Abweichungen hinnehmbar (ENT-432, ENT-409).
+== KAMPF-21 | nicht umgesetzt | abgelehnt | Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview,
+  T: Kampfbalance auf niedrigen Stufen: Gruppen gegen Helden der Stufe 2–4
+  R: Frage: Sollen Gruppen auf niedrigen Stufen deutlicher gewarnt, schwächer oder seltener sein, oder bleibt es beim Risiko des Spielers?
+== KAMPF-22 | nicht umgesetzt | zurückgestellt | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor pe
+  T: Schleichen und Überfall: wann ein gelungenes Schleichen einen Hinterhalt ergibt
+  R: Frage: Wann ergibt ein gelungenes Schleichen einen Überfall?
+== KAMPF-23 | teilweise | beschlossen | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor pe
+  T: Kampfbeginn und Kampfmeldungen: HUD-Annäherung im ersten Kampfzug, „no movement was declared“, falsche „killed none“-Korrekturen
+  R: Irreführende Kampfmeldungen („no movement was declared“ bei „wrench free“, falsche „killed none“-Korrekturen) bewusst zurückgestellt (ENT-441).
+== QUEST-16 | nicht umgesetzt | beschlossen | Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview,
+  T: Übergabe des Auftragsgegenstands an den Schreiber am Schalter (GIVE-DESK)
+  R: Varianten: (A) Die Übergabe an den Schreiber am Schalter ist die Abgabe. (B) Die Engine bucht sie nicht als Geschenk und nennt den Weg zur Abgabe. (C) Die Abgabe zählt auch einen Gegenstand, den der Schreiber von ihm erhalten hat.
+== QUEST-17 | nicht umgesetzt | beschlossen | Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview,
+  T: Gekaufter Bergungsgegenstand (Rückkauf beim Hehler) als Fund über Besitz
+  R: Frage: Bindet ein gekaufter Gegenstand mit dem Namen des Auftragsgegenstands über Besitz an den Auftrag?
+== QUEST-18 | nicht umgesetzt | zurückgestellt | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor pe
+  T: Bindung eines aufgehobenen Auftragsgegenstands (Variante von N2-06)
+  R: Ursache laut Bericht: Die Firewall verwarf den Extraktorbericht als `pc_inventory`; `foundInTake` verlangt `for_quest`, der Bericht trug `anchor`; `namesThing` verlangt das Wort im Namen.
+== QUEST-19 | nicht umgesetzt | gewünscht | Nutzer (Diskussion 15.12.2026, Richtung „Abenteuer statt Bes
+  T: Kreative Questwelt: 150 Auftrags- und Abenteuerideen und 132 F/E-Aufträge (Sammeleintrag)
+  R: Mehrstufige Abenteuer, vorgefertigte besondere Questgeschichten, regionale Geschichten und die Behandlung bereits angenommener Räumungsverträge über einen fremden Clear oder Reset hinaus (Diskussion §2.2) sind offen. Das lokale Brett mit zehn Familien (ENT-494) deckt die Grundrichtung ab.
+  W: Interessantere Ziele, kleine Geschichten und spielerische Entscheidungen statt Hinlaufen, Anschauen, Zurückgehen.
+== HANDEL-12 | teilweise | beschlossen | Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview,
+  T: Bedingte Formulierungen im Handel machen ein klares Geschäft unverbindlich (COND-01/FIN-UNV)
+  R: Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Vorschlag COND-01: Eine Bedingung, die nur sein eigenes Ja ist („if you say yes“, „if you agree“), ist mit seiner Zustimmung erfüllt (`CONDITIONAL_IF` in `
+== HANDEL-13 | nicht umgesetzt | beschlossen | Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview,
+  T: Stückwaren: Stückpreis ohne Vorratsgrenze statt Vorrat 1
+  R: Variante: qty 1 ohne verknüpftes Objekt ist ein Stückpreis ohne Vorratsgrenze.
+== HANDEL-14 | nicht umgesetzt | beschlossen | Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview,
+  T: Listenpreis gewöhnlicher F-Ausrüstung ersetzt den erzählten Preis
+  R: Frage: Bleibt der Enginepreis gewöhnlicher F-Ausrüstung bindend, wenn der Händler einen anderen Preis nennt?
+== HANDEL-15 | nicht umgesetzt | zurückgestellt | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor pe
+  T: Anzahlungen auf Bestellungen
+  R: Frage: Soll eine Anzahlung auf eine Bestellung buchbar sein?
+== HANDEL-16 | nicht umgesetzt | zurückgestellt | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor pe
+  T: Handelsbuchung: Lohn neben einem Verkauf (WAGE-01) und Annahme eines schon bezahlten Angebots (OFFER-PAID)
+  R: WAGE-01: `coinRefusal` vergleicht die Beträge nicht. OFFER-PAID: `offer.accept` ohne Prüfung „schon bezahlt“.
+== HANDEL-17 | nicht umgesetzt | zurückgestellt | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor pe
+  T: Verfall von Zahlungs- und Quittungskarten bei Bestätigung mit Worten
+  R: Karten verfallen, wenn der Spieler mit Worten statt über die Karte bestätigt; die Quittungskarte zeigt keinen Betrag.
+== KAMPF-24 | teilweise | beschlossen | Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesseru
+  T: Vorübergehende NPC-Kampfhilfe ohne Party (Absprache und autonome Teilnahme)
+  R: Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Heute kämpft ein Verbündeter außerhalb der Party nicht (asideTurn: „keeps out of the fight“); geplant: Helferstatus getrennt von der Party-Teilnahme, Kampf
+  W: User29: NPC-Hilfe ohne Party gewünscht (U29-03).
+== KAMPF-25 | nicht umgesetzt | gewünscht | Nutzer (GPT-Chat, 16.12.2026)
+  T: NPC Combat AI – taktisches und individuelles Kampfverhalten
+  R: Ergebnisoffene Grundlagenforschung zu modularer Kampf-KI für Gegner, Monster, NPCs und Begleiter. Ziel- und Fähigkeitswahl (wann, gegen wen und warum), Positionierung, HP/MP/STA, Selbsterhaltung, Flucht/Kapitulation, Gruppenkoordination, Persönlichkeit, Intelligenz, Kampferfahrung, Ausrüstung und Bo
+  W: Nutzer möchte NPC Combat KI als zukünftiges Forschungsthema festhalten: wann NPCs welche Attacken gegen wen einsetzen und warum (16.12.2026).
+== KAMPF-26 | nicht umgesetzt | zurückgestellt | Nutzer (GPT-Designdiskussion, 17.12.2026)
+  T: Feldschlachten – taktischer Atlas, Formationen und skalierbare Kampfbühnen
+  R: Ergebnisoffene Untersuchung skalierbarer Gefechte: taktischer Atlas mit Einheiten-Icons und Fernangriffsanimationen; Formationsdiorama mit repräsentativen Figuren; Zonenbühne mit Flanken, Zentrum und Reserve; dynamischer Wechsel zwischen taktischer Übersicht und persönlicher Spielbühne (GPT-Favorit)
+  W: Nutzer schlägt Atlas des Gebiets als Bühne vor, mit Gegner-/Verbündeten-Icons und kleinen Animationen etwa für Distanzangriffe. Diskussion und weitere Varianten sollen nicht verloren gehen (17.12.2026
+== NPC-17 | teilweise | beschlossen | Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesseru
+  T: Kuratierter lokaler NPC-Namenspool mit kleiner Narratorauswahl unbenutzter Namen
+  R: Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Kein Namenspool vorhanden; Narrator wiederholt Namen (Tam, Bren, Marta in User29). Geplant: 800–1.300 Einträge, 4–6 unbenutzte Namen je Kategorie und Anfra
+  W: User29: Namensvielfalt und Identitätsschutz (U29-14).
+== HANDEL-18 | teilweise | beschlossen | Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesseru
+  T: Deterministische bezahlte Heilung (einmalig 30 % MaxHP je Leistung)
+  R: Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Heute heilt eine bezahlte Behandlung nur, wenn der Extraktor eine recover-Zeile meldet (User29 Zug 65: 0 HP). Geplant: Engine-Buchung bei Erfüllung der Lei
+  W: User29: bezahlte Physicker-Behandlung ohne HP-Zuwachs (U29-13).
+== WELT-34 | nicht umgesetzt | zurückgestellt | Nutzer (Diskussion 15.12.2026)
+  T: Langfristiger Welt-PULSE: dynamische Herrschaft, Kriege und Gerüchte
+  R: Seltene, ereignisbasierte politische Entwicklungen durch die Engine: gewichteter Zufall und bisheriger Weltzustand bestimmen Spannungen, Bündnisse, Kriege, Besetzung, Frieden, Herrscherwechsel und Aufstände. Feste Geografie bleibt erhalten; politische Kontrolle und gegebenenfalls anerkannte Grenzen 
+  W: Die Welt verändert sich unabhängig vom Spieler; politische Entwicklungen werden durch Menschen und Gerüchte in Städten erlebt, etwa ein überhörtes Gespräch zweier Abenteurer über einen bevorstehenden 

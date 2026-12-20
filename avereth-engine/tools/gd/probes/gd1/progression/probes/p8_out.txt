@@ -1,0 +1,12 @@
+warrior L5 vs wolfx3: STA spent 27/100, MP spent 0/60
+warrior L5 vs goblinx2: STA spent 32/100, MP spent 0/60
+mage L5 vs wolfx3: STA spent 0/100, MP spent 48/152
+mage L5 vs goblinx2: STA spent 0/100, MP spent 63/152
+rogue L5 vs wolfx3: STA spent 35/100, MP spent 0/60
+rogue L5 vs goblinx2: STA spent 42/100, MP spent 0/60
+warrior L15 vs wolfx3: STA spent 41/100, MP spent 0/60
+warrior L15 vs goblinx2: STA spent 40/100, MP spent 0/60
+mage L15 vs wolfx3: STA spent 0/100, MP spent 48/352
+mage L15 vs goblinx2: STA spent 0/100, MP spent 63/352
+rogue L15 vs wolfx3: STA spent 47/100, MP spent 0/60
+rogue L15 vs goblinx2: STA spent 45/100, MP spent 0/60

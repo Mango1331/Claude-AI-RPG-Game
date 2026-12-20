@@ -1,0 +1,10 @@
+scenario,runs,pc_wins,opponent_wins,draws,escapes,mean_rounds,errors
+mage10-wolf8x3-ENGAGED,200,200,0,0,0,4,0
+mage10-wolf8x3-LONG,200,200,0,0,0,4,0
+mage10-wolf8x2-ENGAGED,200,200,0,0,0,3,0
+warrior10-boar8x3-ENGAGED,200,200,0,0,0,3.925,0
+warrior10-boar8x2-ENGAGED,200,200,0,0,0,3.775,0
+rogue5-wolf5x3-ENGAGED,200,167,33,0,0,4.985,0
+rogue5-wolf5x2-ENGAGED,200,200,0,0,0,3.76,0
+rogue14-wolf16x3-ENGAGED,200,1,199,0,0,2.285,0
+rogue14-wolf16x2-ENGAGED,200,73,127,0,0,4.075,0

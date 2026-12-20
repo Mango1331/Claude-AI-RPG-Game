@@ -1,0 +1,7 @@
+enc.t29 M63-67 L4 foes=3 [Mill Rat B(L1F), Mill Rat C(L3F), Mill Rat D(L2F)] ambush=true rounds=3 HP 80->min 76/95 taken=4 enemyHits=1 xp=360 dead=false pc=[Bow Shot>Bow Shot>Bow Shot]
+enc.t32 M71-71 L5 foes=1 [Mill Rat A(L2F)] ambush=true rounds=1 HP 76->min 76/100 taken=0 enemyHits=0 xp=145 dead=false pc=[Bow Shot]
+enc.t40 M89-95 L5 foes=2 [Goblin Lookout A(L4F), Goblin Lookout B(L5F)] ambush=true rounds=4 HP 76->min 57/100 taken=19 enemyHits=1 xp=590 dead=false pc=[Bow Shot>[refill]>Bow Shot>Fan of Blades>Bow Shot]
+enc.t46 M103-105 L6 foes=2 [Goblin Spearman A(L4F), Goblin Spearman B(L5F)] ambush=true rounds=2 HP 57->min 57/105 taken=0 enemyHits=0 xp=590 dead=false pc=[Fan of Blades>Fan of Blades]
+enc.t50 M113-119 L7 foes=1 [Palisade Chief(L7F,elite)] ambush=true rounds=4 HP 57->min 29/110 taken=28 enemyHits=1 xp=695 dead=false pc=[Bow Shot>Bow Shot>Bow Shot>Bow Shot]
+TOTAL {"n":5,"rounds":14,"dmg":51,"ambush":5,"nearDeath":1} pcAttackActions 14 sameSkillAsPrev 5 skillUse {"Bow Shot":11,"Fan of Blades":3}
+levelups M19:2 M19:3 M39:4 M67:5 M95:6 M105:7 M119:8 M127:9

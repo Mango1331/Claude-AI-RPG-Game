@@ -1,0 +1,43 @@
+Cumulative XP to reach level: L15 10500 L30 43500 L45 99000 L60 177000 L75 277500 L90 400500
+
+L | rank | need | same-lvl normal kill | kills/level | std quest@L | L-4 foe kill | kills/level vs L-4 | L+1-rank foe (first lvl of next rank) |
+1 | F | 100 | 60 | 1.67 | 150 | 60 | 1.67 | L15: 1800 (18.00 levels) |
+3 | F | 300 | 180 | 1.67 | 450 | 60 | 5.00 | L15: 1800 (6.00 levels) |
+5 | F | 500 | 300 | 1.67 | 750 | 60 | 8.33 | L15: 1800 (3.60 levels) |
+8 | F | 800 | 480 | 1.67 | 1200 | 240 | 3.33 | L15: 1800 (2.25 levels) |
+10 | F | 1000 | 600 | 1.67 | 1500 | 360 | 2.78 | L15: 1800 (1.80 levels) |
+12 | F | 1200 | 720 | 1.67 | 1800 | 480 | 2.50 | L15: 1800 (1.50 levels) |
+13 | F | 1300 | 780 | 1.67 | 1950 | 540 | 2.41 | L15: 1800 (1.38 levels) |
+14 | F | 1400 | 840 | 1.67 | 2100 | 600 | 2.33 | L15: 1800 (1.29 levels) |
+15 | E | 1500 | 900 | 1.67 | 2250 | 330 | 4.55 | L30: 3600 (2.40 levels) |
+20 | E | 2000 | 1200 | 1.67 | 3000 | 960 | 2.08 | L30: 3600 (1.80 levels) |
+25 | E | 2500 | 1500 | 1.67 | 3750 | 1260 | 1.98 | L30: 3600 (1.44 levels) |
+29 | E | 2900 | 1740 | 1.67 | 4350 | 1500 | 1.93 | L30: 3600 (1.24 levels) |
+30 | D | 3000 | 1800 | 1.67 | 4500 | 780 | 3.85 | L45: 5400 (1.80 levels) |
+44 | D | 4400 | 2640 | 1.67 | 6600 | 2400 | 1.83 | L45: 5400 (1.23 levels) |
+45 | C | 4500 | 2700 | 1.67 | 6750 | 1230 | 3.66 | L60: 7200 (1.60 levels) |
+60 | B | 6000 | 3600 | 1.67 | 9000 | 1680 | 3.57 | L75: 9000 (1.50 levels) |
+75 | A | 7500 | 4500 | 1.67 | 11250 | 2130 | 3.52 | L90: 10800 (1.44 levels) |
+90 | S | 9000 | 5400 | 1.67 | 13500 | 2580 | 3.49 | Lundefined: null (- levels) |
+
+F world windows: {"cael":[1,3],"vale":[2,4],"nord":[2,5],"sued":[2,5],"dusk":[3,6],"fang":[3,6],"ash":[4,6]} [[1,1],[1,3],[4,7],[8,11],[12,14]]
+
+Highest PC level at which a foe of level X still gives offensive PP (X+4) / defensive PP (X+2):
+foe L1: offensive up to PC L5, defensive up to PC L3
+foe L3: offensive up to PC L7, defensive up to PC L5
+foe L6: offensive up to PC L10, defensive up to PC L8
+foe L7: offensive up to PC L11, defensive up to PC L9
+foe L11: offensive up to PC L15, defensive up to PC L13
+foe L14: offensive up to PC L18, defensive up to PC L16
+C1 affinity 1.5: 18 PP/fight, P1->P5 200 PP = 12 qualifying fights (or 12 practice days of 60 min)
+C1 affinity 1.25: 15 PP/fight, P1->P5 200 PP = 14 qualifying fights (or 14 practice days of 60 min)
+C1 affinity 1: 12 PP/fight, P1->P5 200 PP = 17 qualifying fights (or 17 practice days of 60 min)
+C1 affinity 0.75: 9 PP/fight, P1->P5 200 PP = 23 qualifying fights (or 23 practice days of 60 min)
+C2 affinity 1.5: 18 PP/fight, P1->P5 300 PP = 17 qualifying fights (or 17 practice days of 60 min)
+C2 affinity 1.25: 15 PP/fight, P1->P5 300 PP = 20 qualifying fights (or 20 practice days of 60 min)
+C2 affinity 1: 12 PP/fight, P1->P5 300 PP = 25 qualifying fights (or 25 practice days of 60 min)
+C2 affinity 0.75: 9 PP/fight, P1->P5 300 PP = 34 qualifying fights (or 34 practice days of 60 min)
+C3 affinity 1.5: 18 PP/fight, P1->P5 400 PP = 23 qualifying fights (or 23 practice days of 60 min)
+C3 affinity 1.25: 15 PP/fight, P1->P5 400 PP = 27 qualifying fights (or 27 practice days of 60 min)
+C3 affinity 1: 12 PP/fight, P1->P5 400 PP = 34 qualifying fights (or 34 practice days of 60 min)
+C3 affinity 0.75: 9 PP/fight, P1->P5 400 PP = 45 qualifying fights (or 45 practice days of 60 min)

@@ -1,0 +1,400 @@
+{
+ "alderwatch->matwick 175min day": {
+  "quiet": 0.63,
+  "passingOnly": 0.27,
+  "halt": 0.1,
+  "dangerHalt": 0.055,
+  "obstacleHalt": 0.045,
+  "windowsPerTrip": 3.77,
+  "openPerTrip": 0.39,
+  "meanHaltAfterMin": 91,
+  "superiorDanger": 0,
+  "meanGroup": 1,
+  "kinds": {
+   "meeting": 35,
+   "danger": 11,
+   "obstacle": 13,
+   "trace": 13,
+   "strange": 5
+  }
+ },
+ "alderwatch->matwick 175min evening": {
+  "quiet": 0.59,
+  "passingOnly": 0.26,
+  "halt": 0.15,
+  "dangerHalt": 0.09,
+  "obstacleHalt": 0.06,
+  "windowsPerTrip": 3.83,
+  "openPerTrip": 0.47,
+  "meanHaltAfterMin": 119,
+  "superiorDanger": 0,
+  "meanGroup": 2,
+  "kinds": {
+   "meeting": 37,
+   "danger": 18,
+   "trace": 17,
+   "strange": 5,
+   "obstacle": 18
+  }
+ },
+ "alderwatch->matwick 175min night": {
+  "quiet": 0.575,
+  "passingOnly": 0.225,
+  "halt": 0.2,
+  "dangerHalt": 0.135,
+  "obstacleHalt": 0.065,
+  "windowsPerTrip": 3.52,
+  "openPerTrip": 0.5,
+  "meanHaltAfterMin": 79,
+  "superiorDanger": 0,
+  "meanGroup": 2,
+  "kinds": {
+   "meeting": 19,
+   "trace": 20,
+   "danger": 27,
+   "obstacle": 17,
+   "strange": 17
+  }
+ },
+ "alderwatch->crownheart 60min day": {
+  "quiet": 0.865,
+  "passingOnly": 0.105,
+  "halt": 0.03,
+  "dangerHalt": 0.015,
+  "obstacleHalt": 0.015,
+  "windowsPerTrip": 1.27,
+  "openPerTrip": 0.14,
+  "meanHaltAfterMin": 36,
+  "superiorDanger": 0,
+  "meanGroup": 1,
+  "kinds": {
+   "meeting": 11,
+   "trace": 8,
+   "obstacle": 5,
+   "danger": 3
+  }
+ },
+ "alderwatch->crownheart 60min evening": {
+  "quiet": 0.875,
+  "passingOnly": 0.115,
+  "halt": 0.01,
+  "dangerHalt": 0.01,
+  "obstacleHalt": 0,
+  "windowsPerTrip": 1.33,
+  "openPerTrip": 0.13,
+  "meanHaltAfterMin": 7,
+  "superiorDanger": 0,
+  "meanGroup": 2,
+  "kinds": {
+   "meeting": 12,
+   "obstacle": 2,
+   "trace": 5,
+   "danger": 2,
+   "strange": 4
+  }
+ },
+ "alderwatch->crownheart 60min night": {
+  "quiet": 0.84,
+  "passingOnly": 0.085,
+  "halt": 0.075,
+  "dangerHalt": 0.06,
+  "obstacleHalt": 0.015,
+  "windowsPerTrip": 1.33,
+  "openPerTrip": 0.17,
+  "meanHaltAfterMin": 33,
+  "superiorDanger": 0,
+  "meanGroup": 2,
+  "kinds": {
+   "danger": 12,
+   "obstacle": 4,
+   "trace": 5,
+   "meeting": 7,
+   "strange": 5
+  }
+ },
+ "mast-end->asterhall 175min day": {
+  "quiet": 0.595,
+  "passingOnly": 0.265,
+  "halt": 0.14,
+  "dangerHalt": 0.085,
+  "obstacleHalt": 0.055,
+  "windowsPerTrip": 3.69,
+  "openPerTrip": 0.45,
+  "meanHaltAfterMin": 78,
+  "superiorDanger": 0,
+  "meanGroup": 1,
+  "kinds": {
+   "meeting": 24,
+   "trace": 17,
+   "danger": 17,
+   "strange": 17,
+   "obstacle": 15
+  }
+ },
+ "mast-end->asterhall 175min evening": {
+  "quiet": 0.555,
+  "passingOnly": 0.235,
+  "halt": 0.21,
+  "dangerHalt": 0.16,
+  "obstacleHalt": 0.05,
+  "windowsPerTrip": 3.67,
+  "openPerTrip": 0.52,
+  "meanHaltAfterMin": 92,
+  "superiorDanger": 0,
+  "meanGroup": 2,
+  "kinds": {
+   "obstacle": 15,
+   "danger": 32,
+   "trace": 20,
+   "strange": 14,
+   "meeting": 22
+  }
+ },
+ "mast-end->asterhall 175min night": {
+  "quiet": 0.54,
+  "passingOnly": 0.155,
+  "halt": 0.305,
+  "dangerHalt": 0.24,
+  "obstacleHalt": 0.065,
+  "windowsPerTrip": 3.33,
+  "openPerTrip": 0.52,
+  "meanHaltAfterMin": 78,
+  "superiorDanger": 0,
+  "meanGroup": 2,
+  "kinds": {
+   "trace": 17,
+   "danger": 48,
+   "strange": 14,
+   "meeting": 9,
+   "obstacle": 15
+  }
+ },
+ "redhurdle->blackgate 170min day": {
+  "quiet": 0.595,
+  "passingOnly": 0.24,
+  "halt": 0.165,
+  "dangerHalt": 0.12,
+  "obstacleHalt": 0.045,
+  "windowsPerTrip": 3.54,
+  "openPerTrip": 0.45,
+  "meanHaltAfterMin": 69,
+  "superiorDanger": 0,
+  "meanGroup": 1,
+  "kinds": {
+   "meeting": 27,
+   "danger": 24,
+   "strange": 10,
+   "obstacle": 16,
+   "trace": 13
+  }
+ },
+ "redhurdle->blackgate 170min evening": {
+  "quiet": 0.55,
+  "passingOnly": 0.24,
+  "halt": 0.21,
+  "dangerHalt": 0.165,
+  "obstacleHalt": 0.045,
+  "windowsPerTrip": 3.5,
+  "openPerTrip": 0.51,
+  "meanHaltAfterMin": 81,
+  "superiorDanger": 0,
+  "meanGroup": 2,
+  "kinds": {
+   "meeting": 31,
+   "strange": 10,
+   "danger": 33,
+   "trace": 13,
+   "obstacle": 14
+  }
+ },
+ "redhurdle->blackgate 170min night": {
+  "quiet": 0.535,
+  "passingOnly": 0.2,
+  "halt": 0.265,
+  "dangerHalt": 0.205,
+  "obstacleHalt": 0.06,
+  "windowsPerTrip": 3.25,
+  "openPerTrip": 0.53,
+  "meanHaltAfterMin": 66,
+  "superiorDanger": 0,
+  "meanGroup": 2,
+  "kinds": {
+   "meeting": 18,
+   "strange": 20,
+   "danger": 41,
+   "obstacle": 15,
+   "trace": 11
+  }
+ },
+ "thornheart->peltwater 115min day": {
+  "quiet": 0.7,
+  "passingOnly": 0.155,
+  "halt": 0.145,
+  "dangerHalt": 0.1,
+  "obstacleHalt": 0.045,
+  "windowsPerTrip": 2.44,
+  "openPerTrip": 0.3,
+  "meanHaltAfterMin": 52,
+  "superiorDanger": 9,
+  "meanGroup": 1,
+  "kinds": {
+   "danger": 20,
+   "trace": 14,
+   "meeting": 9,
+   "obstacle": 13,
+   "strange": 5
+  }
+ },
+ "thornheart->peltwater 115min evening": {
+  "quiet": 0.67,
+  "passingOnly": 0.125,
+  "halt": 0.205,
+  "dangerHalt": 0.15,
+  "obstacleHalt": 0.055,
+  "windowsPerTrip": 2.38,
+  "openPerTrip": 0.34,
+  "meanHaltAfterMin": 59,
+  "superiorDanger": 10,
+  "meanGroup": 1,
+  "kinds": {
+   "danger": 30,
+   "obstacle": 19,
+   "strange": 4,
+   "trace": 9,
+   "meeting": 6
+  }
+ },
+ "thornheart->peltwater 115min night": {
+  "quiet": 0.64,
+  "passingOnly": 0.09,
+  "halt": 0.27,
+  "dangerHalt": 0.21,
+  "obstacleHalt": 0.06,
+  "windowsPerTrip": 2.33,
+  "openPerTrip": 0.4,
+  "meanHaltAfterMin": 58,
+  "superiorDanger": 12,
+  "meanGroup": 1,
+  "kinds": {
+   "strange": 9,
+   "danger": 42,
+   "obstacle": 15,
+   "trace": 8,
+   "meeting": 5
+  }
+ },
+ "tine->high-wool 140min day": {
+  "quiet": 0.645,
+  "passingOnly": 0.245,
+  "halt": 0.11,
+  "dangerHalt": 0.09,
+  "obstacleHalt": 0.02,
+  "windowsPerTrip": 3.02,
+  "openPerTrip": 0.39,
+  "meanHaltAfterMin": 65,
+  "superiorDanger": 5,
+  "meanGroup": 2,
+  "kinds": {
+   "danger": 18,
+   "meeting": 26,
+   "trace": 19,
+   "obstacle": 8,
+   "strange": 7
+  }
+ },
+ "tine->high-wool 140min evening": {
+  "quiet": 0.61,
+  "passingOnly": 0.185,
+  "halt": 0.205,
+  "dangerHalt": 0.175,
+  "obstacleHalt": 0.03,
+  "windowsPerTrip": 2.9,
+  "openPerTrip": 0.43,
+  "meanHaltAfterMin": 77,
+  "superiorDanger": 6,
+  "meanGroup": 1,
+  "kinds": {
+   "danger": 35,
+   "trace": 15,
+   "meeting": 21,
+   "obstacle": 11,
+   "strange": 4
+  }
+ },
+ "tine->high-wool 140min night": {
+  "quiet": 0.6,
+  "passingOnly": 0.11,
+  "halt": 0.29,
+  "dangerHalt": 0.23,
+  "obstacleHalt": 0.06,
+  "windowsPerTrip": 2.81,
+  "openPerTrip": 0.46,
+  "meanHaltAfterMin": 68,
+  "superiorDanger": 10,
+  "meanGroup": 2,
+  "kinds": {
+   "danger": 46,
+   "obstacle": 15,
+   "meeting": 9,
+   "trace": 11,
+   "strange": 11
+  }
+ },
+ "highfair->shellbank 160min day": {
+  "quiet": 0.64,
+  "passingOnly": 0.23,
+  "halt": 0.13,
+  "dangerHalt": 0.11,
+  "obstacleHalt": 0.02,
+  "windowsPerTrip": 3.42,
+  "openPerTrip": 0.4,
+  "meanHaltAfterMin": 85,
+  "superiorDanger": 2,
+  "meanGroup": 1,
+  "kinds": {
+   "meeting": 24,
+   "trace": 17,
+   "strange": 9,
+   "danger": 22,
+   "obstacle": 8
+  }
+ },
+ "highfair->shellbank 160min evening": {
+  "quiet": 0.585,
+  "passingOnly": 0.225,
+  "halt": 0.19,
+  "dangerHalt": 0.15,
+  "obstacleHalt": 0.04,
+  "windowsPerTrip": 3.4,
+  "openPerTrip": 0.47,
+  "meanHaltAfterMin": 98,
+  "superiorDanger": 1,
+  "meanGroup": 2,
+  "kinds": {
+   "strange": 11,
+   "meeting": 23,
+   "obstacle": 12,
+   "danger": 30,
+   "trace": 19
+  }
+ },
+ "highfair->shellbank 160min night": {
+  "quiet": 0.595,
+  "passingOnly": 0.145,
+  "halt": 0.26,
+  "dangerHalt": 0.225,
+  "obstacleHalt": 0.035,
+  "windowsPerTrip": 3.21,
+  "openPerTrip": 0.49,
+  "meanHaltAfterMin": 80,
+  "superiorDanger": 6,
+  "meanGroup": 2,
+  "kinds": {
+   "strange": 19,
+   "danger": 45,
+   "trace": 13,
+   "meeting": 12,
+   "obstacle": 10
+  }
+ }
+}

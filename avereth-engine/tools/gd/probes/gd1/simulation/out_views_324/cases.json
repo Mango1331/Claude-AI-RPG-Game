@@ -1,0 +1,98 @@
+[
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "id": "guild-only|{\"cls\":\"warrior\"}",
+  "label": "guild-only",
+  "fallback": "wait",
+  "pair": "u7conr"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "cls": "warrior",
+  "id": "mixed|{\"cls\":\"warrior\"}",
+  "label": "mixed",
+  "fallback": "lab",
+  "pair": "u7conr"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "id": "guild-only|{\"cls\":\"mage\"}",
+  "label": "guild-only",
+  "fallback": "wait",
+  "pair": "1pj46v"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "cls": "mage",
+  "id": "mixed|{\"cls\":\"mage\"}",
+  "label": "mixed",
+  "fallback": "lab",
+  "pair": "1pj46v"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "id": "guild-only|{\"cls\":\"rogue\"}",
+  "label": "guild-only",
+  "fallback": "wait",
+  "pair": "1k8brdb"
+ },
+ {
+  "level": 1,
+  "potions": {
+   "hp": 1
+  },
+  "max_contracts": 40,
+  "stop_level": 15,
+  "max_days": 60,
+  "death_policy": "reload",
+  "strategy": "sofortkaeufer",
+  "cls": "rogue",
+  "id": "mixed|{\"cls\":\"rogue\"}",
+  "label": "mixed",
+  "fallback": "lab",
+  "pair": "1k8brdb"
+ }
+]

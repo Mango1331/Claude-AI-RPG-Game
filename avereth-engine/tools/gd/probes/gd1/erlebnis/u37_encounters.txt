@@ -1,0 +1,15 @@
+enc.t8 M15-19 L1 foes=1 [River Slime A(L3F)] ambush=false rounds=4 HP 71->min 62/80 taken=18 enemyHits=2 xp=270 dead=false pc=[Long Lunge>Razor Cut>Basic Attack]
+enc.t11 M23-25 L2 foes=1 [River Slime B(L1F)] ambush=false rounds=3 HP 57->min 57/85 taken=5 enemyHits=1 xp=90 dead=false pc=[Long Lunge>Razor Cut]
+enc.t18 M39-39 L3 foes=1 [Mill Rat A(L1F)] ambush=false rounds=2 HP 66->min 66/90 taken=0 enemyHits=0 xp=90 dead=false pc=[Razor Cut]
+enc.t20 M43-45 L3 foes=2 [Mill Rat B(L1F), Mill Rat D(L1F)] ambush=false rounds=3 HP 63->min 63/90 taken=3 enemyHits=1 xp=180 dead=false pc=[Long Lunge>Razor Cut]
+enc.t28 M61-67 L4 foes=2 [Goblin Lookout A(L4F), Goblin Lookout B(L5F)] ambush=false rounds=5 HP 49->min 10/95 taken=72 enemyHits=4 xp=885 dead=false pc=[[move]>Long Lunge>Razor Cut>Razor Cut>Razor Cut]
+enc.t35 M77-81 L6 foes=2 [Goblin Spearman A(L5F), Goblin Spearman B(L1F)] ambush=false rounds=4 HP 86->min 86/105 taken=19 enemyHits=1 xp=593 dead=false pc=[Long Lunge>Razor Cut>Razor Cut]
+enc.t41 M91-95 L7 foes=1 [Palisade Chief(L6F,elite)] ambush=false rounds=4 HP 90->min 69/135 taken=44 enemyHits=2 xp=893 dead=false pc=[Long Lunge>Razor Cut>Basic Attack]
+enc.t50 M113-113 L9 foes=1 [River Slime A(L3F)] ambush=false rounds=2 HP 69->min 69/145 taken=0 enemyHits=0 xp=270 dead=false pc=[Long Lunge]
+enc.t51 M115-115 L9 foes=1 [River Slime B(L2F)] ambush=false rounds=2 HP 69->min 69/145 taken=0 enemyHits=0 xp=180 dead=false pc=[Razor Cut]
+enc.t59 M133-141 L10 foes=1 [Bark Walker A(L14F)] ambush=true rounds=5 HP 150->min 8/150 taken=142 enemyHits=3 xp=2610 dead=false pc=[Long Lunge>Razor Cut>Razor Cut>Razor Cut>Razor Cut]
+enc.t72 M163-163 L14 foes=1 [Thorn Runner B(L5F)] ambush=false rounds=2 HP 180->min 180/180 taken=0 enemyHits=0 xp=450 dead=false pc=[[move]>Long Lunge]
+enc.t75 M169-169 L14 foes=1 [Thorn Runner C(L7F)] ambush=false rounds=2 HP 180->min 180/180 taken=0 enemyHits=0 xp=630 dead=false pc=[Long Lunge]
+enc.t95 M213-221 L15 foes=5 [Grey Wolf A(L1F), Grey Wolf B(L1F), Grey Wolf C(L1F), Grey Wolf D(L1F), Grey Wolf E(L1F)] ambush=false rounds=6 HP 172->min 160/185 taken=20 enemyHits=10 xp=225 dead=false pc=[Long Lunge>Razor Cut>Razor Cut>Razor Cut>Razor Cut]
+TOTAL {"n":13,"rounds":44,"dmg":323,"ambush":1,"nearDeath":2} pcAttackActions 32 sameSkillAsPrev 6 skillUse {"Long Lunge":11,"Razor Cut":19,"Basic Attack":2}
+levelups M19:2 M25:3 M45:4 M67:5 M67:6 M81:7 M95:8 M101:9 M115:10 M141:11 M141:12 M147:13 M147:14 M169:15 M235:16 M235:17

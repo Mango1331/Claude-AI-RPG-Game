@@ -1,0 +1,10 @@
+const T='/home/user/Claude-AI-RPG-Game/avereth-engine/tests/v4/';
+const L=await import(T+'chain_lib.js');
+const {g}=await L.withForce(L.QUIET,()=>L.registered({board:null,seed:11}));
+const s=g.state();
+console.log(Object.keys(s));
+console.log('time',JSON.stringify(s.time||s.clock||s.world?.time));
+const ls=L.listed(g);
+console.log('listings',ls.length);
+for(const q of ls)console.log(JSON.stringify({id:q.id,title:q.title,level:q.level,pay:q.payout_gold,family:q.family,hunt:q.hunt&&{species:q.hunt.species,anchor:q.hunt.anchor,min:q.hunt.min_level,max:q.hunt.max_level,at:q.hunt.at},qty:q.objectives?.map(o=>o.verb+':'+o.qty+':'+(o.what||o.anchor)),rank:q.rank}));
+const pc=s.entities.pc.sheet;console.log('pc',pc.class,pc.level,pc.xp,pc.gold,pc.hp,Object.keys(pc.skills));

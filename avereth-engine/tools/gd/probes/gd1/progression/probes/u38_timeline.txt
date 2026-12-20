@@ -1,0 +1,59 @@
+i7 decision.opened registration Guild registration 
+i7 decision.closed {"id":"dec.registration","status":"accepted"}
+i19 XP +450 (Quest XP: Remove the False Signal · Sheep Ford) -> 450
+i19 LEVEL 2 rank F need 100 free+5
+i19 LEVEL 3 rank F need 200 free+5
+i21 ASSIGN AGI+4
+i21 ASSIGN PER+6
+i39 XP +225 (Quest XP: Supply the Caravan) -> 375
+i39 LEVEL 4 rank F need 300 free+5
+i41 ASSIGN AGI+2
+i41 ASSIGN PER+3
+i51 XP +135 (Quest XP: Live Capture: River Slime · Wicker Pool) -> 210
+i67 XP +360 (Combat XP (Mill Rat B 60, Mill Rat C 180, Mill Rat D 120)) -> 570
+i67 LEVEL 5 rank F need 400 free+5
+i67 career.recorded weapon.bow,armor.Light,Precision feats:
+i71 XP +145 (Combat XP (Mill Rat A 145)) -> 315
+i71 career.recorded weapon.bow,Precision feats:
+i75 ASSIGN AGI+3
+i75 ASSIGN PER+2
+i79 XP +115 (Quest XP: Mill Rat Hunt at Ashbridge countryside) -> 430
+i81 PP Evasive Step +15 -> P1 15/50
+i95 XP +590 (Combat XP (Goblin Lookout A 260, Goblin Lookout B 330)) -> 1020
+i95 LEVEL 6 rank F need 500 free+5
+i95 PP Fan of Blades +18 -> P1 18/75
+i95 career.recorded weapon.bow,armor.Light,Precision,offense feats:
+i97 ASSIGN AGI+5
+i105 XP +590 (Combat XP (Goblin Spearman A 260, Goblin Spearman B 330)) -> 1110
+i105 LEVEL 7 rank F need 600 free+5
+i105 PP Fan of Blades +18 -> P1 36/75
+i105 career.recorded Precision,offense feats:
+i107 ASSIGN AGI+2
+i107 ASSIGN PER+3
+i119 XP +695 (Combat XP (Palisade Chief 695)) -> 1205
+i119 LEVEL 8 rank F need 700 free+5
+i119 career.recorded weapon.bow,armor.Light,Precision feats:
+i121 ASSIGN PER+5
+i127 XP +750 (Quest XP: Clear Mossback Warrens, level 1) -> 1255
+i127 LEVEL 9 rank F need 800 free+5
+i129 ASSIGN AGI+5
+
+XP by reason head: { Quest: 1675, Combat: 2380 } total 4055
+user inputs 64 final level 9 free point waits (messages): [
+  2, 2, 8, 2,
+  2, 2, 2
+]
+event kinds (selected): {
+  'creation.class_selected': 1,
+  'decision.opened': 1,
+  'decision.closed': 1,
+  'quest.status': 10,
+  'xp.changed': 10,
+  'level.up': 8,
+  'stat.assigned': 11,
+  'entity.status': 9,
+  'career.recorded': 5,
+  'growth.session': 1,
+  'skill.progress': 3,
+  'growth.noted': 1
+}

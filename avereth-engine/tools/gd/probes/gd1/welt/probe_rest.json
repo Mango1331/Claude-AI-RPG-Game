@@ -1,0 +1,206 @@
+{
+ "loc.clearing sleep 22:00 8h  safety=exposed": {
+  "open": 0.2175,
+  "cutShort": 0.135,
+  "eventAtEnd": 0,
+  "byKind": {
+   "danger": 19,
+   "strange": 23,
+   "obstacle": 12,
+   "trace": 23,
+   "meeting": 10
+  },
+  "shelterKeptWeather": 0,
+  "meanCutAfterMin": 215,
+  "meanLostHpPctOfMax": 44.2,
+  "watchSeen": 0,
+  "watchMissed": 0
+ },
+ "loc.clearing sleep 22:00 8h (PC watches, no recovery) safety=exposed": {
+  "open": 0.2175,
+  "cutShort": 0.135,
+  "eventAtEnd": 0,
+  "byKind": {
+   "danger": 19,
+   "strange": 23,
+   "obstacle": 12,
+   "trace": 23,
+   "meeting": 10
+  },
+  "shelterKeptWeather": 0,
+  "meanCutAfterMin": 215,
+  "meanLostHpPctOfMax": 44.2,
+  "watchSeen": 13,
+  "watchMissed": 6
+ },
+ "loc.clearing rest 14:00 2h  safety=exposed": {
+  "open": 0.1675,
+  "cutShort": 0.08,
+  "eventAtEnd": 0,
+  "byKind": {
+   "meeting": 21,
+   "trace": 14,
+   "danger": 9,
+   "obstacle": 5,
+   "strange": 18
+  },
+  "shelterKeptWeather": 0,
+  "meanCutAfterMin": 59.3,
+  "meanLostHpPctOfMax": 10.1,
+  "watchSeen": 0,
+  "watchMissed": 0
+ },
+ "loc.clearing rest 14:00 2h (PC watches, no recovery) safety=exposed": {
+  "open": 0.1675,
+  "cutShort": 0.08,
+  "eventAtEnd": 0,
+  "byKind": {
+   "meeting": 21,
+   "trace": 14,
+   "danger": 9,
+   "obstacle": 5,
+   "strange": 18
+  },
+  "shelterKeptWeather": 0,
+  "meanCutAfterMin": 59.3,
+  "meanLostHpPctOfMax": 10.1,
+  "watchSeen": 5,
+  "watchMissed": 4
+ },
+ "loc.clearing rest 19:30 1h  safety=exposed": {
+  "open": 0.1825,
+  "cutShort": 0.0875,
+  "eventAtEnd": 0,
+  "byKind": {
+   "trace": 17,
+   "meeting": 21,
+   "danger": 10,
+   "strange": 13,
+   "obstacle": 12
+  },
+  "shelterKeptWeather": 0,
+  "meanCutAfterMin": 30.5,
+  "meanLostHpPctOfMax": 4.9,
+  "watchSeen": 0,
+  "watchMissed": 0
+ },
+ "loc.clearing rest 19:30 1h (PC watches, no recovery) safety=exposed": {
+  "open": 0.1825,
+  "cutShort": 0.0875,
+  "eventAtEnd": 0,
+  "byKind": {
+   "trace": 17,
+   "meeting": 21,
+   "danger": 10,
+   "strange": 13,
+   "obstacle": 12
+  },
+  "shelterKeptWeather": 0,
+  "meanCutAfterMin": 30.5,
+  "meanLostHpPctOfMax": 4.9,
+  "watchSeen": 6,
+  "watchMissed": 4
+ },
+ "loc.overhang sleep 22:00 8h  safety=sheltered": {
+  "open": 0.2175,
+  "cutShort": 0.12,
+  "eventAtEnd": 0,
+  "byKind": {
+   "danger": 19,
+   "strange": 23,
+   "obstacle": 12,
+   "trace": 23,
+   "meeting": 10
+  },
+  "shelterKeptWeather": 6,
+  "meanCutAfterMin": 214.7,
+  "meanLostHpPctOfMax": 44.2,
+  "watchSeen": 0,
+  "watchMissed": 0
+ },
+ "loc.overhang sleep 22:00 8h (PC watches, no recovery) safety=sheltered": {
+  "open": 0.2175,
+  "cutShort": 0.12,
+  "eventAtEnd": 0,
+  "byKind": {
+   "danger": 19,
+   "strange": 23,
+   "obstacle": 12,
+   "trace": 23,
+   "meeting": 10
+  },
+  "shelterKeptWeather": 6,
+  "meanCutAfterMin": 214.7,
+  "meanLostHpPctOfMax": 44.2,
+  "watchSeen": 13,
+  "watchMissed": 6
+ },
+ "loc.overhang rest 14:00 2h  safety=sheltered": {
+  "open": 0.1675,
+  "cutShort": 0.0725,
+  "eventAtEnd": 0,
+  "byKind": {
+   "meeting": 21,
+   "trace": 14,
+   "danger": 9,
+   "obstacle": 5,
+   "strange": 18
+  },
+  "shelterKeptWeather": 3,
+  "meanCutAfterMin": 60.3,
+  "meanLostHpPctOfMax": 9.9,
+  "watchSeen": 0,
+  "watchMissed": 0
+ },
+ "loc.overhang rest 14:00 2h (PC watches, no recovery) safety=sheltered": {
+  "open": 0.1675,
+  "cutShort": 0.0725,
+  "eventAtEnd": 0,
+  "byKind": {
+   "meeting": 21,
+   "trace": 14,
+   "danger": 9,
+   "obstacle": 5,
+   "strange": 18
+  },
+  "shelterKeptWeather": 3,
+  "meanCutAfterMin": 60.3,
+  "meanLostHpPctOfMax": 9.9,
+  "watchSeen": 5,
+  "watchMissed": 4
+ },
+ "loc.overhang rest 19:30 1h  safety=sheltered": {
+  "open": 0.1825,
+  "cutShort": 0.0675,
+  "eventAtEnd": 0,
+  "byKind": {
+   "trace": 17,
+   "meeting": 21,
+   "danger": 10,
+   "strange": 13,
+   "obstacle": 12
+  },
+  "shelterKeptWeather": 8,
+  "meanCutAfterMin": 30.3,
+  "meanLostHpPctOfMax": 5,
+  "watchSeen": 0,
+  "watchMissed": 0
+ },
+ "loc.overhang rest 19:30 1h (PC watches, no recovery) safety=sheltered": {
+  "open": 0.1825,
+  "cutShort": 0.0675,
+  "eventAtEnd": 0,
+  "byKind": {
+   "trace": 17,
+   "meeting": 21,
+   "danger": 10,
+   "strange": 13,
+   "obstacle": 12
+  },
+  "shelterKeptWeather": 8,
+  "meanCutAfterMin": 30.3,
+  "meanLostHpPctOfMax": 5,
+  "watchSeen": 6,
+  "watchMissed": 4
+ }
+}

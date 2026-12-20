@@ -1,0 +1,111 @@
+i7 decision.opened registration Guild registration 
+i7 decision.opened payment Guild registration fee 
+i9 decision.closed {"id":"dec.registration","status":"accepted"}
+i9 decision.closed {"id":"dec.pay.t4.2","status":"accepted"}
+i17 XP +180 (Combat XP (Wolf A 60, Wolf B 60, Wolf C 60)) -> 180
+i17 LEVEL 2 rank F need 100 free+5
+i17 PP Arcane Wave +18 -> P1 18/75
+i17 career.recorded Arcane,offense feats:
+i19 ASSIGN INT+5
+i27 XP +115 (Quest XP: Word from the Charcoal-Burner's Hut) -> 195
+i45 XP +590 (Combat XP (Goblins A 130, Goblins B 130, Goblins C 130, Gobl) -> 785
+i45 LEVEL 3 rank F need 200 free+5
+i45 LEVEL 4 rank F need 300 free+5
+i45 PP Arcane Wave +18 -> P1 36/75
+i45 PP Basic Attack +18 -> P1 18/50
+i45 career.recorded Arcane,offense feats:
+i47 ASSIGN INT+4
+i47 ASSIGN WIL+2
+i47 ASSIGN AGI+2
+i47 ASSIGN PER+2
+i53 XP +450 (Quest XP: Goblins at the Mill Ford) -> 735
+i53 LEVEL 5 rank F need 400 free+5
+i57 decision.opened purchase a room and a bath 
+i58 decision.opened purchase a room and a bath 
+i58 decision.closed {"id":"dec.t27.1","status":"expired"}
+i69 ASSIGN INT+3
+i69 ASSIGN AGI+2
+i81 XP +600 (Combat XP (Restless Skeleton A 60, Restless Skeleton B 300, ) -> 935
+i81 LEVEL 6 rank F need 500 free+5
+i81 PP Arcane Wave +18 -> P1 54/75
+i81 career.recorded Arcane,offense feats:
+i83 ASSIGN INT+4
+i83 ASSIGN AGI+1
+i89 XP +60 (Combat XP (Skeletal Gravekeeper A 60)) -> 495
+i89 career.recorded Arcane,offense feats:
+i95 XP +630 (Combat XP (Gallery Warden 630)) -> 1125
+i95 LEVEL 7 rank F need 600 free+5
+i95 PP Flame Lance +18 -> P1 18/75
+i95 career.recorded Arcane,offense feats:
+i101 XP +750 (Quest XP: Clear Old Crown Catacombs, Level 1) -> 1275
+i101 LEVEL 8 rank F need 700 free+5
+i109 ASSIGN INT+6
+i109 ASSIGN WIL+2
+i109 ASSIGN AGI+2
+i113 XP +240 (Combat XP (Boar Sounder A 60, Boar Sounder B 60, Boar Sounde) -> 815
+i113 LEVEL 9 rank F need 800 free+5
+i113 career.recorded Arcane,offense feats:
+i115 ASSIGN INT+3
+i115 ASSIGN WIL+2
+i123 XP +475 (Combat XP (Boars A 475)) -> 490
+i123 PP Flame Lance +18 -> P1 36/75
+i123 career.recorded Arcane,offense feats:
+i127 XP +255 (Combat XP (Boars B 255)) -> 745
+i127 career.recorded Arcane,offense feats:
+i131 XP +1125 (Quest XP: Cull Boars in the Hollowbrook Orchards) -> 1870
+i131 LEVEL 10 rank F need 900 free+5
+i133 ASSIGN INT+5
+i145 XP +130 (Combat XP (Goblins E 130)) -> 1100
+i145 LEVEL 11 rank F need 1000 free+5
+i145 career.recorded Arcane,offense feats:
+i149 XP +130 (Combat XP (Goblins I 130)) -> 230
+i149 career.recorded Arcane,offense feats:
+i153 XP +130 (Combat XP (Goblins J 130)) -> 360
+i153 career.recorded Arcane,offense feats:
+i157 XP +65 (Combat XP (Goblins K 65)) -> 425
+i157 career.recorded Arcane,offense feats:
+i161 XP +300 (Quest XP: Cull Goblins at the Mill Ford) -> 725
+i181 XP +180 (Combat XP (Wolf D 60, Wolf E 60, Wolf F 60)) -> 905
+i181 career.recorded Arcane,offense feats:
+i185 XP +150 (Quest XP: Cull Wolves on the Alderwatch Countryside) -> 1055
+i191 decision.opened sale F-Rank Wolf Pelt 
+i191 decision.opened sale F-Rank Wolf Fang 
+i191 decision.opened sale F-Rank Restless Skeleton Bone 
+i191 decision.opened sale F-Rank Armoured Skeleton Bone 
+i191 decision.opened sale F-Rank Boar Sounder Hide 
+i191 decision.opened sale F-Rank Boar Sounder Tusk 
+i191 decision.opened sale F-Rank Boars Hide 
+i191 decision.opened sale F-Rank Boars Tusk 
+i191 decision.opened sale F-Rank Restless Skeleton Grave Dust 
+i191 decision.opened sale F-Rank Skeletal Gravekeeper Bone 
+i191 decision.opened sale F-Rank Armoured Skeleton Grave Dust 
+i192 decision.closed {"id":"dec.t89.1","status":"expired"}
+i192 decision.closed {"id":"dec.t89.2","status":"expired"}
+i192 decision.closed {"id":"dec.t89.3","status":"expired"}
+i192 decision.closed {"id":"dec.t89.4","status":"expired"}
+i192 decision.closed {"id":"dec.t89.5","status":"expired"}
+i192 decision.closed {"id":"dec.t89.6","status":"expired"}
+i192 decision.closed {"id":"dec.t89.7","status":"expired"}
+i192 decision.closed {"id":"dec.t89.8","status":"expired"}
+i192 decision.closed {"id":"dec.t89.9","status":"expired"}
+i192 decision.closed {"id":"dec.t89.10","status":"expired"}
+i192 decision.closed {"id":"dec.t89.11","status":"expired"}
+
+XP by reason head: { Combat: 3665, Quest: 2890 } total 6555
+user inputs 98 final level 11 free point waits (messages): [
+   2, 2, 16, 2,
+  14, 2,  2
+]
+event kinds (selected): {
+  'creation.class_selected': 1,
+  'decision.opened': 15,
+  'decision.closed': 14,
+  'quest.status': 17,
+  'entity.status': 25,
+  'xp.changed': 19,
+  'level.up': 10,
+  'skill.progress': 6,
+  'growth.noted': 3,
+  'career.recorded': 13,
+  'stat.assigned': 15
+}

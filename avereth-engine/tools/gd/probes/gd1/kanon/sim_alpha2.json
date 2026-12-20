@@ -1,0 +1,7 @@
+{"scenarios":[
+ {"id":"rogueL5-wolfL7-normal","pc":{"id":"rogue-0-5","class":"rogue","level":5,"skills":["rogue.guarded_cut","rogue.piercing_thrust"]},"opponent":{"anchor":"wolf","level":7,"count":1},"band":"SHORT","tactic":"skill"},
+ {"id":"rogueL5-wolfL7-elite","pc":{"id":"rogue-0-5","class":"rogue","level":5,"skills":["rogue.guarded_cut","rogue.piercing_thrust"]},"opponent":{"anchor":"wolf","level":7,"count":1,"type":"elite"},"band":"SHORT","tactic":"skill"},
+ {"id":"rogueL5-wolfL4x3-skill","pc":{"id":"rogue-0-5","class":"rogue","level":5,"skills":["rogue.guarded_cut","rogue.piercing_thrust"]},"opponent":{"anchor":"wolf","level":4,"count":3},"band":"SHORT","tactic":"skill"},
+ {"id":"warriorL10-boarL10-elite","pc":{"id":"warrior-0-10","class":"warrior","level":10,"skills":["warrior.heavy_slash","warrior.guard"]},"opponent":{"anchor":"boar","level":10,"count":1,"type":"elite"},"band":"ENGAGED","tactic":"skill"},
+ {"id":"warriorL10-boarL13-elite","pc":{"id":"warrior-0-10","class":"warrior","level":10,"skills":["warrior.heavy_slash","warrior.guard"]},"opponent":{"anchor":"boar","level":13,"count":1,"type":"elite"},"band":"ENGAGED","tactic":"skill"}
+],"smoke":[]}

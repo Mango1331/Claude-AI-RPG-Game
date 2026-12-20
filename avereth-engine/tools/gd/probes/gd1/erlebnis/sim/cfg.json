@@ -1,0 +1,1445 @@
+{
+ "scenarios": [
+  {
+   "id": "warrior-L3-gob2same-skill",
+   "pc": {
+    "id": "warrior-3",
+    "class": "warrior",
+    "level": 3,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 1,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L3-gob2same-defensive",
+   "pc": {
+    "id": "warrior-3",
+    "class": "warrior",
+    "level": 3,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 1,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L3-wolf3same-skill",
+   "pc": {
+    "id": "warrior-3",
+    "class": "warrior",
+    "level": 3,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 3,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L3-wolf3same-defensive",
+   "pc": {
+    "id": "warrior-3",
+    "class": "warrior",
+    "level": 3,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 3,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L3-gobElitep2-skill",
+   "pc": {
+    "id": "warrior-3",
+    "class": "warrior",
+    "level": 3,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 5,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L3-gobElitep2-defensive",
+   "pc": {
+    "id": "warrior-3",
+    "class": "warrior",
+    "level": 3,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 5,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L3-bearp3-skill",
+   "pc": {
+    "id": "warrior-3",
+    "class": "warrior",
+    "level": 3,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 6,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L3-bearp3-defensive",
+   "pc": {
+    "id": "warrior-3",
+    "class": "warrior",
+    "level": 3,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 6,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L8-gob2same-skill",
+   "pc": {
+    "id": "warrior-8",
+    "class": "warrior",
+    "level": 8,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 6,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L8-gob2same-defensive",
+   "pc": {
+    "id": "warrior-8",
+    "class": "warrior",
+    "level": 8,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 6,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L8-wolf3same-skill",
+   "pc": {
+    "id": "warrior-8",
+    "class": "warrior",
+    "level": 8,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 8,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L8-wolf3same-defensive",
+   "pc": {
+    "id": "warrior-8",
+    "class": "warrior",
+    "level": 8,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 8,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L8-gobElitep2-skill",
+   "pc": {
+    "id": "warrior-8",
+    "class": "warrior",
+    "level": 8,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 10,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L8-gobElitep2-defensive",
+   "pc": {
+    "id": "warrior-8",
+    "class": "warrior",
+    "level": 8,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 10,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L8-bearp3-skill",
+   "pc": {
+    "id": "warrior-8",
+    "class": "warrior",
+    "level": 8,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 11,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L8-bearp3-defensive",
+   "pc": {
+    "id": "warrior-8",
+    "class": "warrior",
+    "level": 8,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 11,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L13-gob2same-skill",
+   "pc": {
+    "id": "warrior-13",
+    "class": "warrior",
+    "level": 13,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 11,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L13-gob2same-defensive",
+   "pc": {
+    "id": "warrior-13",
+    "class": "warrior",
+    "level": 13,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 11,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L13-wolf3same-skill",
+   "pc": {
+    "id": "warrior-13",
+    "class": "warrior",
+    "level": 13,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 13,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L13-wolf3same-defensive",
+   "pc": {
+    "id": "warrior-13",
+    "class": "warrior",
+    "level": 13,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 13,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L13-gobElitep2-skill",
+   "pc": {
+    "id": "warrior-13",
+    "class": "warrior",
+    "level": 13,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 15,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L13-gobElitep2-defensive",
+   "pc": {
+    "id": "warrior-13",
+    "class": "warrior",
+    "level": 13,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 15,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "warrior-L13-bearp3-skill",
+   "pc": {
+    "id": "warrior-13",
+    "class": "warrior",
+    "level": 13,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.cleave"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 16,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "warrior-L13-bearp3-defensive",
+   "pc": {
+    "id": "warrior-13",
+    "class": "warrior",
+    "level": 13,
+    "skills": [
+     "warrior.heavy_slash",
+     "warrior.guard"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 16,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L3-gob2same-skill",
+   "pc": {
+    "id": "mage-3",
+    "class": "mage",
+    "level": 3,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 1,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L3-gob2same-defensive",
+   "pc": {
+    "id": "mage-3",
+    "class": "mage",
+    "level": 3,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 1,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L3-wolf3same-skill",
+   "pc": {
+    "id": "mage-3",
+    "class": "mage",
+    "level": 3,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 3,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L3-wolf3same-defensive",
+   "pc": {
+    "id": "mage-3",
+    "class": "mage",
+    "level": 3,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 3,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L3-gobElitep2-skill",
+   "pc": {
+    "id": "mage-3",
+    "class": "mage",
+    "level": 3,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 5,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L3-gobElitep2-defensive",
+   "pc": {
+    "id": "mage-3",
+    "class": "mage",
+    "level": 3,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 5,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L3-bearp3-skill",
+   "pc": {
+    "id": "mage-3",
+    "class": "mage",
+    "level": 3,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 6,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L3-bearp3-defensive",
+   "pc": {
+    "id": "mage-3",
+    "class": "mage",
+    "level": 3,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 6,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L8-gob2same-skill",
+   "pc": {
+    "id": "mage-8",
+    "class": "mage",
+    "level": 8,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 6,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L8-gob2same-defensive",
+   "pc": {
+    "id": "mage-8",
+    "class": "mage",
+    "level": 8,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 6,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L8-wolf3same-skill",
+   "pc": {
+    "id": "mage-8",
+    "class": "mage",
+    "level": 8,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 8,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L8-wolf3same-defensive",
+   "pc": {
+    "id": "mage-8",
+    "class": "mage",
+    "level": 8,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 8,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L8-gobElitep2-skill",
+   "pc": {
+    "id": "mage-8",
+    "class": "mage",
+    "level": 8,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 10,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L8-gobElitep2-defensive",
+   "pc": {
+    "id": "mage-8",
+    "class": "mage",
+    "level": 8,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 10,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L8-bearp3-skill",
+   "pc": {
+    "id": "mage-8",
+    "class": "mage",
+    "level": 8,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 11,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L8-bearp3-defensive",
+   "pc": {
+    "id": "mage-8",
+    "class": "mage",
+    "level": 8,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 11,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L13-gob2same-skill",
+   "pc": {
+    "id": "mage-13",
+    "class": "mage",
+    "level": 13,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 11,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L13-gob2same-defensive",
+   "pc": {
+    "id": "mage-13",
+    "class": "mage",
+    "level": 13,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 11,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L13-wolf3same-skill",
+   "pc": {
+    "id": "mage-13",
+    "class": "mage",
+    "level": 13,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 13,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L13-wolf3same-defensive",
+   "pc": {
+    "id": "mage-13",
+    "class": "mage",
+    "level": 13,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 13,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L13-gobElitep2-skill",
+   "pc": {
+    "id": "mage-13",
+    "class": "mage",
+    "level": 13,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 15,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L13-gobElitep2-defensive",
+   "pc": {
+    "id": "mage-13",
+    "class": "mage",
+    "level": 13,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 15,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "mage-L13-bearp3-skill",
+   "pc": {
+    "id": "mage-13",
+    "class": "mage",
+    "level": 13,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 16,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "mage-L13-bearp3-defensive",
+   "pc": {
+    "id": "mage-13",
+    "class": "mage",
+    "level": 13,
+    "skills": [
+     "mage.flame_lance",
+     "mage.arcane_wave"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 16,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L3-gob2same-skill",
+   "pc": {
+    "id": "rogue-3",
+    "class": "rogue",
+    "level": 3,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 1,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L3-gob2same-defensive",
+   "pc": {
+    "id": "rogue-3",
+    "class": "rogue",
+    "level": 3,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 1,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L3-wolf3same-skill",
+   "pc": {
+    "id": "rogue-3",
+    "class": "rogue",
+    "level": 3,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 3,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L3-wolf3same-defensive",
+   "pc": {
+    "id": "rogue-3",
+    "class": "rogue",
+    "level": 3,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 3,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L3-gobElitep2-skill",
+   "pc": {
+    "id": "rogue-3",
+    "class": "rogue",
+    "level": 3,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 5,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L3-gobElitep2-defensive",
+   "pc": {
+    "id": "rogue-3",
+    "class": "rogue",
+    "level": 3,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 5,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L3-bearp3-skill",
+   "pc": {
+    "id": "rogue-3",
+    "class": "rogue",
+    "level": 3,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 6,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L3-bearp3-defensive",
+   "pc": {
+    "id": "rogue-3",
+    "class": "rogue",
+    "level": 3,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 6,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L8-gob2same-skill",
+   "pc": {
+    "id": "rogue-8",
+    "class": "rogue",
+    "level": 8,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 6,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L8-gob2same-defensive",
+   "pc": {
+    "id": "rogue-8",
+    "class": "rogue",
+    "level": 8,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 6,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L8-wolf3same-skill",
+   "pc": {
+    "id": "rogue-8",
+    "class": "rogue",
+    "level": 8,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 8,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L8-wolf3same-defensive",
+   "pc": {
+    "id": "rogue-8",
+    "class": "rogue",
+    "level": 8,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 8,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L8-gobElitep2-skill",
+   "pc": {
+    "id": "rogue-8",
+    "class": "rogue",
+    "level": 8,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 10,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L8-gobElitep2-defensive",
+   "pc": {
+    "id": "rogue-8",
+    "class": "rogue",
+    "level": 8,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 10,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L8-bearp3-skill",
+   "pc": {
+    "id": "rogue-8",
+    "class": "rogue",
+    "level": 8,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 11,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L8-bearp3-defensive",
+   "pc": {
+    "id": "rogue-8",
+    "class": "rogue",
+    "level": 8,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 11,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L13-gob2same-skill",
+   "pc": {
+    "id": "rogue-13",
+    "class": "rogue",
+    "level": 13,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 11,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L13-gob2same-defensive",
+   "pc": {
+    "id": "rogue-13",
+    "class": "rogue",
+    "level": 13,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 11,
+    "count": 2,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L13-wolf3same-skill",
+   "pc": {
+    "id": "rogue-13",
+    "class": "rogue",
+    "level": 13,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 13,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L13-wolf3same-defensive",
+   "pc": {
+    "id": "rogue-13",
+    "class": "rogue",
+    "level": 13,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "wolf",
+    "level": 13,
+    "count": 3,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L13-gobElitep2-skill",
+   "pc": {
+    "id": "rogue-13",
+    "class": "rogue",
+    "level": 13,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 15,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L13-gobElitep2-defensive",
+   "pc": {
+    "id": "rogue-13",
+    "class": "rogue",
+    "level": 13,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "goblin",
+    "level": 15,
+    "count": 1,
+    "type": "elite"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  },
+  {
+   "id": "rogue-L13-bearp3-skill",
+   "pc": {
+    "id": "rogue-13",
+    "class": "rogue",
+    "level": 13,
+    "skills": [
+     "rogue.long_lunge",
+     "rogue.razor_cut"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 16,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "skill"
+  },
+  {
+   "id": "rogue-L13-bearp3-defensive",
+   "pc": {
+    "id": "rogue-13",
+    "class": "rogue",
+    "level": 13,
+    "skills": [
+     "rogue.razor_cut",
+     "rogue.evasive_step"
+    ]
+   },
+   "opponent": {
+    "anchor": "bear",
+    "level": 16,
+    "count": 1,
+    "type": "normal"
+   },
+   "band": "MEDIUM",
+   "tactic": "defensive"
+  }
+ ],
+ "smoke": []
+}

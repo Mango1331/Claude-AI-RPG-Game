@@ -1,0 +1,183 @@
+fights 21800 with errors 2816
+warrior-0-1-wolf-0-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=98±0 maxHp=85 skills={"warrior.basic_attack":2}
+warrior-0-1-boar--1-2-ENGAGED n=100 win%=100 rounds=7.00±0.00 distinctRounds=1 winHP%=72±3 maxHp=85 skills={"warrior.basic_attack":6}
+warrior-0-1-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=88±1 maxHp=85 skills={"warrior.basic_attack":2}
+warrior-0-1-wolf-0-1-MEDIUM ALL-ERROR
+warrior-0-1-boar--1-2-MEDIUM n=42 win%=100 rounds=8.00±0.00 distinctRounds=1 winHP%=68±0 maxHp=85 skills={"warrior.basic_attack":6}
+warrior-0-1-wolf-2-1-MEDIUM ALL-ERROR
+warrior-0-5-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.34±0.47 distinctRounds=2 winHP%=95±2 maxHp=155 skills={"warrior.heavy_slash":1}
+warrior-0-5-boar--1-2-ENGAGED n=100 win%=100 rounds=4.89±0.34 distinctRounds=3 winHP%=74±3 maxHp=155 skills={"warrior.heavy_slash":4}
+warrior-0-5-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.96±0.20 distinctRounds=2 winHP%=87±1 maxHp=155 skills={"warrior.heavy_slash":2}
+warrior-0-5-wolf-0-1-MEDIUM ALL-ERROR
+warrior-0-5-boar--1-2-MEDIUM ALL-ERROR
+warrior-0-5-wolf-2-1-MEDIUM ALL-ERROR
+warrior-0-10-wolf-0-1-ENGAGED n=100 win%=100 rounds=4.84±0.54 distinctRounds=2 winHP%=88±2 maxHp=245 skills={"warrior.guard":2,"warrior.heavy_slash":2}
+warrior-0-10-boar--1-2-ENGAGED n=100 win%=100 rounds=10.12±1.53 distinctRounds=4 winHP%=47±9 maxHp=245 skills={"warrior.guard":3,"warrior.heavy_slash":3}
+warrior-0-10-wolf-2-1-ENGAGED n=100 win%=100 rounds=4.88±0.47 distinctRounds=2 winHP%=83±2 maxHp=245 skills={"warrior.guard":2,"warrior.heavy_slash":2}
+warrior-0-10-wolf-0-1-MEDIUM n=100 win%=100 rounds=4.74±0.67 distinctRounds=2 winHP%=93±2 maxHp=245 skills={"warrior.guard":2,"warrior.heavy_slash":2}
+warrior-0-10-boar--1-2-MEDIUM n=100 win%=100 rounds=9.98±1.61 distinctRounds=4 winHP%=62±9 maxHp=245 skills={"warrior.guard":5,"warrior.heavy_slash":5}
+warrior-0-10-wolf-2-1-MEDIUM n=100 win%=100 rounds=4.92±0.39 distinctRounds=2 winHP%=90±2 maxHp=245 skills={"warrior.guard":2,"warrior.heavy_slash":2}
+warrior-0-14-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.96±0.20 distinctRounds=2 winHP%=88±1 maxHp=315 skills={"warrior.heavy_slash":2}
+warrior-0-14-boar--1-2-ENGAGED n=100 win%=100 rounds=6.27±0.77 distinctRounds=4 winHP%=41±9 maxHp=315 skills={"warrior.heavy_slash":6}
+warrior-0-14-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.96±0.20 distinctRounds=2 winHP%=85±2 maxHp=315 skills={"warrior.heavy_slash":2}
+warrior-0-14-wolf-0-1-MEDIUM ALL-ERROR
+warrior-0-14-boar--1-2-MEDIUM ALL-ERROR
+warrior-0-14-wolf-2-1-MEDIUM ALL-ERROR
+warrior-0-15-wolf-0-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=88±0 maxHp=330 skills={"warrior.basic_attack":2}
+warrior-0-15-boar--1-2-ENGAGED n=100 win%=100 rounds=7.00±0.00 distinctRounds=1 winHP%=33±1 maxHp=330 skills={"warrior.basic_attack":6}
+warrior-0-15-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=85±1 maxHp=330 skills={"warrior.basic_attack":2}
+warrior-0-15-wolf-0-1-MEDIUM ALL-ERROR
+warrior-0-15-boar--1-2-MEDIUM ALL-ERROR
+warrior-0-15-wolf-2-1-MEDIUM ALL-ERROR
+warrior-1-1-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=93±0 maxHp=85 skills={"warrior.cleave":1}
+warrior-1-1-boar--1-2-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=71±8 maxHp=85 skills={"warrior.cleave":2}
+warrior-1-1-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=76±1 maxHp=85 skills={"warrior.cleave":2}
+warrior-1-1-wolf-0-1-MEDIUM ALL-ERROR
+warrior-1-1-boar--1-2-MEDIUM n=42 win%=100 rounds=4.00±0.00 distinctRounds=1 winHP%=62±1 maxHp=85 skills={"warrior.cleave":2}
+warrior-1-1-wolf-2-1-MEDIUM ALL-ERROR
+warrior-1-5-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.91±0.29 distinctRounds=2 winHP%=87±2 maxHp=155 skills={"warrior.cleave":2}
+warrior-1-5-boar--1-2-ENGAGED n=100 win%=100 rounds=3.26±0.44 distinctRounds=2 winHP%=67±4 maxHp=155 skills={"warrior.cleave":2}
+warrior-1-5-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=80±1 maxHp=155 skills={"warrior.cleave":2}
+warrior-1-5-wolf-0-1-MEDIUM ALL-ERROR
+warrior-1-5-boar--1-2-MEDIUM ALL-ERROR
+warrior-1-5-wolf-2-1-MEDIUM ALL-ERROR
+warrior-1-10-wolf-0-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=85±1 maxHp=245 skills={"warrior.cleave":2}
+warrior-1-10-boar--1-2-ENGAGED n=100 win%=100 rounds=4.00±0.00 distinctRounds=1 winHP%=50±1 maxHp=245 skills={"warrior.cleave":3}
+warrior-1-10-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=81±1 maxHp=245 skills={"warrior.cleave":2}
+warrior-1-10-wolf-0-1-MEDIUM ALL-ERROR
+warrior-1-10-boar--1-2-MEDIUM ALL-ERROR
+warrior-1-10-wolf-2-1-MEDIUM ALL-ERROR
+warrior-1-14-wolf-0-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=85±1 maxHp=315 skills={"warrior.basic_attack":2}
+warrior-1-14-boar--1-2-ENGAGED n=100 win%=100 rounds=7.00±0.00 distinctRounds=1 winHP%=19±2 maxHp=315 skills={"warrior.basic_attack":6}
+warrior-1-14-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=82±1 maxHp=315 skills={"warrior.basic_attack":2}
+warrior-1-14-wolf-0-1-MEDIUM ALL-ERROR
+warrior-1-14-boar--1-2-MEDIUM ALL-ERROR
+warrior-1-14-wolf-2-1-MEDIUM ALL-ERROR
+warrior-1-15-wolf-0-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=85±1 maxHp=330 skills={"warrior.cleave":2}
+warrior-1-15-boar--1-2-ENGAGED n=100 win%=100 rounds=4.00±0.00 distinctRounds=1 winHP%=47±1 maxHp=330 skills={"warrior.cleave":3}
+warrior-1-15-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=82±1 maxHp=330 skills={"warrior.cleave":2}
+warrior-1-15-wolf-0-1-MEDIUM ALL-ERROR
+warrior-1-15-boar--1-2-MEDIUM ALL-ERROR
+warrior-1-15-wolf-2-1-MEDIUM ALL-ERROR
+mage-0-1-wolf-0-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=93±0 maxHp=80 skills={"mage.arcane_ward":1,"mage.arcane_bolt":1}
+mage-0-1-boar--1-2-ENGAGED n=100 win%=100 rounds=8.46±0.89 distinctRounds=2 winHP%=51±11 maxHp=80 skills={"mage.arcane_ward":4,"mage.arcane_bolt":3,"mage.basic_attack":1}
+mage-0-1-wolf-2-1-ENGAGED n=100 win%=100 rounds=4.32±0.95 distinctRounds=2 winHP%=79±6 maxHp=80 skills={"mage.arcane_ward":2,"mage.arcane_bolt":2}
+mage-0-1-wolf-0-1-MEDIUM n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=80 skills={"mage.arcane_ward":1,"mage.arcane_bolt":1}
+mage-0-1-boar--1-2-MEDIUM n=100 win%=100 rounds=8.42±0.95 distinctRounds=3 winHP%=63±8 maxHp=80 skills={"mage.arcane_ward":4,"mage.arcane_bolt":3,"mage.basic_attack":1}
+mage-0-1-wolf-2-1-MEDIUM n=100 win%=100 rounds=4.08±1.00 distinctRounds=2 winHP%=93±7 maxHp=80 skills={"mage.arcane_ward":1,"mage.arcane_bolt":1}
+mage-0-5-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=86±1 maxHp=100 skills={"mage.arcane_bolt":1}
+mage-0-5-boar--1-2-ENGAGED n=100 win%=100 rounds=4.69±0.54 distinctRounds=3 winHP%=18±13 maxHp=100 skills={"mage.arcane_bolt":4}
+mage-0-5-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.70±0.46 distinctRounds=2 winHP%=68±9 maxHp=100 skills={"mage.arcane_bolt":2}
+mage-0-5-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=100 skills={"mage.arcane_bolt":1}
+mage-0-5-boar--1-2-MEDIUM n=100 win%=100 rounds=4.75±0.50 distinctRounds=3 winHP%=47±11 maxHp=100 skills={"mage.arcane_bolt":4}
+mage-0-5-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.81±0.39 distinctRounds=2 winHP%=85±7 maxHp=100 skills={"mage.arcane_bolt":2}
+mage-0-10-wolf-0-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=62±1 maxHp=125 skills={"mage.basic_attack":2}
+mage-0-10-boar--1-2-ENGAGED n=100 win%=0 rounds=3.01±0.10 distinctRounds=2 winHP%=NaN±NaN maxHp=125 skills={"mage.basic_attack":2}
+mage-0-10-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=54±2 maxHp=125 skills={"mage.basic_attack":2}
+mage-0-10-wolf-0-1-MEDIUM n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=81±1 maxHp=125 skills={"mage.basic_attack":2}
+mage-0-10-boar--1-2-MEDIUM n=100 win%=0 rounds=5.01±0.10 distinctRounds=2 winHP%=NaN±NaN maxHp=125 skills={"mage.basic_attack":3}
+mage-0-10-wolf-2-1-MEDIUM n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=76±1 maxHp=125 skills={"mage.basic_attack":2}
+mage-0-14-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.15±0.36 distinctRounds=2 winHP%=75±8 maxHp=145 skills={"mage.arcane_bolt":1}
+mage-0-14-boar--1-2-ENGAGED n=100 win%=4 rounds=3.47±0.50 distinctRounds=2 winHP%=7±7 maxHp=145 skills={"mage.arcane_bolt":1}
+mage-0-14-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.76±0.43 distinctRounds=2 winHP%=55±11 maxHp=145 skills={"mage.arcane_bolt":2}
+mage-0-14-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.18±0.38 distinctRounds=2 winHP%=96±9 maxHp=145 skills={"mage.arcane_bolt":1}
+mage-0-14-boar--1-2-MEDIUM n=100 win%=55 rounds=4.89±0.31 distinctRounds=2 winHP%=10±16 maxHp=145 skills={"mage.arcane_bolt":4}
+mage-0-14-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.82±0.38 distinctRounds=2 winHP%=79±10 maxHp=145 skills={"mage.arcane_bolt":2}
+mage-0-15-wolf-0-1-ENGAGED n=100 win%=100 rounds=3.24±0.65 distinctRounds=2 winHP%=75±7 maxHp=150 skills={"mage.arcane_ward":1,"mage.arcane_bolt":1}
+mage-0-15-boar--1-2-ENGAGED n=100 win%=0 rounds=4.10±0.41 distinctRounds=3 winHP%=NaN±NaN maxHp=150 skills={"mage.arcane_ward":1,"mage.arcane_bolt":1}
+mage-0-15-wolf-2-1-ENGAGED n=100 win%=100 rounds=4.64±0.77 distinctRounds=2 winHP%=52±10 maxHp=150 skills={"mage.arcane_ward":2,"mage.arcane_bolt":2}
+mage-0-15-wolf-0-1-MEDIUM n=100 win%=100 rounds=3.22±0.63 distinctRounds=2 winHP%=97±7 maxHp=150 skills={"mage.arcane_ward":1,"mage.arcane_bolt":1}
+mage-0-15-boar--1-2-MEDIUM n=100 win%=9 rounds=7.91±0.29 distinctRounds=2 winHP%=31±14 maxHp=150 skills={"mage.arcane_ward":3,"mage.arcane_bolt":3}
+mage-0-15-wolf-2-1-MEDIUM n=100 win%=100 rounds=4.40±0.92 distinctRounds=2 winHP%=81±12 maxHp=150 skills={"mage.arcane_ward":2,"mage.arcane_bolt":2}
+mage-1-1-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=93±0 maxHp=80 skills={"mage.flame_lance":1}
+mage-1-1-boar--1-2-ENGAGED n=100 win%=100 rounds=4.03±0.73 distinctRounds=3 winHP%=64±15 maxHp=80 skills={"mage.flame_lance":4}
+mage-1-1-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=87±1 maxHp=80 skills={"mage.flame_lance":1}
+mage-1-1-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=80 skills={"mage.flame_lance":1}
+mage-1-1-boar--1-2-MEDIUM n=100 win%=100 rounds=4.06±0.70 distinctRounds=3 winHP%=76±11 maxHp=80 skills={"mage.flame_lance":4}
+mage-1-1-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=80 skills={"mage.flame_lance":1}
+mage-1-5-wolf-0-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=72±1 maxHp=100 skills={"mage.basic_attack":2}
+mage-1-5-boar--1-2-ENGAGED n=100 win%=54 rounds=5.31±0.46 distinctRounds=2 winHP%=11±3 maxHp=100 skills={"mage.basic_attack":4}
+mage-1-5-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=63±1 maxHp=100 skills={"mage.basic_attack":2}
+mage-1-5-wolf-0-1-MEDIUM n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=86±1 maxHp=100 skills={"mage.basic_attack":2}
+mage-1-5-boar--1-2-MEDIUM n=100 win%=94 rounds=5.52±0.61 distinctRounds=3 winHP%=33±12 maxHp=100 skills={"mage.basic_attack":4}
+mage-1-5-wolf-2-1-MEDIUM n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=81±1 maxHp=100 skills={"mage.basic_attack":2}
+mage-1-10-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=81±1 maxHp=125 skills={"mage.flame_lance":1}
+mage-1-10-boar--1-2-ENGAGED n=100 win%=7 rounds=4.00±0.14 distinctRounds=3 winHP%=18±9 maxHp=125 skills={"mage.flame_lance":2}
+mage-1-10-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=77±1 maxHp=125 skills={"mage.flame_lance":1}
+mage-1-10-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=125 skills={"mage.flame_lance":1}
+mage-1-10-boar--1-2-MEDIUM n=100 win%=100 rounds=4.90±0.30 distinctRounds=2 winHP%=19±10 maxHp=125 skills={"mage.flame_lance":4}
+mage-1-10-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=125 skills={"mage.flame_lance":1}
+mage-1-14-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=78±1 maxHp=145 skills={"mage.flame_lance":1}
+mage-1-14-boar--1-2-ENGAGED n=100 win%=4 rounds=3.47±0.50 distinctRounds=2 winHP%=8±11 maxHp=145 skills={"mage.flame_lance":1}
+mage-1-14-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=74±1 maxHp=145 skills={"mage.flame_lance":1}
+mage-1-14-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=145 skills={"mage.flame_lance":1}
+mage-1-14-boar--1-2-MEDIUM n=100 win%=54 rounds=4.90±0.30 distinctRounds=2 winHP%=9±14 maxHp=145 skills={"mage.flame_lance":4}
+mage-1-14-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=145 skills={"mage.flame_lance":1}
+mage-1-15-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=77±1 maxHp=150 skills={"mage.flame_lance":1}
+mage-1-15-boar--1-2-ENGAGED n=100 win%=2 rounds=3.26±0.44 distinctRounds=2 winHP%=13±12 maxHp=150 skills={"mage.flame_lance":1}
+mage-1-15-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=74±1 maxHp=150 skills={"mage.flame_lance":1}
+mage-1-15-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=150 skills={"mage.flame_lance":1}
+mage-1-15-boar--1-2-MEDIUM n=100 win%=35 rounds=4.90±0.30 distinctRounds=2 winHP%=11±16 maxHp=150 skills={"mage.flame_lance":3}
+mage-1-15-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=150 skills={"mage.flame_lance":1}
+rogue-0-1-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.57±0.50 distinctRounds=2 winHP%=88±4 maxHp=80 skills={"rogue.basic_attack":1}
+rogue-0-1-boar--1-2-ENGAGED n=100 win%=100 rounds=6.35±0.65 distinctRounds=3 winHP%=40±10 maxHp=80 skills={"rogue.basic_attack":5}
+rogue-0-1-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.98±0.14 distinctRounds=2 winHP%=74±2 maxHp=80 skills={"rogue.basic_attack":2}
+rogue-0-1-wolf-0-1-MEDIUM ALL-ERROR
+rogue-0-1-boar--1-2-MEDIUM n=100 win%=100 rounds=7.48±0.61 distinctRounds=3 winHP%=18±10 maxHp=80 skills={"rogue.basic_attack":6}
+rogue-0-1-wolf-2-1-MEDIUM ALL-ERROR
+rogue-0-5-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.92±0.27 distinctRounds=2 winHP%=91±3 maxHp=100 skills={"rogue.guarded_cut":2}
+rogue-0-5-boar--1-2-ENGAGED n=100 win%=100 rounds=5.17±0.38 distinctRounds=2 winHP%=54±7 maxHp=100 skills={"rogue.guarded_cut":4}
+rogue-0-5-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.97±0.17 distinctRounds=2 winHP%=86±3 maxHp=100 skills={"rogue.guarded_cut":2}
+rogue-0-5-wolf-0-1-MEDIUM n=100 win%=100 rounds=3.86±0.35 distinctRounds=2 winHP%=77±4 maxHp=100 skills={"rogue.guarded_cut":2}
+rogue-0-5-boar--1-2-MEDIUM n=100 win%=100 rounds=6.23±0.42 distinctRounds=2 winHP%=24±7 maxHp=100 skills={"rogue.guarded_cut":4}
+rogue-0-5-wolf-2-1-MEDIUM n=100 win%=100 rounds=3.96±0.20 distinctRounds=2 winHP%=67±3 maxHp=100 skills={"rogue.guarded_cut":2}
+rogue-0-10-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.94±0.24 distinctRounds=2 winHP%=85±4 maxHp=125 skills={"rogue.guarded_cut":2}
+rogue-0-10-boar--1-2-ENGAGED n=100 win%=17 rounds=5.13±0.34 distinctRounds=2 winHP%=14±7 maxHp=125 skills={"rogue.guarded_cut":4}
+rogue-0-10-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.98±0.14 distinctRounds=2 winHP%=81±3 maxHp=125 skills={"rogue.guarded_cut":2}
+rogue-0-10-wolf-0-1-MEDIUM n=100 win%=100 rounds=3.92±0.27 distinctRounds=2 winHP%=66±5 maxHp=125 skills={"rogue.guarded_cut":2}
+rogue-0-10-boar--1-2-MEDIUM n=100 win%=0 rounds=4.14±0.60 distinctRounds=3 winHP%=NaN±NaN maxHp=125 skills={"rogue.guarded_cut":2}
+rogue-0-10-wolf-2-1-MEDIUM n=100 win%=100 rounds=3.93±0.26 distinctRounds=2 winHP%=58±5 maxHp=125 skills={"rogue.guarded_cut":2}
+rogue-0-14-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.89±0.31 distinctRounds=2 winHP%=83±6 maxHp=145 skills={"rogue.guarded_cut":2}
+rogue-0-14-boar--1-2-ENGAGED n=100 win%=4 rounds=4.19±0.39 distinctRounds=2 winHP%=10±1 maxHp=145 skills={"rogue.guarded_cut":3}
+rogue-0-14-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.96±0.20 distinctRounds=2 winHP%=78±5 maxHp=145 skills={"rogue.guarded_cut":2}
+rogue-0-14-wolf-0-1-MEDIUM n=100 win%=100 rounds=3.89±0.31 distinctRounds=2 winHP%=61±6 maxHp=145 skills={"rogue.guarded_cut":2}
+rogue-0-14-boar--1-2-MEDIUM n=100 win%=0 rounds=3.30±0.46 distinctRounds=2 winHP%=NaN±NaN maxHp=145 skills={"rogue.guarded_cut":2}
+rogue-0-14-wolf-2-1-MEDIUM n=100 win%=100 rounds=3.91±0.29 distinctRounds=2 winHP%=53±7 maxHp=145 skills={"rogue.guarded_cut":2}
+rogue-0-15-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.90±0.30 distinctRounds=2 winHP%=80±7 maxHp=150 skills={"rogue.basic_attack":2}
+rogue-0-15-boar--1-2-ENGAGED n=100 win%=0 rounds=3.35±0.48 distinctRounds=2 winHP%=NaN±NaN maxHp=150 skills={"rogue.basic_attack":2}
+rogue-0-15-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=74±1 maxHp=150 skills={"rogue.basic_attack":2}
+rogue-0-15-wolf-0-1-MEDIUM n=100 win%=100 rounds=3.90±0.30 distinctRounds=2 winHP%=57±7 maxHp=150 skills={"rogue.basic_attack":2}
+rogue-0-15-boar--1-2-MEDIUM n=100 win%=0 rounds=3.02±0.14 distinctRounds=2 winHP%=NaN±NaN maxHp=150 skills={"rogue.basic_attack":1}
+rogue-0-15-wolf-2-1-MEDIUM n=100 win%=100 rounds=3.98±0.14 distinctRounds=2 winHP%=48±4 maxHp=150 skills={"rogue.basic_attack":2}
+rogue-1-1-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=93±0 maxHp=80 skills={"rogue.long_lunge":1}
+rogue-1-1-boar--1-2-ENGAGED n=100 win%=100 rounds=5.00±0.00 distinctRounds=1 winHP%=60±2 maxHp=80 skills={"rogue.long_lunge":4}
+rogue-1-1-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.96±0.20 distinctRounds=2 winHP%=74±3 maxHp=80 skills={"rogue.long_lunge":2}
+rogue-1-1-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.00±0.00 distinctRounds=1 winHP%=100±0 maxHp=80 skills={"rogue.long_lunge":1}
+rogue-1-1-boar--1-2-MEDIUM n=100 win%=100 rounds=5.00±0.00 distinctRounds=1 winHP%=60±2 maxHp=80 skills={"rogue.long_lunge":4}
+rogue-1-1-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.97±0.17 distinctRounds=2 winHP%=87±2 maxHp=80 skills={"rogue.long_lunge":2}
+rogue-1-5-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.38±0.49 distinctRounds=2 winHP%=95±7 maxHp=100 skills={"rogue.long_lunge":2}
+rogue-1-5-boar--1-2-ENGAGED n=100 win%=100 rounds=5.00±0.00 distinctRounds=1 winHP%=41±2 maxHp=100 skills={"rogue.long_lunge":4}
+rogue-1-5-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.96±0.20 distinctRounds=2 winHP%=82±4 maxHp=100 skills={"rogue.long_lunge":2}
+rogue-1-5-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.38±0.49 distinctRounds=2 winHP%=95±7 maxHp=100 skills={"rogue.long_lunge":2}
+rogue-1-5-boar--1-2-MEDIUM n=100 win%=100 rounds=5.00±0.00 distinctRounds=1 winHP%=41±2 maxHp=100 skills={"rogue.long_lunge":4}
+rogue-1-5-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.96±0.20 distinctRounds=2 winHP%=82±4 maxHp=100 skills={"rogue.long_lunge":2}
+rogue-1-10-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.90±0.30 distinctRounds=2 winHP%=83±6 maxHp=125 skills={"rogue.long_lunge":2}
+rogue-1-10-boar--1-2-ENGAGED n=100 win%=50 rounds=4.69±0.46 distinctRounds=2 winHP%=16±3 maxHp=125 skills={"rogue.long_lunge":4}
+rogue-1-10-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.94±0.24 distinctRounds=2 winHP%=78±6 maxHp=125 skills={"rogue.long_lunge":2}
+rogue-1-10-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.90±0.30 distinctRounds=2 winHP%=83±6 maxHp=125 skills={"rogue.long_lunge":2}
+rogue-1-10-boar--1-2-MEDIUM n=100 win%=50 rounds=4.69±0.46 distinctRounds=2 winHP%=16±3 maxHp=125 skills={"rogue.long_lunge":4}
+rogue-1-10-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.94±0.24 distinctRounds=2 winHP%=78±6 maxHp=125 skills={"rogue.long_lunge":2}
+rogue-1-14-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.93±0.26 distinctRounds=2 winHP%=79±6 maxHp=145 skills={"rogue.basic_attack":2}
+rogue-1-14-boar--1-2-ENGAGED n=100 win%=0 rounds=3.57±0.51 distinctRounds=3 winHP%=NaN±NaN maxHp=145 skills={"rogue.basic_attack":2}
+rogue-1-14-wolf-2-1-ENGAGED n=100 win%=100 rounds=3.00±0.00 distinctRounds=1 winHP%=74±1 maxHp=145 skills={"rogue.basic_attack":2}
+rogue-1-14-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.89±0.31 distinctRounds=2 winHP%=80±7 maxHp=145 skills={"rogue.long_lunge":1,"rogue.basic_attack":1}
+rogue-1-14-boar--1-2-MEDIUM n=100 win%=0 rounds=3.71±0.60 distinctRounds=3 winHP%=NaN±NaN maxHp=145 skills={"rogue.long_lunge":1,"rogue.basic_attack":1}
+rogue-1-14-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.89±0.31 distinctRounds=2 winHP%=77±8 maxHp=145 skills={"rogue.long_lunge":1,"rogue.basic_attack":1}
+rogue-1-15-wolf-0-1-ENGAGED n=100 win%=100 rounds=2.89±0.31 distinctRounds=2 winHP%=80±7 maxHp=150 skills={"rogue.long_lunge":2}
+rogue-1-15-boar--1-2-ENGAGED n=100 win%=2 rounds=3.68±0.63 distinctRounds=3 winHP%=2±1 maxHp=150 skills={"rogue.long_lunge":3}
+rogue-1-15-wolf-2-1-ENGAGED n=100 win%=100 rounds=2.89±0.31 distinctRounds=2 winHP%=77±8 maxHp=150 skills={"rogue.long_lunge":2}
+rogue-1-15-wolf-0-1-MEDIUM n=100 win%=100 rounds=2.89±0.31 distinctRounds=2 winHP%=80±7 maxHp=150 skills={"rogue.long_lunge":2}
+rogue-1-15-boar--1-2-MEDIUM n=100 win%=2 rounds=3.68±0.63 distinctRounds=3 winHP%=2±1 maxHp=150 skills={"rogue.long_lunge":3}
+rogue-1-15-wolf-2-1-MEDIUM n=100 win%=100 rounds=2.89±0.31 distinctRounds=2 winHP%=77±8 maxHp=150 skills={"rogue.long_lunge":2}
+warrior-E-normal n=100 win%=100 rounds=2.49±0.50 distinctRounds=2 winHP%=91±3 maxHp=330 skills={"warrior.heavy_slash":1}
+warrior-E-rare n=100 win%=100 rounds=2.30±0.46 distinctRounds=2 winHP%=92±3 maxHp=330 skills={"warrior.heavy_slash":1}

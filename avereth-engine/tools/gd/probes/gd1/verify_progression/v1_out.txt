@@ -1,0 +1,6 @@
+warrior L15 | asc 6.1% | lvl all-main 9.2% | lvl 1:1 4.6%
+mage L15 | asc 6.5% | lvl all-main 9.6% | lvl 1:1 4.8%
+rogue L15 | asc 8.7% | lvl all-main 6.5% | lvl 1:1 3.2% | lvl all-PER 8.7%
+warrior L29 | asc 3.7% | lvl all-main 5.6% | lvl 1:1 2.8%
+mage L29 | asc 3.9% | lvl all-main 5.8% | lvl 1:1 2.9%
+rogue L29 | asc 6.0% | lvl all-main 4.5% | lvl 1:1 2.2% | lvl all-PER 6.0%

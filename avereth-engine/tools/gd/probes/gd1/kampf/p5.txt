@@ -1,0 +1,32 @@
+shield L5 vs goblinx3 @ENGAGED open: win 100% hp-39% r10          ambush: win 100% hp-35% r9.05
+shield L5 vs goblinx3 @SHORT   open: win 100% hp-39% r10          ambush: win 100% hp-35% r9.05
+shield L5 vs goblinx3 @MEDIUM  open: win 100% hp-19% r10.05       ambush: n/a
+shield L5 vs goblinx3 @LONG    open: win 100% hp-35% r10.05       ambush: n/a
+longsword L5 vs boarx2 @ENGAGED open: win 100% hp-86% r6.83        ambush: win 100% hp-48% r4.9
+longsword L5 vs boarx2 @SHORT   open: win 100% hp-86% r6.83        ambush: win 100% hp-48% r4.9
+longsword L5 vs boarx2 @MEDIUM  open: win 100% hp-65% r6.83        ambush: win 100% hp-48% r4.9
+longsword L5 vs boarx2 @LONG    open: win 100% hp-65% r6.83        ambush: n/a
+runebook L10 vs skeletonx3 @ENGAGED open: win 0% hp-100% r2            ambush: win 100% hp-64% r2
+runebook L10 vs skeletonx3 @SHORT   open: win 0% hp-100% r2            ambush: win 100% hp-64% r2
+runebook L10 vs skeletonx3 @MEDIUM  open: win 100% hp-65% r3           ambush: win 100% hp-0% r2
+runebook L10 vs skeletonx3 @LONG    open: win 100% hp-65% r3           ambush: win 100% hp-0% r2
+dagger L5 vs wolfx3 @ENGAGED open: win 100% hp-42% r4           ambush: win 100% hp-14% r3
+dagger L5 vs wolfx3 @SHORT   open: win 100% hp-42% r4           ambush: win 100% hp-14% r3
+dagger L5 vs wolfx3 @MEDIUM  open: win 100% hp-84% r5           ambush: n/a
+dagger L5 vs wolfx3 @LONG    open: win 100% hp-42% r5           ambush: n/a
+bow L10 vs bearx1-elite @ENGAGED open: win 0% hp-100% r4.03         ambush: win 83% hp-78% r4
+bow L10 vs bearx1-elite @SHORT   open: win 0% hp-100% r4.03         ambush: win 83% hp-78% r4
+bow L10 vs bearx1-elite @MEDIUM  open: win 0% hp-100% r5            ambush: win 100% hp-42% r4.17
+bow L10 vs bearx1-elite @LONG    open: win 0% hp-100% r5            ambush: win 100% hp-42% r4.17
+staff L10 vs ogrex1 @ENGAGED open: win 78% hp-86% r4            ambush: win 100% hp-38% r2.92
+staff L10 vs ogrex1 @SHORT   open: win 78% hp-86% r4            ambush: win 100% hp-38% r2.92
+staff L10 vs ogrex1 @MEDIUM  open: win 78% hp-86% r4            ambush: win 100% hp-38% r2.92
+staff L10 vs ogrex1 @LONG    open: win 100% hp-81% r5           ambush: win 100% hp-78% r3.92
+dagger L10 vs goblinx2 @ENGAGED open: win 85% hp-96% r4.85         ambush: win 100% hp-49% r4
+dagger L10 vs goblinx2 @SHORT   open: win 85% hp-96% r4.85         ambush: win 100% hp-49% r4
+dagger L10 vs goblinx2 @MEDIUM  open: win 0% hp-100% r3.85         ambush: n/a
+dagger L10 vs goblinx2 @LONG    open: win 85% hp-96% r5.85         ambush: n/a
+bow L5 vs goblin_shamanx2 @ENGAGED open: win 100% hp-77% r5           ambush: win 100% hp-19% r3
+bow L5 vs goblin_shamanx2 @SHORT   open: win 100% hp-77% r5           ambush: win 100% hp-19% r3
+bow L5 vs goblin_shamanx2 @MEDIUM  open: win 100% hp-77% r5           ambush: win 100% hp-19% r3
+bow L5 vs goblin_shamanx2 @LONG    open: win 100% hp-77% r5           ambush: win 100% hp-19% r3

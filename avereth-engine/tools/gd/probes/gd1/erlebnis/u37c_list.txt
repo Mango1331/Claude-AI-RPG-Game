@@ -1,0 +1,157 @@
+1 0.5 TXT creation    - | Rogue
+3 1.7 TXT creation    - | Long Lunge + Razor Cut
+5 2 HUD travel      20s | I head for Adventurers' Guild hall, Ashbridge.
+7 3.5 HUD guild       - | I pay the clerk 20 gold for Guild registration and give my name.
+9 3.7 HUD guild       - | I take on the contract: Mill Rat Hunt at Ashbridge countryside.
+11 4.3 HUD travel      21s | I head for Miller’s Run.
+13 5.4 HUD approach    - | I move closer to River Slime A.
+15 6.2 HUD combat      - | I try Long Lunge on River Slime A.
+17 6.9 HUD combat      - | I try Razor Cut on River Slime A.
+19 7.2 HUD freetext    - | I go for River Slime A.
+21 7.7 TXT stats       - | #assign AGI 4 PER 1
+23 7.8 HUD combat      - | I try Long Lunge on River Slime B.
+25 8.4 HUD combat      - | I try Razor Cut on River Slime B.
+27 8.9 TXT stats       - | #assign AGI 5
+29 9.1 TXT cmd_other   - | #rest 60
+31 9.3 TXT freetext    25s | *i look around for rats*
+33 10.8 TXT freetext    27s | *i follow the tracks behind the building*
+35 13 TXT freetext    24s | *i walk towards the slap and lift it up to look under it*
+37 14.6 TXT freetext    26s | *i go in ready for the rats*
+39 15.6 HUD combat      14s | I try Razor Cut on Mill Rat A.
+41 16.1 HUD approach    - | I move closer.
+43 16.2 HUD combat      - | I try Long Lunge on Mill Rat B.
+45 17.4 HUD combat      22s | I try Razor Cut on Mill Rat D.
+47 17.8 TXT stats       - | #assign AGI 5
+49 18.1 HUD travel      19s | I head for Adventurers' Guild hall, Ashbridge.
+51 18.9 HUD guild       - | I hand in the contract: Mill Rat Hunt at Ashbridge countryside.
+53 19 HUD guild       - | I take on the contract: Bounty on the Palisade Chief.
+55 19.2 TXT cmd_other   - | #rest 120
+57 19.3 HUD travel      24s | I head for the gate of Mossback Warrens.
+59 20 HUD travel      27s | I enter Mossback Warrens, keeping out of sight.
+61 21.6 HUD combat      - | I move closer to Goblin Lookout A, then try Long Lunge on Goblin Lookout A.
+63 21.9 HUD combat      - | I try Razor Cut on Goblin Lookout A.
+65 22.1 HUD combat      - | I try Razor Cut on Goblin Lookout B.
+67 22.3 HUD combat      - | I try Razor Cut on Goblin Lookout B.
+69 22.5 TXT stats       - | #assign AGI 10
+71 22.7 TXT cmd_other   - | #rest until dawn
+73 23.5 HUD travel      24s | I press on into the unexplored part 2 of level 1, keeping out of sight.
+75 24.3 HUD combat      - | I sprint at Goblin Spearman A.
+77 25.3 HUD combat      - | I try Long Lunge on Goblin Spearman A.
+79 25.5 HUD combat      - | I try Razor Cut on Goblin Spearman A.
+81 25.8 HUD combat      - | I move closer to Goblin Spearman B, then try Razor Cut on Goblin Spearman B.
+83 26.1 TXT stats       - | #assign VIT 5
+85 26.2 TXT cmd_other   - | #rest 120
+87 26.4 HUD travel      24s | I press on into the unexplored part 3 of level 1, keeping out of sight.
+89 27.2 HUD travel      24s | I press on into the unexplored part 4 of level 1, keeping out of sight.
+91 29.7 HUD combat      12s | I try Long Lunge on Palisade Chief.
+93 30.1 HUD combat      - | I try Razor Cut on Palisade Chief.
+95 30.3 HUD freetext    13s | I go for Palisade Chief.
+97 30.7 TXT stats       - | #assign PER 5
+99 30.8 HUD travel      20s | I leave Mossback Warrens and head on to Adventurers' Guild hall, Ashbridge.
+101 32.3 HUD guild       - | I hand in the contract: Bounty on the Palisade Chief.
+103 32.5 TXT stats       - | #assign PER 5
+105 32.6 HUD freetext    - | I read the notices on the board.
+107 32.8 HUD guild       - | I take on the contract: Reclaim the Workyard · Plover Farm.
+109 32.9 HUD travel      17s | I head for Plover Farm.
+111 34.2 HUD approach    - | I move closer.
+113 34.3 HUD combat      - | I try Long Lunge on River Slime A.
+115 34.6 HUD combat      - | I try Razor Cut on River Slime B.
+117 35.1 TXT stats       - | #assign AGI 2 PER 3
+119 35.2 HUD travel      17s | I head for Adventurers' Guild hall, Ashbridge.
+121 36 HUD guild       - | I hand in the contract: Reclaim the Workyard · Plover Farm.
+123 36.1 TXT cmd_other   - | #rest until dawn
+125 36.2 HUD freetext    - | I read the notices on the board.
+127 36.3 HUD guild       - | I take on the contract: Bark Walker Hunt at The Stag Roads.
+129 36.5 HUD travel      29s | I head for The Stag Roads.
+131 263.7 TXT freetext    38s | *i look around for the walker*
+133 266 HUD combat      - | I move closer to Bark Walker A, then try Long Lunge on Bark Walker A.
+135 266.2 HUD combat      - | I try Razor Cut on Bark Walker A.
+137 266.4 HUD combat      - | I try Razor Cut on Bark Walker A.
+139 266.6 HUD combat      - | I try Razor Cut on Bark Walker A.
+141 266.8 HUD combat      - | I try Razor Cut on Bark Walker A.
+143 267.1 TXT stats       - | #assign VIT 2 AGI 8
+145 267.2 HUD travel      20s | I head for Adventurers' Guild hall, Ashbridge.
+147 268.6 HUD guild       - | I hand in the contract: Bark Walker Hunt at The Stag Roads.
+149 268.8 TXT stats       - | #assign AGI 10
+151 268.9 TXT cmd_other   - | #rest until dawn
+153 269 HUD freetext    - | I read the notices on the board.
+155 269.3 HUD guild       - | I take on the contract: Thorn Runner Hunt at Shelter Fringe.
+157 269.4 HUD travel      19s | I head for Shelter Fringe.
+159 271.1 TXT freetext    20s | *i look around for quills*
+161 272.9 TXT hunt_search 25s | *i follow the tracks of the snagged quills to search for the thorn runners*
+163 273.9 HUD combat      - | I move closer to Thorn Runner B, then try Long Lunge on Thorn Runner B.
+165 274.2 TXT freetext    19s | *i look for another*
+167 275.6 HUD combat      - | I sprint at Thorn Runner C.
+169 275.9 HUD combat      21s | I try Long Lunge on Thorn Runner C.
+171 278.8 TXT cmd_other   - | #passives accept dec.passive.insight_practice
+173 280.5 HUD growth      11s | Accept Needle-Edge Rogue
+175 280.7 TXT stats       - | #assign AGI 5
+177 280.8 HUD growth      8s | Accept Rushing Razor Cut
+179 304.7 HUD travel      18s | I head for Adventurers' Guild hall, Ashbridge.
+181 305.7 HUD guild       - | I hand in the contract: Thorn Runner Hunt at Shelter Fringe.
+183 305.9 HUD freetext    - | I read the notices on the board.
+185 310.9 TXT outfit      - | #outfit %5B%22d20433b5%22%2C%5B%5B%22armor%22%2C%22obj.reward.enct41.monmossback_warrens_c1_l1_e3.1%22%5D%5D%5D
+187 311.1 HUD travel      19s | I head for The Dry Scale.
+189 312.1 HUD trade       - | I sell 1 × F-Rank Crude Goblin Spearman Knife, 1 × F-Rank Crude Goblin Chief Spear to Fletcher for 16 gold in total.
+191 312.6 HUD trade       - | I sell 5 × F-Rank River Slime Gel, 1 × F-Rank Mill Rat Tail, 2 × F-Rank Mill Rat Pelt, 2 × F-Rank Bark Walker Scale Plat
+193 313.6 HUD travel      25s | I head for Flint & Bell.
+195 318.7 HUD trade       18s | I ask Smith what wares and prices are available.
+197 327.8 HUD travel      17s | I head for Adventurers' Guild hall, Ashbridge.
+199 329.3 TXT freetext    26s | Hello. i just Evolved my quest can you tell me about the possibilities of advancing my adventurer Rank? what do i need t
+201 330.4 TXT freetext    23s | promote me please
+203 332.1 HUD freetext    - | I read the notices on the board.
+205 332.8 HUD guild       - | I take on the contract: Remove the False Signal · Boar Brow.
+207 332.9 HUD travel      24s | I head for Boar Brow.
+209 336.3 HUD approach    - | I move closer.
+211 337.7 HUD approach    - | I move closer.
+213 337.9 HUD combat      - | I try Long Lunge on Grey Wolf A.
+215 338.3 HUD combat      - | I try Razor Cut on Grey Wolf B.
+217 338.5 HUD combat      - | I try Razor Cut on Grey Wolf C.
+219 339.5 HUD combat      - | I try Razor Cut on Grey Wolf D.
+221 339.7 HUD combat      - | I try Razor Cut on Grey Wolf E.
+223 339.9 HUD travel      30s | I head for Boar Brow.
+225 341 TXT freetext    27s | *i walk up and disable the false signal*
+227 343.1 TXT freetext    31s | *i try again*
+229 349.8 TXT freetext    - | *i try again*
+231 350.2 TXT freetext    28s | *i try again to disable the false signal*
+233 351.3 HUD travel      26s | I head for Adventurers' Guild hall, Ashbridge.
+235 354.5 HUD guild       - | I hand in the contract: Remove the False Signal · Boar Brow.
+237 354.6 TXT stats       - | #assign AGI 10
+239 354.9 HUD travel      20s | I head for Flint & Bell.
+241 356.3 HUD trade       - | I buy 1 × Split Second · superior E-Rank dagger (superior · Ashbridge · Split Second · crit chance +6 pp (in a fight)) f
+243 356.5 TXT outfit      - | #outfit %5B%225098a37b%22%2C%5B%5B%22weapon%22%2C%22obj.t241.split_second_superior_e_rank_dagger%22%5D%5D%5D
+245 356.7 HUD trade       - | I sell 1 × Starter Dagger to Smith for 40 gold in total.
+247 356.8 TXT cmd_other   - | #rest until dawn
+249 357.1 HUD travel      23s | I head for Adventurers' Guild hall, Ashbridge.
+251 358.2 HUD guild       - | I take on the contract: Bounty on the Moss Shaman.
+253 358.3 HUD travel      25s | I head for the gate of Mossback Warrens.
+255 361.9 HUD travel      30s | I enter Mossback Warrens, keeping out of sight.
+257 382.2 HUD travel      25s | I head for the part 2 of level 1, keeping out of sight.
+259 383 HUD travel      20s | I head for the part 3 of level 1, keeping out of sight.
+261 390.4 HUD travel      394s | I head for the part 4 of level 1, keeping out of sight.
+263 399.6 HUD growth      26s | I take the way down, unexplored, to part 1 of level 2, keeping out of sight.
+265 400.7 HUD travel      18s | I press on into the unexplored part 2 of level 2, keeping out of sight.
+267 401.9 HUD travel      24s | I press on into the unexplored part 3 of level 2, keeping out of sight.
+{
+ "file": "u37c/chat.jsonl",
+ "inputs": 134,
+ "hud": 96,
+ "text": 38,
+ "minutes": 401.9,
+ "counts": {
+  "creation": 2,
+  "travel": 30,
+  "guild": 14,
+  "approach": 5,
+  "combat": 32,
+  "freetext": 20,
+  "stats": 12,
+  "cmd_other": 8,
+  "hunt_search": 1,
+  "growth": 3,
+  "outfit": 2,
+  "trade": 5
+ }
+}
+input-to-input gap s: median 27 p90 138 max 13627
+pauses >8min: 129->131 227min; 177->179 24min; 195->197 9min; 255->257 20min; 261->263 9min

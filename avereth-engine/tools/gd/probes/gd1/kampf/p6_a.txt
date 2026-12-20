@@ -1,0 +1,27 @@
+### TH=0.3 HOLD=0
+=== A Wuchtschlag (elite/boss telegraph every 3rd round, x2 ATK; dodge by not being ENGAGED -> whiff + Exposed; stagger at >=15% max HP in the PC turn)
+shield L5 vs bear-elite: off: win 100% hp-44%±4 r8.63 | ignore: win 98% hp-82%±5 r8.63 [ann 2.6 dodge 0 stag 0 land 2.6] | respond: win 100% hp-51%±2 r8 [ann 2 dodge 2 stag 0 land 0]
+longsword L5 vs bear-elite: off: win 100% hp-80%±5 r7.05 | ignore: win 0% hp-100%±0 r6.97 [ann 1.98 dodge 0 stag 0 land 1.98] | respond: win 100% hp-76%±6 r6.85 [ann 2 dodge 2 stag 0 land 0]
+dagger L5 vs boar-elite: off: win 100% hp-64%±5 r4.97 | ignore: win 100% hp-64%±5 r4.97 [ann 1 dodge 0 stag 1 land 0] | respond: win 100% hp-64%±5 r4.97 [ann 1 dodge 0 stag 1 land 0]
+runebook L10 vs ogre-elite: off: win 0% hp-100%±0 r4.83 | ignore: win 0% hp-100%±0 r3.75 [ann 1 dodge 0 stag 0 land 1] | respond: win 0% hp-100%±0 r4.88 [ann 1 dodge 1 stag 0 land 0]
+bow L10 vs bear-elite: off: win 0% hp-100%±0 r5 | ignore: win 0% hp-100%±0 r3.92 [ann 1 dodge 0 stag 0 land 1] | respond: win 23% hp-94%±12 r5 [ann 1 dodge 1 stag 0 land 0]
+shield L10 vs ogre-boss: off: win 0% hp-100%±0 r7.65 | ignore: win 0% hp-100%±0 r6.13 [ann 1.5 dodge 0 stag 0 land 1.5] | respond: win 0% hp-100%±0 r7.17 [ann 2 dodge 2 stag 0 land 0]
+longsword L10 vs boar-boss: off: win 98% hp-86%±5 r8 | ignore: win 0% hp-100%±0 r7.03 [ann 2 dodge 0 stag 0 land 2] | respond: win 100% hp-75%±8 r7.28 [ann 2 dodge 2 stag 0 land 0]
+staff L5 vs bear-boss: off: win 10% hp-99%±2 r5.8 | ignore: win 5% hp-100%±1 r4.83 [ann 1 dodge 0 stag 0.07 land 0.93] | respond: win 18% hp-99%±2 r5.72 [ann 1 dodge 0.93 stag 0.07 land 0]
+
+=== B Rudelbruch (instinctive group breaks: "half" = when half fell all survivors flee; "leader" = when the strongest falls)
+dagger L5 vs wolfx3: off/low: win 100% hp-84% r5 kills 3/3 | half/low: win 100% hp-84% r5 kills 3/3 | leader/low: win 100% hp-70% r5 kills 3/3 | leader/leader: win 100% hp-70% r5 kills 3/3
+longsword L5 vs wolfx4: off/low: win 28% hp-96% r7.63 kills 3/4 | half/low: win 78% hp-91% r8.53 kills 3.77/4 | leader/low: win 100% hp-84% r8.47 kills 4/4 | leader/leader: win 100% hp-84% r8.47 kills 4/4
+runebook L10 vs wolfx4: off/low: win 100% hp-77% r3 kills 4/4 | half/low: win 100% hp-77% r3 kills 4/4 | leader/low: win 100% hp-77% r3 kills 4/4 | leader/leader: win 100% hp-77% r3 kills 4/4
+shield L5 vs goblinx3: off/low: win 100% hp-20% r10.07 kills 3/3 | half/low: win 100% hp-23% r10.07 kills 3/3 | leader/low: win 100% hp-27% r10.05 kills 3/3 | leader/leader: win 100% hp-27% r10.05 kills 3/3
+dagger L10 vs goblinx3: off/low: win 0% hp-100% r2 kills 0/3 | half/low: win 0% hp-100% r2 kills 0/3 | leader/low: win 0% hp-100% r2 kills 0/3 | leader/leader: win 0% hp-100% r2 kills 0/3
+bow L10 vs boarx3: off/low: win 0% hp-100% r4.83 kills 1.82/3 | half/low: win 0% hp-100% r4.83 kills 1.82/3 | leader/low: win 100% hp-48% r7 kills 3/3 | leader/leader: win 100% hp-48% r7 kills 3/3
+staff L5 vs skeletonx3: off/low: win 85% hp-69% r4.6 kills 2.73/3 | half/low: win 88% hp-66% r4.6 kills 2.75/3 | leader/low: win 100% hp-45% r4.75 kills 3/3 | leader/leader: win 100% hp-45% r4.75 kills 3/3
+
+=== D Wunde (dagger cuts leave 30% of the hit as a later impulse; harness approximation)
+dagger L1 vs goblinx3: base: win 100% hp-86%±9 r6.83±0.44 | wound: win 100% hp-78%±11 r5.97±0.72
+dagger L5 vs boarx2: base: win 100% hp-71%±6 r4.97±0.16 | wound: win 100% hp-65%±11 r4.5±0.63
+dagger L5 vs bearx1-elite: base: win 93% hp-83%±8 r4.97±0.16 | wound: win 100% hp-79%±10 r4.65±0.48
+dagger L10 vs goblinx2: base: win 85% hp-96%±3 r4.85±0.36 | wound: win 88% hp-94%±7 r4.72±0.55
+dagger L10 vs skeletonx3: base: win 10% hp-98%±8 r3.42±0.59 | wound: win 20% hp-96%±9 r3.55±0.5
+dagger L15 vs ogrex1: base: win 58% hp-96%±5 r3.92±0.26 | wound: win 88% hp-93%±4 r3.92±0.26

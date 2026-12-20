@@ -1,0 +1,6 @@
+warrior L5 (main+VIT) | goblin+4: 100% | goblin+6: 88% | goblin+8: 15% | wolf+8: 100% | ogre+6: 0%
+mage L5 (main+VIT) | goblin+4: 100% | goblin+6: 100% | goblin+8: 72% | wolf+8: 100% | ogre+6: 0%
+rogue L5 (main+VIT) | goblin+4: 100% | goblin+6: 100% | goblin+8: 13% | wolf+8: 100% | ogre+6: 0%
+warrior L10 (main+VIT) | goblin+4: 100% | goblin+6: 100% | goblin+8: 77% | wolf+8: 100% | ogre+6: 0%
+mage L10 (main+VIT) | goblin+4: 100% | goblin+6: 100% | goblin+8: 100% | wolf+8: 100% | ogre+6: 0%
+rogue L10 (main+VIT) | goblin+4: 100% | goblin+6: 100% | goblin+8: 100% | wolf+8: 100% | ogre+6: 0%

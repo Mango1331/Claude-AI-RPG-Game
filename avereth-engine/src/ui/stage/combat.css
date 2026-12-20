@@ -404,3 +404,12 @@
     background:radial-gradient(ellipse at 50% 62%,transparent 42%,#04121a66 90%);opacity:.28;transition:opacity .3s
 }
 .avs-combat[data-duel]:is([data-fx=windup],[data-fx=impact]) .ac-arena::before{opacity:1}
+
+/* Price and first threat are readable without expanding the ordered details. */
+.avs-combat .ac-plan summary {cursor:pointer}
+.avs-combat .ac-plan details>div {padding:3px 4px;border-top:1px solid #ffffff20}
+.avs-combat .ac-plan:has(details[open]) {max-height:min(28cqh,196px)}
+.avs-combat .ac-lane[data-destination] .ac-distance {border-bottom-style:dashed}
+.avs-combat .ac-trace {width:48px;height:16px;vertical-align:middle;margin-right:5px;color:var(--ac-cyan)}
+.avs-combat .ac-trace polyline {fill:none;stroke:currentColor;stroke-width:1.75;stroke-dasharray:3 2;opacity:.7}
+.avs-combat .ac-trace circle {fill:currentColor}

@@ -128,23 +128,77 @@ function arrowRow(cs,busy) {
         `${esc(x.name)} ×${x.n}<small>${esc(x.text)}</small>`,x.on,busy)).join('')}</div>`;
 }
 
+const threatText=(risk,label)=>{
+    const how={step:'can reach you in one step',now:'in reach',outside:'outside melee reach',unknown:'reach unknown'};
+    return label(risk.id)+' · '+(risk.cue || how[risk.reach]);
+};
+
+function planDetails(p,label) {
+    const next=p.followUp;
+    const lines=[];
+    if (p.ahead?.length) lines.push('If the situation still allows your action after initiative');
+    for (const entry of p.ledger || []) {
+        const {step,slot,resource,name,before,after,condition,effect}=entry;
+        const unit=resource==='reserve'?'Reserve · '+name:name || resource.toUpperCase();
+        const value=resource==='weapon'?name:unit+' '+before+' → '+after;
+        lines.push([step+' · '+slot,condition,value,entry.cap && 'capped by equipment',effect,
+            entry.mayKeep && 'before possible conservation',entry.link?.mode].filter(Boolean).join(' · '));
+    }
+    if (next?.blocker) lines.push(next.blocker);
+    if (next?.ammo) lines.push('Afterwards · loaded '+next.ammo.loaded+' · reserve '+next.ammo.reserve+
+        ' · '+next.ammo.perUse+' per use');
+    if (next?.afterRefill) lines.push('With one minor refill · +'+next.afterRefill.amount+' '+next.afterRefill.name+
+        ' · '+next.afterRefill.uses+'× affordable');
+    if (next?.refillBlocked) lines.push(next.refillBlocked);
+    for (const a of p.alternatives || []) lines.push('Instead next turn · '+a.name+' · '+
+        (a.uses==null?'no resource cost':a.price+' '+a.resource.toUpperCase()+' × '+a.uses));
+    for (const hit of p.strikes || []) lines.push(['#'+hit.ordinal,label(hit.id),hit.band,hit.condition,
+        hit.cover==='partial' && 'partial cover',hit.cover==='bypass' && 'ignores cover',
+        hit.protected && 'up to '+hit.barrier+' barrier'].filter(Boolean).join(' · '));
+    for (const guard of p.protection || []) lines.push([guard.condition,label(guard.recipient),guard.kind+' +'+guard.value].filter(Boolean).join(' · '));
+    for (const delta of p.objectiveDelta || []) lines.push([delta.condition,delta.text].filter(Boolean).join(' · '));
+    lines.push(...(p.notes || []));
+    if (p.end?.condition) lines.push(p.end.condition);
+    for (const r of p.risks || []) lines.push('If still active · '+threatText(r,label)+' · '+r.band);
+    return lines;
+}
+
+// A draft trace is a static line, never a recorded movement or a hit cue.
+function draftTrace(paths) {
+    const steps=(paths || []).flatMap(m=>[m.from,m.via,m.to]).filter(Number.isFinite);
+    if (steps.length<2) return '';
+    const lo=Math.min(...steps), span=Math.max(...steps)-lo;
+    if (!span) return '';
+    const point=(x,i)=>[4+Math.round((x-lo)*48/span),4+Math.round(9*i/(steps.length-1))];
+    const [x,y]=point(steps.at(-1),steps.length-1);
+    return '<svg class="ac-trace" aria-hidden="true" viewBox="0 0 56 18"><polyline points="'+
+        steps.map(point).join(' ')+'"/><circle cx="'+x+'" cy="'+y+'" r="2"/></svg>';
+}
+
 // Preview paths are the engine's ordered projection, never a subtraction of scene bands.
 function plan(a,cs,panel,projected,label) {
     const p=projected || {},impact=p.impact;
     const path=m=>[m.from,m.via,m.to].filter(x=>x!=null).map(x=>Number.isFinite(x)?signed(x):x).join(' → ');
     const before=(p.paths||[]).filter(m=>m.when!=='after').map(path);
     const after=(p.paths||[]).filter(m=>m.when==='after').map(path);
-    const costs=(p.costs||[]).map(c=>c.amount+' '+c.resource.toUpperCase());
+    const costs=(p.ledger||[]).filter(x=>x.cost && ['sta','mp','hp'].includes(x.resource))
+        .map(row=>(row.condition?'up to ':'')+row.cost+' '+row.resource.toUpperCase());
+    const next=p.followUp;
+    const times=next && (next.uses==null?'no resource cost':next.uses+'× more at this price');
+    const risk=p.risks?.find(r=>r.cue) || p.risks?.find(r=>['now','step'].includes(r.reach));
+    const details=planDetails(p,label);
     const ref=impact?.aim==='band'?'Reference '+label(impact.reference):a?.area && impact?'Anchor '+label(impact.reference):null;
     const warning=p.status==='approach_only'?'Approach only · no attack':cs.choice.hint||p.reason;
     const action=p.status==='legal' && a?.label;
     const changes=p.paths?.length?[]:(p.steps||[]).map(s=>label(s.id)+' '+path(s));
     const dose=p.restore && p.restore.resource.toUpperCase()+' '+p.restore.before+' → '+p.restore.after+' / '+p.restore.max;
-    const text=[...before,action,dose,...costs,ref,action && impact?.reach && 'Range '+impact.reach,
+    const text=[...before,action,dose,...costs,times,risk && 'If active · '+threatText(risk,label),ref,action && impact?.reach && 'Range '+impact.reach,
         action && impact && [impact.band,...impact.targets.map(label)].filter(Boolean).join(' · '),
         ...after,...changes,warning,p.ahead?.length && 'May act first · '+p.ahead.map(label).join(', '),
         panel.move && 'Choose movement target',!a && 'Choose a figure or skill'].filter(Boolean);
-    return `<div class="ac-plan" role="status"${warning?' data-warning':''}><b>Draft</b> ${esc(text.join('  ·  '))}</div>`;
+    const summary='<b>Draft</b> '+draftTrace(p.paths)+esc(text.join('  ·  '));
+    const body=details.length?'<details><summary>'+summary+'</summary>'+details.map(x=>'<div>'+esc(x)+'</div>').join('')+'</details>':summary;
+    return `<div class="ac-plan" role="status"${warning?' data-warning':''}>${body}</div>`;
 }
 function field(v,panel,api,cs,a,p,cast) {
     const c=cs.choice;

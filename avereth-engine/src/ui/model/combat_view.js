@@ -8,6 +8,7 @@ import {skillCostAmount,passiveTotals} from '../../passives.js';
 import {clone} from '../../util.js';
 import {combatLine} from './combat_line.js';
 import {knownHandle,awarenessOf} from './visibility.js';
+import {projectAction} from '../../v4/action_projection.js';
 import {attackTargetHere} from '../../v4/scene_handles.js';
 
 function resources(current,fixed) {
@@ -99,7 +100,8 @@ export function preview(state,revision,content,draft) {
         return check.ok?[{id:t.id,band:check.preview.area_band??check.preview.band??null,targets:check.preview.targets||[],approachOnly:!!check.preview.approach_only}]:[];
     }):[];
     if(strike && !strike.target) return {status:'choose',bands,options};
-    const v=validateActionSelection(sel,state,content);
+    const projection={frames:[]};
+    const v=validateActionSelection(sel,state,content,{projection});
     if(!v.ok) {
         if(/Choose a direction|Choose which side/.test(v.reason)) return {status:'choose',reason:v.reason,directions:['left','right'],bands,options};
         return {...refuse(v.reason),bands,options};
@@ -107,11 +109,13 @@ export function preview(state,revision,content,draft) {
     const p=v.preview || {}, enc=state.encounter;
     const paths=p.paths || [p.move && {...p.move,when:'before'},p.after_move && {...p.after_move,when:'after'}].filter(Boolean);
     const x=paths.findLast(m=>m.when==='before')?.to ?? enc?.line?.x.pc ?? null;
-    const costs=p.costs || (p.cost && skill?.cost?[{amount:p.cost,resource:skill.cost.resource}]:[]);
+    const extra=projectAction(state,content,sel,v,projection);
+    const costs=extra.ledger.filter(row=>['sta','mp','hp'].includes(row.resource) && row.cost>0)
+        .map(row=>({amount:row.cost,resource:row.resource}));
     return clone({status:p.approach_only?'approach_only':'legal',reason:p.attack_not_made??null,paths,steps:p.steps||[],
         impact:strike?{x,band:p.area_band??p.band??null,reach:skill?.range?.band??null,targets:p.targets||[],
             reference:strike.target,aim:strike.aim || (strike.band?'band':'target')}:null,
-        bands,options,costs,...(p.restore?{restore:p.restore}:{}),ahead:p.ahead||[],revision});
+        bands,options,costs,...extra,...(p.restore?{restore:p.restore}:{}),ahead:p.ahead||[],revision});
 }
 
 export function resultView(state,revision,{events=[],opened=null,previousRevision,before}={}) {

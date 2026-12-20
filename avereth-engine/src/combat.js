@@ -849,17 +849,11 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
             addEffect(foe, fx.kind === 'temp_def' ? { ...mark, kind: 'temp_def', value: -fx.value } : { ...mark, kind: 'incoming_damage_reduction', pct: -fx.value });
             record.arrow_effect = { name, target: foe.id, text: fx.kind === 'temp_def' ? `DEF −${fx.value}` : `takes +${fx.value}% damage` };
         };
-        if (burst) {
-            // Hotfix c.6.6.18, Patch 7.1: a thrown burst strikes the one it is thrown at and those the engine fixed with it
-            // (its knot: src/engine.js burstOf, however many), each with its own pipeline; no one else
-            for (const tid of physicalTargets) strike(enc.combatants[tid]);
-        } else if (isArea) {
-            for (const tid of plannedAreaTargets) strike(enc.combatants[tid]);
-        } else {
-            for (let i = 0; i < (skill.strikes || 1); i++) {
-                if (!alive(target)) break; // stop resolving strikes once the target is dead (Core #12)
-                strike(target);
-            }
+        // A burst or area visits each victim once. A repeated single-target attack
+        // stops immediately on defeat. Projection uses this same order without rolls.
+        for (const id of strikeOrder(skill, physicalTargets || (isArea ? plannedAreaTargets : [targetId]))) {
+            const foe = enc.combatants[id];
+            if (alive(foe)) strike(foe);
         }
         if (content.rules.fe && edge) {
             if ((edge.crit_pp || edge.crit_power) && record.strikes.some(hit => hit.crit_roll)) record.passive = edge.names;
@@ -902,6 +896,10 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
     record.strikes = [resolveStrike(ctx, actor, target, attack, { raw: actor.fixed.atk, ambush: !!extra.opening })];
     for (const s of record.strikes) if (s.defeated) onDefeat(ctx, enc.combatants[s.target], record);
     return record;
+}
+
+export function strikeOrder(skill, targets) {
+    return skill.effects?.some(e => e.kind === 'area') ? targets : Array(skill.strikes || 1).fill(targets[0]);
 }
 
 const uniqIds = (ids) => [...new Set(ids)];
@@ -1959,9 +1957,12 @@ function singlePcAction(ctx, act) {
 }
 
 // Stage only the acting player's phase. Earlier initiative and reactions already belong to the encounter.
-export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
+export function orderedPhase(ctx, phase, {preview = false,actor='pc',projection} = {}) {
+    // Opt-in ephemeral frames for the inspected HUD draft only. Never return an
+    // encounter, hidden roster or copied inventory in public validation results.
+    const frames = preview && projection ? projection.frames : null;
     if (!Array.isArray(phase) || phase.length < 1 || phase.length > 2 ||
-        phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender','switch_weapon','refill'].includes(a?.kind) || a.move || a.phase))
+        phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender','switch_weapon','refill'].includes(a?.kind) || a.move && !(frames && phase.length===1 && a.kind==='attack') || a.phase))
         return {illegal:'Invalid combat sequence'};
     if (phase.some(a=>a.kind==='switch_weapon') && phase.some(a=>a.kind==='surrender'))
         return {illegal:'Choose the equipment before offering terms.'};
@@ -1992,10 +1993,11 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
         // An ordinary approach fulfilled by earlier initiative leaves cover intact.
         if (enc.line && !i && act.kind==='move' && act.dir==='closer' && phase[1]?.kind==='attack' &&
             projectedStep(enc,actor,act.dir,act.target,{state:ctx.state,direction:act.direction??act.implicitDirection}).reason==='contact') continue;
+        const before=frames && clone(enc.combatants[actor].current);
         const after=i===1 && phase[0].kind==='attack';
         let r;
         if(preview && act.kind==='attack') {
-            const check=attackAction(staged, actor,act.target,act.skill,{...act,validateOnly:true});
+            const check=attackAction(staged, actor,act.target,act.skill,{...act,moveTarget:act.move_target,validateOnly:true});
             if(check.illegal) return check;
             if(check.move && enc.line) placeActor(enc,actor,check.move.to);
             const resource=resolveSkill(ctx.content,act.skill,ctx.state)?.cost?.resource;
@@ -2005,7 +2007,14 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
                 r.cost={amount:check.cost,resource};
             }
             // CP318-01 (.319): the arrows this shot takes leave the projected quiver (a refill after it sees the room)
-            if(check.ammo && enc.combatants[actor].current.ammo) enc.combatants[actor].current.ammo[check.ammo.item]-=check.ammo.used;
+            if(check.ammo && enc.combatants[actor].current.ammo) {
+                enc.combatants[actor].current.ammo[check.ammo.item]-=check.ammo.used;
+                if (act.ammo) enc.combatants[actor].current.ammo_active=check.ammo.item;
+                if (frames) r.ammo=check.ammo;
+            }
+        } else if (preview && act.kind==='sprint') {
+            // Chase rolls belong to the played turn only.
+            r = sprintAction(staged,actor,act.dir,act.target ?? null,{direction:act.direction});
         } else if (actor==='pc' && act.kind==='refill') {
             r = refillQuiver(staged, act, { afterKept: !preview && after && (records.at(-1)?.ammo?.kept || 0) > 0 });
         } else r = actor==='pc' ? singlePcAction(staged,{...act,after,explicitBudget:true})
@@ -2018,6 +2027,7 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
             return {illegal:BAND_LOST};
         if (r.reposition) Object.assign(r,{dir:act.dir || 'away',focus:act.target ?? null});
         r.phase_slot = combatSlot(act,ctx.content,ctx.state);
+        if (frames) frames.push({index:i,act,before,enc:clone(enc),record:r});
         if (!preview) noteUse(staged,r);
         records.push(r);
         if (!alive(enc.combatants.pc) || r.kind==='attack' && !activeHostiles(enc).length) {

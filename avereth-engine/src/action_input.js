@@ -166,7 +166,7 @@ function firstUp(state,enc) {
 function approachPreview(partial,state,enc) {
     return {approach_only:true,attack_not_made:partial.illegal,move:partial.move,costs:[],...firstUp(state,enc)};
 }
-function validatePhase(selection,state,content) {
+function validatePhase(selection,state,content,projection) {
     if (!selection.id || typeof selection.id !== 'string' || Object.keys(selection).some(k => !['id','kind','steps'].includes(k)) ||
         !Array.isArray(selection.steps) || selection.steps.length !== 2 ||
         selection.steps.some(s => !s || !['attack','skill','move','use','sidestep','flee','surrender','switch_weapon','refill'].includes(s.kind) || s.approach))
@@ -174,6 +174,7 @@ function validatePhase(selection,state,content) {
     const target = selection.steps.find(a => a.kind === 'attack' || a.kind === 'use' && a.target)?.target;
     const steps=selection.steps.map(s=>s.kind==='use' && (!content.rules?.fe?.belt || s.target) ? {kind:'attack',target:s.target,item:s.object,skill:itemEffectOf(content,tradeObject(state,content,s.object))?.id} : s);
     const enc = target ? previewEncounter(state,content,target,{...steps.find(s=>s?.kind==='attack'),phase:steps}) : state.encounter;
+    if (projection) projection.enc=enc;
     // N10 B / N5 B (HUD matrix, ENT-421/426): before a fight his step closer and then an attack on one unaware of him is
     // the concealed approach, as in free text (src/v4/planner.js mapPlan): one opening action, the step inside the strike
     // (Ambush rules unchanged); with the attack still out of reach after the step, the step is the scene's and the attack
@@ -184,7 +185,7 @@ function validatePhase(selection,state,content) {
         && state.scene?.awareness?.[second.target]==='unaware') {
         // User29 P02: the step's own aim goes with it (a step without one stays without one, never the attack's foe)
         const single = {id:selection.id,kind:'attack',skill:second.skill,target:second.target,approach:true,...(first.target==null?{move_target:null}:{}),...(second.band!==undefined?{band:second.band}:{}),...(second.aim!==undefined?{aim:second.aim}:{}),...(second.ammo!==undefined?{ammo:second.ammo}:{})};
-        const checked = validateActionSelection(single,state,content);
+        const checked = validateActionSelection(single,state,content,{projection});
         const resource = skillOf(content,second.skill,state)?.cost?.resource;
         if (checked.ok) return {...checked,preview:{...checked.preview,costs:checked.preview.cost && resource?[{amount:checked.preview.cost,resource}]:[]}};
         const partial=enc && reachOnly({enc,state,content,c:true},second,first);
@@ -204,7 +205,7 @@ function validatePhase(selection,state,content) {
         if (checked.mapped.route !== 'v3') return refusal('This is not a combat action');
         phase.push(checked.mapped.intent);
     }
-    const checked = orderedPhase({enc,content,state:projected,c:true},phase,{preview:true});
+    const checked = orderedPhase({enc,content,state:projected,c:true},phase,{preview:true,projection});
     // N5 B (Mechanikrunde, ENT-421): his step closer first and then an attack still out of reach after it: the step is
     // made and the attack is not, as in free text; before a fight src/engine.js approachBeforeFight, in a fight his
     // Turn's step (src/combat.js, N10 B HUD matrix: the HUD no longer refuses what free text books); nothing else is
@@ -487,8 +488,8 @@ function travelQuote(state, o) {
     return o.group === 'out' ? `I leave the dungeon and go on to ${name}` : `I go to ${name}`;
 }
 
-export function validateActionSelection(selection,state,content,{ordered = false} = {}) {
-    if (selection?.kind === 'phase') return validatePhase(selection,state,content);
+export function validateActionSelection(selection,state,content,{ordered = false, projection} = {}) {
+    if (selection?.kind === 'phase') return validatePhase(selection,state,content,projection);
     const typed = SELECTION_TYPES[selection?.kind];
     if (typed) {
         if (Object.keys(selection).some(k => !['id','kind',...typed.fields].includes(k))) return refusal('Unknown action fields');
@@ -583,6 +584,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if(!enc && s.kind!=='move')return refusal('Use chat to interact with this target first');
         if(enc?.combatants[s.target] && !alive(enc.combatants[s.target]))return refusal('Target can no longer fight');
     }
+    if (projection) projection.enc=enc;
     if (['hold','sidestep','flee'].includes(s.kind) && !state.encounter) return refusal('Requires combat');
     // User29 P04: before a fight a sprint needs a foe here (sceneSprint); a fight that begins keeps the fight's sprint
     if (s.kind==='sprint' && !state.encounter && state.pending_combat?.length) return refusal('Resolve the encounter in chat first');

@@ -36,7 +36,7 @@ assert.equal(play(test(),()=>[{kind:'move',dir:'closer',target:'foe0'}]).outcome
 const exit = test();
 assert.equal(play(exit,()=>[{kind:'flee'}]).outcome,'fled');
 
-// The original P5 verifier's Mage L10 / two boars / 4,000–4,019 anchor.
+// The original SIM-02 verifier's Mage L10 / two boars / 4,000–4,019 anchor.
 const mage = {};
 for (const split of builds) {
     const sc = {id:'mage',pc:build('runebook',10,split),band:'SHORT',

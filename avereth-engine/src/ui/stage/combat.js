@@ -89,7 +89,8 @@ function planningBar(api,cs,v){
 function toolbar(menu,cs,panel,api) {
     const tabs=Object.keys(groups).filter(g=>menu.some(a=>a.kind!=='secure' && category(a)===g));
     const here=tabs.includes(panel.group)?panel.group:tabs[0];
-    const skills=menu.filter(a=>a.skill);
+    // A one-turn paid follow-up must never take over an ordinary skill's hotkey.
+    const skills=menu.filter(a=>a.skill && !a.link);
     const actions=menu.filter(a=>a.kind==='secure' || category(a)===here).map(a=>{
         const key=skills.indexOf(a)+1;
         const hot=key && key<10;

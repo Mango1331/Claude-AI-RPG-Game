@@ -103,7 +103,7 @@ export function growthOffers(s,content) {
     const offers = developmentOffers(s).map((d) => d.kind === 'skill'
         ? { id: d.id, kind: 'skill', ...(d.alternative ? {options:[d,d.alternative].map(x=>({
             id:x.id,name:x.skill.name,text:developmentText(x.skill)+' · P5 cost now '+skillCostAmount(content,x.skill,5,passiveSnapshot(sh,content)?.cost,true)+' '+x.skill.cost.resource.toUpperCase(),reason:'Replaces '+d.replaces_name+' · P5 kept · 0 PP · choose one'
-        }))} : {}), reason:reason(d.skill), name: d.alternative ? 'Evolve '+d.replaces_name : d.skill?.name || d.what, text: d.alternative ? 'Choose one style or decline both.' : d.skill?.description || '', evolution: d.development === 'evolution' }
+        }))} : {}), reason:reason(d.skill), name: d.alternative ? 'Evolve '+d.replaces_name : d.skill?.name || d.what, text: d.alternative ? 'Choose one style or decline both.' : (d.skill?.description || '')+(d.styleStop?' · One style available · '+d.styleStop:''), evolution: d.development === 'evolution' }
         : { id: d.id, kind: 'passive', reason:reason(d.passive), name: d.passive?.name || d.what, text: d.passive ? passiveText(d.passive) : '', replace: full && d.passive?.quality !== 'ordinary' ? held.map((p) => ({ id: p.id, name: p.name })) : null, blocked: full && d.passive?.quality === 'ordinary' ? 'Passive slots full. A common passive cannot replace an existing one.' : null });
     const cls = classOffer(s);
     // GV-03 (.317): whether his new evidence allows new options before he chooses (the engine's own rule, with its reason)

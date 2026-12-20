@@ -634,6 +634,7 @@ export function attackAction(ctx, actorId, targetId, skillId, extra = {}) {
     if (r.illegal) return r;
     if (!extra.validateOnly) {
         const pc=ctx.enc.combatants.pc;
+        delete ctx.enc.link;
         if (quote.link.mode==='ward') {
             const effect=linkedWard(ctx.enc,resolveSkill(ctx.content,skillId,ctx.state),quote.link.cap);
             addEffect(pc,effect);

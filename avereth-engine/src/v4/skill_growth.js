@@ -381,6 +381,8 @@ export function skillOfferLines(state, content) {
     if (!sheet) return [];
     const price = k=>skillCostAmount(content,k,5,passiveSnapshot(sheet,content)?.cost,true);
     const lines = skillChoices(state).map((d) => `POSSIBLE SKILL — ${developmentText(d.skill)}${d.replaces ? ` · it would replace ${d.replaces_name} (his Proficiency kept; ${d.replaces_name} his no longer) · previously ${developmentText(skillOf(content,d.replaces,state))} · P${sheet.skills[d.replaces]?.prof || 1} kept, 0 PP` : ' · a new Skill beside his others'} · ${d.alternative ? 'P5 now '+price(d.skill)+' '+d.skill.cost.resource.toUpperCase()+' · choose one · #skills accept '+d.id : 'not his yet: accept or decline it ('+d.id+')'}`);
+    for (const d of skillOffers(state)) if (d.styleStop)
+        lines.push(d.skill.name+' · one style available · '+d.styleStop);
     for (const d of skillOffers(state)) if (d.alternative)
         lines.push(`Decline both styles permanently and keep ${d.replaces_name}: #skills decline ${d.id}`);
     for (const h of sheet.skill_history || []) lines.push(`- evolved: ${h.name || skillOf(content, h.id, state)?.name || h.id} → ${skillOf(content, h.evolved_to, state)?.name || h.evolved_to}`);

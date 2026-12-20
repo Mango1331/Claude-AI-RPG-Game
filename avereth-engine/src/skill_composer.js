@@ -230,7 +230,8 @@ export function guardedStyle(state, content, standard, price) {
     if (standard.rank !== 'E' || !STEPS.riposte.applies(standard)) return { errors:['No extra physical guard available'] };
     const view = { ...state, decisions:[...(state.decisions || []), {kind:'skill',skill:standard}] };
     const def = clone(standard);
-    def.name = freeName(content, view, 'Guarded ' + standard.name.replace(/^Ascendant /,'').slice(0,32).trim());
+    const stem='Guarded '+standard.name.replace(/^Ascendant /,'');
+    def.name = freeName(content,view,stem) || freeName(content,view,stem.slice(0,35).trim());
     def.id = def.name && freeId(content, view, def.name);
     if (!def.id) return { errors:['No free name for the guarded style'] };
     def.description = clean(standard.description.slice(0,220) + ' After striking, DEF +2 until your next turn.', 300);
@@ -272,7 +273,8 @@ export function developSkill(state, content, base, step, { origin, name = null, 
         const def = defOf(base);
         def.rank = 'E';
         scaleToE(content, def);
-        def.name = freeName(content, state, `Ascendant ${base.name}`);
+        const stem='Ascendant '+base.name;
+        def.name = freeName(content,state,stem) || freeName(content,state,stem.slice(0,35).trim());
         def.id = def.name && freeId(content, state, def.name);
         if (!def.id) return {errors:['No unique name for the evolved technique']};
         def.description = clean(`${base.name}, mastered at Rank E.`, 300);

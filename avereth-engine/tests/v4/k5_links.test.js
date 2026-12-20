@@ -1,10 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent } from '../helpers.js';
+import { Game, FIRST_MESSAGE, loadProductContent } from '../helpers.js';
 import { book, recruit, train, trained, fight } from '../../tools/sim/k5/fixtures.mjs';
 import { availableActions, validateActionSelection } from '../../src/action_input.js';
 import { playerTurn } from '../../src/engine.js';
 import { definePassive, gainPassive } from '../../src/passives.js';
+import { deriveCharacter } from '../../src/derived.js';
+import { learnSkill } from '../../src/skills.js';
+import { scaleCreature } from '../../src/npcgen.js';
+import { history } from '../../src/ui/stage/atelier/history.js';
+import { prepareGenerationAsync } from '../../src/v4/runtime.js';
+import { ensureCampaign, foldChat, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
 import { damagePreview, runCombat, orderedPhase } from '../../src/combat.js';
@@ -209,4 +215,75 @@ test('FP-06 real evolutions retain proven origin, require consent, invalidate ol
     const dormant=linkBook(s,c)[0];
     assert.ok(!dormant.active && !dormant.key);
     assert.match(dormant.note,/Dormant/);
+});
+
+test('K5 host · three free hunts, select without advancing time, reload, speak and refold',async()=>{
+    const game=new Game(c,{seed:7});
+    game.turn('Warrior');
+    game.turn('Heavy Slash + Guard');
+    const s=game.state, sheet=s.entities.pc.sheet;
+    const add=events=>events.forEach(e=>{game.log.push(e);applyEvent(s,e);});
+    const ids=['warrior.heavy_slash','mage.arcane_bolt'];
+    add(learnSkill(s,c,'pc',ids[1]).events);
+    function encounter(n,anchor) {
+        const id='trial'+n, d=deriveCharacter(sheet,c);
+        const profile=scaleCreature(c.anchors.get(anchor),sheet.level,'elite',c);
+        add([['hp',d.maxHp],['sta',d.maxSta],['mp',d.maxMp]].map(([resource,value])=>({t:'resource.changed',d:{id:'pc',resource,value}})));
+        add([{t:'entity.created',d:{entity:{id,anchor,kind:'creature',species:anchor,profile,name:'Beast',status:'alive',location:s.scene.location}}},
+            {t:'scene.entered',d:{id,band:'ENGAGED',cover:'none'}},{t:'scene.awareness',d:{id,level:'aware'}}]);
+        let i=0;
+        do {
+            assert.ok(i<10);
+            const r=playerTurn(s,c,'Hunt',{intent:attack(ids[i++%2],id),c:true});
+            assert.ok(r.outcome?.records?.some(a=>a.actor==='pc'),r.outcome?.illegal);
+            add(r.events);
+            if(n===4)break;
+        } while (s.encounter);
+        game.check();
+    }
+    for (let n=1;n<4;n++) encounter(n,'boar');
+    assert.ok(sheet.level>1 && sheet.skills[ids[0]].pp>0);
+    const chat=[{mes:FIRST_MESSAGE,is_user:false,extra:{}}];
+    ensureCampaign(chat,c,{seed:7});
+    rec(chat[0]).events=reload(game.log);
+    const send=async(log,mes)=>{
+        log.push({mes,is_user:true,extra:{}});
+        const r=await prepareGenerationAsync(log,c,{settings:{planner:true}});
+        assert.ok(!r.notice,r.notice);
+        assert.deepEqual(foldChat(log).errors,[]);
+        return rec(log.at(-1)).events;
+    };
+    const active=await send(chat,'#skills link '+linkBook(s,c)[0].key);
+    assert.deepEqual(active.map(e=>e.t),['growth.linked']);
+    const index=game.log.length;
+    add(active);
+    encounter(4,'armored_beast');
+    const ready=reload(chat);
+    ready.push({mes:'Another foe.',is_user:false,extra:{avereth:{v:2,events:reload(game.log.slice(index+1))}}});
+    const before=foldChat(ready).state;
+    assert.ok(before.encounter?.link);
+    const receipts=await send(ready,'I use linked ward.');
+    const hit=receipts.find(e=>e.t==='outcome.recorded').d.outcome.records[0];
+    assert.equal(hit.link.mode,'ward');
+    const refold=foldChat(reload(ready)).state;
+    assert.deepEqual(validateState(refold,c),[]);
+    assert.ok(!refold.encounter?.link);
+    const journal=history({chat:ready,content:c,state:refold});
+    assert.equal(journal.rows.filter(row=>row.source==='growth.noted').length,3);
+    assert.equal(journal.rows.filter(row=>row.source==='growth.linked').length,1);
+});
+
+test('K5.4 actual weapon swap spends the opportunity but preserves the learned pair',()=>{
+    const setup=trained(c,true);
+    setup.s.entities.pc.sheet.inventory.starter_dagger=1;
+    const s=opening(setup,1), choice=linkFor(s,'ward');
+    const swap={id:'draw',kind:'switch_weapon',object:'item.starter_dagger'};
+    const checked=validateActionSelection(swap,s,c);
+    assert.ok(checked.ok,checked.reason);
+    const r=playerTurn(s,c,'Draw dagger',{intent:checked.mapped.intent,c:true});
+    assert.ok(r.outcome.records.some(a=>a.kind==='switch_weapon'));
+    assert.ok(!r.state.encounter.link);
+    assert.ok(!validateActionSelection(choice,r.state,c).ok);
+    assert.ok(linkBook(r.state,c)[0].active);
+    assert.ok(!validateActionSelection({...attack(setup.ids[0]),id:'bow'},r.state,c).ok);
 });

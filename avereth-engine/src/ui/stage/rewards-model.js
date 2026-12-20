@@ -82,6 +82,11 @@ export function rewardModel({ before, after, events = [] }, content) {
     const guild = guildRankOf(after) !== guildRankOf(before) ? guildRankOf(after) : null;
     const registered = !membership(before) && !!membership(after) && events.some(e => e.t === 'guild.registered');
     const learned = [];
+    for (const e of events) if (e.t==='growth.noted') for (const note of e.d.links || []) {
+        const entry=after.growth?.links?.[note.pairKey];
+        if (entry?.earned && !before.growth?.links?.[note.pairKey]?.earned)
+            learned.push(['Link earned · choose in Growth',note.definitionRefs.map(r=>skillOf(content,r.id,after)?.name).join(' ↔ ')]);
+    }
     for (const { t, d } of player) {
         if (t === 'class.evolved' && sh.evolution?.name) learned.push(['Class progression', sh.evolution.name]);
         if (t === 'passive.gained' && sh.passives?.[d.passive]) learned.push(['New passive', sh.passives[d.passive].name]);

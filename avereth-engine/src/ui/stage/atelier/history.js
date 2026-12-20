@@ -51,6 +51,15 @@ export function history({chat,content:c,state:s,historyEnd=chat.length}) {
             if(personal && t==='class.evolved')add('class',d.profile?.name,d.profile?.description);
             if(personal && t==='level.up')add('growth','Level '+d.level,d.rank?'Power rank '+d.rank:'Level up',{main:false});
             if(t==='guild.registered'||t==='guild.promoted')add('guild',d.rank,t==='guild.registered'?'Joined guild':'Guild promotion'+(d.from?' · '+d.from+' → '+d.rank:''));
+            if(t==='growth.noted')for(const note of d.links || []) {
+                const entry=s.growth?.links?.[note.pairKey];
+                const index=entry?.proofs.findIndex(p=>p.fight===note.fight) ?? -1;
+                if(index>=0)add('growth',note.actions.map(a=>skillName(a.skill)).join(' → '),
+                    index+1>=entry.need?'Link earned · choose in Growth':'Linked practice · '+(index+1)+'/'+entry.need,
+                    {main:index+1>=entry.need});
+            }
+            if(t==='growth.linked')add('growth',d.choice?'Link active':'Link off',
+                d.choice?.key.split('+').map(k=>skillName(k.split('@')[0])).join(' ↔ ') || 'Both skills remain yours',{main:false});
             if(personal && t==='skill.learned'){
                 const title=d.why||'Learned';
                 add('skill',skillName(d.skill),title,{skill:d.skill});

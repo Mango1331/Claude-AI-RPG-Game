@@ -34,6 +34,7 @@ import { validateState, stateHints } from './validate.js';
 
 const HELP = [
     ['#status', 'full current status (alias #stats)'], ['#skills', 'all known Skills; #skills accept|decline <offer> answers an offered Skill (no time passes)'], ['#skill <name>', 'full Skill definition with current values'],
+    ['#skills link <pair> | off', 'equip one earned skill pair outside combat or deactivate it'],
     ['#workshop','quotes, paid orders and Guild guarantee'], ['#feats', 'lifetime career and exceptional deeds'], ['#class', 'Base Class, growth, evolution; #class choose <n> | later | renew answers an open class choice (no time passes)'], ['#passives', 'Passive slots, his Passives and developments offered to him'], ['#domain', 'Domain state'], ['#equipment', 'equipped Gear and totals'],
     ['#bag', 'inventory and coin (alias #inventory)'], ['#item <name>', 'Item definition'], ['#quests', 'known Quests'],
     ['#quest <name>', 'Quest details'], ['#effects', 'active effects'], ['#effect <name>', 'effect details'],

@@ -31,6 +31,7 @@ function fixture(tags, collision=false) {
         def.weapon_families=['melee'];
         def.offhand='empty';
     }
+    if (tags[0]==='Mobility') def.name='Springing Through the Long Grass at Dawn';
     learn(def);
     const id=def.id, skill=skillOf(c,id,s);
     if (collision) learn(guardedStyle(s,c,developSkill(s,c,skill,'rank').def,k=>k.cost.amount).def);

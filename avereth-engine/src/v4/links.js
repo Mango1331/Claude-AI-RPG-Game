@@ -12,12 +12,12 @@ const profileOf = skills => profiles[skills.every(k=>k.rank==='E')?'E':'F'];
 const byId = (a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
 const keyOf = refs=>[...refs].sort(byId).map(r=>r.id+'@'+r.revision).join('+');
 const ref = k=>({id:k.id, revision:hash32(JSON.stringify([k.rank,k.complexity,k.tags,k.aspects,k.attack,k.strikes,k.cost,
-    k.range,k.ammo,k.activation,k.target,k.effects,k.base_skill,k.weapon_families,k.offhand]))});
+    k.range,k.ammo,k.activation,k.target,k.effects,k.base_skill,k.weapon_families,k.offhand,...(k.revision==null?[]:[k.revision])]))});
 const disciplines = k=>[...k.tags].sort().join('+');
 
 // Integrated extra-band movement belongs to the skill. No additional free step.
 export function linkRole(k) {
-    if (!k?.attack || k.basic || k.item || k.weapon_attack || !['F','E'].includes(k.rank) ||
+    if (!k?.attack || (k.activation && k.activation!=='action') || k.basic || k.item || k.weapon_attack || !['F','E'].includes(k.rank) ||
         !(k.cost?.amount>0) || k.range?.area || (k.strikes ?? 1)!==1 || (k.attack.strikes ?? 1)!==1 ||
         k.effects?.some(e=>['area','reposition'].includes(e.kind))) return null;
     if (k.attack.uses==='ATK' && k.cost.resource==='sta' && k.tags?.some(t=>['Martial','Precision'].includes(t))) return 'weapon';
@@ -69,8 +69,10 @@ export function linkBook(state,content) {
         const name=current?names(current.skills):names(entry.definitionRefs);
         const last=entry.proofs.at(-1), p=current?.profile;
         const note=[entry.earned?'Earned':entry.proofs.length+'/'+entry.need+' distinct dangers',
-            last && 'Last: '+last.actions.map(a=>skillOf(content,a.skill,state)?.name || a.skill).join(' → '),
-            current && current.key!==origin && 'From '+names(entry.definitionRefs)+' · confirm the new pair',
+            last && 'Last: '+last.actions.map(a=>(skillOf(content,a.skill,state)?.name || a.skill)+' ('+
+                a.paid+' '+a.resource.toUpperCase()+', round '+a.round+')').join(' → '),
+            current && current.key!==origin && 'From '+names(entry.definitionRefs)+
+                (active?.key===key?'':' · confirm the new pair'),
             !current && 'Dormant · an incompatible or changed technique',
             p && 'Either direction. Hit the same enemy on your next turn. Use both actions and pay the next skill plus '+p.fee+
                 ' of the first resource (STA or MP) for +'+p.pct+'% damage (up to '+p.cap+') or a '+p.cap+' HP barrier until your next turn.'
@@ -90,6 +92,7 @@ export function selectLink(state,content,key) {
 }
 
 const present = (state,enc,target)=>canFight(enc,'pc',target) && visibleToPc(state,target) &&
+    !['dead','expired'].includes(state.entities?.[target]?.status) && enc.combatants[target].current.hp>0 &&
     !enc.combatants[target].current.peace && !enc.combatants.pc.current.peace;
 
 // Call once per own turn, including an opening, after the entire legal phase.
@@ -148,7 +151,7 @@ export function linkNotes(state,content,enc,combination) {
             !ids.every(id=>state.entities.pc.sheet.skills[id] && enc.pp.used?.[id] &&
                 skillFightQualifies(state,content,enc,id)) ||
             keyOf(ids.map(id=>ref(skillOf(content,id,state))))!==note.pairKey) return [];
-        return [{...note,need}];
+        return [{...note,need:prior?.need ?? need}];
     });
 }
 

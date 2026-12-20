@@ -2,6 +2,8 @@
 
 [Masterplan](README.md) · [Prüfbasis und Gegenproben](PRUEFBASIS.md) · [Register](../../ideenregister/REGISTER.md)
 
+**[Versuchsentscheidungen auf GD5 .327](UMSETZUNG.md).** A1, B1v, C1+, D1, E2 vor E1, F1, G1, H1, I1 mit enger I3-Ausnahme, J1, freiwilliges K1 sowie L1 mit situationsabhängiger Belastung. Diese Umsetzung steht zur Gegenprüfung und Spielabnahme.
+
 **Stand nach Nutzerauftrag vom 20.12.2026.** A–L bleiben als Vergleich erhalten. Für die Umsetzung gelten die [Empfehlungen und Auflagen FP-01 bis FP-07](GPT_FACHPLAN_GEGENREVIEW.md) gemäß [ENT-530 bis ENT-534](../../ideenregister/REGISTER.md#ent-530). C1+ honoriert echte unabhängige Gefahren auch im selben Kampf. G1, H1, K1 und die Belastungsvariante zu L hängen am jeweiligen Versuch. Die Produktionsentscheidung bleibt offen.
 
 **Empfohlener Umfang.** Zuerst A1 und die Schattenprüfung zu B/C. Danach den unveränderten Rangangriff J1, einen Stein D1 und eine lesbare Haltung F1 erproben. Mit diesem kleinen Stand ist bereits ein sinnvoller Halt möglich. Erst bei sichtbarem Entscheidungsgewinn Fracht, Schwarm, freiwilligen Schutz und Weltfolge ergänzen. Das Sicherungsseil und der bezahlte Anschluss haben die schwächste direkte Evidenz. Beide bleiben einzeln verzichtbar.

@@ -1,5 +1,7 @@
 # K2 · Gelände, Deckung und alternative Ziele
 
+**[Ausführung auf GD5 .327](UMSETZUNG.md)** · D1 mit Stein und verbrauchbarer Ladung, E2 mit freier Übergabe und E1 mit zwei regulären Vertragsvarianten. Eine Quittung je Vertrag. Die folgenden Vorgaben bleiben als Vergleich erhalten.
+
 **Arbeitsentscheidung [ENT-531](../../ideenregister/REGISTER.md#ent-531) · [GPT-Präzisierung](GPT_FACHPLAN_GEGENREVIEW.md).** FP-04. Stein, begrenzter Verbrauch und freiwilliger Empfang in der Welt vor vertraglicher Alternative. Nur kausal querende Stöße zählen. Bewegungsautorität und tatsächlicher Zugang vor historischer Rohgeometrie. Ein Bestand und eine reguläre Abrechnung.
 
 [Masterplan](README.md) · [Prüfbasis](PRUEFBASIS.md) · [Wahl D/E](ENTSCHEIDUNGEN.md) · II-01/02/07, KFL-02/05 · KAMPF-14/17, QUEST-01/09, MON-07

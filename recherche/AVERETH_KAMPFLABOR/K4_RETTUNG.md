@@ -1,5 +1,7 @@
 # K4 · Schutz, freiwillige Rettung und Rückkehr in die Welt
 
+**[Ausführung auf GD5 .327](UMSETZUNG.md)** · H1 mit tatsächlicher Ankunft auf der Weltuhr. I1 mit enger I3-Ausnahme für nachgewiesene Alleinsiege der Hilfskraft. Wirksamer Schutz zählt. Die folgenden Vorgaben bleiben als Vergleich erhalten.
+
 **Arbeitsentscheidung [ENT-533](../../ideenregister/REGISTER.md#ent-533) · [GPT-Präzisierung](GPT_FACHPLAN_GEGENREVIEW.md).** FP-03 und FP-05. Beiträge als getrennte Teilmetriken ohne Addition zu vermeintlich insgesamt geretteten HP. Geber, tatsächlicher Rest, Erneuerung und Ablauf zählen. Weg ab wirklichem Ausbruch an dieselbe Weltuhr binden. Keine automatische Ankunft, Mindest-DPS oder Auszahlung. XP-Anreiz prüfen. H1 erst nach echtem Wegnachweis.
 
 [Masterplan](README.md) · [Prüfbasis](PRUEFBASIS.md) · [Wahl B/C und H/I](ENTSCHEIDUNGEN.md) · KFL-02/03/05, II-03/05/07 · KAMPF-02/18/19/24, QUEST-01, PROG-08, ENT-522/523/527–529

@@ -1,0 +1,93 @@
+{
+ "build": "792454652e9c97cd9e17f12ed33c8e82f400db5d",
+ "offline": true,
+ "steps": 10,
+ "recording_sha256": "835c02b21f4a18eb1a796d2bda417b4286c42c2954da6b6bb943ed96e02d0e18",
+ "battle": {
+  "campaign": "7d64873d-9961-4a53-afa2-be8f4f016555",
+  "complete": true,
+  "steps": 10,
+  "local": 9,
+  "inputs": 4,
+  "elapsedMs": 46797,
+  "text": 1,
+  "ui": 9,
+  "issues": [],
+  "quests": [],
+  "byRole": {
+   "player": {
+    "calls": 10,
+    "tokens": 23795,
+    "usd": 0,
+    "ms": 545
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 13841,
+    "usd": 0,
+    "ms": 53
+   },
+   "narrator": {
+    "calls": 1,
+    "tokens": 13267,
+    "usd": 0,
+    "ms": 53
+   },
+   "extract": {
+    "calls": 1,
+    "tokens": 11060,
+    "usd": 0,
+    "ms": 54
+   }
+  },
+  "totals": {
+   "calls": 13,
+   "tokens": 61963,
+   "usd": 0
+  },
+  "events": {
+   "campaign.started": 1,
+   "turn.begun": 4,
+   "creation.class_selected": 1,
+   "outcome.recorded": 4,
+   "creation.completed": 1,
+   "cmd.interpreted": 1,
+   "cmd.resolved": 1,
+   "pulse.rolled": 1,
+   "place.created": 1,
+   "scene.moved": 1,
+   "time.advanced": 1,
+   "entity.created": 3,
+   "scene.entered": 3,
+   "entity.updated": 9,
+   "scene.position": 3,
+   "memory.recorded": 1,
+   "pulse.outcome": 1,
+   "extract.applied": 1,
+   "encounter.started": 1,
+   "scene.awareness": 3,
+   "resource.changed": 2,
+   "ammo.loaded": 1,
+   "entity.status": 1,
+   "fact.asserted": 1,
+   "knowledge.gained": 3
+  },
+  "revision": "9fa058fcdced97a846169d863d7cc03ce3424b6076b6e49917e0750a3898cfc9",
+  "state": "e0c13877287bfcb3b5e1fd7da672790f0170827c6c5ef0f1aa27d0d0a5f27b96"
+ },
+ "verify": {
+  "revision": "9fa058fcdced97a846169d863d7cc03ce3424b6076b6e49917e0750a3898cfc9",
+  "state": "e0c13877287bfcb3b5e1fd7da672790f0170827c6c5ef0f1aa27d0d0a5f27b96",
+  "issues": []
+ },
+ "engine": {
+  "inputs": 4,
+  "replies": 1,
+  "state": "e0c13877287bfcb3b5e1fd7da672790f0170827c6c5ef0f1aa27d0d0a5f27b96"
+ },
+ "replay": {
+  "revision": "9fa058fcdced97a846169d863d7cc03ce3424b6076b6e49917e0750a3898cfc9",
+  "state": "e0c13877287bfcb3b5e1fd7da672790f0170827c6c5ef0f1aa27d0d0a5f27b96",
+  "issues": []
+ }
+}

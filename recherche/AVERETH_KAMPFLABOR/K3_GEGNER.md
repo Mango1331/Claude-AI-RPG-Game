@@ -1,5 +1,7 @@
 # K3 · Individuen, Eliten und Bosse mit erkennbaren Absichten
 
+**[Ausführung auf GD5 .327](UMSETZUNG.md)** · F1 und G1 im Pilot. Sprung, Hieb, Schwarm und einmaliger angekündigter Zugriff mit Kontakt, Abwehr am Seil oder Verzicht. Die folgenden Vorgaben bleiben als Vergleich erhalten.
+
 **Arbeitsentscheidung [ENT-532](../../ideenregister/REGISTER.md#ent-532) · [GPT-Präzisierung](GPT_FACHPLAN_GEGENREVIEW.md).** FP-04. Öffentliche Sicht und mechanische Gültigkeit trennen. Fehlschlag und Nachschritt gehören zu verschiedenen Profilen. Griff am Objekt nur nach Prüfung gegen Kontakt, Angriff und freiwilligen Verzicht. Mindestens eine echte Elite erproben. Bei einseitiger Routine G3.
 
 [Masterplan](README.md) · [Prüfbasis](PRUEFBASIS.md) · [Wahl F/G](ENTSCHEIDUNGEN.md) · KFL-01/05, II-02 · KAMPF-04/09/20/25, MON-07, ENT-523/525

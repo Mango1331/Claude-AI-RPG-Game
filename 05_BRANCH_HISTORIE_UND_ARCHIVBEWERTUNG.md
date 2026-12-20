@@ -14,7 +14,7 @@
 
 | Branch | Rolle |
 |---|---|
-| `experiment/avereth-gd5-integration` | technisch abgenommener GD5-Kandidat; keine Produktfreigabe |
+| `experiment/avereth-gd5-integration` | GD5 als technisch geprüfte Basis, darauf [K1–K5 zur unabhängigen Abnahme](recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md). Keine Produktfreigabe |
 | `experiment/avereth-kampflabor` | abgeschlossene, fachlich gegengeprüfte Kampfforschung ab korrigiertem GD5; keine Produktfreigabe/kein Merge |
 | `experiment/avereth-open-architecture` | abgeschlossenes Client-/Architekturexperiment als spätere Referenz; ausgewählte unabhängige Verbesserungen in .325/.326 auf A0 |
 | `experiment/avereth-game-design`, `experiment/avereth-game-design-codex`, `experiment/avereth-game-design-rast` | GD1–GD5-Forschungsquellen; aktuelle Integration ausschließlich auf GD5-Integrationsbranch |

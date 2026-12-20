@@ -1,5 +1,7 @@
 # K1 · Gegnereröffnung, glaubwürdige Laufbahn und Aktionsvorschau
 
+**[Ausführung auf GD5 .327](UMSETZUNG.md)** · A1 und C1+ aktiv. B1v erfasst aktive oder erhebliche direkte Abwehr. Die unbeschränkte B1-Variante erzeugte 660 von 864 E-Angeboten mit Defense, B1v 149. Die folgenden Vorgaben bleiben als Vergleich erhalten.
+
 **Arbeitsentscheidung [ENT-530](../../ideenregister/REGISTER.md#ent-530) · [GPT-Präzisierung](GPT_FACHPLAN_GEGENREVIEW.md).** FP-01 und FP-02. Die implizite Eröffnung und die gemeinsame Vorschau korrigieren. Wirksame Abwehr einschließlich fremder Hilfe gegen den tatsächlichen Angreifer prüfen, beide alten Abkürzungen ersetzen. Übung und PP bleiben eigenständig. Geteilte Packs je Gefahr und Richtung höchstens einmal zählen, unabhängige Gefahren mit eigener Leistung auch im selben Kampf separat würdigen. B1 erst im Vergleich prüfen. Eine passive Standardrüstung darf die eigentliche E-Wahl nicht verdrängen.
 
 [Masterplan](README.md) · [Prüfbasis](PRUEFBASIS.md) · [Wahl A–C](ENTSCHEIDUNGEN.md) · KFL-01 bis 05, II-04/05 · KAMPF-01/09/17/23/25, PROG-04/08, UI-01

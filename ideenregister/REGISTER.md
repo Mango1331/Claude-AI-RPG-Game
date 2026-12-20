@@ -836,9 +836,9 @@
 
 ### KAMPF-04 · Signaturbaukasten: Status, Resistenz/Schwäche, angekündigte Angriffe, Flug, Rudeltaktik, Bossphasen
 
-- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzerauftrag GD5 A1 (Nur der erste Anlauf im Duell. Weitere Signaturen sind Vorschläge.) · **Forschung:** G/E/J
-- **Besitzstand:** GD5-Prüfstand ab .326, Übernahme offen. A1 B. Gebundene Warnung mit echtem Antwortzug und Bewegung, Schutz oder Distanz als Gegenmittel. Keine Ausweitung auf Gruppen oder Bosse.
-- **Offener Rest:** Natürliche Spielprobe und weitere Signaturen, Gruppen und Bossphasen.
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzerauftrag GD5 A1 (Erster Anlauf im Duell. Erweiterungen auf dem GD5-Teststand unter ENT-532.) · **Forschung:** G/E/J
+- **Besitzstand:** GD5-Testkandidat .327 (792454652), Übernahme offen. Der erste Split-Tusk-Anlauf aus GD5 bleibt erhalten. F1 und G1 im Pilot. Sprung, Hieb, Schwarm und einmaliger angekündigter Zugriff mit Kontakt, Abwehr am Seil oder Verzicht.
+- **Offener Rest:** Spieltest der Gegenmittel, weitere Signaturen, Gruppen und Bossphasen.
 - **Beobachtung:** M5/M6 mit je zwei Gefolgsleuten auch bei Guardian erschweren E-Solospiel erheblich; abgeschwächte artgerechte Variante mit optional einem Bossgefolgsmann noch zu prüfen. Keine Freigabe neuer Signatur-/Bossphasenmechanik durch E-R1/D1. Forschung G: Bosssignatur (G-15) und außergewöhnliche Individuen (MON-07) als Anwendungsfälle. Forschung J (J04): Ankündigung nur auf ENGAGED ist durch die freie Nebenaktion wertlos; Weitschlag ohne D-Antwort ist Strafe; erste Signatur besser Ansturm oder Rudeltaktik
 - **Bedingung:** historisches Gate „nach Main/Minor und F→E“ ist seit .208/.263 erfüllt
 - **Leitplanke:** nur mit Enginewirkung
@@ -847,8 +847,8 @@
 - **Quellenhinweise aus Bericht D:** K4, K17, MON B1/B3/B4, 141#14–28/71–87
 - **Aliase:** `INV:H-K05`, `REG:KAMPF-04`, `HIS:IK-G02`
 - **Historische Kennungen:** `33.K4`, `K20.K17`, `141.DUN.07`, `141.PRG.10`, `04.mem.bossphasen`, `RMON.B`
-- **Siehe:** [MON-05](#mon-05), [ENT-19](#ent-19), [ENT-99](#ent-99), [ENT-102](#ent-102), [ENT-106](#ent-106), [PROG-11](#prog-11), [PROG-14](#prog-14), [MON-07](#mon-07), [ENT-238](#ent-238), [ENT-247](#ent-247), [ENT-525](#ent-525)
-- **Belege:** [Monsteranalyse Paket B](../recherche/MONSTERDESIGN_ANALYSE_20261028.md) · [Codebeleg C10](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (KAMPF-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-G02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Nutzerentscheidung und GPT-Präzisierung E-R1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r1) · [Nutzerentscheidung und GPT-Präzisierung E-K3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k3) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung J, Registervorschlag und Belegzuordnung](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Integrationsprüfung GD5](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [K3 · Haltungen, Schwarm und Raub zur Entscheidung](../recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md)
+- **Siehe:** [MON-05](#mon-05), [ENT-19](#ent-19), [ENT-99](#ent-99), [ENT-102](#ent-102), [ENT-106](#ent-106), [PROG-11](#prog-11), [PROG-14](#prog-14), [MON-07](#mon-07), [ENT-238](#ent-238), [ENT-247](#ent-247), [ENT-525](#ent-525), [ENT-532](#ent-532)
+- **Belege:** [Monsteranalyse Paket B](../recherche/MONSTERDESIGN_ANALYSE_20261028.md) · [Codebeleg C10](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (KAMPF-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-G02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Nutzerentscheidung und GPT-Präzisierung E-R1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r1) · [Nutzerentscheidung und GPT-Präzisierung E-K3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k3) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung J, Registervorschlag und Belegzuordnung](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Integrationsprüfung GD5](../recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GD5_INTEGRATION.md) · [K3 · Haltungen, Schwarm und Raub zur Entscheidung](../recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 <a name="kampf-05"></a>
 
@@ -1039,11 +1039,12 @@
 
 ### KAMPF-18 · Verbündetenziel für bestehende Schutz-, Heil- und Stärkungswirkungen
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung J, 30.11.2026) (J-O2, GPT-J-03, GPT-J-05 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe.) · **Forschung:** J/E
-- **Offener Rest:** temp_def, barrier, heal, restore, next_attack_buff auf Verbündete (B-01); größter Hebel im Katalog (J03).
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung J, 30.11.2026) (J-O2, GPT-J-03, GPT-J-05 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe. F/E-Erprobung unter ENT-533.) · **Forschung:** J/E
+- **Besitzstand:** GD5-Testkandidat .327 (792454652), Übernahme offen. Guard und Ward für berechtigte Helfer und Mitglieder mit kausaler Zurechnung je Treffer und belegtem Ausgang.
+- **Offener Rest:** Spieltest von Preis und Lesbarkeit. Weitere Heilung, Wiederherstellung und Angriffsverstärkung auf Verbündete offen.
 - **Bedingung:** Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.
-- **Siehe:** [ENT-168](#ent-168), [ENT-106](#ent-106), [PROG-08](#prog-08), [ENT-229](#ent-229), [ENT-246](#ent-246), [ENT-248](#ent-248)
-- **Belege:** [Forschung J, ursprünglicher Registervorschlag](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Klassenforschung .311 · Schutzübergabe und Abnahme (Studie)](../recherche/AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/08_FACHPLAN.md) · [K4 · freiwilliger Schutz und eigenständige Ankunft](../recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md)
+- **Siehe:** [ENT-168](#ent-168), [ENT-106](#ent-106), [PROG-08](#prog-08), [ENT-229](#ent-229), [ENT-246](#ent-246), [ENT-248](#ent-248), [ENT-533](#ent-533)
+- **Belege:** [Forschung J, ursprünglicher Registervorschlag](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Klassenforschung .311 · Schutzübergabe und Abnahme (Studie)](../recherche/AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/08_FACHPLAN.md) · [K4 · freiwilliger Schutz und eigenständige Ankunft](../recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 <a name="kampf-19"></a>
 
@@ -1103,27 +1104,28 @@
 
 ### KAMPF-24 · Vorübergehende NPC-Kampfhilfe ohne Party (Absprache und autonome Teilnahme)
 
-- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E2 = C, ENT-449 (Beschlossen als Planungsrichtung des User29-Patches (P06), keine Implementierungsfreigabe. Umgesetzt im User29-Patch (Experiment .288, 13.12.2026), keine Produktübernahme.) · **Forschung:** –
-- **Besitzstand:** Nur Experimentstand `experiment/287-architecture-simplification` (.288, `a95b8ca0`), nicht im regulären Stand A0 `851f6278`: Kampfhilfe einer anwesenden Person außerhalb der Party für einen Kampf: Absprache (`helper.agreement` über die bestehende Entscheidung) oder gebuchte ally-Haltung mit Tat oder Zusage; Linie nur in Kämpfen mit Helfer, Seitenwechsel möglich, kein XP, Loot oder Anteil; verfällt mit Kampfende oder Szenenwechsel (P06).
-- **Offener Rest:** Übernahme in einen regulären Stand (nicht beschlossen); unabhängige Abnahme (GPT-Diffreview) und natürliche Prüfung stehen aus. Vorheriger Rest: Heute kämpft ein Verbündeter außerhalb der Party nicht (asideTurn: „keeps out of the fight“); geplant: Helferstatus getrennt von der Party-Teilnahme, Kampf mit Helfer auf der bestehenden Party-Linie, eigene Ressourcen, Rückzug, keine dauerhafte Party.
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Auftrag „Avereth – Fachplan großer User29-Verbesserungspatch“, 12.12.2026) – E2 = C, ENT-449 (Historische P06-Entscheidung zum User29-Patch. GD5-Erweiterung unter ENT-533.) · **Forschung:** –
+- **Besitzstand:** GD5-Testkandidat .327 (792454652), Übernahme offen. Vorübergehende Hilfe ohne Party mit eigener Initiative, Unterstützung und freiwillig zugesagtem Fluchtweg. H1 mit tatsächlicher Ankunft auf der Weltuhr. I1 mit enger I3-Ausnahme für nachgewiesene Alleinsiege der Hilfskraft. Wirksamer Schutz zählt.
+- **Offener Rest:** Einladung und Ausbruch im freien Spiel prüfen. Umplanung und längere Fernreisen gesondert bewerten.
 - **Beobachtung:** Fortschreibung 13.12.2026: P06 im Experimentstand .288 (`experiment/287-architecture-simplification`, Abschluss `a95b8ca0`) umgesetzt und intern technisch geprüft; nicht unabhängig abgenommen, nicht für Spieltests freigegeben, nicht im regulären Stand.
 - **Bedingung:** Übernahme nur nach unabhängiger Abnahme und ausdrücklicher Nutzerentscheidung.
 - **Spielerwunsch:** User29: NPC-Hilfe ohne Party gewünscht (U29-03).
-- **Siehe:** [ENT-449](#ent-449), [NPC-06](#npc-06), [KAMPF-18](#kampf-18), [PARTY-01](#party-01), [ENT-307](#ent-307)
-- **Belege:** [User29-Verbesserungspatch, Fachplan](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten) · [User29, Runordner mit Reviews](../testrun_10b/user-20261212-092111-287/README.md) · [User29-Verbesserungspatch, Umsetzung und interne Abnahme (P06, Experiment .288, nicht übernommen)](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [K4 · freiwilliger Schutz und eigenständige Ankunft](../recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md)
+- **Siehe:** [ENT-449](#ent-449), [NPC-06](#npc-06), [KAMPF-18](#kampf-18), [PARTY-01](#party-01), [ENT-307](#ent-307), [ENT-533](#ent-533)
+- **Belege:** [User29-Verbesserungspatch, Fachplan](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md#6-arbeitspakete-ap1ap7-mit-allen-punkten) · [User29, Runordner mit Reviews](../testrun_10b/user-20261212-092111-287/README.md) · [User29-Verbesserungspatch, Umsetzung und interne Abnahme (P06, Experiment .288, nicht übernommen)](../recherche/AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [K4 · freiwilliger Schutz und eigenständige Ankunft](../recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 <a name="kampf-25"></a>
 
 ### KAMPF-25 · NPC Combat AI – taktisches und individuelles Kampfverhalten
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (GPT-Chat, 16.12.2026) (Als eigenständige Zukunftsidee zur Forschung festhalten; kein laufender Forschungs- oder Implementierungsauftrag. Keine konkrete KI-Architektur beschlossen.) · **Forschung:** –
+- **Umsetzung:** teilweise · **Entscheidung:** gewünscht – Nutzer (GPT-Chat, 16.12.2026) (Teilauftrag GD5 unter ENT-530 und ENT-532. Übergreifende KI-Architektur bleibt offen.) · **Forschung:** –
+- **Besitzstand:** GD5-Testkandidat .327 (792454652), Übernahme offen. Reichweite vor impliziter Annäherung, individuelle Angriffsantworten und Bindung an sichtbare Ortsziele (ENT-532).
 - **Offener Rest:** Ergebnisoffene Grundlagenforschung zu modularer Kampf-KI für Gegner, Monster, NPCs und Begleiter. Ziel- und Fähigkeitswahl (wann, gegen wen und warum), Positionierung, HP/MP/STA, Selbsterhaltung, Flucht/Kapitulation, Gruppenkoordination, Persönlichkeit, Intelligenz, Kampferfahrung, Ausrüstung und Bossverhalten untersuchen. Utility AI, Behavior Trees, Zustandsmaschinen und hybride Ansätze vergleichen; datenbasierte Verhaltensprofile als GPT-Hypothese, nicht als Festlegung. Unterschiedliche Typen und Individuen sollen unterschiedlich, nachvollziehbar und nicht immer optimal handeln.
 - **Beobachtung:** Bestehende Initiative, Legalitäts-/Reichweitenprüfung und einfache NPC-Taktik bleiben in KAMPF-01/09 dokumentiert; neue Forschung baut darauf auf und behauptet nicht, dass diese fehlen.
 - **Bedingung:** Nach Abschluss und Abgleich der hybriden Kampfarchitektur; künftiges Ausrüstungs- und Fähigkeitensystem berücksichtigen. Separater Forschungsauftrag und spätere Nutzerfreigabe erforderlich.
 - **Leitplanke:** Nur für den jeweiligen NPC zugängliche Informationen, keine Kenntnis versteckter Spielerwerte oder -fähigkeiten, keine allwissende Anpassung an den Spielerbuild. Legale Engine-Aktionen, Spielerfreiheit und NPC-Autonomie erhalten; möglichst deterministisch, datenbasiert und ohne zusätzliche Modellaufrufe bzw. individuelle Programmierung jedes Gegners.
 - **Spielerwunsch:** Nutzer möchte NPC Combat KI als zukünftiges Forschungsthema festhalten: wann NPCs welche Attacken gegen wen einsetzen und warum (16.12.2026).
-- **Siehe:** [KAMPF-01](#kampf-01), [KAMPF-04](#kampf-04), [KAMPF-09](#kampf-09), [KAMPF-18](#kampf-18), [KAMPF-19](#kampf-19), [KAMPF-24](#kampf-24), [PROG-15](#prog-15), [PARTY-01](#party-01)
-- **Belege:** [Bestehende Kampf- und Gruppenmechanik (fachlicher Bezug)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [Ausrüstungsforschung: Abhängigkeit von der Kampfarchitektur](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/05_Machbarkeit.md) · [Kampfforschung I + II · Fachpläne und Pilot zur Prüfung](../recherche/AVERETH_KAMPFLABOR/README.md) · [K1 · Eröffnung, Reichweite und Vorschau](../recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md) · [K3 · Haltungen, Schwarm und Raub zur Entscheidung](../recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md) · [Befunde aus I und II samt Gegenproben](../recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md)
+- **Siehe:** [KAMPF-01](#kampf-01), [KAMPF-04](#kampf-04), [KAMPF-09](#kampf-09), [KAMPF-18](#kampf-18), [KAMPF-19](#kampf-19), [KAMPF-24](#kampf-24), [PROG-15](#prog-15), [PARTY-01](#party-01), [ENT-530](#ent-530)
+- **Belege:** [Bestehende Kampf- und Gruppenmechanik (fachlicher Bezug)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [Ausrüstungsforschung: Abhängigkeit von der Kampfarchitektur](../recherche/AVERETH_AUSRUESTUNGSFORSCHUNG/05_Machbarkeit.md) · [Kampfforschung I + II · Fachpläne und Pilot zur Prüfung](../recherche/AVERETH_KAMPFLABOR/README.md) · [K1 · Eröffnung, Reichweite und Vorschau](../recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md) · [K3 · Haltungen, Schwarm und Raub zur Entscheidung](../recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md) · [Befunde aus I und II samt Gegenproben](../recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 <a name="kampf-26"></a>
 
@@ -1142,11 +1144,12 @@
 
 ### KAMPF-27 · Ortsgebundene Deckung mit gemeinsamem Verbrauch und optionalem Weltziel
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 (Arbeitsrichtung auf dem GD5-Integrationsbranch. Bedingte Versuche, keine A0-Übernahme.) · **Forschung:** D
-- **Offener Rest:** Stein und Wagen auf der bestehenden Linie. Beide Seiten nutzen dieselbe Kante. Verbrauch, Bergung, Rückkehr und echte Übergabe mit optionalem zweiten Vertragsweg und angekündigtem Raub prüfen.
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 (Arbeitsrichtung auf dem GD5-Integrationsbranch. Bedingte Versuche, keine A0-Übernahme.) · **Forschung:** D
+- **Besitzstand:** GD5-Testkandidat .327 (792454652), Übernahme offen. D1 mit Stein und verbrauchbarer Ladung, E2 mit freier Übergabe und E1 mit zwei regulären Vertragsvarianten. Eine Quittung je Vertrag.
+- **Offener Rest:** Im Spiel prüfen, ob Deckungsrisiko, Verbrauch und Bergung verständlich bleiben. Weitere Ortsprofile erst nach Abnahme.
 - **Leitplanke:** Keine neue Pflichtaktion oder Gildenbindung. Eine Bestandsquelle, frühestmögliche Antwort und höchstens eine Vertragszahlung.
 - **Siehe:** [KAMPF-14](#kampf-14), [KAMPF-04](#kampf-04), [QUEST-09](#quest-09), [ENT-527](#ent-527), [ENT-531](#ent-531)
-- **Belege:** [K2 · Gelände und Ziele](../recherche/AVERETH_KAMPFLABOR/K2_GELAENDE.md) · [K3 · individuelle Gegnermotive](../recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md) · [Prüfbasis I und II](../recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) · [Offene Varianten](../recherche/AVERETH_KAMPFLABOR/ENTSCHEIDUNGEN.md)
+- **Belege:** [K2 · Gelände und Ziele](../recherche/AVERETH_KAMPFLABOR/K2_GELAENDE.md) · [K3 · individuelle Gegnermotive](../recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md) · [Prüfbasis I und II](../recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) · [Offene Varianten](../recherche/AVERETH_KAMPFLABOR/ENTSCHEIDUNGEN.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 ## MON – Monster und Beute
 
@@ -1358,15 +1361,15 @@
 ### PROG-07 · Skill-Synergien und Elitefähigkeiten
 
 - **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Katalog (141er) (nur Blockebene überliefert) · **Forschung:** E/J
-- **Besitzstand:** Organischer Kombinationsdurchbruch in src/v4/skill_growth.js: zwei bekannte Skills nacheinander in drei passenden anspruchsvollen Kämpfen können geprüftes Entwicklungsangebot begründen; Annahme und Beleg-/Wirkungsgrenzen bleiben.
-- **Offener Rest:** K5 spezifiziert eine optionale erarbeitete Verbindung zweier Techniken für den separaten GD5-Prüfstand. Weitergehende Synergien und Elitefähigkeiten bleiben offen. Erprobung gemäß ENT-534.
+- **Besitzstand:** Organischer Kombinationsdurchbruch in src/v4/skill_growth.js: zwei bekannte Skills nacheinander in drei passenden anspruchsvollen Kämpfen können geprüftes Entwicklungsangebot begründen; Annahme und Beleg-/Wirkungsgrenzen bleiben. GD5-Testkandidat .327 (792454652), Übernahme offen. Erweiterung der bestehenden organischen Kombination um ein erlerntes Waffen- und Zauberpaar mit bezahlter Folge, Wahl und Nachfolgeprüfung.
+- **Offener Rest:** Wahlhäufigkeit, Preis und Verständlichkeit in längeren Spielen beobachten. Weitere Synergien und Elitefähigkeiten offen.
 - **Beobachtung:** GPT-Codeprüfung bestätigt Teilbesitzstand .276; natürliche Bewährung einer Kombination bisher nicht nachgewiesen. Forschung J: Teamkombination über Kombinationsmarke (B-11) als spätere Erweiterung des Kombinationsdurchbruchs
 - **Codebelege (.276 `0f4fcb4c`, `avereth-engine/`):** `src/v4/skill_growth.js:92 combination, 165–173 Kombinationsbelege`
 - **Quellenhinweise aus Bericht D:** 141#71–87
 - **Aliase:** `INV:H-E02`, `REG:PROG-07`
 - **Historische Kennungen:** `141.PRG.08`
-- **Siehe:** [KAMPF-04](#kampf-04), [ENT-105](#ent-105), [PROG-04](#prog-04), [ENT-229](#ent-229)
-- **Belege:** [141-Index 71–87](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (PROG-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-K2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k2) · [Forschung E Beleg 4](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md) · [Forschung J, Registervorschlag und Belegzuordnung](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Klassenforschung .311 · Fähigkeiten und Synergien (Studie)](../recherche/AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/04_KATALOG.md) · [K5 · Entwicklungswahl, Anschlüsse und Rüstungsprüfung](../recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md) · [Befunde aus I und II samt Gegenproben](../recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md)
+- **Siehe:** [KAMPF-04](#kampf-04), [ENT-105](#ent-105), [PROG-04](#prog-04), [ENT-229](#ent-229), [ENT-534](#ent-534)
+- **Belege:** [141-Index 71–87](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (PROG-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-K2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k2) · [Forschung E Beleg 4](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md) · [Forschung J, Registervorschlag und Belegzuordnung](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Klassenforschung .311 · Fähigkeiten und Synergien (Studie)](../recherche/AVERETH_KLASSEN_UND_FAEHIGKEITSFORSCHUNG/04_KATALOG.md) · [K5 · Entwicklungswahl, Anschlüsse und Rüstungsprüfung](../recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md) · [Befunde aus I und II samt Gegenproben](../recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 <a name="prog-08"></a>
 
@@ -1513,11 +1516,12 @@
 
 ### PROG-19 · Unabhängige Richtungsbelege je konkreter Gefahr und wirksamer Abwehr
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 (Arbeitsrichtung auf dem GD5-Integrationsbranch. Bedingte Versuche, keine A0-Übernahme.) · **Forschung:** E
-- **Offener Rest:** Echte Leistung bei Rüstung und Fremdschutz je Treffer belegen. Geteilte Packs und später entstandene Gruppen über eine persistente Herkunft unterscheiden. Vor Änderung der E-Auswahl parallel auswerten.
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 (Arbeitsrichtung auf dem GD5-Integrationsbranch. Bedingte Versuche, keine A0-Übernahme.) · **Forschung:** E
+- **Besitzstand:** GD5-Testkandidat .327 (792454652), Übernahme offen. A1 und C1+ aktiv. B1v erfasst aktive oder erhebliche direkte Abwehr. Die unbeschränkte B1-Variante erzeugte 660 von 864 E-Angeboten mit Defense, B1v 149. Pro konkretem Ursprung und Richtung. Übung und PP bleiben separat.
+- **Offener Rest:** Verteilung der E-Angebote und wiederholte echte Schutzleistung im Langzeitspiel prüfen.
 - **Leitplanke:** Taten, XP, technische Übung, PP und Laufbahn getrennt behandeln. Keine pauschale Aberkennung gelungener Eröffnungen.
 - **Siehe:** [PROG-04](#prog-04), [PROG-08](#prog-08), [KAMPF-18](#kampf-18), [ENT-524](#ent-524), [ENT-530](#ent-530)
-- **Belege:** [K1 · Beleggrenzen](../recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md) · [K4 · kausale Hilfe](../recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md) · [K5 · Wahl und Hybridwege](../recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md) · [Prüfbasis I und II](../recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) · [Offene Varianten](../recherche/AVERETH_KAMPFLABOR/ENTSCHEIDUNGEN.md)
+- **Belege:** [K1 · Beleggrenzen](../recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md) · [K4 · kausale Hilfe](../recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md) · [K5 · Wahl und Hybridwege](../recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md) · [Prüfbasis I und II](../recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) · [Offene Varianten](../recherche/AVERETH_KAMPFLABOR/ENTSCHEIDUNGEN.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 ## QUEST – Aufträge und Dungeons
 
@@ -7745,42 +7749,42 @@
 ### ENT-530 · Kampfüberarbeitung · A1, B1 und C1+ · Herkunft und sichtbare Folgen
 
 - **Art:** festgelegt · **Entscheider:** Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 · **Gültigkeit:** gilt · **Seit:** 20.12.2026
-- **Inhalt/Grund:** FP-01 und FP-02. Die implizite Eröffnung und die gemeinsame Vorschau korrigieren. Wirksame Abwehr einschließlich fremder Hilfe gegen den tatsächlichen Angreifer prüfen, beide alten Abkürzungen ersetzen. Übung und PP bleiben eigenständig. Geteilte Packs je Gefahr und Richtung höchstens einmal zählen, unabhängige Gefahren mit eigener Leistung auch im selben Kampf separat würdigen. B1 erst im Vergleich prüfen. Eine passive Standardrüstung darf die eigentliche E-Wahl nicht verdrängen. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.
+- **Inhalt/Grund:** FP-01 und FP-02. Die implizite Eröffnung und die gemeinsame Vorschau korrigieren. Wirksame Abwehr einschließlich fremder Hilfe gegen den tatsächlichen Angreifer prüfen, beide alten Abkürzungen ersetzen. Übung und PP bleiben eigenständig. Geteilte Packs je Gefahr und Richtung höchstens einmal zählen, unabhängige Gefahren mit eigener Leistung auch im selben Kampf separat würdigen. B1 erst im Vergleich prüfen. Eine passive Standardrüstung darf die eigentliche E-Wahl nicht verdrängen. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. A1 und C1+ aktiv. B1v erfasst aktive oder erhebliche direkte Abwehr. Die unbeschränkte B1-Variante erzeugte 660 von 864 E-Angeboten mit Defense, B1v 149.
 - **Siehe:** [KAMPF-25](#kampf-25), [PROG-19](#prog-19), [UI-01](#ui-01)
-- **Belege:** [Fachplan K1](../recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md)
+- **Belege:** [Fachplan K1](../recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 <a name="ent-531"></a>
 
 ### ENT-531 · Kampfüberarbeitung · D1, E2 vor E1 · Ortskante und Vollwege
 
 - **Art:** festgelegt · **Entscheider:** Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 · **Gültigkeit:** gilt · **Seit:** 20.12.2026
-- **Inhalt/Grund:** FP-04. Stein, begrenzter Verbrauch und freiwilliger Empfang in der Welt vor vertraglicher Alternative. Nur kausal querende Stöße zählen. Bewegungsautorität und tatsächlicher Zugang vor historischer Rohgeometrie. Ein Bestand und eine reguläre Abrechnung. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.
+- **Inhalt/Grund:** FP-04. Stein, begrenzter Verbrauch und freiwilliger Empfang in der Welt vor vertraglicher Alternative. Nur kausal querende Stöße zählen. Bewegungsautorität und tatsächlicher Zugang vor historischer Rohgeometrie. Ein Bestand und eine reguläre Abrechnung. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. D1 mit Stein und verbrauchbarer Ladung, E2 mit freier Übergabe und E1 mit zwei regulären Vertragsvarianten. Eine Quittung je Vertrag.
 - **Siehe:** [KAMPF-27](#kampf-27), [QUEST-09](#quest-09), [ENT-527](#ent-527)
-- **Belege:** [Fachplan K2](../recherche/AVERETH_KAMPFLABOR/K2_GELAENDE.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md)
+- **Belege:** [Fachplan K2](../recherche/AVERETH_KAMPFLABOR/K2_GELAENDE.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 <a name="ent-532"></a>
 
 ### ENT-532 · Kampfüberarbeitung · F1 und bedingtes G1 · Haltungen und Griff
 
 - **Art:** festgelegt · **Entscheider:** Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 · **Gültigkeit:** gilt · **Seit:** 20.12.2026
-- **Inhalt/Grund:** FP-04. Öffentliche Sicht und mechanische Gültigkeit trennen. Fehlschlag und Nachschritt gehören zu verschiedenen Profilen. Griff am Objekt nur nach Prüfung gegen Kontakt, Angriff und freiwilligen Verzicht. Mindestens eine echte Elite erproben. Bei einseitiger Routine G3. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.
+- **Inhalt/Grund:** FP-04. Öffentliche Sicht und mechanische Gültigkeit trennen. Fehlschlag und Nachschritt gehören zu verschiedenen Profilen. Griff am Objekt nur nach Prüfung gegen Kontakt, Angriff und freiwilligen Verzicht. Mindestens eine echte Elite erproben. Bei einseitiger Routine G3. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. F1 und G1 im Pilot. Sprung, Hieb, Schwarm und einmaliger angekündigter Zugriff mit Kontakt, Abwehr am Seil oder Verzicht.
 - **Siehe:** [KAMPF-04](#kampf-04), [MON-07](#mon-07), [KAMPF-27](#kampf-27)
-- **Belege:** [Fachplan K3](../recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md)
+- **Belege:** [Fachplan K3](../recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 <a name="ent-533"></a>
 
 ### ENT-533 · Kampfüberarbeitung · H1 und I1 · Eigenständiger Ausbruch und Schutz
 
 - **Art:** festgelegt · **Entscheider:** Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 · **Gültigkeit:** gilt · **Seit:** 20.12.2026
-- **Inhalt/Grund:** FP-03 und FP-05. Beiträge als getrennte Teilmetriken ohne Addition zu vermeintlich insgesamt geretteten HP. Geber, tatsächlicher Rest, Erneuerung und Ablauf zählen. Weg ab wirklichem Ausbruch an dieselbe Weltuhr binden. Keine automatische Ankunft, Mindest-DPS oder Auszahlung. XP-Anreiz prüfen. H1 erst nach echtem Wegnachweis. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.
+- **Inhalt/Grund:** FP-03 und FP-05. Beiträge als getrennte Teilmetriken ohne Addition zu vermeintlich insgesamt geretteten HP. Geber, tatsächlicher Rest, Erneuerung und Ablauf zählen. Weg ab wirklichem Ausbruch an dieselbe Weltuhr binden. Keine automatische Ankunft, Mindest-DPS oder Auszahlung. XP-Anreiz prüfen. H1 erst nach echtem Wegnachweis. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. H1 mit tatsächlicher Ankunft auf der Weltuhr. I1 mit enger I3-Ausnahme für nachgewiesene Alleinsiege der Hilfskraft. Wirksamer Schutz zählt.
 - **Siehe:** [KAMPF-18](#kampf-18), [KAMPF-24](#kampf-24), [PROG-19](#prog-19)
-- **Belege:** [Fachplan K4](../recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md)
+- **Belege:** [Fachplan K4](../recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)
 
 <a name="ent-534"></a>
 
 ### ENT-534 · Kampfüberarbeitung · J1, bedingtes K1 und L1 mit Gegenprobe · Technik und Rüstung
 
 - **Art:** festgelegt · **Entscheider:** Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 · **Gültigkeit:** gilt · **Seit:** 20.12.2026
-- **Inhalt/Grund:** FP-06 und FP-07. Identisches Angriffsbudget und echter Preis für Schutz. Erworbene kompatible Verbindung nach Nachfolgeprüfung bewusst reaktivierbar. Ein aktives Paar im Pilot. Kostenrabatte schwächen keine Wirkung. Bei fehlender Sprintrelevanz gezielte Alternative für die Belastung prüfen, keine Klasse sperren. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.
+- **Inhalt/Grund:** FP-06 und FP-07. Identisches Angriffsbudget und echter Preis für Schutz. Erworbene kompatible Verbindung nach Nachfolgeprüfung bewusst reaktivierbar. Ein aktives Paar im Pilot. Kostenrabatte schwächen keine Wirkung. Bei fehlender Sprintrelevanz gezielte Alternative für die Belastung prüfen, keine Klasse sperren. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme. Umsetzung .327 zur Prüfung. J1 und ein freiwilliges aktives Technikpaar mit kompatibler Nachfolge. L1 um eine Belastung des AGI-Anteils beim beobachteten Schleichen ergänzt.
 - **Siehe:** [PROG-04](#prog-04), [PROG-07](#prog-07), [PROG-15](#prog-15), [ENT-524](#ent-524)
-- **Belege:** [Fachplan K5](../recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md)
+- **Belege:** [Fachplan K5](../recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md) · [GPT-Fachplan-Gegenreview](../recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md) · [K1–K5 · GD5-Testkandidat .327 und Abnahme](../recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md)

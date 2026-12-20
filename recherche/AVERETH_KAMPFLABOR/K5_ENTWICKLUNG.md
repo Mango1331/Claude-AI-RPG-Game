@@ -1,5 +1,7 @@
 # K5 · Eigene Techniken, Hybridwege und Rüstungsentscheidungen
 
+**[Ausführung auf GD5 .327](UMSETZUNG.md)** · J1 und ein freiwilliges aktives Technikpaar mit kompatibler Nachfolge. L1 um eine Belastung des AGI-Anteils beim beobachteten Schleichen ergänzt. Die folgenden Vorgaben bleiben als Vergleich erhalten.
+
 **Arbeitsentscheidung [ENT-534](../../ideenregister/REGISTER.md#ent-534) · [GPT-Präzisierung](GPT_FACHPLAN_GEGENREVIEW.md).** FP-06 und FP-07. Identisches Angriffsbudget und echter Preis für Schutz. Erworbene kompatible Verbindung nach Nachfolgeprüfung bewusst reaktivierbar. Ein aktives Paar im Pilot. Kostenrabatte schwächen keine Wirkung. Bei fehlender Sprintrelevanz gezielte Alternative für die Belastung prüfen, keine Klasse sperren.
 
 [Masterplan](README.md) · [Prüfbasis](PRUEFBASIS.md) · [Wahl B, J–L](ENTSCHEIDUNGEN.md) · KFL-02/03/04, II-04/05/06 · PROG-03/04/07/08/15, ENT-524

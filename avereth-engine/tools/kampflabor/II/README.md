@@ -46,3 +46,9 @@ Der gewohnte Bogenstil lieferte in der Hauptreihe bei 177 Siegen kein einziges M
 [223 vollständige Offline-Abenteuer](abenteuer/README.md) mit 673 beendeten Kämpfen. Nach elf gelungenen offenen Fluchten enden acht sofortige Rückwege und zehn Rückwege nach Gildenrast mit einer Auszahlung. Andere Gruppen haben während der Rast häufiger einen Platz übernommen. Eine Kontrollzählung der Fortschrittsbelege je Dungeon-Gruppe gleicht die Zahl für Schleichen und offenes Vorgehen in neun vergleichbaren Erfolgen an. Ein Deckel je Raum würde auch eine zweite, eigenständige Gruppe entwerten.
 
 [Reedline](faden.mjs) mit 5.184 Erkundungsgefechten und 10.368 Folgekämpfen mit identischen Seeds 40300–40323 für beide Attributprofile. Der PER-Bogen erzielt mit Reedline und Rückschritt 159 Siege und Lieferungen aus 192 Starts. Der AGI-Bogen erreicht mit Power Shot und Rückschritt 188 Siege ohne Lieferung. Nur an der Kante auf Reedline zu wechseln bringt ihm mit 183 Siegen 183 Lieferungen. Beim selben AGI-Bogen schafft Power Shot mit Vorschritt 175 Lieferungen ganz ohne Einsatz von Reedline.
+
+## 07 · Freie Spielprobe und letzter Bossvergleich
+
+[Die Kampfprobe](Spielprobe.html) hat zwei echte Enden in derselben Schwarm- und Salzfurtlage erreicht. Die [Reise](Reise.html) spielt zehn aufgezeichnete Pfade ab. Die Bots erhalten keine Einsicht in die zukünftige Würfelfolge. Zurücksetzen ist eine Laborhilfe.
+
+Die Zange gibt dem Spieler in vielen Gefechten einen kostenlosen Zug. [Ein weiterer Bossversuch](boss.mjs) bindet stattdessen den regulären Angriff des verwundeten Bosses einmal an die sichtbare Fracht. Der Spieler kann ihn im Kontakt zum normalen Angriff zwingen. Seeds 64200–64231, zwei Bossorte, sechs Profile, zwei Qualitäten, vier bekannte Routinen und eine zusätzliche Reaktion auf die Ansage. Wie viel der gewonnenen Zeit kompensiert der Heileffekt und wie oft ist das Verhindern selbst ein Fehler?

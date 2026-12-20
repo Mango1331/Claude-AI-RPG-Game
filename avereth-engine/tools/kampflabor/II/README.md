@@ -34,3 +34,9 @@ Für die Bestätigung frieren wir Seeds 8101–8116, sechs Orte, sechs Figuren, 
 [Schwärme](schwarm/README.md) mit 32.256 Gefechten. Der zweite Stich bleibt nur oberhalb halber HP. Zwei gezielte Verwundungen vor dem Flächenangriff retten den Magier im Beispiel 97207. Beim Rogue kostet die gleiche Reihenfolge in der Gegenprobe 26 von 32 Siegen.
 
 [Ufer, Hauptdaten](ufer.csv) mit 73.728 Gefechten. Drei Dosen, sofort über die Kante 881 Siege und Lieferungen. Verzögert 992 Siege, 851 Lieferungen. Vor einem Urteil über den Schritt selbst trennen wir die Folgetaktik ab. [Einziger Unterschied](weiche.mjs) wird die Reihenfolge von Schritt zum Rufer und gezieltem Angriff beim ersten Stopp. Seeds 33100–33131, zwei festgelegte Fortsetzungen, drei Orte, zwei Qualitäten, drei Fernkampfprofile. Dieselbe Regel beim Rest des Kampfs kann je nach Zustand unterschiedliche Folgeaktionen auslösen.
+
+## 05 · Reihenfolge und Gegenmittel
+
+[3.456 gepaarte Eröffnungen](weiche.csv) mit 6.912 Gefechten. Bei normaler Fortsetzung auf freiem Ufer gibt es keine exklusiven Siege durch die Reihenfolge. Mit Wagen rettet der Schritt vor dem Schuss 18 Kämpfe, umgekehrt sind es neun. Ein Gegenfall ist die Salzfurt, Runenbuch, Common, Seed 33105. Der eigene frühe Treffer zerstört eine Dosis, damit trifft später der stärkere Zauber ohne Deckung. Die erste [Spielprobe](probe/app.mjs) hat beide Schwarmenden, Waffenwechsel, Nachladen, Flucht und Wiederholung im Browser erreicht.
+
+Der gewohnte Bogenstil lieferte in der Hauptreihe bei 177 Siegen kein einziges Mal. Der nächste Test nutzt eine schon vorhandene Fähigkeit. Alle Figuren lernen über das reguläre Ereignis zusätzlich Reedline Shot. Gleiche Figur, dieselben Gegner, jeweils Stehenbleiben, Rück- oder Vorschritt **nach** dem Schuss. Verglichen werden Power Shot, Reedline oder bedingte Priorität an der Kante auf neuen Seeds 40200–40223. Die Sonderfähigkeit darf keine neue Pflicht für die Bergung werden.

@@ -1,0 +1,57 @@
+[ 'Inkfoot', 'Clovermeet', 'wild', 3, 'F' ]
+[ 'Split Tusk', 'Pale Wicks', 'wild', 11, 'F' ]
+[ 'Thornjaw', 'Bell Vale', 'wild', 7, 'F' ]
+[ 'Chime', 'Ferryman’s Blue', 'wild', 11, 'F' ]
+[ 'Pitchback', 'Beacon Stand', 'wild', 17, 'E' ]
+{ scene: 98, wild: 392 }
+[
+  [ 'rogue.reedline_shot', 'weapon' ],
+  [ 'ranger.twin_shot', null ],
+  [ 'mage.arcane_ward', null ],
+  [ 'mage.arcane_bolt', 'spell' ]
+]
+Atlas entries 1955 with regional profiles 490
+vale-05a Clovermeet Inkfoot spring undefined [ [ 'grain imp', [ 1, 3 ] ], [ 'honey fox', [ 1, 3 ] ] ]
+vale-08a Pale Wicks Split Tusk rush undefined [ [ 'mud spirit', [ 8, 11 ] ], [ 'peat boar', [ 8, 11 ] ] ]
+vale-09b Pippin Banks undefined undefined stone [ [ 'hedge kobold', [ 4, 7 ] ], [ 'leaf wolf', [ 4, 7 ] ] ]
+vale-09c Bell Vale Thornjaw raid wagon [ [ 'river slime', [ 1, 3 ] ], [ 'leaf wolf', [ 4, 7 ] ] ]
+cael-06a Ferryman’s Blue Chime swarm undefined [ [ 'water shade', [ 12, 14 ] ], [ 'crystal beetle', [ 8, 11 ] ] ]
+dusk-03a Beacon Stand Pitchback sweep undefined [ [ 'resin slime', [ 1, 3 ] ], [ 'resin bear', [ 15, 17 ] ] ]
+Warrior [
+  [ 'warrior.heavy_slash', 'weapon' ],
+  [ 'warrior.guard', null ],
+  [ 'warrior.power_strike', 'weapon' ],
+  [ 'warrior.quick_slash', 'weapon' ],
+  [ 'warrior.charge', 'weapon' ],
+  [ 'warrior.deflect', null ]
+] undefined
+Mage [
+  [ 'mage.arcane_bolt', 'spell' ],
+  [ 'mage.arcane_ward', null ],
+  [ 'mage.flame_lance', 'spell' ],
+  [ 'mage.arcane_burst', null ],
+  [ 'mage.blink', null ],
+  [ 'mage.focused_ward', null ]
+] undefined
+Rogue [
+  [ 'rogue.razor_cut', 'weapon' ],
+  [ 'rogue.piercing_thrust', 'weapon' ],
+  [ 'rogue.long_lunge', 'weapon' ],
+  [ 'rogue.evasive_step', null ],
+  [ 'rogue.feint', null ],
+  [ 'rogue.guarded_cut', 'weapon' ]
+] undefined
+4 Novice candidates after rank+level gates 0 pool 63 on board [ 'hunt', 'head', 'capture', 'drive', 'drive' ]
+5 Novice candidates after rank+level gates 2 pool 65 on board [ 'hunt', 'head', 'capture', 'drive', 'drive' ]
+7 Novice candidates after rank+level gates 2 pool 65 on board [ 'hunt', 'head', 'capture', 'drive', 'drive' ]
+15 Proven candidates after rank+level gates 0 pool 28 on board [ 'clear', 'recover', 'drive', 'open', 'reclaim' ]
+k5 fixture 0 0 false []
+k5 fixture 1 1 false [
+  '1/3 distinct dangers · Last: Heavy Slash (7 STA, round 1) → Piercing Arcane Bolt (12 MP, round 2) · Either direction. Hit the same enemy on your next turn. Use both actions and pay the next skill plus 2 of the first resource (STA or MP) for +15% damage (up to 6) or a 6 HP barrier until your next turn.'
+]
+k5 fixture 2 2 true [
+  '2/3 distinct dangers · Last: Heavy Slash (7 STA, round 1) → Piercing Arcane Bolt (12 MP, round 2) · Either direction. Hit the same enemy on your next turn. Use both actions and pay the next skill plus 2 of the first resource (STA or MP) for +15% damage (up to 6) or a 6 HP barrier until your next turn.'
+]
+k5 fixture 3 3 true [
+  'Earned · Last: Heavy Slash (7 STA, round 1) → Piercing Arcane Bolt (12 MP, round 2) · Either direction. Hit the same enemy on your next turn. Use both actions and pay the next skill plus 2 of the first resource (STA or MP) for +15% damage (up to 6) or a 6 HP barrier until your next turn.'
+]

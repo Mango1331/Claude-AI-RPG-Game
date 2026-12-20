@@ -1,5 +1,7 @@
 # Avereth · Kampfüberarbeitung F/E
 
+**[Abschließendes Codex-Feedback zu A0 .333](CODEX_GESAMTFEEDBACK_333.md)** · Forschungsziele, tatsächliche Spielentscheidungen, UI und offene Fragen für GPT. [Bühnenbilder und reproduzierbare Gegenproben](nachweise/gesamtcheck_333/LESEN.md).
+
 **Nachtrag 20.12.2026** · [GD5 und K1–K5 sind auf A0 integriert](../../testrun_10b/openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md). Die früheren Freigabevorbehalte unten dokumentieren den damaligen Stand. Persönliche Abnahme offen.
 
 **[Ausführung auf GD5 .327, Spielpfade, Anschlussaudit und Abnahme](UMSETZUNG.md).** Stand `792454652`. Die folgenden Prüfvorgaben dokumentieren den Entwurf. Die Ergebnisse und begründeten Abweichungen stehen im verlinkten Bericht.

@@ -160,7 +160,7 @@ export function findIndividual(s, content, q, dice, emit) {
         emit({ t: 'entity.created', d: { entity: { id, kind: 'creature', name: null, species: pop.species, anchor: pop.anchor,
             descriptors: [], traits: '', status: 'alive', location: s.scene.location, at: s.scene.at, met_at: s.scene.at,
             habitat: q.area, life_stage: q.age, card: {}, created: { turn: s.turn, minute: s.clock.minute },
-            ...(group ? { group } : {}), ...(strong ? { variation: 'strong' } : {}), ...(level ? { level } : {}),
+            ...(group ? { group, dangerBirth:first } : {}), ...(strong ? { variation: 'strong' } : {}), ...(level ? { level } : {}),
             ...(t ? {name:t.name,descriptors:[t.mark],type:'elite',special:t.id,threat:false,
                 ...(t.tactic ? {tactic:t.tactic} : {})} : {}),
             source: { kind: 'engine', why: 'hunt' } } } });

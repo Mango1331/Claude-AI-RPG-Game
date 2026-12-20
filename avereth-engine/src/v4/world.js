@@ -1180,7 +1180,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 || set.made.map((id) => s.entities[id]?.group).find(Boolean) || null;
             if (!group) { group = base; for (let n = 2; taken.has(group); n++) group = `${base} ${n}`; }
             taken.add(group);
-            for (const id of foes) { done.add(id); if (s.entities[id].group !== group) emit({ t: 'entity.updated', d: { id, set: { group } } }); }
+            // Only the newcomers manifested together share a birth. A returning foe keeps
+            // its individual or pack origin even when the social/combat group changes.
+            const fresh = foes.filter(id => bornHere.has(id) && !s.entities[id].dangerBirth);
+            const birth = foes.find(id => bornHere.has(id) && s.entities[id].dangerBirth);
+            for (const id of foes) {
+                done.add(id);
+                const e = s.entities[id];
+                if (e.group === group) continue;
+                const origin = e.dangerBirth || e.group ? {} : fresh.includes(id)
+                    ? {dangerBirth:birth ? s.entities[birth].dangerBirth : fresh[0]} : {dangerSolo:true};
+                emit({ t: 'entity.updated', d: { id, set: { group, ...origin } } });
+            }
         }
     };
     const newEntity = (d, kind, { slot = null, sightAt = null } = {}) => {
@@ -1480,7 +1491,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Patch 5: nor the name of a group met before elsewhere (the dead pack of the last stretch of road)
         if (d.more === true || !joined.length) for (let n = 2; taken.has(name); n++) name = `${normText(d.ref)} ${n}`;
         const group = joined.length === 1 ? joined[0] : name;
-        if (count > 1 || joined.length === 1) for (const id of [...again.filter((x) => !s.entities[x].group), ...created]) emit({ t: 'entity.updated', d: { id, set: { group } } });
+        if (count > 1 || joined.length === 1) {
+            for (const id of again.filter(x => !s.entities[x].group))
+                emit({t:'entity.updated', d:{id, set:{group, dangerSolo:true}}});
+            // Another real spawn joining an old group is a new source. Merely moving a
+            // surviving member between groups never changes its source.
+            for (const id of created)
+                emit({t:'entity.updated', d:{id, set:{group, dangerBirth:created[0]}}});
+        }
         // the group's ref in this reply (a hostile after it) is the whole group here, its newcomers with it
         if (own.length) groups.set(normText(d.ref), s.scene.present.filter((id) => s.entities[id]?.group === group && statusOf(s, id) !== 'dead'));
         if (ids.length) refs.set(normText(d.ref), ids[0]);

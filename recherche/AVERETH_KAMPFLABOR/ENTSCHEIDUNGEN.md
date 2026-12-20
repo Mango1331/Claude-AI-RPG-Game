@@ -2,7 +2,7 @@
 
 [Masterplan](README.md) · [Prüfbasis und Gegenproben](PRUEFBASIS.md) · [Register](../../ideenregister/REGISTER.md)
 
-**Zur Gegenprüfung.** A bis L sind lokale Auswahlhilfen. Kein Punkt ist eine neue ENT-Entscheidung. Die Fachpläne beschreiben die empfohlene Variante als prüfbaren Sollzustand. Ein Auftrag für eine Etappe umfasst nur die dort ausdrücklich freigegebenen Teile. Die Produktübernahme von GD5, der Pilot und ein späterer Merge sind getrennte Entscheidungen.
+**Stand nach Nutzerauftrag vom 20.12.2026.** A–L bleiben als Vergleich erhalten. Für die Umsetzung gelten die [Empfehlungen und Auflagen FP-01 bis FP-07](GPT_FACHPLAN_GEGENREVIEW.md) gemäß [ENT-530 bis ENT-534](../../ideenregister/REGISTER.md#ent-530). C1+ honoriert echte unabhängige Gefahren auch im selben Kampf. G1, H1, K1 und die Belastungsvariante zu L hängen am jeweiligen Versuch. Die Produktionsentscheidung bleibt offen.
 
 **Empfohlener Umfang.** Zuerst A1 und die Schattenprüfung zu B/C. Danach den unveränderten Rangangriff J1, einen Stein D1 und eine lesbare Haltung F1 erproben. Mit diesem kleinen Stand ist bereits ein sinnvoller Halt möglich. Erst bei sichtbarem Entscheidungsgewinn Fracht, Schwarm, freiwilligen Schutz und Weltfolge ergänzen. Das Sicherungsseil und der bezahlte Anschluss haben die schwächste direkte Evidenz. Beide bleiben einzeln verzichtbar.
 
@@ -38,4 +38,4 @@
 1. **Beleggrenzen.** Genügen echte passive Abwehr und lebender Ausbruch für die Richtung, auch ohne persönlichen Kill bei Fremdschutz? Sind Gruppenentstehung und zweite Besetzung unabhängig vom Erzähltext bestimmbar?
 2. **Reihenfolge.** Stimmen letzter Schutzpunkt, letzter Schuss, Bosszug, Ausfall der Quelle, Kampfende, Unterbrechung und Frist bei gleichem Zeitpunkt in Protokoll und Vorschau überein?
 3. **Spielerhoheit.** Lässt jedes mögliche Paket die normale Aktion, den Verzicht auf Hilfe und das Aufgeben der Fracht verständlich offen? Verlangt ein Erfolg faktisch eine bestimmte Klasse, bereits bekannte Sondertechnik oder Kenntnis des nächsten Wurfs?
-4. **Umfang.** Welche Etappe soll separat beauftragt werden? Ohne weitere Entscheidung bleiben alle neuen Regeländerungen Entwurf. Keine neue ENT-Nummer aus einer Empfehlung ableiten.
+4. **Umfang.** Welche erprobten Bausteine sollen nach der technischen und persönlichen Abnahme übernommen werden? Der Umsetzungsauftrag umfasst nur den separaten GD5-Stand.

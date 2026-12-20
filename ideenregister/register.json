@@ -8303,7 +8303,7 @@
     "hinweis": "nur Blockebene überliefert"
    },
    "besitzstand": "Organischer Kombinationsdurchbruch in src/v4/skill_growth.js: zwei bekannte Skills nacheinander in drei passenden anspruchsvollen Kämpfen können geprüftes Entwicklungsangebot begründen; Annahme und Beleg-/Wirkungsgrenzen bleiben.",
-   "rest": "K5 spezifiziert eine optionale erarbeitete Verbindung zweier Techniken als Vorschlag. Weitergehende Synergien und Elitefähigkeiten bleiben offen. Kein separates Synergiesystem beauftragt.",
+   "rest": "K5 spezifiziert eine optionale erarbeitete Verbindung zweier Techniken für den separaten GD5-Prüfstand. Weitergehende Synergien und Elitefähigkeiten bleiben offen. Erprobung gemäß ENT-534.",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -17233,9 +17233,9 @@
    "titel": "Ortsgebundene Deckung mit gemeinsamem Verbrauch und optionalem Weltziel",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "zur Entscheidung",
-    "durch": "Fachpläne Kampfüberarbeitung (Codex, 20.12.2026)",
-    "hinweis": "Zur GPT-Gegenprüfung und Nutzerwahl. Kein Produktauftrag."
+    "stand": "beschlossen",
+    "durch": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
+    "hinweis": "Arbeitsrichtung auf dem GD5-Integrationsbranch. Bedingte Versuche, keine A0-Übernahme."
    },
    "besitzstand": "",
    "rest": "Stein und Wagen auf der bestehenden Linie. Beide Seiten nutzen dieselbe Kante. Verbrauch, Bergung, Rückkehr und echte Übergabe mit optionalem zweiten Vertragsweg und angekündigtem Raub prüfen.",
@@ -17250,7 +17250,8 @@
     "KAMPF-14",
     "KAMPF-04",
     "QUEST-09",
-    "ENT-527"
+    "ENT-527",
+    "ENT-531"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -17280,9 +17281,9 @@
    "titel": "Unabhängige Richtungsbelege je konkreter Gefahr und wirksamer Abwehr",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "zur Entscheidung",
-    "durch": "Fachpläne Kampfüberarbeitung (Codex, 20.12.2026)",
-    "hinweis": "Zur GPT-Gegenprüfung und Nutzerwahl. Kein Produktauftrag."
+    "stand": "beschlossen",
+    "durch": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
+    "hinweis": "Arbeitsrichtung auf dem GD5-Integrationsbranch. Bedingte Versuche, keine A0-Übernahme."
    },
    "besitzstand": "",
    "rest": "Echte Leistung bei Rüstung und Fremdschutz je Treffer belegen. Geteilte Packs und später entstandene Gruppen über eine persistente Herkunft unterscheiden. Vor Änderung der E-Auswahl parallel auswerten.",
@@ -17297,7 +17298,8 @@
     "PROG-04",
     "PROG-08",
     "KAMPF-18",
-    "ENT-524"
+    "ENT-524",
+    "ENT-530"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -32397,6 +32399,142 @@
     [
      "Unabhängige Gegenreview",
      "recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_INTEGRATION_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-530",
+   "titel": "Kampfüberarbeitung · A1, B1 und C1+ · Herkunft und sichtbare Folgen",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "FP-01 und FP-02. Die implizite Eröffnung und die gemeinsame Vorschau korrigieren. Wirksame Abwehr einschließlich fremder Hilfe gegen den tatsächlichen Angreifer prüfen, beide alten Abkürzungen ersetzen. Übung und PP bleiben eigenständig. Geteilte Packs je Gefahr und Richtung höchstens einmal zählen, unabhängige Gefahren mit eigener Leistung auch im selben Kampf separat würdigen. B1 erst im Vergleich prüfen. Eine passive Standardrüstung darf die eigentliche E-Wahl nicht verdrängen. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-25",
+    "PROG-19",
+    "UI-01"
+   ],
+   "belege": [
+    [
+     "Fachplan K1",
+     "recherche/AVERETH_KAMPFLABOR/K1_GRUNDLAGEN.md"
+    ],
+    [
+     "GPT-Fachplan-Gegenreview",
+     "recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-531",
+   "titel": "Kampfüberarbeitung · D1, E2 vor E1 · Ortskante und Vollwege",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "FP-04. Stein, begrenzter Verbrauch und freiwilliger Empfang in der Welt vor vertraglicher Alternative. Nur kausal querende Stöße zählen. Bewegungsautorität und tatsächlicher Zugang vor historischer Rohgeometrie. Ein Bestand und eine reguläre Abrechnung. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-27",
+    "QUEST-09",
+    "ENT-527"
+   ],
+   "belege": [
+    [
+     "Fachplan K2",
+     "recherche/AVERETH_KAMPFLABOR/K2_GELAENDE.md"
+    ],
+    [
+     "GPT-Fachplan-Gegenreview",
+     "recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-532",
+   "titel": "Kampfüberarbeitung · F1 und bedingtes G1 · Haltungen und Griff",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "FP-04. Öffentliche Sicht und mechanische Gültigkeit trennen. Fehlschlag und Nachschritt gehören zu verschiedenen Profilen. Griff am Objekt nur nach Prüfung gegen Kontakt, Angriff und freiwilligen Verzicht. Mindestens eine echte Elite erproben. Bei einseitiger Routine G3. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-04",
+    "MON-07",
+    "KAMPF-27"
+   ],
+   "belege": [
+    [
+     "Fachplan K3",
+     "recherche/AVERETH_KAMPFLABOR/K3_GEGNER.md"
+    ],
+    [
+     "GPT-Fachplan-Gegenreview",
+     "recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-533",
+   "titel": "Kampfüberarbeitung · H1 und I1 · Eigenständiger Ausbruch und Schutz",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "FP-03 und FP-05. Beiträge als getrennte Teilmetriken ohne Addition zu vermeintlich insgesamt geretteten HP. Geber, tatsächlicher Rest, Erneuerung und Ablauf zählen. Weg ab wirklichem Ausbruch an dieselbe Weltuhr binden. Keine automatische Ankunft, Mindest-DPS oder Auszahlung. XP-Anreiz prüfen. H1 erst nach echtem Wegnachweis. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-18",
+    "KAMPF-24",
+    "PROG-19"
+   ],
+   "belege": [
+    [
+     "Fachplan K4",
+     "recherche/AVERETH_KAMPFLABOR/K4_RETTUNG.md"
+    ],
+    [
+     "GPT-Fachplan-Gegenreview",
+     "recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-534",
+   "titel": "Kampfüberarbeitung · J1, bedingtes K1 und L1 mit Gegenprobe · Technik und Rüstung",
+   "art": "festgelegt",
+   "entscheider": "Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026",
+   "gueltig": "gilt",
+   "grund": "FP-06 und FP-07. Identisches Angriffsbudget und echter Preis für Schutz. Erworbene kompatible Verbindung nach Nachfolgeprüfung bewusst reaktivierbar. Ein aktives Paar im Pilot. Kostenrabatte schwächen keine Wirkung. Bei fehlender Sprintrelevanz gezielte Alternative für die Belastung prüfen, keine Klasse sperren. Arbeitsrichtung für den separaten GD5-Testkandidaten. Keine A0-Übernahme.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "20.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-04",
+    "PROG-07",
+    "PROG-15",
+    "ENT-524"
+   ],
+   "belege": [
+    [
+     "Fachplan K5",
+     "recherche/AVERETH_KAMPFLABOR/K5_ENTWICKLUNG.md"
+    ],
+    [
+     "GPT-Fachplan-Gegenreview",
+     "recherche/AVERETH_KAMPFLABOR/GPT_FACHPLAN_GEGENREVIEW.md"
     ]
    ]
   }

@@ -1,5 +1,7 @@
 # K2 · Gelände, Deckung und alternative Ziele
 
+**Arbeitsentscheidung [ENT-531](../../ideenregister/REGISTER.md#ent-531) · [GPT-Präzisierung](GPT_FACHPLAN_GEGENREVIEW.md).** FP-04. Stein, begrenzter Verbrauch und freiwilliger Empfang in der Welt vor vertraglicher Alternative. Nur kausal querende Stöße zählen. Bewegungsautorität und tatsächlicher Zugang vor historischer Rohgeometrie. Ein Bestand und eine reguläre Abrechnung.
+
 [Masterplan](README.md) · [Prüfbasis](PRUEFBASIS.md) · [Wahl D/E](ENTSCHEIDUNGEN.md) · II-01/02/07, KFL-02/05 · KAMPF-14/17, QUEST-01/09, MON-07
 
 **Spielversprechen.** An der Furt kann ich hinter dem Wagen bleiben. Jeder abgefangene Treffer gefährdet seine Ladung, auch mein eigener. Ich kann die Seite wechseln, die Schusslinie ändern, die Deckung mit einer passenden Technik umgehen oder die Fracht aufgeben. Ein einfacher Wolfskampf auf freiem Weg braucht keine weitere Eingabe.
@@ -21,7 +23,7 @@ Aus [Linie](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/418d98af5fbfe6d
 
 **Positionsregel.** `startLine` setzt den PC auf 0, `relation` bildet 0/1/2/≥3 Schritte auf ENGAGED/SHORT/MEDIUM/LONG ab. Rohkoordinaten beibehalten. `worldX = origin + orientation × enc.line.x[id]` mit Vorzeichen ±1. Beim ersten Eintritt aus dem definierten Zugang steht der PC etwa auf 0, die Kante auf ½, die Gegner auf 1 und 2. Kreuzung genau dann, wenn `min(2a,2b) < edge2 < max(2a,2b)`. Eine Bewegung über die Kante verbraucht nichts. Kein harter Bewegungsstopp, kein Raster, kein neues allgemeines Deckungskommando. Diese Variante ist enger als die aktive Nebenaktion in KAMPF-14.
 
-Beim lokalen Kampfende letzte Ortspositionen der weiterhin Anwesenden speichern. Bei erneutem Kampf ohne Ortswechsel die Linie mit neuer Null relativ dazu bilden. Bei echtem Weggang Position des Abgereisten lösen. Erneuter Zutritt übernimmt den tatsächlichen Zugang, am Gegenweg mit gespiegelter Ausrichtung. Nur weiter anwesende, nicht versetzte Akteure behalten ihre Position. Weltbewegung und PULSE invalidieren alte Ortsbindungen. Ohne nachvollziehbaren Zugang keine besondere Lage erzeugen. Einen bereits gebundenen Wagen bei widersprüchlichen Daten als Fehler des Zustands ablehnen, niemals spiegeln, duplizieren oder auffüllen.
+Nur innerhalb einer fortlaufenden Lage die letzte Seite am Objekt berücksichtigen. Bei erneutem Kampf ohne Ortswechsel die Linie mit neuer Null relativ dazu bilden. Bei echtem Weggang Position des Abgereisten lösen. Erneuter Zutritt übernimmt den tatsächlichen Zugang, am Gegenweg mit gespiegelter Ausrichtung. Nur weiter anwesende, nicht versetzte Akteure behalten ihre Position. Weltbewegung und PULSE invalidieren alte Ortsbindungen. Ohne nachvollziehbaren Zugang keine besondere Lage erzeugen. Bei neuem Kampf die zulässige Lage aus dem aktuellen Zugang ableiten. Fehlende frühere Positionen nach Rast oder PULSE sind kein Zustandsfehler. Bereits gebundene Ware niemals duplizieren oder auffüllen.
 
 ## Auflösung und Vorschau
 

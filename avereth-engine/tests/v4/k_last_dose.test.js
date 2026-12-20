@@ -13,6 +13,9 @@ import {secureChoice} from '../../src/v4/monster_patterns.js';
 import {goalState} from '../../src/v4/objectives.js';
 import {termsProblems} from '../../src/v4/contract_terms.js';
 
+import {trailAt} from '../../src/v4/trails.js';
+import {dangerKey,dangerRef} from '../../src/v4/danger.js';
+
 const save=g=>JSON.stringify(g.chat);
 const restore=(g,chat)=>{g.chat=JSON.parse(chat);};
 const snapshot=(g,label)=>{
@@ -226,4 +229,64 @@ test('S1 · no contract, same wagon, real Ward, voluntary recovery and free hand
     assert.deepEqual(settled(g,q),[]);
     assert.equal(all(g,'rescue.agreed').length,0);
     snapshot(g,'free trip');
+});
+
+test('S3 · withdraw after Twin Shot, identity and wounds survive, one rematch without a second raid',async()=>{
+    const x=await lastDose(),{g,foe,person,q}=x;
+    const s1=save(g);
+    for(const agree of [false,true]) {
+        restore(g,s1);
+        if(agree) await consent(x);
+        await hud(g,shoot(x,'ranger.twin_shot'));
+        const first=g.state(), combat=first.encounter;
+        const origin=dangerKey(dangerRef(first,combat,foe));
+        const wounded=combat.combatants[foe].current.hp;
+        const one=cargoStatus(first);
+        assert.equal(one.stock,1);
+        assert.ok(secureChoice(first));
+        // Seed 21 fails the first breakaway in contact. The courier can still
+        // get out on her own activation before the player's second attempt.
+        await hud(g,{kind:'flee'});
+        assert.ok(g.state().encounter);
+        assert.equal(g.state().rescues?.[person]?.phase,agree?'travelling':undefined);
+        await hud(g,{kind:'flee'});
+        const withdrawn=g.state();
+        assert.equal(outcomeOf(g).ended.pc_escaped,true);
+        assert.equal(outcomeOf(g).ended.xp_awarded,0);
+        assert.equal(withdrawn.career.proofs?.precision,undefined);
+        assert.equal(withdrawn.entities[foe].profile.hp,wounded);
+        assert.ok(withdrawn.entities[foe].patternSpent);
+        assert.ok(!withdrawn.scene.present.includes(foe));
+        assert.equal(cargoStatus(withdrawn).secured,false);
+        snapshot(g,'withdrawn');
+        const at=withdrawn.scene.at,t=trailAt(withdrawn,at);
+        assert.ok(t.active && t.ref===foe);
+        reload(g);
+        await quiet(()=>hud(g,{kind:'area.explore',at,tracks:true,trailRef:t.id,label:t.label}));
+        const again=g.state();
+        assert.equal(again.clock.minute-withdrawn.clock.minute,15);
+        assert.ok(again.scene.present.includes(foe));
+        assert.equal(again.entities[foe].profile.hp,wounded);
+        assert.equal(dangerKey(dangerRef(again,null,foe)),origin);
+        assert.equal(cargoStatus(again).cargoRef,one.cargoRef);
+        assert.equal(cargoStatus(again).stock,1);
+        await hud(g,shoot(x,'weapon.bow_shot',true));
+        assert.notEqual(g.state().encounter.id,combat.id);
+        assert.ok(!secureChoice(g.state()));
+        await finish(x);
+        assert.equal(g.state().career.proofs.precision.count,1);
+        assert.equal(trailAt(g.state(),at).active,false);
+        assert.equal(cargoStatus(g.state()).stock,1);
+        // Deliberately leave the surviving case at the site.
+        await back(g);
+        assert.equal(cargoStatus(g.state()).phase,'site');
+        if(agree) {
+            assert.equal(g.state().rescues[person].phase,'arrived');
+            await settle(x,'rescue');
+        } else {
+            assert.deepEqual(settled(g,q),[]);
+            assert.ok(!goalState(g.state(),c,g.state().quests[q.id]).ready);
+            assert.equal(all(g,'rescue.departed').length,0);
+        }
+    }
 });

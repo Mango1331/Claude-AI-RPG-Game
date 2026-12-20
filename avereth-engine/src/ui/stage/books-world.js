@@ -52,7 +52,7 @@ function packItem(ctx, item) {
     const sh = s.entities.pc.sheet;
     const restore = fx && bag.calm && restoreEffect(c, fx, { level: sh.level, current: sh,
         max: { hp: pc.hp.max, mp: pc.mp.max, sta: pc.sta.max } });
-    const recipient = select('Recipient', 'receiver', item.receiver ? bag.people.filter(p=>p.id===item.receiver) : bag.people);
+    const recipient = select('Recipient', 'receiver', item.receivers ? bag.people.filter(p=>item.receivers.includes(p.id)) : bag.people);
     const receiver = recipient.current;
     const give = () => ask(`${ui.qty} × ${item.name} to ${receiver().label} give now? Without a message, the item is sent immediately.`,
         'Give now', () => action('give', item.id, receiver().id, item.units > 1 ? ui.qty : null));

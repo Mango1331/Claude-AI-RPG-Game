@@ -1,3 +1,4 @@
+import {setFactEvents} from '../../src/knowledge.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {campaign,inject,lastUser,say,walk} from './patch8_lib.js';
@@ -166,6 +167,19 @@ test('Recovery needs a secured site. Only the present clerk can take one sealed 
     const carried=inventoryModel(s,c).groups.flatMap(g=>g.items).find(o=>o.id===object);
     assert.equal(carried.drop,false);
     assert.equal(carried.receiver,to);
+    const two=structuredClone(s);
+    const second='npc.second_clerk';
+    applyEvent(two,{t:'entity.created',d:{entity:{...structuredClone(s.entities[to]),id:second,name:'Lena'}}});
+    applyEvent(two,{t:'scene.entered',d:{id:second,band:'SHORT'}});
+    applyEvent(two,{t:'scene.awareness',d:{id:second,level:'aware'}});
+    assert.equal(cargoReceiver(two,two.objects[object]),to,'an unverified label cannot accept a case');
+    for (const e of setFactEvents(two,{s:second,p:'occupation',o:'Guild clerk',source:{kind:'engine'}}))applyEvent(two,e);
+    assert.equal(cargoReceiver(two,two.objects[object]),null);
+    const item=inventoryModel(two,c).groups.flatMap(g=>g.items).find(o=>o.id===object);
+    assert.deepEqual(new Set(item.receivers),new Set([to,second]));
+    assert.equal(previewOnCopy(two,c,{type:'give',object}).status,'refused');
+    assert.equal(previewOnCopy(two,c,{type:'give',object,to:second}).status,'resolved');
+    assert.equal(cargoStatus(two).recipientRef,second);
     assert.match(carried.hint,/2 of 3/);
     s.scene.concealed=[to];
     assert.equal(command('give',{to}).status,'refused');

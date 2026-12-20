@@ -9,7 +9,8 @@ import {reportPlace} from './known.js';
 import {travelPlan} from './routes.js';
 import {locationOf,travelRegenEvent} from './arrival.js';
 import {linksBetween,blockerOf,goesFrom,dungeonOf} from './dungeon.js';
-import {hallOfSettlement,settlementOf,placeName} from './domain.js';
+import {fieldSites} from './battlefield.js';
+import {settlementOf,placeName} from './domain.js';
 import {staffedDesk} from './shop_staff.js';
 import {combatMinutes} from './combat_time.js';
 
@@ -22,14 +23,16 @@ export const courierId=ref=>'npc.courier_'+hash32(ref);
 // courier has one real body, already hurt, and her own intended destination.
 // Her offer does not put her into combat or promise the player a reward.
 export function rescueCourierEvents(s,content,ref) {
-    const at=s.scene.at,id=courierId(ref),goalRef=hallOfSettlement(s,'loc.alderwatch');
-    if(!ref || !goalRef || s.places[at]?.atlas!=='vale-09c' || s.entities[id])return [];
-    const sheet=humanSheet(npcTemplate(content,2,'guard'),{class:'warrior',level:5},content);
-    sheet.hp=Math.ceil(sheet.hp*.45);
-    const dangerRef=s.scene.present.find(who=>s.entities[who]?.special && s.entities[who].status==='alive' &&
+    const at=s.scene.at,id=courierId(ref),site=fieldSites[s.places[at]?.atlas];
+    const goalRef=site?.destination, profile=site?.courier;
+    if(!ref || !s.places[goalRef] || !profile || s.entities[id])return [];
+    const sheet=humanSheet(npcTemplate(content,2,profile.template),{class:profile.role,level:profile.level},content);
+    sheet.hp=Math.ceil(sheet.hp*profile.healthShare);
+    const guard=s.objects[ref]?.fieldCargo?.guard;
+    const dangerRef=s.scene.present.find(who=>(!guard || who===guard) && s.entities[who]?.special && s.entities[who].status==='alive' &&
         !s.scene.concealed?.includes(who));
-    const entity={id,kind:'npc',name:'Ise Vale',descriptors:['wounded road courier','torn blue sash'],
-        status:'alive',at,location:s.scene.location,template:'guard',sheet,
+    const entity={id,kind:'npc',name:profile.name,descriptors:[...profile.descriptors],
+        status:'alive',at,location:s.scene.location,template:profile.template,sheet,
         courier:{ref,goalRef,at,...dangerRef?{dangerRef}:{}},source:{why:'courier',ref}};
     const events=[{t:'entity.created',d:{entity}},{t:'scene.entered',d:{id,band:'SHORT'}},
         {t:'scene.awareness',d:{id,level:'aware'}}];

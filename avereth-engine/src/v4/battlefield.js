@@ -4,6 +4,8 @@ export const wagonRef='anchor.w.vale.bell_wagon';
 export const fieldSites = {
     'vale-09c': {kind:'wagon',anchorRef:wagonRef,edge2:1,reverse:['vale-10b','town.crownheart'],
         capacity:3,guard:'anchor.w.vale.thorn',destination:'loc.alderwatch.guild_hall',interactions:['secure'],
+        noticeLevel:7,courier:{name:'Ise Vale',descriptors:['wounded road courier','torn blue sash'],
+            template:'guard',role:'warrior',level:5,healthShare:.45},
         name:'Sealed Bell Vale medicine case',desc:'Recover the surviving doses for the clerk at the Alderwatch Guild hall.'},
     'vale-09b': {kind:'stone',anchorRef:'anchor.w.vale.pippin_stone',edge2:1,reverse:['vale-08a','town.pippin']},
 };

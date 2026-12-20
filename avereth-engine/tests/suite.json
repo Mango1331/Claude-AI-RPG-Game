@@ -86,6 +86,7 @@
         "tests/v4/quest_families.test.js",
         "tests/v4/k_field_jobs.test.js",
         "tests/v4/k_last_dose.test.js",
+        "tests/v4/k_after_dose.test.js",
         "tests/v4/quest_field.test.js",
         "tests/v4/r281_dungeon_lifecycle.test.js",
         "tests/v4/stage_guild_recall.test.js",

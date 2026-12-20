@@ -64,6 +64,13 @@ function onDuty(s,e) {
         s.scene.awareness[e.id]!=='unaware' && role && (!role.visibility || role.visibility==='public') && DESK_ROLE.test(role.o);
 }
 
+// A named handover can disambiguate colleagues. It grants no automatic
+// staff binding and no right to enter after hours.
+export function deskRecipients(s) {
+    const seen=new Set(deskStaff(s));
+    return hallStaff(s,s.scene.at).filter(e=>seen.has(e.id) && onDuty(s,e)).map(e=>e.id);
+}
+
 // The player and the scene must agree on one available public attendant.
 export function staffedDesk(s, {postedSince} = {}) {
     const staff=hallStaff(s,s.scene.at);

@@ -1,8 +1,7 @@
 import {bindAnchorEvents, establishAnchorEvents} from './anchors.js';
 import {cargoStatus,fieldSites} from './battlefield.js';
-import {adminBlocked} from './scene_handles.js';
-import {staffedDesk} from './shop_staff.js';
-import {deskStaff} from './guild.js';
+import {adminBlocked,sideOf} from './scene_handles.js';
+import {deskRecipients} from './shop_staff.js';
 import {cargoProvenance} from './delivery.js';
 
 // Only an actual, visible solitary quarry opens this site. No catalog, map or ordinary
@@ -35,11 +34,17 @@ export function recoveryBlocked(s,o) {
     return null;
 }
 
-export function cargoReceiver(s,o) {
+export function cargoReceivers(s,o) {
     const cargo=cargoStatus(s,o.source.anchor);
     if (cargo?.phase!=='carried' || o.id!==cargo.cargoRef || cargo.destination!==s.scene.at ||
-        s.encounter || s.pending_combat?.length || adminBlocked(s) || !staffedDesk(s)) return null;
-    const people=deskStaff(s);
+        s.encounter || s.pending_combat?.length || adminBlocked(s)) return [];
+    return deskRecipients(s).filter(id=>sideOf(s,id)!=='hostile');
+}
+
+// Auto-resolution is valid only for a unique receiver. Explicit choices
+// remain available if more than one eligible clerk is present.
+export function cargoReceiver(s,o) {
+    const people=cargoReceivers(s,o);
     return people.length===1 ? people[0] : null;
 }
 
@@ -59,8 +64,8 @@ export function transferCase(s,o,command,emit) {
         emit({t:'object.moved',d:{id:o.id,to:{entity:'pc'},fieldTransfer:'carried'}});
         return {status:'resolved',line:'RECOVERED — '+doses+' sealed together. Give the case to the clerk at the Alderwatch Guild hall.'};
     }
-    const to=cargoReceiver(s,o);
-    if (command.type!=='give' || !to || command.to!==to) return {...sealedCase};
+    const to=command.to;
+    if (command.type!=='give' || !to || !cargoReceivers(s,o).includes(to)) return {...sealedCase};
     emit({t:'object.moved',d:{id:o.id,to:{entity:to},fieldTransfer:'received',...cargoProvenance(s,o)}});
     return {status:'resolved',line:'RECEIVED — the Alderwatch Guild clerk took the sealed case with '+doses+'. No fee or reward paid by this handover.'};
 }

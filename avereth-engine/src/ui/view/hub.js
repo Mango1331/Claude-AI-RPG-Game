@@ -187,7 +187,7 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
     const row = (i) => {
         if (pending?.id === i.id && pending.kind === 'drop') return `<span class="av-confirm" role="group" aria-label="Confirm drop"><span>${esc(i.quest ? `${i.name} is a quest item. Drop it here?` : `${i.name}: ${i.bound}. Drop it here?`)}</span> `
             + `${button('Yes, drop', { kind: 'danger', data: { 'av-drop-yes': i.id } })} ${button('Cancel', { kind: 'small', data: { 'av-cancel': i.id } })}</span>`;
-        if (pending?.id === i.id && pending.kind === 'give') return `<span class="av-confirm" role="group" aria-label="Confirm handover"><label>to <select data-av-give-select="${esc(i.id)}">${m.people.filter(p=>!i.receiver || p.id===i.receiver).map((p) => `<option value="${esc(p.id)}"${p.id === to ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label>`
+        if (pending?.id === i.id && pending.kind === 'give') return `<span class="av-confirm" role="group" aria-label="Confirm handover"><label>to <select data-av-give-select="${esc(i.id)}">${m.people.filter(p=>!i.receivers || i.receivers.includes(p.id)).map((p) => `<option value="${esc(p.id)}"${p.id === to ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label>`
             + `${i.units > 1 ? ` <label>Quantity <input type="number" min="1" max="${i.units}" value="${esc(qty ?? 1)}" data-av-give-qty="${esc(i.id)}"></label>` : ''}`
             + ` <span>Ownership transfers immediately.</span> ${button('Hand over', { kind: 'danger', data: { 'av-give-yes': i.id } })} ${button('Cancel', { kind: 'small', data: { 'av-cancel': i.id } })}</span>`;
         const acts = [

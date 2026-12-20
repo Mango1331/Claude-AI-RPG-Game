@@ -79,3 +79,16 @@ for(const late of [-1,0,1]) test('The courier must actually arrive at the contra
     if(late<=0) assert.equal(q.receipt.chosenPath,'rescue');
     assert.deepEqual(termsProblems(s,c),[]);
 });
+test('An agreed personal receipt cannot be replaced by reaching the building alone',()=>{
+    const {s,q,emit}=listing();
+    q.rescue.receiverRef='npc.maren';
+    acceptContract(s,c,q,emit);
+    const base={...q.rescue,contractRef:q.id,arrivedAt:90,deadline:90,phase:'arrived'};
+    const check=r=>{
+        s.rescues={[r.personRef]:r};
+        return latchEvents(s,[{t:'rescue.arrived',d:r}]).length;
+    };
+    assert.equal(check(base),0);
+    assert.equal(check({...base,receiverRef:'npc.other',receivedAt:90}),0);
+    assert.equal(check({...base,receivedAt:90}),1);
+});

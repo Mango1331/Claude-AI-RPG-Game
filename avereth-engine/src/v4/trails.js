@@ -18,13 +18,19 @@ const territories = {
 };
 for (const t of Object.values(territories)) checkSignature(t);
 
+export function trailProfile(atlas) {
+    const spec=territories[atlas];
+    if(!spec)return null;
+    const key=atlas.split('-')[0]+'.'+spec.key;
+    return {...spec,key,id:'anchor.w.'+key};
+}
+
 export function trailAt(s,at) {
-    const p=s.places?.[at], t=territories[p?.atlas];
+    const p=s.places?.[at], t=trailProfile(p?.atlas);
     if (!t) return null;
     const pop=populationsOf(s,at).find(x=>x.species===t.species && t.body===x.anchor);
     if (!pop) return null;
-    const key=p.atlas.split('-')[0]+'.'+t.key;
-    const id='anchor.w.'+key, a=s.anchors?.[id], ref=a?.bound.self?.ref;
+    const {id,key}=t, a=s.anchors?.[id], ref=a?.bound.self?.ref;
     const e=ref && s.entities[ref];
     const seen=!!ref, confirmed=!!a?.found.located;
     const report=p.reports?.find(r=>r.by && ['written','told'].includes(r.how) &&

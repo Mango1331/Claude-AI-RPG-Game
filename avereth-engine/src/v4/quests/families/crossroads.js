@@ -5,10 +5,8 @@ import {defineBlock,none} from '../blocks.js';
 import {reservedObjectId} from '../../anchors.js';
 import {truth} from '../../../knowledge.js';
 import {courierId} from '../../rescue.js';
+import {trailProfile} from '../../trails.js';
 
-const jobs = [
-    {atlas:'vale-09c', species:'leaf wolf', sign:'torn herb pouch', quarry:'Thornjaw', level:7}
-];
 const unavailable = (s,f) => s.anchors?.[f.guard]?.bound?.self || s.anchors?.[f.anchorRef]?.bound?.self;
 const reasons = {
     SALVAGE:'The last dose has been lost.',
@@ -42,11 +40,14 @@ for(const [id,label,hit,failed] of [
         const r=s.rescues?.[q.rescue.personRef];
         return e.t==='rescue.arrived' && e.d.goalRef===q.source.board && e.d.personRef===q.rescue.personRef && e.d.contractRef===q.id &&
             r?.contractRef===q.id && r.goalRef===q.source.board && r.phase==='arrived' &&
-            Number.isFinite(r.arrivedAt) && r.arrivedAt<=r.deadline && r.goalRef;
+            Number.isSafeInteger(r.arrivedAt) && e.d.arrivedAt===r.arrivedAt && r.arrivedAt<=r.deadline &&
+            (!q.rescue.receiverRef || r.receiverRef===q.rescue.receiverRef && e.d.receiverRef===r.receiverRef &&
+                r.receivedAt===r.arrivedAt && e.d.receivedAt===r.receivedAt) && r.goalRef;
     },(s,q)=>{
         const r=s.rescues?.[q.rescue.personRef];
         return s.entities[q.rescue.personRef]?.status==='dead' || (r?.contractRef===q.id &&
-            (['cancelled','dead'].includes(r.phase) || (r.arrivedAt ?? s.clock.minute)>r.deadline));
+            (['cancelled','dead','stopped'].includes(r.phase) ||
+              (r.phase==='arrived' && q.rescue.receiverRef && r.receivedAt==null) || (r.arrivedAt ?? s.clock.minute)>r.deadline));
     }]
 ]) defineBlock({
     id,label,single:true,combat:true,field:'fieldJob',
@@ -85,19 +86,19 @@ export default {
     id:'crossroads',ranks:['Novice'],weight:1,
     offers(w) {
         const offers=[];
-        for(const job of jobs) {
-            const field=fieldSites[job.atlas];
-            if(!field || w.hall!==field.destination || unavailable(w.s,field) ||
-                w.s.entities.pc.sheet.level < job.level-2) continue;
-            const pop=w.populations().find(p=>p.site.atlas===job.atlas && p.species===job.species);
+        for(const [atlas,field] of Object.entries(fieldSites)) {
+            const job=trailProfile(atlas), level=field.noticeLevel;
+            if(field.kind!=='wagon' || !level || job?.id!==field.guard || w.hall!==field.destination ||
+                unavailable(w.s,field) || w.s.entities.pc.sheet.level < level-2) continue;
+            const pop=w.populations().find(p=>p.site.atlas===atlas && p.species===job.species);
             if(!pop) continue;
-            const {site,area}=pop, keys=['site:'+job.atlas,'field:'+field.anchorRef,pop.key];
+            const {site,area}=pop, keys=['site:'+atlas,'field:'+field.anchorRef,pop.key];
             const part=(block,what)=>({block,site,area,what,keys});
             const delivery=part('SALVAGE','Return at least one sealed dose to the issuing clerk');
-            const hunt=part('QUARRY','Defeat '+job.quarry+' in combat');
+            const hunt=part('QUARRY','Defeat '+job.name+' in combat');
             const rescue=part('RESCUE','Help the willing courier reach this hall by her agreed deadline');
-            for(const other of [hunt,rescue]) {
-                const terms={level:job.level,qtype:'standard',scope:0.5,
+            for(const other of field.courier?[hunt,rescue]:[hunt]) {
+                const terms={level,qtype:'standard',scope:0.5,
                     frame:{title:'Medicine at '+site.name,client:'The infirmary',
                         why:'Inspect the '+job.sign+' at '+site.name+'. '+delivery.what+' OR '+other.what+'. One payment here.'}};
                 offers.push({...w.offer([delivery,other],terms),

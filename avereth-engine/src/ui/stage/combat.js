@@ -1,3 +1,4 @@
+import {partyControls} from '../../v4/party_actions.js';
 import {markerHtml} from './battlefield.js';
 import {perception} from './awareness.js';
 import {activeWard,glint} from './combat-aegis.js';
@@ -302,13 +303,14 @@ export function renderCombat(container,api,controls,prior=api.motion==='full'?ca
     root.setAttribute('aria-label','Combat stage');
     const cast=actorLayer(container,['selection',api.motion,panel.list,activeWard(state)],api.look);
     const offer=v.figures.find(f=>f.role==='spectator' && state.entities[f.id]?.courier &&
-        !state.helpers?.[f.id] && state.entities[f.id].status==='alive' && !state.rescues?.[f.id]);
+        !state.helpers?.[f.id] && !state.rescues?.[f.id] && !state.pending_combat?.length &&
+        partyControls(state,content).some(a=>a.act==='help' && a.ref===f.id+' -> '+state.entities[f.id].courier.goalRef));
     root.innerHTML=header(v,panel)+(state.encounter?combatStrip(api.status):'')+
         (offer?'<div class="ac-notes">'+button('data-avs-open="party"','Invites &amp; help · cover '+esc(offer.label)+'’s escape')+'</div>':'')+field(v,panel,api,cs,a,p,cast)+
         (p?.protection || []).map(e=>'<div class="ac-notes"><b>'+esc(label(e.recipient))+'</b> · '+
             (e.kind==='barrier'?'Barrier '+esc(e.value)+' HP':'Physical DEF +'+esc(e.value))+
             ' until your next turn'+(e.recipient!=='pc'?' · no self-protection from this cast':'')+
-            (e.replaces?' · replaces '+esc(e.replaces.rest)+(e.replaces.longer?' for longer':''):'')+'</div>').join('')+
+            (e.rest!=null?' · replaces '+esc(e.rest)+(e.longer?' for longer':''):'')+'</div>').join('')+
         (notes || choices(a,cs,panel,label,api.blocked || cs.busy)+plan(a,cs,panel,p,label))+
         toolbar(cs.options,cs,panel,api);
     const classes=['.ac-board','.ac-order','.ac-aim','.ac-tabs','.ac-actions'];

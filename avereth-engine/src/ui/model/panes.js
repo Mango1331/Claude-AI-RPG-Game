@@ -1,5 +1,5 @@
 import {cargoNote} from '../../v4/battlefield.js';
-import {cargoReceiver} from '../../v4/field_cargo.js';
+import {cargoReceivers} from '../../v4/field_cargo.js';
 import {armorLine,itemOf} from '../../derived.js';
 import {gearFeature} from '../../gear.js';
 // E3 (UI masterplan §6.4): the display panes "Aufträge", "Anwesende", "Inventar" and "Charakter" as pure functions of
@@ -168,9 +168,9 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
         const use = useOf(content, o);
         const quest = !!o.for_quests?.length;
         if (o.fieldCargo) {
-            const receiver=cargoReceiver(s,o);
+            const receivers=cargoReceivers(s,o);
             return {id:o.id,name:o.name,units,use,quest,usable:false,equippable:false,useAs:null,drop:false,
-                give:people.some(p=>p.id===receiver),receiver,hint:cargoNote(s,o.source.anchor),compare:null};
+                give:people.some(p=>receivers.includes(p.id)),receivers,receiver:receivers.length===1?receivers[0]:null,hint:cargoNote(s,o.source.anchor),compare:null};
         }
         // own gear by its profile; the sheet's template gear (the starter staff he took off) by its item's slot, as the
         // equip handler wears it

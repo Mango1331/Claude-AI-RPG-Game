@@ -42,11 +42,13 @@ export function clue(s,c,key,rule='witness') {
 
 // Called by the experiment only on a settled, successful search of this
 // exact species. A projected regular hunt must not summon the special animal.
-export function contact(s,c,key,{follow=false,stronger=false,rule}={},dice,emit) {
+export function contact(s,c,key,{follow=false,stronger=false,rule,ref}={},dice,emit) {
     const p=populationByKey(s,key), at=s.scene.at;
     if(!p || !canExplore(s,c,at) || p.area!==at || s.entities.pc.status==='dead' ||
         searchSought(s,c,p.species).filter(q=>q.population).length!==1) return null;
     const id=identity(s,p);
+    if(typeof follow!=='boolean' || typeof stronger!=='boolean' ||
+        (follow ? (ref!==id || stronger) : ref!=null)) return null;
     if(!follow) {
         const ordinary={...s,entities:{...s.entities}};
         if(s.scene.present.includes(id) && s.entities[id].status==='alive') return null;
@@ -54,7 +56,7 @@ export function contact(s,c,key,{follow=false,stronger=false,rule}={},dice,emit)
         return findIndividual(ordinary,c,{...p,age:'adult',goal:'individual',population:key,stronger},dice,e=>{emit(e); ordinary.entities={...s.entities}; delete ordinary.entities[id];});
     }
     const sign=clue(s,c,key,rule);
-    if(!sign) return null;
+    if(!sign || sign.id!==ref) return null;
     if(!sign.again) {
         emit({t:'entity.created',d:{entity:{id,kind:'creature',species:p.species,anchor:p.anchor,
             type:'elite',level:p.levels[1],status:'alive',life_stage:'adult',location:s.scene.location,

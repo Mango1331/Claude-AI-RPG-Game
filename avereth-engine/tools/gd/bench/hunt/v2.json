@@ -1,0 +1,195 @@
+[
+  {
+    "seed": 2,
+    "direct": {
+      "before": 215,
+      "hp": 81.2,
+      "xp": 1055,
+      "value": 50,
+      "special": []
+    },
+    "escaped": [
+      "closer",
+      "warrior.heavy_slash+warrior.guard",
+      "flee"
+    ],
+    "returned": {
+      "before": 94,
+      "hp": 85.1,
+      "xp": 1055,
+      "value": 50,
+      "special": []
+    },
+    "different": false
+  },
+  {
+    "seed": 14,
+    "direct": {
+      "before": 215,
+      "hp": 68.8,
+      "xp": 1055,
+      "value": 25,
+      "special": []
+    },
+    "escaped": [
+      "closer",
+      "warrior.heavy_slash+warrior.guard",
+      "flee"
+    ],
+    "returned": {
+      "before": 160,
+      "hp": 79.6,
+      "xp": 1055,
+      "value": 22,
+      "special": []
+    },
+    "different": true
+  },
+  {
+    "seed": 25,
+    "direct": {
+      "before": 215,
+      "hp": 71.2,
+      "xp": 1055,
+      "value": 25,
+      "special": []
+    },
+    "escaped": [
+      "closer",
+      "warrior.heavy_slash+warrior.guard",
+      "flee"
+    ],
+    "returned": {
+      "before": 161,
+      "hp": 74.4,
+      "xp": 1055,
+      "value": 22,
+      "special": []
+    },
+    "different": true
+  },
+  {
+    "seed": 28,
+    "direct": {
+      "before": 215,
+      "hp": 70,
+      "xp": 1055,
+      "value": 22,
+      "special": []
+    },
+    "escaped": [
+      "closer",
+      "warrior.heavy_slash+warrior.guard",
+      "flee",
+      "flee"
+    ],
+    "returned": {
+      "before": 164,
+      "hp": 69.2,
+      "xp": 1055,
+      "value": 22,
+      "special": []
+    },
+    "different": false
+  },
+  {
+    "seed": 30,
+    "direct": {
+      "before": 215,
+      "hp": 69.2,
+      "xp": 1055,
+      "value": 25,
+      "special": []
+    },
+    "escaped": [
+      "closer",
+      "warrior.heavy_slash+warrior.guard",
+      "flee"
+    ],
+    "returned": {
+      "before": 168,
+      "hp": 73.6,
+      "xp": 1055,
+      "value": 22,
+      "special": []
+    },
+    "different": true
+  },
+  {
+    "seed": 34,
+    "direct": {
+      "before": 215,
+      "hp": 69.6,
+      "xp": 1055,
+      "value": 36,
+      "special": []
+    },
+    "escaped": [
+      "closer",
+      "warrior.heavy_slash+warrior.guard",
+      "flee"
+    ],
+    "returned": {
+      "before": 165,
+      "hp": 74,
+      "xp": 1055,
+      "value": 39,
+      "special": []
+    },
+    "different": true
+  },
+  {
+    "seed": 37,
+    "direct": {
+      "before": 215,
+      "hp": 74.9,
+      "xp": 1055,
+      "value": 39,
+      "special": [
+        "fine F-Rank spear"
+      ]
+    },
+    "escaped": [
+      "closer",
+      "warrior.heavy_slash+warrior.guard",
+      "flee",
+      "flee",
+      "flee",
+      "flee"
+    ],
+    "returned": {
+      "before": 158,
+      "hp": 74.9,
+      "xp": 1055,
+      "value": 36,
+      "special": []
+    },
+    "different": true
+  },
+  {
+    "seed": 39,
+    "direct": {
+      "before": 215,
+      "hp": 74.8,
+      "xp": 1055,
+      "value": 22,
+      "special": []
+    },
+    "escaped": [
+      "closer",
+      "warrior.heavy_slash+warrior.guard",
+      "flee",
+      "flee",
+      "flee",
+      "flee"
+    ],
+    "returned": {
+      "before": 162,
+      "hp": 74,
+      "xp": 1055,
+      "value": 22,
+      "special": []
+    },
+    "different": false
+  }
+]

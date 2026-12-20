@@ -1,8 +1,10 @@
+import {done} from './stable.mjs';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
-import {c,sites,begin,fork,reload,rest,search,fight,clue} from './game.mjs';
-import {occurs} from './trail.mjs';
+const {c,sites,begin,fork,reload,rest,search,fight,clue}=await import('./game.mjs');
+const {occurs}=await import('./trail.mjs');
 
+done();
 const rows=[], counts=[];
 const population=Array.from({length:1024},(_,i)=>i+1);
 const enrolled=new Map();

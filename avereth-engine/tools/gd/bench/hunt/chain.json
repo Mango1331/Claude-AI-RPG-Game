@@ -1,0 +1,477 @@
+{
+  "first": {
+    "group": [
+      [
+        9,
+        "normal",
+        "-"
+      ],
+      [
+        9,
+        "normal",
+        "strong"
+      ],
+      [
+        9,
+        "normal",
+        "-"
+      ]
+    ],
+    "start": 13,
+    "end": 14,
+    "outcome": "won",
+    "hp": 60.4,
+    "mp": 60,
+    "sta": 3,
+    "arrows": 0,
+    "steps": [
+      "closer",
+      "warrior.heavy_slash+warrior.guard",
+      "warrior.heavy_slash+warrior.guard",
+      "warrior.heavy_slash+warrior.guard",
+      "warrior.heavy_slash+warrior.guard",
+      "warrior.heavy_slash+warrior.guard",
+      "warrior.heavy_slash+warrior.guard",
+      "warrior.heavy_slash"
+    ],
+    "moves": 14,
+    "response": null,
+    "xp": 1875,
+    "pp": 18,
+    "value": 36,
+    "special": [],
+    "inputs": 10,
+    "minute": 1312
+  },
+  "sign": {
+    "id": "mon.gd.vale-08a.peat_boar",
+    "species": "peat boar",
+    "again": false,
+    "text": "A second furrow cuts far deeper into the bark. A lone elite peat boar. Follow or continue the ordinary hunt?"
+  },
+  "plain": {
+    "second": {
+      "group": [
+        [
+          8,
+          "normal",
+          "-"
+        ]
+      ],
+      "start": 14,
+      "end": 14,
+      "outcome": "won",
+      "hp": 94.4,
+      "mp": 60,
+      "sta": 78,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 5,
+      "response": null,
+      "xp": 505,
+      "pp": 0,
+      "value": 47,
+      "special": [],
+      "inputs": 15,
+      "minute": 1923
+    },
+    "growth": null,
+    "loot": [
+      [
+        "obj.loot.peat_boar.hide.f",
+        4,
+        "enc.t2r"
+      ],
+      [
+        "obj.loot.peat_boar.tusk.f",
+        5,
+        "enc.t2r"
+      ]
+    ],
+    "home": 160,
+    "shop": "Pear Weight",
+    "walk": 5,
+    "atShop": 2088,
+    "sell": {
+      "craft": null,
+      "income": 34,
+      "gold": 479,
+      "minutes": 165,
+      "again": true,
+      "third": {
+        "group": [
+          [
+            8,
+            "normal",
+            "-"
+          ],
+          [
+            9,
+            "normal",
+            "-"
+          ],
+          [
+            8,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 14,
+        "end": 15,
+        "outcome": "won",
+        "hp": 76.7,
+        "mp": 60,
+        "sta": 18,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 13,
+        "response": null,
+        "xp": 1590,
+        "pp": 0,
+        "value": 36,
+        "special": [],
+        "inputs": 28,
+        "minute": 2865
+      }
+    },
+    "work": {
+      "craft": {
+        "what": "Rampart · superior F-Rank sword",
+        "price": 297,
+        "credit": 3,
+        "alternative": [
+          2
+        ]
+      },
+      "income": 32,
+      "gold": 180,
+      "minutes": 165,
+      "again": true,
+      "third": {
+        "group": [
+          [
+            8,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 14,
+        "end": 15,
+        "outcome": "won",
+        "hp": 94.8,
+        "mp": 60,
+        "sta": 78,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 5,
+        "response": null,
+        "xp": 505,
+        "pp": 0,
+        "value": 11,
+        "special": [],
+        "inputs": 28,
+        "minute": 4304
+      }
+    }
+  },
+  "safe": {
+    "second": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 14,
+      "end": 15,
+      "outcome": "won",
+      "hp": 83.3,
+      "mp": 60,
+      "sta": 63,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 7,
+      "response": [
+        "warrior.heavy_slash+warrior.guard",
+        false,
+        false
+      ],
+      "xp": 1055,
+      "pp": 18,
+      "value": 47,
+      "special": [],
+      "inputs": 16,
+      "minute": 1923
+    },
+    "growth": {
+      "std": [
+        "class.e.defense",
+        "class.e.offense"
+      ],
+      "test": [
+        "class.e.offense",
+        "class.e.endurance"
+      ],
+      "choice": "class.e.offense"
+    },
+    "loot": [
+      [
+        "obj.loot.peat_boar.hide.f",
+        4,
+        "enc.t2r"
+      ],
+      [
+        "obj.loot.peat_boar.tusk.f",
+        5,
+        "enc.t2r"
+      ]
+    ],
+    "home": 160,
+    "shop": "Pear Weight",
+    "walk": 5,
+    "atShop": 2088,
+    "sell": {
+      "craft": null,
+      "income": 34,
+      "gold": 479,
+      "minutes": 165,
+      "again": false,
+      "third": {
+        "group": [
+          [
+            8,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 15,
+        "end": 15,
+        "outcome": "won",
+        "hp": 94.2,
+        "mp": 60,
+        "sta": 80,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 5,
+        "response": null,
+        "xp": 250,
+        "pp": 0,
+        "value": 11,
+        "special": [],
+        "inputs": 26,
+        "minute": 2864
+      }
+    },
+    "work": {
+      "craft": {
+        "what": "Rampart · superior F-Rank sword",
+        "price": 297,
+        "credit": 3,
+        "alternative": [
+          2
+        ]
+      },
+      "income": 32,
+      "gold": 180,
+      "minutes": 165,
+      "again": false,
+      "third": {
+        "group": [
+          [
+            8,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 15,
+        "end": 15,
+        "outcome": "won",
+        "hp": 94.2,
+        "mp": 60,
+        "sta": 80,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 5,
+        "response": null,
+        "xp": 250,
+        "pp": 0,
+        "value": 11,
+        "special": [],
+        "inputs": 30,
+        "minute": 4304
+      }
+    }
+  },
+  "counter": {
+    "second": {
+      "group": [
+        [
+          11,
+          "elite",
+          "-"
+        ]
+      ],
+      "start": 14,
+      "end": 15,
+      "outcome": "won",
+      "hp": 83.3,
+      "mp": 60,
+      "sta": 63,
+      "arrows": 0,
+      "steps": [
+        "closer",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard",
+        "warrior.heavy_slash+warrior.guard"
+      ],
+      "moves": 7,
+      "response": [
+        "warrior.heavy_slash+warrior.guard",
+        false,
+        false
+      ],
+      "xp": 1055,
+      "pp": 18,
+      "value": 47,
+      "special": [],
+      "inputs": 16,
+      "minute": 1923
+    },
+    "growth": {
+      "std": [
+        "class.e.defense",
+        "class.e.offense"
+      ],
+      "test": [
+        "class.e.offense",
+        "class.e.endurance"
+      ],
+      "choice": "class.e.offense"
+    },
+    "loot": [
+      [
+        "obj.loot.peat_boar.hide.f",
+        4,
+        "enc.t2r"
+      ],
+      [
+        "obj.loot.peat_boar.tusk.f",
+        5,
+        "enc.t2r"
+      ]
+    ],
+    "home": 160,
+    "shop": "Pear Weight",
+    "walk": 5,
+    "atShop": 2088,
+    "sell": {
+      "craft": null,
+      "income": 34,
+      "gold": 479,
+      "minutes": 165,
+      "again": false,
+      "third": {
+        "group": [
+          [
+            8,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 15,
+        "end": 15,
+        "outcome": "won",
+        "hp": 94.2,
+        "mp": 60,
+        "sta": 80,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 5,
+        "response": null,
+        "xp": 250,
+        "pp": 0,
+        "value": 11,
+        "special": [],
+        "inputs": 26,
+        "minute": 2864
+      }
+    },
+    "work": {
+      "craft": {
+        "what": "Rampart · superior F-Rank sword",
+        "price": 297,
+        "credit": 3,
+        "alternative": [
+          2
+        ]
+      },
+      "income": 32,
+      "gold": 180,
+      "minutes": 165,
+      "again": false,
+      "third": {
+        "group": [
+          [
+            8,
+            "normal",
+            "-"
+          ]
+        ],
+        "start": 15,
+        "end": 15,
+        "outcome": "won",
+        "hp": 94.2,
+        "mp": 60,
+        "sta": 80,
+        "arrows": 0,
+        "steps": [
+          "closer",
+          "warrior.heavy_slash+warrior.guard",
+          "warrior.heavy_slash+warrior.guard"
+        ],
+        "moves": 5,
+        "response": null,
+        "xp": 250,
+        "pp": 0,
+        "value": 11,
+        "special": [],
+        "inputs": 30,
+        "minute": 4304
+      }
+    }
+  }
+}

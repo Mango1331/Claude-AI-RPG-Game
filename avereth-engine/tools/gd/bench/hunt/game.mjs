@@ -76,8 +76,13 @@ export function begin(site,seed,style,extra=0,funds=null) {
 const bind=(w,dice)=>e=>put(w,dice.n!==w.s.rng.n?{...e,rng_to:dice.n}:e);
 export function search(w,how={}) {
     const {s,p}=w;
+    // Scripted explicit action selection, never inferred from ordinary search text.
+    if(how.follow!==undefined) assert.equal(typeof how.follow,'boolean');
+    const chosen=how.follow?clue(s,c,p.key,how.rule):null;
+    if(how.follow) assert.ok(chosen);
+    const bound=chosen?{...how,ref:chosen.id}:how;
     const phrase=(how.stronger?'stronger ':'')+p.species;
-    const cmd={seq:1,type:'activity',kind:'search',what:phrase,quote:'I search for '+phrase};
+    const cmd={seq:1,type:'activity',kind:'search',what:phrase,quote:chosen?'I follow the oversized tracks and search for the lone elite '+p.species:'I search for '+phrase};
     const minute=s.clock.minute;
     put(w,{t:'turn.begun',d:{turn:s.turn+1,input:cmd.quote}});
     const dice=Dice.from(s), emit=bind(w,dice);
@@ -88,7 +93,7 @@ export function search(w,how={}) {
     // Controlled reply: contact here. No claim that a free search guarantees a find in A0.
     if(minute===s.clock.minute) put(w,{t:'time.advanced',d:{minutes:10,why:'search'}});
     w.inputs++;
-    const found=contact(s,c,p.key,how,dice,emit);
+    const found=contact(s,c,p.key,bound,dice,emit);
     assert.ok(found,p.key);
     return found;
 }

@@ -1087,9 +1087,12 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     // and the story burned the beetles): a held thing with an offensive effect profile, used, is an attack made with it
     commands = commands.map((c) => { const a=itemAttack(c,content,state); return a && hudSeqs.includes(c.seq) ? {...a,target:c.target || null} : a || c; });
     if (state) for (const c of commands) {
-        if (c.type !== 'use_skill' || hudSeqs.includes(c.seq)
-            || !(c.item || skillOf(content, c.skill || ctx.basic, state)?.attack)) continue;
-        const question = targetQuestion(state, content, c);
+        if (c.type !== 'use_skill' || hudSeqs.includes(c.seq)) continue;
+        const skill = c.item ? null : skillOf(content, c.skill || ctx.basic, state);
+        if (!c.item && !skill?.attack) continue;
+        const question = skill && !area(skill) && competingHandles(state, content, ctx, c.quote)
+            ? 'This attack names more than one target. Name just one or select it in the HUD.'
+            : targetQuestion(state, content, c);
         if (question) return { route: 'panel', panel: clarifyPanel(question, []), notes: [] };
     }
     // Patch 7.2: in a fight a restorative he drinks is his main action, as a skill (one per Turn, Core #12/#24)
@@ -1397,6 +1400,43 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     return base({ kind: 'no_target', skill });
 }
 
+// sceneHandle numbers otherwise identical actors after Z. Only letters
+// can stand alone, so that a quantity never counts as a target choice.
+const splitHandle = (h) => /^(.*\S)\s([A-Z]|[0-9]+)$/.exec(h);
+function handleMatcher(quote) {
+    const q = String(quote).replace(/[*_]/g, ' ');
+    const full = (h) => new RegExp(`(?:^|[^\\p{L}\\p{N}])${flat(h[0]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^\\p{L}\\p{N}])`, 'u').test(flat(q));
+    const short = (h) => /^[A-HJ-Z]$/.test(h[2]) && new RegExp(`(?:^|[^A-Za-z'])${h[2]}(?=\\s*(?:$|[.,;:!?]|\\s(?:and|then|with|again|before|after|first|now)\\b))`).test(q.trim());
+    return { full, short };
+}
+
+// Only the action quote matters. A single attack naming two peers needs a
+// choice even if the planner supplied one of their IDs. A suffix on another
+// kind's full handle is not a standalone letter.
+function competingHandles(state, content, ctx, quote) {
+    if (!quote) return false;
+    const labels = new Map((ctx.catalog.present || []).map(p => [p.id, p.handle]));
+    for (const o of ctx.opponents) labels.set(o.id, o.label);
+    // The catalog omits dead actors. Their handles are still visible here.
+    for (const id of state.scene.present) {
+        if (id !== 'pc' && !labels.get(id)) labels.set(id, sceneHandle(state, content, id, { c: true }));
+    }
+    const handles = [...labels].filter(([id]) => !state.scene.concealed?.includes(id))
+        .map(([, label]) => splitHandle(label)).filter(Boolean);
+    if (handles.length < 2) return false;
+    const { full, short } = handleMatcher(quote);
+    const explicit = new Set(handles.filter(full));
+    const letters = new Set([...explicit].map(h => h[2]));
+    const seen = new Map();
+    for (const h of handles) {
+        if (!explicit.has(h) && (letters.has(h[2]) || !short(h))) continue;
+        const base = flat(h[1]);
+        if (seen.has(base) && seen.get(base) !== h[2]) return true;
+        seen.set(base, h[2]);
+    }
+    return false;
+}
+
 /**
  * Livetest 21.10.2026: the scene handle of another of the target's kind that his words name ("Basic Attack D" while the
  * planner chose Restless Skeleton C, D already dead): {id, handle, dead}, else null. The full handle, or its letter as a
@@ -1404,16 +1444,14 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
  */
 function namedPeer(state, content, target, quote) {
     if (!state?.entities?.[target] || !quote) return null;
-    const split = (h) => /^(.*\S)\s([A-Z])$/.exec(h);
-    const mine = split(sceneHandle(state, content, target, { c: true }));
+    const mine = splitHandle(sceneHandle(state, content, target, { c: true }));
     if (!mine) return null;
-    const q = String(quote).replace(/[*_]/g, ' ');
-    const names = (h) => new RegExp(`(?:^|[^\\p{L}\\p{N}])${flat(h[0]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^\\p{L}\\p{N}])`, 'u').test(flat(q))
-        || (h[2] !== 'I' && new RegExp(`(?:^|[^A-Za-z'])${h[2]}(?=\\s*(?:$|[.,;:!?]|\\s(?:and|then|with|again|before|after|first|now)\\b))`).test(q.trim()));
+    const { full, short } = handleMatcher(quote);
+    const names = h => full(h) || short(h);
     if (names(mine)) return null;
     // User30 .289 (B3): a letter names one of those in play (scene_handles.js inPlay), never one dead elsewhere long ago
     const peers = Object.values(state.entities).filter((e) => e.id !== target && (e.kind === 'creature' || e.kind === 'npc') && inPlay(state, e))
-        .map((e) => [e, split(sceneHandle(state, content, e.id, { c: true }))]).filter(([, h]) => h && flat(h[1]) === flat(mine[1]) && names(h));
+        .map((e) => [e, splitHandle(sceneHandle(state, content, e.id, { c: true }))]).filter(([, h]) => h && flat(h[1]) === flat(mine[1]) && names(h));
     if (peers.length !== 1) return null;
     const [e, h] = peers[0];
     return { id: e.id, handle: h[0], dead: e.status === 'dead' };

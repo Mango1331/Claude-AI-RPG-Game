@@ -208,9 +208,9 @@ test('P4-R creature negatives: not in the last reply, here:false, or no creature
 });
 
 // Two separate sightings of the same kind. The second may or may not have a
-// confirmed identity. The player never selects the first animal in the text.
-async function twoSightings(more = null, withGuard = false) {
-    const g = await campaign(content);
+// confirmed identity.
+async function twoSightings(more = null, withGuard = false, options = {}) {
+    const g = await campaign(content, options);
     for (const [ref, desc, stronger] of [['old', 'ivory ears', null], ['new', 'white blaze', true]]) {
         await say(g, 'I look across the verge.');
         const guard = withGuard && !stronger;
@@ -266,6 +266,73 @@ test('Two actual IDs stay separate. A conflicting description asks, the matching
     await stepAndFire(g, 'mon.new');
     assert.equal(outcomeOf(g)?.records.find(r => r.actor === 'pc' && r.kind === 'attack')?.target, 'mon.new');
     assert.deepEqual(validateState(g.state(), content), []);
+});
+
+test('A single attack naming two peers asks before any step or roll. Only the action quote determines the choice', async () => {
+    const g = await twoSightings(true), s = structuredClone(g.state());
+    const conflict = 'I spare Grey Wolf A and cast Flame Lance at Grey Wolf B.';
+    for (const [quote, target] of [[conflict, 'mon.old'], [conflict, null],
+        ['I cast Flame Lance at Grey Wolf B, leaving Grey Wolf A alone.', 'mon.new'],
+        ['I spare A and cast Flame Lance at B.', 'mon.old']]) {
+        const r = await say(g, quote, { ...lance(target), quote });
+        assert.equal(r.action, 'panels');
+        assert.match(r.panels[0], /CLARIFY[\s\S]*HUD[\s\S]*Nothing was spent/);
+        assert.deepEqual(lastUser(g).events, []);
+        assert.deepEqual(g.state(), s);
+    }
+    const step = { ...GO({ scene: 'the tree' }, 'I creep to the tree'), manner: { kind: 'stealth', scope: 'action' } };
+    const r = await say(g, 'I creep to the tree. ' + conflict, step, { ...lance('mon.old'), quote: conflict });
+    assert.equal(r.action, 'panels');
+    assert.deepEqual(lastUser(g).events, []);
+    assert.deepEqual(foldChat(JSON.parse(JSON.stringify(g.chat))).state, s);
+
+    await say(g, conflict, { ...lance('mon.old'), quote: 'cast Flame Lance at Grey Wolf B.' });
+    assert.equal(outcomeOf(g)?.records.find(r => r.actor === 'pc' && r.kind === 'attack')?.target, 'mon.new');
+    assert.deepEqual(validateState(g.state(), content), []);
+});
+
+test('A numbered handle after Z also competes with a lettered one', async () => {
+    const g = await twoSightings(true);
+    const wolf = g.state().entities['mon.new'];
+    const ids = Array.from({ length: 25 }, (_, n) => 'mon.pack' + n);
+    inject(g, ids.flatMap(id => [{ t: 'entity.created', d: { entity: { ...wolf, id } } },
+        { t: 'scene.entered', d: { id, band: 'SHORT' } }]));
+    const quote = 'I leave Grey Wolf A and cast Flame Lance at Grey Wolf 27.';
+    const r = await say(g, quote, { ...lance('mon.old'), quote });
+    assert.equal(r.action, 'panels');
+    assert.match(r.panels[0], /CLARIFY/);
+    assert.deepEqual(lastUser(g).events, []);
+});
+
+test('A dead peer still here cannot turn a conflicting quote into an attack on the survivor', async () => {
+    const g = await twoSightings(true);
+    inject(g, [{ t: 'entity.status', d: { id: 'mon.new', status: 'dead' } }]);
+    const before = structuredClone(g.state());
+    const quote = 'I leave Grey Wolf A and cast Flame Lance at Grey Wolf B.';
+    const r = await say(g, quote, { ...lance('mon.old'), quote });
+    assert.equal(r.action, 'panels');
+    assert.match(r.panels[0], /CLARIFY/);
+    assert.deepEqual(g.state(), before);
+});
+
+test('Repeating a handle and mentioning a different kind with its own letter do not add another wolf', async () => {
+    const g = await twoSightings(true);
+    for (const id of ['mon.dog1', 'mon.dog2']) {
+        inject(g, [{ t: 'entity.created', d: { entity: { ...g.state().entities['mon.old'], id, species: 'wild dog' } } },
+            { t: 'scene.entered', d: { id, band: 'SHORT' } }]);
+    }
+    const quote = 'I pass Wild Dog B and cast Flame Lance at Grey Wolf A. Grey Wolf A alone.';
+    await say(g, quote, { ...lance('mon.old'), quote });
+    assert.equal(outcomeOf(g)?.records.find(r => r.actor === 'pc' && r.kind === 'attack')?.target, 'mon.old');
+});
+
+test('Two peers can both be named in an explicit area attack', async () => {
+    const g = await twoSightings(true, false, { skills: 'Flame Lance + Arcane Wave' });
+    const quote = 'I hit Grey Wolf A and Grey Wolf B with Arcane Wave.';
+    await say(g, quote, { type: 'use_skill', skill: 'mage.arcane_wave', target: 'mon.old', targets: ['mon.old', 'mon.new'], quote });
+    // Both targets are authorized. Initiative can still move a wolf out of the spell's band.
+    assert.deepEqual(lastUser(g).plan.mapped.field, ['mon.old', 'mon.new']);
+    assert.ok(outcomeOf(g)?.records?.some(r => r.actor === 'pc' && r.skill === 'mage.arcane_wave'));
 });
 
 test('A combined request for help cannot book an agreement ahead of a target question', async () => {

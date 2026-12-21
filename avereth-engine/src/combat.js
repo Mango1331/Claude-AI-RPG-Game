@@ -1302,6 +1302,7 @@ export function damagePreview(enc, content, targetId, state = null, {opening = f
     return out;
 }
 
+import {preyOnly} from './v4/local_danger.js';
 // ------------------------------------------------------------------------------------------ NPC policy
 const PASSIVE_INTENTS = new Set(['hold', 'parley', 'take_cover']);
 
@@ -1343,6 +1344,12 @@ export function npcDecide(ctx, npcId, target='pc') {
     const holdsBack = ctx.c
         ? enc.trigger?.actor !== npcId && !opensViolence({ sapient: true, attitude, harmed, hostileRole: outlaw() }).ok
         : !opensViolence({ sapient: true, temperament: temper, attitude, harmed }).ok;
+    // Passive herd members use the normal escape action instead of
+    // opening an attack just because their company has been provoked.
+    const animal=ctx.state?.entities?.[npcId];
+    if (ctx.c && !intent && enc.trigger?.actor==='pc' && animal?.kind==='creature' &&
+        animal.group && !animal.slot && animal.threat===false && preyOnly(animal.anchor) && !harmed && band!=='ENGAGED')
+        return {kind:'flee',why:'startled herd'};
     if (!intent && !enc.participation?.[npcId] && !helperNow(enc, npcId) && me.fixed.sapient && holdsBack) {
         return canSeekCover && band !== 'ENGAGED' ? { kind: 'cover', why: 'not hostile, not yet harmed: seeks cover' } : { kind: 'hold', why: 'not hostile, not yet harmed' };
     }

@@ -1612,8 +1612,29 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         let name = normText(d.ref);
         // Patch 5: nor the name of a group met before elsewhere (the dead pack of the last stretch of road)
         if (d.more === true || !joined.length) for (let n = 2; taken.has(name); n++) name = `${normText(d.ref)} ${n}`;
-        const group = joined.length === 1 ? joined[0] : name;
-        if (count > 1 || joined.length === 1) {
+        // Preserve distinct targeting refs and birth cohorts. A social tie can
+        // only connect new, local actors of this reply, never recycled ids.
+        let group = joined.length === 1 ? joined[0] : name;
+        if (kind === 'creature' && !hit && !sightAt && created.length && d.present !== false && !again.length) {
+            // Older reports often encode the link as <speaker-ref>[s]_others.
+            // Require a direct stem, one matching singleton and a fresh plural.
+            const stem = String(d.ref).match(/^(.+)_others$/i)?.[1];
+            const candidates = d.together ? [refs.get(normText(d.together))] :
+                stem && count > 1 && d.more == null ? [stem,stem.replace(/s$/i,'')].map(k=>refs.get(normText(k))) : [];
+            const peers = [...new Set(candidates)].filter(id => {
+                const e=s.entities[id];
+                return bornHere.has(id) && presentHere(id) && !created.includes(id) && e?.kind==='creature' &&
+                    !e.slot && !e.expired && e.status!=='dead' && (d.together ||
+                        (!e.group && e.anchor===d.anchor && normText(e.species)===normText(d.species)));
+            });
+            if (peers.length===1) {
+                const peer=peers[0];
+                group=s.entities[peer].group || group;
+                if (!s.entities[peer].group) emit({t:'entity.updated',d:{id:peer,set:{group}}});
+                joined.push(group);
+            }
+        }
+        if (count > 1 || joined.length) {
             for (const id of again.filter(x => !s.entities[x].group))
                 emit({t:'entity.updated', d:{id, set:{group, dangerSolo:true}}});
             // Another real spawn joining an old group is a new source. Merely moving a

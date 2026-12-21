@@ -41,7 +41,7 @@ const AWAY = O({ where: N(S()) });
 // User29 AP4 (Fachplan §6 P17, P19, P33): extract-6.1-exp-u29 – person distinct_from and returning (P17), gone also for
 // someone who stays behind while Alaric moves on (P19), object same_as and ENGINE GRANTED THIS TURN (P33, AP7)
 // User30 .289 (A2, C30-08): extract-6.2-exp-u30 – person count for a group of visible adversaries (delta-2.2-exp-u30)
-export const EXTRACTOR_VERSION = 'extract-H.2';
+export const EXTRACTOR_VERSION = 'extract-H.3';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -622,7 +622,7 @@ function internalLine(type, x, { placeOf, objectOf, knownPlace }) {
         case 'creature':
             return [defined({ type: 'creature.new', life: x.life, ref: x.ref || x.id || x.species, id: x.id || undefined, species: x.species, anchor: x.anchor || undefined,
                 desc: x.desc || [], count: x.count || 1, present: x.here !== false, life_stage: x.young === true ? 'young' : undefined,
-                threat: x.threat, armed: x.armed, stronger: x.stronger, more: x.more, unseen: x.unseen, individual_rank: x.individual_rank || undefined,
+                threat: x.threat, armed: x.armed, stronger: x.stronger, together: x.together || undefined, more: x.more, unseen: x.unseen, individual_rank: x.individual_rank || undefined,
                 across: typeof x.across === 'string' && x.across.trim() ? x.across : undefined })];
         case 'dead':
             return [{ type: 'dead', who: x.who, how: x.how ?? null }];

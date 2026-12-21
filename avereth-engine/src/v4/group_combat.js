@@ -13,7 +13,7 @@
 //   - hostile: a Living Dungeon's own foe (entity.slot), a threat the story marked (scene.threats), a hostile side in
 //     the fight, an outlaw's role (actorTraits). A member's own fresh commitment to attack puts that member in the fight
 //     (engine.js combatants), never its kin: the story chose who attacks (four wolves, two attack: Patch 5);
-//   - a beast whose pack-mate he attacks defends it (a wolf pack), unless the story marked it as no foe (threat: false:
+//   - a beast whose pack-mate he attacks defends it (a wolf pack), even if initially passive (threat: false:
 //     grazing deer, livestock, a pet); a person joins only a group established as hostile (no faction makes a
 //     peaceful person a foe); one the story has fleeing, holding, parleying or giving up stays out;
 //   - awareness: one unaware of him while he is hidden (his stealth: scene.concealed holds him) does not know where he
@@ -77,13 +77,14 @@ export function groupJoiners(s, content, leads, { c = false, pcAttacks = false, 
         const hostile = [lead, ...mates].some((id) => hostileSign(s, content, id));
         for (const id of mates) {
             const e = s.entities[id];
-            // A passive ooze colony defends its own when attacked. Neutral domestic or skittish animals stay out.
-            const colony = pcAttacks && e.anchor === 'slime' && s.entities[lead]?.anchor === e.anchor;
+            // Provocation is local to the attacked company. A mere sighting
+            // or an autonomous opening gives no licence to enlist neutrals.
+            const reacts = pcAttacks && e.kind === 'creature' && !e.slot && !s.entities[lead]?.slot;
             const knot = who => s.scene.positions?.[who]?.cluster;
             if (knot(lead) && knot(id) && knot(lead) !== knot(id)) continue;
             if (s.scene.concealed?.includes(id) || s.scene.positions?.[id]?.cover === 'full') continue;
             const defenders = pcAttacks && exposedSlotFoe(s, id) && sameSlot(s.entities[lead]?.slot, e.slot);
-            if ((e.threat === false && !colony && !defenders) || e.fled || STAYS_OUT.has(s.pending_intents?.[id])) continue;
+            if ((e.threat === false && !reacts && !defenders) || e.fled || STAYS_OUT.has(s.pending_intents?.[id])) continue;
             if (!hostile && !(pcAttacks && e.kind === 'creature')) continue;
             (hidden && s.scene.awareness?.[id] === 'unaware' ? out.later : out.now).push(id);
             taken.add(id);

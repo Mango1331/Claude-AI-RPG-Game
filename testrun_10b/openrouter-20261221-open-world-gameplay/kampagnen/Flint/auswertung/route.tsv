@@ -1,0 +1,21 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	start
+6	22	675	realm.valedorn_crown	loc.charter_banks.ploughwake	Ploughwake	atlas
+18	48	766	realm.valedorn_crown	loc.charter_banks.ploughwake.the_far_side_of_the_channel	the far side of the channel	reply
+20	50	781	realm.valedorn_crown	loc.charter_banks.ploughwake	Ploughwake	atlas
+22	53	796	realm.valedorn_crown	loc.charter_banks.ploughwake.the_general_store	the general store	reply
+32	76	969	realm.valedorn_crown	realm.valedorn_crown	Valedorn Crown	start
+44	100	1363	realm.valedorn_crown	loc.crowns_tail	Crown’s Tail	atlas
+70	148	2220	realm.valedorn_crown	loc.ruin_fa188127	Blackroot Press of Crown’s Tail	engine
+72	151	2235	realm.valedorn_crown	loc.ruin_fa188127.l1_s1	part 1 of level 1	section
+80	168	2261	realm.valedorn_crown	loc.ruin_fa188127.l1_s2	part 2 of level 1	section
+88	175	2286	realm.valedorn_crown	loc.ruin_fa188127.l1_s3	part 3 of level 1	section
+92	179	2301	realm.valedorn_crown	loc.ruin_fa188127.l1_s4	part 4 of level 1	section
+96	183	2326	realm.valedorn_crown	loc.ruin_fa188127.l1_s5	part 5 of level 1	section
+106	207	2342	realm.valedorn_crown	loc.ruin_fa188127.l1_s3	part 3 of level 1	section
+114	217	2358	realm.valedorn_crown	loc.ruin_fa188127.l1_s4	part 4 of level 1	section
+118	223	2380	realm.valedorn_crown	loc.ruin_fa188127.l1_s5	part 5 of level 1	section
+122	231	2405	realm.valedorn_crown	loc.ruin_fa188127.l1_s4	part 4 of level 1	section
+124	233	2420	realm.valedorn_crown	loc.ruin_fa188127.l1_s3	part 3 of level 1	section
+128	236	2435	realm.valedorn_crown	loc.ruin_fa188127	Blackroot Press of Crown’s Tail	engine
+132	241	2485	realm.valedorn_crown	loc.crowns_tail	Crown’s Tail	atlas

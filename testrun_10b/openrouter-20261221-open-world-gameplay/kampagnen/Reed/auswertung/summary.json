@@ -1,0 +1,440 @@
+{
+ "campaign": "1018abfd-30bf-4788-8bc4-d54497fd1a05",
+ "complete": false,
+ "steps": 176,
+ "local": 133,
+ "inputs": 53,
+ "elapsedMs": 2936128,
+ "text": 30,
+ "ui": 146,
+ "issues": [
+  {
+   "step": 12,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 17,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 25,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 36,
+   "action": "text",
+   "reasons": [
+    "not_executed"
+   ]
+  },
+  {
+   "step": 40,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 57,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 62,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 75,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 82,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 84,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 85,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 93,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 98,
+   "action": "text",
+   "reasons": [
+    "cmd.clarify",
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 109,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 127,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 131,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 140,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 149,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 151,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 154,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 156,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 162,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 165,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 168,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 171,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 174,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 176,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 492076
+  },
+  "plan": {
+   "calls": 26,
+   "tokens": 388630,
+   "usd": 0.017290162,
+   "ms": 151210
+  },
+  "narrator": {
+   "calls": 40,
+   "tokens": 577159,
+   "usd": 0.029552222000000003,
+   "ms": 447105
+  },
+  "extract": {
+   "calls": 41,
+   "tokens": 559492,
+   "usd": 0.03546796200000001,
+   "ms": 750975
+  },
+  "party_decision": {
+   "calls": 2,
+   "tokens": 523,
+   "usd": 0.000043124,
+   "ms": 3514
+  },
+  "forge": {
+   "calls": 1,
+   "tokens": 418,
+   "usd": 0.000030762,
+   "ms": 1715
+  }
+ },
+ "totals": {
+  "calls": 286,
+  "tokens": 1526222,
+  "usd": 0.08238423199999999
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 48,
+  "creation.class_selected": 1,
+  "outcome.recorded": 48,
+  "creation.completed": 1,
+  "cmd.interpreted": 42,
+  "pulse.rolled": 33,
+  "entity.created": 18,
+  "scene.entered": 31,
+  "scene.tactical": 5,
+  "fact.asserted": 47,
+  "entity.updated": 68,
+  "scene.left": 5,
+  "time.advanced": 33,
+  "memory.recorded": 59,
+  "pulse.outcome": 36,
+  "extract.applied": 40,
+  "cmd.resolved": 35,
+  "delta.rejected": 43,
+  "place.created": 26,
+  "place.updated": 14,
+  "thread.set": 26,
+  "scene.position": 13,
+  "knowledge.gained": 23,
+  "party.agreement": 1,
+  "party.member": 2,
+  "entity.sheet_set": 1,
+  "object.created": 11,
+  "item.equipped": 1,
+  "intent.set": 10,
+  "scene.moved": 8,
+  "check.recorded": 9,
+  "scene.concealed": 4,
+  "scene.awareness": 18,
+  "encounter.started": 3,
+  "item.changed": 2,
+  "ammo.loaded": 1,
+  "entity.status": 5,
+  "xp.changed": 6,
+  "career.recorded": 3,
+  "encounter.ended": 3,
+  "resource.changed": 12,
+  "level.up": 3,
+  "stat.assigned": 9,
+  "skill.progress": 2,
+  "growth.evidence": 1,
+  "object.added": 1,
+  "growth.offered": 1,
+  "decision.opened": 2,
+  "passive.defined": 1,
+  "passive.gained": 1,
+  "growth.decided": 1,
+  "decision.closed": 2,
+  "object.moved": 8,
+  "fact.ended": 2,
+  "offer.created": 5,
+  "transaction.completed": 3,
+  "coin.changed": 3,
+  "offer.closed": 3,
+  "object.marked": 1,
+  "feature.set": 1,
+  "note": 1,
+  "overreach.noted": 1
+ },
+ "revision": "42079c50e5be9df8c5746833c1aa694cd79751790397d0db28c0da015171d81a",
+ "state": "601f2d4f30a063563840e465b32c284ea468436f7d11e62e2b5f86de7874c3f0",
+ "raw": true,
+ "messages": 109,
+ "eventsMessages": 94,
+ "eventTotal": 853,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 902
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "loc.alderwatch",
+  "sheet": {
+   "level": 3,
+   "class": "mage",
+   "stats": {
+    "STR": 5,
+    "VIT": 7,
+    "AGI": 8,
+    "INT": 10,
+    "PER": 6,
+    "WIL": 6
+   },
+   "skills": {
+    "mage.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "mage.arcane_wave": {
+     "prof": 1,
+     "pp": 18
+    },
+    "mage.flame_lance": {
+     "prof": 1,
+     "pp": 18
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.t48.rusted_iron_bar": 1,
+    "obj.t76.slice_of_bread": 1
+   },
+   "gold": 52,
+   "xp": 30,
+   "free_points": 0,
+   "hp": 84,
+   "mp": 62,
+   "sta": 100,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "passives": {
+    "dyn.passive_reaping_tide": {
+     "id": "dyn.passive_reaping_tide",
+     "name": "Cull the Turning",
+     "quality": "rare",
+     "scope": "combat",
+     "condition": null,
+     "effects": [
+      {
+       "kind": "refund",
+       "value": 4
+      },
+      {
+       "kind": "stat_bonus",
+       "stat": "MATK",
+       "value": 3
+      }
+     ]
+    }
+   },
+   "invested": {
+    "AGI": 3,
+    "INT": 4,
+    "PER": 1,
+    "VIT": 2
+   },
+   "travel_mp_fraction": 4200
+  }
+ },
+ "scene": {
+  "location": "loc.alderwatch",
+  "place": "Oldfield's",
+  "at": "loc.alderwatch.oldfields",
+  "present": [
+   "pc",
+   "npc.ewart_renshaw",
+   "npc.oldfield"
+  ],
+  "positions": {
+   "npc.ewart_renshaw": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  "awareness": {},
+  "concealed": [],
+  "since": {
+   "npc.ewart_renshaw": 40,
+   "npc.oldfield": 40
+  },
+  "relevant": [
+   "npc.oldfield"
+  ],
+  "threats": [],
+  "history": [
+   "loc.alderwatch.verge",
+   "loc.alderwatch.knowles_orchard_rows",
+   "loc.alderwatch.knowles_farmstead",
+   "loc.alderwatch.the_old_quarry_workings",
+   "loc.alderwatch.knowles_farmstead",
+   "loc.bell_vale",
+   "loc.alderwatch.oldfields",
+   "loc.alderwatch"
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Warrior Basic Attack · STR · VIT				9713	6087	0.000000000	
+2		click	Hairstyle · Windswept				3266	203	0.000000000	
+3		click	Hair color · Copper				2777	214	0.000000000	
+4		click	Eye color · Hazel				3084	500	0.000000000	
+5		click	Clothing · Pine green				2847	337	0.000000000	
+6		click	Armor · Blue iron				2951	313	0.000000000	
+7	1	click	Choose Warrior				5799	217	0.000000000	
+8		click	Bell Ward Sword, shield and ring mail. Brace against spells and choose when to hit back.				8552	6131	0.000000000	
+9		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				2625	210	0.000000000	
+10		click	Charge 8 STA · ENGAGED · Offensive / Utility				2620	207	0.000000000	
+11	3	click	Send selection				5137	302	0.000000000	
+12		click	Atlas				5772	2930	0.000000000	
+13		click	Hunting grounds				2623	210	0.000000000	
+14		click	Smoke				4938	2753	0.000000000	
+15		click	F The Eel Runs Lv 1–7 · high danger pack trails · smoke beyond the road · other hunters				4782	2533	0.000000000	
+16		click	public roadside verge outside Ashbridge				6214	4049	0.000000000	
+17		click	Places				2840	205	0.000000000	
+18		click	Plover Reach				5317	3186	0.000000000	
+19		click	Plan journey · Plover Reach · 70 min				5005	2441	0.000000000	
+20		click	Narrate journey				5472	3022	0.000000000	
+21	5	click	Send action				25322	207	0.001156622	narrator,extract
+22		click	River Boar A Awareness unclear				5756	3130	0.000000000	
+23		click	More…				5541	2520	0.000000000	
+24		click	Close book				8682	5482	0.000000000	
+25		click	Hunt & scout				5070	552	0.000000000	
+26		click	Track a group of husk slime 90 min · Lv 1 · 2–3 together · wait for crossing trails				6514	3162	0.000000000	
+27	7	click	Send action				26955	308	0.001217720	narrator,extract
+28		click	Husk Slime A Awareness unclear				5701	2659	0.000000000	
+29		click	Mark target				3115	231	0.000000000	
+30		click	Charge				6964	3256	0.000000000	
+31		choose	Secondary action	2			5334	2625	0.000000000	
+32	9	click	Send action				19031	318	0.000000000	
+33		click	Cleave				5725	3036	0.000000000	
+34		click	Husk Slime B Spotted Alaric Enemy HP 36/36				6318	2786	0.000000000	
+35	11	click	Send action				13434	204	0.000032298	comment
+36		click	Husk Slime B Spotted Alaric Enemy HP 17/36				5488	2934	0.000000000	
+37		click	Charge				3375	109	0.000000000	
+38	13	click	Send action				11904	101	0.000000000	
+39		click	Assign 5 points				7038	3088	0.000000000	
+40		click	Strength increase				5781	2991	0.000000000	
+41		click	Strength increase				3739	309	0.000000000	
+42		click	Strength increase				3173	319	0.000000000	
+43		click	Endurance increase				3213	310	0.000000000	
+44		click	Endurance increase				2693	204	0.000000000	
+45	15	click	Assign points				6951	2372	0.000000000	
+46		click	Hunt & scout				7241	3992	0.000000000	
+47		click	Track a group of husk slime 90 min · Lv 1 · 2–3 together · wait for crossing trails				3853	306	0.000000000	
+48	17	click	Send action				31782	305	0.001444352	narrator,extract
+49		click	Husk Slime C Awareness unclear				5777	3756	0.000000000	
+50		click	Mark target				2610	202	0.000000000	
+51		click	Charge				2720	203	0.000000000	
+52		choose	Secondary action	2			2271	207	0.000000000	
+53	19	click	Send action				16519	305	0.000000000	
+54		click	Husk Slime D Spotted Alaric Enemy HP 36/36				6223	3839	0.000000000	
+55		click	Cleave				2827	204	0.000000000	
+56	21	click	Send action				10878	205	0.000045204	comment
+57		click	Husk Slime D Spotted Alaric Enemy HP 14/36				3202	331	0.000000000	
+58		click	Basic Attack				3122	308	0.000000000	
+59	23	click	Send action				9796	101	0.000000000	
+60		click	Hunt & scout				6007	3777	0.000000000	

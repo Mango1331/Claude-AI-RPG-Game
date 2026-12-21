@@ -1,0 +1,34 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.glassmere	Glassmere	settlement	realm.caelreth	content	start	town.glassmere	Glassmere	38		false
+0	0	loc.glassmere.verge	public roadside verge outside Glassmere	site	loc.glassmere	content	start	cael-06c	Lantern Edge	0		false
+5	20	loc.blue_loom	Blue Loom	region	realm.caelreth	engine	atlas	cael-08	Blue Loom	6,22	visited	false
+16	40	loc.blue_loom.room_behind_the_wool_loft	Room behind the wool loft	interior	loc.blue_loom	reply	reply			18,32	visited	false
+22	48	loc.blue_loom.first_dye_house	First dye house	site	loc.blue_loom	reply	reply				reported	false
+38	84	loc.town.glassmere.0	Noble District · North Lens	district	loc.glassmere	content	atlas	town.glassmere.0	Noble District · North Lens		reported	false
+38	84	loc.town.glassmere.public.civic	Glassmere Town Hall	site	loc.town.glassmere.0	content	atlas	town.glassmere.public.civic	Glassmere Town Hall		reported	false
+38	84	loc.town.glassmere.1	Guild District · High Blue	district	loc.glassmere	content	atlas	town.glassmere.1	Guild District · High Blue		reported	false
+38	84	loc.town.glassmere.public.guard	Glassmere City Watch	site	loc.town.glassmere.1	content	atlas	town.glassmere.public.guard	Glassmere City Watch		reported	false
+38	84	loc.town.glassmere.2	Market District · Prism Row	district	loc.glassmere	content	atlas	town.glassmere.2	Market District · Prism Row		reported	false
+38	84	loc.town.glassmere.at6	Seven Colours	site	loc.town.glassmere.2	content	atlas	town.glassmere.at6	Seven Colours		reported	false
+38	84	loc.town.glassmere.at7	Tin Star	site	loc.town.glassmere.2	content	atlas	town.glassmere.at7	Tin Star		reported	false
+38	84	loc.town.glassmere.at8	Clear Jar	site	loc.town.glassmere.2	content	atlas	town.glassmere.at8	Clear Jar		reported	false
+38	84	loc.town.glassmere.at3.even-edge	Even Edge	site	loc.town.glassmere.2	content	atlas	town.glassmere.at3.even-edge	Even Edge		reported	false
+38	84	loc.town.glassmere.at6.the-felt-strap	The Felt Strap	site	loc.town.glassmere.2	content	atlas	town.glassmere.at6.the-felt-strap	The Felt Strap		reported	false
+38	84	loc.town.glassmere.at10.three-rings	Three Rings	site	loc.town.glassmere.2	content	atlas	town.glassmere.at10.three-rings	Three Rings		reported	false
+38	84	loc.town.glassmere.public.goods	Glassmere General Store	site	loc.town.glassmere.2	content	atlas	town.glassmere.public.goods	Glassmere General Store		reported	false
+38	84	loc.town.glassmere.3	Residential District · Cutters’ Bank	district	loc.glassmere	content	atlas	town.glassmere.3	Residential District · Cutters’ Bank		reported	false
+38	84	loc.town.glassmere.at3	East Light	site	loc.town.glassmere.3	content	atlas	town.glassmere.at3	East Light		reported	false
+38	84	loc.town.glassmere.at11	North Window	site	loc.town.glassmere.3	content	atlas	town.glassmere.at11	North Window		reported	false
+38	84	loc.town.glassmere.4	Academy & Temple District · Low Wick	district	loc.glassmere	content	atlas	town.glassmere.4	Academy & Temple District · Low Wick		reported	false
+38	84	loc.town.glassmere.at2	Blue Academy	site	loc.town.glassmere.4	content	atlas	town.glassmere.at2	Blue Academy		reported	false
+38	84	loc.town.glassmere.at4	Lantern Steps	site	loc.town.glassmere.4	content	atlas	town.glassmere.at4	Lantern Steps		reported	false
+38	84	loc.town.glassmere.public.temple	Glassmere Temple	site	loc.town.glassmere.4	content	atlas	town.glassmere.public.temple	Glassmere Temple		reported	false
+38	84	loc.town.glassmere.public.healer	Glassmere Healer	site	loc.town.glassmere.4	content	atlas	town.glassmere.public.healer	Glassmere Healer		reported	false
+38	84	loc.town.glassmere.public.library	Glassmere Library	site	loc.town.glassmere.4	content	atlas	town.glassmere.public.library	Glassmere Library		reported	false
+46	94	loc.glassmere.fossey	Fossey	site	loc.glassmere	reply	reply			46,112		false
+48	98	loc.glassmere.arms_dealers_by_the_third_college	Arms dealers by the Third College	site	loc.glassmere	reply	reply				reported	false
+57	123	loc.spring_hills	Spring Hills	region	realm.caelreth	engine	atlas	cael-05	Spring Hills		visited	false
+57	123	loc.spring_hills.the_waterglass	The Waterglass	wilderness	loc.spring_hills	engine	atlas	cael-05c	The Waterglass	58,100	visited	false
+85	180	loc.glassmere_lakelands	Glassmere Lakelands	region	realm.caelreth	engine	atlas	cael-06	Glassmere Lakelands		visited	false
+85	180	loc.glassmere_lakelands.ferrymans_blue	Ferryman’s Blue	wilderness	loc.glassmere_lakelands	engine	atlas	cael-06a	Ferryman’s Blue	86	visited	false
+112	263	loc.glassmere.the_smiths_forge_house	the smith's forge-house	site	loc.glassmere	reply	reply			114	visited	false

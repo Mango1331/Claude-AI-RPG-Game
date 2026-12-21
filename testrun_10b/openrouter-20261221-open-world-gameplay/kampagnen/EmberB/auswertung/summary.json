@@ -1,0 +1,425 @@
+{
+ "campaign": "af1b74c6-93a0-435b-a8e4-a3bb58eea43c",
+ "complete": true,
+ "steps": 207,
+ "local": 173,
+ "inputs": 59,
+ "elapsedMs": 3185581,
+ "text": 14,
+ "ui": 192,
+ "issues": [
+  {
+   "step": 29,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 30,
+   "action": "text",
+   "reasons": [
+    "cmd.refused"
+   ]
+  },
+  {
+   "step": 35,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 38,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 45,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 54,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 67,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 109,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 123,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 153,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 156,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 161,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 195,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 198,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 200,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 207,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 360981
+  },
+  "narrator": {
+   "calls": 31,
+   "tokens": 450612,
+   "usd": 0.023410176000000005,
+   "ms": 369314
+  },
+  "extract": {
+   "calls": 36,
+   "tokens": 475987,
+   "usd": 0.032363082,
+   "ms": 783125
+  },
+  "comment": {
+   "calls": 2,
+   "tokens": 1073,
+   "usd": 0.00008668599999999999,
+   "ms": 3851
+  },
+  "forge": {
+   "calls": 1,
+   "tokens": 399,
+   "usd": 0.000030958,
+   "ms": 2201
+  },
+  "plan": {
+   "calls": 14,
+   "tokens": 204658,
+   "usd": 0.008808332,
+   "ms": 28200
+  },
+  "party_decision": {
+   "calls": 1,
+   "tokens": 327,
+   "usd": 0.000021842,
+   "ms": 870
+  }
+ },
+ "totals": {
+  "calls": 292,
+  "tokens": 1133056,
+  "usd": 0.06472107599999997
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 63,
+  "creation.class_selected": 1,
+  "outcome.recorded": 63,
+  "creation.completed": 1,
+  "cmd.interpreted": 37,
+  "place.created": 37,
+  "intent.set": 20,
+  "cmd.resolved": 32,
+  "pulse.rolled": 30,
+  "scene.moved": 16,
+  "place.updated": 22,
+  "time.advanced": 34,
+  "entity.created": 38,
+  "scene.entered": 44,
+  "entity.updated": 117,
+  "memory.recorded": 53,
+  "pulse.outcome": 30,
+  "extract.applied": 34,
+  "check.recorded": 10,
+  "fact.asserted": 48,
+  "scene.position": 28,
+  "encounter.started": 9,
+  "scene.awareness": 33,
+  "resource.changed": 62,
+  "ammo.loaded": 1,
+  "encounter.updated": 15,
+  "entity.status": 18,
+  "knowledge.gained": 66,
+  "xp.changed": 10,
+  "level.up": 4,
+  "skill.progress": 18,
+  "growth.noted": 8,
+  "career.recorded": 9,
+  "encounter.ended": 9,
+  "object.created": 30,
+  "stat.assigned": 8,
+  "delta.rejected": 33,
+  "object.added": 4,
+  "growth.evidence": 1,
+  "growth.offered": 1,
+  "decision.opened": 2,
+  "passive.defined": 1,
+  "passive.gained": 1,
+  "growth.decided": 1,
+  "decision.closed": 2,
+  "scene.tactical": 11,
+  "coin.changed": 7,
+  "transaction.completed": 5,
+  "thread.set": 16,
+  "offer.created": 5,
+  "object.moved": 10,
+  "offer.closed": 4,
+  "scene.concealed": 3,
+  "entity.sheet_set": 5,
+  "object.consumed": 2,
+  "item.changed": 1,
+  "item.equipped": 4,
+  "scene.left": 3,
+  "helper.agreement": 1,
+  "skill.defined": 1,
+  "party.agreement": 1,
+  "party.member": 1,
+  "combat.intent": 1
+ },
+ "revision": "d65fa9620793ad8003d58d266b796ef0843d3c59684a98b09f637a3292979817",
+ "state": "6eb416781048c7d7808a40515e9247ef6b1aee0e8e56307df3504630c05f4495",
+ "raw": true,
+ "messages": 143,
+ "eventsMessages": 106,
+ "eventTotal": 1186,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 4159
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 5,
+   "class": "warrior",
+   "stats": {
+    "STR": 14,
+    "VIT": 12,
+    "AGI": 11,
+    "INT": 5,
+    "PER": 5,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 2,
+     "pp": 4
+    },
+    "warrior.cleave": {
+     "prof": 2,
+     "pp": 51
+    },
+    "warrior.charge": {
+     "prof": 3,
+     "pp": 26
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": {
+     "id": "obj.t107.fine_f_rank_sword",
+     "object": "obj.t107.fine_f_rank_sword",
+     "name": "fine F-Rank sword",
+     "rank": "F",
+     "slot": "weapon",
+     "family": "melee",
+     "atk": 14,
+     "matk": 0,
+     "def": 0,
+     "mdef": 0,
+     "profile": {
+      "kind": "gear",
+      "base": "martial_weapon",
+      "title": "sword",
+      "rank": "F",
+      "quality": "fine",
+      "balance": 114,
+      "slot": "weapon",
+      "family": "melee",
+      "atk": 14,
+      "matk": 0,
+      "def": 0,
+      "mdef": 0,
+      "value_gold": 140,
+      "gear_version": 1,
+      "piece_id": "[\"offer\",[\"npc.garvin\",\"loc.ashbridge.garvins_smithy\",50,1,\"l1\"]]",
+      "base_id": "sword",
+      "origin": {
+       "kind": "offer",
+       "label": "Garvin"
+      },
+      "effects": []
+     }
+    },
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "starter_arming_sword": 1,
+    "obj.loot.enc_t30.npc_camp_dusk_13d_2.3": 1,
+    "obj.loot.scree_adder.skin.f": 2,
+    "obj.loot.scree_adder.fang.f": 3,
+    "obj.loot.enc_t55.npc_camp_dusk_01a.1": 1,
+    "obj.loot.enc_t55.npc_camp_dusk_01a.2": 1,
+    "obj.loot.enc_t55.npc_camp_dusk_01a_2.3": 1,
+    "obj.loot.enc_t55.npc_camp_dusk_01a_2.4": 1,
+    "obj.loot.scree_adder.venom.f": 1
+   },
+   "gold": 17,
+   "xp": 408,
+   "free_points": 0,
+   "hp": 52,
+   "mp": 60,
+   "sta": 95,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "invested": {
+    "STR": 8,
+    "VIT": 6,
+    "AGI": 6
+   },
+   "passives": {
+    "dyn.passive_gather_the_embers": {
+     "id": "dyn.passive_gather_the_embers",
+     "name": "Kindled Return",
+     "quality": "ordinary",
+     "scope": "combat",
+     "condition": null,
+     "effects": [
+      {
+       "kind": "refund",
+       "value": 2
+      }
+     ]
+    }
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "Quarry below Kiln Banks",
+  "at": "loc.wain_hills.kiln_banks.quarry_below_kiln_banks",
+  "present": [
+   "pc",
+   "npc.foray.51",
+   "npc.quarryforeman",
+   "npc.shed_woman",
+   "npc.quarrywatchman",
+   "mon.crescree_addergiant"
+  ],
+  "positions": {
+   "npc.foray.51": {
+    "band": "LONG",
+    "cover": "none"
+   },
+   "mon.crescree_addergiant": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "npc.quarryforeman": "aware",
+   "npc.foray.51": "aware",
+   "mon.crescree_addergiant": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.verge",
+   "loc.ashbridge_march.plover_reach",
+   "loc.ashbridge",
+   "loc.ashbridge.hunters_exchange",
+   "loc.ashbridge.garvins_smithy",
+   "realm.duskreach",
+   "loc.drowned_heel.the_eel_runs",
+   "loc.camp.dusk_13d",
+   "realm.duskreach",
+   "loc.ashbridge",
+   "loc.ashbridge.hunters_exchange",
+   "loc.ashbridge.garvins_smithy",
+   "loc.wain_hills.kiln_banks",
+   "loc.camp.dusk_01a"
+  ],
+  "since": {
+   "npc.foray.51": 59,
+   "npc.quarryforeman": 59,
+   "npc.shed_woman": 60,
+   "npc.quarrywatchman": 62,
+   "mon.crescree_addergiant": 62
+  },
+  "relevant": [
+   "npc.quarryforeman",
+   "npc.quarrywatchman"
+  ],
+  "threats": []
+ }
+}

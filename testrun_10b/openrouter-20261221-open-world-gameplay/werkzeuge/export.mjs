@@ -35,8 +35,13 @@ for (let [i,r] of steps.entries()){
 if(raw){
  const buf=fs.readFileSync(raw), data=raw.endsWith('.gz')?gunzipSync(buf):buf;
  const [meta,...disk]=data.toString().trim().split('\n').map(l=>JSON.parse(l));
- compare('disk projection',chat,project(disk));
- compare('disk fold',fold(chat),fold(disk));
+ if(end) assert.equal(disk.length,chat.length);
+ else assert.ok(disk.length>=chat.length);
+ const prefix=disk.slice(0,chat.length);
+ compare('disk projection',chat,project(prefix));
+ compare('disk fold',fold(chat),fold(prefix));
+ // Preserve any extra rows from a partial final step. No invented receipt.
+ origin.push(...disk.slice(chat.length).map(()=>steps.length+1));
  chat=disk;
  write('chat.original.jsonl.gz',gzipSync(data,{level:9}));
 }

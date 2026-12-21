@@ -1,0 +1,177 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				5361	2584	0.000000000	
+2		click	Hairstyle · Curls				2231	202	0.000000000	
+3		click	Hair color · Copper				2053	201	0.000000000	
+4		click	Eye color · Smaragd				2082	203	0.000000000	
+5		click	Clothing · Pine green				1818	103	0.000000000	
+6		click	Armor · Jade				2158	318	0.000000000	
+7	1	click	Choose Mage				5132	2159	0.000000000	
+8		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				5263	3231	0.000000000	
+9		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire				2523	205	0.000000000	
+10	3	click	Send selection				5959	3106	0.000000000	
+11	5	text	I stretch my legs on the verge and watch the morning traffic. Who else is heading out of Alderwatch with hunting gear?				43908	4479	0.001864364	plan,narrator,extract
+12	7	text	I walk up alongside the bowman. "Morning! Fast nose on that one. What are you two after? Alaric, by the way. I do a bit of magic."				70319	3851	0.002359918	plan,narrator,extract
+13		click	Ewart Renshaw vermin hunter				4737	2723	0.000000000	
+14	9	click	Invite				6413	2217	0.000022618	party_decision
+15		click	Show all travel options on the map				5145	2762	0.000000000	
+16		click	Knowles' orchard rows 15 Min.				4657	2618	0.000000000	
+17	11	text	I grin. "Both. Arcane Wave catches a whole line, spares the dog. I’ll leave the fireworks out of this." I keep pace with Ewart and Bess.				47794	3956	0.001644654	narrator,extract
+18		click	Stealth				4868	2880	0.000000000	
+19	13	text	I slip down beside the young stock, lower myself behind a tree facing the run and look for movement as Bess works. Book open, I keep still.				67602	3915	0.002023168	plan,narrator,extract
+20		click	Cider Vole A Suspicious				7254	4950	0.000000000	
+21		click	Mark target				4491	2009	0.000000000	
+22		click	Arcane Wave				5066	2633	0.000000000	
+23		click	Fixed range SHORT · Reference Cider Vole A				4634	2176	0.000000000	
+24		click	Cider Vole A Suspicious Bystander SHORT Reference · Effect				5384	2930	0.000000000	
+25	15	click	Send action				77002	4082	0.001740480	narrator,extract
+26		click	Dismiss				6354	3752	0.000000000	
+27		click	Party				2847	101	0.000000000	
+28		choose	Protect person · Alaric No priority Front (default) Start at the back Keep watch (better detection, no rest recovery) End watch	0			5595	3535	0.000000000	
+29	17	click	Request tactics				7060	202	0.000020506	party_decision
+30	19	text	“Nice shot! Let me try first this time. Cover me?” I stalk the wall farther down with Bess, looking for two or three voles feeding together.				45318	3455	0.001958368	plan,narrator,extract
+31		click	Cider Vole B Unaware				6611	3704	0.000000000	
+32		click	Mark target				7392	4096	0.000000000	
+33		click	Arcane Wave				6621	3071	0.000000000	
+34		click	Cider Vole B Unaware Enemy SHORT Anchor				3320	308	0.000000000	
+35		click	List · including bystanders				4879	2322	0.000000000	
+36	21	text	I sweep my hand over the open page and cast Arcane Wave across all three cider voles together, keeping clear of Bess and the saplings.				39768	5899	0.000649480	plan
+37		click	Cider Vole B Unaware Enemy SHORT				5591	2925	0.000000000	
+38		click	Arcane Wave				3152	201	0.000000000	
+39		click	Fixed range SHORT · Reference Cider Vole C				4802	2235	0.000000000	
+40	23	click	Send action				27458	3873	0.001445762	forge,narrator,extract
+41		click	Review growth				8819	6047	0.000000000	
+42		click	Accept…				6917	3914	0.000000000	
+43	25	click	Yes, select				7589	2423	0.000000000	
+44		click	Dismiss				4756	2558	0.000000000	
+45		click	5 Points				2842	201	0.000000000	
+46		click	Perception increase				5005	2829	0.000000000	
+47		click	Intelligence increase				2296	202	0.000000000	
+48		click	Intelligence increase				2525	207	0.000000000	
+49		click	Agility increase				2560	201	0.000000000	
+50		click	Agility increase				4614	2430	0.000000000	
+51	27	click	Assign points				3112	103	0.000000000	
+52		click	Ewart Renshaw vermin hunter				6511	3018	0.000000000	
+53		click	Give item				5340	2298	0.000000000	
+54		click	Details & actions				5840	2364	0.000000000	
+55		click	All				5314	3008	0.000000000	
+56		click	Give…				2545	201	0.000000000	
+57	29	click	Give now				30486	2439	0.001454648	narrator,extract
+58		click	Dismiss				4853	2846	0.000000000	
+59		click	Show all travel options on the map				2309	101	0.000000000	
+60		click	Knowles' farmstead				4544	2327	0.000000000	
+61		click	Plan journey 15 Min.				5607	3019	0.000000000	
+62	31	text	"Keep whatever he pays you, Ewart. You saved the trees and Bess found the run. I got two pelts and a lesson in how to hunt." I walk with them.				45079	3762	0.002019732	narrator,extract
+63		click	Party				6601	4218	0.000000000	
+64		click	Close book				12844	10512	0.000000000	
+65		click	Knowles orchard grower pressing cider on his farmstead				2572	203	0.000000000	
+66		click	Talk				5172	2490	0.000000000	
+67	33	text	“And spares the dog, too,” I tell Knowles. “Where do folk go walking for the sheer pleasure of it here? I’d love a cave or a view of the vale.”				47252	3809	0.002414798	plan,narrator,extract
+68		click	Knowles orchard grower pressing cider on his farmstead				5243	2625	0.000000000	
+69		click	Trade				5041	2256	0.000000000	
+70		click	Stock Ask for prices				4535	2213	0.000000000	
+71	35	click	Ask about stock				30606	2516	0.001441908	narrator,extract
+72		click	Offer · Knowles				5008	2210	0.000000000	
+73		click	Add · sweet new cider, jug				4869	2458	0.000000000	
+74		click	Add · Hayward's cheese, wedge				2607	203	0.000000000	
+75	37	click	Buy · 3 Gold				24076	2698	0.001382230	narrator,extract
+76		click	Dismiss				5974	3020	0.000000000	
+77		click	Ewart Renshaw vermin hunter				2840	104	0.000000000	
+78		click	Give item				8091	5217	0.000000000	
+79		click	sweet new cider, jug · Other · 1				4788	2546	0.000000000	
+80		click	Details & actions				2991	207	0.000000000	
+81		click	Give…				4867	2260	0.000000000	
+82	39	click	Give now				18308	2636	0.001220028	narrator,extract
+83		click	Dismiss				6339	3894	0.000000000	
+84	41	text	“Give them a chance to miss us! Fancy a look at those old workings with Bess before lunch, or do you two need to stay? I’m curious about that draft.”				33954	307	0.002270624	plan,narrator,extract
+85	43	text	“Right, he paid you for the four. Have you still got those tails on you? Best leave them here. Just a look at the entrance, then back for lunch?”				38732	3344	0.002373156	plan,narrator,extract
+86		click	Party				4991	2557	0.000000000	
+87		click	Close book				4534	2432	0.000000000	
+88		click	Show all travel options on the map				2168	209	0.000000000	
+89		click	the old quarry workings				5260	2760	0.000000000	
+90		click	Plan journey 15 Min.				6237	3468	0.000000000	
+91	45	text	“Agreed. Only where we have daylight. She stays close.” I point at Bess, then head for the old workings with Ewart, watching every step.				25800	202	0.001513366	narrator,extract
+92	47	text	I kneel on firm ground short of the opening. I study the sunlit rubble for tracks, marks on the stones and anything that might explain the draft.				34352	4533	0.001997576	plan,narrator,extract
+93	49	text	“Cold air coming out, dust going in?” I hold a loose tuft of grass in the draft at ankle and head height, then try to pull that iron bar loose.				40641	5591	0.002191378	plan,narrator,extract
+94		click	Inventory				4821	2474	0.000000000	
+95		click	Nearby				5412	2312	0.000000000	
+96	51	click	Pick up				6807	2415	0.000000000	
+97	53	text	I keep Bess behind us. Staying in daylight at the big entrance, I use the bar to sound the floor from firm ground and listen for a response.				60752	3843	0.002328684	plan,narrator,extract
+98	55	text	I retreat to solid stone beside Ewart. “Can you hear me? Tap twice if you need help!” I call into the opening, then wait perfectly still.				42790	3626	0.002305904	plan,narrator,extract
+99		click	Rest				8392	5244	0.000000000	
+100		click	Rest				5222	2928	0.000000000	
+101		click	Inventory				2860	201	0.000000000	
+102		click	Hayward's cheese, wedge · Consumables · 1				5456	2547	0.000000000	
+103		click	Details & actions				3476	201	0.000000000	
+104		click	Drop…				5291	2214	0.000000000	
+105	57	click	Drop				7553	2329	0.000000000	
+106		click	Stealth				6252	3961	0.000000000	
+107	59	text	Leaving my cheese in the open as bait, I hide with Ewart and Bess behind the rubble. For ten minutes I watch for the source of the clicking.				38044	201	0.002168288	plan,narrator,extract
+108	61	text	From cover I watch the ground by the cheese for the creature behind those clicks.				56237	3281	0.002419254	plan,narrator,extract
+109	63	text	I stay in cover and toss one of my vole pelts toward the fresh claw prints just in the shade, hoping a meat eater will show itself.				62005	4219	0.002340414	plan,narrator,extract
+110		click	Inventory				9899	3900	0.000000000	
+111		click	Nearby				5661	205	0.000000000	
+112		click	Close				9228	4164	0.000000000	
+113		click	Back to stage				4540	402	0.000000000	
+114	65	text	I use the flat end of the bar to scratch “DANGER — CLAWS & HOLLOW GROUND” on a sunlit stone beside the path, well away from the mouth.				68565	5335	0.002263058	plan,narrator,extract
+115		click	Knowles' farmstead · 15 Min. · arrive ≈ Day 1, 11:57 (morning)				9328	3058	0.000000000	
+116	67	click	Send action				56310	2695	0.001472910	narrator,extract
+117	69	text	“Cold, hollow, and occupied. Long grey arm, huge claws. It took my vole pelt and clicked at us. Warn your pickers. What could it be?” I sit by the bread.				74799	5580	0.002298970	plan,narrator,extract
+118		click	Rest				18308	13606	0.000000000	
+119	71	click	Start rest				17570	2853	0.000000000	
+120	73	text	“Ewart, I owe you a quiet afternoon. Where would you take Bess for a run and a little hunting away from work and that quarry? Care for some company?”				97496	5098	0.003199100	plan,narrator,extract,extract
+121		click	Party				9187	3656	0.000000000	
+122		click	Close book				7638	2997	0.000000000	
+123		click	Show all travel options on the map				4805	307	0.000000000	
+124		click	Bell Vale 30 Min.				7988	4150	0.000000000	
+125		click	Arrive quietly				8399	3899	0.000000000	
+126		choose	How to use your message	1			3562	325	0.000000000	
+127	75	text	I thank Knowles for lunch. “Bell Vale it is. I have to see Bess with the ducks,” I tell Ewart with a wink.				51334	220	0.001871378	narrator,extract
+128		click	Hunt & scout				6450	3113	0.000000000	
+129		click	Hunt river slime 45 min · Lv 1–3 · 1–4 possible · floating foam against the flow				7159	3807	0.000000000	
+130		choose	How to use your message	1			7277	3455	0.000000000	
+131	77	text	“Wet boots it is. Watch for foam going the wrong way. I’d hate for Bess to go in after ducks and get a mouthful of slime.”				47755	323	0.001546078	narrator,extract
+132		click	River Slime A Awareness unclear				7541	2865	0.000000000	
+133		click	Mark target				9548	4526	0.000000000	
+134		click	Flame Lance				6412	2363	0.000000000	
+135		choose	Secondary action	3			8009	3452	0.000000000	
+136		click	Remove				5141	203	0.000000000	
+137		click	River Slime A Awareness unclear Enemy MEDIUM				9548	5492	0.000000000	
+138		click	Flame Lance				3749	207	0.000000000	
+139		choose	Secondary action	3			6933	2533	0.000000000	
+140	79	click	Send action				48280	4051	0.001423822	narrator,extract
+141		click	Dismiss				6818	2922	0.000000000	
+142		click	5 Points				4212	309	0.000000000	
+143		click	Endurance increase				6401	3128	0.000000000	
+144		click	Endurance increase				3581	206	0.000000000	
+145		click	Agility increase				3997	307	0.000000000	
+146		click	Intelligence increase				4001	305	0.000000000	
+147		click	Intelligence increase				3755	211	0.000000000	
+148	81	click	Assign points				14841	5443	0.000000000	
+149	83	text	“What do you say we sell the gel and that last pelt? I want to put a few new arrows in your quiver. Which merchant in Alderwatch would you trust?”				84267	9089	0.002605058	plan,narrator,extract
+150	85	text	“Keep Bess close. Can we get that wolf loose without upsetting its pack?” I study the stake and wire from here, weighing the iron bar in my hand.				65019	5874	0.002373564	plan,narrator,extract
+151	87	text	I approach the stake from downwind and lever it up with my iron bar at full reach, ready to back off and leave a clear path to the alders.				79989	5744	0.003309834	plan,plan,narrator,extract
+152		click	Show all travel options on the map				14098	9373	0.000000000	
+153		click	Oldfield's 30 Min.				9152	4500	0.000000000	
+154	89	click	Send action				64500	7455	0.001698426	narrator,extract
+155		click	Offer · Oldfield				7383	3090	0.000000000	
+156	91	click	Negotiate				45545	3844	0.001517040	narrator,extract
+157		click	Offer · Oldfield				8972	4776	0.000000000	
+158	93	click	Sell · 1 Gold				19831	3573	0.000000000	
+159		click	All F-Rank River Slime Gel				6926	2520	0.000000000	
+160	95	click	Sell · 4 Gold				15221	3257	0.000000000	
+161		click	Stock Ask for prices				6678	3112	0.000000000	
+162	97	click	Ask about stock				47056	2891	0.001563306	narrator,extract
+163		click	Offer · Oldfield				6936	3041	0.000000000	
+164		click	Close book				7133	3291	0.000000000	
+165	99	text	“The ordinary ones, like Ewart shoots. How much in total for twelve standard arrows for his short bow, Oldfield?”				41893	313	0.002125726	plan,narrator,extract
+166		click	Offer · Oldfield				8698	3157	0.000000000	
+167		click	Close book				7415	3795	0.000000000	
+168	101	text	“I know, Ewart. I want to.” I buy the twelve standard arrows from Oldfield for six gold in total.				58514	304	0.002601324	plan,narrator,extract
+169		click	Offer · Oldfield				9567	4136	0.000000000	
+170		click	Close book				9175	5350	0.000000000	
+171	103	text	“Oldfield, what other arrows do you have in stock by the piece? Could I get a price per arrow for a couple of spare shafts?”				68679	202	0.002641334	plan,narrator,extract
+172		click	Offer · Oldfield				7097	2932	0.000000000	
+173		click	Close book				8464	3970	0.000000000	
+174	105	text	“Right. Please write up a quote for just the one common sheaf of ash arrows on the counter, Oldfield. Nothing else.”				55254	105	0.002301998	plan,narrator,extract
+175		click	Offer · Oldfield				8032	3461	0.000000000	
+176		click	Close book				9861	4886	0.000000000	

@@ -1,0 +1,28 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.alderwatch.verge	public roadside verge outside Alderwatch	site	loc.alderwatch	content	start	vale-09c	Bell Vale	0		false
+8	12	loc.alderwatch.knowles_orchard_rows	Knowles' orchard rows	site	loc.alderwatch	reply	reply			12	visited	false
+12	17	loc.town.alderwatch.0	Market District · West Bell	district	loc.alderwatch	content	atlas	town.alderwatch.0	Market District · West Bell		reported	false
+12	17	loc.town.alderwatch.at4	Apple Ring	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at4	Apple Ring		reported	false
+12	17	loc.town.alderwatch.at10	Foxglove	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at10	Foxglove		reported	false
+12	17	loc.town.alderwatch.at11	Red Nails	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at11	Red Nails		reported	false
+12	17	loc.town.alderwatch.at4.pear-weight	Pear Weight	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at4.pear-weight	Pear Weight		reported	false
+12	17	loc.town.alderwatch.at7.bark-&-brass	Bark & Brass	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at7.bark-&-brass	Bark & Brass		reported	false
+12	17	loc.town.alderwatch.public.arcane	Alderwatch Magic Shop	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.public.arcane	Alderwatch Magic Shop		reported	false
+12	17	loc.town.alderwatch.public.goods	Alderwatch General Store	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.public.goods	Alderwatch General Store		reported	false
+12	17	loc.town.alderwatch.1	Guild District · Barrel End	district	loc.alderwatch	content	atlas	town.alderwatch.1	Guild District · Barrel End		reported	false
+12	17	loc.town.alderwatch.public.guard	Alderwatch City Watch	site	loc.town.alderwatch.1	content	atlas	town.alderwatch.public.guard	Alderwatch City Watch		reported	false
+12	17	loc.town.alderwatch.2	Temple & Residential District · High Press	district	loc.alderwatch	content	atlas	town.alderwatch.2	Temple & Residential District · High Press		reported	false
+12	17	loc.town.alderwatch.at3	Dusk Bell	site	loc.town.alderwatch.2	content	atlas	town.alderwatch.at3	Dusk Bell		reported	false
+12	17	loc.town.alderwatch.at12	Pip & Pint	site	loc.town.alderwatch.2	content	atlas	town.alderwatch.at12	Pip & Pint		reported	false
+12	17	loc.town.alderwatch.at3.evening-hand	Evening Hand	site	loc.town.alderwatch.2	content	atlas	town.alderwatch.at3.evening-hand	Evening Hand		reported	false
+12	17	loc.town.alderwatch.3	Noble District · Alder Rise	district	loc.alderwatch	content	atlas	town.alderwatch.3	Noble District · Alder Rise		reported	false
+12	17	loc.town.alderwatch.public.civic	Alderwatch Town Hall	site	loc.town.alderwatch.3	content	atlas	town.alderwatch.public.civic	Alderwatch Town Hall		reported	false
+12	17	loc.town.alderwatch.4	Academy District · Millrace	district	loc.alderwatch	content	atlas	town.alderwatch.4	Academy District · Millrace		reported	false
+12	17	loc.town.alderwatch.public.academy	Alderwatch Academy	site	loc.town.alderwatch.4	content	atlas	town.alderwatch.public.academy	Alderwatch Academy		reported	false
+12	17	loc.town.alderwatch.public.library	Alderwatch Library	site	loc.town.alderwatch.4	content	atlas	town.alderwatch.public.library	Alderwatch Library		reported	false
+30	57	loc.alderwatch.knowles_farmstead	Knowles' farmstead	site	loc.alderwatch	reply	reply			32,68	visited	false
+34	67	loc.ridge_west_of_knowles_farmstead	Ridge west of Knowles' farmstead	wilderness	realm.valedorn_crown	reply	reply				reported	false
+34	67	loc.alderwatch.the_old_quarry_workings	the old quarry workings	site	loc.alderwatch	reply	reply			46	visited	false
+74	120	loc.bell_vale	Bell Vale	wilderness	realm.valedorn_crown	reply	atlas	vale-09c	Bell Vale	76	visited	false
+74	120	loc.alderwatch.the_alder_stands	the alder stands	site	loc.alderwatch	reply	reply				reported	false
+84	149	loc.alderwatch.oldfields	Oldfield's	site	loc.alderwatch	reply	reply			90	visited	false

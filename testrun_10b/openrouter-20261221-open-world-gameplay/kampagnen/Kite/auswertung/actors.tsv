@@ -1,0 +1,23 @@
+id	name	kind	M	S	at	last	status
+mon.foray.4		creature	7	23	loc.blue_loom	17	dead
+mon.foray.4_2		creature	7	23	loc.blue_loom	17	dead
+npc.dye_woman		npc	16	40	loc.blue_loom	31	alive
+npc.ludger_garside	Ludger Garside	npc	18	41	loc.blue_loom.room_behind_the_wool_loft	117	alive
+mon.foray.11		creature	23	51	loc.blue_loom	31	dead
+mon.foray.11_2		creature	23	51	loc.blue_loom	31	dead
+mon.foray.11_3		creature	23	51	loc.blue_loom	31	dead
+npc.bladesmith		npc	46	94	loc.glassmere.fossey	57	alive
+mon.creboulder_beasts_1		creature	58	123	loc.spring_hills.the_waterglass	85	alive
+mon.creboulder_beasts_2		creature	58	123	loc.spring_hills.the_waterglass	85	alive
+mon.cregray_banded_snake		creature	58	123	loc.spring_hills.the_waterglass	85	alive
+mon.foray.26		creature	59	126	loc.spring_hills.the_waterglass	111	dead
+npc.foray.26	Melusine	npc	59	126	loc.spring_hills.the_waterglass	120	alive
+mon.foray.33		creature	77	160	loc.spring_hills.the_waterglass	85	dead
+mon.foray.33_2		creature	77	160	loc.spring_hills.the_waterglass	85	dead
+mon.crepath_adders_1		creature	86	180	loc.glassmere_lakelands.ferrymans_blue	111	alive
+mon.crepath_adders_2		creature	86	180	loc.glassmere_lakelands.ferrymans_blue	111	alive
+npc.pferrywoman		npc	86	180	loc.glassmere_lakelands.ferrymans_blue	111	alive
+mon.foray.38		creature	87	183	loc.glassmere_lakelands.ferrymans_blue	99	dead
+mon.foray.38_2		creature	87	183	loc.glassmere_lakelands.ferrymans_blue	99	dead
+mon.foray.38_3		creature	87	183	loc.glassmere_lakelands.ferrymans_blue	99	dead
+npc.harl_massey	Harl Massey	npc	118	268	loc.glassmere.the_smiths_forge_house	120	alive

@@ -1,0 +1,16 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	start
+6	0	610	realm.duskreach	loc.ashbridge_march.plover_reach	Plover Reach	atlas
+38	29	908	realm.duskreach	loc.ashbridge	Ashbridge	start
+44	35	923	realm.duskreach	loc.ashbridge.hunters_exchange	Hunter's Exchange	reply
+50	42	938	realm.duskreach	loc.ashbridge.garvins_smithy	Garvin's smithy	reply
+54	54	1217	realm.duskreach	realm.duskreach	Duskreach	start
+60	64	1946	realm.duskreach	loc.drowned_heel.the_eel_runs	The Eel Runs	atlas
+64	70	1991	realm.duskreach	loc.camp.dusk_13d	The Eel Nets	engine
+86	109	3286	realm.duskreach	realm.duskreach	Duskreach	start
+94	122	3681	realm.duskreach	loc.ashbridge	Ashbridge	start
+100	129	3696	realm.duskreach	loc.ashbridge.hunters_exchange	Hunter's Exchange	reply
+104	137	3711	realm.duskreach	loc.ashbridge.garvins_smithy	Garvin's smithy	reply
+112	153	4001	realm.duskreach	loc.wain_hills.kiln_banks	Kiln Banks	atlas
+122	169	4061	realm.duskreach	loc.camp.dusk_01a	The Timber Levy	engine
+134	195	4082	realm.duskreach	loc.wain_hills.kiln_banks.quarry_below_kiln_banks	Quarry below Kiln Banks	reply

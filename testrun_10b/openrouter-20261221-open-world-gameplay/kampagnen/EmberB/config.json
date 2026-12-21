@@ -1,0 +1,58 @@
+{
+  "person": "Mara-world-explorer",
+  "city": "Ashbridge",
+  "seed": 61104,
+  "class": "Warrior",
+  "maxInputs": 86,
+  "steps": 1018,
+  "localPlayer": true,
+  "maxUsd": 0.546,
+  "maxTokens": 14000000,
+  "maxCalls": 3600,
+  "approved": false,
+  "models": {
+    "narrator": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "plan": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "extract": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "interpret": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "forge": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "forge_repair": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "party_decision": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "comment": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    }
+  },
+  "rawFile": "/workspace/owrun/Ember/tape.jsonl.gz.raw.jsonl",
+  "rawHash": "b14a9efdcb1cdcbaef995f024f8fbeec4a41ded908da98c54ee77ae249acdb2b",
+  "rawFold": "3811dbcb14eb2941e6a4e377c2d19e464a1fc0e93fcdaeb1742abcb0a029c28f"
+}

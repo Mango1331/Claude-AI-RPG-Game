@@ -36,6 +36,7 @@ Python 3 und Node 24, keine Modellzugriffe. Nach dem Entpacken oder Klonen vom O
 
 ```bash
 sha256sum --quiet -c SHA256SUMS
+python3 werkzeuge/check.py
 gzip -dc kampagnen/Scout/tape.jsonl.gz.raw.jsonl.gz | head -n 2
 python3 werkzeuge/analyze.py --root kampagnen --out /tmp/ow-audit \
   --engine "$A" --engine "$P" --engine "$W1" --engine "$W2" --engine "$W3"
@@ -62,6 +63,9 @@ Der [Runner-Diff](werkzeuge/replayfix.diff) übergibt den tatsächlichen Abschlu
 - Als zusätzliche Kontrolle wurden [sechs ältere .334-Segmente](diagnostik/replay_334.jsonl) erneut verarbeitet. 438 aufgezeichnete Eingaben, drei nicht vollständig aufgezeichnete Endzüge bleiben außerhalb dieser Probe. Fünf Segmente bestanden strikt. Bei Mara B bleibt die bekannte Zuständigkeitsverletzung von `place.reported` beim Schreiben von `scene.entered` (T1). Die Prüfung mit Hostverhalten ist separat ausgewiesen. Diese früheren Partien zählen weder zur neuen Spielstatistik noch zum neuen Budget.
 - Ember endete beim Klick S61 mit einem Playwright-Timeout. Die letzte vollständige Entscheidung war das Öffnen des Jagdmenüs S60. Die Siegesübersicht war noch sichtbar. Eine Überdeckung ist plausibel. Das Protokoll beweist die Ursache nicht. Der letzte gespeicherte Stand enthielt 25 Nachrichten und zwölf Eingaben. Die [Fortsetzung](diagnostik/restart-ember.log) prüfte die gesamte Projektion und den Endzustand und bekam nur 0,546 USD des ursprünglichen Limits nach 0,003896196 USD Verbrauch. Es gab keinen offenen Provideraufruf und keine Wiederholung der Jagd für das Laden.
 
+- Ash S59 konnte den Pfeil über die Siegesübersicht nicht bergen. Die angezeigte Nachricht bat um eine neue Auswahl. Beim Versuch über die Bühne brach der Runner S60 wegen einer geänderten Ansicht ab (`stale screen`). 27 Nachrichten und 13 Eingaben waren gespeichert. Die [Fortsetzung](diagnostik/restart-ash.log) startete mit 0,168 USD Restlimit nach 0,011345176 USD Verbrauch. Die erneute Auswahl nach dem Laden gelang. Der Fehler und der zweite Versuch bleiben getrennt sichtbar.
+- Reed endete technisch nach S176 plus einer weiteren im Originalchat vorhandenen Eingabe. S177 war ein letzter Einkaufsversuch. Die erste Narration und das automatische erneute Generieren erreichten das Längenlimit mit leerem Inhalt. Beim Save-Abgleich änderte sich der Chat. 107 Nachrichten und 53 Eingaben sind durch das Tape samt Engine-Replay abgedeckt. Im Original stehen auch die Eingabe M107 mit offener Preisentscheidung und eine leere M108. Die komplette Faltung aller 109 Nachrichten ist gültig. Kein bestätigter Kauf, kein regulärer Schluss-Reload. Die drei abgerechneten Aufrufe von S177 samt IDs stehen im Belegjournal. Der `.pending`-Eintrag verweist auf den letzten bereits quittierten Aufruf. Er wird kein zweites Mal gezählt.
+
 ## Bühnenbilder aus den Saves
 
 Die [Bildprobe](werkzeuge/stage.mjs) öffnete in einer getrennten SillyTavern-Instanz zwei unveränderte Abschnitte des Originalchats und wiederholte ausschließlich die aufgezeichneten Menüklicks. Die Chatprojektion wurde vor und nach jedem Klick verglichen. Kein Absenden und kein Modellaufruf. [Protokoll](bilder/stage.log), Chromium 156, 1400 × 1000. Das ist eine nachträgliche Desktop-Stichprobe. Die Bildschirmprotokolle der eigentlichen Entscheidungen stehen in den Originalaufnahmen.
@@ -75,3 +79,7 @@ Auf diesem W2-Bild steht die Spielzeit für den Weg erst auf der Detailkarte. Be
 ![Die Bühne zeigt nach der Ankunft drei Eber. Das Menü lässt den Krieger zwischen Einzelspur und zeitaufwendiger Gruppensuche wählen.](bilder/Ember/M6-S25.png)
 
 Hier waren die Eber bereits durch die Erzählung aufgetaucht. Für die konkrete Jagd konnte der Spieler stattdessen die schwächeren Schleime wählen. Das Menü nennt Zeit und bestandsspezifische Spanne. Es überdeckt einen Teil der Figuren, bis die Auswahl getroffen ist.
+
+![W3 zeigt in Ashs Atlas die Reisezeiten direkt an den Treffern.](bilder/Ash/M4-S14.png)
+
+Im [zweiten Durchgang](bilder/stage-w3.log) wurden mit dem W3-Save von Ash die Menüs S11–15 erneut geöffnet. Der Filter „Hunters“ zeigt 26 Reviere in Caelreth. Die 145 Minuten nach Readers’ Bend stehen bereits in der Liste und stimmen mit der [Detailplanung](bilder/Ash/M4-S15.png) überein. Das ist bei einer Entscheidung zwischen diesem Ort und Loom Bends mit 385 Minuten ein Unterschied von vier Stunden. Auch diese fünf Bilder stammen aus einer nachträglichen Sichtprüfung ohne Spielaktion oder Provider.

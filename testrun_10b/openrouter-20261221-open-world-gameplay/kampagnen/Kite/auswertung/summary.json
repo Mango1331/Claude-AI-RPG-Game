@@ -1,0 +1,443 @@
+{
+ "campaign": "d5be03a7-95c1-4b31-9576-2fc118f74169",
+ "complete": true,
+ "steps": 271,
+ "local": 235,
+ "inputs": 60,
+ "elapsedMs": 3189143,
+ "text": 13,
+ "ui": 257,
+ "issues": [
+  {
+   "step": 20,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 48,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 75,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 84,
+   "action": "text",
+   "reasons": [
+    "cmd.refused",
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 87,
+   "action": "text",
+   "reasons": [
+    "not_executed"
+   ]
+  },
+  {
+   "step": 90,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 94,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 98,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 105,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 107,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 147,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 160,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 166,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 168,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 217,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 263,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 264,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 268,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 271,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 525159
+  },
+  "narrator": {
+   "calls": 31,
+   "tokens": 440754,
+   "usd": 0.022973318000000003,
+   "ms": 411591
+  },
+  "extract": {
+   "calls": 32,
+   "tokens": 438714,
+   "usd": 0.028994489999999998,
+   "ms": 621160
+  },
+  "comment": {
+   "calls": 2,
+   "tokens": 1113,
+   "usd": 0.000082672,
+   "ms": 8675
+  },
+  "plan": {
+   "calls": 16,
+   "tokens": 238272,
+   "usd": 0.010827541999999999,
+   "ms": 68875
+  },
+  "party_decision": {
+   "calls": 2,
+   "tokens": 721,
+   "usd": 0.00006833800000000001,
+   "ms": 14507
+  },
+  "forge": {
+   "calls": 2,
+   "tokens": 808,
+   "usd": 0.000055988,
+   "ms": 2585
+  }
+ },
+ "totals": {
+  "calls": 356,
+  "tokens": 1120382,
+  "usd": 0.06300234800000004
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 51,
+  "creation.class_selected": 1,
+  "outcome.recorded": 51,
+  "creation.completed": 1,
+  "cmd.interpreted": 35,
+  "place.created": 31,
+  "intent.set": 14,
+  "cmd.resolved": 33,
+  "pulse.rolled": 25,
+  "scene.moved": 11,
+  "place.updated": 13,
+  "time.advanced": 30,
+  "thread.set": 16,
+  "delta.rejected": 30,
+  "memory.recorded": 45,
+  "pulse.outcome": 27,
+  "extract.applied": 31,
+  "check.recorded": 5,
+  "entity.created": 24,
+  "entity.updated": 90,
+  "scene.entered": 33,
+  "scene.awareness": 25,
+  "object.created": 17,
+  "encounter.started": 6,
+  "resource.changed": 36,
+  "ammo.loaded": 1,
+  "entity.status": 11,
+  "fact.asserted": 35,
+  "knowledge.gained": 52,
+  "encounter.updated": 8,
+  "xp.changed": 8,
+  "level.up": 9,
+  "skill.progress": 9,
+  "growth.noted": 5,
+  "career.recorded": 6,
+  "encounter.ended": 6,
+  "stat.assigned": 13,
+  "offer.created": 8,
+  "object.moved": 6,
+  "coin.changed": 5,
+  "transaction.completed": 5,
+  "offer.closed": 6,
+  "decision.opened": 5,
+  "decision.closed": 5,
+  "scene.tactical": 4,
+  "object.consumed": 1,
+  "item.changed": 1,
+  "item.equipped": 3,
+  "scene.position": 29,
+  "helper.agreement": 1,
+  "combat.intent": 1,
+  "scene.left": 2,
+  "party.agreement": 1,
+  "party.member": 1,
+  "skill.defined": 1,
+  "entity.sheet_set": 1,
+  "growth.evidence": 2,
+  "growth.offered": 2,
+  "passive.defined": 2,
+  "passive.gained": 2,
+  "growth.decided": 2
+ },
+ "revision": "5edc473dc22552cf5bd90527de9281dc587075b3311e0cbb47d660e7024fd473",
+ "state": "36a7ab02dc3eab673cd208fc1ae91bf4a305a50cfa5e8127632ba1a15afab55e",
+ "raw": true,
+ "messages": 121,
+ "eventsMessages": 90,
+ "eventTotal": 941,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 3436
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "loc.glassmere",
+  "sheet": {
+   "level": 9,
+   "class": "rogue",
+   "stats": {
+    "STR": 5,
+    "VIT": 15,
+    "AGI": 28,
+    "INT": 5,
+    "PER": 14,
+    "WIL": 5
+   },
+   "skills": {
+    "rogue.basic_attack": {
+     "prof": 1,
+     "pp": 36
+    },
+    "rogue.guarded_cut": {
+     "prof": 1,
+     "pp": 18
+    },
+    "rogue.fan_of_blades": {
+     "prof": 2,
+     "pp": 15
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": {
+     "id": "obj.t53.fine_f_rank_dagger",
+     "object": "obj.t53.fine_f_rank_dagger",
+     "name": "fine F-Rank dagger",
+     "rank": "F",
+     "slot": "weapon",
+     "family": "precision",
+     "atk": 14,
+     "matk": 0,
+     "def": 0,
+     "mdef": 0,
+     "profile": {
+      "kind": "gear",
+      "base": "martial_weapon",
+      "title": "dagger",
+      "rank": "F",
+      "quality": "fine",
+      "balance": 114,
+      "slot": "weapon",
+      "family": "precision",
+      "atk": 14,
+      "matk": 0,
+      "def": 0,
+      "mdef": 0,
+      "value_gold": 140,
+      "gear_version": 1,
+      "piece_id": "[\"offer\",[\"npc.bladesmith\",\"loc.glassmere.fossey\",48,5,\"l1\"]]",
+      "base_id": "dagger",
+      "origin": {
+       "kind": "offer",
+       "label": "Merchant stock"
+      },
+      "effects": []
+     }
+    },
+    "armor": "starter_light_armor"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "starter_dagger_r2": 1,
+    "obj.loot.spring_adder.skin.f": 2,
+    "obj.loot.spring_adder.fang.f": 3
+   },
+   "gold": 115,
+   "xp": 130,
+   "free_points": 0,
+   "hp": 86,
+   "mp": 60,
+   "sta": 91,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "invested": {
+    "AGI": 22,
+    "PER": 8,
+    "VIT": 10
+   },
+   "passives": {
+    "dyn.passive_reaping_tide": {
+     "id": "dyn.passive_reaping_tide",
+     "name": "Harvest Instinct",
+     "quality": "rare",
+     "scope": "combat",
+     "condition": null,
+     "effects": [
+      {
+       "kind": "refund",
+       "value": 4
+      },
+      {
+       "kind": "stat_bonus",
+       "stat": "ATK",
+       "value": 3
+      }
+     ]
+    },
+    "dyn.passive_ashen_harvest": {
+     "id": "dyn.passive_ashen_harvest",
+     "name": "Tallied in Ash",
+     "quality": "rare",
+     "scope": "combat",
+     "condition": null,
+     "effects": [
+      {
+       "kind": "refund",
+       "value": 3
+      },
+      {
+       "kind": "stat_bonus",
+       "stat": "ATK",
+       "value": 3
+      }
+     ]
+    }
+   }
+  }
+ },
+ "scene": {
+  "location": "loc.glassmere",
+  "place": "the smith's forge-house",
+  "at": "loc.glassmere.the_smiths_forge_house",
+  "present": [
+   "pc",
+   "npc.foray.26",
+   "npc.harl_massey"
+  ],
+  "positions": {
+   "npc.foray.26": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  "awareness": {},
+  "concealed": [],
+  "history": [
+   "loc.glassmere.verge",
+   "loc.blue_loom",
+   "loc.blue_loom.room_behind_the_wool_loft",
+   "loc.blue_loom",
+   "loc.blue_loom.room_behind_the_wool_loft",
+   "loc.glassmere",
+   "loc.glassmere.fossey",
+   "loc.spring_hills.the_waterglass",
+   "loc.glassmere_lakelands.ferrymans_blue",
+   "loc.spring_hills.the_waterglass",
+   "loc.glassmere.fossey"
+  ],
+  "since": {
+   "npc.foray.26": 49,
+   "npc.harl_massey": 51
+  },
+  "relevant": [
+   "npc.harl_massey"
+  ],
+  "threats": []
+ }
+}

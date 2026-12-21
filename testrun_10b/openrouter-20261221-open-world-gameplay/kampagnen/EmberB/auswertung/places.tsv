@@ -1,0 +1,41 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	realm.duskreach	Duskreach	realm		content	start	dusk	Duskreach	54,86		false
+0	0	loc.ashbridge	Ashbridge	settlement	realm.duskreach	content	start	town.stadt_bild	Ashbridge	38,94		false
+0	0	loc.ashbridge.verge	public roadside verge outside Ashbridge	site	loc.ashbridge	content	start	dusk-04a	Miller’s Run	0		false
+5	0	loc.ashbridge_march	Ashbridge March	region	realm.duskreach	engine	atlas	dusk-04	Ashbridge March		visited	false
+5	0	loc.ashbridge_march.plover_reach	Plover Reach	wilderness	loc.ashbridge_march	engine	atlas	dusk-04c	Plover Reach	6	visited	false
+38	29	loc.town.stadt_bild.0	Temple District · Bell Heights	district	loc.ashbridge	content	atlas	town.stadt_bild.0	Temple District · Bell Heights		reported	false
+38	29	loc.town.stadt_bild.at6	Nine Names	site	loc.town.stadt_bild.0	content	atlas	town.stadt_bild.at6	Nine Names		reported	false
+38	29	loc.town.stadt_bild.at7	White Ward	site	loc.town.stadt_bild.0	content	atlas	town.stadt_bild.at7	White Ward		reported	false
+38	29	loc.town.stadt_bild.1	Residential District · Hearth Row	district	loc.ashbridge	content	atlas	town.stadt_bild.1	Residential District · Hearth Row		reported	false
+38	29	loc.town.stadt_bild.at5	Copper Kettle	site	loc.town.stadt_bild.1	content	atlas	town.stadt_bild.at5	Copper Kettle		reported	false
+38	29	loc.town.stadt_bild.2	Market District · Marktviertel	district	loc.ashbridge	content	atlas	town.stadt_bild.2	Market District · Marktviertel		reported	false
+38	29	loc.town.stadt_bild.at4	Bell Market	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at4	Bell Market		reported	false
+38	29	loc.town.stadt_bild.at9	Flint & Bell	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at9	Flint & Bell		reported	false
+38	29	loc.town.stadt_bild.at4.bread-cross	Bread Cross	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at4.bread-cross	Bread Cross		reported	false
+38	29	loc.town.stadt_bild.at7.blue-bottle	Blue Bottle	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at7.blue-bottle	Blue Bottle		reported	false
+38	29	loc.town.stadt_bild.at8.the-dry-scale	The Dry Scale	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at8.the-dry-scale	The Dry Scale		reported	false
+38	29	loc.town.stadt_bild.public.arcane	Ashbridge Magic Shop	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.public.arcane	Ashbridge Magic Shop		reported	false
+38	29	loc.town.stadt_bild.public.goods	Ashbridge General Store	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.public.goods	Ashbridge General Store		reported	false
+38	29	loc.town.stadt_bild.3	Academy District · Spindle End	district	loc.ashbridge	content	atlas	town.stadt_bild.3	Academy District · Spindle End		reported	false
+38	29	loc.town.stadt_bild.at16	Rush Stairs	site	loc.town.stadt_bild.3	content	atlas	town.stadt_bild.at16	Rush Stairs		reported	false
+38	29	loc.town.stadt_bild.public.academy	Ashbridge Academy	site	loc.town.stadt_bild.3	content	atlas	town.stadt_bild.public.academy	Ashbridge Academy		reported	false
+38	29	loc.town.stadt_bild.public.library	Ashbridge Library	site	loc.town.stadt_bild.3	content	atlas	town.stadt_bild.public.library	Ashbridge Library		reported	false
+38	29	loc.town.stadt_bild.4	Guild District · Hunters’ Rise	district	loc.ashbridge	content	atlas	town.stadt_bild.4	Guild District · Hunters’ Rise		reported	false
+38	29	loc.town.stadt_bild.public.guard	Ashbridge City Watch	site	loc.town.stadt_bild.4	content	atlas	town.stadt_bild.public.guard	Ashbridge City Watch		reported	false
+38	29	loc.town.stadt_bild.5	Noble District · Kingsyard	district	loc.ashbridge	content	atlas	town.stadt_bild.5	Noble District · Kingsyard		reported	false
+38	29	loc.town.stadt_bild.at13	Last Lamp	site	loc.town.stadt_bild.5	content	atlas	town.stadt_bild.at13	Last Lamp		reported	false
+38	29	loc.town.stadt_bild.public.civic	Ashbridge Town Hall	site	loc.town.stadt_bild.5	content	atlas	town.stadt_bild.public.civic	Ashbridge Town Hall		reported	false
+38	29	loc.town.stadt_bild.6	Crafting District · Low Hides	district	loc.ashbridge	content	atlas	town.stadt_bild.6	Crafting District · Low Hides		reported	false
+38	29	loc.town.stadt_bild.at9.east-fitting	East Fitting	site	loc.town.stadt_bild.6	content	atlas	town.stadt_bild.at9.east-fitting	East Fitting		reported	false
+40	30	loc.ashbridge.hunters_exchange	Hunter's Exchange	site	loc.ashbridge	reply	reply			44,100	visited	false
+40	30	loc.ashbridge.garvins_smithy	Garvin's smithy	site	loc.ashbridge	reply	reply			50,104	visited	false
+52	45	loc.ashbridge.eel_runs	Eel Runs	site	loc.ashbridge	reply	reply				reported	false
+53	54	loc.drowned_heel	Drowned Heel	region	realm.duskreach	engine	atlas	dusk-13	Drowned Heel		visited	false
+53	54	loc.drowned_heel.the_eel_runs	The Eel Runs	wilderness	loc.drowned_heel	engine	atlas	dusk-13d	The Eel Runs	60	visited	false
+61	67	loc.camp.dusk_13d	The Eel Nets	site	loc.drowned_heel.the_eel_runs	engine	engine			64	visited	false
+94	122	loc.ashbridge.tollhouse	Tollhouse	site	loc.ashbridge	reply	reply				reported	false
+111	153	loc.wain_hills	Wain Hills	region	realm.duskreach	engine	atlas	dusk-01	Wain Hills		visited	false
+111	153	loc.wain_hills.kiln_banks	Kiln Banks	wilderness	loc.wain_hills	engine	atlas	dusk-01a	Kiln Banks	112	visited	false
+112	153	loc.wain_hills.kiln_banks.quarry_below_kiln_banks	Quarry below Kiln Banks	site	loc.wain_hills.kiln_banks	reply	reply			134	visited	false
+119	166	loc.camp.dusk_01a	The Timber Levy	site	loc.wain_hills.kiln_banks	engine	engine			122	visited	false

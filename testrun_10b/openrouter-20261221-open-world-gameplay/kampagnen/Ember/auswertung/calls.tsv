@@ -1,0 +1,9 @@
+S	role	generation	servedBy	model	finish	ms	input	output	usd
+21	narrator	gen-1797826116-WhyBPjqoIB1lJY4RVu4D	Wafer	z-ai/glm-5.3-flash	stop	5609	11194	508	0.00056362
+21	extract	gen-1797826125-HEJdN7FqrLbzUzhqJ69J	Wafer	z-ai/glm-5.3-flash	stop	5689	10897	788	0.000593002
+27	narrator	gen-1797826171-Q5TwLQ5Wsl9vceljB3Kx	Wafer	z-ai/glm-5.3-flash	stop	8673	11687	501	0.000583038
+27	extract	gen-1797826182-lCCljtYUXL3OJTDZ0ymH	Wafer	z-ai/glm-5.3-flash	stop	8310	10873	1020	0.000634682
+35	comment	gen-1797826252-tZY0ajgcs4mvg5YfLjCH	Wafer	z-ai/glm-5.3-flash	stop	1804	401	84	0.000032298
+48	narrator	gen-1797826328-QuhsrEOCFo8BmMvoSj1F	Wafer	z-ai/glm-5.3-flash	stop	15923	12312	1759	0.00084076
+48	extract	gen-1797826347-NfFsXmKuneoX0XW6kEHU	Wafer	z-ai/glm-5.3-flash	stop	5768	11228	770	0.000603592
+56	comment	gen-1797826398-BFNujuRuBEz5aR0fs1uN	Wafer	z-ai/glm-5.3-flash	stop	2087	374	161	0.000045204

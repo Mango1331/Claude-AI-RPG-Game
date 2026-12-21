@@ -1,0 +1,17 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	realm.valedorn_crown	Valedorn Crown	realm		content	start	vale	Valedorn Crown	32		false
+0	0	loc.alderwatch.verge	public roadside verge outside Alderwatch	site	loc.alderwatch	content	start	vale-09c	Bell Vale	0		false
+5	22	loc.charter_banks	Charter Banks	region	realm.valedorn_crown	engine	atlas	vale-07	Charter Banks		visited	false
+5	22	loc.charter_banks.ploughwake	Ploughwake	wilderness	loc.charter_banks	engine	atlas	vale-07c	Ploughwake	6,20	visited	false
+10	26	loc.crowns_tail	Crown’s Tail	wilderness	realm.valedorn_crown	reply	atlas	vale-15d	Crown’s Tail	44,132	visited	false
+18	48	loc.charter_banks.ploughwake.the_far_side_of_the_channel	the far side of the channel	site	loc.charter_banks.ploughwake	reply	reply			18		false
+22	53	loc.charter_banks.ploughwake.the_general_store	the general store	site	loc.charter_banks.ploughwake	reply	reply			22		false
+52	113	loc.crowns_tail.the_ford	the ford	site	loc.crowns_tail	reply	reply				reported	false
+55	119	loc.ruin_fa188127	Blackroot Press of Crown’s Tail	site	loc.crowns_tail	engine	engine			70,128	visited	true
+72	151	loc.ruin_fa188127.l1_s1	part 1 of level 1	interior	loc.ruin_fa188127	dungeon	section			72		false
+80	168	loc.ruin_fa188127.l1_s2	part 2 of level 1	interior	loc.ruin_fa188127	dungeon	section			80		false
+88	175	loc.ruin_fa188127.l1_s3	part 3 of level 1	interior	loc.ruin_fa188127	dungeon	section			88,106,124		false
+92	179	loc.ruin_fa188127.l1_s4	part 4 of level 1	interior	loc.ruin_fa188127	dungeon	section			92,114,122		false
+96	183	loc.ruin_fa188127.l1_s5	part 5 of level 1	interior	loc.ruin_fa188127	dungeon	section			96,118		false
+130	240	loc.crowns_tail.steading_with_kitchen_smoke	steading with kitchen smoke	site	loc.crowns_tail	reply	reply				reported	false
+134	242	loc.the_shallows_by_the_willows	the shallows by the willows	wilderness	realm.valedorn_crown	reply	reply				reported	false

@@ -1,0 +1,105 @@
+{
+ "report": {
+  "campaign": "1c15dd02-f775-48e5-a83a-4f85bd7d0fe9",
+  "complete": false,
+  "steps": 60,
+  "local": 55,
+  "inputs": 12,
+  "elapsedMs": 409979,
+  "text": 0,
+  "ui": 60,
+  "issues": [
+   {
+    "step": 48,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   }
+  ],
+  "quests": [],
+  "byRole": {
+   "player": {
+    "calls": 60,
+    "tokens": 0,
+    "usd": 0,
+    "ms": 97304
+   },
+   "narrator": {
+    "calls": 3,
+    "tokens": 37961,
+    "usd": 0.001987418,
+    "ms": 30205
+   },
+   "extract": {
+    "calls": 3,
+    "tokens": 35576,
+    "usd": 0.0018312760000000002,
+    "ms": 19767
+   },
+   "comment": {
+    "calls": 2,
+    "tokens": 1020,
+    "usd": 0.000077502,
+    "ms": 3891
+   }
+  },
+  "totals": {
+   "calls": 68,
+   "tokens": 74557,
+   "usd": 0.003896196
+  },
+  "events": {
+   "campaign.started": 1,
+   "turn.begun": 11,
+   "creation.class_selected": 1,
+   "outcome.recorded": 11,
+   "creation.completed": 1,
+   "cmd.interpreted": 3,
+   "place.created": 2,
+   "intent.set": 2,
+   "cmd.resolved": 3,
+   "pulse.rolled": 1,
+   "scene.moved": 1,
+   "place.updated": 2,
+   "time.advanced": 5,
+   "entity.created": 7,
+   "scene.entered": 7,
+   "entity.updated": 26,
+   "memory.recorded": 5,
+   "pulse.outcome": 3,
+   "extract.applied": 3,
+   "check.recorded": 2,
+   "fact.asserted": 5,
+   "scene.position": 6,
+   "encounter.started": 2,
+   "scene.awareness": 4,
+   "resource.changed": 9,
+   "ammo.loaded": 1,
+   "encounter.updated": 4,
+   "entity.status": 4,
+   "knowledge.gained": 18,
+   "xp.changed": 2,
+   "level.up": 1,
+   "skill.progress": 5,
+   "growth.noted": 2,
+   "career.recorded": 2,
+   "encounter.ended": 2,
+   "object.created": 1,
+   "stat.assigned": 2,
+   "delta.rejected": 3,
+   "object.added": 1
+  },
+  "revision": "b14a9efdcb1cdcbaef995f024f8fbeec4a41ded908da98c54ee77ae249acdb2b",
+  "state": "3811dbcb14eb2941e6a4e377c2d19e464a1fc0e93fcdaeb1742abcb0a029c28f"
+ },
+ "prefixMatches": true,
+ "prefixMessages": 25,
+ "rawLength": 25,
+ "rawState": "3811dbcb14eb2941e6a4e377c2d19e464a1fc0e93fcdaeb1742abcb0a029c28f",
+ "engine": {
+  "inputs": 12,
+  "replies": 3,
+  "state": "3811dbcb14eb2941e6a4e377c2d19e464a1fc0e93fcdaeb1742abcb0a029c28f"
+ }
+}

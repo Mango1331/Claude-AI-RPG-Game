@@ -1,0 +1,13 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	start
+6	20	795	realm.caelreth	loc.blue_loom	Blue Loom	atlas
+18	41	901	realm.caelreth	loc.blue_loom.room_behind_the_wool_loft	Room behind the wool loft	reply
+22	48	916	realm.caelreth	loc.blue_loom	Blue Loom	atlas
+32	75	1022	realm.caelreth	loc.blue_loom.room_behind_the_wool_loft	Room behind the wool loft	reply
+38	84	1295	realm.caelreth	loc.glassmere	Glassmere	start
+46	94	1935	realm.caelreth	loc.glassmere.fossey	Fossey	reply
+58	123	2020	realm.caelreth	loc.spring_hills.the_waterglass	The Waterglass	atlas
+86	180	2361	realm.caelreth	loc.glassmere_lakelands.ferrymans_blue	Ferryman’s Blue	atlas
+100	217	3345	realm.caelreth	loc.spring_hills.the_waterglass	The Waterglass	atlas
+112	263	3421	realm.caelreth	loc.glassmere.fossey	Fossey	reply
+114	264	3436	realm.caelreth	loc.glassmere.the_smiths_forge_house	the smith's forge-house	reply

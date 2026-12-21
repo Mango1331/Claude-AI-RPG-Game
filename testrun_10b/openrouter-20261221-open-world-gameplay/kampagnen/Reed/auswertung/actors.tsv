@@ -1,0 +1,18 @@
+id	name	kind	M	S	at	last	status
+mon.brindle_dog		creature	6	11	loc.alderwatch.verge	67	alive
+npc.ewart_renshaw	Ewart Renshaw	npc	8	12	loc.alderwatch.verge	108	alive
+npc.trapper_apron		npc	8	12	loc.alderwatch.verge	11	alive
+mon.crcider_vole_run		creature	14	19	loc.alderwatch.knowles_orchard_rows	31	dead
+mon.cider_vole		creature	20	30	loc.alderwatch.knowles_orchard_rows	31	dead
+mon.monvoles_wall_gap_2		creature	20	30	loc.alderwatch.knowles_orchard_rows	31	dead
+mon.monvoles_wall_gap_3		creature	20	30	loc.alderwatch.knowles_orchard_rows	31	dead
+npc.knowles	Knowles	npc	32	62	loc.alderwatch.knowles_farmstead	75	alive
+npc.pell	Pell	npc	70	117	loc.alderwatch.knowles_farmstead	75	alive
+npc.summerfield_presser		npc	70	117	loc.alderwatch.knowles_farmstead	75	alive
+mon.dog		creature	74	120	loc.alderwatch.knowles_farmstead	75	alive
+mon.foray.35		creature	77	131	loc.bell_vale	89	dead
+mon.monleafwolfsnared		creature	84	149	loc.bell_vale	87	alive
+mon.monleafwolfpair_1		creature	84	149	loc.bell_vale	87	alive
+mon.monleafwolfpair_2		creature	84	149	loc.bell_vale	87	alive
+mon.monbess		creature	88	151	loc.bell_vale	89	alive
+npc.oldfield	Oldfield	npc	90	154	loc.alderwatch.oldfields	108	alive

@@ -1,0 +1,8 @@
+id	name	kind	M	S	at	last	status
+mon.river_boars_ditch_1		creature	6	21	loc.ashbridge_march.plover_reach	24	alive
+mon.river_boars_ditch_2		creature	6	21	loc.ashbridge_march.plover_reach	24	alive
+mon.river_boars_ditch_3		creature	6	21	loc.ashbridge_march.plover_reach	24	alive
+mon.foray.4		creature	7	27	loc.ashbridge_march.plover_reach	24	dead
+mon.foray.4_2		creature	7	27	loc.ashbridge_march.plover_reach	24	dead
+mon.foray.8		creature	17	48	loc.ashbridge_march.plover_reach	24	dead
+mon.foray.8_2		creature	17	48	loc.ashbridge_march.plover_reach	24	dead

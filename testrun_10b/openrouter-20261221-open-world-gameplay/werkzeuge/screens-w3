@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+cd /workspace/owrun
+unset OPENROUTER_API_KEY AVERETH_RAW
+test -e Reed/done
+export ENGINE=/workspace/oww3/avereth-engine AVERETH_ST_DIR=/workspace/we/Ivo/st/SillyTavern AVERETH_ST_PORT=8240
+node stage.mjs Ash/tape.jsonl.gz stage/Ash 4,11,15

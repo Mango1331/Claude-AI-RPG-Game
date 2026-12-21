@@ -1,0 +1,22 @@
+id	name	kind	M	S	at	last	status
+npc.manploughwakebench		npc	6	22	loc.charter_banks.ploughwake	9	alive
+mon.foray.5		creature	9	26	loc.charter_banks.ploughwake	17	dead
+mon.foray.5_2		creature	9	26	loc.charter_banks.ploughwake	17	dead
+npc.personshopkeeper		npc	22	53	loc.charter_banks.ploughwake.the_general_store	31	alive
+mon.creatureshopcat		creature	22	53	loc.charter_banks.ploughwake.the_general_store	31	alive
+mon.wolves_road_pack_1		creature	32	76	realm.valedorn_crown	35	dead
+mon.wolves_road_pack_2		creature	32	76	realm.valedorn_crown	35	dead
+mon.wolves_road_pack_3		creature	32	76	realm.valedorn_crown	35	dead
+mon.serp_meadow_1_1		creature	36	83	realm.valedorn_crown	43	dead
+mon.serp_meadow_1_2		creature	36	83	realm.valedorn_crown	43	dead
+mon.foray.22		creature	47	106	loc.crowns_tail	69	dead
+npc.foray.22	Osric	npc	47	106	loc.crowns_tail	105	alive
+mon.foray.26		creature	57	122	loc.crowns_tail	69	dead
+mon.foray.26_2		creature	57	122	loc.crowns_tail	69	dead
+mon.foray.26_3		creature	57	122	loc.crowns_tail	69	dead
+mon.ruin_fa188127_c1_l1_e1_1		creature	72	151	loc.ruin_fa188127.l1_s1	79	dead
+mon.ruin_fa188127_c1_l1_e1_2		creature	72	151	loc.ruin_fa188127.l1_s1	79	dead
+mon.ruin_fa188127_c1_l1_e2_1		creature	88	175	loc.ruin_fa188127.l1_s3	127	alive
+mon.ruin_fa188127_c1_l1_e2_2		creature	88	175	loc.ruin_fa188127.l1_s3	123	alive
+mon.ruin_fa188127_c1_l1_e3	Old Bristle	creature	96	183	loc.ruin_fa188127.l1_s5	121	alive
+npc.haymaker_ford		npc	132	241	loc.crowns_tail	134	alive

@@ -1,0 +1,38 @@
+id	name	kind	M	S	at	last	status
+mon.river_boars_ditch_1		creature	6	0	loc.ashbridge_march.plover_reach	37	alive
+mon.river_boars_ditch_2		creature	6	0	loc.ashbridge_march.plover_reach	37	alive
+mon.river_boars_ditch_3		creature	6	0	loc.ashbridge_march.plover_reach	37	alive
+mon.foray.4		creature	7	0	loc.ashbridge_march.plover_reach	37	dead
+mon.foray.4_2		creature	7	0	loc.ashbridge_march.plover_reach	37	dead
+mon.foray.8		creature	17	0	loc.ashbridge_march.plover_reach	37	dead
+mon.foray.8_2		creature	17	0	loc.ashbridge_march.plover_reach	37	dead
+mon.foray.12		creature	25	3	loc.ashbridge_march.plover_reach	37	dead
+mon.foray.12_2		creature	25	3	loc.ashbridge_march.plover_reach	37	dead
+mon.cbee_swarm		creature	38	29	loc.ashbridge	43	alive
+mon.cspotted_pigs_1		creature	38	29	loc.ashbridge	43	alive
+mon.cspotted_pigs_2		creature	38	29	loc.ashbridge	43	alive
+mon.cspotted_pigs_3		creature	38	29	loc.ashbridge	43	alive
+npc.pcarter		npc	38	29	loc.ashbridge	43	alive
+npc.ptollkeeper		npc	38	29	loc.ashbridge	97	alive
+npc.master_chesney	Master Chesney	npc	44	35	loc.ashbridge.hunters_exchange	103	alive
+npc.garvin	Garvin	npc	50	42	loc.ashbridge.garvins_smithy	111	alive
+mon.weir_snakes_1		creature	54	54	realm.duskreach	59	dead
+mon.weir_snakes_2		creature	54	54	realm.duskreach	59	dead
+mon.weir_snakes_3		creature	54	54	realm.duskreach	59	dead
+mon.weir_snakepairscout_1		creature	62	67	loc.drowned_heel.the_eel_runs	63	alive
+mon.weir_snakepairscout_2		creature	62	67	loc.drowned_heel.the_eel_runs	63	alive
+npc.camp.dusk_13d	Pike Merrit	npc	64	70	loc.camp.dusk_13d	85	dead
+npc.camp.dusk_13d_2		npc	64	70	loc.camp.dusk_13d	85	dead
+mon.creel_road_pigs_1		creature	86	109	realm.duskreach	93	dead
+mon.creel_road_pigs_2		creature	86	109	realm.duskreach	93	dead
+mon.creel_road_pigs_3		creature	86	109	realm.duskreach	93	dead
+npc.perkilnwatcher		npc	112	153	loc.wain_hills.kiln_banks	121	alive
+mon.foray.51		creature	113	156	loc.wain_hills.kiln_banks	121	dead
+npc.foray.51	Marit	npc	113	156	loc.wain_hills.kiln_banks	142	alive
+npc.camp.dusk_01a	Kett Red Palm	npc	122	169	loc.camp.dusk_01a	133	dead
+npc.camp.dusk_01a_2		npc	122	169	loc.camp.dusk_01a	133	dead
+npc.redhand		npc	122	169	loc.camp.dusk_01a	133	alive
+npc.quarryforeman		npc	134	195	loc.wain_hills.kiln_banks.quarry_below_kiln_banks	142	alive
+npc.shed_woman		npc	136	198	loc.wain_hills.kiln_banks.quarry_below_kiln_banks	142	alive
+npc.quarrywatchman		npc	140	201	loc.wain_hills.kiln_banks.quarry_below_kiln_banks	142	alive
+mon.crescree_addergiant		creature	140	201	loc.wain_hills.kiln_banks.quarry_below_kiln_banks	142	dead

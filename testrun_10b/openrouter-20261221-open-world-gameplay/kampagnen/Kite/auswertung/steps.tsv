@@ -1,0 +1,272 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Rogue Basic Attack · AGI · PER				7594	4316	0.000000000	
+2		click	Hairstyle · Windswept				2589	409	0.000000000	
+3		click	Hair color · Raven black				2685	207	0.000000000	
+4		click	Eye color · Smaragd				2242	204	0.000000000	
+5		click	Clothing · Pine green				2464	205	0.000000000	
+6		click	Armor · Obsidian				2910	207	0.000000000	
+7	1	click	Choose Rogue				5413	305	0.000000000	
+8		click	Fan of Blades 10 STA · SHORT · Physical / Area · Area				7258	4991	0.000000000	
+9		click	Guarded Cut 8 STA · ENGAGED · Physical / Melee				3199	307	0.000000000	
+10	3	click	Send selection				4509	403	0.000000000	
+11		click	Atlas				5031	2594	0.000000000	
+12		click	Hunting grounds				4513	2461	0.000000000	
+13		click	F Cloth Fields Lv 1–3 · low danger pack trails				4634	2335	0.000000000	
+14		click	public roadside verge outside Glassmere				5359	2999	0.000000000	
+15		click	Help				3029	204	0.000000000	
+16		click	Close				5603	2589	0.000000000	
+17		click	Glassmere Lakelands				3576	390	0.000000000	
+18		click	Blue Loom				4892	2586	0.000000000	
+19		click	Plan journey · Blue Loom · 255 min				5010	2450	0.000000000	
+20	5	click	Send action				27384	3328	0.001195730	narrator,extract
+21		click	Hunt & scout				5541	2936	0.000000000	
+22		click	Track a group of indigo silk moth 90 min · Lv 1–3 · 2–5 together · wait for crossing trails				6046	2403	0.000000000	
+23	7	click	Send action				21914	3044	0.001138650	narrator,extract
+24		click	Indigo Silk Moth A Unaware				4559	2645	0.000000000	
+25		click	Mark target				4306	2339	0.000000000	
+26		click	Fan of Blades				5330	2875	0.000000000	
+27		choose	Secondary action	2			6533	4325	0.000000000	
+28		click	Fixed range SHORT · Reference Indigo Silk Moth A				5305	2749	0.000000000	
+29	9	click	Send action				17401	2550	0.000037234	comment
+30		click	Indigo Silk Moth B Spotted Alaric Enemy HP 7/34				4844	2626	0.000000000	
+31		click	Basic Attack				2787	312	0.000000000	
+32	11	click	Send action				10582	202	0.000000000	
+33		click	Assign 5 points				4051	2026	0.000000000	
+34		click	Agility increase				5527	2738	0.000000000	
+35		click	Agility increase				2330	104	0.000000000	
+36		click	Agility increase				2415	301	0.000000000	
+37		click	Perception increase				1911	101	0.000000000	
+38		click	Perception increase				2220	203	0.000000000	
+39	13	click	Assign points				7547	5115	0.000000000	
+40	15	text	I carry the six plates back to the woman at the first dye house. "Is the chitin worth anything to you here? Any folk who buy what I hunt?"				40811	5488	0.002149914	plan,narrator,extract
+41	17	text	I thank her, tie my sleeve tight and seek Ludger Garside behind the wool loft. I lay my plates out for a quote and look over his wares.				55050	4011	0.002264794	plan,narrator,extract
+42		click	Offer · Ludger Garside				8671	5455	0.000000000	
+43		click	F-Rank Indigo Silk Moth Chitin Plate Bid				4460	2638	0.000000000	
+44	19	click	Sell · 30 Gold				7352	4022	0.000000000	
+45		click	Item lore				6571	2563	0.000000000	
+46		click	Close book				5172	3252	0.000000000	
+47		click	Blue Loom · 15 Min. · arrive ≈ Day 1, 15:16 (afternoon)				2357	101	0.000000000	
+48	21	click	Send action				28141	203	0.001470624	narrator,extract
+49		click	Hunt & scout				5258	2876	0.000000000	
+50		click	Track a group of indigo silk moth 90 min · Lv 1–3 · 2–5 together · wait for crossing trails				2614	202	0.000000000	
+51	23	click	Send action				22691	101	0.001333474	narrator,extract
+52		click	Indigo Silk Moth A Unaware				6951	4387	0.000000000	
+53		click	Mark target				2626	201	0.000000000	
+54		click	Fan of Blades				2941	304	0.000000000	
+55		choose	Secondary action	2			4936	2397	0.000000000	
+56		click	Fixed range SHORT · Reference Indigo Silk Moth A				2282	101	0.000000000	
+57	25	click	Send action				11792	104	0.000045438	comment
+58		click	Indigo Silk Moth C Spotted Alaric Enemy HP 2/34				4784	2444	0.000000000	
+59		click	Basic Attack				3244	103	0.000000000	
+60		click	Move closer + attack				5850	2867	0.000000000	
+61	27	click	Send action				11711	409	0.000000000	
+62		click	Assign 10 points				5994	3345	0.000000000	
+63		click	Agility increase				2806	326	0.000000000	
+64		click	Agility increase				2748	307	0.000000000	
+65		click	Agility increase				2868	361	0.000000000	
+66		click	Agility increase				2606	222	0.000000000	
+67		click	Agility increase				2586	203	0.000000000	
+68		click	Endurance increase				2486	201	0.000000000	
+69		click	Endurance increase				2800	204	0.000000000	
+70		click	Endurance increase				2576	305	0.000000000	
+71		click	Perception increase				2858	311	0.000000000	
+72		click	Perception increase				2781	325	0.000000000	
+73	29	click	Assign points				6088	2574	0.000000000	
+74		click	Room behind the wool loft · 15 Min. · arrive ≈ Day 1, 17:02 (afternoon)				2444	202	0.000000000	
+75	31	click	Send action				36486	205	0.001744518	narrator,extract
+76		click	Offer · Ludger Garside				5234	2870	0.000000000	
+77		click	Your goods Request a bid				4641	2388	0.000000000	
+78		click	All 5 · F-Rank Indigo Silk Moth Chitin Plate				4459	2262	0.000000000	
+79	33	click	Request a bid				37532	205	0.001229078	narrator,extract
+80		click	Offer · Ludger Garside				5302	2495	0.000000000	
+81		click	Cured mothsilk cord, ten yards, Traveler's salve, small pot, Secondhand hooded cloak, waxed wool Offer · 3 Items				2456	202	0.000000000	
+82		click	Close book				6250	4303	0.000000000	
+83	35	text	"You gave me five apiece this afternoon. For thirteen I may as well carry them myself. Can I walk alongside your cart to Glassmere and watch for trouble?"				42110	101	0.002326518	plan,narrator,extract
+84	37	text	"Fourteen at the gate. You have my word." I pocket my plates, walk with his cart to Glassmere and watch the poplars for silk.				94733	7202	0.003719938	plan,plan,narrator,extract
+85		click	Trade				8155	5804	0.000000000	
+86		click	Close book				5721	3000	0.000000000	
+87	39	text	I hold my five plates out to Ludger under the gate arch. "Agreed, fourteen for all five. Your scales or mine?"				9094	203	0.001249318	plan,plan
+88		click	Rest				10586	8296	0.000000000	
+89		click	Rest				4933	3025	0.000000000	
+90	41	text	I look for Ludger and his handcart under the arch before he leaves for the night.				24935	103	0.001900874	plan,narrator,extract
+91		click	Rest				5871	3120	0.000000000	
+92		choose	Rest duration	4			2236	201	0.000000000	
+93	43	click	Start rest				3549	101	0.000000000	
+94	45	text	I follow the sound of hammers to a bladesmith and ask what good hunting daggers I can buy with eighty gold. I show my chitin plates as well.				41970	3650	0.002324434	plan,narrator,extract
+95		click	Offer · Smith				6070	2772	0.000000000	
+96		click	Item lore				5140	2281	0.000000000	
+97		click	Close book				6318	3784	0.000000000	
+98	47	text	"That boar dagger is no keener than mine. Have you a stronger E-rank dagger or a rare blade I could put my gold towards?"				51876	206	0.002525814	plan,narrator,extract
+99		click	Offer · Smith				5773	3077	0.000000000	
+100		click	Conversation				2861	304	0.000000000	
+101		click	Offer · Smith				5301	2648	0.000000000	
+102		click	fine F-Rank dagger Rank F · Fine · 1 available 140 G				5153	2648	0.000000000	
+103		click	Request a bid				4504	2122	0.000000000	
+104		click	All 5 · F-Rank Indigo Silk Moth Chitin Plate				4377	2316	0.000000000	
+105	49	click	Request a bid				34441	101	0.002270268	plan,narrator,extract
+106		click	Offer · Smith				5878	2947	0.000000000	
+107	51	click	Sell · 100 Gold				32425	2471	0.001406872	narrator,extract
+108		click	Dismiss				6121	3900	0.000000000	
+109		click	Offer · Smith				3220	205	0.000000000	
+110		click	Add fine F-Rank dagger				4593	2226	0.000000000	
+111	53	click	Buy · 140 Gold				7381	2138	0.000000000	
+112		click	Close book				7631	3165	0.000000000	
+113		click	Inventory				3437	225	0.000000000	
+114		click	Details & actions				6083	3189	0.000000000	
+115		click	Close				4957	2233	0.000000000	
+116		click	Try on				2810	104	0.000000000	
+117	55	click	Apply changes				8411	2594	0.000000000	
+118		click	Atlas				6382	3255	0.000000000	
+119		click	Hunting grounds				2815	305	0.000000000	
+120		click	Rank E				2781	220	0.000000000	
+121		click	F/E The Waterglass Lv 4–7 / 15–17 · high danger pack trails · other hunters				5054	2541	0.000000000	
+122		click	Plan journey · The Waterglass · 75 min				5158	2220	0.000000000	
+123	57	click	Send action				51264	203	0.001935020	narrator,extract
+124		click	Hunt & scout				5271	2340	0.000000000	
+125		click	Follow the clash of weapons 15 min · Cries for help carry through the wind				6214	2933	0.000000000	
+126	59	click	Send action				27691	209	0.001504000	narrator,extract
+127		click	Present · 5				5292	2503	0.000000000	
+128		click	Melusine Nearby				5453	3121	0.000000000	
+129		click	Close book				6598	3186	0.000000000	
+130		click	Scree Sentinel A Unaware				3047	204	0.000000000	
+131		click	Mark target				3775	202	0.000000000	
+132		click	Fan of Blades				3279	204	0.000000000	
+133		choose	Secondary action	2			5304	2575	0.000000000	
+134		click	Fixed range SHORT · Reference Scree Sentinel A				3208	205	0.000000000	
+135		choose	Movement target	2			4863	2684	0.000000000	
+136	61	click	Send action				14549	2323	0.000000000	
+137		click	Scree Sentinel A Spotted Alaric Enemy HP 234/266				7052	3645	0.000000000	
+138		click	Fan of Blades				3862	207	0.000000000	
+139		choose	Secondary action	3			6050	2852	0.000000000	
+140	63	click	Send action				15725	2340	0.000000000	
+141		click	Turn summary				4722	2531	0.000000000	
+142		click	Turn summary				7620	4450	0.000000000	
+143		click	Scree Sentinel A Spotted Alaric Enemy HP 213/266				3402	202	0.000000000	
+144		click	Guarded Cut				3386	202	0.000000000	
+145		choose	Secondary action	3			5660	2650	0.000000000	
+146		click	Narrate round				2589	207	0.000000000	
+147	65	click	Send action				32448	302	0.001537820	narrator,extract
+148		click	Retreat & negotiation				5912	2547	0.000000000	
+149		click	Flee (full turn)				5115	2427	0.000000000	
+150	67	click	Send action				11627	2424	0.000000000	
+151	69	text	I wave Melusine to cover by the cairns. "You all right? I can barely breathe. Suppose we stick together and hunt something smaller?"				72488	4263	0.002660130	plan,narrator,extract
+152	71	text	"Alaric. I heard your sword and figured a second blade would help. Join me for an adder hunt after a rest? We can split the take evenly."				27922	5235	0.000692926	plan,party_decision
+153		click	Melusine				16032	13405	0.000000000	
+154	73	click	Invite				13025	5387	0.000021416	party_decision
+155		click	Rest				6162	2409	0.000000000	
+156		choose	Rest duration	5			6849	4017	0.000000000	
+157	75	click	Start rest				5395	205	0.000000000	
+158		click	Hunt & scout				6786	3776	0.000000000	
+159		click	Track a group of spring adder 90 min · Lv 4–7 · 2 together · wait for crossing trails				3289	103	0.000000000	
+160	77	click	Send action				48345	201	0.001818698	narrator,extract
+161		click	Spring Adder A Unaware				8325	4228	0.000000000	
+162		click	Mark target				5508	302	0.000000000	
+163		click	Fan of Blades				5179	337	0.000000000	
+164		choose	Secondary action	2			8096	3605	0.000000000	
+165		click	Fixed range SHORT · Reference Spring Adder A				6128	304	0.000000000	
+166	79	click	Send action				71993	324	0.001783218	narrator,extract
+167		click	Dismiss				11369	4569	0.000000000	
+168	81	text	"Alaric. I sell what I catch in Glassmere. This time you can have first pick. Reckon those walking rocks are worth the risk?"				64016	204	0.002600096	plan,narrator,extract
+169		click	Inventory				17112	11649	0.000000000	
+170		click	F-Rank Spring Adder Venom Sac · Material · Rank F · 1				8815	3271	0.000000000	
+171		click	Details & actions				5979	203	0.000000000	
+172		click	Give…				8332	3850	0.000000000	
+173	83	click	Give now				73785	2919	0.001714220	narrator,extract
+174		click	Dismiss				8719	3538	0.000000000	
+175		click	Inventory				6017	310	0.000000000	
+176		click	Back to stage				7512	4006	0.000000000	
+177		click	Atlas				5376	207	0.000000000	
+178		click	Ferryman’s Blue				7462	3296	0.000000000	
+179		click	Plan journey · Ferryman’s Blue · 105 min				8594	2649	0.000000000	
+180	85	click	Send action				116260	404	0.001915810	narrator,extract
+181		click	Hunt & scout				10888	4582	0.000000000	
+182		click	Track a group of crystal beetle 90 min · Lv 8–11 · 2–6 together · wait for crossing trails				11040	4386	0.000000000	
+183	87	click	Send action				50648	325	0.001776172	narrator,extract
+184		click	Crystal Beetle B Unaware				9170	4760	0.000000000	
+185		click	Mark target				5195	201	0.000000000	
+186		click	Fan of Blades				4648	204	0.000000000	
+187		choose	Secondary action	2			7537	3405	0.000000000	
+188		click	Fixed range SHORT · Reference Crystal Beetle A				4920	215	0.000000000	
+189	89	click	Send action				32404	2403	0.000000000	
+190		click	Turn summary				11320	6623	0.000000000	
+191		click	Turn summary				7338	3267	0.000000000	
+192		click	Crystal Beetle C Spotted Alaric Enemy HP 29/67				5556	207	0.000000000	
+193		click	Fan of Blades				6067	301	0.000000000	
+194	91	click	Send action				47407	3210	0.001446322	forge,narrator,extract
+195		click	Review growth				9454	4192	0.000000000	
+196		click	Accept…				7617	3458	0.000000000	
+197	93	click	Yes, select				16741	2536	0.000000000	
+198		click	Dismiss				8060	3996	0.000000000	
+199		click	10 Points				5142	307	0.000000000	
+200		click	Agility increase				4672	201	0.000000000	
+201		click	Agility increase				4425	303	0.000000000	
+202		click	Agility increase				4860	285	0.000000000	
+203		click	Agility increase				4385	312	0.000000000	
+204		click	Agility increase				4047	321	0.000000000	
+205		click	Agility increase				4092	202	0.000000000	
+206		click	Endurance increase				4475	308	0.000000000	
+207		click	Endurance increase				3573	101	0.000000000	
+208		click	Endurance increase				4527	228	0.000000000	
+209		click	Endurance increase				4270	203	0.000000000	
+210	95	click	Assign points				11128	309	0.000000000	
+211		click	Rest				9032	3742	0.000000000	
+212		choose	Rest duration	3			4323	311	0.000000000	
+213	97	click	Start rest				11190	209	0.000000000	
+214		click	Atlas				8149	3397	0.000000000	
+215		click	The Waterglass				6818	2875	0.000000000	
+216		click	Plan journey 105 Min.				7366	2745	0.000000000	
+217	99	click	Send action				122293	366	0.002868616	narrator,extract,extract
+218		click	Scree Sentinel A Awareness unclear				7170	2807	0.000000000	
+219		click	Stealth				7207	3370	0.000000000	
+220		click	Scree Sentinel A Awareness unclear				8201	4016	0.000000000	
+221		click	Mark target				5678	201	0.000000000	
+222		click	Fan of Blades				7658	543	0.000000000	
+223		choose	Secondary action	2			9248	4846	0.000000000	
+224		click	Fixed range SHORT · Reference Scree Sentinel A				5569	390	0.000000000	
+225	101	click	Send action				27496	204	0.000000000	
+226		click	Turn summary				8136	3358	0.000000000	
+227		click	Tactics for Melusine …				4607	313	0.000000000	
+228		click	Tactics for Melusine …				8334	3335	0.000000000	
+229		click	Turn summary				4541	203	0.000000000	
+230		click	Scree Sentinel A Spotted Alaric Enemy HP 156/266				5460	206	0.000000000	
+231		click	Guarded Cut				6592	307	0.000000000	
+232		choose	Secondary action	3			7749	2731	0.000000000	
+233	103	click	Send action				31693	304	0.000000000	
+234		click	Scree Sentinel A Spotted Alaric Enemy HP 27/266				9147	3732	0.000000000	
+235		click	Fan of Blades				4394	205	0.000000000	
+236		click	Narrate round				3575	210	0.000000000	
+237	105	click	Send action				43542	230	0.001359496	forge,narrator,extract
+238		click	Review growth				8712	3453	0.000000000	
+239		click	Accept…				5626	202	0.000000000	
+240	107	click	Yes, select				11613	366	0.000000000	
+241		click	Dismiss				9468	5639	0.000000000	
+242		click	15 Points				4282	101	0.000000000	
+243		click	Agility increase				4132	230	0.000000000	
+244		click	Agility increase				3361	302	0.000000000	
+245		click	Agility increase				3412	206	0.000000000	
+246		click	Agility increase				2797	203	0.000000000	
+247		click	Agility increase				3630	202	0.000000000	
+248		click	Agility increase				4819	206	0.000000000	
+249		click	Agility increase				4822	207	0.000000000	
+250		click	Agility increase				4325	202	0.000000000	
+251		click	Endurance increase				4722	203	0.000000000	
+252		click	Endurance increase				5478	459	0.000000000	
+253		click	Endurance increase				5696	311	0.000000000	
+254		click	Perception increase				5369	676	0.000000000	
+255		click	Perception increase				4766	312	0.000000000	
+256		click	Perception increase				4825	410	0.000000000	
+257		click	Perception increase				4276	487	0.000000000	
+258	109	click	Assign points				13719	3780	0.000000000	
+259		click	Atlas				4316	108	0.000000000	
+260		click	Glassmere				3639	304	0.000000000	
+261		click	Fossey Location · Glassmere · Unmapped · Visited				7404	3862	0.000000000	
+262		click	Fossey 75 Min.				10925	5079	0.000000000	
+263	111	click	Send action				64660	604	0.001796308	narrator,extract
+264	113	text	I seek the smith who sold me my dagger. "It split a sentinel, friend. What will you pay for our two claws, two scale plates and six crystal beetle plates?"				75783	6639	0.002412400	plan,narrator,extract
+265		click	Offer · Ludger Garside				7768	3538	0.000000000	
+266	115	click	Sell · 150 Gold				26501	4872	0.000000000	
+267		click	Close book				7607	3769	0.000000000	
+268	117	text	I count out seventy-five gold and offer it to Melusine. "Half the beetles and the sentinel, as partners. I owe you my hide, too."				86287	302	0.002826190	plan,narrator,extract
+269		click	Pay…				8819	3239	0.000000000	
+270	119	click	Yes, pay				13285	3461	0.000000000	
+271		stop					7524	3532	0.000000000	

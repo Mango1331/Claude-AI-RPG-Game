@@ -1,0 +1,250 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				5941	2891	0.000000000	
+2		click	Hairstyle · High ponytail				3165	403	0.000000000	
+3		click	Hair color · Copper				3137	464	0.000000000	
+4		click	Eye color · Smaragd				2795	203	0.000000000	
+5		click	Clothing · Pine green				3001	307	0.000000000	
+6		click	Armor · Bronze				2804	405	0.000000000	
+7	1	click	Choose Mage				6285	212	0.000000000	
+8		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				9123	6816	0.000000000	
+9		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire				2359	102	0.000000000	
+10	3	click	Send selection				5792	203	0.000000000	
+11		click	Atlas				5651	2403	0.000000000	
+12		click	Hunting grounds				6458	3830	0.000000000	
+13		click	Old stone				5564	2597	0.000000000	
+14		click	F Crown’s Tail Lv 1–7 · elevated danger pack trails · old stonework · other hunters				4790	2556	0.000000000	
+15		click	public roadside verge outside Alderwatch				5183	2663	0.000000000	
+16		click	Hunting grounds				3535	693	0.000000000	
+17		click	Beginner				3238	319	0.000000000	
+18		click	Old stone				5297	2808	0.000000000	
+19		click	Ploughwake				2520	307	0.000000000	
+20		click	Plan journey · Ploughwake · 135 min				4329	2070	0.000000000	
+21		click	Narrate journey				5273	2955	0.000000000	
+22	5	click	Send action				22050	408	0.001194930	narrator,extract
+23	7	text	I greet the man by the trough. “Why the ladders? And what animals around here are worth hunting?”				28626	3779	0.001901794	plan,narrator,extract
+24		click	Hunt & scout				5606	2628	0.000000000	
+25		click	Hunt raft otter 45 min · Lv 1–3 · 1–4 possible · stores shells between branded logs				5324	2897	0.000000000	
+26	9	text	“Just walking. Trying to pay my way to the old stones at Crown’s Tail. Much obliged for the tip!”				39509	3563	0.001637098	narrator,extract
+27		click	Raft Otter A Unaware				5399	2534	0.000000000	
+28		click	Mark target				5579	2462	0.000000000	
+29		click	Arcane Wave				7144	3468	0.000000000	
+30		click	Fixed range MEDIUM · Reference Raft Otter A				11279	8147	0.000000000	
+31	11	click	Send action				19961	2567	0.000000000	
+32		click	Raft Otter A Spotted Alaric Enemy HP 17/50				5294	2488	0.000000000	
+33		click	Arcane Wave				3060	201	0.000000000	
+34		click	Narrate round				4319	2116	0.000000000	
+35	13	click	Send action				15303	102	0.001109722	narrator,extract
+36		click	Assign 10 points				5013	2544	0.000000000	
+37		click	Intelligence increase				5710	3441	0.000000000	
+38		click	Intelligence increase				2310	201	0.000000000	
+39		click	Intelligence increase				2727	306	0.000000000	
+40		click	Intelligence increase				2575	205	0.000000000	
+41		click	Intelligence increase				2286	201	0.000000000	
+42		click	Willpower increase				2288	201	0.000000000	
+43		click	Willpower increase				2239	208	0.000000000	
+44		click	Agility increase				2426	308	0.000000000	
+45		click	Agility increase				2575	204	0.000000000	
+46		click	Perception increase				2426	108	0.000000000	
+47	15	click	Assign points				6248	3129	0.000000000	
+48	17	text	I test the channel with a stick and wade over if shallow. I search between the raft logs for pearls.				23828	2998	0.001837434	plan,narrator,extract
+49		click	Ploughwake · 15 Min. · arrive ≈ Day 1, 13:01 (midday)				4455	2619	0.000000000	
+50	19	click	Send action				23399	101	0.001164178	narrator,extract
+51		click	Trade				4940	2768	0.000000000	
+52		click	Close book				5198	3218	0.000000000	
+53	21	text	I step into the general store with the hams in its doorway and ask if they buy river pearls or monster parts.				63284	303	0.002442612	plan,narrator,extract
+54		click	Trade				4701	2413	0.000000000	
+55		click	Request a bid				4748	2763	0.000000000	
+56		click	All 9 · F-Rank Raft Otter Scale				4849	2917	0.000000000	
+57		click	All 2 · F-Rank Raft Otter Tooth				2080	201	0.000000000	
+58		click	All 7 · small grey river pearl				1932	101	0.000000000	
+59		click	Add · pea-sized grey pearl				2103	201	0.000000000	
+60	23	click	Request a bid				19438	228	0.001300272	narrator,extract
+61		click	Offer · Shopkeeper				4241	2213	0.000000000	
+62	25	click	Negotiate				17601	2628	0.001147236	narrator,extract
+63		click	Offer · Shopkeeper				4805	2654	0.000000000	
+64	27	click	Sell · 23 Gold				5252	213	0.000000000	
+65		click	All Travel Rations				6017	2540	0.000000000	
+66	29	click	Buy · 3 Gold				8284	2627	0.000000000	
+67		click	Close book				4600	105	0.000000000	
+68		click	Atlas				2809	208	0.000000000	
+69		click	Hunting grounds				2364	305	0.000000000	
+70		click	Old stone				4406	2315	0.000000000	
+71		click	F Crown’s Tail Lv 1–7 · elevated danger pack trails · old stonework · other hunters				2051	102	0.000000000	
+72		click	☆ Favorite				4622	2752	0.000000000	
+73		click	Plan journey 565 Min.				2242	201	0.000000000	
+74		click	Arrive quietly				6169	3259	0.000000000	
+75		click	Narrate journey				2487	220	0.000000000	
+76	31	click	Send action				75341	105	0.001724948	narrator,extract
+77		click	Wolf A Spotted Alaric Enemy HP 23/23				5254	2865	0.000000000	
+78		click	Arcane Wave				3027	204	0.000000000	
+79	33	click	Send action				12831	201	0.000000000	
+80		click	Dismiss				5379	2645	0.000000000	
+81		click	Stealth				3081	201	0.000000000	
+82		click	Continue to Crown’s Tail · reported only · remaining 392 Min. · arrive ≈ Day 1, 22:42 (night)				5295	2635	0.000000000	
+83	35	click	Send action				74798	207	0.001627932	narrator,extract
+84		click	Serpent A Awareness unclear				6372	3651	0.000000000	
+85		click	Mark target				3333	303	0.000000000	
+86		click	Arcane Wave				3337	129	0.000000000	
+87		click	Fixed range SHORT · Reference Serpent A				3206	303	0.000000000	
+88	37	click	Send action				24549	103	0.001190288	narrator,extract
+89		click	Serpent A Spotted Alaric Enemy HP 20/20				6206	3397	0.000000000	
+90		click	Arcane Wave				3179	203	0.000000000	
+91	39	click	Send action				15025	203	0.000000000	
+92		click	Assign 5 points				7430	3858	0.000000000	
+93		click	Agility increase				3069	247	0.000000000	
+94		click	Agility increase				2797	207	0.000000000	
+95		click	Agility increase				3297	201	0.000000000	
+96		click	Endurance increase				3171	203	0.000000000	
+97		click	Endurance increase				3581	508	0.000000000	
+98	41	click	Assign points				5343	208	0.000000000	
+99		click	Continue to Crown’s Tail · reported only · remaining 243 Min. · arrive ≈ Day 1, 22:43 (night)				7258	4054	0.000000000	
+100	43	click	Send action				40041	205	0.001623462	narrator,extract
+101		click	Rest				5473	2525	0.000000000	
+102		choose	Rest duration	3			5445	3226	0.000000000	
+103	45	click	Start rest				3834	201	0.000000000	
+104		click	Hunt & scout				5103	3023	0.000000000	
+105		click	Follow the clash of weapons 15 min · Cries for help carry through the wind				6369	3676	0.000000000	
+106	47	click	Send action				28134	102	0.001274198	narrator,extract
+107		click	Shingle Crawler A Unaware				4856	2718	0.000000000	
+108		click	Mark target				2419	201	0.000000000	
+109		click	Flame Lance				2360	101	0.000000000	
+110		click	Narrate round				2353	202	0.000000000	
+111	49	click	Send action				19833	304	0.001094004	narrator,extract
+112		click	Dismiss				7045	3996	0.000000000	
+113	51	text	“Alaric. Glad to see your book is intact! I came to learn why the pilgrims stopped coming here. What brought you?”				52588	102	0.002892002	plan,narrator,extract,extract
+114		click	Party				8355	5371	0.000000000	
+115		click	Osric				4731	2336	0.000000000	
+116	53	click	Invite selection				8425	2717	0.000019506	party_decision
+117		click	Hunt & scout				6584	4173	0.000000000	
+118		click	Trace the old masonry 45 min · a channel lined with dressed stone · look for an entrance				2692	203	0.000000000	
+119	55	text	“One of those pilgrims might have been kin. I want to know what they came here for. Would you keep watch while I look for a way under these stones?”				31519	203	0.001740238	narrator,extract
+120		click	Hunt & scout				5542	3005	0.000000000	
+121		click	Track a group of shingle crawler 90 min · Lv 4–7 · 2–5 together · wait for crossing trails				6588	3341	0.000000000	
+122	57	text	“A half-open gate. Black sap. Before we go in, show me where those crawlers gather. I’d hate to find them blocking our way out.”				25248	311	0.001331064	narrator,extract
+123		click	Shingle Crawler D Awareness unclear				5215	2584	0.000000000	
+124		click	Mark target				2984	204	0.000000000	
+125		click	Arcane Wave				3715	201	0.000000000	
+126		click	Fixed range MEDIUM · Reference Shingle Crawler B				6174	3419	0.000000000	
+127	59	click	Send action				23749	206	0.000000000	
+128		click	Turn summary				5551	2842	0.000000000	
+129		click	Turn summary				5506	2635	0.000000000	
+130		click	Shingle Crawler D Spotted Alaric Enemy HP 25/53				3442	201	0.000000000	
+131		click	Arcane Wave				3657	304	0.000000000	
+132	61	click	Send action				51069	204	0.001675668	forge,narrator,extract
+133		click	Review growth				5962	2828	0.000000000	
+134		click	Accept…				6290	3068	0.000000000	
+135	63	click	Yes, select				8042	2347	0.000000000	
+136		click	Dismiss				5591	2965	0.000000000	
+137		click	5 Points				2587	101	0.000000000	
+138		click	Intelligence increase				2979	204	0.000000000	
+139		click	Intelligence increase				2363	101	0.000000000	
+140		click	Intelligence increase				2518	102	0.000000000	
+141		click	Intelligence increase				2745	208	0.000000000	
+142		click	Agility increase				2783	203	0.000000000	
+143	65	click	Assign points				4242	202	0.000000000	
+144		click	Rest				2841	307	0.000000000	
+145		choose	Rest duration	5			5245	2824	0.000000000	
+146	67	click	Start rest				6192	207	0.000000000	
+147		click	To gate Blackroot Press of Crown’s Tail · Dungeon · Rank F · reported only				6023	3024	0.000000000	
+148	69	click	Send action				49850	304	0.001693832	narrator,extract
+149		click	Enter Blackroot Press of Crown’s Tail · free entry				4892	2426	0.000000000	
+150		click	Sneak				5420	2544	0.000000000	
+151	71	click	Send action				34061	101	0.001364866	narrator,extract
+152		click	Blackroot Viper A Unaware				5732	2821	0.000000000	
+153		click	Mark target				2846	204	0.000000000	
+154		click	Arcane Wave				2791	101	0.000000000	
+155		click	Skills				2682	201	0.000000000	
+156		click	Fixed range SHORT · Reference Blackroot Viper A				6116	2833	0.000000000	
+157	73	click	Send action				25266	203	0.001264754	narrator,extract
+158		click	Assign 5 points				7291	3393	0.000000000	
+159		click	Perception increase				3698	205	0.000000000	
+160		click	Perception increase				3398	304	0.000000000	
+161		click	Perception increase				3420	202	0.000000000	
+162		click	Perception increase				2996	201	0.000000000	
+163		click	Agility increase				3019	203	0.000000000	
+164	75	click	Assign points				6586	207	0.000000000	
+165	77	text	I study the workbenches and bottles for writing, pilgrim ribbons, anything that might tell me why the press was built.				33476	3630	0.001941284	plan,narrator,extract
+166		click	Continue (unexplored): part 2 of level 1 · dungeon rules apply				5645	2353	0.000000000	
+167		click	Sneak				5676	2999	0.000000000	
+168	79	click	Send action				45164	207	0.001485700	narrator,extract
+169		click	Read inscription				5554	2324	0.000000000	
+170	81	click	Echo				8442	2517	0.000000000	
+171	83	text	I hold one piece of amber in the light and compare it to the sap on the cut stems. Are there fresh boot prints by the beds?				27068	4054	0.001851060	plan,narrator,extract
+172	85	text	I search the stone where the gardener’s footprints end for a seam or handhold, careful not to tread in the sap.				34882	3036	0.002074392	plan,narrator,extract
+173		click	Continue (unexplored): part 3 of level 1 · dungeon rules apply				7782	3967	0.000000000	
+174		click	Sneak				3801	303	0.000000000	
+175	87	text	I test the iron rungs and ease down the ladder, listening for footsteps below.				38250	201	0.001381386	narrator,extract
+176	89	text	I stay low and watch their feet and hands. Do either of these creatures wear boots or carry signs of the pilgrims?				59575	3893	0.002180262	plan,narrator,extract
+177		click	Continue (unexplored): part 4 of level 1 · dungeon rules apply				11678	4170	0.000000000	
+178		click	Sneak				6891	307	0.000000000	
+179	91	text	I point to the ribbon and shake my head. What if they were pilgrims once? I follow Osric’s gaze past the last press.				83133	307	0.001908170	narrator,extract
+180	93	text	I check under the pallet and behind the cold lamp for a note or ledger that could explain those tally marks. No touching the flask.				63841	4882	0.002404740	plan,narrator,extract
+181		click	Continue (unexplored): part 5 of level 1 · dungeon rules apply				10707	3558	0.000000000	
+182		click	Sneak				5707	208	0.000000000	
+183	95	text	I tuck the note into my book and follow the far wall, listening for a change in the rhythm of the press.				83254	312	0.001429666	narrator,extract
+184		click	Old Bristle Spotted Alaric				9741	3192	0.000000000	
+185		click	Mark target				6662	204	0.000000000	
+186		click	Flame Lance				6668	308	0.000000000	
+187		choose	Secondary action	3			10889	3587	0.000000000	
+188	97	click	Send action				44222	358	0.000000000	
+189		click	Turn summary				9561	4037	0.000000000	
+190		click	Tactics for Osric …				7537	414	0.000000000	
+191		click	Tactics for Osric …				10901	4191	0.000000000	
+192		click	Turn summary				6290	306	0.000000000	
+193		click	Old Bristle Spotted Alaric Enemy HP 394/455				9189	496	0.000000000	
+194		click	Flame Lance				6728	315	0.000000000	
+195		choose	Secondary action	3			12589	4570	0.000000000	
+196	99	click	Send action				35169	581	0.000000000	
+197		click	Turn summary				8362	4382	0.000000000	
+198		click	Retreat & negotiation				5215	202	0.000000000	
+199		click	Retreat together				8030	2716	0.000000000	
+200		click	Narrate round				6870	3160	0.000000000	
+201	101	text	“Osric, back to the ledge! I’m with you.”				16451	549	0.000373690	plan
+202		click	Retreat & negotiation				6823	2909	0.000000000	
+203		click	Retreat together				6133	302	0.000000000	
+204	103	click	Send action				50910	208	0.001777416	narrator,extract
+205		click	To exit Blackroot Press of Crown’s Tail · stops in part 3 of level 1 · left behind there: Press Ghoul A, Press Ghoul B				8722	3370	0.000000000	
+206		click	Sneak				8583	3352	0.000000000	
+207	105	click	Send action				45194	203	0.001478990	narrator,extract
+208		click	Party				6932	2763	0.000000000	
+209		click	Manage				6113	2646	0.000000000	
+210		click	Close book				8655	4056	0.000000000	
+211	107	text	I glance behind me for Osric. Where did he get to? I keep close to the wall, one piece of amber in my hand in case the workers want their toll.				57239	206	0.002303520	plan,narrator,extract
+212	109	text	I offer the ribboned worker one Blackroot Amber. “Toll for two. My friend is hurt. I need to bring him up the ladder.” I point back to the passage.				81238	5136	0.002289584	plan,narrator,extract
+213		click	Dismiss				7684	3128	0.000000000	
+214	111	text	I give the same worker my other piece of Blackroot Amber for Osric and quietly hum the two notes back.				79757	203	0.002432700	plan,narrator,extract
+215		click	Dismiss				11184	6345	0.000000000	
+216		click	part 4 of level 1				6495	564	0.000000000	
+217	113	text	I double back to the alcove, looking for Osric or signs of his staff light.				96926	475	0.002607622	narrator,extract,extract
+218		click	part 5 of level 1				8934	4098	0.000000000	
+219		click	Sneak				5084	304	0.000000000	
+220	115	text	I creep along the wall near the step where we escaped Old Bristle, watching for Osric.				92206	202	0.002151270	narrator,extract
+221		click	part 5 of level 1				9647	3929	0.000000000	
+222		click	Sneak				5198	308	0.000000000	
+223	117	click	Send action				49417	506	0.001568998	narrator,extract
+224		click	People				7850	4130	0.000000000	
+225		click	Known & remembered				6790	2793	0.000000000	
+226		click	Osric Memory				3806	207	0.000000000	
+227		click	Close book				8693	3804	0.000000000	
+228	119	text	I scan the wallow for Osric at the end of the blood trail. “Osric! If you can hear me, flash your staff twice!” I keep the steps within reach.				53040	222	0.002353226	plan,narrator,extract
+229		click	To exit Blackroot Press of Crown’s Tail · stops in part 4 of level 1 · left behind there: Press Ghoul B				9639	4566	0.000000000	
+230		click	Sneak				4957	397	0.000000000	
+231	121	click	Send action				65992	202	0.001908830	narrator,extract
+232		click	To exit Blackroot Press of Crown’s Tail · stops in part 3 of level 1 · left behind there: Press Ghoul A				8731	3687	0.000000000	
+233	123	text	I hum the three notes to the workers as I pass. Two falling, then one low and steady.				76128	373	0.001938272	narrator,extract
+234	125	text	I hold up two fingers, fold one away, and look down where the ghoul points. “My friend. The one in the grey cap. Did he come through here?”				51260	4303	0.002142400	plan,narrator,extract
+235		click	To exit Blackroot Press of Crown’s Tail · via known routes				16475	10643	0.000000000	
+236	127	text	I bow to the ribboned worker. “I need help from above. If you see him, remember his toll is paid.”				74169	578	0.002007846	narrator,extract
+237		click	Show all travel options on the map				6866	2977	0.000000000	
+238		click	part 5 of level 1				9369	4505	0.000000000	
+239		click	Close book				8872	3973	0.000000000	
+240	129	text	I scan the trail outside the gate for other adventurers. Is anyone nearby who might help me rescue my companion?				88633	103	0.002942658	plan,narrator,extract
+241	131	text	I hurry down the track to the haymaker. “I lost a friend in the press. Who knows a way round the thorn shell? I can pay for help.”				79886	12770	0.002455232	plan,narrator,extract
+242	133	text	“Alaric. A friend named Osric went missing by Old Bristle in the press. Do the jar carriers know another way in? Can you fetch anyone to help?”				114458	3984	0.003523368	plan,narrator,extract,extract
+243		click	Inventory				9941	5219	0.000000000	
+244		click	birch-bark note · Documents · 1				6467	3053	0.000000000	
+245		click	Details & actions				4571	207	0.000000000	
+246		click	Close				7203	2728	0.000000000	
+247		click	Save as memory				3574	206	0.000000000	
+248		click	Back to stage				6868	2953	0.000000000	
+249		stop					6222	2485	0.000000000	

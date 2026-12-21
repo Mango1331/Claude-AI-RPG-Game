@@ -1,0 +1,208 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Hunt & scout				5865	3037	0.000000000	
+2		click	Hunt husk slime 45 min · Lv 1 · 1–3 possible · grain bleached in narrow strips				2961	312	0.000000000	
+3	25	click	Send action				53035	303	0.001512044	narrator,extract
+4		click	Husk Slime E Awareness unclear				6119	3636	0.000000000	
+5		click	Mark target				2809	103	0.000000000	
+6		click	Charge				2562	203	0.000000000	
+7		choose	Secondary action	2			2589	302	0.000000000	
+8	27	click	Send action				16569	204	0.000000000	
+9		click	Husk Slime F Spotted Alaric Enemy HP 36/36				2888	221	0.000000000	
+10		click	Cleave				3522	202	0.000000000	
+11	29	click	Send action				11797	203	0.000044200	comment
+12		click	Husk Slime F Spotted Alaric Enemy HP 13/36				2485	202	0.000000000	
+13		click	Basic Attack				2602	205	0.000000000	
+14	31	click	Send action				38398	101	0.001150778	forge,narrator,extract
+15		click	Review growth				6137	3176	0.000000000	
+16		click	Accept…				5001	2483	0.000000000	
+17	33	click	Yes, select				8376	3336	0.000000000	
+18		click	Dismiss				6734	3811	0.000000000	
+19		click	5 Points				2988	205	0.000000000	
+20		click	Strength increase				2656	206	0.000000000	
+21		click	Strength increase				2756	201	0.000000000	
+22		click	Strength increase				2517	101	0.000000000	
+23		click	Agility increase				2664	223	0.000000000	
+24		click	Agility increase				2241	101	0.000000000	
+25	35	click	Assign points				5049	202	0.000000000	
+26		click	Atlas				5561	2270	0.000000000	
+27		click	Ashbridge				2570	207	0.000000000	
+28		click	Plan journey 70 Min.				6092	2758	0.000000000	
+29	37	click	Send action				124991	201	0.002474946	narrator,extract,extract
+30	39	text	I offer the toll keeper two gold. "Where can I sell slime gel and find a good sword?" I follow his directions to the market.				36666	5690	0.002129758	plan,narrator,extract
+31		click	Payment pending				4429	2270	0.000000000	
+32		click	Review…				4799	2317	0.000000000	
+33	41	click	Pay				7531	2399	0.000000000	
+34		click	Dismiss				7086	3416	0.000000000	
+35	43	text	I cross the bridge to the exchange and show Master Chesney the nine measures of gel from Plover Reach. "What would you pay?"				36451	204	0.002212544	plan,narrator,extract
+36		click	Trade				5717	2649	0.000000000	
+37		click	Close book				6535	3998	0.000000000	
+38	45	text	"Alaric. Six slimes in the drainage ditches, two beneath the willows. Three boars can vouch for me." I show him the acid burns on my shield.				29197	306	0.002120722	plan,narrator,extract
+39		click	Offer · Master Chesney				5014	2669	0.000000000	
+40	47	click	Sell · 18 Gold				7748	2385	0.000000000	
+41		click	Close book				6945	3140	0.000000000	
+42	49	text	I go to Garvin on Corvisier Row. "May I see the swords behind your counter? I want a better blade to use with a shield."				29589	307	0.002171312	plan,narrator,extract
+43		click	Offer · Garvin				5949	2889	0.000000000	
+44		click	Close book				6755	3506	0.000000000	
+45	51	text	"I like the fine arming sword, but need coin. Know of any bounties on the outlaws or beasts near the Eel Runs?"				45451	101	0.002483802	plan,narrator,extract
+46		click	Rest				5948	3356	0.000000000	
+47		click	Rest				6126	3589	0.000000000	
+48		click	Atlas				3109	402	0.000000000	
+49		click	Hunting grounds				2673	207	0.000000000	
+50		click	Smoke				2477	215	0.000000000	
+51		click	F The Eel Runs Lv 1–7 · high danger pack trails · smoke beyond the road · other hunters				5229	2769	0.000000000	
+52		click	Stealth				4996	2948	0.000000000	
+53		click	Plan journey · The Eel Runs · 425 min				2768	101	0.000000000	
+54	53	click	Send action				40084	205	0.001642440	narrator,extract
+55		click	Weir Snake A Spotted Alaric				5260	2775	0.000000000	
+56		click	Mark target				3217	316	0.000000000	
+57		click	Cleave				4011	205	0.000000000	
+58	55	click	Send action				21824	307	0.000000000	
+59		click	Dismiss				5103	2690	0.000000000	
+60		click	Rest				2391	204	0.000000000	
+61		choose	Rest duration	3			5339	2720	0.000000000	
+62	57	click	Start rest				4422	101	0.000000000	
+63		click	Continue to The Eel Runs · reported only · remaining 146 Min. · arrive ≈ Day 2, 08:26 (early morning)				7464	4736	0.000000000	
+64	59	click	Send action				28063	2625	0.001276860	narrator,extract
+65		click	Hunt & scout				5598	2790	0.000000000	
+66		click	Scout the watchfires 30 min · stolen coats hang on the eel poles · Lv 1–3 · 2 possible				5415	2536	0.000000000	
+67	61	click	Send action				36614	2715	0.001759642	narrator,extract
+68		click	The Eel Nets · reported only · 15 Min. · arrive ≈ Day 2, 09:11 (morning)				5751	2948	0.000000000	
+69		click	Arrive quietly · AGI -10% near creatures				9371	6909	0.000000000	
+70	63	click	Send action				35884	207	0.001776054	narrator,extract
+71		click	Pike Merrit bandit leader Unaware				5696	3334	0.000000000	
+72		click	Mark target				2462	101	0.000000000	
+73		click	Charge				2934	393	0.000000000	
+74		choose	Secondary action	2			6331	2851	0.000000000	
+75	65	click	Send action				18013	203	0.000000000	
+76		click	Pike Merrit Spotted Alaric Enemy HP 51/100				6812	3531	0.000000000	
+77		click	Cleave				3881	201	0.000000000	
+78		choose	Secondary action	2			6094	2985	0.000000000	
+79	67	click	Send action				20014	201	0.000000000	
+80		click	Pike Merrit Spotted Alaric Enemy HP 33/100				6394	3242	0.000000000	
+81		click	Cleave				3968	302	0.000000000	
+82	69	click	Send action				13999	101	0.000000000	
+83		click	Pike Merrit Spotted Alaric Enemy HP 8/100				6702	3945	0.000000000	
+84		click	Charge				3154	102	0.000000000	
+85	71	click	Send action				16339	387	0.000042486	comment
+86		click	Bandit Lookout Spotted Alaric Enemy HP 50/80				6687	2951	0.000000000	
+87		click	Charge				4678	305	0.000000000	
+88	73	click	Send action				11982	303	0.000000000	
+89		click	Bandit Lookout Spotted Alaric Enemy HP 17/80				6701	3128	0.000000000	
+90		click	Basic Attack				3705	204	0.000000000	
+91	75	click	Send action				11969	202	0.000000000	
+92		click	Assign 5 points				7388	3818	0.000000000	
+93		click	Endurance increase				3072	107	0.000000000	
+94		click	Endurance increase				3513	326	0.000000000	
+95		click	Endurance increase				3242	302	0.000000000	
+96		click	Endurance increase				2842	201	0.000000000	
+97		click	Strength increase				3017	201	0.000000000	
+98	77	click	Assign points				5743	206	0.000000000	
+99		click	Inventory				2802	200	0.000000000	
+100		click	Boar spear · common · Personal weapon · 1				5633	2749	0.000000000	
+101		click	Try on				4211	202	0.000000000	
+102	79	click	Apply changes				8942	2756	0.000000000	
+103	81	text	I search the camp by the watchfires for stolen goods and something I can take to the Ashbridge tollkeeper as proof against Pike.				84257	3184	0.003234418	plan,narrator,extract,extract
+104		click	Rest				7497	3109	0.000000000	
+105	83	click	Start rest				14214	3709	0.000000000	
+106		click	Atlas				10364	4780	0.000000000	
+107		click	Ashbridge				6015	206	0.000000000	
+108		click	Plan journey 440 Min.				9445	3543	0.000000000	
+109	85	click	Send action				49918	203	0.001315628	narrator,extract
+110		click	Wild Pig A Awareness unclear				9908	3291	0.000000000	
+111		click	Mark target				7431	310	0.000000000	
+112		click	Charge				8647	303	0.000000000	
+113	87	click	Send action				39396	204	0.000000000	
+114		click	Wild Pig B Spotted Alaric Enemy HP 41/41				8829	3224	0.000000000	
+115		click	Cleave				6947	210	0.000000000	
+116	89	click	Send action				31734	302	0.000000000	
+117		click	Wild Pig B Spotted Alaric Enemy HP 9/41				9867	3188	0.000000000	
+118		click	Cleave				13371	330	0.000000000	
+119	91	click	Send action				47080	408	0.000000000	
+120		click	Dismiss				9478	3204	0.000000000	
+121		click	Continue to Ashbridge · City · remaining 394 Min. · arrive ≈ Day 3, 13:21 (midday)				11922	6838	0.000000000	
+122	93	click	Send action				76105	204	0.001863588	narrator,extract
+123	95	text	I show the tollkeeper the wire of chits. "I killed Pike Merrit and his lookout at the Eel Nets. Who pays the bounty?"				99095	4940	0.003133528	plan,narrator,extract,extract
+124	97	text	"Keep all twelve for the reckoning if you let me cross. Fourteen stolen coats still hang by the watchfires. Tell their owners."				65593	4105	0.002530936	plan,narrator,extract
+125		click	Dismiss				8475	4693	0.000000000	
+126		click	Atlas				4537	302	0.000000000	
+127		click	Hunter's Exchange				5313	2456	0.000000000	
+128		click	Plan journey 15 Min.				8415	2896	0.000000000	
+129	99	click	Send action				42584	576	0.001265038	narrator,extract
+130		click	Trade				10502	2922	0.000000000	
+131		click	All F-Rank Weir Snake Skin				8035	3199	0.000000000	
+132		click	All F-Rank Weir Snake Fang				5187	202	0.000000000	
+133		click	All F-Rank Wild Pig Hide				4227	307	0.000000000	
+134		click	All F-Rank Wild Pig Tusk				4199	303	0.000000000	
+135	101	click	Sell · 51 Gold				17276	3329	0.000000000	
+136		click	Close book				6805	3456	0.000000000	
+137	103	text	I bring the short blade and both suits of worn light armor to Garvin. "What can I get for these toward that fine arming sword?"				53161	302	0.002328220	plan,narrator,extract
+138		click	Offer · Garvin				7423	2727	0.000000000	
+139	105	click	Sell · 22 Gold				17480	2696	0.000000000	
+140		click	Add fine F-Rank sword				7209	2808	0.000000000	
+141	107	click	Buy · 140 Gold				19974	311	0.000000000	
+142		click	Close book				7139	2850	0.000000000	
+143		click	Inventory				5187	102	0.000000000	
+144		click	fine F-Rank sword · fine · Garvin · 1				7116	2882	0.000000000	
+145		click	Try on				4372	109	0.000000000	
+146	109	click	Apply changes				12779	303	0.000000000	
+147		click	Atlas				9898	5163	0.000000000	
+148		click	Hunting grounds				3705	226	0.000000000	
+149		click	Smoke				4440	204	0.000000000	
+150		click	F Kiln Banks Lv 4–7 · high danger pack trails · smoke beyond the road · other hunters				9186	4242	0.000000000	
+151		click	Stealth				8131	3400	0.000000000	
+152		click	Plan journey · Kiln Banks · 290 min				6668	207	0.000000000	
+153	111	click	Send action				72884	204	0.002139778	narrator,extract
+154		click	Hunt & scout				6821	2925	0.000000000	
+155		click	Follow the clash of weapons 15 min · Cries for help carry through the wind				8028	3047	0.000000000	
+156	113	click	Send action				80587	305	0.002433870	narrator,extract,extract
+157		click	Scree Adder A Awareness unclear				7605	3206	0.000000000	
+158		click	Mark target				5254	203	0.000000000	
+159		click	Charge				6868	202	0.000000000	
+160		choose	Secondary action	2			9311	4309	0.000000000	
+161	115	click	Send action				90500	205	0.002498006	narrator,extract,extract
+162		click	Dismiss				7763	3626	0.000000000	
+163	117	text	"Fine shot, Marit. I am Alaric. Join me to scout the watchfires above the quarry? I can keep a shield between you and trouble."				17365	301	0.000661440	plan,party_decision
+164		click	Hunt & scout				9197	4482	0.000000000	
+165		click	Scout the watchfires 30 min · axe cuts mark the only easy climb · Lv 4–6 · 2–3 possible				4542	225	0.000000000	
+166	119	click	Send action				65109	101	0.001880352	narrator,extract
+167		click	The Timber Levy · reported only · 15 Min. · arrive ≈ Day 3, 19:41 (evening)				8773	3708	0.000000000	
+168		click	Arrive quietly · AGI -10% near creatures				5201	202	0.000000000	
+169	121	click	Send action				82121	302	0.002075756	narrator,extract
+170		click	Kett Red Palm Unaware				8953	3347	0.000000000	
+171		click	Mark target				5864	203	0.000000000	
+172		click	Charge				8315	202	0.000000000	
+173		choose	Secondary action	2			11455	4180	0.000000000	
+174	123	click	Send action				34809	215	0.000000000	
+175		click	Tactics for Marit …				8614	3130	0.000000000	
+176		click	Tactics for Marit …				10021	3422	0.000000000	
+177		click	Kett Red Palm Spotted Alaric Enemy HP 80/130				4754	104	0.000000000	
+178		click	Cleave				7381	302	0.000000000	
+179		click	Move closer + attack				9849	3087	0.000000000	
+180	125	click	Send action				37603	308	0.000000000	
+181		click	Turn summary				9304	3692	0.000000000	
+182		click	Turn summary				9347	3337	0.000000000	
+183		click	Bandit Lookout Spotted Alaric Enemy HP 78/110				6816	302	0.000000000	
+184		click	Cleave				7361	311	0.000000000	
+185	127	click	Send action				66496	310	0.001894124	narrator,extract
+186		click	Dismiss				14472	9131	0.000000000	
+187	129	text	"You there by the fire! Who are you? Kett is down. Drop your weapon and help us clear the road for the sleds, and you can walk."				64795	667	0.002421268	plan,narrator,extract
+188		click	5 Points				14699	4481	0.000000000	
+189		click	Agility increase				5303	305	0.000000000	
+190		click	Agility increase				5089	301	0.000000000	
+191		click	Agility increase				4181	203	0.000000000	
+192		click	Agility increase				4688	303	0.000000000	
+193		click	Strength increase				4495	301	0.000000000	
+194	131	click	Assign points				11509	101	0.000000000	
+195	133	text	I lead Marit back to the quarry at Kiln Banks. I warn the workers about the ambush on the timber road and ask for shelter till dawn.				82846	6873	0.002654072	plan,narrator,extract
+196		click	Rest				8517	4582	0.000000000	
+197		click	Rest				7757	4745	0.000000000	
+198	135	text	"I am Alaric, a free hunter. Marit saved my life up there. We saw two guards and heard a third boast of nine more. No telling if he lied. Thanks for the fire."				59557	201	0.002359190	plan,narrator,extract
+199		click	Rest				6561	3084	0.000000000	
+200	137	click	Start rest				47082	208	0.001565942	narrator,extract
+201	139	text	"Watchman! Behind the shed!" I wake Marit and stand guard with my shield up between the wounded man and the sound.				60126	4110	0.002488912	plan,narrator,extract
+202		click	Scree Adder A Unaware				6635	2583	0.000000000	
+203		click	Mark target				3648	209	0.000000000	
+204		click	Charge				3541	202	0.000000000	
+205		choose	Secondary action	2			5787	2617	0.000000000	
+206	141	click	Send action				22574	201	0.001179422	narrator,extract
+207		stop					5859	3023	0.000000000	

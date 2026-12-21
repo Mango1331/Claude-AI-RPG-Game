@@ -1,0 +1,233 @@
+{
+ "campaign": "1c15dd02-f775-48e5-a83a-4f85bd7d0fe9",
+ "complete": false,
+ "steps": 60,
+ "local": 55,
+ "inputs": 12,
+ "elapsedMs": 409979,
+ "text": 0,
+ "ui": 60,
+ "issues": [
+  {
+   "step": 48,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 60,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 97304
+  },
+  "narrator": {
+   "calls": 3,
+   "tokens": 37961,
+   "usd": 0.001987418,
+   "ms": 30205
+  },
+  "extract": {
+   "calls": 3,
+   "tokens": 35576,
+   "usd": 0.0018312760000000002,
+   "ms": 19767
+  },
+  "comment": {
+   "calls": 2,
+   "tokens": 1020,
+   "usd": 0.000077502,
+   "ms": 3891
+  }
+ },
+ "totals": {
+  "calls": 68,
+  "tokens": 74557,
+  "usd": 0.003896196
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 11,
+  "creation.class_selected": 1,
+  "outcome.recorded": 11,
+  "creation.completed": 1,
+  "cmd.interpreted": 3,
+  "place.created": 2,
+  "intent.set": 2,
+  "cmd.resolved": 3,
+  "pulse.rolled": 1,
+  "scene.moved": 1,
+  "place.updated": 2,
+  "time.advanced": 5,
+  "entity.created": 7,
+  "scene.entered": 7,
+  "entity.updated": 26,
+  "memory.recorded": 5,
+  "pulse.outcome": 3,
+  "extract.applied": 3,
+  "check.recorded": 2,
+  "fact.asserted": 5,
+  "scene.position": 6,
+  "encounter.started": 2,
+  "scene.awareness": 4,
+  "resource.changed": 9,
+  "ammo.loaded": 1,
+  "encounter.updated": 4,
+  "entity.status": 4,
+  "knowledge.gained": 18,
+  "xp.changed": 2,
+  "level.up": 1,
+  "skill.progress": 5,
+  "growth.noted": 2,
+  "career.recorded": 2,
+  "encounter.ended": 2,
+  "object.created": 1,
+  "stat.assigned": 2,
+  "delta.rejected": 3,
+  "object.added": 1
+ },
+ "revision": "b14a9efdcb1cdcbaef995f024f8fbeec4a41ded908da98c54ee77ae249acdb2b",
+ "state": "3811dbcb14eb2941e6a4e377c2d19e464a1fc0e93fcdaeb1742abcb0a029c28f",
+ "raw": true,
+ "messages": 25,
+ "eventsMessages": 16,
+ "eventTotal": 171,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 792
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 2,
+   "class": "warrior",
+   "stats": {
+    "STR": 9,
+    "VIT": 8,
+    "AGI": 5,
+    "INT": 5,
+    "PER": 5,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 18
+    },
+    "warrior.cleave": {
+     "prof": 1,
+     "pp": 36
+    },
+    "warrior.charge": {
+     "prof": 1,
+     "pp": 36
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 6
+   },
+   "gold": 50,
+   "xp": 140,
+   "free_points": 0,
+   "hp": 79,
+   "mp": 60,
+   "sta": 56,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "invested": {
+    "STR": 3,
+    "VIT": 2
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "Plover Reach",
+  "at": "loc.ashbridge_march.plover_reach",
+  "present": [
+   "pc",
+   "mon.river_boars_ditch_1",
+   "mon.river_boars_ditch_2",
+   "mon.river_boars_ditch_3",
+   "mon.foray.4",
+   "mon.foray.4_2",
+   "mon.foray.8",
+   "mon.foray.8_2"
+  ],
+  "positions": {
+   "mon.river_boars_ditch_1": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.river_boars_ditch_2": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.river_boars_ditch_3": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.foray.4": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.foray.4_2": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.foray.8": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.foray.8_2": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "mon.foray.4": "aware",
+   "mon.foray.4_2": "aware",
+   "mon.foray.8": "aware",
+   "mon.foray.8_2": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.verge"
+  ],
+  "since": {
+   "mon.river_boars_ditch_1": 3,
+   "mon.river_boars_ditch_2": 3,
+   "mon.river_boars_ditch_3": 3,
+   "mon.foray.4": 4,
+   "mon.foray.4_2": 4,
+   "mon.foray.8": 8,
+   "mon.foray.8_2": 8
+  }
+ }
+}

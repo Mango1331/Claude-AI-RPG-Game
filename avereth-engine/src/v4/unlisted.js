@@ -26,6 +26,7 @@ import { mintGear } from '../gear.js';
 import { normText, slug } from '../util.js';
 import { statusOf, truth, entityLabel, playerLabel } from '../knowledge.js';
 import { resolvePersonRef } from './identity.js';
+import { unresolvedSighting } from './rejection_visibility.js';
 import { belongsAt, placeName, settlementOf, umlandOf, encounterArea, isLooseCoin, collectivePerson } from './domain.js';
 import { holderOf as placeHolder, placeBoundHome } from './place_refs.js';
 import { trueDungeonOf } from './dungeon.js';
@@ -88,6 +89,22 @@ const hereIds = (s) => [...new Set([s.scene.at, placeHolder(s, s.scene.at)])].fi
 const alive = (s, id) => statusOf(s, id) !== 'dead';
 const roleHeads = (s, e) => [truth(s, e.id, 'occupation')[0]?.o, ...(e.descriptors || [])].filter(Boolean).map(headNoun);
 const groupPerson = (e) => collectivePerson(e.descriptors?.[0] || e.role || '', [e.traits, ...(e.descriptors || []).slice(1)].filter(Boolean), e.name || null);
+
+// The same conflict must stop both a planner-supplied ID and restoration by kind.
+// Only the latest world reading is in scope. A question books no turn, so it
+// cannot clear the conflict. No ID or separate world record is made for a refusal.
+export const TARGET_UNCLEAR = 'The last sighting has no separate confirmed target. Check the scene again or select a known target in the HUD.';
+export function disputedTarget(s, id) {
+    const e = s.entities?.[id];
+    return (s.last?.rejected || []).some(r => {
+        if (!unresolvedSighting(r)) return false;
+        const d = r.item;
+        if (d.type === 'creature.new') return e?.kind === 'creature' && sameName(e.species, d.species);
+        if (e?.kind !== 'npc') return false;
+        return (d.name && [e.name, e.known_name].some(n => sameName(n, d.name)))
+            || (d.role && roleHeads(s, e).some(h => sameWord(h, headNoun(d.role))));
+    });
+}
 
 /** The people his words may mean: by name (identity.js), else by role among the people of this place. */
 function personCandidates(s, u) {
@@ -260,6 +277,8 @@ export function unlistedDecision(s, content, c, { recent = '' } = {}) {
     const found = known ? { present: [], ids: alive(s, known) ? [known] : [], dead: alive(s, known) ? [] : [known],
         dungeon: s.entities[known].kind === 'creature' ? trueDungeonOf(s, s.scene.at) || null : null }
         : u.kind === 'creature' ? creatureCandidates(s, u) : personCandidates(s, u);
+    if (c.type === 'use_skill' && [...found.present, ...found.ids].some(id => disputedTarget(s, id)))
+        return { result: { status: 'clarify', reason: 'unclear identity', line: `CLARIFY — ${quoted(c)}: ${TARGET_UNCLEAR}` } };
     // a known creature in a true Dungeon is here only as one he left standing in this very room
     if (known && found.dungeon && found.ids.length && !witnessedOccupants(s, found.dungeon, s.scene.at).includes(known)) found.ids = [];
     const set = (id) => ({ ...c, [field]: id });

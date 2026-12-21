@@ -42,8 +42,9 @@ import { openGoals, goalText, inFight } from './growth.js';
 import { composerFunctions } from '../skill_composer.js';
 import { disciplineTags, skillAspects, DEFENSE } from '../skills.js';
 import { CORE_STATS } from '../passives.js';
-import { tradeObject } from './trade.js';
-import { unlistedOf, beingField } from './unlisted.js';
+import { tradeObject, keyWords, sameName } from './trade.js';
+import { unlistedOf, beingField, disputedTarget, TARGET_UNCLEAR } from './unlisted.js';
+import { unresolvedSighting } from './rejection_visibility.js';
 import { fieldOptions } from './field.js';
 
 // .281 (Fable review .279 V1): plan-c0.3 – rule 8b, the camp's watch and shelter as fields of the activity (cmd-1.10)
@@ -431,6 +432,10 @@ export function planContext(state, content, catalog) {
         });
     }
     const facts = [];
+    for (const { item } of (state.last?.rejected || []).filter(unresolvedSighting).slice(-4)) {
+        const sighting = [item.species || item.name || item.role, ...(item.desc || [])].filter(Boolean).join(' ').slice(0, 180);
+        facts.push(`Identity unresolved for ${JSON.stringify(sighting)}. No separate target was added. If intended, clarify the target without substituting a present ID.`);
+    }
     if (!fight) {
         const ids=new Set(state.scene.present.filter(id=>state.entities[id]?.kind === 'npc'));
         for (const f of Object.values(state.facts).filter(f=>ids.has(f.s) && f.visibility !== 'secret' && /offer|promise|guide|escort|broker|lead/i.test(`${f.p} ${f.o}`)).slice(-4)) facts.push(`${f.s}: ${f.p} ${String(f.o).slice(0,200)} (context only, no movement authorization)`);
@@ -962,6 +967,31 @@ function clarifyPanel(question, options, waiting = []) {
         waiting.length ? `Also waiting with it: ${waiting.join(', ')}.` : '', 'Nothing was spent or rolled; answer and send your message again.'].filter(Boolean).join('\n');
 }
 
+// A quote can be genuine and still belong to a different actor. A refused local
+// identity blocks substitution even with just one candidate. When both exist,
+// words distinctive of another visible peer are evidence for a question only.
+// Neither test chooses an ID. The host validates explicit HUD choices separately.
+function targetQuestion(state, content, cmd) {
+    const target = typeof cmd.target === 'string' ? cmd.target : null;
+    const ids = cmd.targets?.length ? cmd.targets : target ? [target] : [];
+    if (ids.some(id => disputedTarget(state, id)) || (!ids.length && state.last?.rejected?.some(unresolvedSighting))) return TARGET_UNCLEAR;
+    const selected = state.entities?.[ids[0]];
+    if (selected?.kind !== 'creature' || ids.length !== 1 || !cmd.quote) return null;
+    const peers = state.scene.present.filter(id => state.entities[id]?.kind === 'creature'
+        && sameName(state.entities[id].species, selected.species) && attackTargetHere(state, id));
+    if (peers.length < 2) return null;
+    const chosen = (target && namedPeer(state, content, target, cmd.quote)?.id) || ids[0];
+    if (!peers.includes(chosen)) return null;
+    const actor = state.entities[chosen];
+    const marks = e => keyWords(e.traits || e.descriptors?.[0]).filter(w => w.length >= 5);
+    const own = new Set([...marks(actor), ...keyWords(actor.species)]);
+    const said = keyWords(cmd.quote);
+    const pointsElsewhere = id => marks(state.entities[id]).some(w => !own.has(w)
+        && (said.includes(w) || said.includes(w + 'd') || said.includes(w + 'ed')));
+    if (peers.some(id => id !== chosen && pointsElsewhere(id))) return 'The description matches another target. Which one do you mean? Select the target in the HUD.';
+    return null;
+}
+
 /**
  * .190 (stage 4B, plan C4): a step outside a fight that moves him relative to nobody here, or a flight with no fight to
  * flee: the planner is asked once more what he does (the bounded hint repair, src/v4/runtime.js planMessage); the
@@ -1056,6 +1086,12 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     // Hotfix c.6.6.18 (live 20.10.2026: "*i say* Thornash *and throw the scroll at them*" used the scorchburst scroll up
     // and the story burned the beetles): a held thing with an offensive effect profile, used, is an attack made with it
     commands = commands.map((c) => { const a=itemAttack(c,content,state); return a && hudSeqs.includes(c.seq) ? {...a,target:c.target || null} : a || c; });
+    if (state) for (const c of commands) {
+        if (c.type !== 'use_skill' || hudSeqs.includes(c.seq)
+            || !(c.item || skillOf(content, c.skill || ctx.basic, state)?.attack)) continue;
+        const question = targetQuestion(state, content, c);
+        if (question) return { route: 'panel', panel: clarifyPanel(question, []), notes: [] };
+    }
     // Patch 7.2: in a fight a restorative he drinks is his main action, as a skill (one per Turn, Core #12/#24)
     if (ctx.fight) commands = commands.map((c) => itemRestore(c, content, state) || c);
     const switches=ctx.fight ? commands.filter(c=>c.type==='equip') : [];

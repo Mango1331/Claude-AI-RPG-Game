@@ -45,6 +45,16 @@ export const REJECTION_VISIBILITY = {
     world_rule: 'detail', met_without_arrival: 'detail',
 };
 
+// A sighting with no separate identity affects the next target choice. A refused group
+// action, an offstage report or a sound in hiding must not disclose a new actor.
+export function unresolvedSighting(refusal) {
+    const d = refusal?.item;
+    return !!d && ['group_unclear', 'identity_ambiguous'].includes(refusal.rule)
+        && ['creature.new', 'person.new', 'person'].includes(d.type)
+        && d.present !== false && d.here !== false && !d.away && !d.unseen && !d.across
+        && (!d.life || d.life === 'alive');
+}
+
 /** Did the engine book the recovery an engine_recovery refusal names? (its paid treatment, or his rest's recovery) */
 function recoveryBooked(refusal, { state = null, after = null } = {}) {
     const who = refusal.item?.who || 'pc';
@@ -61,6 +71,7 @@ function recoveryBooked(refusal, { state = null, after = null } = {}) {
  * state after it), threadFlagOnly (the changed flag of a thread that is no request or plan, whose update stands)}.
  */
 export function rejectionLevel(refusal, ctx = {}) {
+    if (unresolvedSighting(refusal)) return 'player';
     const rule = refusal?.rule;
     const base = REJECTION_VISIBILITY[rule] || 'detail';
     if (base !== 'audit') return base;

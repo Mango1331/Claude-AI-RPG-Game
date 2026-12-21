@@ -5,6 +5,7 @@
 // standard results stand) and a P booking left open because of an unclear identity. The correction block of the next
 // narrator context keeps only P corrections: a correction that belongs to a D/V/S refusal is dropped there.
 // Display and context only: nothing here changes a record or the world.
+import { unresolvedSighting } from './rejection_visibility.js';
 
 /**
  * The refusal reasons classed D/V/S (tests/corpus/target/klassifikation.json, `ablehnungsregeln`, Paket 1); every other
@@ -100,14 +101,17 @@ export function replyHints(reply) {
     if (incomplete) hints.push({ kind: 'incomplete', ...incomplete });
     const open = openPBookings(reply);
     if (open.length) hints.push({ kind: 'open_p', what: open.map((x) => x.what).filter(Boolean) });
+    if (events.some(e => e?.t === 'delta.rejected' && unresolvedSighting(e.d))) hints.push({ kind: 'unresolved_target' });
     return hints;
 }
 
+const TARGET_HINT = 'Unclear identity. No separate target was added. Check the scene or swipe to retell.';
 const clean = (x) => String(x).replace(/[<>`]/g, '');
 /** The System lines of the hints (the world panel, English as its other lines); the coupled journey has its own line. */
 export function hintPanelLines(reply) {
     const lines = [];
     for (const h of replyHints(reply)) {
+        if (h.kind === 'unresolved_target') { lines.push(TARGET_HINT); continue; }
         if (h.kind === 'overreach') lines.push(`OVERREACH — the reply decided for Alaric what he had not decided (${clean(h.what.slice(0, 2).join('; '))}); it was not applied · swipe to retell`);
         else if (h.kind === 'incomplete') lines.push(`WORLD TAKEOVER INCOMPLETE — ${incompleteWhy(h)}. This turn’s results stand · Apply again · Swipe`);
         else if (h.kind === 'open_p') lines.push(`BOOKING OPEN — ${h.what.length ? clean(h.what.slice(0, 2).join('; ')) : 'a transfer of the reply'}: unclear who was meant, nothing was booked · swipe to retell`);
@@ -119,6 +123,7 @@ export function hintPanelLines(reply) {
 export function hintCardItems(reply) {
     const items = [];
     for (const h of replyHints(reply)) {
+        if (h.kind === 'unresolved_target') { items.push({ tone: 'warn', text: TARGET_HINT }); continue; }
         if (h.kind === 'overreach') items.push({ tone: 'warn', text: `Unauthorized action ignored${h.what.length ? `: ${h.what[0].slice(0, 60)}` : ''} · Swipe` });
         else if (h.kind === 'coupled') items.push({ tone: 'warn', text: 'Journey conflict · Swipe' });
         else if (h.kind === 'trade') items.push({ tone: 'warn', text: 'Purchase conflict · Swipe' });

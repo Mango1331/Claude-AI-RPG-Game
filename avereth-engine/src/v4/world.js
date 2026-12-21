@@ -80,6 +80,8 @@ import { sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, 
 // the one narration check a P path reads (a paid treatment of a party member, case recover)
 import { threadById, planWindow } from '../threads.js';
 
+const reportedTrade = trade => ['smith', 'armor', 'arcane', 'herbs', 'loot', 'goods'].includes(trade);
+
 // Decision Ownership as an assertion (tests/helpers.js switches it on for the whole suite): every event of an extractor
 // delta must be a kind its type may write (src/v4/ownership.js DELTA_WRITES); off in the product
 // the predicates of a fight's moment (selective persistence: they end with the fight) and the words of a lasting mark
@@ -1519,7 +1521,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (kind === 'npc' && d.role && created.length && !truth(s, created[0], 'occupation').length) occupation(created[0], d.role);
         // Handel Stufe 1.1 (Fachplan Handel 11 §7.2; delta-2.4-trade): das typisierte Gewerbe einer neuen Person, einmal
         // gemeldet; tradeOf (counter.js) liest es vor Rolle, Ort und Mustern
-        if (kind === 'npc' && created.length && ['smith', 'armor', 'arcane', 'herbs', 'loot', 'goods'].includes(d.trade) && !s.entities[created[0]]?.trade)
+        if (kind === 'npc' && created.length && reportedTrade(d.trade) && !s.entities[created[0]]?.trade)
             emit({ t: 'entity.updated', d: { id: created[0], set: { trade: d.trade } } });
         // Patch 9A.1: the weapon a new person holds ready (person.new armed), as their fact; their sheet takes it when it is
         // first built (src/engine.js rulesetTwoPerson)
@@ -2217,7 +2219,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // does (a bandit, a hedge mage), fixed now; 'commoner' when no role template fits
                     const template = templateFor(content, [...descriptors, traits].join(' '), rulesetOf(s))?.id || 'commoner';
                     const home = cPath ? (typeof d.home === 'string' && s.places[d.home] ? d.home : where ? homeFor(d.role, where) : null) : null;
-                    emit({ t: 'entity.created', d: { entity: { id, kind: 'npc', name: d.name ? String(d.name).slice(0, 60) : null, descriptors, traits, status: 'alive', location: where ? locationOf(s, where) : s.scene.location, ...(home ? { home } : {}), ...(where && where !== s.scene.at ? { at: where, away: { where, since: s.clock.minute } } : {}), template, met: false } } });
+                    emit({ t: 'entity.created', d: { entity: { id, kind: 'npc', name: d.name ? String(d.name).slice(0, 60) : null, descriptors, traits, status: 'alive', location: where ? locationOf(s, where) : s.scene.location, ...(home ? { home } : {}), ...(where && where !== s.scene.at ? { at: where, away: { where, since: s.clock.minute } } : {}), template, met: false, ...(reportedTrade(d.trade) ? { trade:d.trade } : {}) } } });
                     refs.set(normText(d.ref), id);
                     for (const k of d.aliases || []) refs.set(normText(k), id);
                     if (d.namesake_of) emit({ t: 'entity.updated', d: { id, set: { namesake_of: d.namesake_of } } });
@@ -5729,7 +5731,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Handel Stufe 1.5 (Fachplan Handel 11 §7.2, R3; GPT-Korrektur 4): kauft dieser Käufer alle Posten zur Engine-Zeile
         // (ankaufGold), wird das erzählte Gebot nicht erfasst: es gilt der Ankaufspreis, der erzählte Betrag ist told
         // (nur wo das Gebot sonst fest und bindend erfasst würde; ein bedingtes oder unbelegtes bleibt, was es war: nichts Bindendes)
-        const ankauf = cPath && !t.contradicted && Number.isSafeInteger(t.price) && t.terms === 'firm' ? lines.map((l) => ankaufGold(s, content, buyer, l.object, l.qty)) : [];
+        const ankauf = cPath && !t.contradicted && Number.isSafeInteger(t.price) && t.terms === 'firm' ? lines.map((l) => ankaufGold(s, content, buyer, l.object, l.qty, { firmBid:true })) : [];
         if (ankauf.length && ankauf.every(Number.isSafeInteger)) {
             const sum = ankauf.reduce((n, x) => n + x, 0);
             const said = Number.isSafeInteger(t.price) ? t.price : d.price_gold;

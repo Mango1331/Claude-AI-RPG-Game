@@ -14,6 +14,6 @@ test('Current product contracts match the reviewed revisions', async () => {
     }, {
         planner: 'plan-c2.3-handover', // Separate physical transfer and settlement
         extract: 'extract-6.6-life', delta: 'delta-2.5-life', // U40: creature.life
-        board: 'board-engine-1', narrator: 'Contract revision: exploration-C',
+        board: 'board-engine-1', narrator: 'Contract revision: exploration-D',
     });
 });

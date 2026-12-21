@@ -11,7 +11,7 @@ export const ENGINE_VERSION = '4.3.0-c.6.6.334';
 // world.js corrections), not the card: its revision stays the one of .282
 // User29 P18 (.288): the card's people rule gains the name rule (no new person by a known person's name; NEW NAMES first)
 // User30 .289 changes no model contract on the card (planner, extractor vocabulary and engine lines only): it stays .288
-export const NARRATOR_CONTRACT_REVISION = 'Contract revision: exploration-C';
+export const NARRATOR_CONTRACT_REVISION = 'Contract revision: exploration-D';
 
 export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
 

@@ -68,7 +68,7 @@ test('C · the optional voice follows risk, actual signs and revisits, without c
         if(r.camp || r.ruin) {
             assert.ok(line.includes((r.camp || r.ruin).sign));
             if (r.camp) for(const secret of [r.camp.name,r.camp.leader]) assert.ok(!line.includes(secret));
-        } else if (r.adventurers) assert.match(line,/weapons/);
+        } else if (r.adventurers) assert.match(line,/other travellers/);
         else if (row.risk>=3) assert.match(line,/High risk/);
         else assert.doesNotMatch(line,/High risk/);
         assert.equal(wildBrief(s,content,{...o,auth:{...o.auth,gos:o.auth.gos.concat(o.auth.gos)}}),'');

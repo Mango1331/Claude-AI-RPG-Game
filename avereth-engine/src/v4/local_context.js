@@ -116,13 +116,13 @@ function firstView(s,at,place,terrain) {
     const range=rangePreview(place.atlas);
     const sign=range?.camp?.sign || range?.ruin?.sign;
     if (sign) {
-        const source=range.camp?'distant watchfires':'old masonry';
+        const source=range.camp?'signs of occupation':'a trace of old work';
         return 'A chance to notice '+source+': '+sign+'. Show the sign in its terrain. Leave the source, occupants and approach for actual scouting.';
     }
     if (range?.adventurers)
-        return 'There may be company here. Let the sound of weapons carry from out of sight, with a clear direction. Leave the source for him to follow.';
+        return 'There may be company here. Consider signs of other travellers at work. Give a clear direction if they are near. Leave the source for him to follow.';
     if (terrain?.risk>=3)
-        return 'High risk. Bring a living local group into view pursuing its own goal. Give count and a way round. Let another traveller or the terrain complicate its task. No forced encounter.';
+        return 'High risk. Favour a local group already busy here. Show its purpose, exact number within the local range and a way round. The terrain can complicate its task. No forced encounter.';
     return 'Give this landscape one usable feature, an independent traveller or the visible work of a local species. Let distance and cover matter.';
 }
 

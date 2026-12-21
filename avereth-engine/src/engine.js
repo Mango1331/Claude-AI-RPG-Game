@@ -1,3 +1,4 @@
+import {reunitedHere} from './v4/party_return.js';
 import {patternMemory} from './v4/monster_patterns.js';
 import {rescueAfterCombat} from './v4/rescue.js';
 import { mintGear } from './gear.js';
@@ -1171,6 +1172,10 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
             const companion=sharedFight(enc) && !!enc.participation[c.id];
             const lost=companion && (!!pcC.current.escaped !== !!c.current.escaped);
             if (lost || !companion && (c.current.escaped || (cPath && pcC.current.escaped && c.side === 'hostile' && s.scene.present.includes(c.id)))) {
+                // A follower's entity.at may still name the town where they joined.
+                if (e.kind==='npc' && !c.current.escaped && e.at!==s.scene.at && (lost ||
+                    membersOf(s).some(m=>m.lastContact?.encounter===enc.id && m.lastContact.danger.includes(c.id))))
+                    emit({t:'entity.updated',d:{id:c.id,set:{at:s.scene.at}}});
                 emit({ t: 'scene.left', d: { id: c.id } });
                 // 4.3.0-c.6.6.6: one that fled the fight itself is driven off, as the engine saw it (src/v4/guild.js defeatTally)
                 if (cPath && c.current.escaped && !companion) {
@@ -1214,6 +1219,7 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
                 if (back.length) out.arrows = back.map((a) => ({ name: a.name, qty: a.qty }));
             }
         }
+        if (cPath) reunitedHere(s,enc).forEach(emit);
         out.ended = end.summary;
     } else {
         out.next = `Alaric's Turn (Round ${enc.round})`;

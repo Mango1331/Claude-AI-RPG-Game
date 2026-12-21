@@ -8,6 +8,7 @@ import { formatGold } from '../../economy.js';
 import { formatClock } from '../../util.js';
 import { dayPart } from '../../v4/settlement.js';
 import { placeName, placeTrail } from '../../v4/domain.js';
+import { separationNote } from '../../v4/party_return.js';
 import { membersOf } from '../../party.js';
 import { knownHandle, visibleHere } from './visibility.js';
 
@@ -28,7 +29,7 @@ export function statusModel(s, content) {
         const fight = here && s.encounter?.combatants?.[id];
         const sheet = observed?.sheet, stats = sheet && deriveCharacter(sheet, content);
         return [{
-            id, label: knownHandle(s, content, id), mode: m.mode, here, lastSeen: here ? null : m.lastSeen?.minute ?? null,
+            id, label: knownHandle(s, content, id), mode: m.mode, here, separated: separationNote(s,m), lastSeen: here ? null : m.lastSeen?.minute ?? null,
             hp: fight?.current?.hp ?? sheet?.hp ?? null, max: fight?.fixed?.max_hp ?? stats?.maxHp ?? null,
             mp: fight?.current?.mp ?? sheet?.mp ?? null, maxMp: fight?.fixed?.max_mp ?? stats?.maxMp ?? null,
             sta: fight?.current?.sta ?? sheet?.sta ?? null, maxSta: fight?.fixed?.max_sta ?? stats?.maxSta ?? null,

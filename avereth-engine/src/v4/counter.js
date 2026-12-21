@@ -184,10 +184,15 @@ function resale(s, content, kind, obj) {
  * die Ankaufszeile der Engine (75 % für Material, 50 % sonst), für jeden Käufer gleich in HUD und Freitext; null, wo er
  * es nicht kauft oder das Objekt keinen Engine-Wert hat (dann bleibt ein erzähltes Gebot erfasst).
  */
-export function ankaufGold(s, content, buyer, objectId, units) {
+export function ankaufGold(s, content, buyer, objectId, units, { firmBid = false } = {}) {
     const obj = tradeObject(s, content, objectId);
     if (!obj || !positive(units) || !available(s, buyer)) return null;
-    const each = resale(s, content, tradeOf(s, buyer, content), obj);
+    // A firm bid establishes demand for this lot, even outside the buyer's
+    // normal stock. Encounter trophies still use their regular material rate.
+    // No extra counter offers or profession change for the bidder.
+    const trophy = firmBid && obj.kind === 'resource' && obj.source?.how === 'loot' &&
+        obj.source.encounter && obj.material && positive(obj.value_gold);
+    const each = resale(s, content, trophy ? 'loot' : tradeOf(s, buyer, content), obj);
     return positive(each) ? each * units : null;
 }
 

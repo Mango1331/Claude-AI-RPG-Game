@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { foldChat } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
-import { counterOffers, bookOf } from '../../src/trade_input.js';
+import { counterOffers, bookOf, tradeDraft } from '../../src/trade_input.js';
 import { tradeOf, ankaufGold } from '../../src/v4/counter.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { applyWorld } from '../../src/v4/world.js';
@@ -103,4 +103,49 @@ test('Handel 1.5 / GPT-Korrektur 4: a firm narrated bid for engine-valued goods 
     assert.equal(bid?.price_gold, 88, 'the engine price, not the narrated 120');
     assert.ok(r.system.some((x) => /^CONFIRMED PRICE — .* buys .*Wolf Pelt.* · 88 Gold \(quoted 120 gold, confirmed price applies\)$/.test(x)), JSON.stringify(r.system));
     assert.deepEqual(r.events.filter((e) => e.t === 'delta.rejected' && e.d.rule === 'price_told').map((e) => [e.d.item.told_gold, e.d.item.price_gold]), [[120, 88]]);
+});
+
+test('Trade · the profession given on first mention survives arrival without changing an established trade',()=>{
+    const s=fold(shopChat(content,'smith'));
+    s.last.outcome={c:true};
+    const report=(state,line)=>applyWorld(state,content,{expected:{},deltas:[{seq:1,type:'person',...line}]},
+        {msg:99,prose:line.here?'Hal, the same factor from before, is here again.':'A merchant named Hal trades in hides.'});
+    const away=report(s,{ref:'hal',name:'Hal',role:'factor',here:false,trade:'loot'});
+    const t=structuredClone(s);
+    for(const ev of JSON.parse(JSON.stringify(away.events)))applyEvent(t,ev);
+    const id=Object.values(t.entities).find(e=>e.name==='Hal').id;
+    assert.ok(!t.scene.present.includes(id));
+    assert.equal(t.entities[id].trade,'loot');
+    const met=report(t,{id,here:true,role:'factor',trade:'smith'}).state;
+    assert.ok(met.scene.present.includes(id));
+    assert.equal(tradeOf(met,id,content),'loot');
+});
+
+test('Trade · a firm bid from outside the usual trade uses the trophy tariff only for engine loot',()=>{
+    for(const trophy of [true,false]){
+        const s=fold(shopChat(content,'smith'));
+        s.last.outcome={c:true};
+        const id='obj.test.pelt';
+        s.objects[id].source=trophy?{how:'loot',encounter:'enc.t3'}:{how:'found'};
+        assert.equal(ankaufGold(s,content,party,id,8),null,'no counter demand');
+        const said='120 gold for the eight pelts';
+        const r=applyWorld(s,content,{expected:{},deltas:[{seq:1,type:'bid',buyer:party,lines:[{object:id,qty:8}],
+            price_gold:120,said,phase:'firm',condition:null,pricing:{basis:'total',quote:said}}]},
+            {msg:50,prose:'Maren weighs the pelts. "'+said+'."'});
+        const t=structuredClone(s);
+        for(const e of JSON.parse(JSON.stringify(r.events)))applyEvent(t,e);
+        const row=bookOf(t,content).find(x=>x.object===id && x.side==='sell');
+        const price=trophy?88:120;
+        assert.equal(row?.price,price);
+        assert.equal(r.system.some(x=>x.includes('88 Gold (quoted 120 gold')),trophy);
+        assert.equal(coin(t),coin(s));
+        assert.equal(t.objects[id].holder.entity,'pc');
+        const draft={kind:'trade.accept',party,offer:row.offer,rows:[{id:row.line,units:8}]};
+        assert.equal(tradeDraft(t,content,draft).selection.total_gold,price);
+        const text='I sell my wolf pelts to Maren for '+price+' gold.';
+        const deal=run(t,[SELL(t,id,text)],text);
+        assert.equal(coin(deal.state),coin(s)+price,deal.out.actions.join());
+        assert.equal(deal.state.objects[id].holder.entity,party);
+        assert.equal(tradeDraft(deal.state,content,draft).ok,false);
+    }
 });

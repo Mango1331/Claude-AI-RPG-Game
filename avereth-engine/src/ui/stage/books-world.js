@@ -138,10 +138,13 @@ function partner(ctx, m) {
             'Asking uses your combat turn. They decide whether to help.' : 'They decide whether to accept.') +
         note(options.some(o => o.kind === 'protect') ? 'Protectors attack anyone who hits the selected person. They do not intercept blows.' : '') +
         act(s.encounter && lead ? 'Order' : 'Request tactics', request, '', !tactic.current()) : '';
-    const details = partyView(s, c, false, id).slice(1).filter(line => !line.startsWith('HP '));
+    const details = partyView(s, c, false, id).slice(1).filter(line => !line.startsWith('HP ') && line!==m.separated);
+    const follow = s.party.members[id]?.lastContact && ctx.model.controls.find(a=>a.act==='follow' && a.ref===id);
     return `<div class="bb-person">${seal({ id, label: m.label, kind: 'npc', side: 'ally' })}<div>
-        ${title(m.mode === 'wait' ? 'Waiting' : 'Following', m.label)}${m.here ? button('View person', () => api.open('people', id)) :
+        ${title(m.separated ? 'Left behind' : m.mode === 'wait' ? 'Waiting' : 'Following', m.label)}${m.here ? button('View person', () => api.open('people', id)) :
             note('Last known status ' + when(m.lastSeen))}</div></div>
+        ${m.separated ? note(m.separated) : ''}
+        ${follow ? act(follow.label, () => command('#party follow '+id),'bb-highlight') : ''}
         ${pools([['HP', m.hp, m.max], ['MP', m.mp, m.maxMp], ['STA', m.sta, m.maxSta]])}
         ${choose}${details.length ? '<h4>Experience & agreements</h4>' + details.map(note).join('') : ''}`;
 }
@@ -166,7 +169,7 @@ export function partyBook(ctx) {
         return act(a.label, danger ? () => ask(a.label + '?', 'Confirm', send) : send,
             ['remove', 'disband'].includes(a.act) ? 'bb-warn' : '');
     }
-    if (ui.tab === 'members') return nav + browse(pc.party, m => m.label, m => m.here ? 'Nearby' : 'Last known status',
+    if (ui.tab === 'members') return nav + browse(pc.party, m => m.label, m => m.here ? 'Nearby' : m.separated ? 'Left behind' : 'Last known status',
         m => partner(ctx, m), { empty: 'No companions yet. Meet people under “Invites & help”.' });
     if (ui.tab === 'controls') return nav + '<div class="bb-scroll" tabindex="0">' + title('Party', 'Agreements & management') +
         `<div class="bb-stack">${controls.filter(a => !['invite', 'help'].includes(a.act)).map(control).join('') ||

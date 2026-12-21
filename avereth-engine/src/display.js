@@ -345,6 +345,7 @@ export function worldPanel(state, content, reply = {}) {
  * (engine.js openCommitted), everyone's HP, and who acts next.
  */
 import { visibleToPc, observedRecord } from './party_line.js';
+import { separatedThisTurn } from './v4/party_return.js';
 import { offerCard } from './v4/items.js';
 function visibleBoard(state,b) {
     if(!b || !state.scene?.concealed?.length)return b;
@@ -424,7 +425,7 @@ function targetsLine(b) {
 function boardLines(state, b) {
     const name = namer(state, b);
     const out = [sys(`HP: ${b.hp.map((x) => `${name(x.id)} ${x.hp}/${x.max}${x.state ? ` (${x.state})` : ''}`).join(' · ')}`)];
-    const range = b.hp.filter((x) => x.band && !x.state);
+    const range = b.hp.some(h=>h.id==='pc' && h.state==='fled') ? [] : b.hp.filter((x) => x.band && !x.state);
     if (range.length) out.push(sys(`Range: ${range.map((x) => `${name(x.id)} ${x.band}${x.cover && x.cover !== 'none' ? ` (${x.cover} cover)` : ''}`).join(' · ')}`));
     // arrows only for someone who carries a quiver or arrows (the Pre-Test-5 Warrior's fight showed "Arrows 0")
     const arrows = state.entities.pc?.sheet?.equipment?.quiver || b.pc.arrows > 0 ? ` · Arrows ${b.pc.arrows}` : '';
@@ -516,7 +517,10 @@ function endLines(state, content, name, e, levelups = [], loot = null, rewardLin
     const fates = [...e.defeated.map((id) => `${name(id)} defeated`), ...e.escaped.filter((id) => id !== 'pc').map((id) => `${name(id)} escaped`)];
     if (e.pc_dead) fates.push(`${name('pc')} is dead`);
     if (e.reason==='negotiated') fates.push('settlement agreed');
-    if (e.pc_escaped) fates.push(`${name('pc')} escaped`);
+    if (e.pc_escaped) {
+        fates.push(`${name('pc')} escaped`);
+        for (const id of separatedThisTurn(state)) fates.push(name(id)+' left behind');
+    }
     const sheet = state.entities.pc.sheet;
     const xp = e.xp_awarded ? ` · +${e.xp_awarded} XP → XP ${sheet.xp}/${sheet.level * content.rules.progression.xp_to_next_per_level}` : '';
     // Prototype C (4.3.0-c.6.6.5): the automatic loot the fight's end booked (src/v4/loot.js), what came in by this fight
@@ -584,6 +588,7 @@ function recordLines(name, r) {
     const change = String(r.change || '').replace(/ -> /g, ' → ');
     // N5 B (Mechanikrunde, ENT-421): his step made, the attack with it still out of reach not made
     if (r.kind === 'move' && r.attack_not_made) return [sys(`${who}: moves ${r.dir}${change ? ` (${change})` : ''}`), sys(`ATTACK NOT MADE — ${r.attack_not_made}. Nothing spent for it.`)];
+    if (r.kind==='flee' && r.escaped===false) return [sys(who+': escape failed')];
     if (r.kind === 'move' || r.kind === 'flee') return [sys(`${who}: ${r.kind === 'flee' ? 'flees' : `moves ${r.dir}`}${change ? ` (${change})` : ''}${r.escaped ? ' — ESCAPED' : ''}${r.why ? ` — ${r.why}` : ''}`)];
     // .282 K9 (S2): two steps, the whole turn
     if (r.kind === 'sprint') return [sys(`${who}: sprints ${r.dir} (whole turn${change ? `: ${change}` : ''})${r.why ? ` — ${r.why}` : ''}`)];

@@ -15,6 +15,10 @@ import { unlistedOf, unlistedField, unlistedDecision, headNoun, namedIn, NOT_IN_
 import { witnessedOccupants } from '../../src/v4/living.js';
 import { trueDungeonOf } from '../../src/v4/dungeon.js';
 import { UNLISTED_RULE } from '../../src/v4/planner.js';
+import { actionPrefix } from '../../src/action_input.js';
+import { turnChanges } from '../../src/ui/model/turn_changes.js';
+import { hintCardItems } from '../../src/v4/reply_hints.js';
+import { rejectionLevel } from '../../src/v4/rejection_visibility.js';
 
 const content = await loadProductContent();
 const HALL = 'loc.alderwatch.guild_hall';
@@ -201,6 +205,104 @@ test('P4-R creature negatives: not in the last reply, here:false, or no creature
         assert.match(r.panels.join('\n'), /\[SYSTEM \/\/ ATTACK — TARGET NEEDED\][\s\S]*Nothing was spent or rolled\./);
         assert.ok(!created(g).length && !g.state().encounter);
     }
+});
+
+// Two separate sightings of the same kind. The second may or may not have a
+// confirmed identity. The player never selects the first animal in the text.
+async function twoSightings(more = null, withGuard = false) {
+    const g = await campaign(content);
+    for (const [ref, desc, stronger] of [['old', 'ivory ears', null], ['new', 'white blaze', true]]) {
+        await say(g, 'I look across the verge.');
+        const guard = withGuard && !stronger;
+        await g.reply(`The grey wolf by the tree has ${desc}.${guard ? ' Milo, a guard, stands nearby.' : ''}`, { expected: {}, deltas: [{
+            seq: 1, type: 'creature.new', life: 'alive', ref, species: 'grey wolf', anchor: 'wolf', desc: [desc],
+            count: 1, present: true, band: 'SHORT', stronger, more: stronger && more, threat: !!stronger || guard,
+        }, ...(guard ? [person(2, 'milo', 'Milo', 'guard', 'a guard', g.state().scene.at)] : [])] });
+    }
+    return g;
+}
+const lance = target => ({ type: 'use_skill', skill: 'mage.flame_lance', target, quote: 'cast Flame Lance at the wolf with the white blaze' });
+const stepAndFire = (g, target) => say(g, 'I spare the first. I creep to the tree and cast Flame Lance at the wolf with the white blaze.',
+    { ...GO({ scene: 'the tree' }, 'I creep to the tree'), manner: { kind: 'stealth', scope: 'action' } }, lance(target));
+
+test('Unresolved sighting reaches the planner and turn card. A valid quote and an existing ID do not authorize a substitute or its approach', async () => {
+    const g = await twoSightings();
+    const s = structuredClone(g.state()), answer = g.record(g.chat.length - 1);
+    assert.deepEqual(s.scene.present, ['pc', 'mon.old']);
+    const refusal = s.last.rejected.find(r => r.rule === 'group_unclear');
+    assert.equal(rejectionLevel(refusal), 'player');
+    const { items } = turnChanges(g.state(g.chat.length - 2), s, lastUser(g), answer, content);
+    assert.ok(items.some(i => i.tone === 'warn' && /No separate target/.test(i.text)));
+    assert.match(answer.panel, /No separate target/);
+    const llm = g.llm, calls = [];
+    g.llm = async req => { calls.push(req); return llm(req); };
+    const r = await stepAndFire(g, 'mon.old');
+    assert.deepEqual(calls.map(c => c.purpose), ['plan']);
+    assert.match(calls[0].messages.at(-1).content, /Identity unresolved for "grey wolf white blaze"/);
+    assert.equal(r.action, 'panels');
+    assert.match(r.panels[0], /CLARIFY[\s\S]*HUD[\s\S]*Nothing was spent/);
+    assert.deepEqual(lastUser(g).events, []);
+    assert.deepEqual(g.state(), s);
+    const saved = foldChat(JSON.parse(JSON.stringify(g.chat)));
+    assert.deepEqual(saved.state, s);
+    assert.deepEqual(validateState(saved.state, content), []);
+
+    // Neither the fallback by head noun nor an implicit attack may bypass the question.
+    const u = { ...lance({ new: 'the grey wolf' }), unlisted: { kind: 'creature', name: 'grey wolf', here: true } };
+    assert.equal(unlistedDecision(s, content, u).result.status, 'clarify');
+    for (const command of [u, lance(null)]) {
+        const again = await say(g, command.quote, command);
+        assert.equal(again.action, 'panels');
+        assert.deepEqual(g.state(), s);
+    }
+});
+
+test('Two actual IDs stay separate. A conflicting description asks, the matching target gets the attack', async () => {
+    const g = await twoSightings(true), s = structuredClone(g.state());
+    assert.deepEqual(s.scene.present, ['pc', 'mon.old', 'mon.new']);
+    assert.equal(s.entities['mon.new'].variation, 'strong');
+    assert.equal((await stepAndFire(g, 'mon.old')).action, 'panels');
+    assert.deepEqual(g.state(), s);
+    await stepAndFire(g, 'mon.new');
+    assert.equal(outcomeOf(g)?.records.find(r => r.actor === 'pc' && r.kind === 'attack')?.target, 'mon.new');
+    assert.deepEqual(validateState(g.state(), content), []);
+});
+
+test('A combined request for help cannot book an agreement ahead of a target question', async () => {
+    const g = await twoSightings(null, true), s = structuredClone(g.state());
+    const ask = { type: 'party', act: 'help', who: byName(s, 'Milo').id, quote: 'Milo, help me!' };
+    const before = g.calls.length;
+    const r = await say(g, 'Milo, help me! I cast Flame Lance at the wolf with the white blaze.', ask, lance('mon.old'));
+    assert.equal(r.action, 'panels');
+    assert.deepEqual(g.calls.slice(before).filter(c => c.purpose === 'party_decision'), []);
+    assert.deepEqual(lastUser(g).events, []);
+    assert.deepEqual(g.state(), s);
+});
+
+test('A deliberate HUD choice after clarification stays executable without another model decision', async () => {
+    const g = await twoSightings();
+    assert.equal((await stepAndFire(g, 'mon.old')).action, 'panels');
+    const selection = { id: 'my-choice', kind: 'attack', skill: 'mage.flame_lance', target: 'mon.old' };
+    const input = { v: 1, id: 'test', revision: 1, origin: { avatar: 'test', file: 'test' }, base_revision: actionPrefix(g.chat),
+        encounter: null, mode: 'hud_roleplay', selection, text: 'Flame Lance on Grey Wolf A' };
+    g.chat.push({ mes: input.text, is_user: true, extra: { avereth_action_input: input } });
+    let calls = 0;
+    await prepareGenerationAsync(g.chat, content, { settings: { planner: true }, llm: async () => { calls++; } });
+    assert.equal(calls, 0);
+    assert.equal(outcomeOf(g)?.records.find(r => r.actor === 'pc' && r.kind === 'attack')?.target, 'mon.old');
+});
+
+test('A refused group action or hidden sighting does not disclose an alternative. An unrelated target is still attackable', async () => {
+    for (const item of [{ type: 'position' }, { type: 'creature.new', unseen: true }, { type: 'person', here: false }]) {
+        const d = { rule: 'group_unclear', item };
+        assert.equal(rejectionLevel(d), 'detail');
+        assert.deepEqual(hintCardItems({ events: [{ t: 'delta.rejected', d }] }), []);
+    }
+    const g = await twoSightings();
+    inject(g, [{ t: 'entity.created', d: { entity: { ...g.state().entities['mon.old'], id: 'mon.other', species: 'wild dog' } } },
+        { t: 'scene.entered', d: { id: 'mon.other', band: 'SHORT' } }]);
+    await say(g, 'I cast Flame Lance at the wild dog.', lance('mon.other'));
+    assert.equal(outcomeOf(g)?.records.find(r => r.actor === 'pc' && r.kind === 'attack')?.target, 'mon.other');
 });
 
 test('P4-R object: a thing the last reply shows here is made on the ground and taken in the same turn; here:false asks', async () => {

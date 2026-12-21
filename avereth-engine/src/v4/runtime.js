@@ -390,11 +390,13 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     // (the same single call), then the rest of his message on the state with it, as an invitation goes before a departure
     const helpAsked=pc?.type==='party' && pc.act==='help' && !before.encounter && pc.needs==null;
     if (helpAsked) {
-        const local=await partyControl(before,content,{act:'help',ref:pc.who,source:msg.mes,revision:actionPrefix(chat,u),quote:pc.quote},
-            messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
-        before=after(before,local.events);
         guarded.kept=rest.map(c=>c.needs===pc.seq ? {...c,needs:null} : c);
-        organisation=local;
+        // A targeting question suspends the entire opening, including the helper's decision.
+        if (mapPlan(guarded.kept, ctx, content, msg.mes, before, { orderedTurn: true }).route !== 'panel') {
+            organisation=await partyControl(before,content,{act:'help',ref:pc.who,source:msg.mes,revision:actionPrefix(chat,u),quote:pc.quote},
+                messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
+            before=after(before,organisation.events);
+        }
     }
     const recruitment=pc?.type==='party' && (pc.act==='invite' || pc.act==='offer' && !pc.agreement &&
         (!before.party?.members[pc.who] || before.party.members[pc.who].mode==='left'));

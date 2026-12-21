@@ -106,15 +106,20 @@ export function wildEncounter(s,content,mode,profile,key) {
     if (!here || here.area!==profile.area) return null;
     if (mode==='camp') return discover(s,content,here);
     const other=mode==='adventurers';
-    if (other ? !here.adventurers : mode!=='hunt') return null;
+    if (other ? !here.adventurers : mode!=='hunt' && mode!=='pack') return null;
     const prey=here.populations.filter(p=>!preyOnly(p.anchor));
     const pop=other ? prey.find(p=>p.key===key) || prey[0] : here.populations.find(p=>p.key===key);
     if (!pop) return null;
     const previous=Object.values(s.entities).filter(e=>e.source?.why==='wild hunt' &&
         e.source.population===pop.key && standing(s,e));
+    // A longer stakeout selects tracks from a social group. Surviving prey
+    // are never replaced with a fresh, more profitable group.
+    const seekGroup=mode==='pack';
+    if (seekGroup && (pop.group[1]<2 || previous.length)) return null;
+    const target=seekGroup ? {...pop,group:[Math.max(2,pop.group[0]),pop.group[1]]} : pop;
     const first='mon.foray.'+s.turn;
     if (!previous.length && s.entities[first]) return null;
-    const pack=previous.length?previous:huntPack(s,pop).map((m,i)=>({
+    const pack=previous.length?previous:huntPack(s,target).map((m,i)=>({
         id:i===0?first:first+'_'+(i+1),kind:'creature',name:null,species:m.species,anchor:m.anchor,level:m.level,
         type:m.special==='elite'?'elite':'normal',habitat:here.area,life_stage:'adult',
         group:first,dangerBirth:first,descriptors:[],traits:'',status:'alive',card:{},

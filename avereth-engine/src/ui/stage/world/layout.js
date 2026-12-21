@@ -165,6 +165,15 @@ aside{width:clamp(314px,24vw,375px)}
 #follow{padding:10px 15px}
 #follow span{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #book{min-height:65px}
+#grounds{margin:5px 13px 0;padding:5px 9px;border-radius:4px;color:var(--gold);font:14px var(--serif);background:#253e3c}
+#grounds .icon{width:17px;height:17px}
+#grounds[aria-expanded=true]{background:#365653}
+.grounds-filter{display:flex;gap:4px;margin-bottom:5px}
+.grounds-filter button,#more-grounds{flex:1;padding:6px 2px;background:#1a3539;color:var(--ink);border-radius:4px;font-size:12px}
+.grounds-filter button:hover,#more-grounds:hover{background:#315553}
+.grounds-filter button[aria-pressed=true]{color:#10262d;background:var(--gold)}
+#more-grounds{width:100%;margin-block:7px}
+.ground .badge{width:34px;flex:none;font-size:12px}
 #book summary,#title summary{color:var(--foam);cursor:pointer;padding:5px 0;font-size:13px}
 #book details.branch{padding-left:12px;border-left:1px solid var(--line)}
 #book details.branch>summary{color:var(--gold);font:17px/1.3 var(--serif)}
@@ -257,6 +266,7 @@ aside{width:clamp(314px,24vw,375px)}
   <section id="title"></section>
   <div id="tabs"><button id="places">Map</button><button id="tree">Places</button><button id="routes">Routes</button><button id="history">History</button><button id="quests">Objectives</button></div>
   <input id="search" type="search" autocomplete="off" placeholder="Find a place, district or shop…" aria-label="Search atlas">
+  <button id="grounds" aria-expanded="false" aria-controls="book" hidden>Hunting grounds</button>
   <section id="book"></section>
   <div id="confirm" hidden><label><input id="quiet" type="checkbox">Stealth</label>Travel starts when you send.</div>
   <div id="follow"></div>

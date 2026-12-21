@@ -68,11 +68,12 @@ import {regionalProfiles} from '../../../v4/habitats.js';
 
 // U40: public planning guidance only. Never project creatures, rare profiles or discovery state.
 // Regions have no individual risk rating. Use the upper median of their public districts.
-export function terrainGuide(id) {
+export function terrainEstimate(id) {
     const row=atlasPlaces.get(id);
-    if(!['scene','wild'].includes(row?.type))return '';
+    if(!['scene','wild'].includes(row?.type))return null;
     const ratings=(atlasChildren.get(id)||[]).filter(r=>r.type==='wild' && r.risk).map(r=>r.risk).sort((a,b)=>a-b);
-    const danger=riskLabels[row.risk || ratings[Math.floor(ratings.length/2)]];
+    const risk=row.risk || ratings[Math.floor(ratings.length/2)];
+    const danger=riskLabels[risk];
     const bands=[];
     for(const [lo,hi] of regionalProfiles(id).map(p=>p.levels).sort(([a],[b])=>a-b)){
         const prior=bands.at(-1);
@@ -80,7 +81,11 @@ export function terrainGuide(id) {
         else bands.push([lo,hi]);
     }
     const levels=bands.map(([a,b])=>a===b?a:a+'–'+b).join(' / ');
-    return danger && levels ? `Danger ${danger} · Recommended Lv ${levels} (estimate)` : '';
+    return danger && levels ? {risk,danger,bands,levels} : null;
+}
+export function terrainGuide(id) {
+    const estimate=terrainEstimate(id);
+    return estimate ? `Danger ${estimate.danger} · Recommended Lv ${estimate.levels} (estimate)` : '';
 }
 
 export function projectAtlas(state, content, index) {

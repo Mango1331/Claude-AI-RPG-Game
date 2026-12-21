@@ -2,16 +2,20 @@ import {rangePreview} from '../../v4/ranges.js';
 
 // Public terrain of a charted country only. Do not copy the profile itself
 // (identities, precise signs, rarity, secret addresses) into the atlas.
-export function rangeRumour(atlas) {
+export const signLabels={pack:'pack trails',smoke:'smoke beyond the road',stone:'old stonework',hunters:'other hunters'};
+export function rangeSigns(atlas) {
     const p=rangePreview(atlas);
-    if (!p) return '';
-    const signs=[
-        p.populations.some(o=>o.group?.[1]>1) && 'pack trails',
-        p.camp && 'smoke beyond the road',
-        p.ruin && 'old stonework',
-        p.adventurers && 'other hunters',
+    if (!p) return [];
+    return [
+        p.populations.some(o=>o.group?.[1]>1) && 'pack',
+        p.camp && 'smoke',
+        p.ruin && 'stone',
+        p.adventurers && 'hunters',
     ].filter(Boolean);
-    return signs.length ? 'Reports of '+signs.join(' · ') : '';
+}
+export function rangeRumour(atlas) {
+    const signs=rangeSigns(atlas);
+    return signs.length ? 'Reports of '+signs.map(k=>signLabels[k]).join(' · ') : '';
 }
 
 // Both controls create a normal, cancellable draft bound to the displayed

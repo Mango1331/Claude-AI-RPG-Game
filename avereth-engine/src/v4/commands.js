@@ -1906,7 +1906,7 @@ const HANDLERS = {
         const outing = envx?.c && envx.dice && expedition(s,content,c,ctx);
         if (outing) {
             const {minutes,pop,events,ids,note,kind,label,at}=outing;
-            const result={kind,ids,at};
+            const result={kind,ids,at,minutes,note};
             const record={what:label,stat:null,success:true,claimed:true,by:'engine',seq:c.seq,search:true,
                 at:s.scene.at,focus:keyOf(label),sig:placeState(s,s.scene.at),expedition:result,
                 ...(pop ? {hunt:true,quarry:{area:pop.area,population:pop.key,species:pop.species,

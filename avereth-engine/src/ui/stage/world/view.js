@@ -1,3 +1,4 @@
+import {groundsPanel} from './grounds.js';
 import {rangeRumour, searchDraft} from '../wild.js';
 import {chartedTrip} from '../../../v4/atlas_access.js';
 import {stageClock} from '../animation-clock.js';
@@ -392,6 +393,8 @@ const widths=new Map()
 const measure=document.createElement('canvas').getContext('2d')
 function el(id){return root.getElementById(id)}
 let page='world',mode='geo',tab='places',selected=null,tracking=null
+const huntFilters={rank:null,sign:null,count:8}
+const country=()=>chain(page==='world'?at:page)[1]
 const tabs=['places','tree','routes','history','quests']
 const flags={goals:true,services:true,finds:true,names:true}
 const filters={goals:'Quests and routes',services:'Services',finds:'Discoveries',names:'Place names'}
@@ -444,7 +447,12 @@ function contents(){
  stopRoutes()
  street?.();street=null
  const read=el('book')
- if(tab==='routes')read.innerHTML=panelBook.routes(query())
+ const land=country()
+ el('grounds').hidden=!!vault || !visited.has(land) || !['places','grounds'].includes(tab)
+ el('grounds').setAttribute('aria-expanded',String(tab==='grounds'))
+ el('search').placeholder=tab==='grounds'?'Find a region or sign…':'Find a place, district or shop…'
+ if(tab==='grounds' && visited.has(land))read.innerHTML=groundsPanel(model,api.content,land,huntFilters,query())
+ else if(tab==='routes')read.innerHTML=panelBook.routes(query())
  else if(query())read.innerHTML=panelBook.search(query())
  else if(tab==='tree')read.innerHTML=panelBook.tree()
  else if(tab==='history')read.innerHTML=panelBook.history()
@@ -630,7 +638,12 @@ function bar(){
  el('locate').onclick=jump
  el('quiet').checked=memory.atlas?.revision===api.revision && memory.atlas?memory.atlas.quiet:!!quietDefault
  el('quiet').disabled=!!(model.blocked||api.blocked)
- el('search').oninput=()=>{panel();el('book').scrollTop=0}
+ el('grounds').insertAdjacentHTML('afterbegin',icon('hunt'))
+ el('grounds').onclick=()=>{
+   tab=tab==='grounds'?'places':'grounds'
+   el('search').value='';panel();el('book').scrollTop=0
+ }
+ el('search').oninput=()=>{huntFilters.count=8;panel();el('book').scrollTop=0}
  el('search').onkeydown=e=>{
    if(e.key==='Enter'){
      e.preventDefault()
@@ -659,6 +672,19 @@ root.addEventListener('click',e=>{
  if(!b)return
  if(b.dataset.place)return choose(b.dataset.place)
  if(board.contains(b))return
+ if(tab==='grounds' && b.closest('.grounds-filter')){
+   const k=b.dataset.rank?'rank':'sign'
+   huntFilters[k]=huntFilters[k]===b.dataset[k]?null:b.dataset[k]
+   huntFilters.count=8;contents();el('book').scrollTop=0
+   el('book').querySelector('[data-'+k+'="'+b.dataset[k]+'"]')?.focus({preventScroll:true})
+   return
+ }
+ if(b.id==='more-grounds'){
+   const n=huntFilters.count
+   huntFilters.count+=8;contents()
+   el('book').querySelectorAll('.ground')[n]?.focus()
+   return
+ }
  if(b.dataset.terrain && !b.disabled && e.detail<=1) {
    const o=chartedTrip(api.state,api.content,db[b.dataset.terrain]?.n)?.option
    if(o && !api.blocked && !model.blocked)api.typed({kind:'go',move:'go',to:o.to,label:o.label,stealth:el('quiet').checked},'Travel to '+o.label)

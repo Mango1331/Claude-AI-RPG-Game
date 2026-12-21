@@ -190,7 +190,9 @@ function commandLines(o) {
         out.push(sys(`UNDERSTOOD — ${quote}${r.type} (${STATUS_WORD[r.status] || r.status}${r.reason ? `: ${r.reason}` : ''})`));
     }
     // 4.3.0-c.6.6.5: a SEARCH the engine rolled, with its result (live 15.10.2026: the failed hour in the market showed none)
-    for (const k of o.search_checks || []) out.push(sys(k.stat === null && !Number.isInteger(k.roll)
+    for (const k of o.search_checks || []) out.push(sys(k.expedition
+        ? `${k.hunt ? 'HUNT' : 'SCOUT'} · ${k.expedition.minutes} min — ${String(k.expedition.note).replace(/[<>`]/g,'')}`
+        : k.stat === null && !Number.isInteger(k.roll)
         // N10.1 (ENT-446): an ordinary search or hunt is no check; a roll is that of the hidden thing at stake
         ? `${k.hunt ? 'HUNT' : 'SEARCH'} — ${String(k.what).replace(/[<>`]/g, '')} (no roll)`
         : `SEARCH — ${String(k.what).replace(/[<>`]/g, '')} (${k.stat} ${k.actor} vs ${k.opposition}): ${k.chance}% · d100 ${k.roll} → ${(k.hidden_success ?? k.success) ? 'SUCCESS' : 'FAILURE'}`));

@@ -2,6 +2,7 @@
 // profiles, gear, awareness or combat. A roster never implies a live fight.
 import {dungeonOf,trueDungeonOf} from './dungeon.js';
 import {settlementOf} from './domain.js';
+import {normText} from '../util.js';
 
 export const standing = (s,e) => e && e.status==='alive' && !e.expired && !e.fled && !e.surrendered_to &&
     !e.custody && !e.away && !s.party?.members?.[e.id];
@@ -24,6 +25,25 @@ export function campGuards(s,place) {
     if (!place?.wildCamp) return [];
     return Object.values(s.entities)
         .filter(e=>e.source?.why==='encampment' && e.source.site===place.id && standing(s,e) && (e.left?.at || e.at)===place.id);
+}
+
+// Scouting reveals a fixed garrison from outside. Both a remote report and a
+// mistaken "here" can otherwise duplicate it, or send its named leader away.
+// Check the original person line before identity expands it into enter/leave.
+export function scoutingEcho(s,site,d) {
+    if (!site?.wildCamp || s.scene.at!==site.parent ||
+        !['person','person.new','creature.new','enter','leave'].includes(d.type)) return false;
+    const known=s.entities[d.id] || s.entities[d.who] || s.entities[d.ref];
+    if (known) return known.source?.site===site.id;
+    if (d.more || d.namesake_of) return false;
+    const where=d.away?.where ?? d.scene ?? d.at;
+    if (where && where!=='here' && where!==site.id &&
+        normText(where?.new?.name || where)!==normText(site.name)) return false;
+    const {leader,kind}=site.wildCamp;
+    if (d.name || d.who) return normText(d.name || d.who)===normText(leader);
+    if (normText(d.ref)===normText(leader)) return true;
+    const words=normText(d.species || d.role || d.ref).split(/[^a-z]+/);
+    return words.includes(kind) || words.includes(kind+'s');
 }
 
 // Pure projection against the state before a booked arrival. Same survivor,

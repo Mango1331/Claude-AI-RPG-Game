@@ -13,6 +13,8 @@ import {atlasPlaces} from '../../src/v4/geography.js';
 import {wildEncounter} from '../../src/v4/wild_encounters.js';
 import {rangeAt,rangePreview} from '../../src/v4/ranges.js';
 import {rangeRumour, searchDraft} from '../../src/ui/stage/wild.js';
+import {indexSheets,projectAtlas} from '../../src/ui/stage/world/projection.js';
+import {huntingGrounds} from '../../src/ui/stage/world/grounds.js';
 import {atlasModel} from '../../src/ui/stage/atlas-model.js';
 import {shortcuts} from '../../src/ui/stage/ways.js';
 
@@ -32,6 +34,26 @@ function excursion(atlas) {
 }
 const field=excursion(atlas);
 const at=field.scene.at;
+
+test('Hunting grounds · public, ranked, filtered, restricted to visited countries and read only',()=>{
+    const read=k=>JSON.parse(readFileSync(new URL('../../src/ui/stage/world/plates/'+k+'.json',import.meta.url)));
+    const world=read('world');
+    const stock=indexSheets(world,world.filter(o=>o.realm).map(o=>read(o.id)));
+    const model=projectAtlas(city,content,stock);
+    const list=filter=>huntingGrounds(model,content,'vale',filter);
+    assert.deepEqual(huntingGrounds(model,content,'dusk'),[]);
+    for (const rank of ['F','E']) {
+        const choices=list({rank});
+        assert.ok(choices.length);
+        assert.ok(choices.every(r=>r.rank.includes(rank) && model.chain(r.id)[1]==='vale'));
+    }
+    assert.ok(list({rank:'start'}).length);
+    assert.ok(list({rank:'start'}).every(r=>r.high<=3 && r.risk<=2));
+    for (const sign of ['smoke','stone','pack','hunters']) assert.ok(list({sign}).length);
+    const reports=list({sign:'smoke'}), camp=rangePreview(atlas).camp;
+    assert.ok(reports.some(r=>r.id===atlas));
+    for(const hidden of [camp.leader,camp.name,camp.sign]) assert.ok(!JSON.stringify(reports).includes(hidden));
+});
 
 test('Field guide · no camp contents in public directions, no remote or busy drafts',()=>{
     const before=structuredClone(field), region=rangeAt(field,content);
@@ -129,5 +151,21 @@ test('Hunt & scout · dismiss without sending, then choose the same draft from s
     const [stage,atlas]=await page.evaluate(()=>window.drafts);
     assert.equal(stage[0].kind,'wild.search');
     assert.deepEqual(stage,atlas);
+    await page.getByRole('button',{name:'Hunting grounds'}).click();
+    await page.locator('[data-rank="E"]').click();
+    assert.match(await page.locator('.ground .badge').first().innerText(),/E/);
+    await page.getByRole('button',{name:'Beginner'}).click();
+    assert.match(await page.locator('.ground').first().innerText(),/Lv 1/);
+    await page.getByRole('button',{name:'Rank F'}).click();
+    await page.getByRole('button',{name:'Old stone'}).click();
+    const target=page.locator('.ground').first();
+    assert.match(await target.innerText(),/old stonework/);
+    await target.click();
+    assert.equal((await page.evaluate(()=>window.drafts)).length,2);
+    await page.locator('#quiet').check();
+    await page.locator('[data-terrain]').click();
+    const [go]=await page.evaluate(()=>window.drafts.at(-1));
+    assert.equal(go.kind,'go');
+    assert.equal(go.stealth,true);
     assert.deepEqual(errors,[]);
 });

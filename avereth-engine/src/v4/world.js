@@ -14,6 +14,7 @@ import { stepsOf, storedAuth, covers, leavesSettlement } from './movement.js';
 import {travelPlan,passageAt} from './routes.js';
 import {roadRealm} from './road_exposure.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, locationOf, nearbyNewPlace, onTheWay } from './arrival.js';
+import { scoutingEcho } from './wild_arrival.js';
 import { sceneSteps } from './extract.js';
 import { questVisible } from '../content.js';
 // Runtime V4: applying the extractor's world deltas (docs/RUNTIME_V4_PLAN.md §5.2). After the narrator's reply the
@@ -2028,9 +2029,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (delta?.type === 'object_moved' && typeof delta.object === 'string') refusedMoves.add(delta.object);
     }
     // Arch-P4 (§13.5): a person line becomes its steps at its own line, read against the state there (identity, then presence)
+    const scouted = cPath && outcome.search_checks?.find(x=>x.expedition?.kind==='camp' && x.at===s.scene.at)?.expedition.at;
     function* lines() {
         for (const { d } of steps) {
             if (!allowed.has(d)) continue;
+            if (scouted && scoutingEcho(s,s.places[scouted],d)) {
+                snap(d,'camp_sighting','Scouted from outside. The recorded garrison stays at the camp.');
+                continue;
+            }
             if (d.type === 'person' && !d.who) yield* personSteps(d);
             else yield d;
         }

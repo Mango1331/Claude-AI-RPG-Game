@@ -58,3 +58,24 @@ for(const [name,mode] of [['Silt Tongue','voices'],['Needle Choir','hunt'],['Qui
         assert.ok(!run([{seq:1,type:'activity',kind:'search',what:'tracks'}]).events.some(e=>e.d.expedition));
     });
 }
+
+test('Deliberate group hunt · extra time, same local species and level range, no scaled or duplicate foes',()=>{
+    const s=arrive('Silt Tongue');
+    const o=wildChoices(s,c).find(x=>x.key.startsWith('pack.'));
+    assert.ok(o);
+    const sel={kind:'wild.search',at:s.scene.at,key:o.key,label:o.label,id:'field'};
+    const v=validateActionSelection(sel,s,c);
+    const r=playerTurnV4(s,c,o.label,{c:true,msg:24,commands:v.mapped.commands});
+    const result=r.outcome.search_checks[0];
+    const ids=result.result.ids;
+    assert.ok(ids.length>=2);
+    assert.ok(ids.every(id=>r.state.entities[id].species===result.quarry.species));
+    assert.equal(r.state.clock.minute-s.clock.minute,90);
+    assert.equal(wildChoices(r.state,c).length,0);
+    assert.deepEqual(validateState(r.state,c),[]);
+    assert.ok(!validateActionSelection(sel,r.state,c).ok);
+    const limited=playerTurnV4(s,c,'I look for five minutes.',{c:true,msg:24,commands:[
+        {seq:1,type:'activity',kind:'search',what:o.label,minutes:5,quote:'I look for five minutes.'}
+    ]});
+    assert.ok(!limited.outcome.search_checks.some(x=>x.expedition));
+});

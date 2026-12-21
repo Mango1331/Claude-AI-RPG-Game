@@ -13,6 +13,7 @@ import {validateActionSelection} from '../../src/action_input.js';
 import {rangeAt} from '../../src/v4/ranges.js';
 import {knownPlace} from '../../src/v4/place_book.js';
 import {wildArrival,wildBusy,wildCampId,wildEncounter} from '../../src/v4/wild_encounters.js';
+import {playerTurnV4,replyTurnV4} from '../../src/v4/turn.js';
 
 const c=await loadProductContent();
 const opening=(await campaign(c,{seed:31})).state();
@@ -104,6 +105,34 @@ test('Return to a raided camp · no respawn, no fresh profile, no free supplies 
     assert.equal(campInspection(s,'I inspect the camp.').free,true);
     assert.deepEqual(s.entities.pc.sheet.inventory,opening.entities.pc.sheet.inventory);
 });
+
+for (const name of ['Queensbank','Quiet Chase']) {
+    test(name+' · a distant sighting neither clones guards nor brings them into reach',()=>{
+        const s=district(name), profile=rangeAt(s,c), at=wildCampId(profile);
+        const action={kind:'wild.search',id:'s',at:s.scene.at,key:'camp',label:'Scout the watchfires'};
+        const {mapped}=validateActionSelection(action,s,c);
+        const r=playerTurnV4(s,c,action.label,{c:true,msg:s.turn+20,commands:mapped.commands});
+        const ids=wildArrival(r.state,c,at).ids;
+        const wolf={type:'creature.new',ref:'grey',species:'grey wolf',anchor:'wolf',life:'alive',
+            life_stage:'adult',desc:[],count:1,present:true,band:'MEDIUM',more:false,threat:true};
+        for(const present of [false,true]) {
+            const deltas=ids.map((id,i)=>{
+                const e=r.state.entities[id], seq=i+1, ref='watch'+i;
+                return e.kind==='npc' ? {seq,ref,type:'person',name:e.name,role:e.role,desc:[e.role],
+                    here:present,away:present?null:{where:at},relevant:true,threat:true}
+                    : {...wolf,seq,ref,present,anchor:e.anchor,species:e.species,scene:present?'here':at};
+            });
+            deltas.push({...wolf,seq:ids.length+1});
+            const reply=replyTurnV4(r.state,c,{expected:{},deltas},
+                {prose:'The raiders watch from the camp. A grey wolf emerges here.'});
+            assert.deepEqual(validateState(reply.state,c),[]);
+            const added=Object.values(reply.state.entities).filter(e=>!r.state.entities[e.id]);
+            assert.deepEqual(added.map(e=>e.anchor),['wolf']);
+            assert.ok(ids.every(id=>!reply.state.scene.present.includes(id)));
+            assert.deepEqual(wildArrival(reply.state,c,at).ids,ids);
+        }
+    });
+}
 
 test('Local pack · reload, break contact, track the same survivors and continue after clearing',()=>{
     const s=district('Needle Choir'), range=rangeAt(s,c);

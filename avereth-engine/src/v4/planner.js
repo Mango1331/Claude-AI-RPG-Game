@@ -474,7 +474,7 @@ export function plannerUser(ctx, text, { recent = '' } = {}) {
     const L = [catalogText(ctx.catalog)];
     if (ctx.journeyTarget && !ctx.fight) L.push(`His earlier journey stopped short of ${ctx.journeyTarget}. If he now chooses to travel on to that destination, book GO to that ID. A local stop, a different chosen destination or no movement does not resume the journey.`);
     if (ctx.negotiationText) L.push(ctx.negotiationText);
-    if (ctx.expeditions?.length) L.push('LOCAL SEARCHES: for a single dedicated hunt of that species or following that exact sign, activity kind search, copy the matching label into what. For ordinary looking, tracks, talk, travel, duration or unrelated searches keep his own focus.', ...ctx.expeditions.map(o=>o.label+' ('+o.hint+')'));
+    if (ctx.expeditions?.length) L.push('LOCAL SEARCHES: for a single dedicated hunt of that species or following that exact sign, activity kind search, copy the matching label into what. A group hunt only when he explicitly seeks a group. For ordinary looking, tracks, talk, travel, duration or unrelated searches keep his own focus.', ...ctx.expeditions.map(o=>o.label+' ('+o.hint+')'));
     if (ctx.fieldWork?.length) L.push('FIELD WORK (his active Guild contracts; the command field with act and id):', ...ctx.fieldWork.map((f) => `- ${f.act} ${f.target}: ${f.what} (${f.contract})`));
     L.push('KNOWN SKILLS (the only skill ids):');
     for (const s of ctx.skills) L.push(`- ${s.id}: ${s.name} — ${s.text}`);

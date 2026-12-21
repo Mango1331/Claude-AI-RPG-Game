@@ -3,6 +3,7 @@
 import {rangeAt} from './ranges.js';
 import {wildBusy, wildCampId, wildEncounter} from './wild_encounters.js';
 import {discoverDungeon} from './wild_dungeons.js';
+import {standing} from './wild_arrival.js';
 import {hash32} from '../util.js';
 
 const span = ([low,high]) => low===high ? low : low+'–'+high;
@@ -18,8 +19,14 @@ function options(s,r) {
         choices.push({key,label,hint:minutes+' min · '+sign,minutes,pop});
     }
     for (const p of r.populations) {
+        const survivors=Object.values(s.entities).filter(e=>e.source?.why==='wild hunt' &&
+            e.source.population===p.key && standing(s,e));
         add('hunt.'+hash32(p.key),'Hunt '+p.species,
-            difficulty(p)+(p.sign?' · '+p.sign:''),45,p);
+            survivors.length ? 'Pick up the trail · '+survivors.length+' still at large'
+                : difficulty(p)+(p.sign?' · '+p.sign:''),45,p);
+        if (!survivors.length && p.group[0]===1 && p.group[1]>1 && !s.places[r.area].umland_of)
+            add('pack.'+hash32(p.key),'Track a group of '+p.species,
+                'Lv '+span(p.levels)+' · '+span([2,p.group[1]])+' together · wait for crossing trails',90,p);
     }
     if (r.camp && !s.places[wildCampId(r)]) add('camp','Scout the watchfires',
         r.camp.sign+' · '+difficulty(r.camp),30);
@@ -48,6 +55,7 @@ export function expedition(s,content,c,ctx) {
         const d=discoverDungeon(s,content,r);
         return d && {events:d.events,at:d.id,kind:'ruin',ids:[],note:d.name+' · '+d.detail,label,minutes};
     }
-    const result=wildEncounter(s,content,pop?'hunt':key==='voices'?'adventurers':key,r,pop?.key);
+    const mode=key.startsWith('pack.')?'pack':pop?'hunt':key==='voices'?'adventurers':key;
+    const result=wildEncounter(s,content,mode,r,pop?.key);
     return result && {...result,minutes,label,pop};
 }

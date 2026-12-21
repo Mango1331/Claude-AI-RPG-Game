@@ -1,0 +1,47 @@
+{
+  "scope": "Isolated actual groupJoiners+tacticalHere function bodies, exact relevant M10 emitted entities/scene, NPC actorTraits unreachable; not full fold/replay",
+  "A": {
+    "group": null,
+    "threat": false
+  },
+  "B": {
+    "group": "grain_imps_others",
+    "threat": false
+  },
+  "C": {
+    "group": "grain_imps_others",
+    "threat": false
+  },
+  "outputs": {
+    "original": {
+      "now": [],
+      "later": []
+    },
+    "sameGroupOnly": {
+      "now": [],
+      "later": []
+    },
+    "threatTrueOnly": {
+      "now": [
+        "mon.grain_imps_others_1",
+        "mon.grain_imps_others_2"
+      ],
+      "later": []
+    },
+    "sameDungeonSlot": {
+      "now": [
+        "mon.grain_imps_others_1",
+        "mon.grain_imps_others_2"
+      ],
+      "later": []
+    },
+    "unrelatedPassive": {
+      "now": [],
+      "later": []
+    },
+    "B_original": {
+      "now": [],
+      "later": []
+    }
+  }
+}

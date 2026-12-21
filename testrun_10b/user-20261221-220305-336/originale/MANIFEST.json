@@ -1,0 +1,46 @@
+{
+  "run": "U42",
+  "build": "4.3.0-c.6.6.336",
+  "reference_commit": "f5e9b49c9cafe0452dfb551ab50be90a640cc7e2",
+  "reference_note": "Alle 14 Exportblöcke melden .336; Remote-A0-Commit verifiziert. Lokaler Installations-Git-SHA nicht im Export enthalten.",
+  "seed": 3814801135,
+  "files": [
+    {
+      "source": "Avereth Engine Test v4 - 2026-12-21@22h03m05s607ms.jsonl",
+      "raw_bytes": 263228,
+      "raw_sha256": "990ee603fdafe86eda9d1407e2eca0c96e6741126c6dc519e70a624d407265e5",
+      "archive": "chat.original.jsonl.gz",
+      "archive_bytes": 29640,
+      "archive_sha256": "e270a3824de7c3334e01fbbd911a099ffa21661f7d73cbf79d3950279f9efa83",
+      "decoded_bytes": 263228,
+      "decoded_sha256": "990ee603fdafe86eda9d1407e2eca0c96e6741126c6dc519e70a624d407265e5",
+      "description": "byte-identisch"
+    },
+    {
+      "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-21@22h03m05s607ms_].json",
+      "raw_bytes": 161185,
+      "raw_sha256": "2f476ce04c8c1c2056ea18f4af06196c427f476cd251415b782d26ca3fba1e52",
+      "archive": "events.original.json.gz",
+      "archive_bytes": 16367,
+      "archive_sha256": "7e3306dec0cfc0411361209ed58b2205ecfe8e572d55066b4ef8c6d6d97c802f",
+      "decoded_bytes": 161185,
+      "decoded_sha256": "2f476ce04c8c1c2056ea18f4af06196c427f476cd251415b782d26ca3fba1e52",
+      "description": "byte-identisch"
+    },
+    {
+      "source": "Userfeedback Spielgefühl(20261221-215034).txt",
+      "raw_bytes": 493,
+      "raw_sha256": "3413a376fd82f9161bc2a3cf0f2a0ab1fc6b35b0e457e8e45f0085e810ca2de7",
+      "archive": "USERFEEDBACK.txt",
+      "archive_bytes": 493,
+      "archive_sha256": "3413a376fd82f9161bc2a3cf0f2a0ab1fc6b35b0e457e8e45f0085e810ca2de7",
+      "decoded_bytes": 493,
+      "decoded_sha256": "3413a376fd82f9161bc2a3cf0f2a0ab1fc6b35b0e457e8e45f0085e810ca2de7",
+      "description": "byte-identisch"
+    }
+  ],
+  "missing": [
+    "ST-Konsolenlog / Providerprotokoll",
+    "Screenshots / Video"
+  ]
+}

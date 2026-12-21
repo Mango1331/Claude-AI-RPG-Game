@@ -16,7 +16,7 @@
 | Kampfforschung I + II · abgeschlossen | `experiment/avereth-kampflabor` · [`8fe3d41d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8fe3d41d0cd743bf90ee8a8c9943b109b6f64fae) ab GD5 · [Berichte, Gegenreviews und Gegenproben](recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) |
 | Eigener Client – Referenz, kein Auftrag | `experiment/avereth-open-architecture` · [`fd2484f0`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fd2484f031eab715f06935810325353c1afe1f2b) · [GPT-Review](recherche/AVERETH_OPEN_ARCHITECTURE/GPT_GEGENREVIEW.md) |
 
-A0 `4.3.0-c.6.6.336` · Narrator D2, Planner `plan-c2.4`, Extractor `extract-H.2`, Envelope `envelope-2`, Deltas `delta-2.6-fauna`. [ENT-536](ideenregister/REGISTER.md#ent-536) gilt für die übernommene Gesamtimplementierung. **GPT-GO .336 für nächste persönliche Spielprobe; Nutzerentscheidung/Installation offen.** [Abschlussreview](testrun_10b/user-20261221-121844-335/GPT_GEGENREVIEW_336.md). [Installation und Nachweise](testrun_10b/user-20261221-121844-335/KORREKTUR_336.md#abschluss-und-installation).
+A0 `4.3.0-c.6.6.336` · Narrator D2, Planner `plan-c2.4`, Extractor `extract-H.2`, Envelope `envelope-2`, Deltas `delta-2.6-fauna`. [ENT-536](ideenregister/REGISTER.md#ent-536) gilt für die übernommene Gesamtimplementierung. **.336 war GPT-GO; U42 bestätigt erneut Gruppenreaktionsfehler im Freiweltspiel. Persönliche Abnahme nicht bestanden.** [U42-Review](testrun_10b/user-20261221-220305-336/REVIEW.md). [Abschlussreview](testrun_10b/user-20261221-121844-335/GPT_GEGENREVIEW_336.md). [Installation und Nachweise](testrun_10b/user-20261221-121844-335/KORREKTUR_336.md#abschluss-und-installation).
 
 ## Stand 21.12.2026
 
@@ -41,12 +41,14 @@ Engine ist Autorität für Mechanik, Schutzfolgen, Zustand und Weltgedächtnis; 
 
 ## Offene Arbeiten und Freigaben
 
-1. **[A0 .336 · nächste persönliche Probe](testrun_10b/user-20261221-121844-335/GPT_GEGENREVIEW_336.md)** nach [U41](testrun_10b/user-20261221-121844-335/REVIEW.md). GPT-GO; kein Pflichtpatch vor dem Usertest. Nutzerentscheidung und Installation offen. Frischer Chat, Schwerpunkt freie Welt/Erkundung. Providerlatenz, Erzählkontinuität und Bedienung beobachten.
+1. **[U42 auf A0 .336](testrun_10b/user-20261221-220305-336/REVIEW.md)**: gezielter Korrekturvorschlag zur Gruppenreaktion, Jagd-/Entdeckungsgrenze und lokalen Erkundungszeit. Keine weitere allgemeine Forschung, kein Produktauftrag ohne Nutzerentscheidung.
 2. **Beobachten** bleiben die Ortsdeutung nach Flucht, natürliche Sprache über Ise und die Fracht, B1v, Paarpreis, Rüstung sowie Lesbarkeit und Timing auf persönlicher Hardware. Vor weiteren Änderungen die persönliche F/E-Erfahrung auswerten. Keine neue Massensimulation.
 3. [Adventure Lab](recherche/AVERETH_ADVENTURE_SIMULATION_LAB/README.md) und F/E-Studien nutzen; alte Baseline nicht unbesehen übertragen, keine neuen W1/E1-Altaufträge.
 4. Zurückgestellt: Feilschwurf/Handelsrest, Preis-/Ökonomiefragen, weltweites Revier, Questhäufigkeiten, Bühnen-/Hardwarebeobachtung und Codekonsolidierung Phase 2. Siehe [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) und Register; keine Beauftragung. Eigenständiger Client bleibt Experiment, C/D-Ränge und Feldschlachten später.
 
 ## Letzter persönlicher Usertest
+
+[U42 .336 Ashbridge/Mage-Waybinder](testrun_10b/user-20261221-220305-336/REVIEW.md): erster kurzer Freiweltversuch in The Long Musters bis L2/F, 57 Gold; drei gleichzeitig wache Grain Imps auf zwei Kämpfe verteilt. Zwei unabhängige Ursachen: fehlender Gruppenverband für Sprecher und threat:false blockiert Reaktion. Hunt & Scout bietet vorbereitete Abenteuer-Suchen; Nutzer möchte Entdeckung statt Spoiler. [Originale](testrun_10b/user-20261221-220305-336/originale/MANIFEST.json). Persönliche Abnahme nicht bestanden.
 
 [U41 .335 Glassmere/Mage-Waybinder](testrun_10b/user-20261221-121844-335/REVIEW.md): L5/F, 90 Gold, eine volle Questabgabe, fünf Siege, Unterbrechung vor Glimmer Queen durch blockierte Bedienung nach Featherless 524. [Originale/Manifest](testrun_10b/user-20261221-121844-335/originale/MANIFEST.json) · [Nutzerfeedback](testrun_10b/user-20261221-121844-335/originale/USERFEEDBACK.txt) · [.336-Auftrag](testrun_10b/user-20261221-121844-335/AUFTRAG_336.md). Persönliche Abnahme .335 nicht bestanden. [Technischer Folgestand .336](testrun_10b/user-20261221-121844-335/KORREKTUR_336.md).
 

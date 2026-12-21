@@ -51,7 +51,7 @@ import { hash32, clone, stripReasoning, stripTrackerBlocks } from '../util.js';
 import { engineGrantGroups, engineGrants } from './loot.js';
 import { storySequence, replyTurnV4 } from './turn.js';
 import { readTurn, irRecord, IR_VERSION } from '../ir.js';
-import { buildCatalog, extractorCatalog, guardContext } from './catalog.js';
+import { buildCatalog, extractorCatalog, guardContext, recentReferences } from './catalog.js';
 import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION, OPTIONAL_ANSWERS } from './extract.js';
 import { postBoard, BOARD_VERSION } from './guild.js';
@@ -1301,6 +1301,8 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
         // outcome decide the full GEAR MARKET as for the narrator (K3, F-P7/ENT-325)
         caps: catalogCaps !== false, player: player || '', outcome: o,
     });
+    const recent = chat.slice(Math.max(0,id-10),id).filter(m => activeMessage(m) && !m.avereth_unplayed).flatMap(m => messageEvents(m));
+    cat.text += recentReferences(state, content, recent, cat.text);
     // Kampfregie: the fight time the engine booked with this round (combat_director.js combatClock) is the fight's own
     const fightMin = (rec(chat[lastUserIndex(chat, id)])?.events || []).filter((e) => e.t === 'time.advanced' && e.d?.why === 'combat').reduce((n, e) => n + e.d.minutes, 0);
     let actions = o.kind === 'v4' ? [...o.actions, ...(o.extra || [])].join('\n')

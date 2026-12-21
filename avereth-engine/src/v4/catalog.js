@@ -744,3 +744,25 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
         quests: new Map((catalog.quests || []).map((q) => [q.id, { title: q.title }])),
     };
 }
+
+// A reply can name yesterday's stranger for the first time, or pick up the
+// thread of a passing encounter. Only index actual prior events, never a
+// template, a suggested target, a rejected delta or an unplayed swipe.
+// Candidates are evidence for the reader, never authorization to move/take.
+export function recentReferences(state, content, events, shown) {
+    const ids = new Set(), rows = [];
+    for (const { t, d } of events.slice().reverse()) {
+        const id = t === 'entity.created' ? d.entity?.id
+            : t === 'object.created' ? d.object?.id
+            : ['scene.left','scene.entered','entity.updated','entity.status'].includes(t) ? d.id : null;
+        if (!id || id === 'pc' || ids.has(id) || shown.includes(id)) continue;
+        ids.add(id);
+        const actor = state.entities[id], obj = state.objects[id];
+        if (actor && ['npc','creature'].includes(actor.kind) && !actor.expired) {
+            rows.push([id, clip(personLabel(state,content,id),100), statusOf(state,id),
+                state.scene.present.includes(id) ? 'present' : 'absent']);
+        } else if (obj && obj.qty > 0) rows.push([id, clip(obj.name,90), obj.holder?.loc || obj.holder?.entity || null]);
+        if (rows.length >= 10) break;
+    }
+    return rows.length ? '\nRECENT REFERENCES (not a grant, presence or permission; reuse ids, do not duplicate): '+JSON.stringify(rows) : '';
+}

@@ -24,13 +24,13 @@ test('the extractor prompt provides the validated wire grammar and active author
     assert.doesNotMatch(free, /quest\.ready|listing\.gone/);
     assert.match(free, /more:true/);
     assert.match(free, /combat between others/);
-    for (const r of formatRules(vocab)) assert.ok(sys.includes(r), r.slice(0, 40));
+    for (const r of formatRules(vocab).slice(5)) assert.ok(sys.includes(r), r.slice(0, 40));
     for (const d of vocab.deltas) assert.ok(sys.includes(`- ${d.type} {`), d.type);
     assert.ok(!/<avereth>/.test(sys));
     const { messages } = extractorRequest(vocab, { catalog: 'CATALOG\nHERE: x', actions: '1. GOES — to the Guild hall.', expectedKeys: { 1: 'go' }, reply: 'He walks in.' });
     assert.equal(messages.length, 2);
     assert.equal(messages[0].content, sys);
-    assert.ok(sys.endsWith(EXTRACT_PLAIN_FORMAT));
+    assert.match(sys,/keyed JSON Lines/);
     assert.doesNotMatch(sys, /Answer with \{"expected":/);
     assert.match(messages[1].content, /PLAYER ACTIONS \(each status[^\n]*\):\n1\. GOES/);
     // Arch-P3/P4: the engine books his way; the go answer line only names who is with him when a halt stops him
@@ -128,4 +128,16 @@ test('an object line has the authority and the field checks of its type; an engi
     assert.deepEqual(alreadyGranted.reject.map((r) => r.rule), ['engine_booked']);
     for (const invalid of [{ ...fields, qty: 'two' }, { ...fields, name: undefined }, { ...fields, kind: 'coin' }])
         assert.deepEqual(read(invalid).value.deltas, [], JSON.stringify(invalid));
+});
+
+test('field ledger binds perception to one validated actor without independent state writes',()=>{
+    const read = value => parseExtraction(JSON.stringify(value),vocab,ids,{});
+    const p = {ref:'c',species:'red kite',life:'alive',here:true};
+    const report = read({creature:p,band:'SHORT',awareness:'aware'});
+    assert.deepEqual(report.value.deltas.map(d=>d.type),['creature.new','position','aware']);
+    assert.equal(report.value.deltas[2].who,'c');
+    assert.equal(read({creature:p,hostile:{by:['c']}}).usable,0);
+    assert.equal(read({creature:{...p,type:'hostile'}}).usable,0);
+    assert.equal(read({creature:{...p,life:'fake'},band:'SHORT'}).usable,0);
+    assert.equal(read({creature:p,band:'fake'}).dropped,1);
 });

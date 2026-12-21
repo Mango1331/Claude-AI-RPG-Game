@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+cd /workspace/owrun
+unset OPENROUTER_API_KEY AVERETH_RAW
+export ENGINE=/workspace/oww2/avereth-engine AVERETH_ST_DIR=/workspace/owscreen/SillyTavern AVERETH_ST_PORT=8240
+node stage.mjs Ember/tape.jsonl.gz stage/Ember 4,12,15 6,25,26

@@ -2,7 +2,7 @@
 
 21.12.2026 · [Versuchsfolge und technische Befunde](EXPERIMENTE.md) · [Experimentzweig](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/avereth-open-world-gameplay)
 
-**Zwischenstand mit drei Vorproben.** Die längeren Spiele auf W2 werden separat abgeschlossen und abgerechnet. Kein Merge nach A0, keine Test- oder Produktfreigabe. Die Erlaubnis gilt ausschließlich für diesen Versuch mit insgesamt höchstens 3 USD.
+**Zwischenstand mit drei Vorproben.** Die längeren Spiele auf W2 und W3 werden separat abgeschlossen und abgerechnet. Kein Merge nach A0, keine Test- oder Produktfreigabe. Die Erlaubnis gilt ausschließlich für diesen Versuch mit insgesamt höchstens 3 USD.
 
 | Lauf | Stand | Eingaben | Ergebnis | USD |
 |---|---|---:|---|---:|

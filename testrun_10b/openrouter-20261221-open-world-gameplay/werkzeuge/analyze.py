@@ -157,25 +157,98 @@ def actor_label(e):return e.get('name') or e.get('species') or e.get('role') or 
 def stats(seq):
     s=sorted(seq)
     return dict(n=len(s),median_ms=statistics.median(s),p90_ms=s[int(.9*(len(s)-1))],max_ms=max(s)) if s else dict(n=0)
-def report(path,dirs):
-    run=path.name
-    tape=lines(path/'tape.jsonl.gz')
-    steps=[t for t in tape if t['type']=='step']
-    h=tape[0]
-    assert not h['campaign'].get('demo') and not h['campaign'].get('pilot')
+def chains(base,requested):
+    """Match only restart.mjs continuations, never independent runs with the same seed."""
+    selected=sorted((p.parent.name for p in base.glob('*/tape.jsonl.gz') if (p.parent/'done').exists()),
+                    key=lambda n:content(base/n/'start'))
+    selected=sets(selected+requested)
+    groups={}
+    for n in selected:
+        path=base/n
+        tape=lines(path/'tape.jsonl.gz')
+        if not tape:raise ValueError(f'{n}: missing tape')
+        h=tape[0];c=h['campaign']
+        key=c.get('continuation')
+        if not key:
+            groups[n]=[(path,tape)]
+            continue
+        # A fresh start header carries the projection hash of the exact last save.
+        matches=[name for name,chain in groups.items()
+                 if chain[-1][1][-1].get('revision')==key and chain[-1][1][-1].get('state')==h['state']]
+        if len(matches)!=1:raise ValueError(f'{n}: expected one completed predecessor process for {key}, got {matches}')
+        groups[matches[0]].append((path,tape))
+    return {name:chain for name,chain in groups.items() if not requested or any(path.name in requested for path,t in chain)}
+
+def elapsed(start,end):
+    return (datetime.fromisoformat(end.replace('Z','+00:00'))-datetime.fromisoformat(start.replace('Z','+00:00'))).total_seconds() if end and start else None
+
+def join(chain):
+    """Validate each segment and its budget independently before concatenating selected steps."""
+    run=chain[0][0].name
+    first=chain[0][1][0]
+    steps=[];labels=[];ledger=[];sources=[];parts={};costs={}
+    for index,(path,tape) in enumerate(chain):
+        name=path.name
+        h=tape[0]
+        assert not h['campaign'].get('demo') and not h['campaign'].get('pilot')
+        assert all(h['campaign'].get(k)==first['campaign'].get(k)for k in ('seed','person','city'))
+        assert h['commit']==first['commit'] and h['versions']['src']==first['versions']['src']
+        assert h['versions']['content']==first['versions']['content']
+        fragment=[s for s in tape if s['type']=='step']
+        offset=len(steps)
+        bills,cost=meter(path,run,tape,fragment)
+        if index:
+            # No pending tail, revision, or unpaid calls may be carried through this path.
+            assert raw and not extra and chat==h['recovery'],(name,'raw opening does not match previous save')
+            assert chain[index-1][1][-1]['type']=='step' and not costs[chain[index-1][0].name]['openRequest']
+            assert steps[-1]['revision']==h['campaign']['continuation'] and steps[-1]['state']==h['state']
+            assert len(h['opening'])==len(chat)==len(labels)
+            assert all(a['mes']==b['mes'] and project_events(a)==project_events(b) for a,b in zip(chat,h['opening']))
+            assert all(s['patch']['from']>=len(chat) for s in fragment),(name,'overwritten continuation prefix')
+            assert total(costs.values(),'upperUSD')+D(str(cost['recordedBudgetUSD']))<=D(str(first['budget']['maxUsd'])),(name,'budget reset')
+            assert h['budget']['maxInputs']+sum(len(s['inputs']) for s in steps)<=first['budget']['maxInputs']
+        chat,local,raw,extra=get_chat(path,tape,fragment)
+        labels.extend(offset+n if n else 0 for n in local[len(labels):])
+        assert len(labels)==len(chat)
+        start=content(path/'start').strip()
+        done=content(path/'done').split()
+        end=done[-1] if done else None
+        parts[name]=dict(segment=name,offset=offset,openingMessages=len(h['opening']),steps=len(fragment),
+                         inputs=sum(len(s['inputs']) for s in fragment),messages=len(chat),
+                         complete=tape[-1]['type']=='end',rawChat=raw,extraMessages=extra,
+                         start=start,end=end,seconds=elapsed(start,end),exitCode=int(done[0]) if done else None)
+        costs[name]=cost
+        for row in bills:
+            row.update(segment=name,segmentS=row['S'],S=offset+row['S'])
+        ledger.extend(bills)
+        sources.extend((name,s) for s in range(1,len(fragment)+1))
+        steps.extend(fragment)
+    if len(chain)>1:
+        # The second and subsequent ceilings are unused remainders, never new allocations.
+        merged=bill(ledger)
+        reserve=total(costs.values(),'reservedUSD')
+        merged.update(byRole=byrole(ledger),reservedUSD=usd(reserve),upperUSD=usd(reserve+D(merged['usd'])),
+            recordedBudgetUSD=first['budget']['maxUsd'],openRequest=cost['openRequest'],segments=costs,
+            unrecordedDecisions=[dict(segment=k,segmentS=x)for k,v in costs.items()for x in v['unrecordedDecisions']])
+        for k in ('missingReceipt','outsideTape','localDecisions'):merged[k]=sum(c[k]for c in costs.values())
+        assert D(merged['upperUSD'])<=D(str(merged['recordedBudgetUSD']))
+        cost=merged
+    return steps,sources,ledger,cost,chat,labels,raw,extra,parts
+
+def report(chain,dirs):
+    run=chain[0][0].name
+    h=chain[0][1][0]
+    steps,sources,ledger,cost,chat,labels,raw,extra,parts=join(chain)
     out=defaultdict(list)
-    ledger,cost=meter(path,run,tape,steps)
     out['ledger']=ledger
-    chat,labels,raw,extra=get_chat(path,tape,steps)
     data=json.loads(subprocess.run(['node','--input-type=module','-e',FOLD],check=True,text=True,stdout=subprocess.PIPE,
         input=json.dumps(dict(chat=chat,src=h['versions']['src'],dirs=[str(p.resolve()) for p in dirs]))).stdout)
     f=data['frames']
     entities,places,objects=data['entities'],data['places'],data['objects']
     counts=Counter(e['t']for row in f for e in row['events'])
-    start=content(path/'start').strip()
-    done=content(path/'done').split()
-    end=done[-1] if done else None
-    wall=(datetime.fromisoformat(end.replace('Z','+00:00'))-datetime.fromisoformat(start.replace('Z','+00:00'))).total_seconds() if end and start else None
+    lastPart=parts[chain[-1][0].name]
+    start=parts[run]['start'];end=lastPart['end']
+    wall=elapsed(start,end)
     inputs=[i for i,m in enumerate(chat)if m.get('is_user')]
     assert len(inputs)==sum(len(s['inputs']) for s in steps)+sum(bool(m.get('is_user')) for m in chat[len(chat)-extra:])
     def kind(i):
@@ -189,7 +262,8 @@ def report(path,dirs):
     def pulses(i):
         return dict(messagePulse=pulse(f[i]['events']),turnPulse=pulse([e for x in span(turn(i)) for e in x['events']]))
     summary=dict(run=run,commit=h['commit'],engine=h['versions']['engine'],src=h['versions']['src'],seed=h['campaign']['seed'],city=h['campaign']['city'],
-        start=start,end=end,seconds=wall,exitCode=int(done[0]) if done else None,complete=tape[-1]['type']=='end',rawChat=raw,
+        start=start,end=end,seconds=wall,exitCode=lastPart['exitCode'],complete=lastPart['complete'],rawChat=raw,
+        segments=parts,processSeconds=sum(x['seconds'] for x in parts.values()) if all(x['seconds'] is not None for x in parts.values()) else None,
         messages=len(chat),extraMessages=extra,events=sum(counts.values()),steps=len(steps),inputs=len(inputs),
         uiInputs=sum(not kind(i).startswith('text') for i in inputs),textInputs=sum(kind(i).startswith('text') for i in inputs),
         choices=Counter(s['action']['kind'] for s in steps),roleBudget=cost)
@@ -199,7 +273,7 @@ def report(path,dirs):
         local=calls[0]['response']['ms']; ms=s['ms']
         group='model' if len(calls)>1 else 'input' if s['inputs'] else 'stop' if a['kind']=='stop' else 'navigation'
         lag[group].append(ms-local)
-        out['actions'].append(dict(run=run,S=i,M=s['inputs'],kind=a['kind'],choice=a.get('text') or a.get('label'),value=s['decision'].get('value'),
+        out['actions'].append(dict(run=run,S=i,M=s['inputs'],segment=sources[i-1][0],segmentS=sources[i-1][1],kind=a['kind'],choice=a.get('text') or a.get('label'),value=s['decision'].get('value'),
             roles=[c['role'] for c in calls[1:]],ms=ms,decision_ms=local,wait_ms=ms-local))
     summary['wait']={k:stats(v)for k,v in lag.items()}
     for i in inputs:
@@ -414,13 +488,14 @@ def main():
     base=args.root
     destination=args.out or base/'metrics'
     dirs=args.engine or [Path('/workspace')/n/'avereth-engine' for n in ('continuation','owlore','oww1','oww2','oww3','oww4','oww5','ow')]
-    names=args.runs or sorted([p.parent.name for p in base.glob('*/tape.jsonl.gz') if (p.parent/'done').exists()],key=lambda n:content(base/n/'start'))
+    campaigns=chains(base,args.runs)
+    names=list(campaigns)
     if not names:parser.error('No runs found. Specify --root parent of the campaign folders with done flags, or name runs explicitly.')
     rows=defaultdict(list)
     runs={}
     for n in names:
         assert n not in runs
-        one,tables=report(base/n,dirs)
+        one,tables=report(campaigns[n],dirs)
         runs[n]=one
         for key,data in tables.items():rows[key].extend(data)
         b=one['roleBudget']

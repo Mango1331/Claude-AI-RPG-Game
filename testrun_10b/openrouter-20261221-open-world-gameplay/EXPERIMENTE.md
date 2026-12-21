@@ -1,6 +1,6 @@
 # Vom Hinweis zur spielbaren Begegnung
 
-Stand 21.12.2026 · [Arbeitszweig](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/avereth-open-world-gameplay) · [Produktdiff seit A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/af46ae90d007f8c9f2d65d8cf49f69744f0efb4c...a1ae950aff57da9b4c3c61443318ced1afd8e4e2)
+Stand 21.12.2026 · [Arbeitszweig](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/experiment/avereth-open-world-gameplay) · [Produktdiff seit A0](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/af46ae90d007f8c9f2d65d8cf49f69744f0efb4c...0a7a7dac270bbda863cd9c6cc88c7d8a0336babe)
 
 Die Produktstände sind über Commit und Quellhash unterscheidbar. Sie tragen alle die Versionsbezeichnung der Basis. Hier geht es um einen Versuch mit anderen Spielregeln. Der [Kanon](../../02_DESIGN_KANON.md), A0 und die Freigabelage bleiben unverändert.
 
@@ -49,6 +49,18 @@ Der Spieler kann am tatsächlichen Ort über **Hunt & scout** eine Suche entwerf
 - **Track a group of …** kostet 90 Minuten. Draußen bei geeigneten Arten mit möglichem Einzel- und Gruppenfund wartet man gezielt auf mindestens zwei Tiere. Früher überlebende Beute kann man damit nicht wegwürfeln. Friedliche Tiere bleiben friedlich. Eine Gruppe vor Augen ist also keine Garantie für einen Kampf gegen alle.
 - [2c762db8](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/2c762db86d4995f9071c1116576f62fdcc8cc374) korrigiert im Zustandsprüfer die Zuordnung eines reinen Helfersiegs ohne Spieler-XP. [345ac1e7](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/345ac1e79e1719646b7b54726cecc5db4484c7d0) erhält den bisherigen Schlüssel beim Abbau älterer Dungeon-Ressourcen. W1 hatte dadurch zwei rote Tests. Der letzte W2-Schritt schützt ferner vor doppelten Besatzungen beim Auskundschaften. Ein Test mit einem unabhängigen Wolfsfund sichert ab, dass eine echte weitere Begegnung erlaubt bleibt.
 
+### W3 · [0a7a7dac](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0a7a7dac270bbda863cd9c6cc88c7d8a0336babe)
+
+Kites Eingriff in The Waterglass lieferte eine Gegenprobe zu den vollständig grünen synthetischen Kontakten. Die Begegnung erzeugte in M59 die Schwertkämpferin Melusine und einen Scree Sentinel auf Stufe 15. Ihre Hilfe gegen genau diesen Gegner war gebucht. M60 erkannte korrekt, dass sie den schleichenden Spieler noch nicht bemerkt hatte. Die bisherige Helferprüfung ließ sie deshalb in M61 aus dem Kampf heraus. Ihr eigener Kampf gegen das Monster hätte weitergehen müssen. Der Schurke traf den Sentinel dreimal, erlitt selbst 48 Schaden und entkam mit 62 von 110 HP.
+
+W3 lässt einen bereits kämpfenden Jäger gegen **seine eigenen Ziele** weiterkämpfen, auch wenn er den Spieler noch nicht gesehen hat. Die Korrektur gilt nur für die entsprechende Engine-Begegnung mit belegter Handlung, örtlicher Zusage und passendem Gegner. Die Bitte um Hilfe, unbeteiligte Personen, verdeckte Figuren, andere Gegner und die übrigen Ablehnungsgründe bleiben geschützt.
+
+Die [Offline-Gegenprobe](diagnostik/kite-helper.mjs) faltet in beiden Versionen Kites Original bis einschließlich M60 und gibt genau die gespeicherte UI-Auswahl M61 in die Aktionsprüfung und Kampferöffnung. [Protokoll](diagnostik/kite-helper.log), erster Eintrag W2, zweiter W3. Melusine bleibt in beiden Fällen ahnungslos und nicht ansprechbar. In W3 steht sie als Verbündete in der Initiative. Das ist kein nachträglicher Sieg. Für die Spielerfahrung zählt der tatsächliche Fluchtverlauf in W2.
+
+Die zweite Änderung stammt aus der Auswahl der ersten Jagdgebiete. In W2 musste man jedes Ziel öffnen, um seine Reisezeit zu sehen. W3 zeigt die Minuten direkt an den sichtbaren Treffern, sofern bereits eine gültige Route vorliegt. Es gelten dieselben Reiseoptionen bzw. dieselbe Kartenvorschau wie im Detail. Das Blättern reist nicht und enthüllt keine Bewohner. Der Browser-Test vergleicht Treffer und tatsächliche Reiseplanung. [16 gezielte Tests](diagnostik/w3-targeted.log).
+
+Im anschließenden natürlichen W3-Spiel trat dieser Sonderfall tatsächlich wieder ein. Ash M7 meldet Anstice als Verbündete gegen drei Flussschleime, M8 setzt ihre Aufmerksamkeit gegenüber Alaric auf `unaware`. M9 nimmt sie trotzdem in die Initiative auf. Einer der drei Siege gehört ihr allein, der Spieler erhält 180 XP für seinen Anteil. M17–18 tritt sie erst auf spätere Einladung der Gruppe bei. Dieses Mal passten die beobachtete Notlage und die Kampfbesetzung zusammen.
+
 ## Wie viel Welt steckt darin?
 
 [Auslesung aller Reviere](diagnostik/ranges.json) mit [Skript](diagnostik/ranges.mjs). Die 880 Zuordnungen nutzen 126 verschiedene Artbezeichnungen und die bestehenden Körpermodelle. Die größte Änderung ist die Spielbarkeit der vorhandenen Verteilung. 880 neu geschriebene Monster wären eine falsche Zählung. F und E können sich im selben Gelände überschneiden. „E-Gruppe“ bedeutet mindestens ein E-Profil mit möglicher Mehrzahl. „Ruhig“ bedeutet ohne zusätzliches Lager, Ruinenzeichen oder Jägermarker, Jagd bleibt möglich.
@@ -72,8 +84,8 @@ Der Spieler kann am tatsächlichen Ort über **Hunt & scout** eine Suche entwerf
 
 ## Technische Beleggrenzen
 
-[Begegnungsproben](diagnostik/contacts.md) · [W1](diagnostik/release-w1.log) · [W2](diagnostik/release-w2.log) · [Dungeoneingänge](diagnostik/ow-dmap2.log) · [Wirtschaft](diagnostik/economy.md)
+[Begegnungsproben](diagnostik/contacts.md) · [W1](diagnostik/release-w1.log) · [W2](diagnostik/release-w2.log) · [W3](diagnostik/release-w3.log) · [Dungeoneingänge](diagnostik/ow-dmap2.log) · [Wirtschaft](diagnostik/economy.md)
 
-W1 hatte 1.460/1.462 bestandene Release-Tests, W2 1.466/1.466. 850 Kampferöffnungen und 886 Gegenproben auf doppelte Besetzung in einem separaten Offline-Durchgang. In einer zweiten technischen Stichprobe mit Seed 7 waren 67 von 67 Eingängen anlegbar und erreichbar, davon 47 F, 20 E und 21 zweistöckig. 20 Glockengießereien, 20 Pressen, 9 Öfen, 5 Münzstätten und 13 Aquädukte. Diese Fälle setzen die Anreise technisch her. Sie zählen weder als natürliche Reisen noch als abgeschlossene Abenteuer. Auch der isolierte Test eines Bossabschlusses mit passend vorbereitetem Charakter bleibt außerhalb der Spielberichte.
+W1 hatte 1.460/1.462 bestandene Release-Tests, W2 1.466/1.466 und W3 1.467/1.467. 850 Kampferöffnungen und 886 Gegenproben auf doppelte Besetzung in einem separaten Offline-Durchgang. In einer zweiten technischen Stichprobe mit Seed 7 waren 67 von 67 Eingängen anlegbar und erreichbar, davon 47 F, 20 E und 21 zweistöckig. 20 Glockengießereien, 20 Pressen, 9 Öfen, 5 Münzstätten und 13 Aquädukte. Diese Fälle setzen die Anreise technisch her. Sie zählen weder als natürliche Reisen noch als abgeschlossene Abenteuer. Auch der isolierte Test eines Bossabschlusses mit passend vorbereitetem Charakter bleibt außerhalb der Spielberichte.
 
 Die [Preisrechnung](diagnostik/economy.md) spricht gegen pauschal höhere Auszahlungen vor einem Blick auf das tatsächlich erzielte Einkommen. Es gibt keine neuen Händlerwährungen, Levelboni oder kostenlosen Belohnungen. Gerade dadurch sind schnelle Stufenaufstiege bei zugleich kaum bezahlbarer Ausrüstung ein wichtiger Befund.

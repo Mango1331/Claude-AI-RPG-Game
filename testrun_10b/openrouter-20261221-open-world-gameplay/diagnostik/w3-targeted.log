@@ -1,0 +1,24 @@
+✔ Hunting grounds · public, ranked, filtered, restricted to visited countries and read only (295.7442ms)
+✔ Field guide · no camp contents in public directions, no remote or busy drafts (4.384919ms)
+✔ Stage · a discovered camp is a normal travel draft with the established route key (3.359714ms)
+✔ Stage · a newfound Dungeon has a route to its gate, no shortcut to its interior (122.093049ms)
+✔ Hunt & scout · dismiss without sending, then choose the same draft from stage and atlas (4949.448373ms)
+✔ Queensbank · discovery informs, arrival populates, attacking the rear involves the entire band (196.046459ms)
+✔ Quiet Chase · discovery informs, arrival populates, attacking the rear involves the entire band (90.646661ms)
+✔ Kingless Heights · discovery informs, arrival populates, attacking the rear involves the entire band (31.434148ms)
+✔ Return to a raided camp · no respawn, no fresh profile, no free supplies while defenders survive (7.893564ms)
+✔ Queensbank · a distant sighting neither clones guards nor brings them into reach (131.939285ms)
+✔ Quiet Chase · a distant sighting neither clones guards nor brings them into reach (63.188753ms)
+✔ Local pack · reload, break contact, track the same survivors and continue after clearing (23.993898ms)
+✔ The independent hunter fights this pack alone and never duplicates on a second search (50.623735ms)
+✔ No hunts in town, from stale maps, through invalid choices or in pending combat (28.927363ms)
+✔ White Toll · helper defeats one of several enemies unassisted before the fight ends (51.574618ms)
+✔ Kite · a hunter fighting a pack can miss the hidden PC, but stays in their own fight (50.86294ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7890.347532

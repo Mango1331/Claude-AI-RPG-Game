@@ -29,10 +29,10 @@ for name in sys.argv[2:]:
         else:copy(f,dst/'auswertung')
 for f in root.glob('contacts*'):copy(f,out/'diagnostik')
 for f in root.glob('*.log'):
-    if f.name.startswith(('w1-','w2-','release-','replay_','restart-')):copy(f,out/'diagnostik')
-for f in ('economy.md','replay_334.jsonl','replay_334.mjs'):copy(root/f,out/'diagnostik')
+    if f.name.startswith(('w1-','w2-','w3-','release-','replay_','restart-')):copy(f,out/'diagnostik')
+for f in ('economy.md','kite-economy.md','kite-economy.mjs','kite-helper.mjs','kite-helper.log','replay_334.jsonl','replay_334.mjs'):copy(root/f,out/'diagnostik')
 for f in (root/'tooling').iterdir():copy(f,out/('werkzeuge' if f.suffix=='.patch' else 'diagnostik'))
-for f in ('capture','run','setup.py','extra.py','choose.mjs','play.py','compact.py','s.py','key.py','partial.mjs','export.mjs','restart.mjs','replay.mjs','replayfix.diff','archive.py','scan.py','analyze.py','brief.py','settle.py'):
+for f in ('capture','run','setup.py','extra.py','choose.mjs','play.py','compact.py','s.py','key.py','partial.mjs','export.mjs','restart.mjs','replay.mjs','replayfix.diff','archive.py','scan.py','analyze.py','brief.py','settle.py','compare.py','final_pair.py','hud_issues.py','stage.mjs','screens'):
     if (root/f).is_file():copy(root/f,out/'werkzeuge')
 for f in ('before.json','after.json','settlement.json'):
     if (root/f).exists():copy(root/f,out/'kosten')

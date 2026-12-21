@@ -1,0 +1,23 @@
+{
+  m: 4,
+  br: '156.0.8078.79',
+  state: '9cb278cd13a807b84289e349a5e6642177156f5f6d5d63066ad062ce7d0b9b39',
+  viewport: { width: 1400, height: 1000 }
+}
+12 Atlas
+13 Hunting grounds
+14 Smoke
+15 F
+The Eel Runs
+Lv 1–7 · high danger
+pack trails · smoke beyond the road · other hunters
+{
+  m: 6,
+  br: '156.0.8078.79',
+  state: 'db4250f95f3a315063c76db1b5793d9242b14970b84b4a74637ee2d6c91dd3fe',
+  viewport: { width: 1400, height: 1000 }
+}
+25 Hunt & scout
+26 Track a group of husk slime
+90 min · Lv 1 · 2–3 together · wait for crossing trails
+{ calls: 0 }

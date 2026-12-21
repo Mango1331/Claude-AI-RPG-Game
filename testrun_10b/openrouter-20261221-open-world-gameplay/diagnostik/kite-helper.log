@@ -1,0 +1,4 @@
+oww2
+{"message":61,"awareness":"unaware","canAsk":false,"target":"mon.foray.26","eligible":[],"order":["pc","mon.foray.26"],"side":null}
+ow
+{"message":61,"awareness":"unaware","canAsk":false,"target":"mon.foray.26","eligible":["npc.foray.26"],"order":["npc.foray.26","pc","mon.foray.26"],"side":"ally"}

@@ -3,7 +3,7 @@ set -eu
 cd /workspace/owrun
 for n in "$@"; do
  test -f "$n/done"
- case "$n" in Basalt) e=continuation;; Lore) e=owlore;; Scout) e=oww1;; *) e=oww2;; esac
+ case "$n" in Basalt) e=continuation;; Lore) e=owlore;; Scout) e=oww1;; Ash*|Briar*) e=oww3;; *) e=oww2;; esac
  export ENGINE=/workspace/$e/avereth-engine
  unset OPENROUTER_API_KEY
  node partial.mjs "$n/tape"

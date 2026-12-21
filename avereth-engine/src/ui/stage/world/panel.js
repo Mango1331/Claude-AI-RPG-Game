@@ -1,3 +1,4 @@
+import {fieldGlyph,rangeRumour} from '../wild.js';
 import { ancestry, atlasShortcuts } from '../atlas-model.js';
 import { icon } from './icons.js';
 import { OUT_SHOWN } from '../../../v4/travel_options.js';
@@ -53,9 +54,12 @@ export function sidePanel(api,model,marks,waylist) {
     function info(p) {
         const explore=p.explore ? ['Explore area','Look for tracks'].map((l,i)=>
             `<button data-explore="${i}" ${blocked?'disabled':''}>${l}</button>`).join('') : '';
+        const field=p.here && p.searches?.length ? small('Hunt & scout')+p.searches.map((o,i)=>
+            `<button class="row" data-scout="${i}" ${blocked?'disabled':''}><span class="badge">${icon(fieldGlyph(o.key))}</span><span class="name">${esc(o.label)}<em>${esc(o.hint)}</em></span>${icon('next')}</button>`).join('') : '';
+        const rumour=!p.here && rangeRumour(links.get(p.id));
         const sign=p.trail ? '<p>'+esc(p.trail.text)+'</p>'+(p.explore && p.trail.active ?
             '<button data-explore="1" data-trail="'+esc(p.trail.id)+'" '+(blocked?'disabled':'')+'>'+esc(p.trail.label)+'</button>' : '') : '';
-        return sign+explore+p.quests.map(q=>`<button class="hot" data-quest="${esc(q.id)}">✦ ${esc(q.label+' · '+q.title)}</button>`).join('')+
+        return (rumour?note(rumour):'')+sign+explore+field+p.quests.map(q=>`<button class="hot" data-quest="${esc(q.id)}">✦ ${esc(q.label+' · '+q.title)}</button>`).join('')+
             p.hints.map(note).join('');
     }
     function visits(id) {

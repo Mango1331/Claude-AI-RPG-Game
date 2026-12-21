@@ -1,3 +1,5 @@
+import {settlementOf} from '../../v4/domain.js';
+import {wildChoices} from '../../v4/wild_search.js';
 import {cargoNote,cargoStatus} from '../../v4/battlefield.js';
 // UI-3. One projection for all the plates, search and journal. No roads or distances
 // inferred from layout, no mutation and no history reconstructed from narrator prose.
@@ -21,6 +23,7 @@ const trades = { smith: 'Smithy', inn: 'Inn', market: 'Market', apothecary: 'Apo
 
 function description(p, view, content) {
     if (p.dungeon?.real) return ['Dungeon', 'gate'];
+    if (p.wildCamp) return ['Camp', 'tent'];
     if (p.kind === 'realm') return ['Realm', 'realm'];
     if (p.kind === 'settlement') return [settlements[p.sub] || 'Settlement', 'city'];
     if (p.umland_of) return ['Outskirts', 'forest'];
@@ -68,6 +71,9 @@ function fieldNotes(s) {
     const groups=new Map();
     for(const e of Object.values(s.entities)) {
         if(e.kind!=='creature' || !e.habitat || e.slot || !e.species || !['narration','engine'].includes(e.source?.kind))continue;
+        // A watchfire survey identifies a band, not the jobs of all its guards.
+        if (e.source.why==='encampment' && !s.places[e.source.site]?.visited &&
+            s.places[e.source.site]?.known!=='visited' && s.scene.at!==e.source.site) continue;
         const key=e.habitat+'|'+(e.group || e.id)+'|'+e.species;
         if(!groups.has(key))groups.set(key,[]);
         groups.get(key).push(e);
@@ -127,15 +133,22 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
         const { name, subtitle, where } = placeCaption(p.name);
         const here = p.id === s.scene.at;
         const hints = [where, ...(p.reports || []).map(r => r.where)].filter(t => typeof t === 'string' && t.trim());
+        if (p.wildCamp) {
+            const {count,kind,leader}=p.wildCamp;
+            hints.push('First sighting · '+count+' '+kind+' raiders led by '+leader);
+        }
+        if (p.ruin && p.dungeon?.real) hints.push('Entrance · Rank '+p.dungeon.rank.min);
         const risk=knownRisk(p,here);
         if(risk) hints.push('Confirmed danger · '+risk);
         const row=atlasPlaces.get(p.atlas);
         if ((here || p.visited || p.known==='visited') && row?.type==='wild' && row.description) hints.push(row.description);
         hints.push(...(notes.get(p.id)||[]));
         if (cargo && (cargo.at===p.id || (cargo.destination===p.id && ['carried','received'].includes(cargo.phase)))) hints.push(cargoNote(s));
+        if (here && settlementOf(s,p.id)) hints.push('Hunt & scout in open country. Select a region to see travel times and signs.');
         const trail = trailAt(s,p.id);
         entries.set(p.id, {
             trail: trail && {id:trail.id, text:trail.text, label:trail.label, active:trail.active},
+            searches:here ? wildChoices(s,content) : [],
             explore:here && canExplore(s,content,p.id),
             id: p.id, name, kind: p.kind,
             umlandFor: Object.hasOwn(places,p.umland_of) ? p.umland_of : null,

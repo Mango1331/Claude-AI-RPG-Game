@@ -5,6 +5,8 @@ import {chartedTrip} from './atlas_access.js';
 import { equipmentEvent } from '../gear.js';
 import { coinMove } from './cash.js';
 import { namedFor } from './quests/blocks.js';
+import {wildArrival} from './wild_arrival.js';
+import {expedition} from './wild_search.js';
 import { chosenQuarry, findIndividual, quarryTrail } from './quarry.js';
 import { knownRouteTarget } from './known_routes.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, travelManaEvent, nearbyNewPlace, onTheWay } from './arrival.js';
@@ -1660,6 +1662,10 @@ const HANDLERS = {
             if (resumable(s, ctx, known, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
             return { status: 'authorized', line: `GOES — toward ${name}: on the way something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.${only}` };
         }
+        if (envx?.c && go.to && go.to!==s.scene.at && !go.after && !go.nearby) {
+            const roster=wildArrival(s,content,go.to);
+            if (roster) ctx.extra.push('ON ARRIVAL ONLY — '+roster.note+' Established occupants. Do not invent replacements. Leave the choice to engage to Alaric.');
+        }
         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
         if (ctx.pulse) for (const x of goSought(s, go, c)) pulseSought(ctx, x);
         // Mechanikrunde N7 A (ENT-423): in Ruleset 2 such a way arrives by default (world.js madeDestination): where the story
@@ -1897,6 +1903,27 @@ const HANDLERS = {
                 (ctx.pulse?.pauses.length && !ctx.pulse.covered?.has(c.seq)))
                 return denyStay('stay','Choose a separate pause. One continuous plan covers at most 24 hours under the same conditions.');
         }
+        const outing = envx?.c && envx.dice && expedition(s,content,c,ctx);
+        if (outing) {
+            const {minutes,pop,events,ids,note,kind,label,at}=outing;
+            const result={kind,ids,at};
+            const record={what:label,stat:null,success:true,claimed:true,by:'engine',seq:c.seq,search:true,
+                at:s.scene.at,focus:keyOf(label),sig:placeState(s,s.scene.at),expedition:result,
+                ...(pop ? {hunt:true,quarry:{area:pop.area,population:pop.key,species:pop.species,
+                    anchor:pop.anchor,goal:'individual'},result:{kind:'contact',ref:ids[0],ids}} : {})};
+            emit({t:'check.recorded',d:record});
+            ctx.searchChecks.push(record);
+            if (pop && ctx.pulse) pulseSought(ctx,{population:pop.key});
+            emit({t:'time.advanced',d:{minutes,why:'search'}});
+            ctx.auth.booked_min=(ctx.auth.booked_min||0)+minutes;
+            ctx.auth.timeCap=ctx.auth.booked_min;
+            ctx.expectedKeys[String(c.seq)]='activity';
+            events.forEach(emit);
+            return {status:'resolved',cap:minutes,success:true,display:label+' · '+minutes+' min · '+note,
+                line:label+' · '+minutes+' minutes elapsed, now '+formatClock(s.clock.minute)+'. '+note+
+                    ' Show this exact find from here. No extra arrivals, movement, rewards or attacks. Leave the decision to Alaric.'};
+        }
+        if (c.wildRef) return {status:'refused',reason:'unavailable search',line:'These signs are gone. No time spent.'};
         // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second roll
         // and nothing more to find (src/v4/features.js); another focus or method is a new search
         // Arch-P5 fix (category A, a regression of Arch-Paket 3; Fachplan §12.6 "keine Vorabbuchung", §13.1 P): after a way of

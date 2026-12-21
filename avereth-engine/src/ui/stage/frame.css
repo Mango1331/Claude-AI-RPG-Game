@@ -202,6 +202,9 @@ body.avs-active #avereth-statusbar:not(:has(.av-payments)){display:none}
  overflow:auto;padding:6px;border:1px solid #d5bb78;border-radius:8px;
  background:linear-gradient(125deg,#20353a,#0d181ef7);box-shadow:0 12px 35px #000b,inset 0 0 0 3px #122126;
 }
+.avs-interact.avs-scout{width:min(346px,96%)}
+.avs-scout button span{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.avs-scout small{display:block;color:#b9d1c9;font:13px/1.35 AvText,sans-serif;margin-top:3px}
 .avs-interact strong{font:600 16px AvDisplay,serif;text-align:center;padding:5px 8px 8px;color:#ffdea3;overflow-wrap:anywhere}
 .avs-interact button,.avs-doors button{display:flex;align-items:center;text-align:left;gap:8px}
 .avs-interact button{background:transparent;border-radius:0;border:0;border-top:1px solid #8e81504d;min-height:36px}

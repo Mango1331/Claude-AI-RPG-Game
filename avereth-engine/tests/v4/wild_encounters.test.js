@@ -1,0 +1,163 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadProductContent} from '../helpers.js';
+import {campaign} from './patch8_lib.js';
+import {applyEvent} from '../../src/state.js';
+import {validateState} from '../../src/validate.js';
+import {playerTurn} from '../../src/engine.js';
+import {chartedTrip} from '../../src/v4/atlas_access.js';
+import {arrivalEvents} from '../../src/v4/arrival.js';
+import {joinableHelpers} from '../../src/v4/fight_help.js';
+import {campInspection} from '../../src/v4/camp.js';
+import {validateActionSelection} from '../../src/action_input.js';
+import {rangeAt} from '../../src/v4/ranges.js';
+import {knownPlace} from '../../src/v4/place_book.js';
+import {wildArrival,wildBusy,wildCampId,wildEncounter} from '../../src/v4/wild_encounters.js';
+
+const c=await loadProductContent();
+const opening=(await campaign(c,{seed:31})).state();
+function emit(s,events) {
+    for(const ev of JSON.parse(JSON.stringify(events))) applyEvent(s,ev);
+    assert.deepEqual(validateState(s,c),[]);
+}
+function move(s,to) {
+    emit(s,arrivalEvents(s,c,{to}));
+}
+function district(name) {
+    const s=structuredClone(opening);
+    const trip=chartedTrip(s,c,name);
+    emit(s,trip.events);
+    move(s,trip.id);
+    return s;
+}
+function fight(s,ids) {
+    const attack={id:'cast',kind:'attack',skill:'mage.flame_lance',target:ids.at(-1)};
+    const request=validateActionSelection(attack,s,c);
+    assert.ok(request.ok,request.reason);
+    const r=playerTurn(s,c,attack.kind,{msg:s.turn+20,c:true,intent:request.mapped.intent});
+    const enc=r.events.find(e=>e.t==='encounter.started')?.d.encounter;
+    assert.ok(enc);
+    for(const id of ids) assert.equal(enc.combatants[id].side,'hostile');
+    const copy=structuredClone(s);
+    emit(copy,r.events);
+    assert.deepEqual(copy,r.state);
+    return {r,enc};
+}
+
+for (const [site,kind] of [['Queensbank','bandit'],['Quiet Chase','goblin'],['Kingless Heights','orc']]) {
+    test(site+' · discovery informs, arrival populates, attacking the rear involves the entire band',()=>{
+        const s=district(site), range=rangeAt(s,c), here=s.scene.at;
+        const before=structuredClone(s), at=wildCampId(range);
+        assert.equal(range.camp.kind,kind);
+        assert.equal(wildArrival(s,c,at),null);
+        const found=wildEncounter(s,c,'camp',range);
+        assert.deepEqual(before,s);
+        assert.ok(found.events.every(e=>['place.created','entity.created','entity.updated'].includes(e.t)));
+        emit(s,found.events);
+        assert.equal(s.scene.at,here);
+        assert.ok(knownPlace(s,at));
+        assert.equal(s.places[at].parent,here);
+        assert.equal(wildEncounter(s,c,'camp',range),null);
+        const preview=wildArrival(s,c,at);
+        assert.ok(preview.ids.length>=2);
+        assert.ok(preview.ids.every(id=>s.entities[id].at===at && !s.scene.present.includes(id)));
+        assert.ok(!validateActionSelection({id:'s',kind:'attack',skill:'mage.flame_lance',target:preview.ids[0]},s,c).ok);
+        move(s,at);
+        assert.ok(wildBusy(s));
+        assert.equal(s.encounter,null);
+        assert.deepEqual(s.entities.pc.sheet,before.entities.pc.sheet);
+        assert.equal(campInspection(s,'I inspect the camp.').free,false);
+        const first=s.entities[preview.ids[0]];
+        assert.equal(first.name,range.camp.leader);
+        assert.equal(first.level,range.camp.levels[1]);
+        assert.equal(first.kind,kind==='bandit'?'npc':'creature');
+        if (kind!=='bandit') {
+            assert.equal(first.profile.type,'elite');
+            assert.ok(preview.ids.slice(1).every(id=>s.entities[id].profile.type==='normal'));
+        }
+        assert.ok(preview.ids.every(id=>s.entities[id].dangerBirth===first.id));
+        fight(s,preview.ids);
+    });
+}
+
+test('Return to a raided camp · no respawn, no fresh profile, no free supplies while defenders survive',()=>{
+    const s=district('Quiet Chase'), area=s.scene.at;
+    const camp=wildEncounter(s,c,'camp',rangeAt(s,c));
+    emit(s,camp.events);
+    move(s,camp.at);
+    const [leader,...others]=s.scene.present.slice(1), last=others.pop();
+    emit(s,[{t:'entity.status',d:{id:leader,status:'dead'}},
+        ...others.map(id=>({t:'entity.updated',d:{id,set:{fled:{turn:s.turn}}}})),
+        {t:'entity.updated',d:{id:last,set:{profile:{...s.entities[last].profile,hp:3}}}}]);
+    move(s,area);
+    const revisit=wildArrival(s,c,camp.at);
+    assert.deepEqual(revisit.ids,[last]);
+    assert.ok(revisit.events.every(e=>e.t!=='entity.created'));
+    move(s,camp.at);
+    assert.equal(s.entities[last].profile.hp,3);
+    emit(s,[{t:'scene.left',d:{id:last}}]);
+    assert.equal(campInspection(s,'I inspect the camp.').free,false);
+    emit(s,[{t:'entity.status',d:{id:last,status:'dead'}}]);
+    move(s,area);
+    move(s,camp.at);
+    assert.deepEqual(s.scene.present,['pc']);
+    assert.equal(campInspection(s,'I inspect the camp.').free,true);
+    assert.deepEqual(s.entities.pc.sheet.inventory,opening.entities.pc.sheet.inventory);
+});
+
+test('Local pack · reload, break contact, track the same survivors and continue after clearing',()=>{
+    const s=district('Needle Choir'), range=rangeAt(s,c);
+    const pop=range.populations.find(p=>p.anchor==='wolf');
+    const find=()=>wildEncounter(s,c,'hunt',range,pop.key);
+    const pack=find();
+    assert.ok(pack.ids.length>1);
+    assert.deepEqual(pack,find());
+    emit(s,pack.events);
+    assert.equal(find(),null);
+    assert.ok(pack.ids.every(id=>s.entities[id].profile && s.entities[id].habitat===range.area));
+    fight(s,pack.ids);
+    const [lead,...rest]=pack.ids;
+    emit(s,[{t:'entity.status',d:{id:lead,status:'dead'}},
+        ...rest.map(id=>({t:'scene.left',d:{id}}))]);
+    s.turn++;
+    const again=find();
+    assert.deepEqual(again.ids,rest);
+    assert.ok(!again.events.some(e=>e.t==='entity.created'));
+    emit(s,again.events);
+    move(s,s.places[range.area].parent);
+    move(s,range.area);
+    assert.deepEqual(s.scene.present,['pc',...rest]);
+    emit(s,rest.map(id=>({t:'entity.status',d:{id,status:'dead'}})));
+    const next=find();
+    assert.ok(next.ids.every(id=>!s.entities[id]));
+    emit(s,next.events);
+});
+
+test('The independent hunter fights this pack alone and never duplicates on a second search',()=>{
+    const s=district('Silt Tongue'), range=rangeAt(s,c);
+    const seek=()=>wildEncounter(s,c,'adventurers',range,range.populations[1].key);
+    const first=seek();
+    emit(s,first.events);
+    const [other]=Object.keys(s.helpers);
+    assert.equal(s.party?.members?.[other],undefined);
+    assert.deepEqual(joinableHelpers(s,['pc','npc.stranger']),[]);
+    const {r,enc}=fight(s,first.ids);
+    assert.equal(enc.combatants[other].side,'ally');
+    assert.ok(r.outcome.records.some(rec=>rec.actor===other));
+    assert.equal(r.state.helpers?.[other],undefined);
+    emit(s,first.ids.map(id=>({t:'scene.left',d:{id}})));
+    s.turn++;
+    const returnTrip=seek();
+    assert.deepEqual(returnTrip.ids,first.ids);
+    assert.ok(!returnTrip.events.some(e=>e.t==='entity.created'||e.t==='helper.agreement'));
+});
+
+test('No hunts in town, from stale maps, through invalid choices or in pending combat',()=>{
+    const s=district('Needle Choir'),range=rangeAt(s,c),key=range.populations[0].key;
+    assert.equal(wildEncounter(s,c,'hunt',range,'forged'),null);
+    assert.equal(wildEncounter(s,c,'hunt',{...range,area:'different'},key),null);
+    assert.equal(wildEncounter(s,c,'hunt',{...range,populations:[]},key).events[0].d.entity.species,range.populations[0].species);
+    assert.equal(wildEncounter({...s,pending_combat:[{by:'foe'}]},c,'hunt',range,key),null);
+    move(s,'loc.alderwatch');
+    assert.equal(wildEncounter(s,c,'hunt',range,key),null);
+});

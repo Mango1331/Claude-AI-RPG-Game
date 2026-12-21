@@ -36,6 +36,10 @@ export function shortcuts(state, travel) {
             label = floors > 0 ? 'Descend' : floors < 0 ? 'Ascend' : back ? 'Back' : 'Continue';
         } else if (o.group === 'exits' && o.to === previous) {
             glyph = 'steps'; route = 'back'; label = 'Back'; priority = 3;
+        } else if (o.kind==='go' && (dest?.wildCamp || dest?.ruin) && dest.parent===site.at) {
+            glyph='steps'; route='discovery'; priority=3;
+            label=dest.ruin?'Dungeon · Rank '+dest.dungeon.rank.min:'Camp';
+            detail=dest.name+(o.minutes!=null?' · '+o.minutes+' min':'');
         } else if (o.group === 'out' && o.tags.includes('Guild') && !o.more) {
             glyph = 'atlas'; label = 'Exit to guild'; priority = 3;
         } else if (o.group === 'underway') {

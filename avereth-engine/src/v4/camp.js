@@ -1,3 +1,4 @@
+import { campGuards } from './wild_arrival.js';
 import { trailingNumber } from '../economy.js';
 import { itemProfile } from './items.js';
 import { normText } from '../util.js';
@@ -31,7 +32,7 @@ export function campInspection(s, text) {
         /\b(?:camp(?:site)? (?:here|on this spot)|(?:here|this clearing) (?:is|holds|contains) (?:an? |the )?(?:abandoned |deserted )?camp)\b/i.test(f.o));
     const view = vantage(place.name);
     // A place named after a camp may still be a lookout. Only the camp itself or a corroborated nearby approach qualifies.
-    if (!view && !campHere && !place.camp_stock && !/\b(?:camp|campsite|encampment)$/i.test(place.name)) return null;
+    if (!view && !campHere && !place.wildCamp && !place.camp_stock && !/\b(?:camp|campsite|encampment)$/i.test(place.name)) return null;
     if (!CAMP.test(text) && (view || !/\b(?:here|around|equipment|stock|gear)\b/i.test(text))) return null;
     if (/\b(?:search|look) (?:the (?:area|woods|forest) )?for (?:goblins|a camp|another camp|enemies)\b/i.test(text)) return null;
     const sought = text.match(/\bfor\s+(.+)$/i)?.[1];
@@ -40,7 +41,7 @@ export function campInspection(s, text) {
     const details = facts.map(f => String(f.o)).join(' ');
     const people = s.scene.present.filter(id => id !== 'pc' && s.entities[id]?.status !== 'dead');
     const danger = s.pending_combat?.length || people.some(id => s.entities[id]?.kind === 'creature');
-    const closed = danger || BARRED.test(place.name + ' ' + details) || featuresAt(s, place.id, {hidden:true}).some(f => f.status === 'active' && ['obstacle','hazard'].includes(f.kind));
+    const closed = danger || campGuards(s,place).length>0 || BARRED.test(place.name + ' ' + details) || featuresAt(s, place.id, {hidden:true}).some(f => f.status === 'active' && ['obstacle','hazard'].includes(f.kind));
     const near = !view || facts.some(f => CAMP.test(f.o) && NEARBY.test(f.o) && VACANT.test(f.o));
     const far = REMOTE.test(text) || (!view && OUTSIDE.test(place.name)) || !!view && (!near || closed || people.length > 0 || !/\b(?:around|inspect|examine|survey|search|approach|enter|walk to)\b/i.test(text));
     return {origin:place.id, name:view ? normText(view.groups.camp) : place.name, approach:!!view && !far,

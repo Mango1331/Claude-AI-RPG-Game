@@ -172,6 +172,9 @@ aside{width:clamp(314px,24vw,375px)}
 #star[aria-pressed=true]{color:#ffe28c}
 .detail #star{float:right;font-size:22px;border:1px solid var(--line);border-radius:50%;width:34px;height:34px}
 .note{font-size:12px;line-height:1.45;color:#afc5bf;margin:5px 0}
+#book [data-explore]{padding:7px 9px;margin:2px 6px 3px 0;border:1px solid var(--line);border-radius:4px;font-size:13px}
+#book [data-explore]:hover{background:#588a802e}
+#book [data-scout] .badge{flex:none}
 .trip{margin-top:9px}
 .trip button{display:flex;gap:7px;width:100%;padding:10px 12px;text-align:left;justify-content:start;background:linear-gradient(#2b5553,#173638);border-radius:4px;color:#dcfff8;border:1px solid #6f9c8b;font-size:13px}
 .trip button:not(:disabled):hover{background:#386b60}

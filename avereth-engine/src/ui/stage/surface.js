@@ -86,11 +86,11 @@ export function tableau(host,api,m){
         return;
     }
     breathe(host,api);
-    localActions(host,api,people);
+    const field=localActions(host,api,people);
     const pickup=host.querySelector('[data-avs-gather]');
     if(pickup)pickup.onclick=()=>api.command('#quiver recover');
     host.querySelector('[data-avs-rest]').onclick=()=>api.hub('rest');
-    return bindPeople(host,api,people);
+    return bindPeople(host,api,people,field);
 }
 export function creation(host,api){
     const {state:s,content:c}=api;

@@ -1,3 +1,4 @@
+import {rangeRumour, searchDraft} from '../wild.js';
 import {chartedTrip} from '../../../v4/atlas_access.js';
 import {stageClock} from '../animation-clock.js';
 import { sidePanel, esc } from './panel.js';
@@ -484,6 +485,8 @@ function list(){
  const terrain=db[selected || page]
  if(!p && !vault && ['scene','wild'].includes(terrain?.t)){
     if(terrain.guide)text+=`<p class="note">${esc(terrain.guide)}</p>`
+    const rumour=rangeRumour(terrain.id)
+    if(rumour)text+=`<p class="note">${esc(rumour)}</p>`
     const trip=chartedTrip(api.state,api.content,terrain.n)
     if(trip)text+=`<div class="trip"><button data-terrain="${esc(terrain.id)}" ${model.blocked||api.blocked?'disabled':''}>Plan journey · ${esc(terrain.n)} · ${trip.option.minutes} min</button></div>`
  }
@@ -511,7 +514,7 @@ function list(){
    if(a.art==='Seat of power')sub='Seat of power'
    if(['D','R','H','F'].includes(a.t))sub=label(id)
    if(mode==='pol'&&a.rule)sub=a.rule
-   if(a.guide)sub=a.guide+(status?.visited && !me?' · Visited':'')
+   if(a.guide)sub=[a.guide,!me&&rangeRumour(a.id),status?.visited&&!me&&'Visited'].filter(Boolean).join(' · ')
    if(a.t==='realm'&&!visited.has(id))sub='Visit to unlock map'
    return `<button class="row ${selected===id?'chosen':''}" data-id="${id}"><span class="badge ${me?'here':''}" style="${a.color?'color:#fff2c4;background:'+a.color:''}">${icon(emblem(a))}</span><span class="name">${esc(a.role==='market'?a.n:a.title||a.n)}${sub?'<em>'+esc(sub)+'</em>':''}</span>${me?'<span class="here" title="My location">'+icon('here')+'</span>':''}${qs?'<span class="hot" title="Quests">'+icon('quest')+'</span>':''}${isMap(id)?icon('next'):''}</button>`
  }
@@ -659,6 +662,10 @@ root.addEventListener('click',e=>{
  if(b.dataset.terrain && !b.disabled && e.detail<=1) {
    const o=chartedTrip(api.state,api.content,db[b.dataset.terrain]?.n)?.option
    if(o && !api.blocked && !model.blocked)api.typed({kind:'go',move:'go',to:o.to,label:o.label,stealth:el('quiet').checked},'Travel to '+o.label)
+   return
+ }
+ if(b.dataset.scout!==undefined && !b.disabled && e.detail<=1) {
+   if(!model.blocked)searchDraft(api,model.here,model.entries.get(model.here)?.searches?.[b.dataset.scout])
    return
  }
  if(b.dataset.explore!==undefined && !b.disabled && e.detail<=1) {

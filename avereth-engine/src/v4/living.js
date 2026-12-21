@@ -1,6 +1,7 @@
 import {journeyCompanion} from "./journey_reader.js";
 import { conjureEvents } from './ammo.js';
 import {designs} from './regional_dungeons.js';
+import {ruinDesign, ruinPuzzle, ruinAnswer, cofferAt} from './wild_dungeons.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
 import { following } from '../party.js';
 // Patch 8 (Living Dungeons, docs/PATCH8_LIVING_DUNGEONS.md): what makes a true Dungeon (src/v4/dungeon.js, its
@@ -193,7 +194,7 @@ export function trackPace(x, n) {
 export function establishEvents(s, content, root) {
     const p = s.places?.[root];
     if (!p?.dungeon?.real || livingOf(s, root)) return [];
-    const spec = content.dungeons?.get(root)?.living || designs[p.atlas] || {};
+    const spec = content.dungeons?.get(root)?.living || designs[p.atlas] || ruinDesign(p) || {};
     const L = content.rules.living;
     const key = `${s.rng?.seed ?? 0}|${root}`;
     const c = p.dungeon;
@@ -650,6 +651,8 @@ export function aheadEvents(s, content, { into = false, root: dest = null, floor
     } else if (x.run.floors[floor]) {
         lines.push(`DUNGEON AHEAD (the engine's) — level ${floor} holds nothing more that stands against him this cycle${x.run.floors[floor].cleared ? ' (cleared)' : ''}; what he finds there is quiet. Invent no new guardian or boss.`);
     }
+    const coffer = cofferAt(s, x, floor, section);
+    if (coffer) lines.push(`Upon reaching this part show a sealed mineral coffer. Inscription: "${coffer.clue}" Rune choices: ${coffer.options.map(o => o.label).join(', ')}. Let the traveller choose or walk past. Only the seal control opens it or gives its contents.`);
     // the way down: its next level's first encounter, when the way to it is open
     const below = Number.isInteger(section) ? null : x.run.floors[floor + 1];
     const open = below && (!x.floors[floor]?.sealed || x.run.floors[floor]?.cleared);
@@ -1194,7 +1197,7 @@ export function gatherEvents(s, root, what = '') {
     const x = livingOf(s, root);
     if (!x || !insideOf(s, root)) return null;
     const floor = floorAt(s, s.scene.at);
-    const nodes = (x.resources_spec || []).filter((r) => r.floor === floor);
+    const nodes = (x.resources_spec || []).filter((r) => r.floor === floor && !r.riddle);
     const words = normText(what).split(/[^a-z]+/).filter(Boolean);
     // GV-05: the vein he names, or the one vein of this floor when he names none (only general words); another thing he
     // names (moss, herbs) is the world's gathering, never this vein. CP317-02: whole words (a plural too), short ones
@@ -1204,6 +1207,29 @@ export function gatherEvents(s, root, what = '') {
     const general = !words.some(thingWord);
     const node = named || (general && nodes.length === 1 ? nodes[0] : null);
     if (!node) return null;
+    return gatherNode(s, x, node);
+}
+
+/** Optional cache in a surveyed Dungeon. Only an explicit, current choice can
+ * spend the single try and collect the node. A failed guess leaves the route open. */
+export function ruinPuzzleEvents(s, action, emit) {
+    const option = ruinPuzzle(s)?.options.find(o => o.command === action.command);
+    if (!option) return { text: 'No coffer here.' };
+    const x = livingOf(s, trueDungeonOf(s, s.scene.at));
+    const node = x.resources_spec.find(n => n.riddle);
+    const won = option.label === ruinAnswer(x);
+    if (won) {
+        for (const e of gatherNode(s, x, node).events) emit(e);
+    } else {
+        emit({ t: 'dungeon.resource', d: { id: x.id, node: node.id, left: 0 } });
+    }
+    emit({ t: 'time.advanced', d: { minutes: 5, why: 'rune coffer' } });
+    return { text: won ? 'The catch lifts. Taken · '+node.qty+' × '+node.item :
+        'The coffer locks until the Dungeon renews. The way onward remains open.' };
+}
+
+function gatherNode(s, x, node) {
+    const root = x.id, floor = node.floor;
     const left = x.run.resources?.[node.id] ?? 0;
     if (left <= 0) return { events: [], line: `GATHERS — the ${node.name} is spent this cycle: nothing to take until the Dungeon renews (the engine's).` };
     const id = `obj.res.${slug(root.replace(/^loc\./, ''))}.${node.id}`;

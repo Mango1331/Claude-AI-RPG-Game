@@ -86,6 +86,7 @@ import { fieldOptions } from './field.js';
 // catalog id carries unlisted {kind, name, here} on its command (UNLISTED_RULE; Ruleset 2 only), here read from the end of
 // the last reply, now 1000 characters of it (recentText); the engine restores presence or existence before the handler
 // (src/v4/unlisted.js). No extra call; nothing else changed.
+import {wildChoices} from './wild_search.js';
 export const PLANNER_VERSION = 'plan-c2.3-handover';
 
 export const MECH_TYPES = ['secure','use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'field', 'other', 'clarify'];
@@ -465,7 +466,7 @@ export function planContext(state, content, catalog) {
     // read it (trade_input.js bookOf); the planner names a line of it, never a price
     const book = bookOf(state, content);
     catalog = { ...catalog, book: bookText(book) };
-    return { ...(secureChoice(state)?{rope:true}:{}), bookRefs: book.map((r) => r.ref), absentIds, journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), fieldWork };
+    return { ...(secureChoice(state)?{rope:true}:{}), bookRefs: book.map((r) => r.ref), absentIds, journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), fieldWork, expeditions:fight?[]:wildChoices(state,content) };
 }
 
 /** The user message: the interpreter's CATALOG, then skills, opponents, engine facts, RECENT and the message. */
@@ -473,6 +474,7 @@ export function plannerUser(ctx, text, { recent = '' } = {}) {
     const L = [catalogText(ctx.catalog)];
     if (ctx.journeyTarget && !ctx.fight) L.push(`His earlier journey stopped short of ${ctx.journeyTarget}. If he now chooses to travel on to that destination, book GO to that ID. A local stop, a different chosen destination or no movement does not resume the journey.`);
     if (ctx.negotiationText) L.push(ctx.negotiationText);
+    if (ctx.expeditions?.length) L.push('LOCAL SEARCHES: for a single dedicated hunt of that species or following that exact sign, activity kind search, copy the matching label into what. For ordinary looking, tracks, talk, travel, duration or unrelated searches keep his own focus.', ...ctx.expeditions.map(o=>o.label+' ('+o.hint+')'));
     if (ctx.fieldWork?.length) L.push('FIELD WORK (his active Guild contracts; the command field with act and id):', ...ctx.fieldWork.map((f) => `- ${f.act} ${f.target}: ${f.what} (${f.contract})`));
     L.push('KNOWN SKILLS (the only skill ids):');
     for (const s of ctx.skills) L.push(`- ${s.id}: ${s.name} — ${s.text}`);

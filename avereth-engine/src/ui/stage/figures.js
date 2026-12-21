@@ -1,3 +1,4 @@
+import {iconPath} from './world/icons.js';
 export {rig as art} from './rig.js';
 export function landscape(cls, name='') {
     if(cls?.fn==='guild_hall')return 0;
@@ -11,6 +12,7 @@ export function landscape(cls, name='') {
     return 7;
 }
 const glyphs={
+ hunt:iconPath('hunt'),ruin:iconPath('ruin'),tent:iconPath('tent'),
  door:'M2 21h20M4 20V9a8 8 0 0 1 16 0v11M7 20V9a5 5 0 0 1 10 0v11M12 5v15M14 13h1',
  exit:'M11 3H4v18h7M8 12h13M16 7l5 5-5 5',
  steps:'M2 20h6v-5h6v-5h6V4M3 11l7-7m-6 0h6v6',

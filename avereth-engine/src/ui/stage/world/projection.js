@@ -190,7 +190,7 @@ export function projectAtlas(state, content, index) {
         const id = 'local-' + (++serial);
         const note = p.reported ? 'Reported' : p.type;
         const sym = ({'Smithy':'forge','Inn':'inn','Guild hall':'town','Market':'store',
-            'Dungeon':'cave','Wilderness':'tree'})[p.type] || 'star';
+            'Dungeon':'cave','Camp':'tent','Wilderness':'tree'})[p.type] || 'star';
         attach({id, n:p.name, t:'guest', up, sym, loose:true,
             sub:[note, parent.n, 'Unmapped'].join(' · ')});
         links.set(p.id,id);

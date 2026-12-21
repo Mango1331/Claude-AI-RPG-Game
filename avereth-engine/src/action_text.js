@@ -78,6 +78,7 @@ function sentence(selection, state, content) {
         const who = (id) => clean(knownHandle(state, content, id));
         switch (s.kind) {
             case 'negotiation_answer': return s.accept ? 'I accept their terms.' : 'I turn their terms down.';
+            case 'wild.search': return 'I '+clean(s.label).replace(/^./, c=>c.toLowerCase())+'.';
             case 'area.explore': return s.tracks?'I search for wildlife tracks.':'I search for local landmarks.';
             case 'hunt.search': return 'I search for '+clean(s.species)+'.';
             case 'guild.promote': return 'I ask the clerk to check my record and test my rank with the Powerstone.';

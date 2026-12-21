@@ -123,7 +123,7 @@ export function wildBrief(s, content, outcome) {
     } else {
         const [check] = outcome.search_checks || [];
         if (pulse.exposure !== 'scene' || outcome.search_checks?.length !== 1 || !check.search ||
-            check.at !== at || !check.success || check.stat !== null || check.found || check.result || check.quarry) return '';
+            check.at !== at || !check.success || check.stat !== null || check.expedition || check.found || check.result || check.quarry) return '';
     }
     const terrain = surroundings(s,at);
     const safe = settlementOf(s,at) || place.umland_of || terrain?.risk === 1;

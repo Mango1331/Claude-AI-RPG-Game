@@ -13,6 +13,7 @@ import {travelPlan,baseMinutes} from './routes.js';
 import {cityDirectory} from './city_directory.js';
 import { visitEvents } from './known.js';
 import { reachedEvents } from './intents.js';
+import { wildArrival } from './wild_arrival.js';
 
 /** The content or V4 settlement a node belongs to: the scene's "location" for the V3 views (HUD, lore, facts). */
 export function locationOf(s, id) {
@@ -124,6 +125,7 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
     for (const dec of (s.decisions || []).filter((x) => c && x.kind === 'purchase' && x.turn === s.turn && !x.at && x.destination?.name)) {
         if (normText(dec.destination.name) === normText(s.places[to]?.name || '')) events.push({ t: 'decision.opened', d: { decision: { ...dec, at: to } } });
     }
+    if (c && !transitRealm && to!==from) events.push(...(wildArrival(s,content,to,party)?.events || []));
     return events;
 }
 

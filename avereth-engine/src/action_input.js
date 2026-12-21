@@ -1,5 +1,6 @@
 import {cargoReceivers} from './v4/field_cargo.js';
 import {secureChoice} from './v4/monster_patterns.js';
+import {wildChoices} from './v4/wild_search.js';
 import { canExplore } from './v4/atlas_access.js';
 import { weaponChange } from './combat.js';
 import {trailAt} from './v4/trails.js';
@@ -307,6 +308,17 @@ export const SELECTION_TYPES = {
             return {ok:true,mapped:{route:'v4',commands},preview:{}};
         },
         bound(){ return [{seq:1,type:'guild.promote'}]; },
+    },
+    'wild.search': {
+        fields:['at','key','label'],
+        check(s,state,content) {
+            if (s.at!==state.scene.at || !wildChoices(state,content).some(o=>o.key===s.key && o.label===s.label))
+                return refusal('The signs have changed. Check the area again.');
+            return {ok:true,mapped:{route:'v4',commands:this.bound(s)},preview:{}};
+        },
+        bound(s) {
+            return [{seq:1,type:'activity',kind:'search',wildRef:s.key,what:s.label,quote:s.label}];
+        },
     },
     'area.explore': {
         fields:['at','tracks','trailRef','label'],

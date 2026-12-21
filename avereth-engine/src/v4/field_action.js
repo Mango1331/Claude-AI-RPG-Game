@@ -3,7 +3,8 @@ import { clone, hash32 } from '../util.js';
 import { applyEvent } from '../state.js';
 import { attemptEvents, check } from './features.js';
 import { fieldOptions, occupation } from './field.js';
-import { syncEvents } from './living.js';
+import { syncEvents, ruinPuzzleEvents } from './living.js';
+import { ruinPuzzle } from './wild_dungeons.js';
 import { watchWindows, windowEvents } from './objectives.js';
 import { impossibleEvents, slipMarks } from './guild.js';
 
@@ -77,12 +78,13 @@ export function fieldEvents(s, content, dice, emit, action) {
 
 // The stage and #field use exactly the same choices. An old button has no authority.
 export function fieldAction(state, content, arg, panel, foes) {
-    const options = fieldChoices(state);
+    const puzzle = ruinPuzzle(state);
+    const options = [...fieldChoices(state), ...(puzzle?.options || [])];
     const input = '#field ' + arg;
     const said = input.replace(/\s+/g, ' ').trim().toLowerCase();
     const action = options.find(a => a.command === input || a.legacy === input || a.command.toLowerCase() === said);
     if (!action) return panel(options.map(a => a.command + ' · ' + a.label).join('\n') || 'No field action here.');
-    if (foes.some(id => !options.some(a => a.id === id && a.o.work === action.o.work)))
+    if (foes.some(id => action.act === 'rune' || !options.some(a => a.id === id && a.o.work === action.o.work)))
         return panel('Resolve the immediate threat first.');
     const s = clone(state), dice = Dice.from(s), events = [];
     const watch = watchWindows(s, content, e => emit(e));
@@ -93,7 +95,7 @@ export function fieldAction(state, content, arg, panel, foes) {
         watch(e);
     };
     emit({ t: 'turn.begun', d: { turn: s.turn + 1, input_hash: hash32(input), input } });
-    const { text } = fieldEvents(s, content, dice, emit, action);
+    const { text } = action.act === 'rune' ? ruinPuzzleEvents(s, action, emit) : fieldEvents(s, content, dice, emit, action);
     syncEvents(s, content, emit);
     windowEvents(s, content, emit);
     impossibleEvents(s, content, emit);

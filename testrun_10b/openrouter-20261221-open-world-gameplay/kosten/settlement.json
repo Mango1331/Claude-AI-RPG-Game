@@ -1,0 +1,109 @@
+{
+  "limitUSD": 3,
+  "originalCeilings": {
+    "Ash": "0.18",
+    "Basalt": "0.15",
+    "Briar": "0.18",
+    "Ember": "0.55",
+    "Flint": "0.55",
+    "Kite": "0.55",
+    "Lore": "0.18",
+    "Reed": "0.4",
+    "Scout": "0.22"
+  },
+  "combinedCeilingUSD": "2.96",
+  "parts": {
+    "Ash": {
+      "ceiling": "0.18",
+      "calls": 17,
+      "usd": "0.011345176",
+      "reserved": 0,
+      "local": 60
+    },
+    "AshB": {
+      "ceiling": "0.168",
+      "calls": 69,
+      "usd": "0.053477300",
+      "reserved": 0,
+      "local": 108
+    },
+    "Basalt": {
+      "ceiling": "0.15",
+      "calls": 15,
+      "usd": "0.009555282",
+      "reserved": 0,
+      "local": 36
+    },
+    "Briar": {
+      "ceiling": "0.18",
+      "calls": 59,
+      "usd": "0.045336584",
+      "reserved": 0,
+      "local": 176
+    },
+    "Ember": {
+      "ceiling": "0.55",
+      "calls": 8,
+      "usd": "0.003896196",
+      "reserved": 0,
+      "local": 61
+    },
+    "EmberB": {
+      "ceiling": "0.546",
+      "calls": 85,
+      "usd": "0.064721076",
+      "reserved": 0,
+      "local": 207
+    },
+    "Flint": {
+      "ceiling": "0.55",
+      "calls": 117,
+      "usd": "0.087164320",
+      "reserved": 0,
+      "local": 249
+    },
+    "Kite": {
+      "ceiling": "0.55",
+      "calls": 85,
+      "usd": "0.063002348",
+      "reserved": 0,
+      "local": 271
+    },
+    "Lore": {
+      "ceiling": "0.18",
+      "calls": 41,
+      "usd": "0.030668724",
+      "reserved": 0,
+      "local": 73
+    },
+    "Reed": {
+      "ceiling": "0.4",
+      "calls": 113,
+      "usd": "0.085883624",
+      "reserved": 0,
+      "local": 177
+    },
+    "Scout": {
+      "ceiling": "0.22",
+      "calls": 8,
+      "usd": "0.005848984",
+      "reserved": 0,
+      "local": 46
+    }
+  },
+  "originalGenerations": 617,
+  "roles": {
+    "narrator": 233,
+    "extract": 251,
+    "plan": 110,
+    "comment": 8,
+    "forge": 6,
+    "party_decision": 9
+  },
+  "usd": "0.460899614",
+  "usageDeltaUSD": "0.460899614",
+  "discrepancyUSD": "0E-9",
+  "reservedUSD": 0,
+  "maxWithPendingUSD": "0.460899614",
+  "localPlayerUSD": 0
+}

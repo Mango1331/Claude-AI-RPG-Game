@@ -1,0 +1,35 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	realm.duskreach	Duskreach	realm		content	start	dusk	Duskreach	32		false
+0	0	loc.ashbridge	Ashbridge	settlement	realm.duskreach	content	start	town.stadt_bild	Ashbridge	6		false
+0	0	loc.ashbridge.verge	public roadside verge outside Ashbridge	site	loc.ashbridge	content	start	dusk-04a	Miller’s Run	0,14		false
+6	22	loc.town.stadt_bild.0	Temple District · Bell Heights	district	loc.ashbridge	content	atlas	town.stadt_bild.0	Temple District · Bell Heights		reported	false
+6	22	loc.town.stadt_bild.at6	Nine Names	site	loc.town.stadt_bild.0	content	atlas	town.stadt_bild.at6	Nine Names		reported	false
+6	22	loc.town.stadt_bild.at7	White Ward	site	loc.town.stadt_bild.0	content	atlas	town.stadt_bild.at7	White Ward		reported	false
+6	22	loc.town.stadt_bild.1	Residential District · Hearth Row	district	loc.ashbridge	content	atlas	town.stadt_bild.1	Residential District · Hearth Row		reported	false
+6	22	loc.town.stadt_bild.at5	Copper Kettle	site	loc.town.stadt_bild.1	content	atlas	town.stadt_bild.at5	Copper Kettle		reported	false
+6	22	loc.town.stadt_bild.2	Market District · Marktviertel	district	loc.ashbridge	content	atlas	town.stadt_bild.2	Market District · Marktviertel		reported	false
+6	22	loc.town.stadt_bild.at4	Bell Market	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at4	Bell Market		reported	false
+6	22	loc.town.stadt_bild.at9	Flint & Bell	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at9	Flint & Bell		reported	false
+6	22	loc.town.stadt_bild.at4.bread-cross	Bread Cross	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at4.bread-cross	Bread Cross		reported	false
+6	22	loc.town.stadt_bild.at7.blue-bottle	Blue Bottle	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at7.blue-bottle	Blue Bottle		reported	false
+6	22	loc.town.stadt_bild.at8.the-dry-scale	The Dry Scale	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.at8.the-dry-scale	The Dry Scale		reported	false
+6	22	loc.town.stadt_bild.public.arcane	Ashbridge Magic Shop	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.public.arcane	Ashbridge Magic Shop		reported	false
+6	22	loc.town.stadt_bild.public.goods	Ashbridge General Store	site	loc.town.stadt_bild.2	content	atlas	town.stadt_bild.public.goods	Ashbridge General Store		reported	false
+6	22	loc.town.stadt_bild.3	Academy District · Spindle End	district	loc.ashbridge	content	atlas	town.stadt_bild.3	Academy District · Spindle End		reported	false
+6	22	loc.town.stadt_bild.at16	Rush Stairs	site	loc.town.stadt_bild.3	content	atlas	town.stadt_bild.at16	Rush Stairs		reported	false
+6	22	loc.town.stadt_bild.public.academy	Ashbridge Academy	site	loc.town.stadt_bild.3	content	atlas	town.stadt_bild.public.academy	Ashbridge Academy		reported	false
+6	22	loc.town.stadt_bild.public.library	Ashbridge Library	site	loc.town.stadt_bild.3	content	atlas	town.stadt_bild.public.library	Ashbridge Library		reported	false
+6	22	loc.town.stadt_bild.4	Guild District · Hunters’ Rise	district	loc.ashbridge	content	atlas	town.stadt_bild.4	Guild District · Hunters’ Rise		reported	false
+6	22	loc.town.stadt_bild.public.guard	Ashbridge City Watch	site	loc.town.stadt_bild.4	content	atlas	town.stadt_bild.public.guard	Ashbridge City Watch		reported	false
+6	22	loc.town.stadt_bild.5	Noble District · Kingsyard	district	loc.ashbridge	content	atlas	town.stadt_bild.5	Noble District · Kingsyard		reported	false
+6	22	loc.town.stadt_bild.at13	Last Lamp	site	loc.town.stadt_bild.5	content	atlas	town.stadt_bild.at13	Last Lamp		reported	false
+6	22	loc.town.stadt_bild.public.civic	Ashbridge Town Hall	site	loc.town.stadt_bild.5	content	atlas	town.stadt_bild.public.civic	Ashbridge Town Hall		reported	false
+6	22	loc.town.stadt_bild.6	Crafting District · Low Hides	district	loc.ashbridge	content	atlas	town.stadt_bild.6	Crafting District · Low Hides		reported	false
+6	22	loc.town.stadt_bild.at9.east-fitting	East Fitting	site	loc.town.stadt_bild.6	content	atlas	town.stadt_bild.at9.east-fitting	East Fitting		reported	false
+10	24	loc.ashbridge.the_apothecary	the apothecary	site	loc.ashbridge	reply	reply			10		false
+16	34	loc.millers_run	Miller’s Run	wilderness	realm.duskreach	reply	atlas	dusk-04a	Miller’s Run	16	visited	false
+31	69	loc.wain_hills	Wain Hills	region	realm.duskreach	engine	atlas	dusk-01	Wain Hills		visited	false
+31	69	loc.wain_hills.kiln_banks	Kiln Banks	wilderness	loc.wain_hills	engine	atlas	dusk-01a	Kiln Banks	42	visited	false
+55	124	loc.camp.dusk_01a	The Timber Levy	site	loc.wain_hills.kiln_banks	engine	engine			58	visited	false
+78	170	loc.wain_hills.kiln_banks.the_levy_house_at_the_mill_bridge	the levy house at the mill bridge	site	loc.wain_hills.kiln_banks	reply	reply				reported	false
+82	172	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	the worked crevice seam in the crest	site	loc.wain_hills.kiln_banks	reply	reply			84	visited	false

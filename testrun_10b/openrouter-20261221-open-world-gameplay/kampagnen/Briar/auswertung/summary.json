@@ -1,0 +1,396 @@
+{
+ "campaign": "e272be46-bb57-4005-9170-d81254691daf",
+ "complete": true,
+ "steps": 176,
+ "local": 152,
+ "inputs": 42,
+ "elapsedMs": 2379881,
+ "text": 9,
+ "ui": 166,
+ "issues": [
+  {
+   "step": 24,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 69,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 95,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 102,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 106,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 152,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 166,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 171,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 176,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 449803
+  },
+  "narrator": {
+   "calls": 20,
+   "tokens": 288254,
+   "usd": 0.015361051999999998,
+   "ms": 299446
+  },
+  "extract": {
+   "calls": 25,
+   "tokens": 327951,
+   "usd": 0.022645216000000003,
+   "ms": 691430
+  },
+  "plan": {
+   "calls": 10,
+   "tokens": 150934,
+   "usd": 0.00718858,
+   "ms": 48192
+  },
+  "comment": {
+   "calls": 2,
+   "tokens": 1074,
+   "usd": 0.00008092,
+   "ms": 4020
+  },
+  "party_decision": {
+   "calls": 2,
+   "tokens": 690,
+   "usd": 0.000060815999999999995,
+   "ms": 4981
+  }
+ },
+ "totals": {
+  "calls": 235,
+  "tokens": 768903,
+  "usd": 0.045336584
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 35,
+  "creation.class_selected": 1,
+  "outcome.recorded": 35,
+  "creation.completed": 1,
+  "cmd.interpreted": 19,
+  "cmd.resolved": 21,
+  "pulse.rolled": 17,
+  "scene.moved": 9,
+  "place.created": 31,
+  "place.updated": 10,
+  "time.advanced": 21,
+  "memory.recorded": 31,
+  "pulse.outcome": 17,
+  "extract.applied": 20,
+  "entity.created": 30,
+  "scene.entered": 29,
+  "scene.tactical": 7,
+  "fact.asserted": 27,
+  "thread.set": 11,
+  "knowledge.gained": 25,
+  "intent.set": 7,
+  "scene.left": 1,
+  "entity.updated": 73,
+  "delta.rejected": 12,
+  "offer.created": 1,
+  "transaction.completed": 1,
+  "coin.changed": 3,
+  "object.created": 28,
+  "check.recorded": 11,
+  "encounter.started": 4,
+  "scene.awareness": 30,
+  "resource.changed": 45,
+  "ammo.loaded": 1,
+  "encounter.updated": 9,
+  "entity.status": 9,
+  "xp.changed": 5,
+  "level.up": 5,
+  "skill.progress": 8,
+  "growth.noted": 4,
+  "career.recorded": 4,
+  "encounter.ended": 4,
+  "stat.assigned": 11,
+  "scene.position": 6,
+  "feature.set": 1,
+  "scene.concealed": 4,
+  "helper.agreement": 1,
+  "entity.sheet_set": 4,
+  "party.agreement": 1,
+  "party.member": 1,
+  "item.equipped": 3,
+  "object.consumed": 2,
+  "item.changed": 1,
+  "cmd.completed": 1
+ },
+ "revision": "86490d28b40037cc6f9999377706ea20c9b6362db3460b52abcc1ad55e4e878d",
+ "state": "11ec6179a207e49494ce6423ddf1cda813ff419063f9c5bba1e20cc62183a697",
+ "raw": true,
+ "messages": 85,
+ "eventsMessages": 62,
+ "eventTotal": 699,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 1840
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 5,
+   "class": "warrior",
+   "stats": {
+    "STR": 15,
+    "VIT": 12,
+    "AGI": 8,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 18
+    },
+    "warrior.cleave": {
+     "prof": 1,
+     "pp": 54
+    },
+    "warrior.charge": {
+     "prof": 2,
+     "pp": 4
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": {
+     "id": "obj.loot.enc_t25.npc_camp_dusk_01a_2.5",
+     "object": "obj.loot.enc_t25.npc_camp_dusk_01a_2.5",
+     "name": "Axe",
+     "rank": "F",
+     "slot": "weapon",
+     "family": "melee",
+     "atk": 10,
+     "matk": 0,
+     "def": 0,
+     "mdef": 0,
+     "profile": {
+      "kind": "gear",
+      "base": "martial_weapon",
+      "title": null,
+      "rank": "F",
+      "quality": "common",
+      "balance": 114,
+      "slot": "weapon",
+      "family": "melee",
+      "atk": 10,
+      "matk": 0,
+      "def": 0,
+      "mdef": 0,
+      "value_gold": 80,
+      "gear_version": 1,
+      "piece_id": "[\"held\",[\"npc.camp.dusk_01a_2\",25]]",
+      "base_id": "martial_weapon",
+      "origin": {
+       "kind": "held",
+       "label": "Personal weapon"
+      },
+      "effects": []
+     }
+    },
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.river_slime.gel.f": 3,
+    "obj.loot.wild_boar.hide.f": 1,
+    "obj.loot.wild_boar.tusk.f": 2,
+    "obj.loot.wild_sow.hide.f": 2,
+    "obj.loot.wild_sow.tusk.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 2,
+    "obj.loot.enc_t25.npc_camp_dusk_01a_3.1": 1,
+    "obj.loot.enc_t25.npc_camp_dusk_01a_3.2": 1,
+    "obj.loot.enc_t25.npc_camp_dusk_01a.3": 1,
+    "obj.loot.enc_t25.npc_camp_dusk_01a.4": 1,
+    "obj.loot.enc_t25.npc_camp_dusk_01a_2.6": 1,
+    "starter_arming_sword": 1
+   },
+   "gold": 34,
+   "xp": 110,
+   "free_points": 0,
+   "hp": 135,
+   "mp": 60,
+   "sta": 100,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "invested": {
+    "STR": 9,
+    "VIT": 6,
+    "AGI": 3,
+    "PER": 2
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "the worked crevice seam in the crest",
+  "at": "loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest",
+  "present": [
+   "pc",
+   "npc.foray.20",
+   "mon.goblins_warren_workers_1",
+   "mon.goblins_warren_workers_2",
+   "mon.goblins_warren_workers_3",
+   "mon.goblins_warren_workers_4",
+   "mon.goblins_warren_workers_5",
+   "mon.goblins_warren_workers_6",
+   "mon.goblins_warren_workers_7",
+   "mon.goblins_warren_workers_8",
+   "mon.goblin_warren_elder",
+   "npc.remy"
+  ],
+  "positions": {
+   "npc.foray.20": {
+    "band": "SHORT",
+    "cover": "none"
+   },
+   "mon.goblins_warren_workers_1": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.goblins_warren_workers_2": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.goblins_warren_workers_3": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.goblins_warren_workers_4": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.goblins_warren_workers_5": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.goblins_warren_workers_6": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.goblins_warren_workers_7": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.goblins_warren_workers_8": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.goblin_warren_elder": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "mon.goblins_warren_workers_1": "unaware",
+   "mon.goblins_warren_workers_2": "unaware",
+   "mon.goblins_warren_workers_3": "unaware",
+   "mon.goblins_warren_workers_4": "unaware",
+   "mon.goblins_warren_workers_5": "unaware",
+   "mon.goblins_warren_workers_6": "unaware",
+   "mon.goblins_warren_workers_7": "unaware",
+   "mon.goblins_warren_workers_8": "unaware",
+   "mon.goblin_warren_elder": "unaware",
+   "npc.remy": "unaware"
+  },
+  "concealed": [
+   "pc"
+  ],
+  "history": [
+   "loc.ashbridge.verge",
+   "loc.ashbridge",
+   "loc.ashbridge.the_apothecary",
+   "loc.ashbridge.verge",
+   "loc.millers_run",
+   "realm.duskreach",
+   "loc.wain_hills.kiln_banks",
+   "loc.camp.dusk_01a"
+  ],
+  "since": {
+   "npc.foray.20": 35,
+   "mon.goblins_warren_workers_1": 35,
+   "mon.goblins_warren_workers_2": 35,
+   "mon.goblins_warren_workers_3": 35,
+   "mon.goblins_warren_workers_4": 35,
+   "mon.goblins_warren_workers_5": 35,
+   "mon.goblins_warren_workers_6": 35,
+   "mon.goblins_warren_workers_7": 35,
+   "mon.goblins_warren_workers_8": 35,
+   "mon.goblin_warren_elder": 35,
+   "npc.remy": 35
+  },
+  "relevant": [
+   "npc.remy"
+  ],
+  "threats": []
+ }
+}

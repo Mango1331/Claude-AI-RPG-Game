@@ -1,0 +1,6 @@
+id	name	kind	M	S	at	last	status
+mon.foray.4		creature	7	23	loc.star_basin.readers_bend	26	dead
+mon.foray.4_2		creature	7	23	loc.star_basin.readers_bend	26	dead
+mon.foray.4_3		creature	7	23	loc.star_basin.readers_bend	26	dead
+npc.foray.4	Anstice	npc	7	23	loc.star_basin.readers_bend	26	alive
+mon.foray.10		creature	23	54	loc.star_basin.readers_bend	26	dead

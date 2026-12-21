@@ -1,0 +1,27 @@
+id	name	kind	M	S	at	last	status
+npc.ellis_roper	Ellis Roper	npc	8	23	loc.ashbridge	9	alive
+npc.apothecary		npc	10	24	loc.ashbridge.the_apothecary	13	alive
+mon.foray.9		creature	17	37	loc.millers_run	31	dead
+mon.foray.9_2		creature	17	37	loc.millers_run	31	dead
+mon.boarbig		creature	32	69	realm.duskreach	41	dead
+mon.boarsows_1		creature	32	69	realm.duskreach	41	dead
+mon.boarsows_2		creature	32	69	realm.duskreach	41	dead
+mon.foray.20		creature	43	95	loc.wain_hills.kiln_banks	57	dead
+npc.foray.20	Mael	npc	43	95	loc.wain_hills.kiln_banks	84	alive
+mon.mule		creature	56	124	loc.wain_hills.kiln_banks	83	alive
+npc.camp.dusk_01a	Kett Red Palm	npc	58	127	loc.camp.dusk_01a	83	dead
+npc.camp.dusk_01a_2		npc	58	127	loc.camp.dusk_01a	83	dead
+npc.camp.dusk_01a_3		npc	58	127	loc.camp.dusk_01a	83	dead
+npc.travcolm		npc	76	169	loc.camp.dusk_01a	83	alive
+npc.travzacharias		npc	76	169	loc.camp.dusk_01a	83	alive
+mon.monponycolm		creature	76	169	loc.camp.dusk_01a	83	alive
+mon.goblins_warren_workers_1		creature	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive
+mon.goblins_warren_workers_2		creature	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive
+mon.goblins_warren_workers_3		creature	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive
+mon.goblins_warren_workers_4		creature	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive
+mon.goblins_warren_workers_5		creature	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive
+mon.goblins_warren_workers_6		creature	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive
+mon.goblins_warren_workers_7		creature	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive
+mon.goblins_warren_workers_8		creature	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive
+mon.goblin_warren_elder		creature	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive
+npc.remy	Remy	npc	84	173	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	alive

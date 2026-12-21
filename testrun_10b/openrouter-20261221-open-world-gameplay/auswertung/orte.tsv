@@ -1,0 +1,65 @@
+run	realm	place	origin	source	atlas	id	arrivalM	returns
+Basalt	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0	0
+Basalt	realm.duskreach	The Stag Roads	atlas	engine	dusk-01c	loc.wain_hills.the_stag_roads	6	0
+Basalt	realm.duskreach	Ashbridge countryside	base	content		loc.ashbridge.umland	12	0
+Lore	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+Lore	realm.valedorn_crown	cider orchard	story	reply		loc.alderwatch.cider_orchard	6	0
+Lore	realm.valedorn_crown	beyond the orchard	story	reply		loc.alderwatch.beyond_the_orchard	8	0
+Lore	realm.valedorn_crown	Bell Vale woods	story	reply		loc.alderwatch.umland.bell_vale_woods	10	0
+Lore	realm.valedorn_crown	my branch on the old cart road	story	reply		loc.alderwatch.umland.my_branch_on_the_old_cart_road	30	0
+Lore	realm.valedorn_crown	rat run beneath the cart road	story	reply		loc.alderwatch.umland.rat_run_beneath_the_cart_road	36	0
+Lore	realm.valedorn_crown	Alderwatch countryside	base	content		loc.alderwatch.umland	38	0
+Scout	realm.caelreth	public roadside verge outside Glassmere	base	content		loc.glassmere.verge	0	0
+Scout	realm.caelreth	Spill Meadows	atlas	engine	cael-05a	loc.spring_hills.spill_meadows	6	0
+Ember	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0	0
+Ember	realm.duskreach	Plover Reach	atlas	engine	dusk-04c	loc.ashbridge_march.plover_reach	6	0
+Ember	realm.duskreach	Ashbridge	base	content		loc.ashbridge	38,94	1
+Ember	realm.duskreach	Hunter's Exchange	story	reply		loc.ashbridge.hunters_exchange	44,100	1
+Ember	realm.duskreach	Garvin's smithy	story	reply		loc.ashbridge.garvins_smithy	50,104	1
+Ember	realm.duskreach	Duskreach	base	content		realm.duskreach	54,86	1
+Ember	realm.duskreach	The Eel Runs	atlas	engine	dusk-13d	loc.drowned_heel.the_eel_runs	60	0
+Ember	realm.duskreach	The Eel Nets	camp	engine		loc.camp.dusk_13d	64	0
+Ember	realm.duskreach	Kiln Banks	atlas	engine	dusk-01a	loc.wain_hills.kiln_banks	112	0
+Ember	realm.duskreach	The Timber Levy	camp	engine		loc.camp.dusk_01a	122	0
+Ember	realm.duskreach	Quarry below Kiln Banks	story	reply		loc.wain_hills.kiln_banks.quarry_below_kiln_banks	134	0
+Flint	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+Flint	realm.valedorn_crown	Ploughwake	atlas	engine	vale-07c	loc.charter_banks.ploughwake	6,20	1
+Flint	realm.valedorn_crown	the far side of the channel	story	reply		loc.charter_banks.ploughwake.the_far_side_of_the_channel	18	0
+Flint	realm.valedorn_crown	the general store	story	reply		loc.charter_banks.ploughwake.the_general_store	22	0
+Flint	realm.valedorn_crown	Valedorn Crown	base	content		realm.valedorn_crown	32	0
+Flint	realm.valedorn_crown	Crown’s Tail	atlas	reply	vale-15d	loc.crowns_tail	44,132	1
+Flint	realm.valedorn_crown	Blackroot Press of Crown’s Tail	ruin	engine		loc.ruin_fa188127	70,128	1
+Flint	realm.valedorn_crown	part 1 of level 1	room	dungeon		loc.ruin_fa188127.l1_s1	72	0
+Flint	realm.valedorn_crown	part 2 of level 1	room	dungeon		loc.ruin_fa188127.l1_s2	80	0
+Flint	realm.valedorn_crown	part 3 of level 1	room	dungeon		loc.ruin_fa188127.l1_s3	88,106,124	2
+Flint	realm.valedorn_crown	part 4 of level 1	room	dungeon		loc.ruin_fa188127.l1_s4	92,114,122	2
+Flint	realm.valedorn_crown	part 5 of level 1	room	dungeon		loc.ruin_fa188127.l1_s5	96,118	1
+Kite	realm.caelreth	public roadside verge outside Glassmere	base	content		loc.glassmere.verge	0	0
+Kite	realm.caelreth	Blue Loom	atlas	engine	cael-08	loc.blue_loom	6,22	1
+Kite	realm.caelreth	Room behind the wool loft	story	reply		loc.blue_loom.room_behind_the_wool_loft	18,32	1
+Kite	realm.caelreth	Glassmere	base	content		loc.glassmere	38	0
+Kite	realm.caelreth	Fossey	story	reply		loc.glassmere.fossey	46,112	1
+Kite	realm.caelreth	The Waterglass	atlas	engine	cael-05c	loc.spring_hills.the_waterglass	58,100	1
+Kite	realm.caelreth	Ferryman’s Blue	atlas	engine	cael-06a	loc.glassmere_lakelands.ferrymans_blue	86	0
+Kite	realm.caelreth	the smith's forge-house	story	reply		loc.glassmere.the_smiths_forge_house	114	0
+Reed	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+Reed	realm.valedorn_crown	Knowles' orchard rows	story	reply		loc.alderwatch.knowles_orchard_rows	12	0
+Reed	realm.valedorn_crown	Knowles' farmstead	story	reply		loc.alderwatch.knowles_farmstead	32,68	1
+Reed	realm.valedorn_crown	the old quarry workings	story	reply		loc.alderwatch.the_old_quarry_workings	46	0
+Reed	realm.valedorn_crown	Bell Vale	atlas	reply	vale-09c	loc.bell_vale	76	0
+Reed	realm.valedorn_crown	Oldfield's	story	reply		loc.alderwatch.oldfields	90	0
+Ash	realm.caelreth	public roadside verge outside Glassmere	base	content		loc.glassmere.verge	0	0
+Ash	realm.caelreth	Readers’ Bend	atlas	engine	cael-09b	loc.star_basin.readers_bend	6	0
+Ash	realm.caelreth	the Lodge	story	reply		loc.star_basin.readers_bend.the_lodge	32	0
+Ash	realm.caelreth	the landing below the Lodge	story	reply		loc.star_basin.readers_bend.the_landing_below_the_lodge	62	0
+Ash	realm.caelreth	fishery at Millwold	story	reply		loc.star_basin.readers_bend.fishery_at_millwold	70,82	1
+Ash	realm.caelreth	the Kettle family's fry house	story	reply		loc.star_basin.readers_bend.the_kettle_familys_fry_house	72	0
+Ash	realm.caelreth	measuring channels	story	reply		loc.star_basin.readers_bend.measuring_channels	84	0
+Briar	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0,14	1
+Briar	realm.duskreach	Ashbridge	base	content		loc.ashbridge	6	0
+Briar	realm.duskreach	the apothecary	story	reply		loc.ashbridge.the_apothecary	10	0
+Briar	realm.duskreach	Miller’s Run	atlas	reply	dusk-04a	loc.millers_run	16	0
+Briar	realm.duskreach	Duskreach	base	content		realm.duskreach	32	0
+Briar	realm.duskreach	Kiln Banks	atlas	engine	dusk-01a	loc.wain_hills.kiln_banks	42	0
+Briar	realm.duskreach	The Timber Levy	camp	engine		loc.camp.dusk_01a	58	0
+Briar	realm.duskreach	the worked crevice seam in the crest	story	reply		loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	84	0

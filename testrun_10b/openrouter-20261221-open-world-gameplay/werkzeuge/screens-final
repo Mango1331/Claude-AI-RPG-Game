@@ -1,0 +1,23 @@
+#!/bin/bash
+set -eu
+cd /workspace/owrun
+unset OPENROUTER_API_KEY AVERETH_RAW
+function still() {
+    test -e "$1/done"
+    export ENGINE="/workspace/$2/avereth-engine" AVERETH_ST_DIR="$(cat "$1/sandbox")" AVERETH_ST_PORT="$3"
+    node stage.mjs "$1/tape.jsonl.gz" "stage/$1" "$4" > "stage/still-$1.log" 2>&1
+}
+still AshB oww3 8241 88,108,107 &
+ap=$!
+still Briar oww3 8242 84,174,173 &
+bp=$!
+still Flint oww2 8243 96,184,183 &
+fp=$!
+still Kite oww2 8244 100,218,217 &
+kp=$!
+for pid in "$ap" "$bp" "$fp" "$kp"; do wait "$pid"; done
+nodeview() {
+    export ENGINE=/workspace/oww3/avereth-engine AVERETH_ST_DIR="$(cat Briar/sandbox)" AVERETH_ST_PORT=8242
+    node stage.mjs Briar/tape.jsonl.gz stage/Briar 84,174,175 > stage/briar-present.log 2>&1
+}
+nodeview

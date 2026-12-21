@@ -1,0 +1,177 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Clothing · Pine green				5777	2819	0.000000000	
+2		click	Hair color · Copper				2573	205	0.000000000	
+3		click	Hairstyle · Windswept				2710	308	0.000000000	
+4	1	click	Choose Warrior				7370	408	0.000000000	
+5		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				6425	4131	0.000000000	
+6		click	Charge 8 STA · ENGAGED · Offensive / Utility				2347	203	0.000000000	
+7	3	click	Send selection				4681	329	0.000000000	
+8		click	Show all travel options on the map				5568	2369	0.000000000	
+9		click	Nearby · 5				4508	2123	0.000000000	
+10		click	The Stag Roads				5431	3056	0.000000000	
+11		click	Tumbled Grey				4661	2359	0.000000000	
+12		click	Mossback Rise				4513	2346	0.000000000	
+13		click	Plover Reach				5238	3019	0.000000000	
+14		click	Hunting grounds				4704	2608	0.000000000	
+15		click	Smoke				5817	3707	0.000000000	
+16		click	F The Eel Runs Lv 1–7 · high danger · 425 min pack trails · smoke beyond the road · other hunters				5377	2889	0.000000000	
+17		click	Close book				5492	2370	0.000000000	
+18		click	Trade				2680	222	0.000000000	
+19		click	Close book				4909	2552	0.000000000	
+20		click	Show all travel options on the map				2857	452	0.000000000	
+21		click	Ashbridge 5 Min.				2724	406	0.000000000	
+22	5	click	Send action				27425	2429	0.001053748	narrator,extract
+23	7	text	I catch up with the old hunter. "Two fingers on that beam for luck, sir? I could use some. Heard of any goblin fires along the Eelwater?"				48374	3953	0.002047018	plan,narrator,extract
+24	9	text	"Alaric. Reckon I will try the mill country first. Just hunting on my own." I touch two fingers to the charred wood, thank Ellis and seek an apothecary.				143590	5191	0.002153132	plan,narrator,extract
+25		click	Trade				6710	2593	0.000000000	
+26		click	More Healing Potion				5670	3077	0.000000000	
+27	11	click	Buy · 24 Gold				8760	2258	0.000000000	
+28		click	Close book				8265	3093	0.000000000	
+29		click	Show all travel options on the map				3958	230	0.000000000	
+30		click	public roadside verge outside Ashbridge 15 Min.				5371	2801	0.000000000	
+31	13	click	Send action				39711	3691	0.001218396	narrator,extract
+32		click	Show all travel options on the map				6619	3510	0.000000000	
+33		click	Close book				6489	4113	0.000000000	
+34	15	text	I follow the ruts north into the wilds of Miller’s Run to hunt. Where they pass soft ground I look for goblin tracks and signs of prey.				56063	309	0.002455502	plan,narrator,extract
+35		click	Hunt & scout				19452	16841	0.000000000	
+36		click	Track a group of river slime 90 min · Lv 1–3 · 2–4 together · wait for crossing trails				6482	3465	0.000000000	
+37	17	click	Send action				24296	2513	0.001131434	narrator,extract
+38		click	River Slime B Awareness unclear				6399	3439	0.000000000	
+39		click	Mark target				5347	2661	0.000000000	
+40		click	Charge				5574	2496	0.000000000	
+41		choose	Secondary action	2			6317	3662	0.000000000	
+42		choose	Movement target	0			5384	2682	0.000000000	
+43	19	click	Send action				22092	2530	0.000000000	
+44		click	Cleave				9065	5651	0.000000000	
+45		click	River Slime A Spotted Alaric Enemy HP 50/50				7026	3546	0.000000000	
+46	21	click	Send action				17284	2571	0.000035604	comment
+47		click	Charge				9652	5706	0.000000000	
+48		click	River Slime A Spotted Alaric Enemy HP 33/50 Target · Effect				3617	201	0.000000000	
+49	23	click	Send action				16463	3022	0.000000000	
+50		click	Charge				5386	2381	0.000000000	
+51		click	River Slime A Spotted Alaric Enemy HP 15/50 Target · Effect				3186	202	0.000000000	
+52	25	click	Send action				14819	207	0.000000000	
+53		click	Assign 5 points				6185	2911	0.000000000	
+54		click	Strength increase				6879	3834	0.000000000	
+55		click	Strength increase				2905	207	0.000000000	
+56		click	Strength increase				2837	203	0.000000000	
+57		click	Endurance increase				3238	203	0.000000000	
+58		click	Endurance increase				3209	413	0.000000000	
+59	27	click	Assign points				9554	4470	0.000000000	
+60		click	Rest				6942	3238	0.000000000	
+61		choose	Rest duration	2			5826	3137	0.000000000	
+62	29	click	Start rest				5040	101	0.000000000	
+63		click	Show all travel options on the map				5705	3033	0.000000000	
+64		click	The Stag Roads				6754	3971	0.000000000	
+65		click	Hunting grounds				2856	205	0.000000000	
+66		click	Hunters				2656	201	0.000000000	
+67		click	F Kiln Banks Lv 4–7 · high danger · 240 min pack trails · smoke beyond the road · other hunters				4424	2349	0.000000000	
+68		click	Plan journey · Kiln Banks · 240 min				4696	2325	0.000000000	
+69	31	click	Send action				49068	2231	0.001667854	narrator,extract
+70		click	Wild Boar A Awareness unclear				5684	2549	0.000000000	
+71		click	Mark target				3590	302	0.000000000	
+72		click	Cleave				6382	2606	0.000000000	
+73		click	Move closer + attack				8763	5201	0.000000000	
+74	33	click	Send action				33027	2322	0.000000000	
+75		click	Turn summary				6497	3479	0.000000000	
+76		click	Turn summary				6845	4141	0.000000000	
+77		click	Cleave				3304	223	0.000000000	
+78		click	Wild Sow B Spotted Alaric Enemy HP 41/41				3625	201	0.000000000	
+79	35	click	Send action				19813	2723	0.000045316	comment
+80		click	Basic Attack				6878	2962	0.000000000	
+81		click	Wild Sow B Spotted Alaric Enemy HP 13/41 Target · Effect				3749	221	0.000000000	
+82	37	click	Send action				15085	307	0.000000000	
+83		click	Assign 5 points				8369	4101	0.000000000	
+84		click	Agility increase				3174	201	0.000000000	
+85		click	Agility increase				3477	103	0.000000000	
+86		click	Agility increase				3108	204	0.000000000	
+87		click	Strength increase				3038	203	0.000000000	
+88		click	Strength increase				2895	203	0.000000000	
+89	39	click	Assign points				7281	202	0.000000000	
+90		click	Continue to Kiln Banks · reported only · remaining 226 Min. · arrive ≈ Day 1, 18:07 (evening)				7815	4013	0.000000000	
+91		click	Arrive quietly · AGI -10% near creatures				6091	2654	0.000000000	
+92	41	click	Send action				46599	205	0.001572414	narrator,extract
+93		click	Hunt & scout				28310	24461	0.000000000	
+94		click	Follow the clash of weapons 15 min · Cries for help carry through the wind				11391	7911	0.000000000	
+95	43	click	Send action				42754	2639	0.001432142	narrator,extract
+96		click	Scree Adder A Unaware				9230	4726	0.000000000	
+97		click	Mark target				5284	306	0.000000000	
+98		click	Read ＋				4309	423	0.000000000	
+99		click	Collapse				6538	2854	0.000000000	
+100		click	Charge				4724	305	0.000000000	
+101		choose	Secondary action	2			7940	5091	0.000000000	
+102	45	click	Send action				42996	2334	0.001542542	narrator,extract
+103		click	Dismiss				6470	3458	0.000000000	
+104		click	⚑Party				4048	301	0.000000000	
+105		click	Read ↗				7417	3592	0.000000000	
+106	47	text	"You held the thing ten minutes. I did the easy part. Alaric." I offer a hand. "Did you see who left a single boot by the sheep wall? Or any goblins?"				57431	4177	0.002223134	plan,narrator,extract
+107		click	⚑Party				8148	4451	0.000000000	
+108		click	Invite selection				3793	303	0.000000000	
+109		click	Items				3327	102	0.000000000	
+110		click	Mael				7280	4150	0.000000000	
+111	49	click	Invite selection				9877	206	0.000034046	party_decision
+112		click	⚑Party				6883	2801	0.000000000	
+113		click	Mael				4148	310	0.000000000	
+114	51	click	Invite selection				10405	403	0.000026770	party_decision
+115		click	5 Points				7131	3859	0.000000000	
+116		click	Strength increase				4344	511	0.000000000	
+117		click	Strength increase				3060	306	0.000000000	
+118		click	Strength increase				2610	208	0.000000000	
+119		click	Perception increase				3230	103	0.000000000	
+120		click	Perception increase				2822	101	0.000000000	
+121	53	click	Assign points				5111	201	0.000000000	
+122		click	Hunt & scout				6264	3365	0.000000000	
+123		click	Scout the watchfires 30 min · axe cuts mark the only easy climb · Lv 4–6 · 2–3 possible				6384	2764	0.000000000	
+124	55	click	Send action				73415	3928	0.001942300	narrator,extract
+125		click	The Timber Levy · reported only · 15 Min. · arrive ≈ Day 1, 19:11 (evening)				8321	5200	0.000000000	
+126		click	Arrive quietly · AGI -10% near creatures				6750	3230	0.000000000	
+127	57	click	Send action				108211	201	0.003248646	narrator,extract,extract
+128		click	Bandit Cutthroat Unaware				8180	5603	0.000000000	
+129		click	Mark target				5620	3230	0.000000000	
+130		click	Charge				4758	2319	0.000000000	
+131		choose	Secondary action	2			5626	2751	0.000000000	
+132	59	click	Send action				18790	2552	0.000000000	
+133		click	Tactics for Mael …				8482	5827	0.000000000	
+134		click	Tactics for Mael …				5344	2515	0.000000000	
+135		click	Cleave				3779	211	0.000000000	
+136		click	Bandit Cutthroat Spotted Alaric Enemy HP 63/110				2953	201	0.000000000	
+137		choose	Secondary action	4			7066	3756	0.000000000	
+138	61	click	Send action				28271	2472	0.000000000	
+139		click	Turn summary				6081	3207	0.000000000	
+140		click	Turn summary				5815	3124	0.000000000	
+141		click	Cleave				3198	206	0.000000000	
+142		click	Bandit Cutthroat Spotted Alaric Enemy HP 32/110				2796	202	0.000000000	
+143	63	click	Send action				20150	2322	0.000000000	
+144		click	Retreat & negotiation				5323	3043	0.000000000	
+145		click	Skills				5315	3060	0.000000000	
+146		click	Charge				2417	201	0.000000000	
+147		click	Bandit Lookout Spotted Alaric Enemy HP 68/120				2539	205	0.000000000	
+148		choose	Secondary action	1			4774	2630	0.000000000	
+149	65	click	Send action				19795	209	0.000000000	
+150		click	Cleave				5465	2916	0.000000000	
+151		click	Bandit Lookout Spotted Alaric Enemy HP 49/120				3186	339	0.000000000	
+152	67	click	Send action				32077	2493	0.001501638	narrator,extract
+153		click	Assign 5 points				5291	2950	0.000000000	
+154		click	Endurance increase				2376	101	0.000000000	
+155		click	Endurance increase				2383	201	0.000000000	
+156		click	Endurance increase				2394	101	0.000000000	
+157		click	Endurance increase				2565	101	0.000000000	
+158		click	Strength increase				2357	204	0.000000000	
+159	69	click	Assign points				4155	103	0.000000000	
+160		click	Inventory				5345	2953	0.000000000	
+161		click	Axe · common · Personal weapon · 1				4617	2516	0.000000000	
+162		click	Details & actions				2563	202	0.000000000	
+163		click	Close				6531	4251	0.000000000	
+164		click	Try on				2304	101	0.000000000	
+165	71	click	Apply changes				7200	2313	0.000000000	
+166	73	text	I put the axe away and soothe the mule. "Ellis spoke of stolen salt." I check its tack, the sacks and the camp for marks of the owner or the buyer.				64126	3747	0.002807666	plan,narrator,extract
+167		click	Rest				22909	20457	0.000000000	
+168		choose	Rest duration	3			5815	3620	0.000000000	
+169	75	click	Start rest				58925	201	0.001973498	narrator,extract
+170	77	text	"Tell us what you saw, Zacharias. Any goblins? And does either of you know who was sleeping up by the sheep wall? We found his other boot here."				93367	6140	0.003415910	plan,narrator,extract,extract
+171	79	text	I leave the salt and mule with the packmen. Mael and I sneak down the sled track to the bend, scanning the rocks and the ends of the rope for goblins.				93023	3770	0.003691882	plan,narrator,extract,extract
+172	81	text	I cut the rope with my axe. Mael and I leave the bend and climb after those footprints to find a way into the goblin warren. I want to find Remy.				113548	10934	0.004571600	plan,plan,narrator,extract,extract
+173	83	text	Shield first, I slip down through the seam into the goblin warren with Mael. I stay in shadow and look for Remy by the light of their fires.				116451	9009	0.003544392	plan,narrator,extract,extract
+174		click	Present · 11				6710	3533	0.000000000	
+175		click	Remy Nearby · captive				5781	2764	0.000000000	
+176		stop					5918	2393	0.000000000	

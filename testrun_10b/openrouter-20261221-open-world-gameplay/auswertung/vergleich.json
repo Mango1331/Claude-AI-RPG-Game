@@ -1,0 +1,1277 @@
+{
+  "A0": {
+    "runs": [
+      "Basalt"
+    ],
+    "inputs": 9,
+    "inputKind": {
+      "click": 8,
+      "text": 1
+    },
+    "typedWithProse": 0,
+    "steps": 35,
+    "calls": 15,
+    "tokens": 186401,
+    "usd": "0.009555282",
+    "stepsWithProvider": 7,
+    "waitMedianMs": {
+      "withCalls": 25005,
+      "local": 2136.5
+    },
+    "fights": 1,
+    "byResult": {
+      "escaped": 1
+    },
+    "groups": 0,
+    "origins": {
+      "narration": 1
+    },
+    "groupsWithoutOpen": 0,
+    "groupsOpen": 0,
+    "movesMedian": 2,
+    "movesHistogram": {
+      "2": 1
+    },
+    "foes": 1,
+    "kills": 0,
+    "foesByRank": {
+      "F": 1
+    },
+    "foesByType": {
+      "normal": 1
+    },
+    "dedicated": {},
+    "huntSearches": 0,
+    "huntPulse": {},
+    "huntWithIds": 0,
+    "huntWithBattle": 0,
+    "uniqueHuntTargets": 0,
+    "uniqueTargetsFought": 0,
+    "battlesWithHuntTargets": 0,
+    "totalXPGained": 0,
+    "moneyIn": 0,
+    "moneyOut": 0,
+    "elapsedMinutes": 406,
+    "engagements": [
+      {
+        "run": "Basalt",
+        "M": 15,
+        "place": "Ashbridge countryside",
+        "foes": "[\"Robber\"]",
+        "origin": "narration",
+        "origins": [
+          "open.danger"
+        ],
+        "anyOpen": true,
+        "group": false,
+        "levels": [
+          5
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "escaped",
+        "killed": 0,
+        "xp": "0",
+        "moves": 2,
+        "lostHP": 32
+      }
+    ]
+  },
+  "P": {
+    "runs": [
+      "Lore"
+    ],
+    "inputs": 20,
+    "inputKind": {
+      "click": 8,
+      "text": 12
+    },
+    "typedWithProse": 3,
+    "steps": 73,
+    "calls": 41,
+    "tokens": 548364,
+    "usd": "0.030668724",
+    "stepsWithProvider": 15,
+    "waitMedianMs": {
+      "withCalls": 37920,
+      "local": 2215.5
+    },
+    "fights": 1,
+    "byResult": {
+      "won": 1
+    },
+    "groups": 1,
+    "origins": {
+      "narration": 1
+    },
+    "groupsWithoutOpen": 1,
+    "groupsOpen": 0,
+    "movesMedian": 1,
+    "movesHistogram": {
+      "1": 1
+    },
+    "foes": 5,
+    "kills": 5,
+    "foesByRank": {
+      "F": 5
+    },
+    "foesByType": {
+      "normal": 5
+    },
+    "dedicated": {},
+    "huntSearches": 0,
+    "huntPulse": {},
+    "huntWithIds": 0,
+    "huntWithBattle": 0,
+    "uniqueHuntTargets": 0,
+    "uniqueTargetsFought": 0,
+    "battlesWithHuntTargets": 0,
+    "totalXPGained": 300,
+    "moneyIn": 2,
+    "moneyOut": 0,
+    "elapsedMinutes": 294,
+    "engagements": [
+      {
+        "run": "Lore",
+        "M": 13,
+        "place": "Bell Vale woods",
+        "foes": "[\"Giant Rat A\",\"Giant Rat B\",\"Giant Rat C\",\"Giant Rat D\",\"Giant Rat E\"]",
+        "origin": "narration",
+        "origins": [
+          "closed"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 5,
+        "xp": "300",
+        "moves": 1,
+        "lostHP": 0
+      }
+    ]
+  },
+  "W1": {
+    "runs": [
+      "Scout"
+    ],
+    "inputs": 13,
+    "inputKind": {
+      "click": 13
+    },
+    "typedWithProse": 0,
+    "steps": 46,
+    "calls": 8,
+    "tokens": 101328,
+    "usd": "0.005848984",
+    "stepsWithProvider": 4,
+    "waitMedianMs": {
+      "withCalls": 36248.0,
+      "local": 2356.5
+    },
+    "fights": 3,
+    "byResult": {
+      "won": 3
+    },
+    "groups": 0,
+    "origins": {
+      "wild hunt": 3
+    },
+    "groupsWithoutOpen": 0,
+    "groupsOpen": 0,
+    "movesMedian": 1,
+    "movesHistogram": {
+      "2": 1,
+      "1": 2
+    },
+    "foes": 3,
+    "kills": 3,
+    "foesByRank": {
+      "F": 3
+    },
+    "foesByType": {
+      "normal": 3
+    },
+    "dedicated": {
+      "hunt": 3
+    },
+    "huntSearches": 3,
+    "huntPulse": {
+      "not rolled": 3
+    },
+    "huntWithIds": 3,
+    "huntWithBattle": 3,
+    "uniqueHuntTargets": 3,
+    "uniqueTargetsFought": 3,
+    "battlesWithHuntTargets": 3,
+    "totalXPGained": 660,
+    "moneyIn": 0,
+    "moneyOut": 0,
+    "elapsedMinutes": 263,
+    "engagements": [
+      {
+        "run": "Scout",
+        "M": 9,
+        "place": "Spill Meadows",
+        "foes": "[\"River Slime A\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          3
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "won",
+        "killed": 1,
+        "xp": "180",
+        "moves": 2,
+        "lostHP": 0
+      },
+      {
+        "run": "Scout",
+        "M": 17,
+        "place": "Spill Meadows",
+        "foes": "[\"River Slime B\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          1
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "won",
+        "killed": 1,
+        "xp": "60",
+        "moves": 1,
+        "lostHP": 0
+      },
+      {
+        "run": "Scout",
+        "M": 23,
+        "place": "Spill Meadows",
+        "foes": "[\"Spring Adder A\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          7
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "won",
+        "killed": 1,
+        "xp": "420",
+        "moves": 1,
+        "lostHP": 0
+      }
+    ]
+  },
+  "W2": {
+    "runs": [
+      "Ember",
+      "Flint",
+      "Kite",
+      "Reed"
+    ],
+    "inputs": 252,
+    "inputKind": {
+      "click": 166,
+      "text": 85,
+      "text*": 1
+    },
+    "typedWithProse": 17,
+    "steps": 963,
+    "calls": 408,
+    "tokens": 5494512,
+    "usd": "0.304667564",
+    "stepsWithProvider": 167,
+    "waitMedianMs": {
+      "withCalls": 44165,
+      "local": 3207.0
+    },
+    "fights": 25,
+    "byResult": {
+      "won": 20,
+      "resolved": 3,
+      "escaped": 2
+    },
+    "groups": 17,
+    "origins": {
+      "wild hunt": 14,
+      "narration": 7,
+      "encampment": 2,
+      "dungeon": 2
+    },
+    "groupsWithoutOpen": 12,
+    "groupsOpen": 5,
+    "movesMedian": 2,
+    "movesHistogram": {
+      "4": 4,
+      "1": 9,
+      "7": 1,
+      "3": 2,
+      "0": 2,
+      "2": 4,
+      "5": 2,
+      "6": 1
+    },
+    "foes": 49,
+    "kills": 47,
+    "foesByRank": {
+      "F": 47,
+      "E": 2
+    },
+    "foesByType": {
+      "normal": 48,
+      "boss": 1
+    },
+    "dedicated": {
+      "pack": 7,
+      "hunt": 3,
+      "camp": 2,
+      "adventurers": 3,
+      "ruin": 1
+    },
+    "huntSearches": 10,
+    "huntPulse": {
+      "not rolled": 10
+    },
+    "huntWithIds": 10,
+    "huntWithBattle": 10,
+    "uniqueHuntTargets": 22,
+    "uniqueTargetsFought": 22,
+    "battlesWithHuntTargets": 10,
+    "totalXPGained": 6998,
+    "moneyIn": 417,
+    "moneyOut": 363,
+    "elapsedMinutes": 8822,
+    "engagements": [
+      {
+        "run": "Ember",
+        "M": 9,
+        "place": "Plover Reach",
+        "foes": "[\"Husk Slime A\",\"Husk Slime B\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "120",
+        "moves": 4,
+        "lostHP": 3
+      },
+      {
+        "run": "Ember",
+        "M": 19,
+        "place": "Plover Reach",
+        "foes": "[\"Husk Slime C\",\"Husk Slime D\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "120",
+        "moves": 4,
+        "lostHP": 3
+      },
+      {
+        "run": "Ember",
+        "M": 27,
+        "place": "Plover Reach",
+        "foes": "[\"Husk Slime E\",\"Husk Slime F\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "120",
+        "moves": 4,
+        "lostHP": 3
+      },
+      {
+        "run": "Ember",
+        "M": 55,
+        "place": "Duskreach",
+        "foes": "[\"Weir Snake A\",\"Weir Snake B\",\"Weir Snake C\"]",
+        "origin": "narration",
+        "origins": [
+          "open.danger"
+        ],
+        "anyOpen": true,
+        "group": true,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "180",
+        "moves": 1,
+        "lostHP": 3
+      },
+      {
+        "run": "Ember",
+        "M": 65,
+        "place": "The Eel Nets",
+        "foes": "[\"Pike Merrit\",\"Bandit Lookout\"]",
+        "origin": "encampment",
+        "origins": [
+          "open.meeting"
+        ],
+        "anyOpen": true,
+        "group": true,
+        "levels": [
+          3,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "240",
+        "moves": 7,
+        "lostHP": 78
+      },
+      {
+        "run": "Ember",
+        "M": 87,
+        "place": "Duskreach",
+        "foes": "[\"Wild Pig A\",\"Wild Pig B\",\"Wild Pig C\"]",
+        "origin": "narration",
+        "origins": [
+          "open.danger"
+        ],
+        "anyOpen": true,
+        "group": true,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "180",
+        "moves": 3,
+        "lostHP": 5
+      },
+      {
+        "run": "Ember",
+        "M": 115,
+        "place": "Kiln Banks",
+        "foes": "[\"Scree Adder A\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          7
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "resolved",
+        "killed": 1,
+        "xp": "0",
+        "moves": 0,
+        "lostHP": 0
+      },
+      {
+        "run": "Ember",
+        "M": 123,
+        "place": "The Timber Levy",
+        "foes": "[\"Kett Red Palm\",\"Bandit Lookout\"]",
+        "origin": "encampment",
+        "origins": [
+          "closed"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          6,
+          4
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "300",
+        "moves": 4,
+        "lostHP": 87
+      },
+      {
+        "run": "Ember",
+        "M": 141,
+        "place": "Quarry below Kiln Banks",
+        "foes": "[\"Scree Adder A\"]",
+        "origin": "narration",
+        "origins": [
+          "closed"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          4
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "won",
+        "killed": 1,
+        "xp": "148",
+        "moves": 1,
+        "lostHP": 0
+      },
+      {
+        "run": "Flint",
+        "M": 11,
+        "place": "Ploughwake",
+        "foes": "[\"Raft Otter A\",\"Raft Otter B\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          3,
+          2
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "300",
+        "moves": 2,
+        "lostHP": 0
+      },
+      {
+        "run": "Flint",
+        "M": 32,
+        "place": "Valedorn Crown",
+        "foes": "[\"Wolf A\",\"Wolf B\",\"Wolf C\"]",
+        "origin": "narration",
+        "origins": [
+          "open.danger"
+        ],
+        "anyOpen": true,
+        "group": true,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "180",
+        "moves": 1,
+        "lostHP": 16
+      },
+      {
+        "run": "Flint",
+        "M": 37,
+        "place": "Valedorn Crown",
+        "foes": "[\"Serpent A\",\"Serpent B\"]",
+        "origin": "narration",
+        "origins": [
+          "open.danger"
+        ],
+        "anyOpen": true,
+        "group": true,
+        "levels": [
+          1,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "120",
+        "moves": 1,
+        "lostHP": 9
+      },
+      {
+        "run": "Flint",
+        "M": 49,
+        "place": "Crown’s Tail",
+        "foes": "[\"Shingle Crawler A\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          5
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "won",
+        "killed": 1,
+        "xp": "300",
+        "moves": 1,
+        "lostHP": 0
+      },
+      {
+        "run": "Flint",
+        "M": 59,
+        "place": "Crown’s Tail",
+        "foes": "[\"Shingle Crawler B\",\"Shingle Crawler C\",\"Shingle Crawler D\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          5,
+          6,
+          7
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "540",
+        "moves": 2,
+        "lostHP": 0
+      },
+      {
+        "run": "Flint",
+        "M": 73,
+        "place": "part 1 of level 1",
+        "foes": "[\"Blackroot Viper A\",\"Blackroot Viper B\"]",
+        "origin": "dungeon",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          2
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "90",
+        "moves": 1,
+        "lostHP": 0
+      },
+      {
+        "run": "Flint",
+        "M": 97,
+        "place": "part 5 of level 1",
+        "foes": "[\"Old Bristle\"]",
+        "origin": "dungeon",
+        "origins": [
+          "absent"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          9
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "escaped",
+        "killed": 0,
+        "xp": "0",
+        "moves": 5,
+        "lostHP": 0
+      },
+      {
+        "run": "Kite",
+        "M": 9,
+        "place": "Blue Loom",
+        "foes": "[\"Indigo Silk Moth A\",\"Indigo Silk Moth B\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          3
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "240",
+        "moves": 2,
+        "lostHP": 9
+      },
+      {
+        "run": "Kite",
+        "M": 25,
+        "place": "Blue Loom",
+        "foes": "[\"Indigo Silk Moth A\",\"Indigo Silk Moth B\",\"Indigo Silk Moth C\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          3,
+          3
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "420",
+        "moves": 3,
+        "lostHP": 0
+      },
+      {
+        "run": "Kite",
+        "M": 61,
+        "place": "The Waterglass",
+        "foes": "[\"Scree Sentinel A\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          15
+        ],
+        "ranks": [
+          "E"
+        ],
+        "result": "escaped",
+        "killed": 0,
+        "xp": "0",
+        "moves": 6,
+        "lostHP": 48
+      },
+      {
+        "run": "Kite",
+        "M": 79,
+        "place": "The Waterglass",
+        "foes": "[\"Spring Adder A\",\"Spring Adder B\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          5,
+          6
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "330",
+        "moves": 1,
+        "lostHP": 0
+      },
+      {
+        "run": "Kite",
+        "M": 89,
+        "place": "Ferryman’s Blue",
+        "foes": "[\"Crystal Beetle A\",\"Crystal Beetle B\",\"Crystal Beetle C\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          8,
+          11,
+          10
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "870",
+        "moves": 2,
+        "lostHP": 0
+      },
+      {
+        "run": "Kite",
+        "M": 101,
+        "place": "The Waterglass",
+        "foes": "[\"Scree Sentinel A\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          15
+        ],
+        "ranks": [
+          "E"
+        ],
+        "result": "won",
+        "killed": 1,
+        "xp": "1870",
+        "moves": 5,
+        "lostHP": 54
+      },
+      {
+        "run": "Reed",
+        "M": 15,
+        "place": "Knowles' orchard rows",
+        "foes": "[\"Cider Vole A\"]",
+        "origin": "narration",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          3
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "resolved",
+        "killed": 1,
+        "xp": "90",
+        "moves": 0,
+        "lostHP": 0
+      },
+      {
+        "run": "Reed",
+        "M": 23,
+        "place": "Knowles' orchard rows",
+        "foes": "[\"Cider Vole C\",\"Cider Vole B\",\"Cider Vole D\"]",
+        "origin": "narration",
+        "origins": [
+          "absent",
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          3,
+          2
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "180",
+        "moves": 1,
+        "lostHP": 0
+      },
+      {
+        "run": "Reed",
+        "M": 79,
+        "place": "Bell Vale",
+        "foes": "[\"River Slime A\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          2
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "resolved",
+        "killed": 1,
+        "xp": "60",
+        "moves": 1,
+        "lostHP": 0
+      }
+    ]
+  },
+  "W3": {
+    "runs": [
+      "Ash",
+      "Briar"
+    ],
+    "inputs": 86,
+    "inputKind": {
+      "click": 57,
+      "text": 29
+    },
+    "typedWithProse": 5,
+    "steps": 343,
+    "calls": 145,
+    "tokens": 1934429,
+    "usd": "0.110159060",
+    "stepsWithProvider": 58,
+    "waitMedianMs": {
+      "withCalls": 46615.5,
+      "local": 3012
+    },
+    "fights": 8,
+    "byResult": {
+      "won": 8
+    },
+    "groups": 6,
+    "origins": {
+      "wild hunt": 5,
+      "narration": 2,
+      "encampment": 1
+    },
+    "groupsWithoutOpen": 4,
+    "groupsOpen": 2,
+    "movesMedian": 3.0,
+    "movesHistogram": {
+      "4": 2,
+      "1": 3,
+      "2": 1,
+      "5": 1,
+      "7": 1
+    },
+    "foes": 18,
+    "kills": 18,
+    "foesByRank": {
+      "F": 18
+    },
+    "foesByType": {
+      "normal": 18
+    },
+    "dedicated": {
+      "adventurers": 3,
+      "hunt": 1,
+      "pack": 1,
+      "camp": 1
+    },
+    "huntSearches": 2,
+    "huntPulse": {
+      "not rolled": 2
+    },
+    "huntWithIds": 2,
+    "huntWithBattle": 2,
+    "uniqueHuntTargets": 3,
+    "uniqueTargetsFought": 3,
+    "battlesWithHuntTargets": 2,
+    "totalXPGained": 1650,
+    "moneyIn": 8,
+    "moneyOut": 32,
+    "elapsedMinutes": 1871,
+    "engagements": [
+      {
+        "run": "Ash",
+        "M": 9,
+        "place": "Readers’ Bend",
+        "foes": "[\"River Slime A\",\"River Slime B\",\"River Slime C\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          2,
+          2
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "180",
+        "moves": 4,
+        "lostHP": 0
+      },
+      {
+        "run": "Ash",
+        "M": 25,
+        "place": "Readers’ Bend",
+        "foes": "[\"River Slime D\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          3
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "won",
+        "killed": 1,
+        "xp": "90",
+        "moves": 1,
+        "lostHP": 0
+      },
+      {
+        "run": "Ash",
+        "M": 35,
+        "place": "the Lodge",
+        "foes": "[\"River Slime B\",\"River Slime A\",\"River Slime C\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          3,
+          2
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "180",
+        "moves": 2,
+        "lostHP": 0
+      },
+      {
+        "run": "Ash",
+        "M": 45,
+        "place": "the Lodge",
+        "foes": "[\"River Slime D\",\"River Slime E\"]",
+        "origin": "narration",
+        "origins": [
+          "open.danger"
+        ],
+        "anyOpen": true,
+        "group": true,
+        "levels": [
+          2,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "90",
+        "moves": 1,
+        "lostHP": 0
+      },
+      {
+        "run": "Briar",
+        "M": 19,
+        "place": "Miller’s Run",
+        "foes": "[\"River Slime B\",\"River Slime A\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          1,
+          3
+        ],
+        "ranks": [
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 2,
+        "xp": "240",
+        "moves": 5,
+        "lostHP": 13
+      },
+      {
+        "run": "Briar",
+        "M": 33,
+        "place": "Duskreach",
+        "foes": "[\"Wild Boar A\",\"Wild Sow A\",\"Wild Sow B\"]",
+        "origin": "narration",
+        "origins": [
+          "open.danger"
+        ],
+        "anyOpen": true,
+        "group": true,
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "180",
+        "moves": 4,
+        "lostHP": 10
+      },
+      {
+        "run": "Briar",
+        "M": 45,
+        "place": "Kiln Banks",
+        "foes": "[\"Scree Adder A\"]",
+        "origin": "wild hunt",
+        "origins": [
+          "not rolled"
+        ],
+        "anyOpen": false,
+        "group": false,
+        "levels": [
+          4
+        ],
+        "ranks": [
+          "F"
+        ],
+        "result": "won",
+        "killed": 1,
+        "xp": "240",
+        "moves": 1,
+        "lostHP": 0
+      },
+      {
+        "run": "Briar",
+        "M": 59,
+        "place": "The Timber Levy",
+        "foes": "[\"Bandit Cutthroat\",\"Kett Red Palm\",\"Bandit Lookout\"]",
+        "origin": "encampment",
+        "origins": [
+          "closed"
+        ],
+        "anyOpen": false,
+        "group": true,
+        "levels": [
+          4,
+          6,
+          5
+        ],
+        "ranks": [
+          "F",
+          "F",
+          "F"
+        ],
+        "result": "won",
+        "killed": 3,
+        "xp": "450",
+        "moves": 7,
+        "lostHP": 37
+      }
+    ]
+  }
+}

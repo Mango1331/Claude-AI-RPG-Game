@@ -1,0 +1,4698 @@
+{
+  "Basalt": {
+    "run": "Basalt",
+    "commit": "af46ae90d007f8c9f2d65d8cf49f69744f0efb4c",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "d10d36197255c3d5c62f1281aa023037a06cbce511ef0a1908be45c2acef8b18",
+    "seed": 61101,
+    "city": "Ashbridge",
+    "start": "2026-12-21T03:49:10Z",
+    "end": "2026-12-21T03:57:13Z",
+    "seconds": 483.0,
+    "exitCode": 1,
+    "complete": false,
+    "rawChat": true,
+    "segments": {
+      "Basalt": {
+        "segment": "Basalt",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 35,
+        "inputs": 9,
+        "messages": 19,
+        "complete": false,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T03:49:10Z",
+        "end": "2026-12-21T03:57:13Z",
+        "seconds": 483.0,
+        "exitCode": 1
+      }
+    },
+    "processSeconds": 483.0,
+    "messages": 19,
+    "extraMessages": 0,
+    "events": 164,
+    "steps": 35,
+    "inputs": 9,
+    "uiInputs": 8,
+    "textInputs": 1,
+    "choices": {
+      "click": 34,
+      "text": 1
+    },
+    "roleBudget": {
+      "calls": 15,
+      "tokens": 186401,
+      "input": 173845,
+      "output": 12556,
+      "unsplit": 0,
+      "usd": "0.009555282",
+      "length": 0,
+      "byRole": {
+        "extract": {
+          "calls": 7,
+          "tokens": 83823,
+          "input": 76107,
+          "output": 7716,
+          "unsplit": 0,
+          "usd": "0.004559726",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 7,
+          "tokens": 88543,
+          "input": 84157,
+          "output": 4386,
+          "unsplit": 0,
+          "usd": "0.004341618",
+          "length": 0
+        },
+        "plan": {
+          "calls": 1,
+          "tokens": 14035,
+          "input": 13581,
+          "output": 454,
+          "unsplit": 0,
+          "usd": "0.000653938",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.009555282",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.15,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 36,
+      "unrecordedDecisions": [
+        36
+      ]
+    },
+    "wait": {
+      "input": {
+        "n": 2,
+        "median_ms": 4587.0,
+        "p90_ms": 3530,
+        "max_ms": 5644
+      },
+      "navigation": {
+        "n": 26,
+        "median_ms": 2129.5,
+        "p90_ms": 2443,
+        "max_ms": 3623
+      },
+      "model": {
+        "n": 7,
+        "median_ms": 25005,
+        "p90_ms": 29879,
+        "max_ms": 29988
+      }
+    },
+    "searches": 3,
+    "foes": 1,
+    "fights": 1,
+    "sites": 0,
+    "pulse": 5,
+    "finalStatus": "alive",
+    "pcClass": "warrior",
+    "finalPlace": "Ashbridge countryside",
+    "finalRealm": "realm.duskreach",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 53,
+    "mp": 60,
+    "sta": 92,
+    "elapsedMinutes": 406,
+    "minute": 946,
+    "timeByReason": {
+      "travel": 230,
+      "activity": 175,
+      "combat": 1
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_arming_sword",
+      "armor": "starter_ring_mail",
+      "offhand": "starter_shield"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "warrior",
+      "stats": {
+        "STR": 6,
+        "VIT": 6,
+        "AGI": 5,
+        "INT": 5,
+        "PER": 5,
+        "WIL": 5
+      },
+      "skills": {
+        "warrior.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.cleave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.charge": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_arming_sword",
+        "armor": "starter_ring_mail",
+        "offhand": "starter_shield"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 50,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 53,
+      "mp": 60,
+      "sta": 92,
+      "quiver": {
+        "load": {},
+        "active": null
+      }
+    },
+    "objectsHeld": {},
+    "transactions": 0,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 1,
+    "won": 0,
+    "escapes": 1,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 1
+    },
+    "byType": {
+      "normal": 1
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 2,
+    "totalAttacks": 1,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 4,
+    "huntChecks": 1,
+    "searchChecks": 3,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 2,
+      "not rolled": 2,
+      "open.danger": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 3,
+    "pulseOpen": 1,
+    "pulseRolled": 3,
+    "foeBirthPulse": {
+      "open.danger": 1
+    },
+    "actorSource": {
+      "narration": 7
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 9,
+      "creation.class_selected": 1,
+      "outcome.recorded": 9,
+      "creation.completed": 1,
+      "cmd.interpreted": 5,
+      "place.created": 4,
+      "intent.set": 2,
+      "cmd.resolved": 5,
+      "pulse.rolled": 3,
+      "scene.moved": 2,
+      "place.updated": 4,
+      "time.advanced": 6,
+      "thread.set": 6,
+      "scene.concealed": 1,
+      "check.recorded": 4,
+      "memory.recorded": 8,
+      "pulse.outcome": 5,
+      "extract.applied": 7,
+      "fact.asserted": 7,
+      "delta.rejected": 4,
+      "entity.created": 7,
+      "scene.entered": 7,
+      "entity.updated": 28,
+      "scene.position": 6,
+      "scene.awareness": 6,
+      "scene.tactical": 2,
+      "combat.intent": 1,
+      "knowledge.gained": 1,
+      "entity.sheet_set": 1,
+      "encounter.started": 1,
+      "resource.changed": 4,
+      "ammo.loaded": 1,
+      "encounter.updated": 1,
+      "career.recorded": 1,
+      "encounter.ended": 1,
+      "scene.left": 2
+    }
+  },
+  "Lore": {
+    "run": "Lore",
+    "commit": "dd45bf3d139fcb21f3ade91e713fc76ed17aba3d",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "7605adcfaa698e652daa60d8743afe5098e3807837717b986e64652f3b92227f",
+    "seed": 61102,
+    "city": "Alderwatch",
+    "start": "2026-12-21T03:54:22Z",
+    "end": "2026-12-21T04:12:14Z",
+    "seconds": 1072.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Lore": {
+        "segment": "Lore",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 73,
+        "inputs": 20,
+        "messages": 41,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T03:54:22Z",
+        "end": "2026-12-21T04:12:14Z",
+        "seconds": 1072.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 1072.0,
+    "messages": 41,
+    "extraMessages": 0,
+    "events": 392,
+    "steps": 73,
+    "inputs": 20,
+    "uiInputs": 8,
+    "textInputs": 12,
+    "choices": {
+      "click": 60,
+      "text": 12,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 41,
+      "tokens": 548364,
+      "input": 492090,
+      "output": 56274,
+      "unsplit": 0,
+      "usd": "0.030668724",
+      "length": 2,
+      "byRole": {
+        "extract": {
+          "calls": 17,
+          "tokens": 216201,
+          "input": 179585,
+          "output": 36616,
+          "unsplit": 0,
+          "usd": "0.014136810",
+          "length": 2
+        },
+        "narrator": {
+          "calls": 15,
+          "tokens": 203433,
+          "input": 186303,
+          "output": 17130,
+          "unsplit": 0,
+          "usd": "0.010878342",
+          "length": 0
+        },
+        "plan": {
+          "calls": 9,
+          "tokens": 128730,
+          "input": 126202,
+          "output": 2528,
+          "unsplit": 0,
+          "usd": "0.005653572",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.030668724",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.18,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 73,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 52,
+        "median_ms": 2014.0,
+        "p90_ms": 3210,
+        "max_ms": 4789
+      },
+      "input": {
+        "n": 5,
+        "median_ms": 2460,
+        "p90_ms": 3980,
+        "max_ms": 14575
+      },
+      "model": {
+        "n": 15,
+        "median_ms": 37920,
+        "p90_ms": 68169,
+        "max_ms": 75280
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 3072,
+        "p90_ms": 3072,
+        "max_ms": 3072
+      }
+    },
+    "searches": 6,
+    "foes": 5,
+    "fights": 1,
+    "sites": 0,
+    "pulse": 15,
+    "finalStatus": "alive",
+    "pcClass": "mage",
+    "finalPlace": "Alderwatch countryside",
+    "finalRealm": "realm.valedorn_crown",
+    "level": 3,
+    "xp": 0,
+    "xpEarned": 300,
+    "initialGold": 50,
+    "gold": 52,
+    "goldIn": 2,
+    "goldOut": 0,
+    "hp": 80,
+    "mp": 62,
+    "sta": 100,
+    "elapsedMinutes": 294,
+    "minute": 834,
+    "timeByReason": {
+      "travel": 120,
+      "activity": 145,
+      "asking around": 10,
+      "combat": 1,
+      "narration": 18
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_runebook",
+      "armor": "starter_light_robes"
+    },
+    "sheet": {
+      "level": 3,
+      "class": "mage",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 5,
+        "INT": 10,
+        "PER": 8,
+        "WIL": 9
+      },
+      "skills": {
+        "mage.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.arcane_wave": {
+          "prof": 1,
+          "pp": 18
+        },
+        "mage.flame_lance": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_runebook",
+        "armor": "starter_light_robes"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "obj.loot.giant_rat.tail.f": 2
+      },
+      "gold": 52,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 80,
+      "mp": 62,
+      "sta": 100,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "invested": {
+        "INT": 4,
+        "PER": 3,
+        "WIL": 3
+      },
+      "travel_mp_fraction": 2100
+    },
+    "objectsHeld": {
+      "obj.loot.giant_rat.tail.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.giant_rat.tail.f",
+        "name": "F-Rank Giant Rat Tail",
+        "kind": "resource",
+        "stack": true,
+        "qty": 2,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 7,
+          "how": "loot",
+          "encounter": "enc.t7"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "tail",
+        "species": "Giant Rat",
+        "anchor": "rat",
+        "value_gold": 1,
+        "delivery_origin": "obj.loot.giant_rat.tail.f",
+        "delivery_capacity": 5
+      }
+    },
+    "transactions": 1,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 1,
+    "won": 1,
+    "escapes": 0,
+    "groupFights": 1,
+    "allyFights": 0,
+    "kills": 5,
+    "defeated": 5,
+    "pcDefeats": 5,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 5
+    },
+    "byType": {
+      "normal": 5
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 1,
+    "totalAttacks": 1,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 6,
+    "huntChecks": 0,
+    "searchChecks": 5,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 7,
+      "open.strange": 1,
+      "open.obstacle": 1,
+      "not rolled": 3,
+      "open.meeting": 1,
+      "open.danger": 1,
+      "open.trace": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 12,
+    "pulseOpen": 5,
+    "pulseRolled": 13,
+    "foeBirthPulse": {
+      "closed": 5
+    },
+    "actorSource": {
+      "narration": 12
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 19,
+      "creation.class_selected": 1,
+      "outcome.recorded": 19,
+      "creation.completed": 1,
+      "cmd.interpreted": 16,
+      "check.recorded": 6,
+      "cmd.resolved": 18,
+      "pulse.rolled": 13,
+      "place.created": 26,
+      "scene.moved": 6,
+      "place.updated": 5,
+      "time.advanced": 16,
+      "entity.created": 12,
+      "scene.entered": 15,
+      "entity.updated": 47,
+      "memory.recorded": 19,
+      "pulse.outcome": 15,
+      "extract.applied": 15,
+      "delta.rejected": 6,
+      "scene.left": 2,
+      "thread.set": 10,
+      "fact.asserted": 26,
+      "scene.position": 7,
+      "scene.awareness": 12,
+      "encounter.started": 1,
+      "resource.changed": 4,
+      "ammo.loaded": 1,
+      "entity.status": 5,
+      "knowledge.gained": 18,
+      "xp.changed": 1,
+      "level.up": 2,
+      "skill.progress": 1,
+      "growth.noted": 1,
+      "career.recorded": 1,
+      "encounter.ended": 1,
+      "object.created": 6,
+      "stat.assigned": 3,
+      "scene.tactical": 3,
+      "scene.concealed": 1,
+      "decision.opened": 2,
+      "decision.closed": 2,
+      "offer.created": 1,
+      "object.moved": 2,
+      "coin.changed": 1,
+      "transaction.completed": 1,
+      "offer.closed": 1
+    }
+  },
+  "Scout": {
+    "run": "Scout",
+    "commit": "b253cea9d075011cde40af24650ba6f4e1c99440",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "03c7ea18f987cb00cae28e652ca845cf2fa110fd64089460e42e3d0206f7f843",
+    "seed": 61103,
+    "city": "Glassmere",
+    "start": "2026-12-21T03:59:12Z",
+    "end": "2026-12-21T04:08:09Z",
+    "seconds": 537.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Scout": {
+        "segment": "Scout",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 46,
+        "inputs": 13,
+        "messages": 27,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T03:59:12Z",
+        "end": "2026-12-21T04:08:09Z",
+        "seconds": 537.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 537.0,
+    "messages": 27,
+    "extraMessages": 0,
+    "events": 154,
+    "steps": 46,
+    "inputs": 13,
+    "uiInputs": 13,
+    "textInputs": 0,
+    "choices": {
+      "click": 45,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 8,
+      "tokens": 101328,
+      "input": 89836,
+      "output": 11492,
+      "unsplit": 0,
+      "usd": "0.005848984",
+      "length": 0,
+      "byRole": {
+        "extract": {
+          "calls": 4,
+          "tokens": 49840,
+          "input": 43434,
+          "output": 6406,
+          "unsplit": 0,
+          "usd": "0.002964276",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 4,
+          "tokens": 51488,
+          "input": 46402,
+          "output": 5086,
+          "unsplit": 0,
+          "usd": "0.002884708",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.005848984",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.22,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 46,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 32,
+        "median_ms": 2281.0,
+        "p90_ms": 2799,
+        "max_ms": 4389
+      },
+      "input": {
+        "n": 9,
+        "median_ms": 6256,
+        "p90_ms": 13560,
+        "max_ms": 15346
+      },
+      "model": {
+        "n": 4,
+        "median_ms": 36248.0,
+        "p90_ms": 37464,
+        "max_ms": 44351
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2527,
+        "p90_ms": 2527,
+        "max_ms": 2527
+      }
+    },
+    "searches": 3,
+    "foes": 3,
+    "fights": 3,
+    "sites": 0,
+    "pulse": 4,
+    "finalStatus": "alive",
+    "pcClass": "rogue",
+    "finalPlace": "Spill Meadows",
+    "finalRealm": "realm.caelreth",
+    "level": 4,
+    "xp": 60,
+    "xpEarned": 660,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 80,
+    "mp": 60,
+    "sta": 53,
+    "elapsedMinutes": 263,
+    "minute": 803,
+    "timeByReason": {
+      "travel": 125,
+      "search": 135,
+      "combat": 3
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_shortbow_r2",
+      "armor": "starter_light_armor",
+      "quiver": "starter_quiver"
+    },
+    "sheet": {
+      "level": 4,
+      "class": "rogue",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 8,
+        "INT": 5,
+        "PER": 9,
+        "WIL": 5
+      },
+      "skills": {
+        "rogue.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "ranger.power_shot": {
+          "prof": 1,
+          "pp": 54
+        },
+        "ranger.twin_shot": {
+          "prof": 1,
+          "pp": 18
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_shortbow_r2",
+        "armor": "starter_light_armor",
+        "quiver": "starter_quiver"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "standard_arrow": 17,
+        "obj.loot.river_slime.gel.f": 4,
+        "obj.loot.spring_adder.skin.f": 1,
+        "obj.loot.spring_adder.fang.f": 2
+      },
+      "gold": 50,
+      "xp": 60,
+      "free_points": 10,
+      "hp": 80,
+      "mp": 60,
+      "sta": 53,
+      "quiver": {
+        "load": {
+          "standard_arrow": 17
+        },
+        "active": null
+      },
+      "invested": {
+        "AGI": 2,
+        "PER": 3
+      }
+    },
+    "objectsHeld": {
+      "obj.loot.river_slime.gel.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.river_slime.gel.f",
+        "name": "F-Rank River Slime Gel",
+        "kind": "resource",
+        "stack": true,
+        "qty": 4,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 6,
+          "how": "loot",
+          "encounter": "enc.t5"
+        },
+        "rank": "F",
+        "level": 3,
+        "material": "gel",
+        "species": "River Slime",
+        "anchor": "slime",
+        "value_gold": 2
+      },
+      "obj.loot.spring_adder.skin.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.spring_adder.skin.f",
+        "name": "F-Rank Spring Adder Skin",
+        "kind": "resource",
+        "stack": true,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 11,
+          "how": "loot",
+          "encounter": "enc.t11"
+        },
+        "rank": "F",
+        "level": 7,
+        "material": "skin",
+        "species": "Spring Adder",
+        "anchor": "serpent",
+        "value_gold": 6
+      },
+      "obj.loot.spring_adder.fang.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.spring_adder.fang.f",
+        "name": "F-Rank Spring Adder Fang",
+        "kind": "resource",
+        "stack": true,
+        "qty": 2,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 11,
+          "how": "loot",
+          "encounter": "enc.t11"
+        },
+        "rank": "F",
+        "level": 7,
+        "material": "fang",
+        "species": "Spring Adder",
+        "anchor": "serpent",
+        "value_gold": 2
+      }
+    },
+    "transactions": 0,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 3,
+    "won": 3,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 3,
+    "defeated": 3,
+    "pcDefeats": 3,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 3
+    },
+    "byType": {
+      "normal": 3
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 4,
+    "totalAttacks": 4,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {
+      "hunt": 3
+    },
+    "checks": 4,
+    "huntChecks": 3,
+    "searchChecks": 3,
+    "huntFought": 3,
+    "pulseOutcomes": {
+      "open.trace": 1,
+      "not rolled": 3
+    },
+    "huntQuarry": 3,
+    "searchResults": 3,
+    "huntWithMatchedFoe": 3,
+    "pulseWithRoll": 1,
+    "pulseOpen": 1,
+    "pulseRolled": 1,
+    "foeBirthPulse": {
+      "not rolled": 3
+    },
+    "actorSource": {
+      "wild hunt": 3
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 12,
+      "creation.class_selected": 1,
+      "outcome.recorded": 12,
+      "creation.completed": 1,
+      "cmd.interpreted": 6,
+      "place.created": 2,
+      "intent.set": 2,
+      "cmd.resolved": 6,
+      "pulse.rolled": 1,
+      "scene.moved": 1,
+      "place.updated": 2,
+      "time.advanced": 7,
+      "object.created": 4,
+      "thread.set": 2,
+      "scene.concealed": 1,
+      "check.recorded": 4,
+      "memory.recorded": 7,
+      "pulse.outcome": 4,
+      "extract.applied": 4,
+      "entity.created": 3,
+      "entity.updated": 6,
+      "scene.entered": 3,
+      "scene.awareness": 6,
+      "encounter.started": 3,
+      "resource.changed": 4,
+      "item.changed": 6,
+      "ammo.loaded": 6,
+      "encounter.updated": 1,
+      "entity.status": 3,
+      "fact.asserted": 3,
+      "knowledge.gained": 3,
+      "xp.changed": 3,
+      "level.up": 3,
+      "skill.progress": 4,
+      "growth.noted": 1,
+      "career.recorded": 3,
+      "encounter.ended": 3,
+      "ammo.recoverable": 3,
+      "stat.assigned": 2,
+      "object.added": 1,
+      "ammo.recovered": 2,
+      "overreach.noted": 2
+    }
+  },
+  "Ember": {
+    "run": "Ember",
+    "commit": "a1ae950aff57da9b4c3c61443318ced1afd8e4e2",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "ba0b9b7cc7765bc368bc16cb1c6430a4e84d43119ac1d3762e2381e0ae1375db",
+    "seed": 61104,
+    "city": "Ashbridge",
+    "start": "2026-12-21T04:06:01Z",
+    "end": "2026-12-21T05:11:23Z",
+    "seconds": 3922.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Ember": {
+        "segment": "Ember",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 60,
+        "inputs": 12,
+        "messages": 25,
+        "complete": false,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T04:06:01Z",
+        "end": "2026-12-21T04:14:19Z",
+        "seconds": 498.0,
+        "exitCode": 1
+      },
+      "EmberB": {
+        "segment": "EmberB",
+        "offset": 60,
+        "openingMessages": 25,
+        "steps": 207,
+        "inputs": 59,
+        "messages": 143,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T04:16:49Z",
+        "end": "2026-12-21T05:11:23Z",
+        "seconds": 3274.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 3772.0,
+    "messages": 143,
+    "extraMessages": 0,
+    "events": 1186,
+    "steps": 267,
+    "inputs": 71,
+    "uiInputs": 57,
+    "textInputs": 14,
+    "choices": {
+      "click": 243,
+      "choose": 9,
+      "text": 14,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 93,
+      "tokens": 1207613,
+      "input": 1077232,
+      "output": 130381,
+      "unsplit": 0,
+      "usd": "0.068617272",
+      "length": 6,
+      "byRole": {
+        "comment": {
+          "calls": 4,
+          "tokens": 2093,
+          "input": 1554,
+          "output": 539,
+          "unsplit": 0,
+          "usd": "0.000164188",
+          "length": 0
+        },
+        "extract": {
+          "calls": 39,
+          "tokens": 511563,
+          "input": 419903,
+          "output": 91660,
+          "unsplit": 0,
+          "usd": "0.034194358",
+          "length": 6
+        },
+        "forge": {
+          "calls": 1,
+          "tokens": 399,
+          "input": 299,
+          "output": 100,
+          "unsplit": 0,
+          "usd": "0.000030958",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 34,
+          "tokens": 488573,
+          "input": 453289,
+          "output": 35284,
+          "unsplit": 0,
+          "usd": "0.025397594",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 1,
+          "tokens": 327,
+          "input": 269,
+          "output": 58,
+          "unsplit": 0,
+          "usd": "0.000021842",
+          "length": 0
+        },
+        "plan": {
+          "calls": 14,
+          "tokens": 204658,
+          "input": 201918,
+          "output": 2740,
+          "unsplit": 0,
+          "usd": "0.008808332",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.068617272",
+      "recordedBudgetUSD": 0.55,
+      "openRequest": null,
+      "segments": {
+        "Ember": {
+          "calls": 8,
+          "tokens": 74557,
+          "input": 68966,
+          "output": 5591,
+          "unsplit": 0,
+          "usd": "0.003896196",
+          "length": 0,
+          "byRole": {
+            "comment": {
+              "calls": 2,
+              "tokens": 1020,
+              "input": 775,
+              "output": 245,
+              "unsplit": 0,
+              "usd": "0.000077502",
+              "length": 0
+            },
+            "extract": {
+              "calls": 3,
+              "tokens": 35576,
+              "input": 32998,
+              "output": 2578,
+              "unsplit": 0,
+              "usd": "0.001831276",
+              "length": 0
+            },
+            "narrator": {
+              "calls": 3,
+              "tokens": 37961,
+              "input": 35193,
+              "output": 2768,
+              "unsplit": 0,
+              "usd": "0.001987418",
+              "length": 0
+            }
+          },
+          "reservedUSD": "0.000000000",
+          "upperUSD": "0.003896196",
+          "openRequest": null,
+          "recordedBudgetUSD": 0.55,
+          "missingReceipt": 0,
+          "outsideTape": 0,
+          "localDecisions": 61,
+          "unrecordedDecisions": [
+            61
+          ]
+        },
+        "EmberB": {
+          "calls": 85,
+          "tokens": 1133056,
+          "input": 1008266,
+          "output": 124790,
+          "unsplit": 0,
+          "usd": "0.064721076",
+          "length": 6,
+          "byRole": {
+            "comment": {
+              "calls": 2,
+              "tokens": 1073,
+              "input": 779,
+              "output": 294,
+              "unsplit": 0,
+              "usd": "0.000086686",
+              "length": 0
+            },
+            "extract": {
+              "calls": 36,
+              "tokens": 475987,
+              "input": 386905,
+              "output": 89082,
+              "unsplit": 0,
+              "usd": "0.032363082",
+              "length": 6
+            },
+            "forge": {
+              "calls": 1,
+              "tokens": 399,
+              "input": 299,
+              "output": 100,
+              "unsplit": 0,
+              "usd": "0.000030958",
+              "length": 0
+            },
+            "narrator": {
+              "calls": 31,
+              "tokens": 450612,
+              "input": 418096,
+              "output": 32516,
+              "unsplit": 0,
+              "usd": "0.023410176",
+              "length": 0
+            },
+            "party_decision": {
+              "calls": 1,
+              "tokens": 327,
+              "input": 269,
+              "output": 58,
+              "unsplit": 0,
+              "usd": "0.000021842",
+              "length": 0
+            },
+            "plan": {
+              "calls": 14,
+              "tokens": 204658,
+              "input": 201918,
+              "output": 2740,
+              "unsplit": 0,
+              "usd": "0.008808332",
+              "length": 0
+            }
+          },
+          "reservedUSD": "0.000000000",
+          "upperUSD": "0.064721076",
+          "openRequest": null,
+          "recordedBudgetUSD": 0.546,
+          "missingReceipt": 0,
+          "outsideTape": 0,
+          "localDecisions": 207,
+          "unrecordedDecisions": []
+        }
+      },
+      "unrecordedDecisions": [
+        {
+          "segment": "Ember",
+          "segmentS": 61
+        }
+      ],
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 268
+    },
+    "wait": {
+      "navigation": {
+        "n": 195,
+        "median_ms": 3200,
+        "p90_ms": 5809,
+        "max_ms": 13041
+      },
+      "input": {
+        "n": 32,
+        "median_ms": 12139.5,
+        "p90_ms": 31432,
+        "max_ms": 46672
+      },
+      "model": {
+        "n": 39,
+        "median_ms": 45350,
+        "p90_ms": 81073,
+        "max_ms": 124790
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2836,
+        "p90_ms": 2836,
+        "max_ms": 2836
+      }
+    },
+    "searches": 7,
+    "foes": 18,
+    "fights": 9,
+    "sites": 2,
+    "pulse": 30,
+    "finalStatus": "alive",
+    "pcClass": "warrior",
+    "finalPlace": "Quarry below Kiln Banks",
+    "finalRealm": "realm.duskreach",
+    "level": 5,
+    "xp": 408,
+    "xpEarned": 1408,
+    "initialGold": 50,
+    "gold": 17,
+    "goldIn": 109,
+    "goldOut": 142,
+    "hp": 52,
+    "mp": 60,
+    "sta": 95,
+    "elapsedMinutes": 3619,
+    "minute": 4159,
+    "timeByReason": {
+      "travel": 1400,
+      "search": 300,
+      "combat": 8,
+      "rest": 1881,
+      "activity": 15,
+      "narration": 15
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_arming_sword",
+      "armor": "starter_ring_mail",
+      "offhand": "starter_shield"
+    },
+    "sheet": {
+      "level": 5,
+      "class": "warrior",
+      "stats": {
+        "STR": 14,
+        "VIT": 12,
+        "AGI": 11,
+        "INT": 5,
+        "PER": 5,
+        "WIL": 5
+      },
+      "skills": {
+        "warrior.basic_attack": {
+          "prof": 2,
+          "pp": 4
+        },
+        "warrior.cleave": {
+          "prof": 2,
+          "pp": 51
+        },
+        "warrior.charge": {
+          "prof": 3,
+          "pp": 26
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": {
+          "id": "obj.t107.fine_f_rank_sword",
+          "object": "obj.t107.fine_f_rank_sword",
+          "name": "fine F-Rank sword",
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "profile": {
+            "kind": "gear",
+            "base": "martial_weapon",
+            "title": "sword",
+            "rank": "F",
+            "quality": "fine",
+            "balance": 114,
+            "slot": "weapon",
+            "family": "melee",
+            "atk": 14,
+            "matk": 0,
+            "def": 0,
+            "mdef": 0,
+            "value_gold": 140,
+            "gear_version": 1,
+            "piece_id": "[\"offer\",[\"npc.garvin\",\"loc.ashbridge.garvins_smithy\",50,1,\"l1\"]]",
+            "base_id": "sword",
+            "origin": {
+              "kind": "offer",
+              "label": "Garvin"
+            },
+            "effects": []
+          }
+        },
+        "armor": "starter_ring_mail",
+        "offhand": "starter_shield"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "starter_arming_sword": 1,
+        "obj.loot.enc_t30.npc_camp_dusk_13d_2.3": 1,
+        "obj.loot.scree_adder.skin.f": 2,
+        "obj.loot.scree_adder.fang.f": 3,
+        "obj.loot.enc_t55.npc_camp_dusk_01a.1": 1,
+        "obj.loot.enc_t55.npc_camp_dusk_01a.2": 1,
+        "obj.loot.enc_t55.npc_camp_dusk_01a_2.3": 1,
+        "obj.loot.enc_t55.npc_camp_dusk_01a_2.4": 1,
+        "obj.loot.scree_adder.venom.f": 1
+      },
+      "gold": 17,
+      "xp": 408,
+      "free_points": 0,
+      "hp": 52,
+      "mp": 60,
+      "sta": 95,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "invested": {
+        "STR": 8,
+        "VIT": 6,
+        "AGI": 6
+      },
+      "passives": {
+        "dyn.passive_gather_the_embers": {
+          "id": "dyn.passive_gather_the_embers",
+          "name": "Kindled Return",
+          "quality": "ordinary",
+          "scope": "combat",
+          "condition": null,
+          "effects": [
+            {
+              "kind": "refund",
+              "value": 2
+            }
+          ]
+        }
+      }
+    },
+    "objectsHeld": {
+      "obj.loot.enc_t30.npc_camp_dusk_13d_2.3": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t30.npc_camp_dusk_13d_2.3",
+        "name": "Boar spear",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 35,
+          "how": "loot",
+          "encounter": "enc.t30"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "weapon",
+          "atk": 10,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": "martial_weapon",
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "balance": 114,
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 10,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "value_gold": 80,
+          "gear_version": 1,
+          "piece_id": "[\"held\",[\"npc.camp.dusk_13d_2\",30]]",
+          "base_id": "martial_weapon",
+          "origin": {
+            "kind": "held",
+            "label": "Personal weapon"
+          },
+          "effects": []
+        }
+      },
+      "obj.loot.scree_adder.skin.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.scree_adder.skin.f",
+        "name": "F-Rank Scree Adder Skin",
+        "kind": "resource",
+        "stack": true,
+        "qty": 2,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 52,
+          "how": "loot",
+          "encounter": "enc.t52"
+        },
+        "rank": "F",
+        "level": 7,
+        "material": "skin",
+        "species": "Scree Adder",
+        "anchor": "serpent",
+        "value_gold": 6
+      },
+      "obj.loot.scree_adder.fang.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.scree_adder.fang.f",
+        "name": "F-Rank Scree Adder Fang",
+        "kind": "resource",
+        "stack": true,
+        "qty": 3,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 52,
+          "how": "loot",
+          "encounter": "enc.t52"
+        },
+        "rank": "F",
+        "level": 7,
+        "material": "fang",
+        "species": "Scree Adder",
+        "anchor": "serpent",
+        "value_gold": 2
+      },
+      "obj.loot.enc_t55.npc_camp_dusk_01a.1": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t55.npc_camp_dusk_01a.1",
+        "name": "F-Rank Short Blade",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 57,
+          "how": "loot",
+          "encounter": "enc.t55"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "weapon",
+          "atk": 5,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": null,
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 5,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "value_gold": 40
+        }
+      },
+      "obj.loot.enc_t55.npc_camp_dusk_01a.2": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t55.npc_camp_dusk_01a.2",
+        "name": "F-Rank Worn Light Armor",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 57,
+          "how": "loot",
+          "encounter": "enc.t55"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "armor",
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": null,
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2,
+          "value_gold": 32
+        }
+      },
+      "obj.loot.enc_t55.npc_camp_dusk_01a_2.3": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t55.npc_camp_dusk_01a_2.3",
+        "name": "F-Rank Short Blade",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 57,
+          "how": "loot",
+          "encounter": "enc.t55"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "weapon",
+          "atk": 5,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": null,
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 5,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "value_gold": 40
+        }
+      },
+      "obj.loot.enc_t55.npc_camp_dusk_01a_2.4": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t55.npc_camp_dusk_01a_2.4",
+        "name": "F-Rank Worn Light Armor",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 57,
+          "how": "loot",
+          "encounter": "enc.t55"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "armor",
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": null,
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2,
+          "value_gold": 32
+        }
+      },
+      "obj.loot.scree_adder.venom.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.scree_adder.venom.f",
+        "name": "F-Rank Scree Adder Venom Sac",
+        "kind": "resource",
+        "stack": true,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 63,
+          "how": "loot",
+          "encounter": "enc.t63"
+        },
+        "rank": "F",
+        "level": 4,
+        "material": "venom",
+        "species": "Scree Adder",
+        "anchor": "serpent",
+        "value_gold": 5
+      }
+    },
+    "transactions": 5,
+    "equips": 4,
+    "guildEvents": 0,
+    "completeFights": 9,
+    "won": 8,
+    "escapes": 0,
+    "groupFights": 7,
+    "allyFights": 3,
+    "kills": 18,
+    "defeated": 18,
+    "pcDefeats": 17,
+    "helperOnly": 1,
+    "siteScouted": 2,
+    "siteEntered": 2,
+    "siteGarrisonDead": 2,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 18
+    },
+    "byType": {
+      "normal": 18
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 28,
+    "totalAttacks": 23,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {
+      "pack": 2,
+      "hunt": 1,
+      "camp": 2,
+      "adventurers": 1
+    },
+    "checks": 10,
+    "huntChecks": 3,
+    "searchChecks": 7,
+    "huntFought": 3,
+    "pulseOutcomes": {
+      "closed": 17,
+      "not rolled": 6,
+      "open.meeting": 3,
+      "open.danger": 2,
+      "open.trace": 1,
+      "open.strange": 1
+    },
+    "huntQuarry": 3,
+    "searchResults": 3,
+    "huntWithMatchedFoe": 3,
+    "pulseWithRoll": 24,
+    "pulseOpen": 7,
+    "pulseRolled": 30,
+    "foeBirthPulse": {
+      "not rolled": 7,
+      "open.danger": 6,
+      "open.meeting": 2,
+      "closed": 3
+    },
+    "actorSource": {
+      "narration": 24,
+      "wild hunt": 7,
+      "other": 2,
+      "encampment": 4,
+      "skirmish": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 63,
+      "creation.class_selected": 1,
+      "outcome.recorded": 63,
+      "creation.completed": 1,
+      "cmd.interpreted": 37,
+      "place.created": 37,
+      "intent.set": 20,
+      "cmd.resolved": 32,
+      "pulse.rolled": 30,
+      "scene.moved": 16,
+      "place.updated": 22,
+      "time.advanced": 34,
+      "entity.created": 38,
+      "scene.entered": 44,
+      "entity.updated": 117,
+      "memory.recorded": 53,
+      "pulse.outcome": 30,
+      "extract.applied": 34,
+      "check.recorded": 10,
+      "fact.asserted": 48,
+      "scene.position": 28,
+      "encounter.started": 9,
+      "scene.awareness": 33,
+      "resource.changed": 62,
+      "ammo.loaded": 1,
+      "encounter.updated": 15,
+      "entity.status": 18,
+      "knowledge.gained": 66,
+      "xp.changed": 10,
+      "level.up": 4,
+      "skill.progress": 18,
+      "growth.noted": 8,
+      "career.recorded": 9,
+      "encounter.ended": 9,
+      "object.created": 30,
+      "stat.assigned": 8,
+      "delta.rejected": 33,
+      "object.added": 4,
+      "growth.evidence": 1,
+      "growth.offered": 1,
+      "decision.opened": 2,
+      "passive.defined": 1,
+      "passive.gained": 1,
+      "growth.decided": 1,
+      "decision.closed": 2,
+      "scene.tactical": 11,
+      "coin.changed": 7,
+      "transaction.completed": 5,
+      "thread.set": 16,
+      "offer.created": 5,
+      "object.moved": 10,
+      "offer.closed": 4,
+      "scene.concealed": 3,
+      "entity.sheet_set": 5,
+      "object.consumed": 2,
+      "item.changed": 1,
+      "item.equipped": 4,
+      "scene.left": 3,
+      "helper.agreement": 1,
+      "skill.defined": 1,
+      "party.agreement": 1,
+      "party.member": 1,
+      "combat.intent": 1
+    }
+  },
+  "Flint": {
+    "run": "Flint",
+    "commit": "a1ae950aff57da9b4c3c61443318ced1afd8e4e2",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "ba0b9b7cc7765bc368bc16cb1c6430a4e84d43119ac1d3762e2381e0ae1375db",
+    "seed": 61105,
+    "city": "Alderwatch",
+    "start": "2026-12-21T04:06:35Z",
+    "end": "2026-12-21T05:09:35Z",
+    "seconds": 3780.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Flint": {
+        "segment": "Flint",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 249,
+        "inputs": 67,
+        "messages": 135,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T04:06:35Z",
+        "end": "2026-12-21T05:09:35Z",
+        "seconds": 3780.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 3780.0,
+    "messages": 135,
+    "extraMessages": 0,
+    "events": 1066,
+    "steps": 249,
+    "inputs": 67,
+    "uiInputs": 39,
+    "textInputs": 28,
+    "choices": {
+      "click": 216,
+      "text": 28,
+      "choose": 4,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 117,
+      "tokens": 1586633,
+      "input": 1435316,
+      "output": 151317,
+      "unsplit": 0,
+      "usd": "0.087164320",
+      "length": 4,
+      "byRole": {
+        "extract": {
+          "calls": 50,
+          "tokens": 660848,
+          "input": 564422,
+          "output": 96426,
+          "unsplit": 0,
+          "usd": "0.041010220",
+          "length": 4
+        },
+        "forge": {
+          "calls": 1,
+          "tokens": 406,
+          "input": 325,
+          "output": 81,
+          "unsplit": 0,
+          "usd": "0.000028362",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 47,
+          "tokens": 667016,
+          "input": 615400,
+          "output": 51616,
+          "unsplit": 0,
+          "usd": "0.035016016",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 1,
+          "tokens": 292,
+          "input": 241,
+          "output": 51,
+          "unsplit": 0,
+          "usd": "0.000019506",
+          "length": 0
+        },
+        "plan": {
+          "calls": 18,
+          "tokens": 258071,
+          "input": 254928,
+          "output": 3143,
+          "unsplit": 0,
+          "usd": "0.011090216",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.087164320",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.55,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 249,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 181,
+        "median_ms": 2880,
+        "p90_ms": 5499,
+        "max_ms": 8693
+      },
+      "input": {
+        "n": 18,
+        "median_ms": 5955.0,
+        "p90_ms": 23543,
+        "max_ms": 43864
+      },
+      "model": {
+        "n": 49,
+        "median_ms": 46957,
+        "p90_ms": 82826,
+        "max_ms": 110474
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 3737,
+        "p90_ms": 3737,
+        "max_ms": 3737
+      }
+    },
+    "searches": 10,
+    "foes": 14,
+    "fights": 7,
+    "sites": 1,
+    "pulse": 24,
+    "finalStatus": "alive",
+    "pcClass": "mage",
+    "finalPlace": "Crown’s Tail",
+    "finalRealm": "realm.valedorn_crown",
+    "level": 6,
+    "xp": 30,
+    "xpEarned": 1530,
+    "initialGold": 50,
+    "gold": 70,
+    "goldIn": 23,
+    "goldOut": 3,
+    "hp": 110,
+    "mp": 133,
+    "sta": 100,
+    "elapsedMinutes": 1945,
+    "minute": 2485,
+    "timeByReason": {
+      "travel": 1007,
+      "search": 195,
+      "combat": 7,
+      "activity": 85,
+      "rest": 645,
+      "rune coffer": 5,
+      "narration": 1
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_runebook",
+      "armor": "starter_light_robes"
+    },
+    "sheet": {
+      "level": 6,
+      "class": "mage",
+      "stats": {
+        "STR": 5,
+        "VIT": 7,
+        "AGI": 12,
+        "INT": 15,
+        "PER": 10,
+        "WIL": 8
+      },
+      "skills": {
+        "mage.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.arcane_wave": {
+          "prof": 2,
+          "pp": 15
+        },
+        "mage.flame_lance": {
+          "prof": 1,
+          "pp": 18
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_runebook",
+        "armor": "starter_light_robes"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "obj.t29.travel_rations": 3,
+        "obj.loot.wolves.pelt.f": 3,
+        "obj.loot.wolves.fang.f": 5,
+        "obj.loot.serpents.skin.f": 2,
+        "obj.loot.serpents.fang.f": 3,
+        "obj.loot.shingle_crawler.chitin.f": 6,
+        "obj.loot.blackroot_viper.skin.f": 2,
+        "obj.loot.blackroot_viper.fang.f": 3,
+        "obj.loot.blackroot_viper.venom.f": 1,
+        "obj.t94.birch_bark_note": 1
+      },
+      "gold": 70,
+      "xp": 30,
+      "free_points": 0,
+      "hp": 110,
+      "mp": 133,
+      "sta": 100,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "invested": {
+        "AGI": 7,
+        "INT": 9,
+        "PER": 5,
+        "WIL": 2,
+        "VIT": 2
+      },
+      "passives": {
+        "dyn.passive_reaping_tide": {
+          "id": "dyn.passive_reaping_tide",
+          "name": "Harvest Moon",
+          "quality": "rare",
+          "scope": "combat",
+          "condition": null,
+          "effects": [
+            {
+              "kind": "refund",
+              "value": 4
+            },
+            {
+              "kind": "stat_bonus",
+              "stat": "MATK",
+              "value": 3
+            }
+          ]
+        }
+      },
+      "travel_mp_fraction": 4120
+    },
+    "objectsHeld": {
+      "obj.t29.travel_rations": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.t29.travel_rations",
+        "name": "Travel Rations",
+        "kind": "item",
+        "stack": true,
+        "qty": 3,
+        "unit": "portion",
+        "use": "food",
+        "fresh_until": 20956,
+        "ware": {
+          "key": "line:offer.counter.e1304851.shelf/rations",
+          "line": "rations",
+          "seller": "npc.personshopkeeper"
+        },
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 14,
+          "how": "bought",
+          "from": "npc.personshopkeeper",
+          "offer": "offer.counter.e1304851.shelf",
+          "paid_each": 1
+        }
+      },
+      "obj.loot.wolves.pelt.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.wolves.pelt.f",
+        "name": "F-Rank Wolf Pelt",
+        "kind": "resource",
+        "stack": true,
+        "qty": 3,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 16,
+          "how": "loot",
+          "encounter": "enc.t15r"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "pelt",
+        "species": "Wolves",
+        "anchor": "wolf",
+        "value_gold": 8
+      },
+      "obj.loot.wolves.fang.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.wolves.fang.f",
+        "name": "F-Rank Wolf Fang",
+        "kind": "resource",
+        "stack": true,
+        "qty": 5,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 16,
+          "how": "loot",
+          "encounter": "enc.t15r"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "fang",
+        "species": "Wolves",
+        "anchor": "wolf",
+        "value_gold": 2
+      },
+      "obj.loot.serpents.skin.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.serpents.skin.f",
+        "name": "F-Rank Serpent Skin",
+        "kind": "resource",
+        "stack": true,
+        "qty": 2,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 19,
+          "how": "loot",
+          "encounter": "enc.t18"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "skin",
+        "species": "Serpents",
+        "anchor": "serpent",
+        "value_gold": 6
+      },
+      "obj.loot.serpents.fang.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.serpents.fang.f",
+        "name": "F-Rank Serpent Fang",
+        "kind": "resource",
+        "stack": true,
+        "qty": 3,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 19,
+          "how": "loot",
+          "encounter": "enc.t18"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "fang",
+        "species": "Serpents",
+        "anchor": "serpent",
+        "value_gold": 2
+      },
+      "obj.loot.shingle_crawler.chitin.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.shingle_crawler.chitin.f",
+        "name": "F-Rank Shingle Crawler Chitin Plate",
+        "kind": "resource",
+        "stack": true,
+        "qty": 6,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 23,
+          "how": "loot",
+          "encounter": "enc.t23"
+        },
+        "rank": "F",
+        "level": 5,
+        "material": "chitin",
+        "species": "Shingle Crawler",
+        "anchor": "arthropod",
+        "value_gold": 3
+      },
+      "obj.loot.blackroot_viper.skin.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.blackroot_viper.skin.f",
+        "name": "F-Rank Blackroot Viper Skin",
+        "kind": "resource",
+        "stack": true,
+        "qty": 2,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 33,
+          "how": "loot",
+          "encounter": "enc.t33"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "skin",
+        "species": "Blackroot Viper",
+        "anchor": "serpent",
+        "value_gold": 6
+      },
+      "obj.loot.blackroot_viper.fang.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.blackroot_viper.fang.f",
+        "name": "F-Rank Blackroot Viper Fang",
+        "kind": "resource",
+        "stack": true,
+        "qty": 3,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 33,
+          "how": "loot",
+          "encounter": "enc.t33"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "fang",
+        "species": "Blackroot Viper",
+        "anchor": "serpent",
+        "value_gold": 2
+      },
+      "obj.loot.blackroot_viper.venom.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.blackroot_viper.venom.f",
+        "name": "F-Rank Blackroot Viper Venom Sac",
+        "kind": "resource",
+        "stack": true,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 33,
+          "how": "loot",
+          "encounter": "enc.t33"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "venom",
+        "species": "Blackroot Viper",
+        "anchor": "serpent",
+        "value_gold": 5
+      },
+      "obj.t94.birch_bark_note": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.t94.birch_bark_note",
+        "name": "birch-bark note",
+        "kind": "document",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "use": "tool",
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 42,
+          "how": "taken"
+        }
+      }
+    },
+    "transactions": 2,
+    "equips": 2,
+    "guildEvents": 0,
+    "completeFights": 7,
+    "won": 6,
+    "escapes": 1,
+    "groupFights": 5,
+    "allyFights": 4,
+    "kills": 13,
+    "defeated": 13,
+    "pcDefeats": 13,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 1,
+    "dungeonsEntered": 1,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 14
+    },
+    "byType": {
+      "normal": 13,
+      "boss": 1
+    },
+    "byDungeonRole": {
+      "minion": 2,
+      "boss": 1
+    },
+    "totalPcMoves": 13,
+    "totalAttacks": 10,
+    "featureChecks": 0,
+    "cofferAttempts": 1,
+    "expedition": {
+      "hunt": 1,
+      "adventurers": 1,
+      "ruin": 1,
+      "pack": 1
+    },
+    "checks": 18,
+    "huntChecks": 2,
+    "searchChecks": 10,
+    "huntFought": 2,
+    "pulseOutcomes": {
+      "closed": 16,
+      "not rolled": 5,
+      "open.danger": 2,
+      "open.obstacle": 1
+    },
+    "huntQuarry": 2,
+    "searchResults": 2,
+    "huntWithMatchedFoe": 2,
+    "pulseWithRoll": 19,
+    "pulseOpen": 3,
+    "pulseRolled": 23,
+    "foeBirthPulse": {
+      "not rolled": 8,
+      "open.danger": 5,
+      "absent": 1
+    },
+    "actorSource": {
+      "narration": 14,
+      "wild hunt": 6,
+      "skirmish": 1,
+      "engine": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 61,
+      "creation.class_selected": 1,
+      "outcome.recorded": 60,
+      "creation.completed": 1,
+      "cmd.interpreted": 46,
+      "place.created": 14,
+      "intent.set": 7,
+      "cmd.resolved": 43,
+      "pulse.rolled": 23,
+      "scene.moved": 23,
+      "place.updated": 15,
+      "time.advanced": 42,
+      "entity.created": 22,
+      "scene.entered": 34,
+      "scene.tactical": 3,
+      "fact.asserted": 48,
+      "knowledge.gained": 32,
+      "memory.recorded": 56,
+      "pulse.outcome": 24,
+      "extract.applied": 47,
+      "thread.set": 20,
+      "check.recorded": 18,
+      "entity.updated": 84,
+      "scene.left": 4,
+      "scene.awareness": 36,
+      "encounter.started": 7,
+      "resource.changed": 44,
+      "ammo.loaded": 1,
+      "encounter.updated": 6,
+      "entity.status": 13,
+      "xp.changed": 8,
+      "level.up": 6,
+      "skill.progress": 8,
+      "growth.noted": 4,
+      "career.recorded": 7,
+      "encounter.ended": 7,
+      "object.created": 27,
+      "stat.assigned": 13,
+      "delta.rejected": 25,
+      "decision.opened": 5,
+      "offer.created": 2,
+      "decision.closed": 5,
+      "object.moved": 6,
+      "coin.changed": 2,
+      "transaction.completed": 2,
+      "offer.closed": 2,
+      "scene.position": 15,
+      "combat.pending": 3,
+      "combat.intent": 5,
+      "combat.pending_cleared": 1,
+      "overreach.noted": 1,
+      "helper.agreement": 1,
+      "skill.defined": 1,
+      "entity.sheet_set": 1,
+      "party.agreement": 1,
+      "party.member": 3,
+      "item.equipped": 2,
+      "growth.evidence": 1,
+      "object.added": 1,
+      "growth.offered": 1,
+      "passive.defined": 1,
+      "passive.gained": 1,
+      "growth.decided": 1,
+      "dungeon.established": 1,
+      "dungeon.booked": 23,
+      "dungeon.ahead": 11,
+      "link.set": 5,
+      "dungeon.part": 5,
+      "dungeon.slot": 3,
+      "scene.concealed": 8,
+      "dungeon.gear_checked": 1,
+      "dungeon.resource": 1,
+      "dungeon.party": 2,
+      "feature.set": 1
+    }
+  },
+  "Kite": {
+    "run": "Kite",
+    "commit": "a1ae950aff57da9b4c3c61443318ced1afd8e4e2",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "ba0b9b7cc7765bc368bc16cb1c6430a4e84d43119ac1d3762e2381e0ae1375db",
+    "seed": 61106,
+    "city": "Glassmere",
+    "start": "2026-12-21T04:08:17Z",
+    "end": "2026-12-21T05:04:13Z",
+    "seconds": 3356.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Kite": {
+        "segment": "Kite",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 271,
+        "inputs": 60,
+        "messages": 121,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T04:08:17Z",
+        "end": "2026-12-21T05:04:13Z",
+        "seconds": 3356.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 3356.0,
+    "messages": 121,
+    "extraMessages": 0,
+    "events": 941,
+    "steps": 271,
+    "inputs": 60,
+    "uiInputs": 47,
+    "textInputs": 13,
+    "choices": {
+      "click": 244,
+      "choose": 13,
+      "text": 13,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 85,
+      "tokens": 1120382,
+      "input": 1003806,
+      "output": 116576,
+      "unsplit": 0,
+      "usd": "0.063002348",
+      "length": 4,
+      "byRole": {
+        "comment": {
+          "calls": 2,
+          "tokens": 1113,
+          "input": 860,
+          "output": 253,
+          "unsplit": 0,
+          "usd": "0.000082672",
+          "length": 0
+        },
+        "extract": {
+          "calls": 32,
+          "tokens": 438714,
+          "input": 362317,
+          "output": 76397,
+          "unsplit": 0,
+          "usd": "0.028994490",
+          "length": 2
+        },
+        "forge": {
+          "calls": 2,
+          "tokens": 808,
+          "input": 650,
+          "output": 158,
+          "unsplit": 0,
+          "usd": "0.000055988",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 31,
+          "tokens": 440754,
+          "input": 408355,
+          "output": 32399,
+          "unsplit": 0,
+          "usd": "0.022973318",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 2,
+          "tokens": 721,
+          "input": 453,
+          "output": 268,
+          "unsplit": 0,
+          "usd": "0.000068338",
+          "length": 1
+        },
+        "plan": {
+          "calls": 16,
+          "tokens": 238272,
+          "input": 231171,
+          "output": 7101,
+          "unsplit": 0,
+          "usd": "0.010827542",
+          "length": 1
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.063002348",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.55,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 271,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 210,
+        "median_ms": 3185.0,
+        "p90_ms": 5259,
+        "max_ms": 7115
+      },
+      "input": {
+        "n": 24,
+        "median_ms": 10159.5,
+        "p90_ms": 21629,
+        "max_ms": 31389
+      },
+      "model": {
+        "n": 36,
+        "median_ms": 40164.5,
+        "p90_ms": 71669,
+        "max_ms": 121927
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 3992,
+        "p90_ms": 3992,
+        "max_ms": 3992
+      }
+    },
+    "searches": 6,
+    "foes": 12,
+    "fights": 6,
+    "sites": 0,
+    "pulse": 27,
+    "finalStatus": "alive",
+    "pcClass": "rogue",
+    "finalPlace": "the smith's forge-house",
+    "finalRealm": "realm.caelreth",
+    "level": 9,
+    "xp": 130,
+    "xpEarned": 3730,
+    "initialGold": 50,
+    "gold": 115,
+    "goldIn": 280,
+    "goldOut": 215,
+    "hp": 86,
+    "mp": 60,
+    "sta": 91,
+    "elapsedMinutes": 2896,
+    "minute": 3436,
+    "timeByReason": {
+      "travel": 960,
+      "search": 375,
+      "combat": 6,
+      "narration": 20,
+      "rest": 1535
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_dagger_r2",
+      "armor": "starter_light_armor"
+    },
+    "sheet": {
+      "level": 9,
+      "class": "rogue",
+      "stats": {
+        "STR": 5,
+        "VIT": 15,
+        "AGI": 28,
+        "INT": 5,
+        "PER": 14,
+        "WIL": 5
+      },
+      "skills": {
+        "rogue.basic_attack": {
+          "prof": 1,
+          "pp": 36
+        },
+        "rogue.guarded_cut": {
+          "prof": 1,
+          "pp": 18
+        },
+        "rogue.fan_of_blades": {
+          "prof": 2,
+          "pp": 15
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": {
+          "id": "obj.t53.fine_f_rank_dagger",
+          "object": "obj.t53.fine_f_rank_dagger",
+          "name": "fine F-Rank dagger",
+          "rank": "F",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 14,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "profile": {
+            "kind": "gear",
+            "base": "martial_weapon",
+            "title": "dagger",
+            "rank": "F",
+            "quality": "fine",
+            "balance": 114,
+            "slot": "weapon",
+            "family": "precision",
+            "atk": 14,
+            "matk": 0,
+            "def": 0,
+            "mdef": 0,
+            "value_gold": 140,
+            "gear_version": 1,
+            "piece_id": "[\"offer\",[\"npc.bladesmith\",\"loc.glassmere.fossey\",48,5,\"l1\"]]",
+            "base_id": "dagger",
+            "origin": {
+              "kind": "offer",
+              "label": "Merchant stock"
+            },
+            "effects": []
+          }
+        },
+        "armor": "starter_light_armor"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "starter_dagger_r2": 1,
+        "obj.loot.spring_adder.skin.f": 2,
+        "obj.loot.spring_adder.fang.f": 3
+      },
+      "gold": 115,
+      "xp": 130,
+      "free_points": 0,
+      "hp": 86,
+      "mp": 60,
+      "sta": 91,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "invested": {
+        "AGI": 22,
+        "PER": 8,
+        "VIT": 10
+      },
+      "passives": {
+        "dyn.passive_reaping_tide": {
+          "id": "dyn.passive_reaping_tide",
+          "name": "Harvest Instinct",
+          "quality": "rare",
+          "scope": "combat",
+          "condition": null,
+          "effects": [
+            {
+              "kind": "refund",
+              "value": 4
+            },
+            {
+              "kind": "stat_bonus",
+              "stat": "ATK",
+              "value": 3
+            }
+          ]
+        },
+        "dyn.passive_ashen_harvest": {
+          "id": "dyn.passive_ashen_harvest",
+          "name": "Tallied in Ash",
+          "quality": "rare",
+          "scope": "combat",
+          "condition": null,
+          "effects": [
+            {
+              "kind": "refund",
+              "value": 3
+            },
+            {
+              "kind": "stat_bonus",
+              "stat": "ATK",
+              "value": 3
+            }
+          ]
+        }
+      }
+    },
+    "objectsHeld": {
+      "obj.loot.spring_adder.skin.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.spring_adder.skin.f",
+        "name": "F-Rank Spring Adder Skin",
+        "kind": "resource",
+        "stack": true,
+        "qty": 2,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 34,
+          "how": "loot",
+          "encounter": "enc.t34"
+        },
+        "rank": "F",
+        "level": 5,
+        "material": "skin",
+        "species": "Spring Adder",
+        "anchor": "serpent",
+        "value_gold": 6
+      },
+      "obj.loot.spring_adder.fang.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.spring_adder.fang.f",
+        "name": "F-Rank Spring Adder Fang",
+        "kind": "resource",
+        "stack": true,
+        "qty": 3,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 34,
+          "how": "loot",
+          "encounter": "enc.t34"
+        },
+        "rank": "F",
+        "level": 5,
+        "material": "fang",
+        "species": "Spring Adder",
+        "anchor": "serpent",
+        "value_gold": 2
+      }
+    },
+    "transactions": 5,
+    "equips": 3,
+    "guildEvents": 0,
+    "completeFights": 6,
+    "won": 5,
+    "escapes": 1,
+    "groupFights": 4,
+    "allyFights": 3,
+    "kills": 11,
+    "defeated": 11,
+    "pcDefeats": 11,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 10,
+      "E": 2
+    },
+    "byType": {
+      "normal": 12
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 19,
+    "totalAttacks": 13,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {
+      "pack": 4,
+      "adventurers": 1
+    },
+    "checks": 5,
+    "huntChecks": 4,
+    "searchChecks": 5,
+    "huntFought": 4,
+    "pulseOutcomes": {
+      "open.trace": 3,
+      "not rolled": 8,
+      "open.strange": 1,
+      "closed": 13,
+      "open.meeting": 2
+    },
+    "huntQuarry": 4,
+    "searchResults": 4,
+    "huntWithMatchedFoe": 4,
+    "pulseWithRoll": 19,
+    "pulseOpen": 6,
+    "pulseRolled": 25,
+    "foeBirthPulse": {
+      "not rolled": 12
+    },
+    "actorSource": {
+      "wild hunt": 11,
+      "narration": 11,
+      "other": 1,
+      "skirmish": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 51,
+      "creation.class_selected": 1,
+      "outcome.recorded": 51,
+      "creation.completed": 1,
+      "cmd.interpreted": 35,
+      "place.created": 31,
+      "intent.set": 14,
+      "cmd.resolved": 33,
+      "pulse.rolled": 25,
+      "scene.moved": 11,
+      "place.updated": 13,
+      "time.advanced": 30,
+      "thread.set": 16,
+      "delta.rejected": 30,
+      "memory.recorded": 45,
+      "pulse.outcome": 27,
+      "extract.applied": 31,
+      "check.recorded": 5,
+      "entity.created": 24,
+      "entity.updated": 90,
+      "scene.entered": 33,
+      "scene.awareness": 25,
+      "object.created": 17,
+      "encounter.started": 6,
+      "resource.changed": 36,
+      "ammo.loaded": 1,
+      "entity.status": 11,
+      "fact.asserted": 35,
+      "knowledge.gained": 52,
+      "encounter.updated": 8,
+      "xp.changed": 8,
+      "level.up": 9,
+      "skill.progress": 9,
+      "growth.noted": 5,
+      "career.recorded": 6,
+      "encounter.ended": 6,
+      "stat.assigned": 13,
+      "offer.created": 8,
+      "object.moved": 6,
+      "coin.changed": 5,
+      "transaction.completed": 5,
+      "offer.closed": 6,
+      "decision.opened": 5,
+      "decision.closed": 5,
+      "scene.tactical": 4,
+      "object.consumed": 1,
+      "item.changed": 1,
+      "item.equipped": 3,
+      "scene.position": 29,
+      "helper.agreement": 1,
+      "combat.intent": 1,
+      "scene.left": 2,
+      "party.agreement": 1,
+      "party.member": 1,
+      "skill.defined": 1,
+      "entity.sheet_set": 1,
+      "growth.evidence": 2,
+      "growth.offered": 2,
+      "passive.defined": 2,
+      "passive.gained": 2,
+      "growth.decided": 2
+    }
+  },
+  "Reed": {
+    "run": "Reed",
+    "commit": "a1ae950aff57da9b4c3c61443318ced1afd8e4e2",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "ba0b9b7cc7765bc368bc16cb1c6430a4e84d43119ac1d3762e2381e0ae1375db",
+    "seed": 61107,
+    "city": "Alderwatch",
+    "start": "2026-12-21T04:12:56Z",
+    "end": "2026-12-21T05:04:44Z",
+    "seconds": 3108.0,
+    "exitCode": 1,
+    "complete": false,
+    "rawChat": true,
+    "segments": {
+      "Reed": {
+        "segment": "Reed",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 176,
+        "inputs": 53,
+        "messages": 109,
+        "complete": false,
+        "rawChat": true,
+        "extraMessages": 2,
+        "start": "2026-12-21T04:12:56Z",
+        "end": "2026-12-21T05:04:44Z",
+        "seconds": 3108.0,
+        "exitCode": 1
+      }
+    },
+    "processSeconds": 3108.0,
+    "messages": 109,
+    "extraMessages": 2,
+    "events": 853,
+    "steps": 176,
+    "inputs": 54,
+    "uiInputs": 23,
+    "textInputs": 31,
+    "choices": {
+      "click": 141,
+      "text": 30,
+      "choose": 5
+    },
+    "roleBudget": {
+      "calls": 113,
+      "tokens": 1579884,
+      "input": 1435300,
+      "output": 144584,
+      "unsplit": 0,
+      "usd": "0.085883624",
+      "length": 5,
+      "byRole": {
+        "extract": {
+          "calls": 41,
+          "tokens": 559492,
+          "input": 472565,
+          "output": 86927,
+          "unsplit": 0,
+          "usd": "0.035467962",
+          "length": 2
+        },
+        "forge": {
+          "calls": 1,
+          "tokens": 418,
+          "input": 325,
+          "output": 93,
+          "unsplit": 0,
+          "usd": "0.000030762",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 42,
+          "tokens": 614635,
+          "input": 567047,
+          "output": 47588,
+          "unsplit": 0,
+          "usd": "0.032266694",
+          "length": 3
+        },
+        "party_decision": {
+          "calls": 2,
+          "tokens": 523,
+          "input": 374,
+          "output": 149,
+          "unsplit": 0,
+          "usd": "0.000043124",
+          "length": 0
+        },
+        "plan": {
+          "calls": 27,
+          "tokens": 404816,
+          "input": 394989,
+          "output": 9827,
+          "unsplit": 0,
+          "usd": "0.018075082",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.085883624",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.4,
+      "missingReceipt": 0,
+      "outsideTape": 3,
+      "localDecisions": 177,
+      "unrecordedDecisions": [
+        177
+      ]
+    },
+    "wait": {
+      "navigation": {
+        "n": 123,
+        "median_ms": 2874,
+        "p90_ms": 4652,
+        "max_ms": 6270
+      },
+      "input": {
+        "n": 10,
+        "median_ms": 5195.0,
+        "p90_ms": 14717,
+        "max_ms": 16258
+      },
+      "model": {
+        "n": 43,
+        "median_ms": 43838,
+        "p90_ms": 68477,
+        "max_ms": 92398
+      }
+    },
+    "searches": 6,
+    "foes": 5,
+    "fights": 3,
+    "sites": 0,
+    "pulse": 36,
+    "finalStatus": "alive",
+    "pcClass": "mage",
+    "finalPlace": "Oldfield's",
+    "finalRealm": "realm.valedorn_crown",
+    "level": 3,
+    "xp": 30,
+    "xpEarned": 330,
+    "initialGold": 50,
+    "gold": 52,
+    "goldIn": 5,
+    "goldOut": 3,
+    "hp": 84,
+    "mp": 62,
+    "sta": 100,
+    "elapsedMinutes": 362,
+    "minute": 902,
+    "timeByReason": {
+      "narration": 74,
+      "travel": 150,
+      "activity": 60,
+      "combat": 3,
+      "rest": 30,
+      "search": 45
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_runebook",
+      "armor": "starter_light_robes"
+    },
+    "sheet": {
+      "level": 3,
+      "class": "mage",
+      "stats": {
+        "STR": 5,
+        "VIT": 7,
+        "AGI": 8,
+        "INT": 10,
+        "PER": 6,
+        "WIL": 6
+      },
+      "skills": {
+        "mage.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.arcane_wave": {
+          "prof": 1,
+          "pp": 18
+        },
+        "mage.flame_lance": {
+          "prof": 1,
+          "pp": 18
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_runebook",
+        "armor": "starter_light_robes"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "obj.t48.rusted_iron_bar": 1,
+        "obj.t76.slice_of_bread": 1
+      },
+      "gold": 52,
+      "xp": 30,
+      "free_points": 0,
+      "hp": 84,
+      "mp": 62,
+      "sta": 100,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "passives": {
+        "dyn.passive_reaping_tide": {
+          "id": "dyn.passive_reaping_tide",
+          "name": "Cull the Turning",
+          "quality": "rare",
+          "scope": "combat",
+          "condition": null,
+          "effects": [
+            {
+              "kind": "refund",
+              "value": 4
+            },
+            {
+              "kind": "stat_bonus",
+              "stat": "MATK",
+              "value": 3
+            }
+          ]
+        }
+      },
+      "invested": {
+        "AGI": 3,
+        "INT": 4,
+        "PER": 1,
+        "VIT": 2
+      },
+      "travel_mp_fraction": 4200
+    },
+    "objectsHeld": {
+      "obj.t48.rusted_iron_bar": {
+        "marks": [
+          {
+            "text": "pulled loose from its socket, whole length, flat end pitted, other end snapped off square",
+            "by": "here",
+            "turn": 21
+          }
+        ],
+        "for_quests": [],
+        "id": "obj.t48.rusted_iron_bar",
+        "name": "rusted iron bar",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "use": "tool",
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 20,
+          "how": "story"
+        }
+      },
+      "obj.t76.slice_of_bread": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.t76.slice_of_bread",
+        "name": "slice of bread",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": "slice",
+        "use": "food",
+        "fresh_until": 3662,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 34,
+          "how": "story"
+        }
+      }
+    },
+    "transactions": 3,
+    "equips": 1,
+    "guildEvents": 0,
+    "completeFights": 3,
+    "won": 1,
+    "escapes": 0,
+    "groupFights": 1,
+    "allyFights": 3,
+    "kills": 5,
+    "defeated": 5,
+    "pcDefeats": 3,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 5
+    },
+    "byType": {
+      "normal": 5
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 2,
+    "totalAttacks": 2,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {
+      "hunt": 1
+    },
+    "checks": 9,
+    "huntChecks": 3,
+    "searchChecks": 6,
+    "huntFought": 3,
+    "pulseOutcomes": {
+      "closed": 26,
+      "not rolled": 6,
+      "open.life": 1,
+      "open.trouble": 1,
+      "open.meeting": 1,
+      "open.trace": 1
+    },
+    "huntQuarry": 1,
+    "searchResults": 1,
+    "huntWithMatchedFoe": 1,
+    "pulseWithRoll": 30,
+    "pulseOpen": 4,
+    "pulseRolled": 33,
+    "foeBirthPulse": {
+      "not rolled": 4,
+      "absent": 1
+    },
+    "actorSource": {
+      "narration": 17,
+      "wild hunt": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 49,
+      "creation.class_selected": 1,
+      "outcome.recorded": 49,
+      "creation.completed": 1,
+      "cmd.interpreted": 43,
+      "pulse.rolled": 33,
+      "entity.created": 18,
+      "scene.entered": 31,
+      "scene.tactical": 5,
+      "fact.asserted": 47,
+      "entity.updated": 68,
+      "scene.left": 5,
+      "time.advanced": 33,
+      "memory.recorded": 59,
+      "pulse.outcome": 36,
+      "extract.applied": 40,
+      "cmd.resolved": 36,
+      "delta.rejected": 43,
+      "place.created": 26,
+      "place.updated": 14,
+      "thread.set": 26,
+      "scene.position": 13,
+      "knowledge.gained": 23,
+      "party.agreement": 1,
+      "party.member": 2,
+      "entity.sheet_set": 1,
+      "object.created": 11,
+      "item.equipped": 1,
+      "intent.set": 10,
+      "scene.moved": 8,
+      "check.recorded": 9,
+      "scene.concealed": 4,
+      "scene.awareness": 18,
+      "encounter.started": 3,
+      "item.changed": 2,
+      "ammo.loaded": 1,
+      "entity.status": 5,
+      "xp.changed": 6,
+      "career.recorded": 3,
+      "encounter.ended": 3,
+      "resource.changed": 12,
+      "level.up": 3,
+      "stat.assigned": 9,
+      "skill.progress": 2,
+      "growth.evidence": 1,
+      "object.added": 1,
+      "growth.offered": 1,
+      "decision.opened": 3,
+      "passive.defined": 1,
+      "passive.gained": 1,
+      "growth.decided": 1,
+      "decision.closed": 2,
+      "object.moved": 8,
+      "fact.ended": 2,
+      "offer.created": 5,
+      "transaction.completed": 3,
+      "coin.changed": 3,
+      "offer.closed": 3,
+      "object.marked": 1,
+      "feature.set": 1,
+      "note": 1,
+      "overreach.noted": 1
+    }
+  },
+  "Ash": {
+    "run": "Ash",
+    "commit": "0a7a7dac270bbda863cd9c6cc88c7d8a0336babe",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "9c15a825a14f5c2ec7cd3f3269885126bd19e26aeea4cefe7cca5c343cfa82ec",
+    "seed": 61108,
+    "city": "Glassmere",
+    "start": "2026-12-21T04:37:00Z",
+    "end": "2026-12-21T05:24:14Z",
+    "seconds": 2834.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Ash": {
+        "segment": "Ash",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 59,
+        "inputs": 13,
+        "messages": 27,
+        "complete": false,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T04:37:00Z",
+        "end": "2026-12-21T04:51:37Z",
+        "seconds": 877.0,
+        "exitCode": 1
+      },
+      "AshB": {
+        "segment": "AshB",
+        "offset": 59,
+        "openingMessages": 27,
+        "steps": 108,
+        "inputs": 31,
+        "messages": 89,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T04:52:03Z",
+        "end": "2026-12-21T05:24:14Z",
+        "seconds": 1931.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 2808.0,
+    "messages": 89,
+    "extraMessages": 0,
+    "events": 793,
+    "steps": 167,
+    "inputs": 44,
+    "uiInputs": 24,
+    "textInputs": 20,
+    "choices": {
+      "click": 135,
+      "choose": 11,
+      "text": 20,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 86,
+      "tokens": 1165526,
+      "input": 1048462,
+      "output": 117064,
+      "unsplit": 0,
+      "usd": "0.064822476",
+      "length": 5,
+      "byRole": {
+        "extract": {
+          "calls": 36,
+          "tokens": 476930,
+          "input": 393917,
+          "output": 83013,
+          "unsplit": 0,
+          "usd": "0.031519642",
+          "length": 5
+        },
+        "forge": {
+          "calls": 1,
+          "tokens": 366,
+          "input": 294,
+          "output": 72,
+          "unsplit": 0,
+          "usd": "0.000025404",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 33,
+          "tokens": 466140,
+          "input": 437955,
+          "output": 28185,
+          "unsplit": 0,
+          "usd": "0.023307830",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 1,
+          "tokens": 311,
+          "input": 241,
+          "output": 70,
+          "unsplit": 0,
+          "usd": "0.000022874",
+          "length": 0
+        },
+        "plan": {
+          "calls": 15,
+          "tokens": 221779,
+          "input": 216055,
+          "output": 5724,
+          "unsplit": 0,
+          "usd": "0.009946726",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.064822476",
+      "recordedBudgetUSD": 0.18,
+      "openRequest": null,
+      "segments": {
+        "Ash": {
+          "calls": 17,
+          "tokens": 209798,
+          "input": 190916,
+          "output": 18882,
+          "unsplit": 0,
+          "usd": "0.011345176",
+          "length": 0,
+          "byRole": {
+            "extract": {
+              "calls": 7,
+              "tokens": 90628,
+              "input": 77126,
+              "output": 13502,
+              "unsplit": 0,
+              "usd": "0.005656012",
+              "length": 0
+            },
+            "narrator": {
+              "calls": 7,
+              "tokens": 90949,
+              "input": 85732,
+              "output": 5217,
+              "unsplit": 0,
+              "usd": "0.004506592",
+              "length": 0
+            },
+            "party_decision": {
+              "calls": 1,
+              "tokens": 311,
+              "input": 241,
+              "output": 70,
+              "unsplit": 0,
+              "usd": "0.000022874",
+              "length": 0
+            },
+            "plan": {
+              "calls": 2,
+              "tokens": 27910,
+              "input": 27817,
+              "output": 93,
+              "unsplit": 0,
+              "usd": "0.001159698",
+              "length": 0
+            }
+          },
+          "reservedUSD": "0.000000000",
+          "upperUSD": "0.011345176",
+          "openRequest": null,
+          "recordedBudgetUSD": 0.18,
+          "missingReceipt": 0,
+          "outsideTape": 0,
+          "localDecisions": 60,
+          "unrecordedDecisions": [
+            60
+          ]
+        },
+        "AshB": {
+          "calls": 69,
+          "tokens": 955728,
+          "input": 857546,
+          "output": 98182,
+          "unsplit": 0,
+          "usd": "0.053477300",
+          "length": 5,
+          "byRole": {
+            "extract": {
+              "calls": 29,
+              "tokens": 386302,
+              "input": 316791,
+              "output": 69511,
+              "unsplit": 0,
+              "usd": "0.025863630",
+              "length": 5
+            },
+            "forge": {
+              "calls": 1,
+              "tokens": 366,
+              "input": 294,
+              "output": 72,
+              "unsplit": 0,
+              "usd": "0.000025404",
+              "length": 0
+            },
+            "narrator": {
+              "calls": 26,
+              "tokens": 375191,
+              "input": 352223,
+              "output": 22968,
+              "unsplit": 0,
+              "usd": "0.018801238",
+              "length": 0
+            },
+            "plan": {
+              "calls": 13,
+              "tokens": 193869,
+              "input": 188238,
+              "output": 5631,
+              "unsplit": 0,
+              "usd": "0.008787028",
+              "length": 0
+            }
+          },
+          "reservedUSD": "0.000000000",
+          "upperUSD": "0.053477300",
+          "openRequest": null,
+          "recordedBudgetUSD": 0.168,
+          "missingReceipt": 0,
+          "outsideTape": 0,
+          "localDecisions": 108,
+          "unrecordedDecisions": []
+        }
+      },
+      "unrecordedDecisions": [
+        {
+          "segment": "Ash",
+          "segmentS": 60
+        }
+      ],
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 168
+    },
+    "wait": {
+      "navigation": {
+        "n": 122,
+        "median_ms": 2978.5,
+        "p90_ms": 3940,
+        "max_ms": 4539
+      },
+      "input": {
+        "n": 10,
+        "median_ms": 7039.0,
+        "p90_ms": 22191,
+        "max_ms": 26819
+      },
+      "model": {
+        "n": 34,
+        "median_ms": 46803.5,
+        "p90_ms": 69241,
+        "max_ms": 113100
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2418,
+        "p90_ms": 2418,
+        "max_ms": 2418
+      }
+    },
+    "searches": 5,
+    "foes": 9,
+    "fights": 4,
+    "sites": 0,
+    "pulse": 29,
+    "finalStatus": "alive",
+    "pcClass": "rogue",
+    "finalPlace": "measuring channels",
+    "finalRealm": "realm.caelreth",
+    "level": 3,
+    "xp": 240,
+    "xpEarned": 540,
+    "initialGold": 50,
+    "gold": 42,
+    "goldIn": 0,
+    "goldOut": 8,
+    "hp": 90,
+    "mp": 60,
+    "sta": 100,
+    "elapsedMinutes": 571,
+    "minute": 1111,
+    "timeByReason": {
+      "travel": 235,
+      "search": 75,
+      "combat": 4,
+      "narration": 122,
+      "rest": 120,
+      "activity": 15
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_shortbow_r2",
+      "armor": "starter_light_armor",
+      "quiver": "starter_quiver"
+    },
+    "sheet": {
+      "level": 3,
+      "class": "rogue",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 14,
+        "INT": 5,
+        "PER": 8,
+        "WIL": 5
+      },
+      "skills": {
+        "rogue.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "rogue.evasive_step": {
+          "prof": 1,
+          "pp": 0
+        },
+        "ranger.power_shot": {
+          "prof": 1,
+          "pp": 72
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_shortbow_r2",
+        "armor": "starter_light_armor",
+        "quiver": "starter_quiver"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "standard_arrow": 15,
+        "obj.loot.river_slime.gel.f": 14,
+        "obj.t57.sail_length_of_oiled_canvas_grey_green_cut_off_a_boat_cover_sheds_rain": 1,
+        "obj.t57.coil_of_tarred_hemp_rope_a_dozen_fathoms": 1
+      },
+      "gold": 42,
+      "xp": 240,
+      "free_points": 0,
+      "hp": 90,
+      "mp": 60,
+      "sta": 100,
+      "quiver": {
+        "load": {
+          "standard_arrow": 15
+        },
+        "active": null
+      },
+      "invested": {
+        "AGI": 8,
+        "PER": 2
+      },
+      "passives": {
+        "dyn.passive_steady_point": {
+          "id": "dyn.passive_steady_point",
+          "name": "Steady Aim",
+          "quality": "ordinary",
+          "scope": "combat",
+          "condition": null,
+          "effects": [
+            {
+              "kind": "crit_pp",
+              "value": 6
+            }
+          ]
+        }
+      }
+    },
+    "objectsHeld": {
+      "obj.loot.river_slime.gel.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.river_slime.gel.f",
+        "name": "F-Rank River Slime Gel",
+        "kind": "resource",
+        "stack": true,
+        "qty": 14,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 7,
+          "how": "loot",
+          "encounter": "enc.t5"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "gel",
+        "species": "River Slime",
+        "anchor": "slime",
+        "value_gold": 2,
+        "delivery_origin": "obj.loot.river_slime.gel.f",
+        "delivery_capacity": 15
+      },
+      "obj.t57.sail_length_of_oiled_canvas_grey_green_cut_off_a_boat_cover_sheds_rain": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.t57.sail_length_of_oiled_canvas_grey_green_cut_off_a_boat_cover_sheds_rain",
+        "name": "sail-length of oiled canvas, grey-green, cut off a boat cover, sheds rain",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "use": "tool",
+        "profile": null,
+        "ware": {
+          "key": "line:offer.t56.1/l2",
+          "line": "l2",
+          "seller": "npc.padgett"
+        },
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 26,
+          "how": "bought",
+          "from": "npc.padgett",
+          "offer": "offer.t56.1",
+          "paid_each": 3
+        }
+      },
+      "obj.t57.coil_of_tarred_hemp_rope_a_dozen_fathoms": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.t57.coil_of_tarred_hemp_rope_a_dozen_fathoms",
+        "name": "coil of tarred hemp rope, a dozen fathoms",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "use": "tool",
+        "profile": null,
+        "ware": {
+          "key": "line:offer.t56.1/l3",
+          "line": "l3",
+          "seller": "npc.padgett"
+        },
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 26,
+          "how": "bought",
+          "from": "npc.padgett",
+          "offer": "offer.t56.1",
+          "paid_each": 2
+        }
+      }
+    },
+    "transactions": 2,
+    "equips": 2,
+    "guildEvents": 0,
+    "completeFights": 4,
+    "won": 4,
+    "escapes": 0,
+    "groupFights": 3,
+    "allyFights": 4,
+    "kills": 9,
+    "defeated": 9,
+    "pcDefeats": 6,
+    "helperOnly": 1,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 9
+    },
+    "byType": {
+      "normal": 9
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 8,
+    "totalAttacks": 7,
+    "featureChecks": 1,
+    "cofferAttempts": 0,
+    "expedition": {
+      "adventurers": 2,
+      "hunt": 1
+    },
+    "checks": 6,
+    "huntChecks": 1,
+    "searchChecks": 5,
+    "huntFought": 1,
+    "pulseOutcomes": {
+      "closed": 21,
+      "not rolled": 3,
+      "open.danger": 1,
+      "open.obstacle": 1,
+      "open.meeting": 1,
+      "open.strange": 1,
+      "open.trace": 1
+    },
+    "huntQuarry": 1,
+    "searchResults": 1,
+    "huntWithMatchedFoe": 1,
+    "pulseWithRoll": 26,
+    "pulseOpen": 5,
+    "pulseRolled": 26,
+    "foeBirthPulse": {
+      "not rolled": 7,
+      "open.danger": 2
+    },
+    "actorSource": {
+      "wild hunt": 7,
+      "skirmish": 2,
+      "narration": 11,
+      "other": 2
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 41,
+      "creation.class_selected": 1,
+      "outcome.recorded": 41,
+      "creation.completed": 1,
+      "cmd.interpreted": 32,
+      "place.created": 9,
+      "intent.set": 12,
+      "cmd.resolved": 30,
+      "pulse.rolled": 26,
+      "scene.moved": 9,
+      "place.updated": 17,
+      "time.advanced": 23,
+      "thread.set": 17,
+      "memory.recorded": 48,
+      "pulse.outcome": 29,
+      "extract.applied": 33,
+      "check.recorded": 6,
+      "entity.created": 22,
+      "entity.updated": 67,
+      "scene.entered": 28,
+      "scene.tactical": 6,
+      "helper.agreement": 2,
+      "scene.awareness": 19,
+      "fact.asserted": 40,
+      "entity.sheet_set": 2,
+      "encounter.started": 4,
+      "resource.changed": 23,
+      "item.changed": 9,
+      "ammo.loaded": 9,
+      "entity.status": 9,
+      "knowledge.gained": 38,
+      "encounter.updated": 3,
+      "xp.changed": 7,
+      "level.up": 4,
+      "skill.progress": 6,
+      "career.recorded": 4,
+      "encounter.ended": 4,
+      "scene.position": 11,
+      "object.created": 15,
+      "ammo.recoverable": 4,
+      "delta.rejected": 40,
+      "party.agreement": 1,
+      "party.member": 1,
+      "item.equipped": 2,
+      "stat.assigned": 9,
+      "object.added": 3,
+      "ammo.recovered": 2,
+      "growth.noted": 1,
+      "growth.evidence": 1,
+      "growth.offered": 1,
+      "decision.opened": 1,
+      "passive.defined": 1,
+      "passive.gained": 1,
+      "growth.decided": 1,
+      "decision.closed": 1,
+      "feature.set": 2,
+      "claim.created": 1,
+      "fact.ended": 1,
+      "offer.created": 2,
+      "transaction.completed": 2,
+      "coin.changed": 2,
+      "offer.closed": 2,
+      "object.moved": 3
+    }
+  },
+  "Briar": {
+    "run": "Briar",
+    "commit": "0a7a7dac270bbda863cd9c6cc88c7d8a0336babe",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "9c15a825a14f5c2ec7cd3f3269885126bd19e26aeea4cefe7cca5c343cfa82ec",
+    "seed": 61109,
+    "city": "Ashbridge",
+    "start": "2026-12-21T04:42:15Z",
+    "end": "2026-12-21T05:24:45Z",
+    "seconds": 2550.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Briar": {
+        "segment": "Briar",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 176,
+        "inputs": 42,
+        "messages": 85,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T04:42:15Z",
+        "end": "2026-12-21T05:24:45Z",
+        "seconds": 2550.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 2550.0,
+    "messages": 85,
+    "extraMessages": 0,
+    "events": 699,
+    "steps": 176,
+    "inputs": 42,
+    "uiInputs": 33,
+    "textInputs": 9,
+    "choices": {
+      "click": 158,
+      "text": 9,
+      "choose": 8,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 59,
+      "tokens": 768903,
+      "input": 674400,
+      "output": 94503,
+      "unsplit": 0,
+      "usd": "0.045336584",
+      "length": 8,
+      "byRole": {
+        "comment": {
+          "calls": 2,
+          "tokens": 1074,
+          "input": 820,
+          "output": 254,
+          "unsplit": 0,
+          "usd": "0.000080920",
+          "length": 0
+        },
+        "extract": {
+          "calls": 25,
+          "tokens": 327951,
+          "input": 264172,
+          "output": 63779,
+          "unsplit": 0,
+          "usd": "0.022645216",
+          "length": 6
+        },
+        "narrator": {
+          "calls": 20,
+          "tokens": 288254,
+          "input": 264822,
+          "output": 23432,
+          "unsplit": 0,
+          "usd": "0.015361052",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 2,
+          "tokens": 690,
+          "input": 464,
+          "output": 226,
+          "unsplit": 0,
+          "usd": "0.000060816",
+          "length": 0
+        },
+        "plan": {
+          "calls": 10,
+          "tokens": 150934,
+          "input": 144122,
+          "output": 6812,
+          "unsplit": 0,
+          "usd": "0.007188580",
+          "length": 2
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.045336584",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.18,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 176,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 133,
+        "median_ms": 2847,
+        "p90_ms": 3802,
+        "max_ms": 5172
+      },
+      "input": {
+        "n": 18,
+        "median_ms": 10260.0,
+        "p90_ms": 19586,
+        "max_ms": 30705
+      },
+      "model": {
+        "n": 24,
+        "median_ms": 46615.5,
+        "p90_ms": 102614,
+        "max_ms": 138399
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 3525,
+        "p90_ms": 3525,
+        "max_ms": 3525
+      }
+    },
+    "searches": 7,
+    "foes": 9,
+    "fights": 4,
+    "sites": 1,
+    "pulse": 17,
+    "finalStatus": "alive",
+    "pcClass": "warrior",
+    "finalPlace": "the worked crevice seam in the crest",
+    "finalRealm": "realm.duskreach",
+    "level": 5,
+    "xp": 110,
+    "xpEarned": 1110,
+    "initialGold": 50,
+    "gold": 34,
+    "goldIn": 8,
+    "goldOut": 24,
+    "hp": 135,
+    "mp": 60,
+    "sta": 100,
+    "elapsedMinutes": 1300,
+    "minute": 1840,
+    "timeByReason": {
+      "travel": 305,
+      "narration": 63,
+      "search": 135,
+      "combat": 4,
+      "rest": 748,
+      "activity": 45
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_arming_sword",
+      "armor": "starter_ring_mail",
+      "offhand": "starter_shield"
+    },
+    "sheet": {
+      "level": 5,
+      "class": "warrior",
+      "stats": {
+        "STR": 15,
+        "VIT": 12,
+        "AGI": 8,
+        "INT": 5,
+        "PER": 7,
+        "WIL": 5
+      },
+      "skills": {
+        "warrior.basic_attack": {
+          "prof": 1,
+          "pp": 18
+        },
+        "warrior.cleave": {
+          "prof": 1,
+          "pp": 54
+        },
+        "warrior.charge": {
+          "prof": 2,
+          "pp": 4
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": {
+          "id": "obj.loot.enc_t25.npc_camp_dusk_01a_2.5",
+          "object": "obj.loot.enc_t25.npc_camp_dusk_01a_2.5",
+          "name": "Axe",
+          "rank": "F",
+          "slot": "weapon",
+          "family": "melee",
+          "atk": 10,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "profile": {
+            "kind": "gear",
+            "base": "martial_weapon",
+            "title": null,
+            "rank": "F",
+            "quality": "common",
+            "balance": 114,
+            "slot": "weapon",
+            "family": "melee",
+            "atk": 10,
+            "matk": 0,
+            "def": 0,
+            "mdef": 0,
+            "value_gold": 80,
+            "gear_version": 1,
+            "piece_id": "[\"held\",[\"npc.camp.dusk_01a_2\",25]]",
+            "base_id": "martial_weapon",
+            "origin": {
+              "kind": "held",
+              "label": "Personal weapon"
+            },
+            "effects": []
+          }
+        },
+        "armor": "starter_ring_mail",
+        "offhand": "starter_shield"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "obj.loot.river_slime.gel.f": 3,
+        "obj.loot.wild_boar.hide.f": 1,
+        "obj.loot.wild_boar.tusk.f": 2,
+        "obj.loot.wild_sow.hide.f": 2,
+        "obj.loot.wild_sow.tusk.f": 3,
+        "obj.loot.scree_adder.skin.f": 1,
+        "obj.loot.scree_adder.fang.f": 2,
+        "obj.loot.enc_t25.npc_camp_dusk_01a_3.1": 1,
+        "obj.loot.enc_t25.npc_camp_dusk_01a_3.2": 1,
+        "obj.loot.enc_t25.npc_camp_dusk_01a.3": 1,
+        "obj.loot.enc_t25.npc_camp_dusk_01a.4": 1,
+        "obj.loot.enc_t25.npc_camp_dusk_01a_2.6": 1,
+        "starter_arming_sword": 1
+      },
+      "gold": 34,
+      "xp": 110,
+      "free_points": 0,
+      "hp": 135,
+      "mp": 60,
+      "sta": 100,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "invested": {
+        "STR": 9,
+        "VIT": 6,
+        "AGI": 3,
+        "PER": 2
+      }
+    },
+    "objectsHeld": {
+      "obj.loot.river_slime.gel.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.river_slime.gel.f",
+        "name": "F-Rank River Slime Gel",
+        "kind": "resource",
+        "stack": true,
+        "qty": 3,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 13,
+          "how": "loot",
+          "encounter": "enc.t10"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "gel",
+        "species": "River Slime",
+        "anchor": "slime",
+        "value_gold": 2
+      },
+      "obj.loot.wild_boar.hide.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.wild_boar.hide.f",
+        "name": "F-Rank Wild Boar Hide",
+        "kind": "resource",
+        "stack": true,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 18,
+          "how": "loot",
+          "encounter": "enc.t16"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "hide",
+        "species": "Wild Boar",
+        "anchor": "boar",
+        "value_gold": 8
+      },
+      "obj.loot.wild_boar.tusk.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.wild_boar.tusk.f",
+        "name": "F-Rank Wild Boar Tusk",
+        "kind": "resource",
+        "stack": true,
+        "qty": 2,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 18,
+          "how": "loot",
+          "encounter": "enc.t16"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "tusk",
+        "species": "Wild Boar",
+        "anchor": "boar",
+        "value_gold": 3
+      },
+      "obj.loot.wild_sow.hide.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.wild_sow.hide.f",
+        "name": "F-Rank Wild Sow Hide",
+        "kind": "resource",
+        "stack": true,
+        "qty": 2,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 18,
+          "how": "loot",
+          "encounter": "enc.t16"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "hide",
+        "species": "Wild Sow",
+        "anchor": "boar",
+        "value_gold": 8
+      },
+      "obj.loot.wild_sow.tusk.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.wild_sow.tusk.f",
+        "name": "F-Rank Wild Sow Tusk",
+        "kind": "resource",
+        "stack": true,
+        "qty": 3,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 18,
+          "how": "loot",
+          "encounter": "enc.t16"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "tusk",
+        "species": "Wild Sow",
+        "anchor": "boar",
+        "value_gold": 3
+      },
+      "obj.loot.scree_adder.skin.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.scree_adder.skin.f",
+        "name": "F-Rank Scree Adder Skin",
+        "kind": "resource",
+        "stack": true,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 21,
+          "how": "loot",
+          "encounter": "enc.t21"
+        },
+        "rank": "F",
+        "level": 4,
+        "material": "skin",
+        "species": "Scree Adder",
+        "anchor": "serpent",
+        "value_gold": 6
+      },
+      "obj.loot.scree_adder.fang.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.scree_adder.fang.f",
+        "name": "F-Rank Scree Adder Fang",
+        "kind": "resource",
+        "stack": true,
+        "qty": 2,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 21,
+          "how": "loot",
+          "encounter": "enc.t21"
+        },
+        "rank": "F",
+        "level": 4,
+        "material": "fang",
+        "species": "Scree Adder",
+        "anchor": "serpent",
+        "value_gold": 2
+      },
+      "obj.loot.enc_t25.npc_camp_dusk_01a_3.1": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t25.npc_camp_dusk_01a_3.1",
+        "name": "Short bow",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 29,
+          "how": "loot",
+          "encounter": "enc.t25"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "weapon",
+          "atk": 10,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": "martial_weapon",
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "balance": 114,
+          "slot": "weapon",
+          "family": "bow",
+          "atk": 10,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "value_gold": 80,
+          "gear_version": 1,
+          "piece_id": "[\"held\",[\"npc.camp.dusk_01a_3\",25]]",
+          "base_id": "martial_weapon",
+          "origin": {
+            "kind": "held",
+            "label": "Personal weapon"
+          },
+          "effects": []
+        }
+      },
+      "obj.loot.enc_t25.npc_camp_dusk_01a_3.2": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t25.npc_camp_dusk_01a_3.2",
+        "name": "F-Rank Worn Light Armor",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 29,
+          "how": "loot",
+          "encounter": "enc.t25"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "armor",
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": null,
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2,
+          "value_gold": 32
+        }
+      },
+      "obj.loot.enc_t25.npc_camp_dusk_01a.3": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t25.npc_camp_dusk_01a.3",
+        "name": "F-Rank Short Blade",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 29,
+          "how": "loot",
+          "encounter": "enc.t25"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "weapon",
+          "atk": 5,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": null,
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "slot": "weapon",
+          "family": "precision",
+          "atk": 5,
+          "matk": 0,
+          "def": 0,
+          "mdef": 0,
+          "value_gold": 40
+        }
+      },
+      "obj.loot.enc_t25.npc_camp_dusk_01a.4": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t25.npc_camp_dusk_01a.4",
+        "name": "F-Rank Worn Light Armor",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 29,
+          "how": "loot",
+          "encounter": "enc.t25"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "armor",
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": null,
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2,
+          "value_gold": 32
+        }
+      },
+      "obj.loot.enc_t25.npc_camp_dusk_01a_2.6": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.enc_t25.npc_camp_dusk_01a_2.6",
+        "name": "F-Rank Worn Light Armor",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 29,
+          "how": "loot",
+          "encounter": "enc.t25"
+        },
+        "rank": "F",
+        "gear": {
+          "slot": "armor",
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2
+        },
+        "use": "equipment",
+        "profile": {
+          "kind": "gear",
+          "base": null,
+          "title": null,
+          "rank": "F",
+          "quality": "common",
+          "slot": "armor",
+          "family": null,
+          "atk": 0,
+          "matk": 0,
+          "def": 2,
+          "mdef": 2,
+          "value_gold": 32
+        }
+      }
+    },
+    "transactions": 1,
+    "equips": 3,
+    "guildEvents": 0,
+    "completeFights": 4,
+    "won": 4,
+    "escapes": 0,
+    "groupFights": 3,
+    "allyFights": 2,
+    "kills": 9,
+    "defeated": 9,
+    "pcDefeats": 8,
+    "helperOnly": 0,
+    "siteScouted": 1,
+    "siteEntered": 1,
+    "siteGarrisonDead": 1,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 9
+    },
+    "byType": {
+      "normal": 9
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 17,
+    "totalAttacks": 13,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {
+      "pack": 1,
+      "adventurers": 1,
+      "camp": 1
+    },
+    "checks": 11,
+    "huntChecks": 1,
+    "searchChecks": 6,
+    "huntFought": 1,
+    "pulseOutcomes": {
+      "closed": 8,
+      "not rolled": 2,
+      "open.danger": 1,
+      "open.trace": 2,
+      "open.strange": 2,
+      "open.meeting": 1,
+      "open.obstacle": 1
+    },
+    "huntQuarry": 1,
+    "searchResults": 1,
+    "huntWithMatchedFoe": 1,
+    "pulseWithRoll": 15,
+    "pulseOpen": 7,
+    "pulseRolled": 17,
+    "foeBirthPulse": {
+      "not rolled": 3,
+      "open.danger": 3,
+      "closed": 3
+    },
+    "actorSource": {
+      "narration": 22,
+      "wild hunt": 3,
+      "skirmish": 1,
+      "encampment": 3,
+      "other": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 35,
+      "creation.class_selected": 1,
+      "outcome.recorded": 35,
+      "creation.completed": 1,
+      "cmd.interpreted": 19,
+      "cmd.resolved": 21,
+      "pulse.rolled": 17,
+      "scene.moved": 9,
+      "place.created": 31,
+      "place.updated": 10,
+      "time.advanced": 21,
+      "memory.recorded": 31,
+      "pulse.outcome": 17,
+      "extract.applied": 20,
+      "entity.created": 30,
+      "scene.entered": 29,
+      "scene.tactical": 7,
+      "fact.asserted": 27,
+      "thread.set": 11,
+      "knowledge.gained": 25,
+      "intent.set": 7,
+      "scene.left": 1,
+      "entity.updated": 73,
+      "delta.rejected": 12,
+      "offer.created": 1,
+      "transaction.completed": 1,
+      "coin.changed": 3,
+      "object.created": 28,
+      "check.recorded": 11,
+      "encounter.started": 4,
+      "scene.awareness": 30,
+      "resource.changed": 45,
+      "ammo.loaded": 1,
+      "encounter.updated": 9,
+      "entity.status": 9,
+      "xp.changed": 5,
+      "level.up": 5,
+      "skill.progress": 8,
+      "growth.noted": 4,
+      "career.recorded": 4,
+      "encounter.ended": 4,
+      "stat.assigned": 11,
+      "scene.position": 6,
+      "feature.set": 1,
+      "scene.concealed": 4,
+      "helper.agreement": 1,
+      "entity.sheet_set": 4,
+      "party.agreement": 1,
+      "party.member": 1,
+      "item.equipped": 3,
+      "object.consumed": 2,
+      "item.changed": 1,
+      "cmd.completed": 1
+    }
+  }
+}

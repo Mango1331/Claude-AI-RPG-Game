@@ -1,0 +1,9 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	start
+6	0	685	realm.caelreth	loc.star_basin.readers_bend	Readers’ Bend	atlas
+32	6	764	realm.caelreth	loc.star_basin.readers_bend.the_lodge	the Lodge	reply
+62	59	931	realm.caelreth	loc.star_basin.readers_bend.the_landing_below_the_lodge	the landing below the Lodge	reply
+70	79	961	realm.caelreth	loc.star_basin.readers_bend.fishery_at_millwold	fishery at Millwold	reply
+72	84	976	realm.caelreth	loc.star_basin.readers_bend.the_kettle_familys_fry_house	the Kettle family's fry house	reply
+82	101	991	realm.caelreth	loc.star_basin.readers_bend.fishery_at_millwold	fishery at Millwold	reply
+84	105	1006	realm.caelreth	loc.star_basin.readers_bend.measuring_channels	measuring channels	reply

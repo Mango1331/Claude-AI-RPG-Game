@@ -1,0 +1,22 @@
+id	name	kind	M	S	at	last	status
+mon.foray.4		creature	7	0	loc.star_basin.readers_bend	29	dead
+mon.foray.4_2		creature	7	0	loc.star_basin.readers_bend	29	dead
+mon.foray.4_3		creature	7	0	loc.star_basin.readers_bend	29	dead
+npc.foray.4	Anstice	npc	7	0	loc.star_basin.readers_bend	88	alive
+mon.foray.10		creature	23	0	loc.star_basin.readers_bend	29	dead
+mon.foray.15		creature	33	9	loc.star_basin.readers_bend.the_lodge	61	dead
+mon.foray.15_2		creature	33	9	loc.star_basin.readers_bend.the_lodge	61	dead
+mon.foray.15_3		creature	33	9	loc.star_basin.readers_bend.the_lodge	61	dead
+npc.foray.15	Hiltrude	npc	33	9	loc.star_basin.readers_bend.the_lodge	61	alive
+mon.monambush1_1		creature	42	22	loc.star_basin.readers_bend.the_lodge	61	dead
+mon.monambush1_2		creature	42	22	loc.star_basin.readers_bend.the_lodge	61	dead
+npc.padgett	Padgett	npc	52	44	loc.star_basin.readers_bend.the_lodge	61	alive
+mon.crepadgettmule		creature	52	44	loc.star_basin.readers_bend.the_lodge	61	alive
+npc.dam_man		npc	64	60	loc.star_basin.readers_bend.the_landing_below_the_lodge	69	alive
+npc.brandt	Brandt	npc	64	60	loc.star_basin.readers_bend.the_landing_below_the_lodge	69	alive
+mon.monfoam_slimes		creature	64	60	loc.star_basin.readers_bend.the_landing_below_the_lodge	69	alive
+npc.fishery_boy		npc	70	79	loc.star_basin.readers_bend.fishery_at_millwold	71	alive
+npc.fryhouse_keeper		npc	72	84	loc.star_basin.readers_bend.the_kettle_familys_fry_house	81	alive
+mon.heron		creature	86	106	loc.star_basin.readers_bend.measuring_channels	88	alive
+mon.monpondbeaver_1		creature	88	107	loc.star_basin.readers_bend.measuring_channels	88	alive
+mon.monpondbeaver_2		creature	88	107	loc.star_basin.readers_bend.measuring_channels	88	alive

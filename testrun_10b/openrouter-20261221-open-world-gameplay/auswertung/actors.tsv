@@ -1,0 +1,177 @@
+run	M	S	id	entity	label	species	anchor	source	why	population	site	slot	birthPlace	messagePulse	turnPulse	firstLivingPresentM	firstLivingPulse	level	rank	type	finalStatus	fights
+Basalt	10	13	mon.wain_wolves_clearing_1	creature	wain wolf	wain wolf	wolf	narration				{}	The Stag Roads	not rolled	not rolled	10	not rolled	4	F	normal	alive	[]
+Basalt	10	13	mon.wain_wolves_clearing_2	creature	wain wolf	wain wolf	wolf	narration				{}	The Stag Roads	not rolled	not rolled	10	not rolled	4	F	normal	alive	[]
+Basalt	10	13	mon.wain_wolves_clearing_3	creature	wain wolf	wain wolf	wolf	narration				{}	The Stag Roads	not rolled	not rolled	10	not rolled	6	F	normal	alive	[]
+Basalt	10	13	mon.wain_wolves_clearing_4	creature	wain wolf	wain wolf	wolf	narration				{}	The Stag Roads	not rolled	not rolled	10	not rolled	5	F	normal	alive	[]
+Basalt	10	13	mon.wain_wolves_clearing_5	creature	wain wolf	wain wolf	wolf	narration				{}	The Stag Roads	not rolled	not rolled	10	not rolled	5	F	normal	alive	[]
+Basalt	14	27	npc.robber1	npc	npc.robber1			narration				{}	Ashbridge countryside	open.danger	open.danger	14	open.danger	5			alive	"[""enc.t8""]"
+Basalt	18	34	npc.robber_lane	npc	npc.robber_lane			narration				{}	Ashbridge countryside	absent	absent						alive	[]
+Lore	6	8	mon.crcider_vole_1	creature	cider vole	cider vole	rat	narration				{}	cider orchard	closed	closed	6	closed	3	F	normal	alive	[]
+Lore	6	8	mon.crcider_vole_2	creature	cider vole	cider vole	rat	narration				{}	cider orchard	closed	closed	6	closed	1	F	normal	alive	[]
+Lore	8	10	mon.red_kite	creature	red kite	red kite	raptor	narration				{}	beyond the orchard	closed	closed						alive	[]
+Lore	12	18	mon.carrion_rats_1	creature	giant rat	giant rat	rat	narration				{}	Bell Vale woods	closed	closed	12	closed	1	F	normal	dead	"[""enc.t7""]"
+Lore	12	18	mon.carrion_rats_2	creature	giant rat	giant rat	rat	narration				{}	Bell Vale woods	closed	closed	12	closed	1	F	normal	dead	"[""enc.t7""]"
+Lore	12	18	mon.carrion_rats_3	creature	giant rat	giant rat	rat	narration				{}	Bell Vale woods	closed	closed	12	closed	1	F	normal	dead	"[""enc.t7""]"
+Lore	12	18	mon.carrion_rats_4	creature	giant rat	giant rat	rat	narration				{}	Bell Vale woods	closed	closed	12	closed	1	F	normal	dead	"[""enc.t7""]"
+Lore	12	18	mon.carrion_rats_5	creature	giant rat	giant rat	rat	narration				{}	Bell Vale woods	closed	closed	12	closed	1	F	normal	dead	"[""enc.t7""]"
+Lore	20	40	npc.ptrapper	npc	Enoch			narration				{}	Bell Vale woods	closed	closed	20	closed				alive	[]
+Lore	32	58	mon.r_snared_vole	creature	cider vole	cider vole	rat	narration				{}	my branch on the old cart road	open.meeting	open.meeting	32	open.meeting	1	F	normal	alive	[]
+Lore	36	63	npc.personsnareman1	npc	Dagfinn			narration				{}	rat run beneath the cart road	open.danger	open.danger	36	open.danger				alive	[]
+Lore	36	63	npc.personsnareman2	npc	Corbin			narration				{}	rat run beneath the cart road	open.danger	open.danger	36	open.danger				alive	[]
+Scout	7	15	mon.foray.4	creature	river slime	river slime	slime	engine	wild hunt	loc.spring_hills.spill_meadows#river slime		{}	Spill Meadows	absent	not rolled	7	not rolled	3	F	normal	dead	"[""enc.t5""]"
+Scout	15	32	mon.foray.7	creature	river slime	river slime	slime	engine	wild hunt	loc.spring_hills.spill_meadows#river slime		{}	Spill Meadows	absent	not rolled	15	not rolled	1	F	normal	dead	"[""enc.t8""]"
+Scout	21	40	mon.foray.10	creature	spring adder	spring adder	serpent	engine	wild hunt	loc.spring_hills.spill_meadows#spring adder		{}	Spill Meadows	absent	not rolled	21	not rolled	7	F	normal	dead	"[""enc.t11""]"
+Ember	6	21	mon.river_boars_ditch_1	creature	river boar	river boar	boar	narration				{}	Plover Reach	closed	closed	6	closed	7	F	normal	alive	[]
+Ember	6	21	mon.river_boars_ditch_2	creature	river boar	river boar	boar	narration				{}	Plover Reach	closed	closed	6	closed	7	F	normal	alive	[]
+Ember	6	21	mon.river_boars_ditch_3	creature	river boar	river boar	boar	narration				{}	Plover Reach	closed	closed	6	closed	7	F	normal	alive	[]
+Ember	7	27	mon.foray.4	creature	husk slime	husk slime	slime	engine	wild hunt	loc.ashbridge_march.plover_reach#husk slime		{}	Plover Reach	absent	not rolled	7	not rolled	1	F	normal	dead	"[""enc.t5""]"
+Ember	7	27	mon.foray.4_2	creature	husk slime	husk slime	slime	engine	wild hunt	loc.ashbridge_march.plover_reach#husk slime		{}	Plover Reach	absent	not rolled	7	not rolled	1	F	normal	dead	"[""enc.t5""]"
+Ember	17	48	mon.foray.8	creature	husk slime	husk slime	slime	engine	wild hunt	loc.ashbridge_march.plover_reach#husk slime		{}	Plover Reach	absent	not rolled	17	not rolled	1	F	normal	dead	"[""enc.t9""]"
+Ember	17	48	mon.foray.8_2	creature	husk slime	husk slime	slime	engine	wild hunt	loc.ashbridge_march.plover_reach#husk slime		{}	Plover Reach	absent	not rolled	17	not rolled	1	F	normal	dead	"[""enc.t9""]"
+Ember	25	63	mon.foray.12	creature	husk slime	husk slime	slime	engine	wild hunt	loc.ashbridge_march.plover_reach#husk slime		{}	Plover Reach	absent	not rolled	25	not rolled	1	F	normal	dead	"[""enc.t13""]"
+Ember	25	63	mon.foray.12_2	creature	husk slime	husk slime	slime	engine	wild hunt	loc.ashbridge_march.plover_reach#husk slime		{}	Plover Reach	absent	not rolled	25	not rolled	1	F	normal	dead	"[""enc.t13""]"
+Ember	38	89	mon.cbee_swarm	creature	bee	bee	arthropod	narration				{}	Ashbridge	open.meeting	open.meeting	38	open.meeting	1	F	normal	alive	[]
+Ember	38	89	mon.cspotted_pigs_1	creature	spotted pig	spotted pig	boar	narration				{}	Ashbridge	open.meeting	open.meeting	38	open.meeting	1	F	normal	alive	[]
+Ember	38	89	mon.cspotted_pigs_2	creature	spotted pig	spotted pig	boar	narration				{}	Ashbridge	open.meeting	open.meeting	38	open.meeting	1	F	normal	alive	[]
+Ember	38	89	mon.cspotted_pigs_3	creature	spotted pig	spotted pig	boar	narration				{}	Ashbridge	open.meeting	open.meeting	38	open.meeting	1	F	normal	alive	[]
+Ember	38	89	npc.pcarter	npc	npc.pcarter			narration				{}	Ashbridge	open.meeting	open.meeting	38	open.meeting				alive	[]
+Ember	38	89	npc.ptollkeeper	npc	npc.ptollkeeper			narration				{}	Ashbridge	open.meeting	open.meeting	38	open.meeting				alive	[]
+Ember	40	90	npc.master_chesney	npc	Master Chesney							{}	Ashbridge	not rolled	not rolled	44	closed				alive	[]
+Ember	40	90	npc.garvin	npc	Garvin							{}	Ashbridge	not rolled	not rolled	50	closed				alive	[]
+Ember	54	114	mon.weir_snakes_1	creature	weir snake	weir snake	serpent	narration				{}	Duskreach	open.danger	open.danger	54	open.danger	1	F	normal	dead	"[""enc.t25""]"
+Ember	54	114	mon.weir_snakes_2	creature	weir snake	weir snake	serpent	narration				{}	Duskreach	open.danger	open.danger	54	open.danger	1	F	normal	dead	"[""enc.t25""]"
+Ember	54	114	mon.weir_snakes_3	creature	weir snake	weir snake	serpent	narration				{}	Duskreach	open.danger	open.danger	54	open.danger	1	F	normal	dead	"[""enc.t25""]"
+Ember	61	127	npc.camp.dusk_13d	npc	Pike Merrit			engine	encampment		loc.camp.dusk_13d	{}	The Eel Runs	open.meeting	open.meeting	64	not rolled	3			dead	"[""enc.t30""]"
+Ember	61	127	npc.camp.dusk_13d_2	npc	bandit lookout			engine	encampment		loc.camp.dusk_13d	{}	The Eel Runs	open.meeting	open.meeting	64	not rolled	1			dead	"[""enc.t30""]"
+Ember	62	127	mon.weir_snakepairscout_1	creature	weir snake	weir snake	serpent	narration				{}	The Eel Runs	open.meeting	open.meeting	62	open.meeting	6	F	normal	alive	[]
+Ember	62	127	mon.weir_snakepairscout_2	creature	weir snake	weir snake	serpent	narration				{}	The Eel Runs	open.meeting	open.meeting	62	open.meeting	4	F	normal	alive	[]
+Ember	86	169	mon.creel_road_pigs_1	creature	wild pig	wild pig	boar	narration				{}	Duskreach	open.danger	open.danger	86	open.danger	1	F	normal	dead	"[""enc.t39""]"
+Ember	86	169	mon.creel_road_pigs_2	creature	wild pig	wild pig	boar	narration				{}	Duskreach	open.danger	open.danger	86	open.danger	1	F	normal	dead	"[""enc.t39""]"
+Ember	86	169	mon.creel_road_pigs_3	creature	wild pig	wild pig	boar	narration				{}	Duskreach	open.danger	open.danger	86	open.danger	1	F	normal	dead	"[""enc.t39""]"
+Ember	112	213	npc.perkilnwatcher	npc	npc.perkilnwatcher			narration				{}	Kiln Banks	closed	closed	112	closed				alive	[]
+Ember	113	216	mon.foray.51	creature	scree adder	scree adder	serpent	engine	wild hunt	loc.wain_hills.kiln_banks#scree adder		{}	Kiln Banks	absent	not rolled	113	not rolled	7	F	normal	dead	"[""enc.t52""]"
+Ember	113	216	npc.foray.51	npc	Marit			engine	skirmish			{}	Kiln Banks	absent	not rolled	113	not rolled	7			alive	[]
+Ember	119	226	npc.camp.dusk_01a	npc	Kett Red Palm			engine	encampment		loc.camp.dusk_01a	{}	Kiln Banks	closed	closed	122	closed	6			dead	"[""enc.t55""]"
+Ember	119	226	npc.camp.dusk_01a_2	npc	bandit lookout			engine	encampment		loc.camp.dusk_01a	{}	Kiln Banks	closed	closed	122	closed	4			dead	"[""enc.t55""]"
+Ember	122	229	npc.redhand	npc	npc.redhand			narration				{}	The Timber Levy	closed	closed	122	closed				alive	[]
+Ember	134	255	npc.quarryforeman	npc	npc.quarryforeman			narration				{}	Quarry below Kiln Banks	closed	closed	134	closed				alive	[]
+Ember	134	255	npc.damar	npc	Damar			narration				{}	Quarry below Kiln Banks	closed	closed						alive	[]
+Ember	136	258	npc.shed_woman	npc	npc.shed_woman			narration				{}	Quarry below Kiln Banks	open.meeting	open.meeting	136	open.meeting				alive	[]
+Ember	140	261	npc.quarrywatchman	npc	npc.quarrywatchman			narration				{}	Quarry below Kiln Banks	closed	closed	140	closed				alive	[]
+Ember	140	261	mon.crescree_addergiant	creature	scree adder	scree adder	serpent	narration				{}	Quarry below Kiln Banks	closed	closed	140	closed	4	F	normal	dead	"[""enc.t63""]"
+Flint	6	22	npc.manploughwakebench	npc	npc.manploughwakebench			narration				{}	Ploughwake	closed	closed	6	closed				alive	[]
+Flint	9	26	mon.foray.5	creature	raft otter	raft otter	aquatic	engine	wild hunt	loc.charter_banks.ploughwake#raft otter		{}	Ploughwake	absent	not rolled	9	not rolled	3	F	normal	dead	"[""enc.t6""]"
+Flint	9	26	mon.foray.5_2	creature	raft otter	raft otter	aquatic	engine	wild hunt	loc.charter_banks.ploughwake#raft otter		{}	Ploughwake	absent	not rolled	9	not rolled	2	F	normal	dead	"[""enc.t6""]"
+Flint	22	53	npc.personshopkeeper	npc	npc.personshopkeeper			narration				{}	the general store	closed	closed	22	closed				alive	[]
+Flint	22	53	mon.creatureshopcat	creature	cat	cat	feline	narration				{}	the general store	closed	closed	22	closed	3	F	normal	alive	[]
+Flint	32	76	mon.wolves_road_pack_1	creature	wolves	wolves	wolf	narration				{}	Valedorn Crown	open.danger	open.danger	32	open.danger	1	F	normal	dead	"[""enc.t15r""]"
+Flint	32	76	mon.wolves_road_pack_2	creature	wolves	wolves	wolf	narration				{}	Valedorn Crown	open.danger	open.danger	32	open.danger	1	F	normal	dead	"[""enc.t15r""]"
+Flint	32	76	mon.wolves_road_pack_3	creature	wolves	wolves	wolf	narration				{}	Valedorn Crown	open.danger	open.danger	32	open.danger	1	F	normal	dead	"[""enc.t15r""]"
+Flint	36	83	mon.serp_meadow_1_1	creature	serpents	serpents	serpent	narration				{}	Valedorn Crown	open.danger	open.danger	36	open.danger	1	F	normal	dead	"[""enc.t18""]"
+Flint	36	83	mon.serp_meadow_1_2	creature	serpents	serpents	serpent	narration				{}	Valedorn Crown	open.danger	open.danger	36	open.danger	1	F	normal	dead	"[""enc.t18""]"
+Flint	47	106	mon.foray.22	creature	shingle crawler	shingle crawler	arthropod	engine	wild hunt	loc.crowns_tail#shingle crawler		{}	Crown’s Tail	absent	not rolled	47	not rolled	5	F	normal	dead	"[""enc.t23""]"
+Flint	47	106	npc.foray.22	npc	Osric			engine	skirmish			{}	Crown’s Tail	absent	not rolled	47	not rolled	5			alive	[]
+Flint	57	122	mon.foray.26	creature	shingle crawler	shingle crawler	arthropod	engine	wild hunt	loc.crowns_tail#shingle crawler		{}	Crown’s Tail	absent	not rolled	57	not rolled	5	F	normal	dead	"[""enc.t27""]"
+Flint	57	122	mon.foray.26_2	creature	shingle crawler	shingle crawler	arthropod	engine	wild hunt	loc.crowns_tail#shingle crawler		{}	Crown’s Tail	absent	not rolled	57	not rolled	6	F	normal	dead	"[""enc.t27""]"
+Flint	57	122	mon.foray.26_3	creature	shingle crawler	shingle crawler	arthropod	engine	wild hunt	loc.crowns_tail#shingle crawler		{}	Crown’s Tail	absent	not rolled	57	not rolled	7	F	normal	dead	"[""enc.t27""]"
+Flint	72	151	mon.ruin_fa188127_c1_l1_e1_1	creature	blackroot viper	blackroot viper	serpent	narration				"{""dungeon"":""loc.ruin_fa188127"",""cycle"":1,""floor"":1,""id"":""scouts"",""role"":""minion"",""instance"":""l1c1""}"	part 1 of level 1	not rolled	not rolled	72	not rolled	1	F	normal	dead	"[""enc.t33""]"
+Flint	72	151	mon.ruin_fa188127_c1_l1_e1_2	creature	blackroot viper	blackroot viper	serpent	narration				"{""dungeon"":""loc.ruin_fa188127"",""cycle"":1,""floor"":1,""id"":""scouts"",""role"":""minion"",""instance"":""l1c1""}"	part 1 of level 1	not rolled	not rolled	72	not rolled	2	F	normal	dead	"[""enc.t33""]"
+Flint	88	175	mon.ruin_fa188127_c1_l1_e2_1	creature	press ghoul	press ghoul	ghoul	narration				"{""dungeon"":""loc.ruin_fa188127"",""cycle"":1,""floor"":1,""id"":""watch"",""role"":""minion"",""instance"":""l1c1""}"	part 3 of level 1	absent	absent	88	absent	1	F	normal	alive	[]
+Flint	88	175	mon.ruin_fa188127_c1_l1_e2_2	creature	press ghoul	press ghoul	ghoul	narration				"{""dungeon"":""loc.ruin_fa188127"",""cycle"":1,""floor"":1,""id"":""watch"",""role"":""minion"",""instance"":""l1c1""}"	part 3 of level 1	absent	absent	88	absent	2	F	normal	alive	[]
+Flint	96	183	mon.ruin_fa188127_c1_l1_e3	creature	Old Bristle	thorn shell	armored_beast	narration				"{""dungeon"":""loc.ruin_fa188127"",""cycle"":1,""floor"":1,""id"":""master"",""role"":""boss"",""instance"":""l1c1""}"	part 5 of level 1	absent	absent	96	absent	9	F	boss	alive	"[""enc.t44""]"
+Flint	106	207	npc.party_ashen_hands	npc	Brannoc			engine				{}	part 3 of level 1	absent	absent						alive	[]
+Flint	132	241	npc.haymaker_ford	npc	npc.haymaker_ford			narration				{}	Crown’s Tail	open.obstacle	open.obstacle	132	open.obstacle				alive	[]
+Kite	7	23	mon.foray.4	creature	indigo silk moth	indigo silk moth	arthropod	engine	wild hunt	loc.blue_loom#indigo silk moth		{}	Blue Loom	absent	not rolled	7	not rolled	1	F	normal	dead	"[""enc.t5""]"
+Kite	7	23	mon.foray.4_2	creature	indigo silk moth	indigo silk moth	arthropod	engine	wild hunt	loc.blue_loom#indigo silk moth		{}	Blue Loom	absent	not rolled	7	not rolled	3	F	normal	dead	"[""enc.t5""]"
+Kite	16	40	npc.dye_woman	npc	npc.dye_woman			narration				{}	Blue Loom	open.strange	open.strange	16	open.strange				alive	[]
+Kite	16	40	npc.ludger_garside	npc	Ludger Garside							{}	Blue Loom	open.strange	open.strange	18	open.trace				alive	[]
+Kite	23	51	mon.foray.11	creature	indigo silk moth	indigo silk moth	arthropod	engine	wild hunt	loc.blue_loom#indigo silk moth		{}	Blue Loom	absent	not rolled	23	not rolled	1	F	normal	dead	"[""enc.t12""]"
+Kite	23	51	mon.foray.11_2	creature	indigo silk moth	indigo silk moth	arthropod	engine	wild hunt	loc.blue_loom#indigo silk moth		{}	Blue Loom	absent	not rolled	23	not rolled	3	F	normal	dead	"[""enc.t12""]"
+Kite	23	51	mon.foray.11_3	creature	indigo silk moth	indigo silk moth	arthropod	engine	wild hunt	loc.blue_loom#indigo silk moth		{}	Blue Loom	absent	not rolled	23	not rolled	3	F	normal	dead	"[""enc.t12""]"
+Kite	46	94	npc.bladesmith	npc	npc.bladesmith			narration				{}	Fossey	closed	closed	46	closed				alive	[]
+Kite	58	123	mon.creheronlakelands	creature	heron	heron	raptor	narration				{}	The Waterglass	closed	closed						alive	[]
+Kite	58	123	mon.crelantern_mice	creature	lantern mice	lantern mice	rat	narration				{}	The Waterglass	closed	closed						alive	[]
+Kite	58	123	mon.creboulder_beasts_1	creature	boulder beasts	boulder beasts	armored_beast	narration				{}	The Waterglass	closed	closed	58	closed	2	F	normal	alive	[]
+Kite	58	123	mon.creboulder_beasts_2	creature	boulder beasts	boulder beasts	armored_beast	narration				{}	The Waterglass	closed	closed	58	closed	1	F	normal	alive	[]
+Kite	58	123	mon.cregray_banded_snake	creature	gray-banded snake	gray-banded snake	serpent	narration				{}	The Waterglass	closed	closed	58	closed	7	F	normal	alive	[]
+Kite	59	126	mon.foray.26	creature	scree sentinel	scree sentinel	armored_beast	engine	wild hunt	loc.spring_hills.the_waterglass#scree sentinel		{}	The Waterglass	absent	not rolled	59	not rolled	15	E	normal	dead	"[""enc.t27"",""enc.t44""]"
+Kite	59	126	npc.foray.26	npc	Melusine			engine	skirmish			{}	The Waterglass	absent	not rolled	59	not rolled	15			alive	[]
+Kite	77	160	mon.foray.33	creature	spring adder	spring adder	serpent	engine	wild hunt	loc.spring_hills.the_waterglass#spring adder		{}	The Waterglass	absent	not rolled	77	not rolled	5	F	normal	dead	"[""enc.t34""]"
+Kite	77	160	mon.foray.33_2	creature	spring adder	spring adder	serpent	engine	wild hunt	loc.spring_hills.the_waterglass#spring adder		{}	The Waterglass	absent	not rolled	77	not rolled	6	F	normal	dead	"[""enc.t34""]"
+Kite	86	180	mon.crepath_adders_1	creature	adder	adder	serpent	narration				{}	Ferryman’s Blue	open.meeting	open.meeting	86	open.meeting	3	F	normal	alive	[]
+Kite	86	180	mon.crepath_adders_2	creature	adder	adder	serpent	narration				{}	Ferryman’s Blue	open.meeting	open.meeting	86	open.meeting	3	F	normal	alive	[]
+Kite	86	180	npc.pferrywoman	npc	npc.pferrywoman			narration				{}	Ferryman’s Blue	open.meeting	open.meeting	86	open.meeting				alive	[]
+Kite	87	183	mon.foray.38	creature	crystal beetle	crystal beetle	arthropod	engine	wild hunt	loc.glassmere_lakelands.ferrymans_blue#crystal beetle		{}	Ferryman’s Blue	absent	not rolled	87	not rolled	8	F	normal	dead	"[""enc.t39""]"
+Kite	87	183	mon.foray.38_2	creature	crystal beetle	crystal beetle	arthropod	engine	wild hunt	loc.glassmere_lakelands.ferrymans_blue#crystal beetle		{}	Ferryman’s Blue	absent	not rolled	87	not rolled	11	F	normal	dead	"[""enc.t39""]"
+Kite	87	183	mon.foray.38_3	creature	crystal beetle	crystal beetle	arthropod	engine	wild hunt	loc.glassmere_lakelands.ferrymans_blue#crystal beetle		{}	Ferryman’s Blue	absent	not rolled	87	not rolled	10	F	normal	dead	"[""enc.t39""]"
+Kite	118	268	npc.harl_massey	npc	Harl Massey			narration				{}	the smith's forge-house	not rolled	not rolled	118	not rolled				alive	[]
+Reed	6	11	npc.hunter_quilted_jerkin	npc	npc.hunter_quilted_jerkin			narration				{}	public roadside verge outside Alderwatch	closed	closed						alive	[]
+Reed	6	11	mon.brindle_dog	creature	brindle dog	brindle dog	wolf	narration				{}	public roadside verge outside Alderwatch	closed	closed	6	closed	1	F	normal	alive	[]
+Reed	6	11	npc.trapper_apron	npc	npc.trapper_apron			narration				{}	public roadside verge outside Alderwatch	closed	closed	8	closed				alive	[]
+Reed	8	12	npc.ewart_renshaw	npc	Ewart Renshaw			narration				{}	public roadside verge outside Alderwatch	closed	closed	8	closed				alive	[]
+Reed	14	19	mon.crcider_vole_run	creature	cider vole	cider vole	rat	narration				{}	Knowles' orchard rows	not rolled	not rolled	14	not rolled	3	F	normal	dead	"[""enc.t7""]"
+Reed	16	25	mon.cider_vole	creature	cider vole	cider vole	rat	narration				{}	Knowles' orchard rows	absent	absent	20	not rolled	3	F	normal	dead	"[""enc.t9""]"
+Reed	20	30	mon.monvoles_wall_gap_2	creature	cider vole	cider vole	rat	narration				{}	Knowles' orchard rows	not rolled	not rolled	20	not rolled	1	F	normal	dead	"[""enc.t9""]"
+Reed	20	30	mon.monvoles_wall_gap_3	creature	cider vole	cider vole	rat	narration				{}	Knowles' orchard rows	not rolled	not rolled	20	not rolled	2	F	normal	dead	"[""enc.t9""]"
+Reed	32	62	npc.knowles	npc	Knowles			narration				{}	Knowles' farmstead	closed	closed	32	closed				alive	[]
+Reed	70	117	npc.pell	npc	Pell			narration				{}	Knowles' farmstead	open.trouble	open.trouble	70	open.trouble				alive	[]
+Reed	70	117	npc.summerfield_presser	npc	npc.summerfield_presser			narration				{}	Knowles' farmstead	open.trouble	open.trouble	70	open.trouble				alive	[]
+Reed	74	120	mon.dog	creature	dog	dog	wolf	narration				{}	Knowles' farmstead	closed	closed	74	closed	1	F	normal	alive	[]
+Reed	77	131	mon.foray.35	creature	river slime	river slime	slime	engine	wild hunt	loc.bell_vale#river slime		{}	Bell Vale	absent	not rolled	77	not rolled	2	F	normal	dead	"[""enc.t36""]"
+Reed	84	149	mon.monleafwolfsnared	creature	leaf wolf	leaf wolf	wolf	narration				{}	Bell Vale	open.meeting	open.meeting	84	open.meeting	4	F	normal	alive	[]
+Reed	84	149	mon.monleafwolfpair_1	creature	leaf wolf	leaf wolf	wolf	narration				{}	Bell Vale	open.meeting	open.meeting	84	open.meeting	5	F	normal	alive	[]
+Reed	84	149	mon.monleafwolfpair_2	creature	leaf wolf	leaf wolf	wolf	narration				{}	Bell Vale	open.meeting	open.meeting	84	open.meeting	6	F	normal	alive	[]
+Reed	88	151	mon.monbess	creature	brindle dog	brindle dog	wolf	narration				{}	Bell Vale	closed	closed	88	closed	2	F	normal	alive	[]
+Reed	90	154	npc.oldfield	npc	Oldfield			narration				{}	Oldfield's	not rolled	not rolled	90	not rolled				alive	[]
+Ash	7	23	mon.foray.4	creature	river slime	river slime	slime	engine	wild hunt	loc.star_basin.readers_bend#river slime		{}	Readers’ Bend	absent	not rolled	7	not rolled	1	F	normal	dead	"[""enc.t5""]"
+Ash	7	23	mon.foray.4_2	creature	river slime	river slime	slime	engine	wild hunt	loc.star_basin.readers_bend#river slime		{}	Readers’ Bend	absent	not rolled	7	not rolled	2	F	normal	dead	"[""enc.t5""]"
+Ash	7	23	mon.foray.4_3	creature	river slime	river slime	slime	engine	wild hunt	loc.star_basin.readers_bend#river slime		{}	Readers’ Bend	absent	not rolled	7	not rolled	2	F	normal	dead	"[""enc.t5""]"
+Ash	7	23	npc.foray.4	npc	Anstice Warburton			engine	skirmish			{}	Readers’ Bend	absent	not rolled	7	not rolled	1			alive	[]
+Ash	23	54	mon.foray.10	creature	river slime	river slime	slime	engine	wild hunt	loc.star_basin.readers_bend#river slime		{}	Readers’ Bend	absent	not rolled	23	not rolled	3	F	normal	dead	"[""enc.t11""]"
+Ash	33	68	mon.foray.15	creature	river slime	river slime	slime	engine	wild hunt	loc.star_basin.readers_bend#river slime		{}	the Lodge	absent	not rolled	33	not rolled	3	F	normal	dead	"[""enc.t16""]"
+Ash	33	68	mon.foray.15_2	creature	river slime	river slime	slime	engine	wild hunt	loc.star_basin.readers_bend#river slime		{}	the Lodge	absent	not rolled	33	not rolled	1	F	normal	dead	"[""enc.t16""]"
+Ash	33	68	mon.foray.15_3	creature	river slime	river slime	slime	engine	wild hunt	loc.star_basin.readers_bend#river slime		{}	the Lodge	absent	not rolled	33	not rolled	2	F	normal	dead	"[""enc.t16""]"
+Ash	33	68	npc.foray.15	npc	Hiltrude			engine	skirmish			{}	the Lodge	absent	not rolled	33	not rolled	3			alive	[]
+Ash	42	81	mon.monambush1_1	creature	river slime	river slime	slime	narration				{}	the Lodge	open.danger	open.danger	42	open.danger	2	F	normal	dead	"[""enc.t20""]"
+Ash	42	81	mon.monambush1_2	creature	river slime	river slime	slime	narration				{}	the Lodge	open.danger	open.danger	42	open.danger	1	F	normal	dead	"[""enc.t20""]"
+Ash	50	100	npc.brandt	npc	Brandt							{}	the Lodge	open.obstacle	open.obstacle	64	closed				alive	[]
+Ash	52	103	npc.padgett	npc	Padgett			narration				{}	the Lodge	open.meeting	open.meeting	52	open.meeting				alive	[]
+Ash	52	103	mon.crepadgettmule	creature	mule	mule	horse	narration				{}	the Lodge	open.meeting	open.meeting	52	open.meeting	1	F	normal	alive	[]
+Ash	64	119	npc.dam_man	npc	npc.dam_man			narration				{}	the landing below the Lodge	closed	closed	64	closed				alive	[]
+Ash	64	119	mon.monfoam_slimes	creature	river slime	river slime	slime	narration				{}	the landing below the Lodge	closed	closed	64	closed	3	F	normal	alive	[]
+Ash	70	138	npc.fishery_boy	npc	npc.fishery_boy			narration				{}	fishery at Millwold	closed	closed	70	closed				alive	[]
+Ash	72	143	npc.fryhouse_keeper	npc	npc.fryhouse_keeper			narration				{}	the Kettle family's fry house	closed	closed	72	closed				alive	[]
+Ash	82	160	npc.damaris	npc	Damaris							{}	fishery at Millwold	open.trace	open.trace						alive	[]
+Ash	86	165	mon.heron	creature	heron	heron	aquatic	narration				{}	measuring channels	closed	closed	86	closed	3	F	normal	alive	[]
+Ash	88	166	mon.monpondbeaver_1	creature	pond beaver	pond beaver	rat	narration				{}	measuring channels	closed	closed	88	closed	7	F	normal	alive	[]
+Ash	88	166	mon.monpondbeaver_2	creature	pond beaver	pond beaver	rat	narration				{}	measuring channels	closed	closed	88	closed	4	F	normal	alive	[]
+Briar	8	23	npc.ellis_roper	npc	Ellis Roper			narration				{}	Ashbridge	closed	closed	8	closed				alive	[]
+Briar	10	24	npc.apothecary	npc	npc.apothecary			narration				{}	the apothecary	closed	closed	10	closed				alive	[]
+Briar	17	37	mon.foray.9	creature	river slime	river slime	slime	engine	wild hunt	loc.millers_run#river slime		{}	Miller’s Run	absent	not rolled	17	not rolled	3	F	normal	dead	"[""enc.t10""]"
+Briar	17	37	mon.foray.9_2	creature	river slime	river slime	slime	engine	wild hunt	loc.millers_run#river slime		{}	Miller’s Run	absent	not rolled	17	not rolled	1	F	normal	dead	"[""enc.t10""]"
+Briar	32	69	mon.boarbig	creature	wild boar	wild boar	boar	narration				{}	Duskreach	open.danger	open.danger	32	open.danger	1	F	normal	dead	"[""enc.t16""]"
+Briar	32	69	mon.boarsows_1	creature	wild sow	wild sow	boar	narration				{}	Duskreach	open.danger	open.danger	32	open.danger	1	F	normal	dead	"[""enc.t16""]"
+Briar	32	69	mon.boarsows_2	creature	wild sow	wild sow	boar	narration				{}	Duskreach	open.danger	open.danger	32	open.danger	1	F	normal	dead	"[""enc.t16""]"
+Briar	43	95	mon.foray.20	creature	scree adder	scree adder	serpent	engine	wild hunt	loc.wain_hills.kiln_banks#scree adder		{}	Kiln Banks	absent	not rolled	43	not rolled	4	F	normal	dead	"[""enc.t21""]"
+Briar	43	95	npc.foray.20	npc	Mael			engine	skirmish			{}	Kiln Banks	absent	not rolled	43	not rolled	4			alive	[]
+Briar	55	124	npc.camp.dusk_01a	npc	Kett Red Palm			engine	encampment		loc.camp.dusk_01a	{}	Kiln Banks	closed	closed	58	closed	6			dead	"[""enc.t25""]"
+Briar	55	124	npc.camp.dusk_01a_2	npc	bandit lookout			engine	encampment		loc.camp.dusk_01a	{}	Kiln Banks	closed	closed	58	closed	5			dead	"[""enc.t25""]"
+Briar	55	124	npc.camp.dusk_01a_3	npc	bandit cutthroat			engine	encampment		loc.camp.dusk_01a	{}	Kiln Banks	closed	closed	58	closed	4			dead	"[""enc.t25""]"
+Briar	56	124	mon.mule	creature	mule	mule	horse	narration				{}	Kiln Banks	closed	closed	56	closed	3	F	normal	alive	[]
+Briar	76	169	npc.travcolm	npc	npc.travcolm			narration				{}	The Timber Levy	open.meeting	open.meeting	76	open.meeting				alive	[]
+Briar	76	169	npc.travzacharias	npc	npc.travzacharias			narration				{}	The Timber Levy	open.meeting	open.meeting	76	open.meeting				alive	[]
+Briar	76	169	mon.monponycolm	creature	pony	pony	horse	narration				{}	The Timber Levy	open.meeting	open.meeting	76	open.meeting	2	F	normal	alive	[]
+Briar	78	170	mon.cregoblinlevy3_1	creature	goblins	goblins	goblin	narration				{}	The Timber Levy	closed	closed						alive	[]
+Briar	78	170	mon.cregoblinlevy3_2	creature	goblins	goblins	goblin	narration				{}	The Timber Levy	closed	closed						alive	[]
+Briar	78	170	mon.cregoblinlevy3_3	creature	goblins	goblins	goblin	narration				{}	The Timber Levy	closed	closed						alive	[]
+Briar	78	170	npc.laurent_remy	npc	Laurent Remy							{}	The Timber Levy	closed	closed						alive	[]
+Briar	84	173	mon.goblins_warren_workers_1	creature	goblin	goblin	goblin	narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange	1	F	normal	alive	[]
+Briar	84	173	mon.goblins_warren_workers_2	creature	goblin	goblin	goblin	narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange	1	F	normal	alive	[]
+Briar	84	173	mon.goblins_warren_workers_3	creature	goblin	goblin	goblin	narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange	2	F	normal	alive	[]
+Briar	84	173	mon.goblins_warren_workers_4	creature	goblin	goblin	goblin	narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange	3	F	normal	alive	[]
+Briar	84	173	mon.goblins_warren_workers_5	creature	goblin	goblin	goblin	narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange	3	F	normal	alive	[]
+Briar	84	173	mon.goblins_warren_workers_6	creature	goblin	goblin	goblin	narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange	1	F	normal	alive	[]
+Briar	84	173	mon.goblins_warren_workers_7	creature	goblin	goblin	goblin	narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange	1	F	normal	alive	[]
+Briar	84	173	mon.goblins_warren_workers_8	creature	goblin	goblin	goblin	narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange	1	F	normal	alive	[]
+Briar	84	173	mon.goblin_warren_elder	creature	goblin	goblin	goblin	narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange	2	F	normal	alive	[]
+Briar	84	173	npc.remy	npc	Remy			narration				{}	the worked crevice seam in the crest	open.strange	open.strange	84	open.strange				alive	[]

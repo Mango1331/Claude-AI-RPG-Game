@@ -42,7 +42,9 @@ python3 werkzeuge/analyze.py --root kampagnen --out /tmp/ow-audit \
   --engine "$A" --engine "$P" --engine "$W1" --engine "$W2" --engine "$W3"
 python3 werkzeuge/compare.py /tmp/ow-audit > /tmp/ow-audit/vergleich.json
 python3 werkzeuge/settle.py /tmp/ow-audit kosten kampagnen
-python3 werkzeuge/brief.py kampagnen
+python3 werkzeuge/brief.py kampagnen > /tmp/ow-audit/erzaehlhilfe.tsv
+python3 werkzeuge/hud_issues.py kampagnen > /tmp/ow-audit/hud-hinweise.tsv
+python3 werkzeuge/orte.py /tmp/ow-audit > /tmp/ow-audit/orte.tsv
 ```
 
 Der [Auswerter](werkzeuge/analyze.py) prüft den Quellhash, liest die tatsächlichen Host-Ereignisse und faltet die gespeicherten Zustände schrittweise und vollständig. Das ist von der erneuten Verarbeitung der aufgezeichneten Modellantworten und vom realen ST-Reload zu unterscheiden. Für die Runner-Prüfung in separaten Kopien am jeweiligen Repository-Stamm zuerst `git apply /pfad/werkzeuge/continuation.patch` anwenden, außer bei Basalt anschließend auch `git apply /pfad/werkzeuge/replayfix.diff`. Produkt und Inhalt bleiben dabei gleich. Dann etwa für Scout
@@ -83,3 +85,35 @@ Hier waren die Eber bereits durch die Erzählung aufgetaucht. Für die konkrete 
 ![W3 zeigt in Ashs Atlas die Reisezeiten direkt an den Treffern.](bilder/Ash/M4-S14.png)
 
 Im [zweiten Durchgang](bilder/stage-w3.log) wurden mit dem W3-Save von Ash die Menüs S11–15 erneut geöffnet. Der Filter „Hunters“ zeigt 26 Reviere in Caelreth. Die 145 Minuten nach Readers’ Bend stehen bereits in der Liste und stimmen mit der [Detailplanung](bilder/Ash/M4-S15.png) überein. Das ist bei einer Entscheidung zwischen diesem Ort und Loom Bends mit 385 Minuten ein Unterschied von vier Stunden. Auch diese fünf Bilder stammen aus einer nachträglichen Sichtprüfung ohne Spielaktion oder Provider.
+
+## Vier wichtige Momente nach dem Laden
+
+Für diese Aufnahmen wurde der jeweilige Originalchat bis zur genannten Nachricht in die korrekte Version geladen. Der [Bildlauf](werkzeuge/screens-final) gleicht die Chatprojektion vor und nach der Darstellung ab. Die Perspektive ist die neu geöffnete Bühne. Menüposition, Scrollstand und Grafik müssen nicht exakt dem ursprünglichen Augenblick entsprechen. Keine neue Spieleingabe, keine Anbieteraufrufe.
+
+### Flint · [M96, W2](bilder/still-Flint.log)
+
+![Im fünften Abschnitt der Blackroot Press entdecken Alaric und Osric Old Bristle. Der Meister hat den Spieler bemerkt.](bilder/Flint/M96.png)
+
+Die Heimlichkeit ist gescheitert. Osric und der Meister sind vor Beginn des Kampfs sichtbar. Die Schaltflächen für den Rückweg und den Ausgang helfen bei der Orientierung. Das abstrakte Symbol für Old Bristle vermittelt wenig von der Masse und dem Panzer aus der Szene.
+
+### Kite · [M100, W2](bilder/still-Kite.log)
+
+![Kite und Melusine bei der Rückkehr zum Scree Sentinel am dritten Tag um 7.45 Uhr.](bilder/Kite/M100.png)
+
+Der feine Dolch, die gestiegenen Lebenspunkte und Melusine sind sofort zu sehen. Die Erzählung lässt offen, ob es derselbe Gegner ist. Der erneute Kontakt mit derselben ID lässt sich im [Kampfverlauf](auswertung/foes.tsv) nachprüfen.
+
+### Ash · [M88, W3](bilder/still-AshB.log)
+
+![An den Messkanälen sehen Anstice und Alaric einen Reiher und zwei ungestörte Biber.](bilder/AshB/M88.png)
+
+Bei beiden Bibern stimmt „Unaware“ mit der heimlichen Beobachtung überein. Das allgemeine Motiv einer Wiese und das Symbol für einen Reiher vermitteln wenig vom Leben am Wasser. Mit den Beschriftungen A und B lassen sich die beiden Tiere eindeutig auswählen.
+
+### Briar · [M84, W3](bilder/still-Briar.log)
+
+![Der Bericht spricht von neun Goblins. Vier sind auf der Bühne im Bild. Die Anwesenheitsliste meldet elf Personen und Kreaturen.](bilder/Briar/M84.png)
+
+Die rechte Spalte zeigt zugleich neue Position, vergangene Zeit, erfolgreiche Schleichprobe und unvollständige Übernahme. „Nine to two“ passt zum gespeicherten Zustand. In dieser Ansicht sind nur vier der neun Goblins gleichzeitig zu sehen. Der Hintergrund zeigt ein offenes Flussufer, obwohl der Text in einer unterirdischen Kammer spielt. In der freien Erkundung würde mir ein grob passender Innenraum und ein sichtbarer Hinweis auf weitere Gegner mehr helfen als ein zusätzlicher Absatz zur Höhle.
+
+![Remy mit dem Merkmal „captive“ und alle neun feindlichen Goblins in der Anwesenheitsliste.](bilder/Briar/M84-S175.png)
+
+Die [beiden wiederholten Klicks](bilder/briar-present.log) öffnen erst [Maels gemeinsame Geschichte](bilder/Briar/M84-S174.png) und dann Remys Eintrag. Der erste nennt die beiden gemeinsamen Kämpfe. Der zweite bietet „Talk“, „Trade“, „Give item“, „Invite“ und „Mark as target“ an. Ein eigener Befreiungsversuch ist hier nicht sichtbar. Keine dieser Aktionen wurde ausprobiert. Ob der Gefangene tatsächlich handeln könnte und wie die Bewacher reagieren würden, bleibt offen.

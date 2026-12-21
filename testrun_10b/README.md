@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**Open World Gameplay · Experiment ab A0 .334** · [Abschlussbericht](openrouter-20261221-open-world-gameplay/ABSCHLUSSBERICHT.md) · [Entwicklung bis W3](openrouter-20261221-open-world-gameplay/EXPERIMENTE.md) · [Befunde](openrouter-20261221-open-world-gameplay/BEFUNDE.md) · [Spielberichte, Originale, Kosten und Replay](openrouter-20261221-open-world-gameplay/README.md). Neun Partien auf fünf Ständen mit 380 Eingaben und 38 Kämpfen. Freie Gruppenjagd, Lager, Abenteurer und ein neu erzeugter Dungeon mit fünf erkundeten Räumen. 0,460899614 USD. Produktstand ausschließlich auf dem Experimentzweig. Gegenreview und Nutzerfreigabe offen.
+
 **A0 .334 · World Explorer ohne Gilde** · [Abschlussbericht](openrouter-20261220-world-explorer-334/ABSCHLUSSBERICHT.md) · [Befunde](openrouter-20261220-world-explorer-334/BEFUNDE.md) · [GPT-Gegenreview](openrouter-20261220-world-explorer-334/GPT_GEGENREVIEW.md) · [Originale, Kosten und Replay](openrouter-20261220-world-explorer-334/README.md) · [Vorbereitung](vorbereitung-world-explorer/README.md). Drei freie ST-Kampagnen mit 441 Eingaben. 57 besuchte Antwortorte, 15 davon erneut besucht. Länderwechsel und strukturierte Dungeons offen. Keine Produktfreigabe.
 
 **A0 .333 · Restkorrektur** · [GPT-332 und Host-Gegenproben](openrouter-20261220-a0-328/KORREKTUR_333.md)

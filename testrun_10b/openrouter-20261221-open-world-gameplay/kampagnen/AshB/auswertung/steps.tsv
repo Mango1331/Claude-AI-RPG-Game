@@ -1,0 +1,109 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1	27	click	Gather arrows · 1				6783	2459	0.000000000	
+2	29	text	"Ready." I keep my bow slung and follow Anstice quietly around the bend, watching the water for movement as she looks for the lodge.				62999	3678	0.002529658	plan,narrator,extract
+3		click	Read ＋				7120	3223	0.000000000	
+4		click	Collapse				6894	3127	0.000000000	
+5		click	Continue to the Lodge · reported only · remaining 0 Min. · arrive ≈ Day 1, 12:44 (midday)				4002	304	0.000000000	
+6	31	click	Send action				72065	9815	0.001757930	narrator,extract
+7		click	Hunt & scout				6279	3144	0.000000000	
+8		click	Follow the clash of weapons 15 min · Cries for help carry through the wind				5948	2853	0.000000000	
+9	33	click	Send action				55647	2753	0.001740056	narrator,extract
+10		click	Read ↗				8143	4526	0.000000000	
+11		click	Stealth				7372	3682	0.000000000	
+12		click	River Slime B Awareness unclear				5544	2576	0.000000000	
+13		click	Mark target				5686	2502	0.000000000	
+14		click	Power Shot				6861	2921	0.000000000	
+15	35	click	Send action				31622	4803	0.000000000	
+16		click	River Slime A Spotted Alaric Enemy HP 50/50				7556	3454	0.000000000	
+17		click	Power Shot				4351	203	0.000000000	
+18		click	Tactics for Anstice Warburton …				6618	3228	0.000000000	
+19	37	click	Send action				37533	3450	0.001261332	narrator,extract
+20		click	Dismiss				7136	3419	0.000000000	
+21	39	click	Gather arrows · 1				6849	304	0.000000000	
+22	41	text	"From Glassmere by way of the Bend. Alaric and Anstice. How far up this river do those slimes go? We hoped to leave the beavers alone."				62443	4882	0.002332842	plan,narrator,extract
+23		click	5 Points				9601	5720	0.000000000	
+24		click	Agility increase				6181	2481	0.000000000	
+25		click	Agility increase				3759	304	0.000000000	
+26		click	Agility increase				3460	306	0.000000000	
+27		click	Agility increase				3295	203	0.000000000	
+28		click	Agility increase				3644	232	0.000000000	
+29	43	click	Assign points				10418	2885	0.000000000	
+30		click	River Slime D Awareness unclear				5448	2337	0.000000000	
+31		click	Mark target				5737	2536	0.000000000	
+32		click	Power Shot				6966	2427	0.000000000	
+33	45	click	Send action				40832	2824	0.001338072	forge,narrator,extract
+34		click	Dismiss				7386	3664	0.000000000	
+35		click	1 Offer				4636	202	0.000000000	
+36		click	Accept…				6890	3136	0.000000000	
+37	47	click	Yes, select				10900	2496	0.000000000	
+38		click	Dismiss				7153	3567	0.000000000	
+39		click	Rest				4434	322	0.000000000	
+40		click	Rest				7776	4488	0.000000000	
+41	49	text	"Hiltrude, can we rest here two hours before we head out? I can spare some gel to show your keeper what came out from under the boats."				71404	205	0.002649138	plan,narrator,extract
+42		click	Rest				7300	3580	0.000000000	
+43		choose	Rest duration	2			3448	207	0.000000000	
+44	51	click	Start rest				52996	3504	0.001570708	narrator,extract
+45	53	text	I move into the sun. "Take my shade. Hiltrude gave us water when we needed it. Keep the little ones away from the foam though. Slimes hid under those boats."				62064	4372	0.002388796	plan,narrator,extract
+46		click	⚖Trade2				7746	3571	0.000000000	
+47		choose	Goods and bids	1			5799	2787	0.000000000	
+48		choose	Other party	1			6430	3269	0.000000000	
+49		click	Add Small Pouch · Stock 1				3443	307	0.000000000	
+50		click	Add Small Pouch · Stock 1				5923	2872	0.000000000	
+51		choose	Goods and bids	1			3050	317	0.000000000	
+52	55	click	Ask about stock				43027	2750	0.001623488	narrator,extract
+53		click	Offer · Padgett				5617	2829	0.000000000	
+54		click	Add · sail-length of oiled canvas, grey-green, cut off a boat cover, sheds rain				5331	2617	0.000000000	
+55		click	Add · coil of tarred hemp rope, a dozen fathoms				2882	201	0.000000000	
+56	57	click	Buy · 5 Gold				22352	2505	0.001259774	narrator,extract
+57		click	Dismiss				7881	4328	0.000000000	
+58	59	text	"Dinner it is. First let us warn Brandt." I take the path behind the smokehouse, avoiding the third step, and call out for the keeper.				72435	201	0.002811328	plan,narrator,extract
+59	61	text	I go down to the landing with a lump of gel on my palm. "Brandt? Five river slimes on the bank today. Mind the foam around the boats!"				43994	4113	0.002251884	plan,narrator,extract
+60	63	text	I keep high and clear of that strange foam and follow the fresh prints upriver with Anstice, bow in hand. I listen for any cry for help.				73306	4065	0.002780282	plan,narrator,extract
+61	65	text	"Both of you, off the bank! Slimes in the foam. Five came out at the Lodge. Let the reeve sort water rights, we can cover you!" I put the gel away.				55857	4402	0.002608280	plan,narrator,extract
+62		click	River Slime A Awareness unclear				5188	2840	0.000000000	
+63		click	Mark target				4590	2357	0.000000000	
+64		click	People				4849	2815	0.000000000	
+65		click	Brandt Nearby · keeper				5530	3244	0.000000000	
+66		click	Give item				5065	2421	0.000000000	
+67		click	F-Rank River Slime Gel · Material · Rank F · 15				5291	3261	0.000000000	
+68		click	Details & actions				2477	201	0.000000000	
+69		choose	Anstice Warburton Riverman Brandt	2			5104	2666	0.000000000	
+70		click	Give…				2684	302	0.000000000	
+71	67	click	Give now				52923	2916	0.002237328	narrator,extract,extract
+72		click	Dismiss				5923	3471	0.000000000	
+73		click	Inventory				2429	202	0.000000000	
+74		click	Back to stage				5833	3588	0.000000000	
+75		click	Atlas				2379	201	0.000000000	
+76		click	fishery at Millwold				5282	3217	0.000000000	
+77		click	Plan journey 15 Min.				6606	3216	0.000000000	
+78		choose	How to use your message	1			7272	4767	0.000000000	
+79	69	text	I lower my bow. "Anstice, you must know your way around Millwold. Where do they fry the best fish? My treat, remember?"				48136	222	0.001651516	narrator,extract
+80		click	Combat				5144	2743	0.000000000	
+81		click	Show all travel options on the map				6998	4795	0.000000000	
+82		click	the Kettle family's fry house 15 Min.				4838	2437	0.000000000	
+83		choose	How to use your message	1			7923	5397	0.000000000	
+84	71	text	I call to the boy in passing. "Mind that foam, there are slimes up at the Bend. Tell your folks." Then to Anstice, "Brave, of course."				37175	100	0.001636568	narrator,extract
+85	73	text	"Hungry beast-hunters!" I grin. "How much for a plate of pike and one of perch, for the two of us? We can share, Anstice."				22388	3934	0.001830968	plan,narrator,extract
+86		click	Offer · Fry-House Keeper				5579	3135	0.000000000	
+87		click	Add · plate of pike				4613	2356	0.000000000	
+88		click	Add · plate of perch				2478	202	0.000000000	
+89	75	click	Buy · 3 Gold				20256	2411	0.001183474	narrator,extract
+90		click	Dismiss				6294	3837	0.000000000	
+91	77	text	I finish my pike, grinning at Anstice over the sauce. "So, if you could take that book anywhere tomorrow, where would you go?"				62845	202	0.002849702	plan,narrator,extract,extract
+92		click	Inventory				6213	3771	0.000000000	
+93		click	Back to stage				5839	3331	0.000000000	
+94	79	text	"Why wait until tomorrow? We could watch the beavers tonight, from the dry bank. I have that canvas and rope for a hide." I return our empty plates.				41614	203	0.002387650	plan,narrator,extract
+95		click	Dismiss				5477	3033	0.000000000	
+96		click	Inventory				2611	102	0.000000000	
+97		click	Back to stage				5104	2814	0.000000000	
+98		click	Show all travel options on the map				2350	101	0.000000000	
+99		click	fishery at Millwold 15 Min.				5704	2927	0.000000000	
+100		choose	How to use your message	1			6347	4067	0.000000000	
+101	81	text	"Deal. You have your word with the clerk, I will be right outside with the rope." I shoulder the coil and follow Anstice.				82688	201	0.002759922	narrator,extract,extract
+102		click	Show all travel options on the map				5329	3184	0.000000000	
+103		click	measuring channels 15 Min.				4830	2441	0.000000000	
+104		choose	How to use your message	1			5314	3232	0.000000000	
+105	83	text	I keep my footsteps light. "Lead on. Let us find high dry ground with the breeze off the water and a clear view of those channels."				32849	105	0.001535778	narrator,extract
+106	85	text	I loop the tarred rope around the hornbeam and stretch the oiled canvas low against the slope, leaving a viewing slit for us. "A box for two, madam."				36003	3429	0.002067048	plan,narrator,extract
+107	87	text	I stay perfectly still, bow put away, watching the bank through our slit. Whatever comes up, I want Anstice to see it at work undisturbed.				64396	18703	0.002433778	plan,narrator,extract
+108		stop					5339	2921	0.000000000	

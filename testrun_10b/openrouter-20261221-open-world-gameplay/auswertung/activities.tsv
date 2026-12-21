@@ -1,0 +1,14 @@
+run	M	S	input	activity	actualMinutes	location	hpBefore	hpAfter	mpBefore	mpAfter	staBefore	staAfter	pulse
+Ember	57	122	#rest until dawn	rest	582	Duskreach	73	105	60	60	92	100	closed
+Ember	83	165	#rest until dawn	rest	1233	The Eel Nets	27	130	60	60	61	100	closed
+Ember	137	260	#rest until dawn	rest	66	Quarry below Kiln Banks	38	52	60	60	79	100	open.strange
+Flint	45	103	#rest until dawn	rest	437	Crown’s Tail	55	105	77	120	100	100	closed
+Flint	67	146	#rest until noon	rest	208	Crown’s Tail	105	110	76	152	100	100	closed
+Flint	81	170	#field rune Echo at Blackroot Press of Crown’s Tail (cycle 1)	rune coffer	5	part 2 of level 1	110	110	143	143	100	100	absent
+Kite	43	93	#rest until morning	rest	625	Glassmere	71	110	60	60	100	100	closed
+Kite	75	157	#rest until noon	rest	122	The Waterglass	62	84	60	60	72	100	closed
+Kite	97	213	#rest until dawn	rest	788	Ferryman’s Blue	84	140	60	60	80	100	closed
+Reed	71	119	#rest 30	rest	30	Knowles' farmstead	80	84	61	67	100	100	closed
+Ash	51	103	#rest 120	rest	120	the Lodge	80	90	60	60	25	100	open.meeting
+Briar	29	62	#rest 120	rest	120	Miller’s Run	72	92	60	60	66	100	closed
+Briar	75	169	#rest until dawn	rest	628	The Timber Levy	45	135	60	60	48	100	open.meeting

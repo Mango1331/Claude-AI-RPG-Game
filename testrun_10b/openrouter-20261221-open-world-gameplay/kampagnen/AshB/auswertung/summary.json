@@ -1,0 +1,384 @@
+{
+ "campaign": "7e22eb1f-ba66-4bbb-b3a4-aa9c4417f779",
+ "complete": true,
+ "steps": 108,
+ "local": 82,
+ "inputs": 31,
+ "elapsedMs": 1818351,
+ "text": 17,
+ "ui": 90,
+ "issues": [
+  {
+   "step": 2,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 19,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 22,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 41,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 44,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 45,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 52,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 58,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 61,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 79,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 84,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 85,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 94,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 101,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 105,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 106,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 107,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 108,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 292459
+  },
+  "plan": {
+   "calls": 13,
+   "tokens": 193869,
+   "usd": 0.008787028,
+   "ms": 48795
+  },
+  "narrator": {
+   "calls": 26,
+   "tokens": 375191,
+   "usd": 0.018801237999999998,
+   "ms": 263291
+  },
+  "extract": {
+   "calls": 29,
+   "tokens": 386302,
+   "usd": 0.02586363,
+   "ms": 642238
+  },
+  "forge": {
+   "calls": 1,
+   "tokens": 366,
+   "usd": 0.000025404,
+   "ms": 2055
+  }
+ },
+ "totals": {
+  "calls": 177,
+  "tokens": 955728,
+  "usd": 0.053477300000000005
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 41,
+  "creation.class_selected": 1,
+  "outcome.recorded": 41,
+  "creation.completed": 1,
+  "cmd.interpreted": 32,
+  "place.created": 9,
+  "intent.set": 12,
+  "cmd.resolved": 30,
+  "pulse.rolled": 26,
+  "scene.moved": 9,
+  "place.updated": 17,
+  "time.advanced": 23,
+  "thread.set": 17,
+  "memory.recorded": 48,
+  "pulse.outcome": 29,
+  "extract.applied": 33,
+  "check.recorded": 6,
+  "entity.created": 22,
+  "entity.updated": 67,
+  "scene.entered": 28,
+  "scene.tactical": 6,
+  "helper.agreement": 2,
+  "scene.awareness": 19,
+  "fact.asserted": 40,
+  "entity.sheet_set": 2,
+  "encounter.started": 4,
+  "resource.changed": 23,
+  "item.changed": 9,
+  "ammo.loaded": 9,
+  "entity.status": 9,
+  "knowledge.gained": 38,
+  "encounter.updated": 3,
+  "xp.changed": 7,
+  "level.up": 4,
+  "skill.progress": 6,
+  "career.recorded": 4,
+  "encounter.ended": 4,
+  "scene.position": 11,
+  "object.created": 15,
+  "ammo.recoverable": 4,
+  "delta.rejected": 40,
+  "party.agreement": 1,
+  "party.member": 1,
+  "item.equipped": 2,
+  "stat.assigned": 9,
+  "object.added": 3,
+  "ammo.recovered": 2,
+  "growth.noted": 1,
+  "growth.evidence": 1,
+  "growth.offered": 1,
+  "decision.opened": 1,
+  "passive.defined": 1,
+  "passive.gained": 1,
+  "growth.decided": 1,
+  "decision.closed": 1,
+  "feature.set": 2,
+  "claim.created": 1,
+  "fact.ended": 1,
+  "offer.created": 2,
+  "transaction.completed": 2,
+  "coin.changed": 2,
+  "offer.closed": 2,
+  "object.moved": 3
+ },
+ "revision": "76af9647445a38f33979b2efbdfeea614b07e66a390b39c35770314cdaadd69b",
+ "state": "1445329f1a9ea8299714e022dad7b54a2f8c36653e0a3c480eea6f0b430bc525",
+ "raw": true,
+ "messages": 89,
+ "eventsMessages": 78,
+ "eventTotal": 793,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 1111
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.caelreth",
+  "sheet": {
+   "level": 3,
+   "class": "rogue",
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 14,
+    "INT": 5,
+    "PER": 8,
+    "WIL": 5
+   },
+   "skills": {
+    "rogue.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "rogue.evasive_step": {
+     "prof": 1,
+     "pp": 0
+    },
+    "ranger.power_shot": {
+     "prof": 1,
+     "pp": 72
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 15,
+    "obj.loot.river_slime.gel.f": 14,
+    "obj.t57.sail_length_of_oiled_canvas_grey_green_cut_off_a_boat_cover_sheds_rain": 1,
+    "obj.t57.coil_of_tarred_hemp_rope_a_dozen_fathoms": 1
+   },
+   "gold": 42,
+   "xp": 240,
+   "free_points": 0,
+   "hp": 90,
+   "mp": 60,
+   "sta": 100,
+   "quiver": {
+    "load": {
+     "standard_arrow": 15
+    },
+    "active": null
+   },
+   "invested": {
+    "AGI": 8,
+    "PER": 2
+   },
+   "passives": {
+    "dyn.passive_steady_point": {
+     "id": "dyn.passive_steady_point",
+     "name": "Steady Aim",
+     "quality": "ordinary",
+     "scope": "combat",
+     "condition": null,
+     "effects": [
+      {
+       "kind": "crit_pp",
+       "value": 6
+      }
+     ]
+    }
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.caelreth",
+  "place": "measuring channels",
+  "at": "loc.star_basin.readers_bend.measuring_channels",
+  "present": [
+   "pc",
+   "npc.foray.4",
+   "mon.heron",
+   "mon.monpondbeaver_1",
+   "mon.monpondbeaver_2"
+  ],
+  "positions": {
+   "npc.foray.4": {
+    "band": "SHORT",
+    "cover": "none"
+   },
+   "mon.heron": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.monpondbeaver_1": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.monpondbeaver_2": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "mon.monpondbeaver_1": "unaware",
+   "mon.monpondbeaver_2": "unaware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.glassmere.verge",
+   "loc.star_basin.readers_bend",
+   "loc.star_basin.readers_bend.the_lodge",
+   "loc.star_basin.readers_bend.the_landing_below_the_lodge",
+   "loc.star_basin.readers_bend.fishery_at_millwold",
+   "loc.star_basin.readers_bend.the_kettle_familys_fry_house",
+   "loc.star_basin.readers_bend.fishery_at_millwold"
+  ],
+  "since": {
+   "npc.foray.4": 39,
+   "mon.heron": 40,
+   "mon.monpondbeaver_1": 41,
+   "mon.monpondbeaver_2": 41
+  },
+  "relevant": [],
+  "threats": []
+ }
+}

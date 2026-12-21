@@ -1,0 +1,84 @@
+run	M	S	minute	realm	id	place	return	atlas	source
+Basalt	0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	False		content
+Basalt	6	9	680	realm.duskreach	loc.wain_hills.the_stag_roads	The Stag Roads	False	dusk-01c	engine
+Basalt	12	24	855	realm.duskreach	loc.ashbridge.umland	Ashbridge countryside	False		content
+Lore	0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	False		content
+Lore	6	8	585	realm.valedorn_crown	loc.alderwatch.cider_orchard	cider orchard	False		reply
+Lore	8	10	610	realm.valedorn_crown	loc.alderwatch.beyond_the_orchard	beyond the orchard	False		reply
+Lore	10	14	655	realm.valedorn_crown	loc.alderwatch.umland.bell_vale_woods	Bell Vale woods	False		reply
+Lore	30	54	771	realm.valedorn_crown	loc.alderwatch.umland.my_branch_on_the_old_cart_road	my branch on the old cart road	False		reply
+Lore	36	63	811	realm.valedorn_crown	loc.alderwatch.umland.rat_run_beneath_the_cart_road	rat run beneath the cart road	False		reply
+Lore	38	64	826	realm.valedorn_crown	loc.alderwatch.umland	Alderwatch countryside	False		content
+Scout	0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	False		content
+Scout	6	12	665	realm.caelreth	loc.spring_hills.spill_meadows	Spill Meadows	False	cael-05a	engine
+Ember	0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	False		content
+Ember	6	21	610	realm.duskreach	loc.ashbridge_march.plover_reach	Plover Reach	False	dusk-04c	engine
+Ember	38	89	908	realm.duskreach	loc.ashbridge	Ashbridge	False		content
+Ember	44	95	923	realm.duskreach	loc.ashbridge.hunters_exchange	Hunter's Exchange	False		reply
+Ember	50	102	938	realm.duskreach	loc.ashbridge.garvins_smithy	Garvin's smithy	False		reply
+Ember	54	114	1217	realm.duskreach	realm.duskreach	Duskreach	False		content
+Ember	60	124	1946	realm.duskreach	loc.drowned_heel.the_eel_runs	The Eel Runs	False	dusk-13d	engine
+Ember	64	130	1991	realm.duskreach	loc.camp.dusk_13d	The Eel Nets	False		engine
+Ember	86	169	3286	realm.duskreach	realm.duskreach	Duskreach	True		content
+Ember	94	182	3681	realm.duskreach	loc.ashbridge	Ashbridge	True		content
+Ember	100	189	3696	realm.duskreach	loc.ashbridge.hunters_exchange	Hunter's Exchange	True		reply
+Ember	104	197	3711	realm.duskreach	loc.ashbridge.garvins_smithy	Garvin's smithy	True		reply
+Ember	112	213	4001	realm.duskreach	loc.wain_hills.kiln_banks	Kiln Banks	False	dusk-01a	engine
+Ember	122	229	4061	realm.duskreach	loc.camp.dusk_01a	The Timber Levy	False		engine
+Ember	134	255	4082	realm.duskreach	loc.wain_hills.kiln_banks.quarry_below_kiln_banks	Quarry below Kiln Banks	False		reply
+Flint	0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	False		content
+Flint	6	22	675	realm.valedorn_crown	loc.charter_banks.ploughwake	Ploughwake	False	vale-07c	engine
+Flint	18	48	766	realm.valedorn_crown	loc.charter_banks.ploughwake.the_far_side_of_the_channel	the far side of the channel	False		reply
+Flint	20	50	781	realm.valedorn_crown	loc.charter_banks.ploughwake	Ploughwake	True	vale-07c	engine
+Flint	22	53	796	realm.valedorn_crown	loc.charter_banks.ploughwake.the_general_store	the general store	False		reply
+Flint	32	76	969	realm.valedorn_crown	realm.valedorn_crown	Valedorn Crown	False		content
+Flint	44	100	1363	realm.valedorn_crown	loc.crowns_tail	Crown’s Tail	False	vale-15d	reply
+Flint	70	148	2220	realm.valedorn_crown	loc.ruin_fa188127	Blackroot Press of Crown’s Tail	False		engine
+Flint	72	151	2235	realm.valedorn_crown	loc.ruin_fa188127.l1_s1	part 1 of level 1	False		dungeon
+Flint	80	168	2261	realm.valedorn_crown	loc.ruin_fa188127.l1_s2	part 2 of level 1	False		dungeon
+Flint	88	175	2286	realm.valedorn_crown	loc.ruin_fa188127.l1_s3	part 3 of level 1	False		dungeon
+Flint	92	179	2301	realm.valedorn_crown	loc.ruin_fa188127.l1_s4	part 4 of level 1	False		dungeon
+Flint	96	183	2326	realm.valedorn_crown	loc.ruin_fa188127.l1_s5	part 5 of level 1	False		dungeon
+Flint	106	207	2342	realm.valedorn_crown	loc.ruin_fa188127.l1_s3	part 3 of level 1	True		dungeon
+Flint	114	217	2358	realm.valedorn_crown	loc.ruin_fa188127.l1_s4	part 4 of level 1	True		dungeon
+Flint	118	223	2380	realm.valedorn_crown	loc.ruin_fa188127.l1_s5	part 5 of level 1	True		dungeon
+Flint	122	231	2405	realm.valedorn_crown	loc.ruin_fa188127.l1_s4	part 4 of level 1	True		dungeon
+Flint	124	233	2420	realm.valedorn_crown	loc.ruin_fa188127.l1_s3	part 3 of level 1	True		dungeon
+Flint	128	236	2435	realm.valedorn_crown	loc.ruin_fa188127	Blackroot Press of Crown’s Tail	True		engine
+Flint	132	241	2485	realm.valedorn_crown	loc.crowns_tail	Crown’s Tail	True	vale-15d	reply
+Kite	0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	False		content
+Kite	6	20	795	realm.caelreth	loc.blue_loom	Blue Loom	False	cael-08	engine
+Kite	18	41	901	realm.caelreth	loc.blue_loom.room_behind_the_wool_loft	Room behind the wool loft	False		reply
+Kite	22	48	916	realm.caelreth	loc.blue_loom	Blue Loom	True	cael-08	engine
+Kite	32	75	1022	realm.caelreth	loc.blue_loom.room_behind_the_wool_loft	Room behind the wool loft	True		reply
+Kite	38	84	1295	realm.caelreth	loc.glassmere	Glassmere	False		content
+Kite	46	94	1935	realm.caelreth	loc.glassmere.fossey	Fossey	False		reply
+Kite	58	123	2020	realm.caelreth	loc.spring_hills.the_waterglass	The Waterglass	False	cael-05c	engine
+Kite	86	180	2361	realm.caelreth	loc.glassmere_lakelands.ferrymans_blue	Ferryman’s Blue	False	cael-06a	engine
+Kite	100	217	3345	realm.caelreth	loc.spring_hills.the_waterglass	The Waterglass	True	cael-05c	engine
+Kite	112	263	3421	realm.caelreth	loc.glassmere.fossey	Fossey	True		reply
+Kite	114	264	3436	realm.caelreth	loc.glassmere.the_smiths_forge_house	the smith's forge-house	False		reply
+Reed	0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	False		content
+Reed	12	17	568	realm.valedorn_crown	loc.alderwatch.knowles_orchard_rows	Knowles' orchard rows	False		reply
+Reed	32	62	607	realm.valedorn_crown	loc.alderwatch.knowles_farmstead	Knowles' farmstead	False		reply
+Reed	46	91	630	realm.valedorn_crown	loc.alderwatch.the_old_quarry_workings	the old quarry workings	False		reply
+Reed	68	116	717	realm.valedorn_crown	loc.alderwatch.knowles_farmstead	Knowles' farmstead	True		reply
+Reed	76	127	782	realm.valedorn_crown	loc.bell_vale	Bell Vale	False	vale-09c	reply
+Reed	90	154	898	realm.valedorn_crown	loc.alderwatch.oldfields	Oldfield's	False		reply
+Ash	0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	False		content
+Ash	6	18	685	realm.caelreth	loc.star_basin.readers_bend	Readers’ Bend	False	cael-09b	engine
+Ash	32	65	764	realm.caelreth	loc.star_basin.readers_bend.the_lodge	the Lodge	False		reply
+Ash	62	118	931	realm.caelreth	loc.star_basin.readers_bend.the_landing_below_the_lodge	the landing below the Lodge	False		reply
+Ash	70	138	961	realm.caelreth	loc.star_basin.readers_bend.fishery_at_millwold	fishery at Millwold	False		reply
+Ash	72	143	976	realm.caelreth	loc.star_basin.readers_bend.the_kettle_familys_fry_house	the Kettle family's fry house	False		reply
+Ash	82	160	991	realm.caelreth	loc.star_basin.readers_bend.fishery_at_millwold	fishery at Millwold	True		reply
+Ash	84	164	1006	realm.caelreth	loc.star_basin.readers_bend.measuring_channels	measuring channels	False		reply
+Briar	0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	False		content
+Briar	6	22	545	realm.duskreach	loc.ashbridge	Ashbridge	False		content
+Briar	10	24	560	realm.duskreach	loc.ashbridge.the_apothecary	the apothecary	False		reply
+Briar	14	31	575	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	True		content
+Briar	16	34	635	realm.duskreach	loc.millers_run	Miller’s Run	False	dusk-04a	reply
+Briar	32	69	860	realm.duskreach	realm.duskreach	Duskreach	False		content
+Briar	42	92	1087	realm.duskreach	loc.wain_hills.kiln_banks	Kiln Banks	False	dusk-01a	engine
+Briar	58	127	1151	realm.duskreach	loc.camp.dusk_01a	The Timber Levy	False		engine
+Briar	84	173	1840	realm.duskreach	loc.wain_hills.kiln_banks.the_worked_crevice_seam_in_the_crest	the worked crevice seam in the crest	False		reply

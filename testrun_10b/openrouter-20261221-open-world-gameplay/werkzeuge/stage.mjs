@@ -31,6 +31,10 @@ try{
         const here=async()=>compare('view unchanged',projected,project(await d.chat()));
         await here();
         console.log({m,br,state:fold(prefix),viewport:d.page.viewportSize()});
+        if (first===last+1) {
+            await d.page.screenshot({path:path.join(out,'M'+m+'.png')});
+            await here();
+        }
         for(let i=first;i<=last;i++){
             const st=recording.steps[i-1];
             assert.ok(st && !st.inputs.length && st.action.kind==='click' && st.calls.length===1 && !st.action.next);

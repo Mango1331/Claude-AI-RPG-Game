@@ -1,0 +1,1461 @@
+run	S	M	segment	segmentS	kind	choice	value	roles	ms	decision_ms	wait_ms
+Basalt	1	[1]	Basalt	1	click	Choose Warrior		[]	10787	5143	5644
+Basalt	2	[]	Basalt	2	click	Cleave 10 STA · ENGAGED · Physical / Area · Area		[]	5502	3350	2152
+Basalt	3	[]	Basalt	3	click	Charge 8 STA · ENGAGED · Offensive / Utility		[]	2338	201	2137
+Basalt	4	[3]	Basalt	4	click	Send selection		[]	3741	211	3530
+Basalt	5	[]	Basalt	5	click	Atlas		[]	2323	203	2120
+Basalt	6	[]	Basalt	6	click	The Stag Roads		[]	6543	4844	1699
+Basalt	7	[]	Basalt	7	click	Stealth		[]	5238	3426	1812
+Basalt	8	[]	Basalt	8	click	Plan journey · The Stag Roads · 140 min		[]	2058	201	1857
+Basalt	9	[5]	Basalt	9	click	Send action		"[""narrator"",""extract""]"	16965	100	16865
+Basalt	10	[]	Basalt	10	click	Atlas		[]	8862	6546	2316
+Basalt	11	[]	Basalt	11	click	Look for tracks		[]	2320	103	2217
+Basalt	12	[7]	Basalt	12	click	Send action		"[""narrator"",""extract""]"	30191	203	29988
+Basalt	13	[9]	Basalt	13	text	i stalk the wolves downwind keeping to cover		"[""plan"",""narrator"",""extract""]"	49603	19724	29879
+Basalt	14	[]	Basalt	14	click	Wain Wolf A Unaware		[]	5723	3414	2309
+Basalt	15	[]	Basalt	15	click	Mark target		[]	4876	2818	2058
+Basalt	16	[]	Basalt	16	click	Charge		[]	2337	201	2136
+Basalt	17	[]	Basalt	17	click	Remove		[]	6987	4836	2151
+Basalt	18	[]	Basalt	18	click	Combat		[]	2096	101	1995
+Basalt	19	[]	Basalt	19	click	Atlas		[]	2078	201	1877
+Basalt	20	[]	Basalt	20	click	Rust Reeds		[]	17824	16033	1791
+Basalt	21	[]	Basalt	21	click	Sickle Pools		[]	7293	5345	1948
+Basalt	22	[]	Basalt	22	click	Miller’s Run		[]	5161	3223	1938
+Basalt	23	[]	Basalt	23	click	Plan journey 90 Min.		[]	6374	3774	2600
+Basalt	24	[11]	Basalt	24	click	Send action		"[""narrator"",""extract""]"	25208	203	25005
+Basalt	25	[]	Basalt	25	click	Atlas		[]	15863	13904	1959
+Basalt	26	[]	Basalt	26	click	Explore area		[]	2324	201	2123
+Basalt	27	[13]	Basalt	27	click	Send action		"[""narrator"",""extract""]"	25534	201	25333
+Basalt	28	[]	Basalt	28	click	Robber Spotted Alaric		[]	27351	25287	2064
+Basalt	29	[]	Basalt	29	click	Mark target		[]	2608	201	2407
+Basalt	30	[]	Basalt	30	click	Charge		[]	2461	201	2260
+Basalt	31	[15]	Basalt	31	click	Send action		"[""narrator"",""extract""]"	58010	43886	14124
+Basalt	32	[]	Basalt	32	click	Retreat & negotiation		[]	13662	11219	2443
+Basalt	33	[]	Basalt	33	click	Flee (full turn)		[]	7116	4147	2969
+Basalt	34	[17]	Basalt	34	click	Send action		"[""narrator"",""extract""]"	19209	201	19008
+Basalt	35	[]	Basalt	35	click	Rest		[]	34038	30415	3623
+Lore	1	[]	Lore	1	click	Mage Basic Attack · INT · WIL		[]	4659	2756	1903
+Lore	2	[1]	Lore	2	click	Choose Mage		[]	2672	212	2460
+Lore	3	[]	Lore	3	click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area		[]	7472	5774	1698
+Lore	4	[]	Lore	4	click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire		[]	1749	101	1648
+Lore	5	[3]	Lore	5	click	Send selection		[]	2422	201	2221
+Lore	6	[]	Lore	6	click	Atlas		[]	4606	2935	1671
+Lore	7	[]	Lore	7	click	Look for tracks		[]	4570	2827	1743
+Lore	8	[5]	Lore	8	click	Send action		"[""narrator"",""extract""]"	18974	2612	16362
+Lore	9	[]	Lore	9	click	Cider Vole A Awareness unclear		[]	5137	3139	1998
+Lore	10	[7]	Lore	10	text	I leave the voles to their apples. Beyond the orchard I look for signs of a hunting pack, like large paw prints or fresh kills.		"[""plan"",""narrator"",""extract""]"	42466	4546	37920
+Lore	11	[]	Lore	11	click	Show all travel options on the map		[]	8126	6457	1669
+Lore	12	[]	Lore	12	click	Alderwatch countryside		[]	5639	3977	1662
+Lore	13	[]	Lore	13	click	Close book		[]	5330	3496	1834
+Lore	14	[9]	Lore	14	text	I head north on foot into the Bell Vale woods to hunt monsters.		"[""plan"",""narrator"",""extract""]"	18406	101	18305
+Lore	15	[]	Lore	15	click	Stealth		[]	4881	3099	1782
+Lore	16	[]	Lore	16	click	Atlas		[]	6220	4302	1918
+Lore	17	[]	Lore	17	click	Look for tracks		[]	1993	202	1791
+Lore	18	[11]	Lore	18	text	I creep north through the bracken, following the smell of carrion. I watch for predators from behind a tree.		"[""narrator"",""extract""]"	26072	101	25971
+Lore	19	[]	Lore	19	click	Giant Rat A Unaware		[]	8016	6046	1970
+Lore	20	[]	Lore	20	click	Mark target		[]	2027	101	1926
+Lore	21	[]	Lore	21	click	Arcane Wave		[]	4581	2632	1949
+Lore	22	[]	Lore	22	click	Fixed range MEDIUM · Reference Giant Rat A		[]	5013	3027	1986
+Lore	23	[13]	Lore	23	click	Send action		[]	18013	3438	14575
+Lore	24	[]	Lore	24	click	Assign 10 points		[]	5087	3222	1865
+Lore	25	[]	Lore	25	click	Intelligence increase		[]	5525	3556	1969
+Lore	26	[]	Lore	26	click	Intelligence increase		[]	2159	203	1956
+Lore	27	[]	Lore	27	click	Intelligence increase		[]	1939	101	1838
+Lore	28	[]	Lore	28	click	Intelligence increase		[]	2303	201	2102
+Lore	29	[]	Lore	29	click	Perception increase		[]	2158	201	1957
+Lore	30	[]	Lore	30	click	Perception increase		[]	2312	102	2210
+Lore	31	[]	Lore	31	click	Perception increase		[]	2768	102	2666
+Lore	32	[]	Lore	32	click	Willpower increase		[]	2564	308	2256
+Lore	33	[]	Lore	33	click	Willpower increase		[]	1819	101	1718
+Lore	34	[]	Lore	34	click	Willpower increase		[]	2232	202	2030
+Lore	35	[15]	Lore	35	click	Assign points		[]	5236	2801	2435
+Lore	36	[]	Lore	36	click	Atlas		[]	4921	3141	1780
+Lore	37	[]	Lore	37	click	Bell Vale woods Location · Bell Vale · Unmapped		[]	11189	9366	1823
+Lore	38	[]	Lore	38	click	Explore area		[]	5815	3430	2385
+Lore	39	[17]	Lore	39	text	I follow the old cart track deeper into the trees, watching for campfire smoke, bootprints or a passage underground.		"[""narrator"",""extract""]"	34513	202	34311
+Lore	40	[19]	Lore	40	text	I mark the spot by the dust arch with a fallen branch, then follow the smoke north. Who is at the fire? I stay in the trees for a look.		"[""plan"",""narrator"",""extract""]"	46047	7603	38444
+Lore	41	[]	Lore	41	click	Trapper		[]	6634	3951	2683
+Lore	42	[]	Lore	42	click	Talk		[]	5421	3189	2232
+Lore	43	[21]	Lore	43	text	"I wave to the trapper. ""Alaric here! I killed five giant rats. Ever seen an arch of dust on the cart road? Any adventurers exploring there?"""		"[""plan"",""narrator"",""extract""]"	54507	11096	43411
+Lore	44	[]	Lore	44	click	Enoch trapper		[]	6035	3328	2707
+Lore	45	[]	Lore	45	click	Trade		[]	5919	2946	2973
+Lore	46	[]	Lore	46	click	All 2 · F-Rank Giant Rat Pelt		[]	5387	3129	2258
+Lore	47	[23]	Lore	47	click	Request a bid		"[""narrator"",""extract""]"	34213	3222	30991
+Lore	48	[]	Lore	48	click	Trade		[]	6431	4108	2323
+Lore	49	[]	Lore	49	click	Close book		[]	5923	3681	2242
+Lore	50	[25]	Lore	50	text	"""Deal, Enoch."" I sell him both giant rat pelts for his offer of two gold total."		"[""plan"",""narrator"",""extract""]"	23733	209	23524
+Lore	51	[]	Lore	51	click	Offer · Enoch		[]	4741	2814	1927
+Lore	52	[27]	Lore	52	click	Sell · 2 Gold		[]	6519	2539	3980
+Lore	53	[]	Lore	53	click	Close book		[]	6778	3333	3445
+Lore	54	[29]	Lore	54	text	I thank Enoch and return to my branch on the old cart road. I brush away the moss beneath the vanished arch and search for a way underground.		"[""plan"",""narrator"",""extract""]"	50493	201	50292
+Lore	55	[]	Lore	55	click	Stealth		[]	5503	2919	2584
+Lore	56	[]	Lore	56	click	Atlas		[]	2935	227	2708
+Lore	57	[]	Lore	57	click	Look for tracks		[]	7616	4916	2700
+Lore	58	[31]	Lore	58	text	I creep to the mouth of the rat run and peer down. I listen for the pack and look for another way into the tunnels.		"[""narrator"",""extract""]"	44752	222	44530
+Lore	59	[]	Lore	59	click	Cider Vole C Awareness unclear		[]	6669	4359	2310
+Lore	60	[]	Lore	60	click	More…		[]	2453	101	2352
+Lore	61	[]	Lore	61	click	Close book		[]	6564	4652	1912
+Lore	62	[33]	Lore	62	text	I kneel by the stake and use my sleeve to shield the vole. I try to loosen the wire loop enough for it to slip free.		"[""plan"",""narrator"",""extract""]"	24065	101	23964
+Lore	63	[35]	Lore	63	text	I crawl quietly into the rat run beneath the cart road. At the first bend I peek around, ready to back out if the pack turns my way.		"[""plan"",""narrator"",""extract"",""extract""]"	76110	7941	68169
+Lore	64	[37]	Lore	64	text	"I back out slowly, hands open. ""Just a vole, lads. I freed it. No pelts taken. I hunt the big rats. Want some tails in trade for showing me their den?"""		"[""plan"",""narrator"",""extract"",""extract""]"	86465	11714	74751
+Lore	65	[]	Lore	65	click	Snare-Line Man A snare-line man		[]	51670	46881	4789
+Lore	66	[]	Lore	66	click	Give item		[]	3890	210	3680
+Lore	67	[]	Lore	67	click	Details & actions		[]	5776	2854	2922
+Lore	68	[]	Lore	68	click	+		[]	6771	3033	3738
+Lore	69	[]	Lore	69	click	+		[]	4397	204	4193
+Lore	70	[]	Lore	70	click	Give…		[]	4580	315	4265
+Lore	71	[39]	Lore	71	click	Give now		"[""narrator"",""extract""]"	82060	6780	75280
+Lore	72	[]	Lore	72	click	Inventory		[]	9221	6011	3210
+Lore	73	[]	Lore	73	stop			[]	8640	5568	3072
+Scout	1	[]	Scout	1	click	Rogue Basic Attack · AGI · PER		[]	2535	204	2331
+Scout	2	[1]	Scout	2	click	Choose Rogue		[]	4330	313	4017
+Scout	3	[]	Scout	3	click	Reedwatch Shortbow, light armor and 20 arrows in a worn quiver. Shoot through gaps and keep a step in reserve.		[]	6986	4740	2246
+Scout	4	[]	Scout	4	click	Twin Shot 11 STA · MEDIUM · Offensive / Multi-Hit · 2 arrows		[]	4990	3062	1928
+Scout	5	[]	Scout	5	click	Power Shot 12 STA · LONG · Offensive · 1 arrow		[]	2133	202	1931
+Scout	6	[3]	Scout	6	click	Send selection		[]	4214	207	4007
+Scout	7	[]	Scout	7	click	Atlas		[]	2523	203	2320
+Scout	8	[]	Scout	8	click	Singing Banks		[]	7083	5149	1934
+Scout	9	[]	Scout	9	click	Spill Meadows		[]	5309	2949	2360
+Scout	10	[]	Scout	10	click	Stealth		[]	5003	2946	2057
+Scout	11	[]	Scout	11	click	Plan journey · Spill Meadows · 125 min		[]	2796	306	2490
+Scout	12	[5]	Scout	12	click	Send action		"[""narrator"",""extract""]"	37574	110	37464
+Scout	13	[]	Scout	13	click	Hunt & scout		[]	5205	2934	2271
+Scout	14	[]	Scout	14	click	Hunt river slime 45 min · Lv 1–3 · 1–4 possible · floating foam against the flow		[]	5230	2632	2598
+Scout	15	[7]	Scout	15	click	Send action		"[""narrator"",""extract""]"	26999	304	26695
+Scout	16	[]	Scout	16	click	River Slime A Unaware		[]	12485	10201	2284
+Scout	17	[]	Scout	17	click	Mark target		[]	2480	202	2278
+Scout	18	[]	Scout	18	click	Twin Shot		[]	2955	204	2751
+Scout	19	[9]	Scout	19	click	Send action		[]	10749	308	10441
+Scout	20	[]	Scout	20	click	River Slime A Spotted Alaric Enemy HP 24/50		[]	15208	12128	3080
+Scout	21	[]	Scout	21	click	Power Shot		[]	2827	205	2622
+Scout	22	[11]	Scout	22	click	Send action		[]	13662	102	13560
+Scout	23	[]	Scout	23	click	Assign 5 points		[]	6724	4496	2228
+Scout	24	[]	Scout	24	click	Perception increase		[]	7473	5088	2385
+Scout	25	[]	Scout	25	click	Perception increase		[]	2121	203	1918
+Scout	26	[]	Scout	26	click	Perception increase		[]	1908	101	1807
+Scout	27	[]	Scout	27	click	Agility increase		[]	1999	201	1798
+Scout	28	[]	Scout	28	click	Agility increase		[]	1934	201	1733
+Scout	29	[13]	Scout	29	click	Assign points		[]	2682	201	2481
+Scout	30	[]	Scout	30	click	Hunt & scout		[]	17326	15411	1915
+Scout	31	[]	Scout	31	click	Hunt river slime 45 min · Lv 1–3 · 1–4 possible · floating foam against the flow		[]	2018	203	1815
+Scout	32	[15]	Scout	32	click	Send action		"[""narrator"",""extract""]"	44554	203	44351
+Scout	33	[]	Scout	33	click	River Slime B Unaware		[]	9850	7704	2146
+Scout	34	[]	Scout	34	click	Mark target		[]	2557	204	2353
+Scout	35	[]	Scout	35	click	Power Shot		[]	3103	304	2799
+Scout	36	[17]	Scout	36	click	Send action		[]	12296	104	12192
+Scout	37	[19]	Scout	37	click	1 Standard Arrow · quiver first, the rest into the pouch		[]	33920	31423	2497
+Scout	38	[]	Scout	38	click	Hunt & scout		[]	2215	102	2113
+Scout	39	[]	Scout	39	click	Hunt spring adder 45 min · Lv 4–7 · 1–2 possible · warms its eggs in discarded sieves		[]	2440	103	2337
+Scout	40	[21]	Scout	40	click	Send action		"[""narrator"",""extract""]"	35234	202	35032
+Scout	41	[]	Scout	41	click	Spring Adder A Unaware		[]	31486	27929	3557
+Scout	42	[]	Scout	42	click	Mark target		[]	3662	215	3447
+Scout	43	[]	Scout	43	click	Power Shot		[]	4698	309	4389
+Scout	44	[23]	Scout	44	click	Send action		[]	15676	330	15346
+Scout	45	[25]	Scout	45	click	1 Standard Arrow · quiver first, the rest into the pouch		[]	18380	12124	6256
+Scout	46	[]	Scout	46	stop			[]	3034	507	2527
+Ember	1	[]	Ember	1	click	Warrior Basic Attack · STR · VIT		[]	9713	6087	3626
+Ember	2	[]	Ember	2	click	Hairstyle · Windswept		[]	3266	203	3063
+Ember	3	[]	Ember	3	click	Hair color · Copper		[]	2777	214	2563
+Ember	4	[]	Ember	4	click	Eye color · Hazel		[]	3084	500	2584
+Ember	5	[]	Ember	5	click	Clothing · Pine green		[]	2847	337	2510
+Ember	6	[]	Ember	6	click	Armor · Blue iron		[]	2951	313	2638
+Ember	7	[1]	Ember	7	click	Choose Warrior		[]	5799	217	5582
+Ember	8	[]	Ember	8	click	Bell Ward Sword, shield and ring mail. Brace against spells and choose when to hit back.		[]	8552	6131	2421
+Ember	9	[]	Ember	9	click	Cleave 10 STA · ENGAGED · Physical / Area · Area		[]	2625	210	2415
+Ember	10	[]	Ember	10	click	Charge 8 STA · ENGAGED · Offensive / Utility		[]	2620	207	2413
+Ember	11	[3]	Ember	11	click	Send selection		[]	5137	302	4835
+Ember	12	[]	Ember	12	click	Atlas		[]	5772	2930	2842
+Ember	13	[]	Ember	13	click	Hunting grounds		[]	2623	210	2413
+Ember	14	[]	Ember	14	click	Smoke		[]	4938	2753	2185
+Ember	15	[]	Ember	15	click	F The Eel Runs Lv 1–7 · high danger pack trails · smoke beyond the road · other hunters		[]	4782	2533	2249
+Ember	16	[]	Ember	16	click	public roadside verge outside Ashbridge		[]	6214	4049	2165
+Ember	17	[]	Ember	17	click	Places		[]	2840	205	2635
+Ember	18	[]	Ember	18	click	Plover Reach		[]	5317	3186	2131
+Ember	19	[]	Ember	19	click	Plan journey · Plover Reach · 70 min		[]	5005	2441	2564
+Ember	20	[]	Ember	20	click	Narrate journey		[]	5472	3022	2450
+Ember	21	[5]	Ember	21	click	Send action		"[""narrator"",""extract""]"	25322	207	25115
+Ember	22	[]	Ember	22	click	River Boar A Awareness unclear		[]	5756	3130	2626
+Ember	23	[]	Ember	23	click	More…		[]	5541	2520	3021
+Ember	24	[]	Ember	24	click	Close book		[]	8682	5482	3200
+Ember	25	[]	Ember	25	click	Hunt & scout		[]	5070	552	4518
+Ember	26	[]	Ember	26	click	Track a group of husk slime 90 min · Lv 1 · 2–3 together · wait for crossing trails		[]	6514	3162	3352
+Ember	27	[7]	Ember	27	click	Send action		"[""narrator"",""extract""]"	26955	308	26647
+Ember	28	[]	Ember	28	click	Husk Slime A Awareness unclear		[]	5701	2659	3042
+Ember	29	[]	Ember	29	click	Mark target		[]	3115	231	2884
+Ember	30	[]	Ember	30	click	Charge		[]	6964	3256	3708
+Ember	31	[]	Ember	31	choose	Secondary action	2	[]	5334	2625	2709
+Ember	32	[9]	Ember	32	click	Send action		[]	19031	318	18713
+Ember	33	[]	Ember	33	click	Cleave		[]	5725	3036	2689
+Ember	34	[]	Ember	34	click	Husk Slime B Spotted Alaric Enemy HP 36/36		[]	6318	2786	3532
+Ember	35	[11]	Ember	35	click	Send action		"[""comment""]"	13434	204	13230
+Ember	36	[]	Ember	36	click	Husk Slime B Spotted Alaric Enemy HP 17/36		[]	5488	2934	2554
+Ember	37	[]	Ember	37	click	Charge		[]	3375	109	3266
+Ember	38	[13]	Ember	38	click	Send action		[]	11904	101	11803
+Ember	39	[]	Ember	39	click	Assign 5 points		[]	7038	3088	3950
+Ember	40	[]	Ember	40	click	Strength increase		[]	5781	2991	2790
+Ember	41	[]	Ember	41	click	Strength increase		[]	3739	309	3430
+Ember	42	[]	Ember	42	click	Strength increase		[]	3173	319	2854
+Ember	43	[]	Ember	43	click	Endurance increase		[]	3213	310	2903
+Ember	44	[]	Ember	44	click	Endurance increase		[]	2693	204	2489
+Ember	45	[15]	Ember	45	click	Assign points		[]	6951	2372	4579
+Ember	46	[]	Ember	46	click	Hunt & scout		[]	7241	3992	3249
+Ember	47	[]	Ember	47	click	Track a group of husk slime 90 min · Lv 1 · 2–3 together · wait for crossing trails		[]	3853	306	3547
+Ember	48	[17]	Ember	48	click	Send action		"[""narrator"",""extract""]"	31782	305	31477
+Ember	49	[]	Ember	49	click	Husk Slime C Awareness unclear		[]	5777	3756	2021
+Ember	50	[]	Ember	50	click	Mark target		[]	2610	202	2408
+Ember	51	[]	Ember	51	click	Charge		[]	2720	203	2517
+Ember	52	[]	Ember	52	choose	Secondary action	2	[]	2271	207	2064
+Ember	53	[19]	Ember	53	click	Send action		[]	16519	305	16214
+Ember	54	[]	Ember	54	click	Husk Slime D Spotted Alaric Enemy HP 36/36		[]	6223	3839	2384
+Ember	55	[]	Ember	55	click	Cleave		[]	2827	204	2623
+Ember	56	[21]	Ember	56	click	Send action		"[""comment""]"	10878	205	10673
+Ember	57	[]	Ember	57	click	Husk Slime D Spotted Alaric Enemy HP 14/36		[]	3202	331	2871
+Ember	58	[]	Ember	58	click	Basic Attack		[]	3122	308	2814
+Ember	59	[23]	Ember	59	click	Send action		[]	9796	101	9695
+Ember	60	[]	Ember	60	click	Hunt & scout		[]	6007	3777	2230
+Ember	61	[]	EmberB	1	click	Hunt & scout		[]	5865	3037	2828
+Ember	62	[]	EmberB	2	click	Hunt husk slime 45 min · Lv 1 · 1–3 possible · grain bleached in narrow strips		[]	2961	312	2649
+Ember	63	[25]	EmberB	3	click	Send action		"[""narrator"",""extract""]"	53035	303	52732
+Ember	64	[]	EmberB	4	click	Husk Slime E Awareness unclear		[]	6119	3636	2483
+Ember	65	[]	EmberB	5	click	Mark target		[]	2809	103	2706
+Ember	66	[]	EmberB	6	click	Charge		[]	2562	203	2359
+Ember	67	[]	EmberB	7	choose	Secondary action	2	[]	2589	302	2287
+Ember	68	[27]	EmberB	8	click	Send action		[]	16569	204	16365
+Ember	69	[]	EmberB	9	click	Husk Slime F Spotted Alaric Enemy HP 36/36		[]	2888	221	2667
+Ember	70	[]	EmberB	10	click	Cleave		[]	3522	202	3320
+Ember	71	[29]	EmberB	11	click	Send action		"[""comment""]"	11797	203	11594
+Ember	72	[]	EmberB	12	click	Husk Slime F Spotted Alaric Enemy HP 13/36		[]	2485	202	2283
+Ember	73	[]	EmberB	13	click	Basic Attack		[]	2602	205	2397
+Ember	74	[31]	EmberB	14	click	Send action		"[""forge"",""narrator"",""extract""]"	38398	101	38297
+Ember	75	[]	EmberB	15	click	Review growth		[]	6137	3176	2961
+Ember	76	[]	EmberB	16	click	Accept…		[]	5001	2483	2518
+Ember	77	[33]	EmberB	17	click	Yes, select		[]	8376	3336	5040
+Ember	78	[]	EmberB	18	click	Dismiss		[]	6734	3811	2923
+Ember	79	[]	EmberB	19	click	5 Points		[]	2988	205	2783
+Ember	80	[]	EmberB	20	click	Strength increase		[]	2656	206	2450
+Ember	81	[]	EmberB	21	click	Strength increase		[]	2756	201	2555
+Ember	82	[]	EmberB	22	click	Strength increase		[]	2517	101	2416
+Ember	83	[]	EmberB	23	click	Agility increase		[]	2664	223	2441
+Ember	84	[]	EmberB	24	click	Agility increase		[]	2241	101	2140
+Ember	85	[35]	EmberB	25	click	Assign points		[]	5049	202	4847
+Ember	86	[]	EmberB	26	click	Atlas		[]	5561	2270	3291
+Ember	87	[]	EmberB	27	click	Ashbridge		[]	2570	207	2363
+Ember	88	[]	EmberB	28	click	Plan journey 70 Min.		[]	6092	2758	3334
+Ember	89	[37]	EmberB	29	click	Send action		"[""narrator"",""extract"",""extract""]"	124991	201	124790
+Ember	90	[39]	EmberB	30	text	"I offer the toll keeper two gold. ""Where can I sell slime gel and find a good sword?"" I follow his directions to the market."		"[""plan"",""narrator"",""extract""]"	36666	5690	30976
+Ember	91	[]	EmberB	31	click	Payment pending		[]	4429	2270	2159
+Ember	92	[]	EmberB	32	click	Review…		[]	4799	2317	2482
+Ember	93	[41]	EmberB	33	click	Pay		[]	7531	2399	5132
+Ember	94	[]	EmberB	34	click	Dismiss		[]	7086	3416	3670
+Ember	95	[43]	EmberB	35	text	"I cross the bridge to the exchange and show Master Chesney the nine measures of gel from Plover Reach. ""What would you pay?"""		"[""plan"",""narrator"",""extract""]"	36451	204	36247
+Ember	96	[]	EmberB	36	click	Trade		[]	5717	2649	3068
+Ember	97	[]	EmberB	37	click	Close book		[]	6535	3998	2537
+Ember	98	[45]	EmberB	38	text	"""Alaric. Six slimes in the drainage ditches, two beneath the willows. Three boars can vouch for me."" I show him the acid burns on my shield."		"[""plan"",""narrator"",""extract""]"	29197	306	28891
+Ember	99	[]	EmberB	39	click	Offer · Master Chesney		[]	5014	2669	2345
+Ember	100	[47]	EmberB	40	click	Sell · 18 Gold		[]	7748	2385	5363
+Ember	101	[]	EmberB	41	click	Close book		[]	6945	3140	3805
+Ember	102	[49]	EmberB	42	text	"I go to Garvin on Corvisier Row. ""May I see the swords behind your counter? I want a better blade to use with a shield."""		"[""plan"",""narrator"",""extract""]"	29589	307	29282
+Ember	103	[]	EmberB	43	click	Offer · Garvin		[]	5949	2889	3060
+Ember	104	[]	EmberB	44	click	Close book		[]	6755	3506	3249
+Ember	105	[51]	EmberB	45	text	"""I like the fine arming sword, but need coin. Know of any bounties on the outlaws or beasts near the Eel Runs?"""		"[""plan"",""narrator"",""extract""]"	45451	101	45350
+Ember	106	[]	EmberB	46	click	Rest		[]	5948	3356	2592
+Ember	107	[]	EmberB	47	click	Rest		[]	6126	3589	2537
+Ember	108	[]	EmberB	48	click	Atlas		[]	3109	402	2707
+Ember	109	[]	EmberB	49	click	Hunting grounds		[]	2673	207	2466
+Ember	110	[]	EmberB	50	click	Smoke		[]	2477	215	2262
+Ember	111	[]	EmberB	51	click	F The Eel Runs Lv 1–7 · high danger pack trails · smoke beyond the road · other hunters		[]	5229	2769	2460
+Ember	112	[]	EmberB	52	click	Stealth		[]	4996	2948	2048
+Ember	113	[]	EmberB	53	click	Plan journey · The Eel Runs · 425 min		[]	2768	101	2667
+Ember	114	[53]	EmberB	54	click	Send action		"[""narrator"",""extract""]"	40084	205	39879
+Ember	115	[]	EmberB	55	click	Weir Snake A Spotted Alaric		[]	5260	2775	2485
+Ember	116	[]	EmberB	56	click	Mark target		[]	3217	316	2901
+Ember	117	[]	EmberB	57	click	Cleave		[]	4011	205	3806
+Ember	118	[55]	EmberB	58	click	Send action		[]	21824	307	21517
+Ember	119	[]	EmberB	59	click	Dismiss		[]	5103	2690	2413
+Ember	120	[]	EmberB	60	click	Rest		[]	2391	204	2187
+Ember	121	[]	EmberB	61	choose	Rest duration	3	[]	5339	2720	2619
+Ember	122	[57]	EmberB	62	click	Start rest		[]	4422	101	4321
+Ember	123	[]	EmberB	63	click	Continue to The Eel Runs · reported only · remaining 146 Min. · arrive ≈ Day 2, 08:26 (early morning)		[]	7464	4736	2728
+Ember	124	[59]	EmberB	64	click	Send action		"[""narrator"",""extract""]"	28063	2625	25438
+Ember	125	[]	EmberB	65	click	Hunt & scout		[]	5598	2790	2808
+Ember	126	[]	EmberB	66	click	Scout the watchfires 30 min · stolen coats hang on the eel poles · Lv 1–3 · 2 possible		[]	5415	2536	2879
+Ember	127	[61]	EmberB	67	click	Send action		"[""narrator"",""extract""]"	36614	2715	33899
+Ember	128	[]	EmberB	68	click	The Eel Nets · reported only · 15 Min. · arrive ≈ Day 2, 09:11 (morning)		[]	5751	2948	2803
+Ember	129	[]	EmberB	69	click	Arrive quietly · AGI -10% near creatures		[]	9371	6909	2462
+Ember	130	[63]	EmberB	70	click	Send action		"[""narrator"",""extract""]"	35884	207	35677
+Ember	131	[]	EmberB	71	click	Pike Merrit bandit leader Unaware		[]	5696	3334	2362
+Ember	132	[]	EmberB	72	click	Mark target		[]	2462	101	2361
+Ember	133	[]	EmberB	73	click	Charge		[]	2934	393	2541
+Ember	134	[]	EmberB	74	choose	Secondary action	2	[]	6331	2851	3480
+Ember	135	[65]	EmberB	75	click	Send action		[]	18013	203	17810
+Ember	136	[]	EmberB	76	click	Pike Merrit Spotted Alaric Enemy HP 51/100		[]	6812	3531	3281
+Ember	137	[]	EmberB	77	click	Cleave		[]	3881	201	3680
+Ember	138	[]	EmberB	78	choose	Secondary action	2	[]	6094	2985	3109
+Ember	139	[67]	EmberB	79	click	Send action		[]	20014	201	19813
+Ember	140	[]	EmberB	80	click	Pike Merrit Spotted Alaric Enemy HP 33/100		[]	6394	3242	3152
+Ember	141	[]	EmberB	81	click	Cleave		[]	3968	302	3666
+Ember	142	[69]	EmberB	82	click	Send action		[]	13999	101	13898
+Ember	143	[]	EmberB	83	click	Pike Merrit Spotted Alaric Enemy HP 8/100		[]	6702	3945	2757
+Ember	144	[]	EmberB	84	click	Charge		[]	3154	102	3052
+Ember	145	[71]	EmberB	85	click	Send action		"[""comment""]"	16339	387	15952
+Ember	146	[]	EmberB	86	click	Bandit Lookout Spotted Alaric Enemy HP 50/80		[]	6687	2951	3736
+Ember	147	[]	EmberB	87	click	Charge		[]	4678	305	4373
+Ember	148	[73]	EmberB	88	click	Send action		[]	11982	303	11679
+Ember	149	[]	EmberB	89	click	Bandit Lookout Spotted Alaric Enemy HP 17/80		[]	6701	3128	3573
+Ember	150	[]	EmberB	90	click	Basic Attack		[]	3705	204	3501
+Ember	151	[75]	EmberB	91	click	Send action		[]	11969	202	11767
+Ember	152	[]	EmberB	92	click	Assign 5 points		[]	7388	3818	3570
+Ember	153	[]	EmberB	93	click	Endurance increase		[]	3072	107	2965
+Ember	154	[]	EmberB	94	click	Endurance increase		[]	3513	326	3187
+Ember	155	[]	EmberB	95	click	Endurance increase		[]	3242	302	2940
+Ember	156	[]	EmberB	96	click	Endurance increase		[]	2842	201	2641
+Ember	157	[]	EmberB	97	click	Strength increase		[]	3017	201	2816
+Ember	158	[77]	EmberB	98	click	Assign points		[]	5743	206	5537
+Ember	159	[]	EmberB	99	click	Inventory		[]	2802	200	2602
+Ember	160	[]	EmberB	100	click	Boar spear · common · Personal weapon · 1		[]	5633	2749	2884
+Ember	161	[]	EmberB	101	click	Try on		[]	4211	202	4009
+Ember	162	[79]	EmberB	102	click	Apply changes		[]	8942	2756	6186
+Ember	163	[81]	EmberB	103	text	I search the camp by the watchfires for stolen goods and something I can take to the Ashbridge tollkeeper as proof against Pike.		"[""plan"",""narrator"",""extract"",""extract""]"	84257	3184	81073
+Ember	164	[]	EmberB	104	click	Rest		[]	7497	3109	4388
+Ember	165	[83]	EmberB	105	click	Start rest		[]	14214	3709	10505
+Ember	166	[]	EmberB	106	click	Atlas		[]	10364	4780	5584
+Ember	167	[]	EmberB	107	click	Ashbridge		[]	6015	206	5809
+Ember	168	[]	EmberB	108	click	Plan journey 440 Min.		[]	9445	3543	5902
+Ember	169	[85]	EmberB	109	click	Send action		"[""narrator"",""extract""]"	49918	203	49715
+Ember	170	[]	EmberB	110	click	Wild Pig A Awareness unclear		[]	9908	3291	6617
+Ember	171	[]	EmberB	111	click	Mark target		[]	7431	310	7121
+Ember	172	[]	EmberB	112	click	Charge		[]	8647	303	8344
+Ember	173	[87]	EmberB	113	click	Send action		[]	39396	204	39192
+Ember	174	[]	EmberB	114	click	Wild Pig B Spotted Alaric Enemy HP 41/41		[]	8829	3224	5605
+Ember	175	[]	EmberB	115	click	Cleave		[]	6947	210	6737
+Ember	176	[89]	EmberB	116	click	Send action		[]	31734	302	31432
+Ember	177	[]	EmberB	117	click	Wild Pig B Spotted Alaric Enemy HP 9/41		[]	9867	3188	6679
+Ember	178	[]	EmberB	118	click	Cleave		[]	13371	330	13041
+Ember	179	[91]	EmberB	119	click	Send action		[]	47080	408	46672
+Ember	180	[]	EmberB	120	click	Dismiss		[]	9478	3204	6274
+Ember	181	[]	EmberB	121	click	Continue to Ashbridge · City · remaining 394 Min. · arrive ≈ Day 3, 13:21 (midday)		[]	11922	6838	5084
+Ember	182	[93]	EmberB	122	click	Send action		"[""narrator"",""extract""]"	76105	204	75901
+Ember	183	[95]	EmberB	123	text	"I show the tollkeeper the wire of chits. ""I killed Pike Merrit and his lookout at the Eel Nets. Who pays the bounty?"""		"[""plan"",""narrator"",""extract"",""extract""]"	99095	4940	94155
+Ember	184	[97]	EmberB	124	text	"""Keep all twelve for the reckoning if you let me cross. Fourteen stolen coats still hang by the watchfires. Tell their owners."""		"[""plan"",""narrator"",""extract""]"	65593	4105	61488
+Ember	185	[]	EmberB	125	click	Dismiss		[]	8475	4693	3782
+Ember	186	[]	EmberB	126	click	Atlas		[]	4537	302	4235
+Ember	187	[]	EmberB	127	click	Hunter's Exchange		[]	5313	2456	2857
+Ember	188	[]	EmberB	128	click	Plan journey 15 Min.		[]	8415	2896	5519
+Ember	189	[99]	EmberB	129	click	Send action		"[""narrator"",""extract""]"	42584	576	42008
+Ember	190	[]	EmberB	130	click	Trade		[]	10502	2922	7580
+Ember	191	[]	EmberB	131	click	All F-Rank Weir Snake Skin		[]	8035	3199	4836
+Ember	192	[]	EmberB	132	click	All F-Rank Weir Snake Fang		[]	5187	202	4985
+Ember	193	[]	EmberB	133	click	All F-Rank Wild Pig Hide		[]	4227	307	3920
+Ember	194	[]	EmberB	134	click	All F-Rank Wild Pig Tusk		[]	4199	303	3896
+Ember	195	[101]	EmberB	135	click	Sell · 51 Gold		[]	17276	3329	13947
+Ember	196	[]	EmberB	136	click	Close book		[]	6805	3456	3349
+Ember	197	[103]	EmberB	137	text	"I bring the short blade and both suits of worn light armor to Garvin. ""What can I get for these toward that fine arming sword?"""		"[""plan"",""narrator"",""extract""]"	53161	302	52859
+Ember	198	[]	EmberB	138	click	Offer · Garvin		[]	7423	2727	4696
+Ember	199	[105]	EmberB	139	click	Sell · 22 Gold		[]	17480	2696	14784
+Ember	200	[]	EmberB	140	click	Add fine F-Rank sword		[]	7209	2808	4401
+Ember	201	[107]	EmberB	141	click	Buy · 140 Gold		[]	19974	311	19663
+Ember	202	[]	EmberB	142	click	Close book		[]	7139	2850	4289
+Ember	203	[]	EmberB	143	click	Inventory		[]	5187	102	5085
+Ember	204	[]	EmberB	144	click	fine F-Rank sword · fine · Garvin · 1		[]	7116	2882	4234
+Ember	205	[]	EmberB	145	click	Try on		[]	4372	109	4263
+Ember	206	[109]	EmberB	146	click	Apply changes		[]	12779	303	12476
+Ember	207	[]	EmberB	147	click	Atlas		[]	9898	5163	4735
+Ember	208	[]	EmberB	148	click	Hunting grounds		[]	3705	226	3479
+Ember	209	[]	EmberB	149	click	Smoke		[]	4440	204	4236
+Ember	210	[]	EmberB	150	click	F Kiln Banks Lv 4–7 · high danger pack trails · smoke beyond the road · other hunters		[]	9186	4242	4944
+Ember	211	[]	EmberB	151	click	Stealth		[]	8131	3400	4731
+Ember	212	[]	EmberB	152	click	Plan journey · Kiln Banks · 290 min		[]	6668	207	6461
+Ember	213	[111]	EmberB	153	click	Send action		"[""narrator"",""extract""]"	72884	204	72680
+Ember	214	[]	EmberB	154	click	Hunt & scout		[]	6821	2925	3896
+Ember	215	[]	EmberB	155	click	Follow the clash of weapons 15 min · Cries for help carry through the wind		[]	8028	3047	4981
+Ember	216	[113]	EmberB	156	click	Send action		"[""narrator"",""extract"",""extract""]"	80587	305	80282
+Ember	217	[]	EmberB	157	click	Scree Adder A Awareness unclear		[]	7605	3206	4399
+Ember	218	[]	EmberB	158	click	Mark target		[]	5254	203	5051
+Ember	219	[]	EmberB	159	click	Charge		[]	6868	202	6666
+Ember	220	[]	EmberB	160	choose	Secondary action	2	[]	9311	4309	5002
+Ember	221	[115]	EmberB	161	click	Send action		"[""narrator"",""extract"",""extract""]"	90500	205	90295
+Ember	222	[]	EmberB	162	click	Dismiss		[]	7763	3626	4137
+Ember	223	[117]	EmberB	163	text	"""Fine shot, Marit. I am Alaric. Join me to scout the watchfires above the quarry? I can keep a shield between you and trouble."""		"[""plan"",""party_decision""]"	17365	301	17064
+Ember	224	[]	EmberB	164	click	Hunt & scout		[]	9197	4482	4715
+Ember	225	[]	EmberB	165	click	Scout the watchfires 30 min · axe cuts mark the only easy climb · Lv 4–6 · 2–3 possible		[]	4542	225	4317
+Ember	226	[119]	EmberB	166	click	Send action		"[""narrator"",""extract""]"	65109	101	65008
+Ember	227	[]	EmberB	167	click	The Timber Levy · reported only · 15 Min. · arrive ≈ Day 3, 19:41 (evening)		[]	8773	3708	5065
+Ember	228	[]	EmberB	168	click	Arrive quietly · AGI -10% near creatures		[]	5201	202	4999
+Ember	229	[121]	EmberB	169	click	Send action		"[""narrator"",""extract""]"	82121	302	81819
+Ember	230	[]	EmberB	170	click	Kett Red Palm Unaware		[]	8953	3347	5606
+Ember	231	[]	EmberB	171	click	Mark target		[]	5864	203	5661
+Ember	232	[]	EmberB	172	click	Charge		[]	8315	202	8113
+Ember	233	[]	EmberB	173	choose	Secondary action	2	[]	11455	4180	7275
+Ember	234	[123]	EmberB	174	click	Send action		[]	34809	215	34594
+Ember	235	[]	EmberB	175	click	Tactics for Marit …		[]	8614	3130	5484
+Ember	236	[]	EmberB	176	click	Tactics for Marit …		[]	10021	3422	6599
+Ember	237	[]	EmberB	177	click	Kett Red Palm Spotted Alaric Enemy HP 80/130		[]	4754	104	4650
+Ember	238	[]	EmberB	178	click	Cleave		[]	7381	302	7079
+Ember	239	[]	EmberB	179	click	Move closer + attack		[]	9849	3087	6762
+Ember	240	[125]	EmberB	180	click	Send action		[]	37603	308	37295
+Ember	241	[]	EmberB	181	click	Turn summary		[]	9304	3692	5612
+Ember	242	[]	EmberB	182	click	Turn summary		[]	9347	3337	6010
+Ember	243	[]	EmberB	183	click	Bandit Lookout Spotted Alaric Enemy HP 78/110		[]	6816	302	6514
+Ember	244	[]	EmberB	184	click	Cleave		[]	7361	311	7050
+Ember	245	[127]	EmberB	185	click	Send action		"[""narrator"",""extract""]"	66496	310	66186
+Ember	246	[]	EmberB	186	click	Dismiss		[]	14472	9131	5341
+Ember	247	[129]	EmberB	187	text	"""You there by the fire! Who are you? Kett is down. Drop your weapon and help us clear the road for the sleds, and you can walk."""		"[""plan"",""narrator"",""extract""]"	64795	667	64128
+Ember	248	[]	EmberB	188	click	5 Points		[]	14699	4481	10218
+Ember	249	[]	EmberB	189	click	Agility increase		[]	5303	305	4998
+Ember	250	[]	EmberB	190	click	Agility increase		[]	5089	301	4788
+Ember	251	[]	EmberB	191	click	Agility increase		[]	4181	203	3978
+Ember	252	[]	EmberB	192	click	Agility increase		[]	4688	303	4385
+Ember	253	[]	EmberB	193	click	Strength increase		[]	4495	301	4194
+Ember	254	[131]	EmberB	194	click	Assign points		[]	11509	101	11408
+Ember	255	[133]	EmberB	195	text	I lead Marit back to the quarry at Kiln Banks. I warn the workers about the ambush on the timber road and ask for shelter till dawn.		"[""plan"",""narrator"",""extract""]"	82846	6873	75973
+Ember	256	[]	EmberB	196	click	Rest		[]	8517	4582	3935
+Ember	257	[]	EmberB	197	click	Rest		[]	7757	4745	3012
+Ember	258	[135]	EmberB	198	text	"""I am Alaric, a free hunter. Marit saved my life up there. We saw two guards and heard a third boast of nine more. No telling if he lied. Thanks for the fire."""		"[""plan"",""narrator"",""extract""]"	59557	201	59356
+Ember	259	[]	EmberB	199	click	Rest		[]	6561	3084	3477
+Ember	260	[137]	EmberB	200	click	Start rest		"[""narrator"",""extract""]"	47082	208	46874
+Ember	261	[139]	EmberB	201	text	"""Watchman! Behind the shed!"" I wake Marit and stand guard with my shield up between the wounded man and the sound."		"[""plan"",""narrator"",""extract""]"	60126	4110	56016
+Ember	262	[]	EmberB	202	click	Scree Adder A Unaware		[]	6635	2583	4052
+Ember	263	[]	EmberB	203	click	Mark target		[]	3648	209	3439
+Ember	264	[]	EmberB	204	click	Charge		[]	3541	202	3339
+Ember	265	[]	EmberB	205	choose	Secondary action	2	[]	5787	2617	3170
+Ember	266	[141]	EmberB	206	click	Send action		"[""narrator"",""extract""]"	22574	201	22373
+Ember	267	[]	EmberB	207	stop			[]	5859	3023	2836
+Flint	1	[]	Flint	1	click	Mage Basic Attack · INT · WIL		[]	5941	2891	3050
+Flint	2	[]	Flint	2	click	Hairstyle · High ponytail		[]	3165	403	2762
+Flint	3	[]	Flint	3	click	Hair color · Copper		[]	3137	464	2673
+Flint	4	[]	Flint	4	click	Eye color · Smaragd		[]	2795	203	2592
+Flint	5	[]	Flint	5	click	Clothing · Pine green		[]	3001	307	2694
+Flint	6	[]	Flint	6	click	Armor · Bronze		[]	2804	405	2399
+Flint	7	[1]	Flint	7	click	Choose Mage		[]	6285	212	6073
+Flint	8	[]	Flint	8	click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area		[]	9123	6816	2307
+Flint	9	[]	Flint	9	click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire		[]	2359	102	2257
+Flint	10	[3]	Flint	10	click	Send selection		[]	5792	203	5589
+Flint	11	[]	Flint	11	click	Atlas		[]	5651	2403	3248
+Flint	12	[]	Flint	12	click	Hunting grounds		[]	6458	3830	2628
+Flint	13	[]	Flint	13	click	Old stone		[]	5564	2597	2967
+Flint	14	[]	Flint	14	click	F Crown’s Tail Lv 1–7 · elevated danger pack trails · old stonework · other hunters		[]	4790	2556	2234
+Flint	15	[]	Flint	15	click	public roadside verge outside Alderwatch		[]	5183	2663	2520
+Flint	16	[]	Flint	16	click	Hunting grounds		[]	3535	693	2842
+Flint	17	[]	Flint	17	click	Beginner		[]	3238	319	2919
+Flint	18	[]	Flint	18	click	Old stone		[]	5297	2808	2489
+Flint	19	[]	Flint	19	click	Ploughwake		[]	2520	307	2213
+Flint	20	[]	Flint	20	click	Plan journey · Ploughwake · 135 min		[]	4329	2070	2259
+Flint	21	[]	Flint	21	click	Narrate journey		[]	5273	2955	2318
+Flint	22	[5]	Flint	22	click	Send action		"[""narrator"",""extract""]"	22050	408	21642
+Flint	23	[7]	Flint	23	text	I greet the man by the trough. “Why the ladders? And what animals around here are worth hunting?”		"[""plan"",""narrator"",""extract""]"	28626	3779	24847
+Flint	24	[]	Flint	24	click	Hunt & scout		[]	5606	2628	2978
+Flint	25	[]	Flint	25	click	Hunt raft otter 45 min · Lv 1–3 · 1–4 possible · stores shells between branded logs		[]	5324	2897	2427
+Flint	26	[9]	Flint	26	text	“Just walking. Trying to pay my way to the old stones at Crown’s Tail. Much obliged for the tip!”		"[""narrator"",""extract""]"	39509	3563	35946
+Flint	27	[]	Flint	27	click	Raft Otter A Unaware		[]	5399	2534	2865
+Flint	28	[]	Flint	28	click	Mark target		[]	5579	2462	3117
+Flint	29	[]	Flint	29	click	Arcane Wave		[]	7144	3468	3676
+Flint	30	[]	Flint	30	click	Fixed range MEDIUM · Reference Raft Otter A		[]	11279	8147	3132
+Flint	31	[11]	Flint	31	click	Send action		[]	19961	2567	17394
+Flint	32	[]	Flint	32	click	Raft Otter A Spotted Alaric Enemy HP 17/50		[]	5294	2488	2806
+Flint	33	[]	Flint	33	click	Arcane Wave		[]	3060	201	2859
+Flint	34	[]	Flint	34	click	Narrate round		[]	4319	2116	2203
+Flint	35	[13]	Flint	35	click	Send action		"[""narrator"",""extract""]"	15303	102	15201
+Flint	36	[]	Flint	36	click	Assign 10 points		[]	5013	2544	2469
+Flint	37	[]	Flint	37	click	Intelligence increase		[]	5710	3441	2269
+Flint	38	[]	Flint	38	click	Intelligence increase		[]	2310	201	2109
+Flint	39	[]	Flint	39	click	Intelligence increase		[]	2727	306	2421
+Flint	40	[]	Flint	40	click	Intelligence increase		[]	2575	205	2370
+Flint	41	[]	Flint	41	click	Intelligence increase		[]	2286	201	2085
+Flint	42	[]	Flint	42	click	Willpower increase		[]	2288	201	2087
+Flint	43	[]	Flint	43	click	Willpower increase		[]	2239	208	2031
+Flint	44	[]	Flint	44	click	Agility increase		[]	2426	308	2118
+Flint	45	[]	Flint	45	click	Agility increase		[]	2575	204	2371
+Flint	46	[]	Flint	46	click	Perception increase		[]	2426	108	2318
+Flint	47	[15]	Flint	47	click	Assign points		[]	6248	3129	3119
+Flint	48	[17]	Flint	48	text	I test the channel with a stick and wade over if shallow. I search between the raft logs for pearls.		"[""plan"",""narrator"",""extract""]"	23828	2998	20830
+Flint	49	[]	Flint	49	click	Ploughwake · 15 Min. · arrive ≈ Day 1, 13:01 (midday)		[]	4455	2619	1836
+Flint	50	[19]	Flint	50	click	Send action		"[""narrator"",""extract""]"	23399	101	23298
+Flint	51	[]	Flint	51	click	Trade		[]	4940	2768	2172
+Flint	52	[]	Flint	52	click	Close book		[]	5198	3218	1980
+Flint	53	[21]	Flint	53	text	I step into the general store with the hams in its doorway and ask if they buy river pearls or monster parts.		"[""plan"",""narrator"",""extract""]"	63284	303	62981
+Flint	54	[]	Flint	54	click	Trade		[]	4701	2413	2288
+Flint	55	[]	Flint	55	click	Request a bid		[]	4748	2763	1985
+Flint	56	[]	Flint	56	click	All 9 · F-Rank Raft Otter Scale		[]	4849	2917	1932
+Flint	57	[]	Flint	57	click	All 2 · F-Rank Raft Otter Tooth		[]	2080	201	1879
+Flint	58	[]	Flint	58	click	All 7 · small grey river pearl		[]	1932	101	1831
+Flint	59	[]	Flint	59	click	Add · pea-sized grey pearl		[]	2103	201	1902
+Flint	60	[23]	Flint	60	click	Request a bid		"[""narrator"",""extract""]"	19438	228	19210
+Flint	61	[]	Flint	61	click	Offer · Shopkeeper		[]	4241	2213	2028
+Flint	62	[25]	Flint	62	click	Negotiate		"[""narrator"",""extract""]"	17601	2628	14973
+Flint	63	[]	Flint	63	click	Offer · Shopkeeper		[]	4805	2654	2151
+Flint	64	[27]	Flint	64	click	Sell · 23 Gold		[]	5252	213	5039
+Flint	65	[]	Flint	65	click	All Travel Rations		[]	6017	2540	3477
+Flint	66	[29]	Flint	66	click	Buy · 3 Gold		[]	8284	2627	5657
+Flint	67	[]	Flint	67	click	Close book		[]	4600	105	4495
+Flint	68	[]	Flint	68	click	Atlas		[]	2809	208	2601
+Flint	69	[]	Flint	69	click	Hunting grounds		[]	2364	305	2059
+Flint	70	[]	Flint	70	click	Old stone		[]	4406	2315	2091
+Flint	71	[]	Flint	71	click	F Crown’s Tail Lv 1–7 · elevated danger pack trails · old stonework · other hunters		[]	2051	102	1949
+Flint	72	[]	Flint	72	click	☆ Favorite		[]	4622	2752	1870
+Flint	73	[]	Flint	73	click	Plan journey 565 Min.		[]	2242	201	2041
+Flint	74	[]	Flint	74	click	Arrive quietly		[]	6169	3259	2910
+Flint	75	[]	Flint	75	click	Narrate journey		[]	2487	220	2267
+Flint	76	[31]	Flint	76	click	Send action		"[""narrator"",""extract""]"	75341	105	75236
+Flint	77	[]	Flint	77	click	Wolf A Spotted Alaric Enemy HP 23/23		[]	5254	2865	2389
+Flint	78	[]	Flint	78	click	Arcane Wave		[]	3027	204	2823
+Flint	79	[33]	Flint	79	click	Send action		[]	12831	201	12630
+Flint	80	[]	Flint	80	click	Dismiss		[]	5379	2645	2734
+Flint	81	[]	Flint	81	click	Stealth		[]	3081	201	2880
+Flint	82	[]	Flint	82	click	Continue to Crown’s Tail · reported only · remaining 392 Min. · arrive ≈ Day 1, 22:42 (night)		[]	5295	2635	2660
+Flint	83	[35]	Flint	83	click	Send action		"[""narrator"",""extract""]"	74798	207	74591
+Flint	84	[]	Flint	84	click	Serpent A Awareness unclear		[]	6372	3651	2721
+Flint	85	[]	Flint	85	click	Mark target		[]	3333	303	3030
+Flint	86	[]	Flint	86	click	Arcane Wave		[]	3337	129	3208
+Flint	87	[]	Flint	87	click	Fixed range SHORT · Reference Serpent A		[]	3206	303	2903
+Flint	88	[37]	Flint	88	click	Send action		"[""narrator"",""extract""]"	24549	103	24446
+Flint	89	[]	Flint	89	click	Serpent A Spotted Alaric Enemy HP 20/20		[]	6206	3397	2809
+Flint	90	[]	Flint	90	click	Arcane Wave		[]	3179	203	2976
+Flint	91	[39]	Flint	91	click	Send action		[]	15025	203	14822
+Flint	92	[]	Flint	92	click	Assign 5 points		[]	7430	3858	3572
+Flint	93	[]	Flint	93	click	Agility increase		[]	3069	247	2822
+Flint	94	[]	Flint	94	click	Agility increase		[]	2797	207	2590
+Flint	95	[]	Flint	95	click	Agility increase		[]	3297	201	3096
+Flint	96	[]	Flint	96	click	Endurance increase		[]	3171	203	2968
+Flint	97	[]	Flint	97	click	Endurance increase		[]	3581	508	3073
+Flint	98	[41]	Flint	98	click	Assign points		[]	5343	208	5135
+Flint	99	[]	Flint	99	click	Continue to Crown’s Tail · reported only · remaining 243 Min. · arrive ≈ Day 1, 22:43 (night)		[]	7258	4054	3204
+Flint	100	[43]	Flint	100	click	Send action		"[""narrator"",""extract""]"	40041	205	39836
+Flint	101	[]	Flint	101	click	Rest		[]	5473	2525	2948
+Flint	102	[]	Flint	102	choose	Rest duration	3	[]	5445	3226	2219
+Flint	103	[45]	Flint	103	click	Start rest		[]	3834	201	3633
+Flint	104	[]	Flint	104	click	Hunt & scout		[]	5103	3023	2080
+Flint	105	[]	Flint	105	click	Follow the clash of weapons 15 min · Cries for help carry through the wind		[]	6369	3676	2693
+Flint	106	[47]	Flint	106	click	Send action		"[""narrator"",""extract""]"	28134	102	28032
+Flint	107	[]	Flint	107	click	Shingle Crawler A Unaware		[]	4856	2718	2138
+Flint	108	[]	Flint	108	click	Mark target		[]	2419	201	2218
+Flint	109	[]	Flint	109	click	Flame Lance		[]	2360	101	2259
+Flint	110	[]	Flint	110	click	Narrate round		[]	2353	202	2151
+Flint	111	[49]	Flint	111	click	Send action		"[""narrator"",""extract""]"	19833	304	19529
+Flint	112	[]	Flint	112	click	Dismiss		[]	7045	3996	3049
+Flint	113	[51]	Flint	113	text	“Alaric. Glad to see your book is intact! I came to learn why the pilgrims stopped coming here. What brought you?”		"[""plan"",""narrator"",""extract"",""extract""]"	52588	102	52486
+Flint	114	[]	Flint	114	click	Party		[]	8355	5371	2984
+Flint	115	[]	Flint	115	click	Osric		[]	4731	2336	2395
+Flint	116	[53]	Flint	116	click	Invite selection		"[""party_decision""]"	8425	2717	5708
+Flint	117	[]	Flint	117	click	Hunt & scout		[]	6584	4173	2411
+Flint	118	[]	Flint	118	click	Trace the old masonry 45 min · a channel lined with dressed stone · look for an entrance		[]	2692	203	2489
+Flint	119	[55]	Flint	119	text	“One of those pilgrims might have been kin. I want to know what they came here for. Would you keep watch while I look for a way under these stones?”		"[""narrator"",""extract""]"	31519	203	31316
+Flint	120	[]	Flint	120	click	Hunt & scout		[]	5542	3005	2537
+Flint	121	[]	Flint	121	click	Track a group of shingle crawler 90 min · Lv 4–7 · 2–5 together · wait for crossing trails		[]	6588	3341	3247
+Flint	122	[57]	Flint	122	text	“A half-open gate. Black sap. Before we go in, show me where those crawlers gather. I’d hate to find them blocking our way out.”		"[""narrator"",""extract""]"	25248	311	24937
+Flint	123	[]	Flint	123	click	Shingle Crawler D Awareness unclear		[]	5215	2584	2631
+Flint	124	[]	Flint	124	click	Mark target		[]	2984	204	2780
+Flint	125	[]	Flint	125	click	Arcane Wave		[]	3715	201	3514
+Flint	126	[]	Flint	126	click	Fixed range MEDIUM · Reference Shingle Crawler B		[]	6174	3419	2755
+Flint	127	[59]	Flint	127	click	Send action		[]	23749	206	23543
+Flint	128	[]	Flint	128	click	Turn summary		[]	5551	2842	2709
+Flint	129	[]	Flint	129	click	Turn summary		[]	5506	2635	2871
+Flint	130	[]	Flint	130	click	Shingle Crawler D Spotted Alaric Enemy HP 25/53		[]	3442	201	3241
+Flint	131	[]	Flint	131	click	Arcane Wave		[]	3657	304	3353
+Flint	132	[61]	Flint	132	click	Send action		"[""forge"",""narrator"",""extract""]"	51069	204	50865
+Flint	133	[]	Flint	133	click	Review growth		[]	5962	2828	3134
+Flint	134	[]	Flint	134	click	Accept…		[]	6290	3068	3222
+Flint	135	[63]	Flint	135	click	Yes, select		[]	8042	2347	5695
+Flint	136	[]	Flint	136	click	Dismiss		[]	5591	2965	2626
+Flint	137	[]	Flint	137	click	5 Points		[]	2587	101	2486
+Flint	138	[]	Flint	138	click	Intelligence increase		[]	2979	204	2775
+Flint	139	[]	Flint	139	click	Intelligence increase		[]	2363	101	2262
+Flint	140	[]	Flint	140	click	Intelligence increase		[]	2518	102	2416
+Flint	141	[]	Flint	141	click	Intelligence increase		[]	2745	208	2537
+Flint	142	[]	Flint	142	click	Agility increase		[]	2783	203	2580
+Flint	143	[65]	Flint	143	click	Assign points		[]	4242	202	4040
+Flint	144	[]	Flint	144	click	Rest		[]	2841	307	2534
+Flint	145	[]	Flint	145	choose	Rest duration	5	[]	5245	2824	2421
+Flint	146	[67]	Flint	146	click	Start rest		[]	6192	207	5985
+Flint	147	[]	Flint	147	click	To gate Blackroot Press of Crown’s Tail · Dungeon · Rank F · reported only		[]	6023	3024	2999
+Flint	148	[69]	Flint	148	click	Send action		"[""narrator"",""extract""]"	49850	304	49546
+Flint	149	[]	Flint	149	click	Enter Blackroot Press of Crown’s Tail · free entry		[]	4892	2426	2466
+Flint	150	[]	Flint	150	click	Sneak		[]	5420	2544	2876
+Flint	151	[71]	Flint	151	click	Send action		"[""narrator"",""extract""]"	34061	101	33960
+Flint	152	[]	Flint	152	click	Blackroot Viper A Unaware		[]	5732	2821	2911
+Flint	153	[]	Flint	153	click	Mark target		[]	2846	204	2642
+Flint	154	[]	Flint	154	click	Arcane Wave		[]	2791	101	2690
+Flint	155	[]	Flint	155	click	Skills		[]	2682	201	2481
+Flint	156	[]	Flint	156	click	Fixed range SHORT · Reference Blackroot Viper A		[]	6116	2833	3283
+Flint	157	[73]	Flint	157	click	Send action		"[""narrator"",""extract""]"	25266	203	25063
+Flint	158	[]	Flint	158	click	Assign 5 points		[]	7291	3393	3898
+Flint	159	[]	Flint	159	click	Perception increase		[]	3698	205	3493
+Flint	160	[]	Flint	160	click	Perception increase		[]	3398	304	3094
+Flint	161	[]	Flint	161	click	Perception increase		[]	3420	202	3218
+Flint	162	[]	Flint	162	click	Perception increase		[]	2996	201	2795
+Flint	163	[]	Flint	163	click	Agility increase		[]	3019	203	2816
+Flint	164	[75]	Flint	164	click	Assign points		[]	6586	207	6379
+Flint	165	[77]	Flint	165	text	I study the workbenches and bottles for writing, pilgrim ribbons, anything that might tell me why the press was built.		"[""plan"",""narrator"",""extract""]"	33476	3630	29846
+Flint	166	[]	Flint	166	click	Continue (unexplored): part 2 of level 1 · dungeon rules apply		[]	5645	2353	3292
+Flint	167	[]	Flint	167	click	Sneak		[]	5676	2999	2677
+Flint	168	[79]	Flint	168	click	Send action		"[""narrator"",""extract""]"	45164	207	44957
+Flint	169	[]	Flint	169	click	Read inscription		[]	5554	2324	3230
+Flint	170	[81]	Flint	170	click	Echo		[]	8442	2517	5925
+Flint	171	[83]	Flint	171	text	I hold one piece of amber in the light and compare it to the sap on the cut stems. Are there fresh boot prints by the beds?		"[""plan"",""narrator"",""extract""]"	27068	4054	23014
+Flint	172	[85]	Flint	172	text	I search the stone where the gardener’s footprints end for a seam or handhold, careful not to tread in the sap.		"[""plan"",""narrator"",""extract""]"	34882	3036	31846
+Flint	173	[]	Flint	173	click	Continue (unexplored): part 3 of level 1 · dungeon rules apply		[]	7782	3967	3815
+Flint	174	[]	Flint	174	click	Sneak		[]	3801	303	3498
+Flint	175	[87]	Flint	175	text	I test the iron rungs and ease down the ladder, listening for footsteps below.		"[""narrator"",""extract""]"	38250	201	38049
+Flint	176	[89]	Flint	176	text	I stay low and watch their feet and hands. Do either of these creatures wear boots or carry signs of the pilgrims?		"[""plan"",""narrator"",""extract""]"	59575	3893	55682
+Flint	177	[]	Flint	177	click	Continue (unexplored): part 4 of level 1 · dungeon rules apply		[]	11678	4170	7508
+Flint	178	[]	Flint	178	click	Sneak		[]	6891	307	6584
+Flint	179	[91]	Flint	179	text	I point to the ribbon and shake my head. What if they were pilgrims once? I follow Osric’s gaze past the last press.		"[""narrator"",""extract""]"	83133	307	82826
+Flint	180	[93]	Flint	180	text	I check under the pallet and behind the cold lamp for a note or ledger that could explain those tally marks. No touching the flask.		"[""plan"",""narrator"",""extract""]"	63841	4882	58959
+Flint	181	[]	Flint	181	click	Continue (unexplored): part 5 of level 1 · dungeon rules apply		[]	10707	3558	7149
+Flint	182	[]	Flint	182	click	Sneak		[]	5707	208	5499
+Flint	183	[95]	Flint	183	text	I tuck the note into my book and follow the far wall, listening for a change in the rhythm of the press.		"[""narrator"",""extract""]"	83254	312	82942
+Flint	184	[]	Flint	184	click	Old Bristle Spotted Alaric		[]	9741	3192	6549
+Flint	185	[]	Flint	185	click	Mark target		[]	6662	204	6458
+Flint	186	[]	Flint	186	click	Flame Lance		[]	6668	308	6360
+Flint	187	[]	Flint	187	choose	Secondary action	3	[]	10889	3587	7302
+Flint	188	[97]	Flint	188	click	Send action		[]	44222	358	43864
+Flint	189	[]	Flint	189	click	Turn summary		[]	9561	4037	5524
+Flint	190	[]	Flint	190	click	Tactics for Osric …		[]	7537	414	7123
+Flint	191	[]	Flint	191	click	Tactics for Osric …		[]	10901	4191	6710
+Flint	192	[]	Flint	192	click	Turn summary		[]	6290	306	5984
+Flint	193	[]	Flint	193	click	Old Bristle Spotted Alaric Enemy HP 394/455		[]	9189	496	8693
+Flint	194	[]	Flint	194	click	Flame Lance		[]	6728	315	6413
+Flint	195	[]	Flint	195	choose	Secondary action	3	[]	12589	4570	8019
+Flint	196	[99]	Flint	196	click	Send action		[]	35169	581	34588
+Flint	197	[]	Flint	197	click	Turn summary		[]	8362	4382	3980
+Flint	198	[]	Flint	198	click	Retreat & negotiation		[]	5215	202	5013
+Flint	199	[]	Flint	199	click	Retreat together		[]	8030	2716	5314
+Flint	200	[]	Flint	200	click	Narrate round		[]	6870	3160	3710
+Flint	201	[101]	Flint	201	text	“Osric, back to the ledge! I’m with you.”		"[""plan""]"	16451	549	15902
+Flint	202	[]	Flint	202	click	Retreat & negotiation		[]	6823	2909	3914
+Flint	203	[]	Flint	203	click	Retreat together		[]	6133	302	5831
+Flint	204	[103]	Flint	204	click	Send action		"[""narrator"",""extract""]"	50910	208	50702
+Flint	205	[]	Flint	205	click	To exit Blackroot Press of Crown’s Tail · stops in part 3 of level 1 · left behind there: Press Ghoul A, Press Ghoul B		[]	8722	3370	5352
+Flint	206	[]	Flint	206	click	Sneak		[]	8583	3352	5231
+Flint	207	[105]	Flint	207	click	Send action		"[""narrator"",""extract""]"	45194	203	44991
+Flint	208	[]	Flint	208	click	Party		[]	6932	2763	4169
+Flint	209	[]	Flint	209	click	Manage		[]	6113	2646	3467
+Flint	210	[]	Flint	210	click	Close book		[]	8655	4056	4599
+Flint	211	[107]	Flint	211	text	I glance behind me for Osric. Where did he get to? I keep close to the wall, one piece of amber in my hand in case the workers want their toll.		"[""plan"",""narrator"",""extract""]"	57239	206	57033
+Flint	212	[109]	Flint	212	text	I offer the ribboned worker one Blackroot Amber. “Toll for two. My friend is hurt. I need to bring him up the ladder.” I point back to the passage.		"[""plan"",""narrator"",""extract""]"	81238	5136	76102
+Flint	213	[]	Flint	213	click	Dismiss		[]	7684	3128	4556
+Flint	214	[111]	Flint	214	text	I give the same worker my other piece of Blackroot Amber for Osric and quietly hum the two notes back.		"[""plan"",""narrator"",""extract""]"	79757	203	79554
+Flint	215	[]	Flint	215	click	Dismiss		[]	11184	6345	4839
+Flint	216	[]	Flint	216	click	part 4 of level 1		[]	6495	564	5931
+Flint	217	[113]	Flint	217	text	I double back to the alcove, looking for Osric or signs of his staff light.		"[""narrator"",""extract"",""extract""]"	96926	475	96451
+Flint	218	[]	Flint	218	click	part 5 of level 1		[]	8934	4098	4836
+Flint	219	[]	Flint	219	click	Sneak		[]	5084	304	4780
+Flint	220	[115]	Flint	220	text	I creep along the wall near the step where we escaped Old Bristle, watching for Osric.		"[""narrator"",""extract""]"	92206	202	92004
+Flint	221	[]	Flint	221	click	part 5 of level 1		[]	9647	3929	5718
+Flint	222	[]	Flint	222	click	Sneak		[]	5198	308	4890
+Flint	223	[117]	Flint	223	click	Send action		"[""narrator"",""extract""]"	49417	506	48911
+Flint	224	[]	Flint	224	click	People		[]	7850	4130	3720
+Flint	225	[]	Flint	225	click	Known & remembered		[]	6790	2793	3997
+Flint	226	[]	Flint	226	click	Osric Memory		[]	3806	207	3599
+Flint	227	[]	Flint	227	click	Close book		[]	8693	3804	4889
+Flint	228	[119]	Flint	228	text	I scan the wallow for Osric at the end of the blood trail. “Osric! If you can hear me, flash your staff twice!” I keep the steps within reach.		"[""plan"",""narrator"",""extract""]"	53040	222	52818
+Flint	229	[]	Flint	229	click	To exit Blackroot Press of Crown’s Tail · stops in part 4 of level 1 · left behind there: Press Ghoul B		[]	9639	4566	5073
+Flint	230	[]	Flint	230	click	Sneak		[]	4957	397	4560
+Flint	231	[121]	Flint	231	click	Send action		"[""narrator"",""extract""]"	65992	202	65790
+Flint	232	[]	Flint	232	click	To exit Blackroot Press of Crown’s Tail · stops in part 3 of level 1 · left behind there: Press Ghoul A		[]	8731	3687	5044
+Flint	233	[123]	Flint	233	text	I hum the three notes to the workers as I pass. Two falling, then one low and steady.		"[""narrator"",""extract""]"	76128	373	75755
+Flint	234	[125]	Flint	234	text	I hold up two fingers, fold one away, and look down where the ghoul points. “My friend. The one in the grey cap. Did he come through here?”		"[""plan"",""narrator"",""extract""]"	51260	4303	46957
+Flint	235	[]	Flint	235	click	To exit Blackroot Press of Crown’s Tail · via known routes		[]	16475	10643	5832
+Flint	236	[127]	Flint	236	text	I bow to the ribboned worker. “I need help from above. If you see him, remember his toll is paid.”		"[""narrator"",""extract""]"	74169	578	73591
+Flint	237	[]	Flint	237	click	Show all travel options on the map		[]	6866	2977	3889
+Flint	238	[]	Flint	238	click	part 5 of level 1		[]	9369	4505	4864
+Flint	239	[]	Flint	239	click	Close book		[]	8872	3973	4899
+Flint	240	[129]	Flint	240	text	I scan the trail outside the gate for other adventurers. Is anyone nearby who might help me rescue my companion?		"[""plan"",""narrator"",""extract""]"	88633	103	88530
+Flint	241	[131]	Flint	241	text	I hurry down the track to the haymaker. “I lost a friend in the press. Who knows a way round the thorn shell? I can pay for help.”		"[""plan"",""narrator"",""extract""]"	79886	12770	67116
+Flint	242	[133]	Flint	242	text	“Alaric. A friend named Osric went missing by Old Bristle in the press. Do the jar carriers know another way in? Can you fetch anyone to help?”		"[""plan"",""narrator"",""extract"",""extract""]"	114458	3984	110474
+Flint	243	[]	Flint	243	click	Inventory		[]	9941	5219	4722
+Flint	244	[]	Flint	244	click	birch-bark note · Documents · 1		[]	6467	3053	3414
+Flint	245	[]	Flint	245	click	Details & actions		[]	4571	207	4364
+Flint	246	[]	Flint	246	click	Close		[]	7203	2728	4475
+Flint	247	[]	Flint	247	click	Save as memory		[]	3574	206	3368
+Flint	248	[]	Flint	248	click	Back to stage		[]	6868	2953	3915
+Flint	249	[]	Flint	249	stop			[]	6222	2485	3737
+Kite	1	[]	Kite	1	click	Rogue Basic Attack · AGI · PER		[]	7594	4316	3278
+Kite	2	[]	Kite	2	click	Hairstyle · Windswept		[]	2589	409	2180
+Kite	3	[]	Kite	3	click	Hair color · Raven black		[]	2685	207	2478
+Kite	4	[]	Kite	4	click	Eye color · Smaragd		[]	2242	204	2038
+Kite	5	[]	Kite	5	click	Clothing · Pine green		[]	2464	205	2259
+Kite	6	[]	Kite	6	click	Armor · Obsidian		[]	2910	207	2703
+Kite	7	[1]	Kite	7	click	Choose Rogue		[]	5413	305	5108
+Kite	8	[]	Kite	8	click	Fan of Blades 10 STA · SHORT · Physical / Area · Area		[]	7258	4991	2267
+Kite	9	[]	Kite	9	click	Guarded Cut 8 STA · ENGAGED · Physical / Melee		[]	3199	307	2892
+Kite	10	[3]	Kite	10	click	Send selection		[]	4509	403	4106
+Kite	11	[]	Kite	11	click	Atlas		[]	5031	2594	2437
+Kite	12	[]	Kite	12	click	Hunting grounds		[]	4513	2461	2052
+Kite	13	[]	Kite	13	click	F Cloth Fields Lv 1–3 · low danger pack trails		[]	4634	2335	2299
+Kite	14	[]	Kite	14	click	public roadside verge outside Glassmere		[]	5359	2999	2360
+Kite	15	[]	Kite	15	click	Help		[]	3029	204	2825
+Kite	16	[]	Kite	16	click	Close		[]	5603	2589	3014
+Kite	17	[]	Kite	17	click	Glassmere Lakelands		[]	3576	390	3186
+Kite	18	[]	Kite	18	click	Blue Loom		[]	4892	2586	2306
+Kite	19	[]	Kite	19	click	Plan journey · Blue Loom · 255 min		[]	5010	2450	2560
+Kite	20	[5]	Kite	20	click	Send action		"[""narrator"",""extract""]"	27384	3328	24056
+Kite	21	[]	Kite	21	click	Hunt & scout		[]	5541	2936	2605
+Kite	22	[]	Kite	22	click	Track a group of indigo silk moth 90 min · Lv 1–3 · 2–5 together · wait for crossing trails		[]	6046	2403	3643
+Kite	23	[7]	Kite	23	click	Send action		"[""narrator"",""extract""]"	21914	3044	18870
+Kite	24	[]	Kite	24	click	Indigo Silk Moth A Unaware		[]	4559	2645	1914
+Kite	25	[]	Kite	25	click	Mark target		[]	4306	2339	1967
+Kite	26	[]	Kite	26	click	Fan of Blades		[]	5330	2875	2455
+Kite	27	[]	Kite	27	choose	Secondary action	2	[]	6533	4325	2208
+Kite	28	[]	Kite	28	click	Fixed range SHORT · Reference Indigo Silk Moth A		[]	5305	2749	2556
+Kite	29	[9]	Kite	29	click	Send action		"[""comment""]"	17401	2550	14851
+Kite	30	[]	Kite	30	click	Indigo Silk Moth B Spotted Alaric Enemy HP 7/34		[]	4844	2626	2218
+Kite	31	[]	Kite	31	click	Basic Attack		[]	2787	312	2475
+Kite	32	[11]	Kite	32	click	Send action		[]	10582	202	10380
+Kite	33	[]	Kite	33	click	Assign 5 points		[]	4051	2026	2025
+Kite	34	[]	Kite	34	click	Agility increase		[]	5527	2738	2789
+Kite	35	[]	Kite	35	click	Agility increase		[]	2330	104	2226
+Kite	36	[]	Kite	36	click	Agility increase		[]	2415	301	2114
+Kite	37	[]	Kite	37	click	Perception increase		[]	1911	101	1810
+Kite	38	[]	Kite	38	click	Perception increase		[]	2220	203	2017
+Kite	39	[13]	Kite	39	click	Assign points		[]	7547	5115	2432
+Kite	40	[15]	Kite	40	text	"I carry the six plates back to the woman at the first dye house. ""Is the chitin worth anything to you here? Any folk who buy what I hunt?"""		"[""plan"",""narrator"",""extract""]"	40811	5488	35323
+Kite	41	[17]	Kite	41	text	I thank her, tie my sleeve tight and seek Ludger Garside behind the wool loft. I lay my plates out for a quote and look over his wares.		"[""plan"",""narrator"",""extract""]"	55050	4011	51039
+Kite	42	[]	Kite	42	click	Offer · Ludger Garside		[]	8671	5455	3216
+Kite	43	[]	Kite	43	click	F-Rank Indigo Silk Moth Chitin Plate Bid		[]	4460	2638	1822
+Kite	44	[19]	Kite	44	click	Sell · 30 Gold		[]	7352	4022	3330
+Kite	45	[]	Kite	45	click	Item lore		[]	6571	2563	4008
+Kite	46	[]	Kite	46	click	Close book		[]	5172	3252	1920
+Kite	47	[]	Kite	47	click	Blue Loom · 15 Min. · arrive ≈ Day 1, 15:16 (afternoon)		[]	2357	101	2256
+Kite	48	[21]	Kite	48	click	Send action		"[""narrator"",""extract""]"	28141	203	27938
+Kite	49	[]	Kite	49	click	Hunt & scout		[]	5258	2876	2382
+Kite	50	[]	Kite	50	click	Track a group of indigo silk moth 90 min · Lv 1–3 · 2–5 together · wait for crossing trails		[]	2614	202	2412
+Kite	51	[23]	Kite	51	click	Send action		"[""narrator"",""extract""]"	22691	101	22590
+Kite	52	[]	Kite	52	click	Indigo Silk Moth A Unaware		[]	6951	4387	2564
+Kite	53	[]	Kite	53	click	Mark target		[]	2626	201	2425
+Kite	54	[]	Kite	54	click	Fan of Blades		[]	2941	304	2637
+Kite	55	[]	Kite	55	choose	Secondary action	2	[]	4936	2397	2539
+Kite	56	[]	Kite	56	click	Fixed range SHORT · Reference Indigo Silk Moth A		[]	2282	101	2181
+Kite	57	[25]	Kite	57	click	Send action		"[""comment""]"	11792	104	11688
+Kite	58	[]	Kite	58	click	Indigo Silk Moth C Spotted Alaric Enemy HP 2/34		[]	4784	2444	2340
+Kite	59	[]	Kite	59	click	Basic Attack		[]	3244	103	3141
+Kite	60	[]	Kite	60	click	Move closer + attack		[]	5850	2867	2983
+Kite	61	[27]	Kite	61	click	Send action		[]	11711	409	11302
+Kite	62	[]	Kite	62	click	Assign 10 points		[]	5994	3345	2649
+Kite	63	[]	Kite	63	click	Agility increase		[]	2806	326	2480
+Kite	64	[]	Kite	64	click	Agility increase		[]	2748	307	2441
+Kite	65	[]	Kite	65	click	Agility increase		[]	2868	361	2507
+Kite	66	[]	Kite	66	click	Agility increase		[]	2606	222	2384
+Kite	67	[]	Kite	67	click	Agility increase		[]	2586	203	2383
+Kite	68	[]	Kite	68	click	Endurance increase		[]	2486	201	2285
+Kite	69	[]	Kite	69	click	Endurance increase		[]	2800	204	2596
+Kite	70	[]	Kite	70	click	Endurance increase		[]	2576	305	2271
+Kite	71	[]	Kite	71	click	Perception increase		[]	2858	311	2547
+Kite	72	[]	Kite	72	click	Perception increase		[]	2781	325	2456
+Kite	73	[29]	Kite	73	click	Assign points		[]	6088	2574	3514
+Kite	74	[]	Kite	74	click	Room behind the wool loft · 15 Min. · arrive ≈ Day 1, 17:02 (afternoon)		[]	2444	202	2242
+Kite	75	[31]	Kite	75	click	Send action		"[""narrator"",""extract""]"	36486	205	36281
+Kite	76	[]	Kite	76	click	Offer · Ludger Garside		[]	5234	2870	2364
+Kite	77	[]	Kite	77	click	Your goods Request a bid		[]	4641	2388	2253
+Kite	78	[]	Kite	78	click	All 5 · F-Rank Indigo Silk Moth Chitin Plate		[]	4459	2262	2197
+Kite	79	[33]	Kite	79	click	Request a bid		"[""narrator"",""extract""]"	37532	205	37327
+Kite	80	[]	Kite	80	click	Offer · Ludger Garside		[]	5302	2495	2807
+Kite	81	[]	Kite	81	click	Cured mothsilk cord, ten yards, Traveler's salve, small pot, Secondhand hooded cloak, waxed wool Offer · 3 Items		[]	2456	202	2254
+Kite	82	[]	Kite	82	click	Close book		[]	6250	4303	1947
+Kite	83	[35]	Kite	83	text	"""You gave me five apiece this afternoon. For thirteen I may as well carry them myself. Can I walk alongside your cart to Glassmere and watch for trouble?"""		"[""plan"",""narrator"",""extract""]"	42110	101	42009
+Kite	84	[37]	Kite	84	text	"""Fourteen at the gate. You have my word."" I pocket my plates, walk with his cart to Glassmere and watch the poplars for silk."		"[""plan"",""plan"",""narrator"",""extract""]"	94733	7202	87531
+Kite	85	[]	Kite	85	click	Trade		[]	8155	5804	2351
+Kite	86	[]	Kite	86	click	Close book		[]	5721	3000	2721
+Kite	87	[39]	Kite	87	text	"I hold my five plates out to Ludger under the gate arch. ""Agreed, fourteen for all five. Your scales or mine?"""		"[""plan"",""plan""]"	9094	203	8891
+Kite	88	[]	Kite	88	click	Rest		[]	10586	8296	2290
+Kite	89	[]	Kite	89	click	Rest		[]	4933	3025	1908
+Kite	90	[41]	Kite	90	text	I look for Ludger and his handcart under the arch before he leaves for the night.		"[""plan"",""narrator"",""extract""]"	24935	103	24832
+Kite	91	[]	Kite	91	click	Rest		[]	5871	3120	2751
+Kite	92	[]	Kite	92	choose	Rest duration	4	[]	2236	201	2035
+Kite	93	[43]	Kite	93	click	Start rest		[]	3549	101	3448
+Kite	94	[45]	Kite	94	text	I follow the sound of hammers to a bladesmith and ask what good hunting daggers I can buy with eighty gold. I show my chitin plates as well.		"[""plan"",""narrator"",""extract""]"	41970	3650	38320
+Kite	95	[]	Kite	95	click	Offer · Smith		[]	6070	2772	3298
+Kite	96	[]	Kite	96	click	Item lore		[]	5140	2281	2859
+Kite	97	[]	Kite	97	click	Close book		[]	6318	3784	2534
+Kite	98	[47]	Kite	98	text	"""That boar dagger is no keener than mine. Have you a stronger E-rank dagger or a rare blade I could put my gold towards?"""		"[""plan"",""narrator"",""extract""]"	51876	206	51670
+Kite	99	[]	Kite	99	click	Offer · Smith		[]	5773	3077	2696
+Kite	100	[]	Kite	100	click	Conversation		[]	2861	304	2557
+Kite	101	[]	Kite	101	click	Offer · Smith		[]	5301	2648	2653
+Kite	102	[]	Kite	102	click	fine F-Rank dagger Rank F · Fine · 1 available 140 G		[]	5153	2648	2505
+Kite	103	[]	Kite	103	click	Request a bid		[]	4504	2122	2382
+Kite	104	[]	Kite	104	click	All 5 · F-Rank Indigo Silk Moth Chitin Plate		[]	4377	2316	2061
+Kite	105	[49]	Kite	105	click	Request a bid		"[""plan"",""narrator"",""extract""]"	34441	101	34340
+Kite	106	[]	Kite	106	click	Offer · Smith		[]	5878	2947	2931
+Kite	107	[51]	Kite	107	click	Sell · 100 Gold		"[""narrator"",""extract""]"	32425	2471	29954
+Kite	108	[]	Kite	108	click	Dismiss		[]	6121	3900	2221
+Kite	109	[]	Kite	109	click	Offer · Smith		[]	3220	205	3015
+Kite	110	[]	Kite	110	click	Add fine F-Rank dagger		[]	4593	2226	2367
+Kite	111	[53]	Kite	111	click	Buy · 140 Gold		[]	7381	2138	5243
+Kite	112	[]	Kite	112	click	Close book		[]	7631	3165	4466
+Kite	113	[]	Kite	113	click	Inventory		[]	3437	225	3212
+Kite	114	[]	Kite	114	click	Details & actions		[]	6083	3189	2894
+Kite	115	[]	Kite	115	click	Close		[]	4957	2233	2724
+Kite	116	[]	Kite	116	click	Try on		[]	2810	104	2706
+Kite	117	[55]	Kite	117	click	Apply changes		[]	8411	2594	5817
+Kite	118	[]	Kite	118	click	Atlas		[]	6382	3255	3127
+Kite	119	[]	Kite	119	click	Hunting grounds		[]	2815	305	2510
+Kite	120	[]	Kite	120	click	Rank E		[]	2781	220	2561
+Kite	121	[]	Kite	121	click	F/E The Waterglass Lv 4–7 / 15–17 · high danger pack trails · other hunters		[]	5054	2541	2513
+Kite	122	[]	Kite	122	click	Plan journey · The Waterglass · 75 min		[]	5158	2220	2938
+Kite	123	[57]	Kite	123	click	Send action		"[""narrator"",""extract""]"	51264	203	51061
+Kite	124	[]	Kite	124	click	Hunt & scout		[]	5271	2340	2931
+Kite	125	[]	Kite	125	click	Follow the clash of weapons 15 min · Cries for help carry through the wind		[]	6214	2933	3281
+Kite	126	[59]	Kite	126	click	Send action		"[""narrator"",""extract""]"	27691	209	27482
+Kite	127	[]	Kite	127	click	Present · 5		[]	5292	2503	2789
+Kite	128	[]	Kite	128	click	Melusine Nearby		[]	5453	3121	2332
+Kite	129	[]	Kite	129	click	Close book		[]	6598	3186	3412
+Kite	130	[]	Kite	130	click	Scree Sentinel A Unaware		[]	3047	204	2843
+Kite	131	[]	Kite	131	click	Mark target		[]	3775	202	3573
+Kite	132	[]	Kite	132	click	Fan of Blades		[]	3279	204	3075
+Kite	133	[]	Kite	133	choose	Secondary action	2	[]	5304	2575	2729
+Kite	134	[]	Kite	134	click	Fixed range SHORT · Reference Scree Sentinel A		[]	3208	205	3003
+Kite	135	[]	Kite	135	choose	Movement target	2	[]	4863	2684	2179
+Kite	136	[61]	Kite	136	click	Send action		[]	14549	2323	12226
+Kite	137	[]	Kite	137	click	Scree Sentinel A Spotted Alaric Enemy HP 234/266		[]	7052	3645	3407
+Kite	138	[]	Kite	138	click	Fan of Blades		[]	3862	207	3655
+Kite	139	[]	Kite	139	choose	Secondary action	3	[]	6050	2852	3198
+Kite	140	[63]	Kite	140	click	Send action		[]	15725	2340	13385
+Kite	141	[]	Kite	141	click	Turn summary		[]	4722	2531	2191
+Kite	142	[]	Kite	142	click	Turn summary		[]	7620	4450	3170
+Kite	143	[]	Kite	143	click	Scree Sentinel A Spotted Alaric Enemy HP 213/266		[]	3402	202	3200
+Kite	144	[]	Kite	144	click	Guarded Cut		[]	3386	202	3184
+Kite	145	[]	Kite	145	choose	Secondary action	3	[]	5660	2650	3010
+Kite	146	[]	Kite	146	click	Narrate round		[]	2589	207	2382
+Kite	147	[65]	Kite	147	click	Send action		"[""narrator"",""extract""]"	32448	302	32146
+Kite	148	[]	Kite	148	click	Retreat & negotiation		[]	5912	2547	3365
+Kite	149	[]	Kite	149	click	Flee (full turn)		[]	5115	2427	2688
+Kite	150	[67]	Kite	150	click	Send action		[]	11627	2424	9203
+Kite	151	[69]	Kite	151	text	"I wave Melusine to cover by the cairns. ""You all right? I can barely breathe. Suppose we stick together and hunt something smaller?"""		"[""plan"",""narrator"",""extract""]"	72488	4263	68225
+Kite	152	[71]	Kite	152	text	"""Alaric. I heard your sword and figured a second blade would help. Join me for an adder hunt after a rest? We can split the take evenly."""		"[""plan"",""party_decision""]"	27922	5235	22687
+Kite	153	[]	Kite	153	click	Melusine		[]	16032	13405	2627
+Kite	154	[73]	Kite	154	click	Invite		"[""party_decision""]"	13025	5387	7638
+Kite	155	[]	Kite	155	click	Rest		[]	6162	2409	3753
+Kite	156	[]	Kite	156	choose	Rest duration	5	[]	6849	4017	2832
+Kite	157	[75]	Kite	157	click	Start rest		[]	5395	205	5190
+Kite	158	[]	Kite	158	click	Hunt & scout		[]	6786	3776	3010
+Kite	159	[]	Kite	159	click	Track a group of spring adder 90 min · Lv 4–7 · 2 together · wait for crossing trails		[]	3289	103	3186
+Kite	160	[77]	Kite	160	click	Send action		"[""narrator"",""extract""]"	48345	201	48144
+Kite	161	[]	Kite	161	click	Spring Adder A Unaware		[]	8325	4228	4097
+Kite	162	[]	Kite	162	click	Mark target		[]	5508	302	5206
+Kite	163	[]	Kite	163	click	Fan of Blades		[]	5179	337	4842
+Kite	164	[]	Kite	164	choose	Secondary action	2	[]	8096	3605	4491
+Kite	165	[]	Kite	165	click	Fixed range SHORT · Reference Spring Adder A		[]	6128	304	5824
+Kite	166	[79]	Kite	166	click	Send action		"[""narrator"",""extract""]"	71993	324	71669
+Kite	167	[]	Kite	167	click	Dismiss		[]	11369	4569	6800
+Kite	168	[81]	Kite	168	text	"""Alaric. I sell what I catch in Glassmere. This time you can have first pick. Reckon those walking rocks are worth the risk?"""		"[""plan"",""narrator"",""extract""]"	64016	204	63812
+Kite	169	[]	Kite	169	click	Inventory		[]	17112	11649	5463
+Kite	170	[]	Kite	170	click	F-Rank Spring Adder Venom Sac · Material · Rank F · 1		[]	8815	3271	5544
+Kite	171	[]	Kite	171	click	Details & actions		[]	5979	203	5776
+Kite	172	[]	Kite	172	click	Give…		[]	8332	3850	4482
+Kite	173	[83]	Kite	173	click	Give now		"[""narrator"",""extract""]"	73785	2919	70866
+Kite	174	[]	Kite	174	click	Dismiss		[]	8719	3538	5181
+Kite	175	[]	Kite	175	click	Inventory		[]	6017	310	5707
+Kite	176	[]	Kite	176	click	Back to stage		[]	7512	4006	3506
+Kite	177	[]	Kite	177	click	Atlas		[]	5376	207	5169
+Kite	178	[]	Kite	178	click	Ferryman’s Blue		[]	7462	3296	4166
+Kite	179	[]	Kite	179	click	Plan journey · Ferryman’s Blue · 105 min		[]	8594	2649	5945
+Kite	180	[85]	Kite	180	click	Send action		"[""narrator"",""extract""]"	116260	404	115856
+Kite	181	[]	Kite	181	click	Hunt & scout		[]	10888	4582	6306
+Kite	182	[]	Kite	182	click	Track a group of crystal beetle 90 min · Lv 8–11 · 2–6 together · wait for crossing trails		[]	11040	4386	6654
+Kite	183	[87]	Kite	183	click	Send action		"[""narrator"",""extract""]"	50648	325	50323
+Kite	184	[]	Kite	184	click	Crystal Beetle B Unaware		[]	9170	4760	4410
+Kite	185	[]	Kite	185	click	Mark target		[]	5195	201	4994
+Kite	186	[]	Kite	186	click	Fan of Blades		[]	4648	204	4444
+Kite	187	[]	Kite	187	choose	Secondary action	2	[]	7537	3405	4132
+Kite	188	[]	Kite	188	click	Fixed range SHORT · Reference Crystal Beetle A		[]	4920	215	4705
+Kite	189	[89]	Kite	189	click	Send action		[]	32404	2403	30001
+Kite	190	[]	Kite	190	click	Turn summary		[]	11320	6623	4697
+Kite	191	[]	Kite	191	click	Turn summary		[]	7338	3267	4071
+Kite	192	[]	Kite	192	click	Crystal Beetle C Spotted Alaric Enemy HP 29/67		[]	5556	207	5349
+Kite	193	[]	Kite	193	click	Fan of Blades		[]	6067	301	5766
+Kite	194	[91]	Kite	194	click	Send action		"[""forge"",""narrator"",""extract""]"	47407	3210	44197
+Kite	195	[]	Kite	195	click	Review growth		[]	9454	4192	5262
+Kite	196	[]	Kite	196	click	Accept…		[]	7617	3458	4159
+Kite	197	[93]	Kite	197	click	Yes, select		[]	16741	2536	14205
+Kite	198	[]	Kite	198	click	Dismiss		[]	8060	3996	4064
+Kite	199	[]	Kite	199	click	10 Points		[]	5142	307	4835
+Kite	200	[]	Kite	200	click	Agility increase		[]	4672	201	4471
+Kite	201	[]	Kite	201	click	Agility increase		[]	4425	303	4122
+Kite	202	[]	Kite	202	click	Agility increase		[]	4860	285	4575
+Kite	203	[]	Kite	203	click	Agility increase		[]	4385	312	4073
+Kite	204	[]	Kite	204	click	Agility increase		[]	4047	321	3726
+Kite	205	[]	Kite	205	click	Agility increase		[]	4092	202	3890
+Kite	206	[]	Kite	206	click	Endurance increase		[]	4475	308	4167
+Kite	207	[]	Kite	207	click	Endurance increase		[]	3573	101	3472
+Kite	208	[]	Kite	208	click	Endurance increase		[]	4527	228	4299
+Kite	209	[]	Kite	209	click	Endurance increase		[]	4270	203	4067
+Kite	210	[95]	Kite	210	click	Assign points		[]	11128	309	10819
+Kite	211	[]	Kite	211	click	Rest		[]	9032	3742	5290
+Kite	212	[]	Kite	212	choose	Rest duration	3	[]	4323	311	4012
+Kite	213	[97]	Kite	213	click	Start rest		[]	11190	209	10981
+Kite	214	[]	Kite	214	click	Atlas		[]	8149	3397	4752
+Kite	215	[]	Kite	215	click	The Waterglass		[]	6818	2875	3943
+Kite	216	[]	Kite	216	click	Plan journey 105 Min.		[]	7366	2745	4621
+Kite	217	[99]	Kite	217	click	Send action		"[""narrator"",""extract"",""extract""]"	122293	366	121927
+Kite	218	[]	Kite	218	click	Scree Sentinel A Awareness unclear		[]	7170	2807	4363
+Kite	219	[]	Kite	219	click	Stealth		[]	7207	3370	3837
+Kite	220	[]	Kite	220	click	Scree Sentinel A Awareness unclear		[]	8201	4016	4185
+Kite	221	[]	Kite	221	click	Mark target		[]	5678	201	5477
+Kite	222	[]	Kite	222	click	Fan of Blades		[]	7658	543	7115
+Kite	223	[]	Kite	223	choose	Secondary action	2	[]	9248	4846	4402
+Kite	224	[]	Kite	224	click	Fixed range SHORT · Reference Scree Sentinel A		[]	5569	390	5179
+Kite	225	[101]	Kite	225	click	Send action		[]	27496	204	27292
+Kite	226	[]	Kite	226	click	Turn summary		[]	8136	3358	4778
+Kite	227	[]	Kite	227	click	Tactics for Melusine …		[]	4607	313	4294
+Kite	228	[]	Kite	228	click	Tactics for Melusine …		[]	8334	3335	4999
+Kite	229	[]	Kite	229	click	Turn summary		[]	4541	203	4338
+Kite	230	[]	Kite	230	click	Scree Sentinel A Spotted Alaric Enemy HP 156/266		[]	5460	206	5254
+Kite	231	[]	Kite	231	click	Guarded Cut		[]	6592	307	6285
+Kite	232	[]	Kite	232	choose	Secondary action	3	[]	7749	2731	5018
+Kite	233	[103]	Kite	233	click	Send action		[]	31693	304	31389
+Kite	234	[]	Kite	234	click	Scree Sentinel A Spotted Alaric Enemy HP 27/266		[]	9147	3732	5415
+Kite	235	[]	Kite	235	click	Fan of Blades		[]	4394	205	4189
+Kite	236	[]	Kite	236	click	Narrate round		[]	3575	210	3365
+Kite	237	[105]	Kite	237	click	Send action		"[""forge"",""narrator"",""extract""]"	43542	230	43312
+Kite	238	[]	Kite	238	click	Review growth		[]	8712	3453	5259
+Kite	239	[]	Kite	239	click	Accept…		[]	5626	202	5424
+Kite	240	[107]	Kite	240	click	Yes, select		[]	11613	366	11247
+Kite	241	[]	Kite	241	click	Dismiss		[]	9468	5639	3829
+Kite	242	[]	Kite	242	click	15 Points		[]	4282	101	4181
+Kite	243	[]	Kite	243	click	Agility increase		[]	4132	230	3902
+Kite	244	[]	Kite	244	click	Agility increase		[]	3361	302	3059
+Kite	245	[]	Kite	245	click	Agility increase		[]	3412	206	3206
+Kite	246	[]	Kite	246	click	Agility increase		[]	2797	203	2594
+Kite	247	[]	Kite	247	click	Agility increase		[]	3630	202	3428
+Kite	248	[]	Kite	248	click	Agility increase		[]	4819	206	4613
+Kite	249	[]	Kite	249	click	Agility increase		[]	4822	207	4615
+Kite	250	[]	Kite	250	click	Agility increase		[]	4325	202	4123
+Kite	251	[]	Kite	251	click	Endurance increase		[]	4722	203	4519
+Kite	252	[]	Kite	252	click	Endurance increase		[]	5478	459	5019
+Kite	253	[]	Kite	253	click	Endurance increase		[]	5696	311	5385
+Kite	254	[]	Kite	254	click	Perception increase		[]	5369	676	4693
+Kite	255	[]	Kite	255	click	Perception increase		[]	4766	312	4454
+Kite	256	[]	Kite	256	click	Perception increase		[]	4825	410	4415
+Kite	257	[]	Kite	257	click	Perception increase		[]	4276	487	3789
+Kite	258	[109]	Kite	258	click	Assign points		[]	13719	3780	9939
+Kite	259	[]	Kite	259	click	Atlas		[]	4316	108	4208
+Kite	260	[]	Kite	260	click	Glassmere		[]	3639	304	3335
+Kite	261	[]	Kite	261	click	Fossey Location · Glassmere · Unmapped · Visited		[]	7404	3862	3542
+Kite	262	[]	Kite	262	click	Fossey 75 Min.		[]	10925	5079	5846
+Kite	263	[111]	Kite	263	click	Send action		"[""narrator"",""extract""]"	64660	604	64056
+Kite	264	[113]	Kite	264	text	"I seek the smith who sold me my dagger. ""It split a sentinel, friend. What will you pay for our two claws, two scale plates and six crystal beetle plates?"""		"[""plan"",""narrator"",""extract""]"	75783	6639	69144
+Kite	265	[]	Kite	265	click	Offer · Ludger Garside		[]	7768	3538	4230
+Kite	266	[115]	Kite	266	click	Sell · 150 Gold		[]	26501	4872	21629
+Kite	267	[]	Kite	267	click	Close book		[]	7607	3769	3838
+Kite	268	[117]	Kite	268	text	"I count out seventy-five gold and offer it to Melusine. ""Half the beetles and the sentinel, as partners. I owe you my hide, too."""		"[""plan"",""narrator"",""extract""]"	86287	302	85985
+Kite	269	[]	Kite	269	click	Pay…		[]	8819	3239	5580
+Kite	270	[119]	Kite	270	click	Yes, pay		[]	13285	3461	9824
+Kite	271	[]	Kite	271	stop			[]	7524	3532	3992
+Reed	1	[]	Reed	1	click	Mage Basic Attack · INT · WIL		[]	5361	2584	2777
+Reed	2	[]	Reed	2	click	Hairstyle · Curls		[]	2231	202	2029
+Reed	3	[]	Reed	3	click	Hair color · Copper		[]	2053	201	1852
+Reed	4	[]	Reed	4	click	Eye color · Smaragd		[]	2082	203	1879
+Reed	5	[]	Reed	5	click	Clothing · Pine green		[]	1818	103	1715
+Reed	6	[]	Reed	6	click	Armor · Jade		[]	2158	318	1840
+Reed	7	[1]	Reed	7	click	Choose Mage		[]	5132	2159	2973
+Reed	8	[]	Reed	8	click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area		[]	5263	3231	2032
+Reed	9	[]	Reed	9	click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire		[]	2523	205	2318
+Reed	10	[3]	Reed	10	click	Send selection		[]	5959	3106	2853
+Reed	11	[5]	Reed	11	text	I stretch my legs on the verge and watch the morning traffic. Who else is heading out of Alderwatch with hunting gear?		"[""plan"",""narrator"",""extract""]"	43908	4479	39429
+Reed	12	[7]	Reed	12	text	"I walk up alongside the bowman. ""Morning! Fast nose on that one. What are you two after? Alaric, by the way. I do a bit of magic."""		"[""plan"",""narrator"",""extract""]"	70319	3851	66468
+Reed	13	[]	Reed	13	click	Ewart Renshaw vermin hunter		[]	4737	2723	2014
+Reed	14	[9]	Reed	14	click	Invite		"[""party_decision""]"	6413	2217	4196
+Reed	15	[]	Reed	15	click	Show all travel options on the map		[]	5145	2762	2383
+Reed	16	[]	Reed	16	click	Knowles' orchard rows 15 Min.		[]	4657	2618	2039
+Reed	17	[11]	Reed	17	text	"I grin. ""Both. Arcane Wave catches a whole line, spares the dog. I’ll leave the fireworks out of this."" I keep pace with Ewart and Bess."		"[""narrator"",""extract""]"	47794	3956	43838
+Reed	18	[]	Reed	18	click	Stealth		[]	4868	2880	1988
+Reed	19	[13]	Reed	19	text	I slip down beside the young stock, lower myself behind a tree facing the run and look for movement as Bess works. Book open, I keep still.		"[""plan"",""narrator"",""extract""]"	67602	3915	63687
+Reed	20	[]	Reed	20	click	Cider Vole A Suspicious		[]	7254	4950	2304
+Reed	21	[]	Reed	21	click	Mark target		[]	4491	2009	2482
+Reed	22	[]	Reed	22	click	Arcane Wave		[]	5066	2633	2433
+Reed	23	[]	Reed	23	click	Fixed range SHORT · Reference Cider Vole A		[]	4634	2176	2458
+Reed	24	[]	Reed	24	click	Cider Vole A Suspicious Bystander SHORT Reference · Effect		[]	5384	2930	2454
+Reed	25	[15]	Reed	25	click	Send action		"[""narrator"",""extract""]"	77002	4082	72920
+Reed	26	[]	Reed	26	click	Dismiss		[]	6354	3752	2602
+Reed	27	[]	Reed	27	click	Party		[]	2847	101	2746
+Reed	28	[]	Reed	28	choose	Protect person · Alaric No priority Front (default) Start at the back Keep watch (better detection, no rest recovery) End watch	0	[]	5595	3535	2060
+Reed	29	[17]	Reed	29	click	Request tactics		"[""party_decision""]"	7060	202	6858
+Reed	30	[19]	Reed	30	text	“Nice shot! Let me try first this time. Cover me?” I stalk the wall farther down with Bess, looking for two or three voles feeding together.		"[""plan"",""narrator"",""extract""]"	45318	3455	41863
+Reed	31	[]	Reed	31	click	Cider Vole B Unaware		[]	6611	3704	2907
+Reed	32	[]	Reed	32	click	Mark target		[]	7392	4096	3296
+Reed	33	[]	Reed	33	click	Arcane Wave		[]	6621	3071	3550
+Reed	34	[]	Reed	34	click	Cider Vole B Unaware Enemy SHORT Anchor		[]	3320	308	3012
+Reed	35	[]	Reed	35	click	List · including bystanders		[]	4879	2322	2557
+Reed	36	[21]	Reed	36	text	I sweep my hand over the open page and cast Arcane Wave across all three cider voles together, keeping clear of Bess and the saplings.		"[""plan""]"	39768	5899	33869
+Reed	37	[]	Reed	37	click	Cider Vole B Unaware Enemy SHORT		[]	5591	2925	2666
+Reed	38	[]	Reed	38	click	Arcane Wave		[]	3152	201	2951
+Reed	39	[]	Reed	39	click	Fixed range SHORT · Reference Cider Vole C		[]	4802	2235	2567
+Reed	40	[23]	Reed	40	click	Send action		"[""forge"",""narrator"",""extract""]"	27458	3873	23585
+Reed	41	[]	Reed	41	click	Review growth		[]	8819	6047	2772
+Reed	42	[]	Reed	42	click	Accept…		[]	6917	3914	3003
+Reed	43	[25]	Reed	43	click	Yes, select		[]	7589	2423	5166
+Reed	44	[]	Reed	44	click	Dismiss		[]	4756	2558	2198
+Reed	45	[]	Reed	45	click	5 Points		[]	2842	201	2641
+Reed	46	[]	Reed	46	click	Perception increase		[]	5005	2829	2176
+Reed	47	[]	Reed	47	click	Intelligence increase		[]	2296	202	2094
+Reed	48	[]	Reed	48	click	Intelligence increase		[]	2525	207	2318
+Reed	49	[]	Reed	49	click	Agility increase		[]	2560	201	2359
+Reed	50	[]	Reed	50	click	Agility increase		[]	4614	2430	2184
+Reed	51	[27]	Reed	51	click	Assign points		[]	3112	103	3009
+Reed	52	[]	Reed	52	click	Ewart Renshaw vermin hunter		[]	6511	3018	3493
+Reed	53	[]	Reed	53	click	Give item		[]	5340	2298	3042
+Reed	54	[]	Reed	54	click	Details & actions		[]	5840	2364	3476
+Reed	55	[]	Reed	55	click	All		[]	5314	3008	2306
+Reed	56	[]	Reed	56	click	Give…		[]	2545	201	2344
+Reed	57	[29]	Reed	57	click	Give now		"[""narrator"",""extract""]"	30486	2439	28047
+Reed	58	[]	Reed	58	click	Dismiss		[]	4853	2846	2007
+Reed	59	[]	Reed	59	click	Show all travel options on the map		[]	2309	101	2208
+Reed	60	[]	Reed	60	click	Knowles' farmstead		[]	4544	2327	2217
+Reed	61	[]	Reed	61	click	Plan journey 15 Min.		[]	5607	3019	2588
+Reed	62	[31]	Reed	62	text	"""Keep whatever he pays you, Ewart. You saved the trees and Bess found the run. I got two pelts and a lesson in how to hunt."" I walk with them."		"[""narrator"",""extract""]"	45079	3762	41317
+Reed	63	[]	Reed	63	click	Party		[]	6601	4218	2383
+Reed	64	[]	Reed	64	click	Close book		[]	12844	10512	2332
+Reed	65	[]	Reed	65	click	Knowles orchard grower pressing cider on his farmstead		[]	2572	203	2369
+Reed	66	[]	Reed	66	click	Talk		[]	5172	2490	2682
+Reed	67	[33]	Reed	67	text	“And spares the dog, too,” I tell Knowles. “Where do folk go walking for the sheer pleasure of it here? I’d love a cave or a view of the vale.”		"[""plan"",""narrator"",""extract""]"	47252	3809	43443
+Reed	68	[]	Reed	68	click	Knowles orchard grower pressing cider on his farmstead		[]	5243	2625	2618
+Reed	69	[]	Reed	69	click	Trade		[]	5041	2256	2785
+Reed	70	[]	Reed	70	click	Stock Ask for prices		[]	4535	2213	2322
+Reed	71	[35]	Reed	71	click	Ask about stock		"[""narrator"",""extract""]"	30606	2516	28090
+Reed	72	[]	Reed	72	click	Offer · Knowles		[]	5008	2210	2798
+Reed	73	[]	Reed	73	click	Add · sweet new cider, jug		[]	4869	2458	2411
+Reed	74	[]	Reed	74	click	Add · Hayward's cheese, wedge		[]	2607	203	2404
+Reed	75	[37]	Reed	75	click	Buy · 3 Gold		"[""narrator"",""extract""]"	24076	2698	21378
+Reed	76	[]	Reed	76	click	Dismiss		[]	5974	3020	2954
+Reed	77	[]	Reed	77	click	Ewart Renshaw vermin hunter		[]	2840	104	2736
+Reed	78	[]	Reed	78	click	Give item		[]	8091	5217	2874
+Reed	79	[]	Reed	79	click	sweet new cider, jug · Other · 1		[]	4788	2546	2242
+Reed	80	[]	Reed	80	click	Details & actions		[]	2991	207	2784
+Reed	81	[]	Reed	81	click	Give…		[]	4867	2260	2607
+Reed	82	[39]	Reed	82	click	Give now		"[""narrator"",""extract""]"	18308	2636	15672
+Reed	83	[]	Reed	83	click	Dismiss		[]	6339	3894	2445
+Reed	84	[41]	Reed	84	text	“Give them a chance to miss us! Fancy a look at those old workings with Bess before lunch, or do you two need to stay? I’m curious about that draft.”		"[""plan"",""narrator"",""extract""]"	33954	307	33647
+Reed	85	[43]	Reed	85	text	“Right, he paid you for the four. Have you still got those tails on you? Best leave them here. Just a look at the entrance, then back for lunch?”		"[""plan"",""narrator"",""extract""]"	38732	3344	35388
+Reed	86	[]	Reed	86	click	Party		[]	4991	2557	2434
+Reed	87	[]	Reed	87	click	Close book		[]	4534	2432	2102
+Reed	88	[]	Reed	88	click	Show all travel options on the map		[]	2168	209	1959
+Reed	89	[]	Reed	89	click	the old quarry workings		[]	5260	2760	2500
+Reed	90	[]	Reed	90	click	Plan journey 15 Min.		[]	6237	3468	2769
+Reed	91	[45]	Reed	91	text	“Agreed. Only where we have daylight. She stays close.” I point at Bess, then head for the old workings with Ewart, watching every step.		"[""narrator"",""extract""]"	25800	202	25598
+Reed	92	[47]	Reed	92	text	I kneel on firm ground short of the opening. I study the sunlit rubble for tracks, marks on the stones and anything that might explain the draft.		"[""plan"",""narrator"",""extract""]"	34352	4533	29819
+Reed	93	[49]	Reed	93	text	“Cold air coming out, dust going in?” I hold a loose tuft of grass in the draft at ankle and head height, then try to pull that iron bar loose.		"[""plan"",""narrator"",""extract""]"	40641	5591	35050
+Reed	94	[]	Reed	94	click	Inventory		[]	4821	2474	2347
+Reed	95	[]	Reed	95	click	Nearby		[]	5412	2312	3100
+Reed	96	[51]	Reed	96	click	Pick up		[]	6807	2415	4392
+Reed	97	[53]	Reed	97	text	I keep Bess behind us. Staying in daylight at the big entrance, I use the bar to sound the floor from firm ground and listen for a response.		"[""plan"",""narrator"",""extract""]"	60752	3843	56909
+Reed	98	[55]	Reed	98	text	I retreat to solid stone beside Ewart. “Can you hear me? Tap twice if you need help!” I call into the opening, then wait perfectly still.		"[""plan"",""narrator"",""extract""]"	42790	3626	39164
+Reed	99	[]	Reed	99	click	Rest		[]	8392	5244	3148
+Reed	100	[]	Reed	100	click	Rest		[]	5222	2928	2294
+Reed	101	[]	Reed	101	click	Inventory		[]	2860	201	2659
+Reed	102	[]	Reed	102	click	Hayward's cheese, wedge · Consumables · 1		[]	5456	2547	2909
+Reed	103	[]	Reed	103	click	Details & actions		[]	3476	201	3275
+Reed	104	[]	Reed	104	click	Drop…		[]	5291	2214	3077
+Reed	105	[57]	Reed	105	click	Drop		[]	7553	2329	5224
+Reed	106	[]	Reed	106	click	Stealth		[]	6252	3961	2291
+Reed	107	[59]	Reed	107	text	Leaving my cheese in the open as bait, I hide with Ewart and Bess behind the rubble. For ten minutes I watch for the source of the clicking.		"[""plan"",""narrator"",""extract""]"	38044	201	37843
+Reed	108	[61]	Reed	108	text	From cover I watch the ground by the cheese for the creature behind those clicks.		"[""plan"",""narrator"",""extract""]"	56237	3281	52956
+Reed	109	[63]	Reed	109	text	I stay in cover and toss one of my vole pelts toward the fresh claw prints just in the shade, hoping a meat eater will show itself.		"[""plan"",""narrator"",""extract""]"	62005	4219	57786
+Reed	110	[]	Reed	110	click	Inventory		[]	9899	3900	5999
+Reed	111	[]	Reed	111	click	Nearby		[]	5661	205	5456
+Reed	112	[]	Reed	112	click	Close		[]	9228	4164	5064
+Reed	113	[]	Reed	113	click	Back to stage		[]	4540	402	4138
+Reed	114	[65]	Reed	114	text	I use the flat end of the bar to scratch “DANGER — CLAWS & HOLLOW GROUND” on a sunlit stone beside the path, well away from the mouth.		"[""plan"",""narrator"",""extract""]"	68565	5335	63230
+Reed	115	[]	Reed	115	click	Knowles' farmstead · 15 Min. · arrive ≈ Day 1, 11:57 (morning)		[]	9328	3058	6270
+Reed	116	[67]	Reed	116	click	Send action		"[""narrator"",""extract""]"	56310	2695	53615
+Reed	117	[69]	Reed	117	text	“Cold, hollow, and occupied. Long grey arm, huge claws. It took my vole pelt and clicked at us. Warn your pickers. What could it be?” I sit by the bread.		"[""plan"",""narrator"",""extract""]"	74799	5580	69219
+Reed	118	[]	Reed	118	click	Rest		[]	18308	13606	4702
+Reed	119	[71]	Reed	119	click	Start rest		[]	17570	2853	14717
+Reed	120	[73]	Reed	120	text	“Ewart, I owe you a quiet afternoon. Where would you take Bess for a run and a little hunting away from work and that quarry? Care for some company?”		"[""plan"",""narrator"",""extract"",""extract""]"	97496	5098	92398
+Reed	121	[]	Reed	121	click	Party		[]	9187	3656	5531
+Reed	122	[]	Reed	122	click	Close book		[]	7638	2997	4641
+Reed	123	[]	Reed	123	click	Show all travel options on the map		[]	4805	307	4498
+Reed	124	[]	Reed	124	click	Bell Vale 30 Min.		[]	7988	4150	3838
+Reed	125	[]	Reed	125	click	Arrive quietly		[]	8399	3899	4500
+Reed	126	[]	Reed	126	choose	How to use your message	1	[]	3562	325	3237
+Reed	127	[75]	Reed	127	text	I thank Knowles for lunch. “Bell Vale it is. I have to see Bess with the ducks,” I tell Ewart with a wink.		"[""narrator"",""extract""]"	51334	220	51114
+Reed	128	[]	Reed	128	click	Hunt & scout		[]	6450	3113	3337
+Reed	129	[]	Reed	129	click	Hunt river slime 45 min · Lv 1–3 · 1–4 possible · floating foam against the flow		[]	7159	3807	3352
+Reed	130	[]	Reed	130	choose	How to use your message	1	[]	7277	3455	3822
+Reed	131	[77]	Reed	131	text	“Wet boots it is. Watch for foam going the wrong way. I’d hate for Bess to go in after ducks and get a mouthful of slime.”		"[""narrator"",""extract""]"	47755	323	47432
+Reed	132	[]	Reed	132	click	River Slime A Awareness unclear		[]	7541	2865	4676
+Reed	133	[]	Reed	133	click	Mark target		[]	9548	4526	5022
+Reed	134	[]	Reed	134	click	Flame Lance		[]	6412	2363	4049
+Reed	135	[]	Reed	135	choose	Secondary action	3	[]	8009	3452	4557
+Reed	136	[]	Reed	136	click	Remove		[]	5141	203	4938
+Reed	137	[]	Reed	137	click	River Slime A Awareness unclear Enemy MEDIUM		[]	9548	5492	4056
+Reed	138	[]	Reed	138	click	Flame Lance		[]	3749	207	3542
+Reed	139	[]	Reed	139	choose	Secondary action	3	[]	6933	2533	4400
+Reed	140	[79]	Reed	140	click	Send action		"[""narrator"",""extract""]"	48280	4051	44229
+Reed	141	[]	Reed	141	click	Dismiss		[]	6818	2922	3896
+Reed	142	[]	Reed	142	click	5 Points		[]	4212	309	3903
+Reed	143	[]	Reed	143	click	Endurance increase		[]	6401	3128	3273
+Reed	144	[]	Reed	144	click	Endurance increase		[]	3581	206	3375
+Reed	145	[]	Reed	145	click	Agility increase		[]	3997	307	3690
+Reed	146	[]	Reed	146	click	Intelligence increase		[]	4001	305	3696
+Reed	147	[]	Reed	147	click	Intelligence increase		[]	3755	211	3544
+Reed	148	[81]	Reed	148	click	Assign points		[]	14841	5443	9398
+Reed	149	[83]	Reed	149	text	“What do you say we sell the gel and that last pelt? I want to put a few new arrows in your quiver. Which merchant in Alderwatch would you trust?”		"[""plan"",""narrator"",""extract""]"	84267	9089	75178
+Reed	150	[85]	Reed	150	text	“Keep Bess close. Can we get that wolf loose without upsetting its pack?” I study the stake and wire from here, weighing the iron bar in my hand.		"[""plan"",""narrator"",""extract""]"	65019	5874	59145
+Reed	151	[87]	Reed	151	text	I approach the stake from downwind and lever it up with my iron bar at full reach, ready to back off and leave a clear path to the alders.		"[""plan"",""plan"",""narrator"",""extract""]"	79989	5744	74245
+Reed	152	[]	Reed	152	click	Show all travel options on the map		[]	14098	9373	4725
+Reed	153	[]	Reed	153	click	Oldfield's 30 Min.		[]	9152	4500	4652
+Reed	154	[89]	Reed	154	click	Send action		"[""narrator"",""extract""]"	64500	7455	57045
+Reed	155	[]	Reed	155	click	Offer · Oldfield		[]	7383	3090	4293
+Reed	156	[91]	Reed	156	click	Negotiate		"[""narrator"",""extract""]"	45545	3844	41701
+Reed	157	[]	Reed	157	click	Offer · Oldfield		[]	8972	4776	4196
+Reed	158	[93]	Reed	158	click	Sell · 1 Gold		[]	19831	3573	16258
+Reed	159	[]	Reed	159	click	All F-Rank River Slime Gel		[]	6926	2520	4406
+Reed	160	[95]	Reed	160	click	Sell · 4 Gold		[]	15221	3257	11964
+Reed	161	[]	Reed	161	click	Stock Ask for prices		[]	6678	3112	3566
+Reed	162	[97]	Reed	162	click	Ask about stock		"[""narrator"",""extract""]"	47056	2891	44165
+Reed	163	[]	Reed	163	click	Offer · Oldfield		[]	6936	3041	3895
+Reed	164	[]	Reed	164	click	Close book		[]	7133	3291	3842
+Reed	165	[99]	Reed	165	text	“The ordinary ones, like Ewart shoots. How much in total for twelve standard arrows for his short bow, Oldfield?”		"[""plan"",""narrator"",""extract""]"	41893	313	41580
+Reed	166	[]	Reed	166	click	Offer · Oldfield		[]	8698	3157	5541
+Reed	167	[]	Reed	167	click	Close book		[]	7415	3795	3620
+Reed	168	[101]	Reed	168	text	“I know, Ewart. I want to.” I buy the twelve standard arrows from Oldfield for six gold in total.		"[""plan"",""narrator"",""extract""]"	58514	304	58210
+Reed	169	[]	Reed	169	click	Offer · Oldfield		[]	9567	4136	5431
+Reed	170	[]	Reed	170	click	Close book		[]	9175	5350	3825
+Reed	171	[103]	Reed	171	text	“Oldfield, what other arrows do you have in stock by the piece? Could I get a price per arrow for a couple of spare shafts?”		"[""plan"",""narrator"",""extract""]"	68679	202	68477
+Reed	172	[]	Reed	172	click	Offer · Oldfield		[]	7097	2932	4165
+Reed	173	[]	Reed	173	click	Close book		[]	8464	3970	4494
+Reed	174	[105]	Reed	174	text	“Right. Please write up a quote for just the one common sheaf of ash arrows on the counter, Oldfield. Nothing else.”		"[""plan"",""narrator"",""extract""]"	55254	105	55149
+Reed	175	[]	Reed	175	click	Offer · Oldfield		[]	8032	3461	4571
+Reed	176	[]	Reed	176	click	Close book		[]	9861	4886	4975
+Ash	1	[]	Ash	1	click	Rogue Basic Attack · AGI · PER		[]	5847	2807	3040
+Ash	2	[]	Ash	2	click	Hairstyle · Braid		[]	2797	204	2593
+Ash	3	[]	Ash	3	click	Hair color · Ash brown		[]	2727	310	2417
+Ash	4	[]	Ash	4	click	Clothing · Pine green		[]	2665	209	2456
+Ash	5	[]	Ash	5	click	Armor · Obsidian		[]	2561	307	2254
+Ash	6	[1]	Ash	6	click	Choose Rogue		[]	9763	3341	6422
+Ash	7	[]	Ash	7	click	Reedwatch Shortbow, light armor and 20 arrows in a worn quiver. Shoot through gaps and keep a step in reserve.		[]	5220	2653	2567
+Ash	8	[]	Ash	8	click	Evasive Step 5 STA · Movement		[]	5218	2904	2314
+Ash	9	[]	Ash	9	click	Power Shot 12 STA · LONG · Offensive · 1 arrow		[]	2819	308	2511
+Ash	10	[3]	Ash	10	click	Send selection		[]	9344	3058	6286
+Ash	11	[]	Ash	11	click	Show all travel options on the map		[]	5516	2527	2989
+Ash	12	[]	Ash	12	click	Glassmere countryside		[]	5709	2423	3286
+Ash	13	[]	Ash	13	click	Hunting grounds		[]	5231	2995	2236
+Ash	14	[]	Ash	14	click	Hunters		[]	5861	3416	2445
+Ash	15	[]	Ash	15	click	F Readers’ Bend Lv 1–7 · low danger · 145 min pack trails · other hunters		[]	5287	2565	2722
+Ash	16	[]	Ash	16	click	Plan journey · Readers’ Bend · 145 min		[]	6380	2675	3705
+Ash	17	[]	Ash	17	click	Narrate journey		[]	5794	2476	3318
+Ash	18	[5]	Ash	18	click	Send action		"[""narrator"",""extract""]"	54114	2823	51291
+Ash	19	[]	Ash	19	click	Hunt & scout		[]	9695	5346	4349
+Ash	20	[]	Ash	20	click	Stealth		[]	6895	3597	3298
+Ash	21	[]	Ash	21	click	Hunt & scout		[]	5026	2438	2588
+Ash	22	[]	Ash	22	click	Follow the clash of weapons 15 min · Cries for help carry through the wind		[]	3577	206	3371
+Ash	23	[7]	Ash	23	click	Send action		"[""narrator"",""extract""]"	44941	3072	41869
+Ash	24	[]	Ash	24	click	River Slime A Unaware		[]	7511	3232	4279
+Ash	25	[]	Ash	25	click	More…		[]	6300	2961	3339
+Ash	26	[]	Ash	26	click	Mark as target		[]	5753	2576	3177
+Ash	27	[]	Ash	27	click	Power Shot		[]	6521	2552	3969
+Ash	28	[9]	Ash	28	click	Send action		[]	18212	3423	14789
+Ash	29	[]	Ash	29	click	River Slime B Spotted Alaric Enemy HP 43/43		[]	7019	2644	4375
+Ash	30	[]	Ash	30	click	Power Shot		[]	4659	410	4249
+Ash	31	[11]	Ash	31	click	Send action		[]	26397	4206	22191
+Ash	32	[]	Ash	32	click	River Slime B Spotted Alaric Enemy HP 13/43		[]	7111	3066	4045
+Ash	33	[]	Ash	33	click	Bow Shot		[]	3844	307	3537
+Ash	34	[]	Ash	34	choose	Secondary action	1	[]	6324	2759	3565
+Ash	35	[]	Ash	35	click	Reverse order		[]	7020	2692	4328
+Ash	36	[13]	Ash	36	click	Send action		"[""narrator"",""extract""]"	40929	302	40627
+Ash	37	[]	Ash	37	click	Dismiss		[]	6504	3057	3447
+Ash	38	[]	Ash	38	click	Anstice		[]	2944	306	2638
+Ash	39	[]	Ash	39	click	Talk		[]	6347	3230	3117
+Ash	40	[15]	Ash	40	text	"I lower my bow. ""Are you hurt? I heard the racket all the way up the river. That last shot of yours was something. What brought you out here alone?"""		"[""plan"",""narrator"",""extract""]"	38594	3651	34943
+Ash	41	[]	Ash	41	click	Anstice		[]	6354	3647	2707
+Ash	42	[17]	Ash	42	click	Invite		"[""party_decision""]"	6083	310	5773
+Ash	43	[]	Ash	43	click	5 Points		[]	8453	4816	3637
+Ash	44	[]	Ash	44	click	Agility increase		[]	6727	4135	2592
+Ash	45	[]	Ash	45	click	Agility increase		[]	3000	307	2693
+Ash	46	[]	Ash	46	click	Agility increase		[]	3097	330	2767
+Ash	47	[]	Ash	47	click	Perception increase		[]	2941	302	2639
+Ash	48	[]	Ash	48	click	Perception increase		[]	3101	201	2900
+Ash	49	[19]	Ash	49	click	Assign points		[]	6901	2424	4477
+Ash	50	[21]	Ash	50	text	"""Alaric. Came to hunt. How about we clear that foam upstream together first? I can keep watch while you look at the lodge afterward."""		"[""plan"",""narrator"",""extract""]"	60936	4366	56570
+Ash	51	[]	Ash	51	click	Hunt & scout		[]	6069	3573	2496
+Ash	52	[]	Ash	52	click	Hunt river slime 45 min · Lv 1–3 · 1–4 possible · floating foam against the flow		[]	5169	2219	2950
+Ash	53	[]	Ash	53	choose	How to use your message	1	[]	6510	3854	2656
+Ash	54	[23]	Ash	54	text	"""Just the slimes. You have my word. The beavers can keep their tails and their dam."" I flash Anstice a grin."		"[""narrator"",""extract""]"	113303	203	113100
+Ash	55	[]	Ash	55	click	River Slime D Unaware		[]	6400	3484	2916
+Ash	56	[]	Ash	56	click	Mark target		[]	5649	2290	3359
+Ash	57	[]	Ash	57	click	Power Shot		[]	6711	3232	3479
+Ash	58	[25]	Ash	58	click	Send action		"[""narrator"",""extract""]"	34900	3528	31372
+Ash	59	[]	Ash	59	click	1 Standard Arrow · quiver first, the rest into the pouch		[]	30142	26864	3278
+Ash	60	[27]	AshB	1	click	Gather arrows · 1		[]	6783	2459	4324
+Ash	61	[29]	AshB	2	text	"""Ready."" I keep my bow slung and follow Anstice quietly around the bend, watching the water for movement as she looks for the lodge."		"[""plan"",""narrator"",""extract""]"	62999	3678	59321
+Ash	62	[]	AshB	3	click	Read ＋		[]	7120	3223	3897
+Ash	63	[]	AshB	4	click	Collapse		[]	6894	3127	3767
+Ash	64	[]	AshB	5	click	Continue to the Lodge · reported only · remaining 0 Min. · arrive ≈ Day 1, 12:44 (midday)		[]	4002	304	3698
+Ash	65	[31]	AshB	6	click	Send action		"[""narrator"",""extract""]"	72065	9815	62250
+Ash	66	[]	AshB	7	click	Hunt & scout		[]	6279	3144	3135
+Ash	67	[]	AshB	8	click	Follow the clash of weapons 15 min · Cries for help carry through the wind		[]	5948	2853	3095
+Ash	68	[33]	AshB	9	click	Send action		"[""narrator"",""extract""]"	55647	2753	52894
+Ash	69	[]	AshB	10	click	Read ↗		[]	8143	4526	3617
+Ash	70	[]	AshB	11	click	Stealth		[]	7372	3682	3690
+Ash	71	[]	AshB	12	click	River Slime B Awareness unclear		[]	5544	2576	2968
+Ash	72	[]	AshB	13	click	Mark target		[]	5686	2502	3184
+Ash	73	[]	AshB	14	click	Power Shot		[]	6861	2921	3940
+Ash	74	[35]	AshB	15	click	Send action		[]	31622	4803	26819
+Ash	75	[]	AshB	16	click	River Slime A Spotted Alaric Enemy HP 50/50		[]	7556	3454	4102
+Ash	76	[]	AshB	17	click	Power Shot		[]	4351	203	4148
+Ash	77	[]	AshB	18	click	Tactics for Anstice Warburton …		[]	6618	3228	3390
+Ash	78	[37]	AshB	19	click	Send action		"[""narrator"",""extract""]"	37533	3450	34083
+Ash	79	[]	AshB	20	click	Dismiss		[]	7136	3419	3717
+Ash	80	[39]	AshB	21	click	Gather arrows · 1		[]	6849	304	6545
+Ash	81	[41]	AshB	22	text	"""From Glassmere by way of the Bend. Alaric and Anstice. How far up this river do those slimes go? We hoped to leave the beavers alone."""		"[""plan"",""narrator"",""extract""]"	62443	4882	57561
+Ash	82	[]	AshB	23	click	5 Points		[]	9601	5720	3881
+Ash	83	[]	AshB	24	click	Agility increase		[]	6181	2481	3700
+Ash	84	[]	AshB	25	click	Agility increase		[]	3759	304	3455
+Ash	85	[]	AshB	26	click	Agility increase		[]	3460	306	3154
+Ash	86	[]	AshB	27	click	Agility increase		[]	3295	203	3092
+Ash	87	[]	AshB	28	click	Agility increase		[]	3644	232	3412
+Ash	88	[43]	AshB	29	click	Assign points		[]	10418	2885	7533
+Ash	89	[]	AshB	30	click	River Slime D Awareness unclear		[]	5448	2337	3111
+Ash	90	[]	AshB	31	click	Mark target		[]	5737	2536	3201
+Ash	91	[]	AshB	32	click	Power Shot		[]	6966	2427	4539
+Ash	92	[45]	AshB	33	click	Send action		"[""forge"",""narrator"",""extract""]"	40832	2824	38008
+Ash	93	[]	AshB	34	click	Dismiss		[]	7386	3664	3722
+Ash	94	[]	AshB	35	click	1 Offer		[]	4636	202	4434
+Ash	95	[]	AshB	36	click	Accept…		[]	6890	3136	3754
+Ash	96	[47]	AshB	37	click	Yes, select		[]	10900	2496	8404
+Ash	97	[]	AshB	38	click	Dismiss		[]	7153	3567	3586
+Ash	98	[]	AshB	39	click	Rest		[]	4434	322	4112
+Ash	99	[]	AshB	40	click	Rest		[]	7776	4488	3288
+Ash	100	[49]	AshB	41	text	"""Hiltrude, can we rest here two hours before we head out? I can spare some gel to show your keeper what came out from under the boats."""		"[""plan"",""narrator"",""extract""]"	71404	205	71199
+Ash	101	[]	AshB	42	click	Rest		[]	7300	3580	3720
+Ash	102	[]	AshB	43	choose	Rest duration	2	[]	3448	207	3241
+Ash	103	[51]	AshB	44	click	Start rest		"[""narrator"",""extract""]"	52996	3504	49492
+Ash	104	[53]	AshB	45	text	"I move into the sun. ""Take my shade. Hiltrude gave us water when we needed it. Keep the little ones away from the foam though. Slimes hid under those boats."""		"[""plan"",""narrator"",""extract""]"	62064	4372	57692
+Ash	105	[]	AshB	46	click	⚖Trade2		[]	7746	3571	4175
+Ash	106	[]	AshB	47	choose	Goods and bids	1	[]	5799	2787	3012
+Ash	107	[]	AshB	48	choose	Other party	1	[]	6430	3269	3161
+Ash	108	[]	AshB	49	click	Add Small Pouch · Stock 1		[]	3443	307	3136
+Ash	109	[]	AshB	50	click	Add Small Pouch · Stock 1		[]	5923	2872	3051
+Ash	110	[]	AshB	51	choose	Goods and bids	1	[]	3050	317	2733
+Ash	111	[55]	AshB	52	click	Ask about stock		"[""narrator"",""extract""]"	43027	2750	40277
+Ash	112	[]	AshB	53	click	Offer · Padgett		[]	5617	2829	2788
+Ash	113	[]	AshB	54	click	Add · sail-length of oiled canvas, grey-green, cut off a boat cover, sheds rain		[]	5331	2617	2714
+Ash	114	[]	AshB	55	click	Add · coil of tarred hemp rope, a dozen fathoms		[]	2882	201	2681
+Ash	115	[57]	AshB	56	click	Buy · 5 Gold		"[""narrator"",""extract""]"	22352	2505	19847
+Ash	116	[]	AshB	57	click	Dismiss		[]	7881	4328	3553
+Ash	117	[59]	AshB	58	text	"""Dinner it is. First let us warn Brandt."" I take the path behind the smokehouse, avoiding the third step, and call out for the keeper."		"[""plan"",""narrator"",""extract""]"	72435	201	72234
+Ash	118	[61]	AshB	59	text	"I go down to the landing with a lump of gel on my palm. ""Brandt? Five river slimes on the bank today. Mind the foam around the boats!"""		"[""plan"",""narrator"",""extract""]"	43994	4113	39881
+Ash	119	[63]	AshB	60	text	I keep high and clear of that strange foam and follow the fresh prints upriver with Anstice, bow in hand. I listen for any cry for help.		"[""plan"",""narrator"",""extract""]"	73306	4065	69241
+Ash	120	[65]	AshB	61	text	"""Both of you, off the bank! Slimes in the foam. Five came out at the Lodge. Let the reeve sort water rights, we can cover you!"" I put the gel away."		"[""plan"",""narrator"",""extract""]"	55857	4402	51455
+Ash	121	[]	AshB	62	click	River Slime A Awareness unclear		[]	5188	2840	2348
+Ash	122	[]	AshB	63	click	Mark target		[]	4590	2357	2233
+Ash	123	[]	AshB	64	click	People		[]	4849	2815	2034
+Ash	124	[]	AshB	65	click	Brandt Nearby · keeper		[]	5530	3244	2286
+Ash	125	[]	AshB	66	click	Give item		[]	5065	2421	2644
+Ash	126	[]	AshB	67	click	F-Rank River Slime Gel · Material · Rank F · 15		[]	5291	3261	2030
+Ash	127	[]	AshB	68	click	Details & actions		[]	2477	201	2276
+Ash	128	[]	AshB	69	choose	Anstice Warburton Riverman Brandt	2	[]	5104	2666	2438
+Ash	129	[]	AshB	70	click	Give…		[]	2684	302	2382
+Ash	130	[67]	AshB	71	click	Give now		"[""narrator"",""extract"",""extract""]"	52923	2916	50007
+Ash	131	[]	AshB	72	click	Dismiss		[]	5923	3471	2452
+Ash	132	[]	AshB	73	click	Inventory		[]	2429	202	2227
+Ash	133	[]	AshB	74	click	Back to stage		[]	5833	3588	2245
+Ash	134	[]	AshB	75	click	Atlas		[]	2379	201	2178
+Ash	135	[]	AshB	76	click	fishery at Millwold		[]	5282	3217	2065
+Ash	136	[]	AshB	77	click	Plan journey 15 Min.		[]	6606	3216	3390
+Ash	137	[]	AshB	78	choose	How to use your message	1	[]	7272	4767	2505
+Ash	138	[69]	AshB	79	text	"I lower my bow. ""Anstice, you must know your way around Millwold. Where do they fry the best fish? My treat, remember?"""		"[""narrator"",""extract""]"	48136	222	47914
+Ash	139	[]	AshB	80	click	Combat		[]	5144	2743	2401
+Ash	140	[]	AshB	81	click	Show all travel options on the map		[]	6998	4795	2203
+Ash	141	[]	AshB	82	click	the Kettle family's fry house 15 Min.		[]	4838	2437	2401
+Ash	142	[]	AshB	83	choose	How to use your message	1	[]	7923	5397	2526
+Ash	143	[71]	AshB	84	text	"I call to the boy in passing. ""Mind that foam, there are slimes up at the Bend. Tell your folks."" Then to Anstice, ""Brave, of course."""		"[""narrator"",""extract""]"	37175	100	37075
+Ash	144	[73]	AshB	85	text	"""Hungry beast-hunters!"" I grin. ""How much for a plate of pike and one of perch, for the two of us? We can share, Anstice."""		"[""plan"",""narrator"",""extract""]"	22388	3934	18454
+Ash	145	[]	AshB	86	click	Offer · Fry-House Keeper		[]	5579	3135	2444
+Ash	146	[]	AshB	87	click	Add · plate of pike		[]	4613	2356	2257
+Ash	147	[]	AshB	88	click	Add · plate of perch		[]	2478	202	2276
+Ash	148	[75]	AshB	89	click	Buy · 3 Gold		"[""narrator"",""extract""]"	20256	2411	17845
+Ash	149	[]	AshB	90	click	Dismiss		[]	6294	3837	2457
+Ash	150	[77]	AshB	91	text	"I finish my pike, grinning at Anstice over the sauce. ""So, if you could take that book anywhere tomorrow, where would you go?"""		"[""plan"",""narrator"",""extract"",""extract""]"	62845	202	62643
+Ash	151	[]	AshB	92	click	Inventory		[]	6213	3771	2442
+Ash	152	[]	AshB	93	click	Back to stage		[]	5839	3331	2508
+Ash	153	[79]	AshB	94	text	"""Why wait until tomorrow? We could watch the beavers tonight, from the dry bank. I have that canvas and rope for a hide."" I return our empty plates."		"[""plan"",""narrator"",""extract""]"	41614	203	41411
+Ash	154	[]	AshB	95	click	Dismiss		[]	5477	3033	2444
+Ash	155	[]	AshB	96	click	Inventory		[]	2611	102	2509
+Ash	156	[]	AshB	97	click	Back to stage		[]	5104	2814	2290
+Ash	157	[]	AshB	98	click	Show all travel options on the map		[]	2350	101	2249
+Ash	158	[]	AshB	99	click	fishery at Millwold 15 Min.		[]	5704	2927	2777
+Ash	159	[]	AshB	100	choose	How to use your message	1	[]	6347	4067	2280
+Ash	160	[81]	AshB	101	text	"""Deal. You have your word with the clerk, I will be right outside with the rope."" I shoulder the coil and follow Anstice."		"[""narrator"",""extract"",""extract""]"	82688	201	82487
+Ash	161	[]	AshB	102	click	Show all travel options on the map		[]	5329	3184	2145
+Ash	162	[]	AshB	103	click	measuring channels 15 Min.		[]	4830	2441	2389
+Ash	163	[]	AshB	104	choose	How to use your message	1	[]	5314	3232	2082
+Ash	164	[83]	AshB	105	text	"I keep my footsteps light. ""Lead on. Let us find high dry ground with the breeze off the water and a clear view of those channels."""		"[""narrator"",""extract""]"	32849	105	32744
+Ash	165	[85]	AshB	106	text	"I loop the tarred rope around the hornbeam and stretch the oiled canvas low against the slope, leaving a viewing slit for us. ""A box for two, madam."""		"[""plan"",""narrator"",""extract""]"	36003	3429	32574
+Ash	166	[87]	AshB	107	text	I stay perfectly still, bow put away, watching the bank through our slit. Whatever comes up, I want Anstice to see it at work undisturbed.		"[""plan"",""narrator"",""extract""]"	64396	18703	45693
+Ash	167	[]	AshB	108	stop			[]	5339	2921	2418
+Briar	1	[]	Briar	1	click	Clothing · Pine green		[]	5777	2819	2958
+Briar	2	[]	Briar	2	click	Hair color · Copper		[]	2573	205	2368
+Briar	3	[]	Briar	3	click	Hairstyle · Windswept		[]	2710	308	2402
+Briar	4	[1]	Briar	4	click	Choose Warrior		[]	7370	408	6962
+Briar	5	[]	Briar	5	click	Cleave 10 STA · ENGAGED · Physical / Area · Area		[]	6425	4131	2294
+Briar	6	[]	Briar	6	click	Charge 8 STA · ENGAGED · Offensive / Utility		[]	2347	203	2144
+Briar	7	[3]	Briar	7	click	Send selection		[]	4681	329	4352
+Briar	8	[]	Briar	8	click	Show all travel options on the map		[]	5568	2369	3199
+Briar	9	[]	Briar	9	click	Nearby · 5		[]	4508	2123	2385
+Briar	10	[]	Briar	10	click	The Stag Roads		[]	5431	3056	2375
+Briar	11	[]	Briar	11	click	Tumbled Grey		[]	4661	2359	2302
+Briar	12	[]	Briar	12	click	Mossback Rise		[]	4513	2346	2167
+Briar	13	[]	Briar	13	click	Plover Reach		[]	5238	3019	2219
+Briar	14	[]	Briar	14	click	Hunting grounds		[]	4704	2608	2096
+Briar	15	[]	Briar	15	click	Smoke		[]	5817	3707	2110
+Briar	16	[]	Briar	16	click	F The Eel Runs Lv 1–7 · high danger · 425 min pack trails · smoke beyond the road · other hunters		[]	5377	2889	2488
+Briar	17	[]	Briar	17	click	Close book		[]	5492	2370	3122
+Briar	18	[]	Briar	18	click	Trade		[]	2680	222	2458
+Briar	19	[]	Briar	19	click	Close book		[]	4909	2552	2357
+Briar	20	[]	Briar	20	click	Show all travel options on the map		[]	2857	452	2405
+Briar	21	[]	Briar	21	click	Ashbridge 5 Min.		[]	2724	406	2318
+Briar	22	[5]	Briar	22	click	Send action		"[""narrator"",""extract""]"	27425	2429	24996
+Briar	23	[7]	Briar	23	text	"I catch up with the old hunter. ""Two fingers on that beam for luck, sir? I could use some. Heard of any goblin fires along the Eelwater?"""		"[""plan"",""narrator"",""extract""]"	48374	3953	44421
+Briar	24	[9]	Briar	24	text	"""Alaric. Reckon I will try the mill country first. Just hunting on my own."" I touch two fingers to the charred wood, thank Ellis and seek an apothecary."		"[""plan"",""narrator"",""extract""]"	143590	5191	138399
+Briar	25	[]	Briar	25	click	Trade		[]	6710	2593	4117
+Briar	26	[]	Briar	26	click	More Healing Potion		[]	5670	3077	2593
+Briar	27	[11]	Briar	27	click	Buy · 24 Gold		[]	8760	2258	6502
+Briar	28	[]	Briar	28	click	Close book		[]	8265	3093	5172
+Briar	29	[]	Briar	29	click	Show all travel options on the map		[]	3958	230	3728
+Briar	30	[]	Briar	30	click	public roadside verge outside Ashbridge 15 Min.		[]	5371	2801	2570
+Briar	31	[13]	Briar	31	click	Send action		"[""narrator"",""extract""]"	39711	3691	36020
+Briar	32	[]	Briar	32	click	Show all travel options on the map		[]	6619	3510	3109
+Briar	33	[]	Briar	33	click	Close book		[]	6489	4113	2376
+Briar	34	[15]	Briar	34	text	I follow the ruts north into the wilds of Miller’s Run to hunt. Where they pass soft ground I look for goblin tracks and signs of prey.		"[""plan"",""narrator"",""extract""]"	56063	309	55754
+Briar	35	[]	Briar	35	click	Hunt & scout		[]	19452	16841	2611
+Briar	36	[]	Briar	36	click	Track a group of river slime 90 min · Lv 1–3 · 2–4 together · wait for crossing trails		[]	6482	3465	3017
+Briar	37	[17]	Briar	37	click	Send action		"[""narrator"",""extract""]"	24296	2513	21783
+Briar	38	[]	Briar	38	click	River Slime B Awareness unclear		[]	6399	3439	2960
+Briar	39	[]	Briar	39	click	Mark target		[]	5347	2661	2686
+Briar	40	[]	Briar	40	click	Charge		[]	5574	2496	3078
+Briar	41	[]	Briar	41	choose	Secondary action	2	[]	6317	3662	2655
+Briar	42	[]	Briar	42	choose	Movement target	0	[]	5384	2682	2702
+Briar	43	[19]	Briar	43	click	Send action		[]	22092	2530	19562
+Briar	44	[]	Briar	44	click	Cleave		[]	9065	5651	3414
+Briar	45	[]	Briar	45	click	River Slime A Spotted Alaric Enemy HP 50/50		[]	7026	3546	3480
+Briar	46	[21]	Briar	46	click	Send action		"[""comment""]"	17284	2571	14713
+Briar	47	[]	Briar	47	click	Charge		[]	9652	5706	3946
+Briar	48	[]	Briar	48	click	River Slime A Spotted Alaric Enemy HP 33/50 Target · Effect		[]	3617	201	3416
+Briar	49	[23]	Briar	49	click	Send action		[]	16463	3022	13441
+Briar	50	[]	Briar	50	click	Charge		[]	5386	2381	3005
+Briar	51	[]	Briar	51	click	River Slime A Spotted Alaric Enemy HP 15/50 Target · Effect		[]	3186	202	2984
+Briar	52	[25]	Briar	52	click	Send action		[]	14819	207	14612
+Briar	53	[]	Briar	53	click	Assign 5 points		[]	6185	2911	3274
+Briar	54	[]	Briar	54	click	Strength increase		[]	6879	3834	3045
+Briar	55	[]	Briar	55	click	Strength increase		[]	2905	207	2698
+Briar	56	[]	Briar	56	click	Strength increase		[]	2837	203	2634
+Briar	57	[]	Briar	57	click	Endurance increase		[]	3238	203	3035
+Briar	58	[]	Briar	58	click	Endurance increase		[]	3209	413	2796
+Briar	59	[27]	Briar	59	click	Assign points		[]	9554	4470	5084
+Briar	60	[]	Briar	60	click	Rest		[]	6942	3238	3704
+Briar	61	[]	Briar	61	choose	Rest duration	2	[]	5826	3137	2689
+Briar	62	[29]	Briar	62	click	Start rest		[]	5040	101	4939
+Briar	63	[]	Briar	63	click	Show all travel options on the map		[]	5705	3033	2672
+Briar	64	[]	Briar	64	click	The Stag Roads		[]	6754	3971	2783
+Briar	65	[]	Briar	65	click	Hunting grounds		[]	2856	205	2651
+Briar	66	[]	Briar	66	click	Hunters		[]	2656	201	2455
+Briar	67	[]	Briar	67	click	F Kiln Banks Lv 4–7 · high danger · 240 min pack trails · smoke beyond the road · other hunters		[]	4424	2349	2075
+Briar	68	[]	Briar	68	click	Plan journey · Kiln Banks · 240 min		[]	4696	2325	2371
+Briar	69	[31]	Briar	69	click	Send action		"[""narrator"",""extract""]"	49068	2231	46837
+Briar	70	[]	Briar	70	click	Wild Boar A Awareness unclear		[]	5684	2549	3135
+Briar	71	[]	Briar	71	click	Mark target		[]	3590	302	3288
+Briar	72	[]	Briar	72	click	Cleave		[]	6382	2606	3776
+Briar	73	[]	Briar	73	click	Move closer + attack		[]	8763	5201	3562
+Briar	74	[33]	Briar	74	click	Send action		[]	33027	2322	30705
+Briar	75	[]	Briar	75	click	Turn summary		[]	6497	3479	3018
+Briar	76	[]	Briar	76	click	Turn summary		[]	6845	4141	2704
+Briar	77	[]	Briar	77	click	Cleave		[]	3304	223	3081
+Briar	78	[]	Briar	78	click	Wild Sow B Spotted Alaric Enemy HP 41/41		[]	3625	201	3424
+Briar	79	[35]	Briar	79	click	Send action		"[""comment""]"	19813	2723	17090
+Briar	80	[]	Briar	80	click	Basic Attack		[]	6878	2962	3916
+Briar	81	[]	Briar	81	click	Wild Sow B Spotted Alaric Enemy HP 13/41 Target · Effect		[]	3749	221	3528
+Briar	82	[37]	Briar	82	click	Send action		[]	15085	307	14778
+Briar	83	[]	Briar	83	click	Assign 5 points		[]	8369	4101	4268
+Briar	84	[]	Briar	84	click	Agility increase		[]	3174	201	2973
+Briar	85	[]	Briar	85	click	Agility increase		[]	3477	103	3374
+Briar	86	[]	Briar	86	click	Agility increase		[]	3108	204	2904
+Briar	87	[]	Briar	87	click	Strength increase		[]	3038	203	2835
+Briar	88	[]	Briar	88	click	Strength increase		[]	2895	203	2692
+Briar	89	[39]	Briar	89	click	Assign points		[]	7281	202	7079
+Briar	90	[]	Briar	90	click	Continue to Kiln Banks · reported only · remaining 226 Min. · arrive ≈ Day 1, 18:07 (evening)		[]	7815	4013	3802
+Briar	91	[]	Briar	91	click	Arrive quietly · AGI -10% near creatures		[]	6091	2654	3437
+Briar	92	[41]	Briar	92	click	Send action		"[""narrator"",""extract""]"	46599	205	46394
+Briar	93	[]	Briar	93	click	Hunt & scout		[]	28310	24461	3849
+Briar	94	[]	Briar	94	click	Follow the clash of weapons 15 min · Cries for help carry through the wind		[]	11391	7911	3480
+Briar	95	[43]	Briar	95	click	Send action		"[""narrator"",""extract""]"	42754	2639	40115
+Briar	96	[]	Briar	96	click	Scree Adder A Unaware		[]	9230	4726	4504
+Briar	97	[]	Briar	97	click	Mark target		[]	5284	306	4978
+Briar	98	[]	Briar	98	click	Read ＋		[]	4309	423	3886
+Briar	99	[]	Briar	99	click	Collapse		[]	6538	2854	3684
+Briar	100	[]	Briar	100	click	Charge		[]	4724	305	4419
+Briar	101	[]	Briar	101	choose	Secondary action	2	[]	7940	5091	2849
+Briar	102	[45]	Briar	102	click	Send action		"[""narrator"",""extract""]"	42996	2334	40662
+Briar	103	[]	Briar	103	click	Dismiss		[]	6470	3458	3012
+Briar	104	[]	Briar	104	click	⚑Party		[]	4048	301	3747
+Briar	105	[]	Briar	105	click	Read ↗		[]	7417	3592	3825
+Briar	106	[47]	Briar	106	text	"""You held the thing ten minutes. I did the easy part. Alaric."" I offer a hand. ""Did you see who left a single boot by the sheep wall? Or any goblins?"""		"[""plan"",""narrator"",""extract""]"	57431	4177	53254
+Briar	107	[]	Briar	107	click	⚑Party		[]	8148	4451	3697
+Briar	108	[]	Briar	108	click	Invite selection		[]	3793	303	3490
+Briar	109	[]	Briar	109	click	Items		[]	3327	102	3225
+Briar	110	[]	Briar	110	click	Mael		[]	7280	4150	3130
+Briar	111	[49]	Briar	111	click	Invite selection		"[""party_decision""]"	9877	206	9671
+Briar	112	[]	Briar	112	click	⚑Party		[]	6883	2801	4082
+Briar	113	[]	Briar	113	click	Mael		[]	4148	310	3838
+Briar	114	[51]	Briar	114	click	Invite selection		"[""party_decision""]"	10405	403	10002
+Briar	115	[]	Briar	115	click	5 Points		[]	7131	3859	3272
+Briar	116	[]	Briar	116	click	Strength increase		[]	4344	511	3833
+Briar	117	[]	Briar	117	click	Strength increase		[]	3060	306	2754
+Briar	118	[]	Briar	118	click	Strength increase		[]	2610	208	2402
+Briar	119	[]	Briar	119	click	Perception increase		[]	3230	103	3127
+Briar	120	[]	Briar	120	click	Perception increase		[]	2822	101	2721
+Briar	121	[53]	Briar	121	click	Assign points		[]	5111	201	4910
+Briar	122	[]	Briar	122	click	Hunt & scout		[]	6264	3365	2899
+Briar	123	[]	Briar	123	click	Scout the watchfires 30 min · axe cuts mark the only easy climb · Lv 4–6 · 2–3 possible		[]	6384	2764	3620
+Briar	124	[55]	Briar	124	click	Send action		"[""narrator"",""extract""]"	73415	3928	69487
+Briar	125	[]	Briar	125	click	The Timber Levy · reported only · 15 Min. · arrive ≈ Day 1, 19:11 (evening)		[]	8321	5200	3121
+Briar	126	[]	Briar	126	click	Arrive quietly · AGI -10% near creatures		[]	6750	3230	3520
+Briar	127	[57]	Briar	127	click	Send action		"[""narrator"",""extract"",""extract""]"	108211	201	108010
+Briar	128	[]	Briar	128	click	Bandit Cutthroat Unaware		[]	8180	5603	2577
+Briar	129	[]	Briar	129	click	Mark target		[]	5620	3230	2390
+Briar	130	[]	Briar	130	click	Charge		[]	4758	2319	2439
+Briar	131	[]	Briar	131	choose	Secondary action	2	[]	5626	2751	2875
+Briar	132	[59]	Briar	132	click	Send action		[]	18790	2552	16238
+Briar	133	[]	Briar	133	click	Tactics for Mael …		[]	8482	5827	2655
+Briar	134	[]	Briar	134	click	Tactics for Mael …		[]	5344	2515	2829
+Briar	135	[]	Briar	135	click	Cleave		[]	3779	211	3568
+Briar	136	[]	Briar	136	click	Bandit Cutthroat Spotted Alaric Enemy HP 63/110		[]	2953	201	2752
+Briar	137	[]	Briar	137	choose	Secondary action	4	[]	7066	3756	3310
+Briar	138	[61]	Briar	138	click	Send action		[]	28271	2472	25799
+Briar	139	[]	Briar	139	click	Turn summary		[]	6081	3207	2874
+Briar	140	[]	Briar	140	click	Turn summary		[]	5815	3124	2691
+Briar	141	[]	Briar	141	click	Cleave		[]	3198	206	2992
+Briar	142	[]	Briar	142	click	Bandit Cutthroat Spotted Alaric Enemy HP 32/110		[]	2796	202	2594
+Briar	143	[63]	Briar	143	click	Send action		[]	20150	2322	17828
+Briar	144	[]	Briar	144	click	Retreat & negotiation		[]	5323	3043	2280
+Briar	145	[]	Briar	145	click	Skills		[]	5315	3060	2255
+Briar	146	[]	Briar	146	click	Charge		[]	2417	201	2216
+Briar	147	[]	Briar	147	click	Bandit Lookout Spotted Alaric Enemy HP 68/120		[]	2539	205	2334
+Briar	148	[]	Briar	148	choose	Secondary action	1	[]	4774	2630	2144
+Briar	149	[65]	Briar	149	click	Send action		[]	19795	209	19586
+Briar	150	[]	Briar	150	click	Cleave		[]	5465	2916	2549
+Briar	151	[]	Briar	151	click	Bandit Lookout Spotted Alaric Enemy HP 49/120		[]	3186	339	2847
+Briar	152	[67]	Briar	152	click	Send action		"[""narrator"",""extract""]"	32077	2493	29584
+Briar	153	[]	Briar	153	click	Assign 5 points		[]	5291	2950	2341
+Briar	154	[]	Briar	154	click	Endurance increase		[]	2376	101	2275
+Briar	155	[]	Briar	155	click	Endurance increase		[]	2383	201	2182
+Briar	156	[]	Briar	156	click	Endurance increase		[]	2394	101	2293
+Briar	157	[]	Briar	157	click	Endurance increase		[]	2565	101	2464
+Briar	158	[]	Briar	158	click	Strength increase		[]	2357	204	2153
+Briar	159	[69]	Briar	159	click	Assign points		[]	4155	103	4052
+Briar	160	[]	Briar	160	click	Inventory		[]	5345	2953	2392
+Briar	161	[]	Briar	161	click	Axe · common · Personal weapon · 1		[]	4617	2516	2101
+Briar	162	[]	Briar	162	click	Details & actions		[]	2563	202	2361
+Briar	163	[]	Briar	163	click	Close		[]	6531	4251	2280
+Briar	164	[]	Briar	164	click	Try on		[]	2304	101	2203
+Briar	165	[71]	Briar	165	click	Apply changes		[]	7200	2313	4887
+Briar	166	[73]	Briar	166	text	"I put the axe away and soothe the mule. ""Ellis spoke of stolen salt."" I check its tack, the sacks and the camp for marks of the owner or the buyer."		"[""plan"",""narrator"",""extract""]"	64126	3747	60379
+Briar	167	[]	Briar	167	click	Rest		[]	22909	20457	2452
+Briar	168	[]	Briar	168	choose	Rest duration	3	[]	5815	3620	2195
+Briar	169	[75]	Briar	169	click	Start rest		"[""narrator"",""extract""]"	58925	201	58724
+Briar	170	[77]	Briar	170	text	"""Tell us what you saw, Zacharias. Any goblins? And does either of you know who was sleeping up by the sheep wall? We found his other boot here."""		"[""plan"",""narrator"",""extract"",""extract""]"	93367	6140	87227
+Briar	171	[79]	Briar	171	text	I leave the salt and mule with the packmen. Mael and I sneak down the sled track to the bend, scanning the rocks and the ends of the rope for goblins.		"[""plan"",""narrator"",""extract"",""extract""]"	93023	3770	89253
+Briar	172	[81]	Briar	172	text	I cut the rope with my axe. Mael and I leave the bend and climb after those footprints to find a way into the goblin warren. I want to find Remy.		"[""plan"",""plan"",""narrator"",""extract"",""extract""]"	113548	10934	102614
+Briar	173	[83]	Briar	173	text	Shield first, I slip down through the seam into the goblin warren with Mael. I stay in shadow and look for Remy by the light of their fires.		"[""plan"",""narrator"",""extract"",""extract""]"	116451	9009	107442
+Briar	174	[]	Briar	174	click	Present · 11		[]	6710	3533	3177
+Briar	175	[]	Briar	175	click	Remy Nearby · captive		[]	5781	2764	3017
+Briar	176	[]	Briar	176	stop			[]	5918	2393	3525

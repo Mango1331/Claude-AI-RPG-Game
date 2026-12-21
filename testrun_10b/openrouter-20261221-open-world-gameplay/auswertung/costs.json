@@ -1,0 +1,854 @@
+{
+  "total": {
+    "calls": 617,
+    "tokens": 8265034,
+    "input": 7430287,
+    "output": 834747,
+    "unsplit": 0,
+    "usd": "0.460899614",
+    "length": 34,
+    "reservedUSD": "0.000000000",
+    "upperUSD": "0.460899614",
+    "assignedUSD": "2.960000000",
+    "byRole": {
+      "comment": {
+        "calls": 8,
+        "tokens": 4280,
+        "input": 3234,
+        "output": 1046,
+        "unsplit": 0,
+        "usd": "0.000327780",
+        "length": 0
+      },
+      "extract": {
+        "calls": 251,
+        "tokens": 3325362,
+        "input": 2776422,
+        "output": 548940,
+        "unsplit": 0,
+        "usd": "0.215492700",
+        "length": 27
+      },
+      "forge": {
+        "calls": 6,
+        "tokens": 2397,
+        "input": 1893,
+        "output": 504,
+        "unsplit": 0,
+        "usd": "0.000171474",
+        "length": 0
+      },
+      "narrator": {
+        "calls": 233,
+        "tokens": 3308836,
+        "input": 3063730,
+        "output": 245106,
+        "unsplit": 0,
+        "usd": "0.172427172",
+        "length": 3
+      },
+      "party_decision": {
+        "calls": 9,
+        "tokens": 2864,
+        "input": 2042,
+        "output": 822,
+        "unsplit": 0,
+        "usd": "0.000236500",
+        "length": 1
+      },
+      "plan": {
+        "calls": 110,
+        "tokens": 1621295,
+        "input": 1582966,
+        "output": 38329,
+        "unsplit": 0,
+        "usd": "0.072243988",
+        "length": 3
+      }
+    }
+  },
+  "runs": {
+    "Basalt": {
+      "calls": 15,
+      "tokens": 186401,
+      "input": 173845,
+      "output": 12556,
+      "unsplit": 0,
+      "usd": "0.009555282",
+      "length": 0,
+      "byRole": {
+        "extract": {
+          "calls": 7,
+          "tokens": 83823,
+          "input": 76107,
+          "output": 7716,
+          "unsplit": 0,
+          "usd": "0.004559726",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 7,
+          "tokens": 88543,
+          "input": 84157,
+          "output": 4386,
+          "unsplit": 0,
+          "usd": "0.004341618",
+          "length": 0
+        },
+        "plan": {
+          "calls": 1,
+          "tokens": 14035,
+          "input": 13581,
+          "output": 454,
+          "unsplit": 0,
+          "usd": "0.000653938",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.009555282",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.15,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 36,
+      "unrecordedDecisions": [
+        36
+      ]
+    },
+    "Lore": {
+      "calls": 41,
+      "tokens": 548364,
+      "input": 492090,
+      "output": 56274,
+      "unsplit": 0,
+      "usd": "0.030668724",
+      "length": 2,
+      "byRole": {
+        "extract": {
+          "calls": 17,
+          "tokens": 216201,
+          "input": 179585,
+          "output": 36616,
+          "unsplit": 0,
+          "usd": "0.014136810",
+          "length": 2
+        },
+        "narrator": {
+          "calls": 15,
+          "tokens": 203433,
+          "input": 186303,
+          "output": 17130,
+          "unsplit": 0,
+          "usd": "0.010878342",
+          "length": 0
+        },
+        "plan": {
+          "calls": 9,
+          "tokens": 128730,
+          "input": 126202,
+          "output": 2528,
+          "unsplit": 0,
+          "usd": "0.005653572",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.030668724",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.18,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 73,
+      "unrecordedDecisions": []
+    },
+    "Scout": {
+      "calls": 8,
+      "tokens": 101328,
+      "input": 89836,
+      "output": 11492,
+      "unsplit": 0,
+      "usd": "0.005848984",
+      "length": 0,
+      "byRole": {
+        "extract": {
+          "calls": 4,
+          "tokens": 49840,
+          "input": 43434,
+          "output": 6406,
+          "unsplit": 0,
+          "usd": "0.002964276",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 4,
+          "tokens": 51488,
+          "input": 46402,
+          "output": 5086,
+          "unsplit": 0,
+          "usd": "0.002884708",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.005848984",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.22,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 46,
+      "unrecordedDecisions": []
+    },
+    "Ember": {
+      "calls": 93,
+      "tokens": 1207613,
+      "input": 1077232,
+      "output": 130381,
+      "unsplit": 0,
+      "usd": "0.068617272",
+      "length": 6,
+      "byRole": {
+        "comment": {
+          "calls": 4,
+          "tokens": 2093,
+          "input": 1554,
+          "output": 539,
+          "unsplit": 0,
+          "usd": "0.000164188",
+          "length": 0
+        },
+        "extract": {
+          "calls": 39,
+          "tokens": 511563,
+          "input": 419903,
+          "output": 91660,
+          "unsplit": 0,
+          "usd": "0.034194358",
+          "length": 6
+        },
+        "forge": {
+          "calls": 1,
+          "tokens": 399,
+          "input": 299,
+          "output": 100,
+          "unsplit": 0,
+          "usd": "0.000030958",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 34,
+          "tokens": 488573,
+          "input": 453289,
+          "output": 35284,
+          "unsplit": 0,
+          "usd": "0.025397594",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 1,
+          "tokens": 327,
+          "input": 269,
+          "output": 58,
+          "unsplit": 0,
+          "usd": "0.000021842",
+          "length": 0
+        },
+        "plan": {
+          "calls": 14,
+          "tokens": 204658,
+          "input": 201918,
+          "output": 2740,
+          "unsplit": 0,
+          "usd": "0.008808332",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.068617272",
+      "recordedBudgetUSD": 0.55,
+      "openRequest": null,
+      "segments": {
+        "Ember": {
+          "calls": 8,
+          "tokens": 74557,
+          "input": 68966,
+          "output": 5591,
+          "unsplit": 0,
+          "usd": "0.003896196",
+          "length": 0,
+          "byRole": {
+            "comment": {
+              "calls": 2,
+              "tokens": 1020,
+              "input": 775,
+              "output": 245,
+              "unsplit": 0,
+              "usd": "0.000077502",
+              "length": 0
+            },
+            "extract": {
+              "calls": 3,
+              "tokens": 35576,
+              "input": 32998,
+              "output": 2578,
+              "unsplit": 0,
+              "usd": "0.001831276",
+              "length": 0
+            },
+            "narrator": {
+              "calls": 3,
+              "tokens": 37961,
+              "input": 35193,
+              "output": 2768,
+              "unsplit": 0,
+              "usd": "0.001987418",
+              "length": 0
+            }
+          },
+          "reservedUSD": "0.000000000",
+          "upperUSD": "0.003896196",
+          "openRequest": null,
+          "recordedBudgetUSD": 0.55,
+          "missingReceipt": 0,
+          "outsideTape": 0,
+          "localDecisions": 61,
+          "unrecordedDecisions": [
+            61
+          ]
+        },
+        "EmberB": {
+          "calls": 85,
+          "tokens": 1133056,
+          "input": 1008266,
+          "output": 124790,
+          "unsplit": 0,
+          "usd": "0.064721076",
+          "length": 6,
+          "byRole": {
+            "comment": {
+              "calls": 2,
+              "tokens": 1073,
+              "input": 779,
+              "output": 294,
+              "unsplit": 0,
+              "usd": "0.000086686",
+              "length": 0
+            },
+            "extract": {
+              "calls": 36,
+              "tokens": 475987,
+              "input": 386905,
+              "output": 89082,
+              "unsplit": 0,
+              "usd": "0.032363082",
+              "length": 6
+            },
+            "forge": {
+              "calls": 1,
+              "tokens": 399,
+              "input": 299,
+              "output": 100,
+              "unsplit": 0,
+              "usd": "0.000030958",
+              "length": 0
+            },
+            "narrator": {
+              "calls": 31,
+              "tokens": 450612,
+              "input": 418096,
+              "output": 32516,
+              "unsplit": 0,
+              "usd": "0.023410176",
+              "length": 0
+            },
+            "party_decision": {
+              "calls": 1,
+              "tokens": 327,
+              "input": 269,
+              "output": 58,
+              "unsplit": 0,
+              "usd": "0.000021842",
+              "length": 0
+            },
+            "plan": {
+              "calls": 14,
+              "tokens": 204658,
+              "input": 201918,
+              "output": 2740,
+              "unsplit": 0,
+              "usd": "0.008808332",
+              "length": 0
+            }
+          },
+          "reservedUSD": "0.000000000",
+          "upperUSD": "0.064721076",
+          "openRequest": null,
+          "recordedBudgetUSD": 0.546,
+          "missingReceipt": 0,
+          "outsideTape": 0,
+          "localDecisions": 207,
+          "unrecordedDecisions": []
+        }
+      },
+      "unrecordedDecisions": [
+        {
+          "segment": "Ember",
+          "segmentS": 61
+        }
+      ],
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 268
+    },
+    "Flint": {
+      "calls": 117,
+      "tokens": 1586633,
+      "input": 1435316,
+      "output": 151317,
+      "unsplit": 0,
+      "usd": "0.087164320",
+      "length": 4,
+      "byRole": {
+        "extract": {
+          "calls": 50,
+          "tokens": 660848,
+          "input": 564422,
+          "output": 96426,
+          "unsplit": 0,
+          "usd": "0.041010220",
+          "length": 4
+        },
+        "forge": {
+          "calls": 1,
+          "tokens": 406,
+          "input": 325,
+          "output": 81,
+          "unsplit": 0,
+          "usd": "0.000028362",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 47,
+          "tokens": 667016,
+          "input": 615400,
+          "output": 51616,
+          "unsplit": 0,
+          "usd": "0.035016016",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 1,
+          "tokens": 292,
+          "input": 241,
+          "output": 51,
+          "unsplit": 0,
+          "usd": "0.000019506",
+          "length": 0
+        },
+        "plan": {
+          "calls": 18,
+          "tokens": 258071,
+          "input": 254928,
+          "output": 3143,
+          "unsplit": 0,
+          "usd": "0.011090216",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.087164320",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.55,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 249,
+      "unrecordedDecisions": []
+    },
+    "Kite": {
+      "calls": 85,
+      "tokens": 1120382,
+      "input": 1003806,
+      "output": 116576,
+      "unsplit": 0,
+      "usd": "0.063002348",
+      "length": 4,
+      "byRole": {
+        "comment": {
+          "calls": 2,
+          "tokens": 1113,
+          "input": 860,
+          "output": 253,
+          "unsplit": 0,
+          "usd": "0.000082672",
+          "length": 0
+        },
+        "extract": {
+          "calls": 32,
+          "tokens": 438714,
+          "input": 362317,
+          "output": 76397,
+          "unsplit": 0,
+          "usd": "0.028994490",
+          "length": 2
+        },
+        "forge": {
+          "calls": 2,
+          "tokens": 808,
+          "input": 650,
+          "output": 158,
+          "unsplit": 0,
+          "usd": "0.000055988",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 31,
+          "tokens": 440754,
+          "input": 408355,
+          "output": 32399,
+          "unsplit": 0,
+          "usd": "0.022973318",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 2,
+          "tokens": 721,
+          "input": 453,
+          "output": 268,
+          "unsplit": 0,
+          "usd": "0.000068338",
+          "length": 1
+        },
+        "plan": {
+          "calls": 16,
+          "tokens": 238272,
+          "input": 231171,
+          "output": 7101,
+          "unsplit": 0,
+          "usd": "0.010827542",
+          "length": 1
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.063002348",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.55,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 271,
+      "unrecordedDecisions": []
+    },
+    "Reed": {
+      "calls": 113,
+      "tokens": 1579884,
+      "input": 1435300,
+      "output": 144584,
+      "unsplit": 0,
+      "usd": "0.085883624",
+      "length": 5,
+      "byRole": {
+        "extract": {
+          "calls": 41,
+          "tokens": 559492,
+          "input": 472565,
+          "output": 86927,
+          "unsplit": 0,
+          "usd": "0.035467962",
+          "length": 2
+        },
+        "forge": {
+          "calls": 1,
+          "tokens": 418,
+          "input": 325,
+          "output": 93,
+          "unsplit": 0,
+          "usd": "0.000030762",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 42,
+          "tokens": 614635,
+          "input": 567047,
+          "output": 47588,
+          "unsplit": 0,
+          "usd": "0.032266694",
+          "length": 3
+        },
+        "party_decision": {
+          "calls": 2,
+          "tokens": 523,
+          "input": 374,
+          "output": 149,
+          "unsplit": 0,
+          "usd": "0.000043124",
+          "length": 0
+        },
+        "plan": {
+          "calls": 27,
+          "tokens": 404816,
+          "input": 394989,
+          "output": 9827,
+          "unsplit": 0,
+          "usd": "0.018075082",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.085883624",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.4,
+      "missingReceipt": 0,
+      "outsideTape": 3,
+      "localDecisions": 177,
+      "unrecordedDecisions": [
+        177
+      ]
+    },
+    "Ash": {
+      "calls": 86,
+      "tokens": 1165526,
+      "input": 1048462,
+      "output": 117064,
+      "unsplit": 0,
+      "usd": "0.064822476",
+      "length": 5,
+      "byRole": {
+        "extract": {
+          "calls": 36,
+          "tokens": 476930,
+          "input": 393917,
+          "output": 83013,
+          "unsplit": 0,
+          "usd": "0.031519642",
+          "length": 5
+        },
+        "forge": {
+          "calls": 1,
+          "tokens": 366,
+          "input": 294,
+          "output": 72,
+          "unsplit": 0,
+          "usd": "0.000025404",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 33,
+          "tokens": 466140,
+          "input": 437955,
+          "output": 28185,
+          "unsplit": 0,
+          "usd": "0.023307830",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 1,
+          "tokens": 311,
+          "input": 241,
+          "output": 70,
+          "unsplit": 0,
+          "usd": "0.000022874",
+          "length": 0
+        },
+        "plan": {
+          "calls": 15,
+          "tokens": 221779,
+          "input": 216055,
+          "output": 5724,
+          "unsplit": 0,
+          "usd": "0.009946726",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.064822476",
+      "recordedBudgetUSD": 0.18,
+      "openRequest": null,
+      "segments": {
+        "Ash": {
+          "calls": 17,
+          "tokens": 209798,
+          "input": 190916,
+          "output": 18882,
+          "unsplit": 0,
+          "usd": "0.011345176",
+          "length": 0,
+          "byRole": {
+            "extract": {
+              "calls": 7,
+              "tokens": 90628,
+              "input": 77126,
+              "output": 13502,
+              "unsplit": 0,
+              "usd": "0.005656012",
+              "length": 0
+            },
+            "narrator": {
+              "calls": 7,
+              "tokens": 90949,
+              "input": 85732,
+              "output": 5217,
+              "unsplit": 0,
+              "usd": "0.004506592",
+              "length": 0
+            },
+            "party_decision": {
+              "calls": 1,
+              "tokens": 311,
+              "input": 241,
+              "output": 70,
+              "unsplit": 0,
+              "usd": "0.000022874",
+              "length": 0
+            },
+            "plan": {
+              "calls": 2,
+              "tokens": 27910,
+              "input": 27817,
+              "output": 93,
+              "unsplit": 0,
+              "usd": "0.001159698",
+              "length": 0
+            }
+          },
+          "reservedUSD": "0.000000000",
+          "upperUSD": "0.011345176",
+          "openRequest": null,
+          "recordedBudgetUSD": 0.18,
+          "missingReceipt": 0,
+          "outsideTape": 0,
+          "localDecisions": 60,
+          "unrecordedDecisions": [
+            60
+          ]
+        },
+        "AshB": {
+          "calls": 69,
+          "tokens": 955728,
+          "input": 857546,
+          "output": 98182,
+          "unsplit": 0,
+          "usd": "0.053477300",
+          "length": 5,
+          "byRole": {
+            "extract": {
+              "calls": 29,
+              "tokens": 386302,
+              "input": 316791,
+              "output": 69511,
+              "unsplit": 0,
+              "usd": "0.025863630",
+              "length": 5
+            },
+            "forge": {
+              "calls": 1,
+              "tokens": 366,
+              "input": 294,
+              "output": 72,
+              "unsplit": 0,
+              "usd": "0.000025404",
+              "length": 0
+            },
+            "narrator": {
+              "calls": 26,
+              "tokens": 375191,
+              "input": 352223,
+              "output": 22968,
+              "unsplit": 0,
+              "usd": "0.018801238",
+              "length": 0
+            },
+            "plan": {
+              "calls": 13,
+              "tokens": 193869,
+              "input": 188238,
+              "output": 5631,
+              "unsplit": 0,
+              "usd": "0.008787028",
+              "length": 0
+            }
+          },
+          "reservedUSD": "0.000000000",
+          "upperUSD": "0.053477300",
+          "openRequest": null,
+          "recordedBudgetUSD": 0.168,
+          "missingReceipt": 0,
+          "outsideTape": 0,
+          "localDecisions": 108,
+          "unrecordedDecisions": []
+        }
+      },
+      "unrecordedDecisions": [
+        {
+          "segment": "Ash",
+          "segmentS": 60
+        }
+      ],
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 168
+    },
+    "Briar": {
+      "calls": 59,
+      "tokens": 768903,
+      "input": 674400,
+      "output": 94503,
+      "unsplit": 0,
+      "usd": "0.045336584",
+      "length": 8,
+      "byRole": {
+        "comment": {
+          "calls": 2,
+          "tokens": 1074,
+          "input": 820,
+          "output": 254,
+          "unsplit": 0,
+          "usd": "0.000080920",
+          "length": 0
+        },
+        "extract": {
+          "calls": 25,
+          "tokens": 327951,
+          "input": 264172,
+          "output": 63779,
+          "unsplit": 0,
+          "usd": "0.022645216",
+          "length": 6
+        },
+        "narrator": {
+          "calls": 20,
+          "tokens": 288254,
+          "input": 264822,
+          "output": 23432,
+          "unsplit": 0,
+          "usd": "0.015361052",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 2,
+          "tokens": 690,
+          "input": 464,
+          "output": 226,
+          "unsplit": 0,
+          "usd": "0.000060816",
+          "length": 0
+        },
+        "plan": {
+          "calls": 10,
+          "tokens": 150934,
+          "input": 144122,
+          "output": 6812,
+          "unsplit": 0,
+          "usd": "0.007188580",
+          "length": 2
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.045336584",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.18,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 176,
+      "unrecordedDecisions": []
+    }
+  }
+}

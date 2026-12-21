@@ -1,0 +1,77 @@
+run	M	S	fight	foe	name	rank	level	type	maxHp	dungeonRole	initial	defeated	deathEvent	helperOnly	escaped	bornM	bornS	source	why	bornPulse	bornTurnPulse	firstLivingPresentM	site	population
+Basalt	15	31	enc.t8	npc.robber1	Robber	F	5	normal	120		True	False	False	False	False	14	27	narration		open.danger	open.danger	14		
+Lore	13	23	enc.t7	mon.carrion_rats_1	Giant Rat A	F	1	normal	16		True	True	True	False	False	12	18	narration		closed	closed	12		
+Lore	13	23	enc.t7	mon.carrion_rats_2	Giant Rat B	F	1	normal	16		True	True	True	False	False	12	18	narration		closed	closed	12		
+Lore	13	23	enc.t7	mon.carrion_rats_3	Giant Rat C	F	1	normal	16		True	True	True	False	False	12	18	narration		closed	closed	12		
+Lore	13	23	enc.t7	mon.carrion_rats_4	Giant Rat D	F	1	normal	16		True	True	True	False	False	12	18	narration		closed	closed	12		
+Lore	13	23	enc.t7	mon.carrion_rats_5	Giant Rat E	F	1	normal	16		True	True	True	False	False	12	18	narration		closed	closed	12		
+Scout	9	19	enc.t5	mon.foray.4	River Slime A	F	3	normal	50		True	True	True	False	False	7	15	engine	wild hunt	absent	not rolled	7		loc.spring_hills.spill_meadows#river slime
+Scout	17	36	enc.t8	mon.foray.7	River Slime B	F	1	normal	36		True	True	True	False	False	15	32	engine	wild hunt	absent	not rolled	15		loc.spring_hills.spill_meadows#river slime
+Scout	23	44	enc.t11	mon.foray.10	Spring Adder A	F	7	normal	44		True	True	True	False	False	21	40	engine	wild hunt	absent	not rolled	21		loc.spring_hills.spill_meadows#spring adder
+Ember	9	32	enc.t5	mon.foray.4	Husk Slime A	F	1	normal	36		True	True	True	False	False	7	27	engine	wild hunt	absent	not rolled	7		loc.ashbridge_march.plover_reach#husk slime
+Ember	9	32	enc.t5	mon.foray.4_2	Husk Slime B	F	1	normal	36		True	True	True	False	False	7	27	engine	wild hunt	absent	not rolled	7		loc.ashbridge_march.plover_reach#husk slime
+Ember	19	53	enc.t9	mon.foray.8	Husk Slime C	F	1	normal	36		True	True	True	False	False	17	48	engine	wild hunt	absent	not rolled	17		loc.ashbridge_march.plover_reach#husk slime
+Ember	19	53	enc.t9	mon.foray.8_2	Husk Slime D	F	1	normal	36		True	True	True	False	False	17	48	engine	wild hunt	absent	not rolled	17		loc.ashbridge_march.plover_reach#husk slime
+Ember	27	68	enc.t13	mon.foray.12	Husk Slime E	F	1	normal	36		True	True	True	False	False	25	63	engine	wild hunt	absent	not rolled	25		loc.ashbridge_march.plover_reach#husk slime
+Ember	27	68	enc.t13	mon.foray.12_2	Husk Slime F	F	1	normal	36		True	True	True	False	False	25	63	engine	wild hunt	absent	not rolled	25		loc.ashbridge_march.plover_reach#husk slime
+Ember	55	118	enc.t25	mon.weir_snakes_1	Weir Snake A	F	1	normal	20		True	True	True	False	False	54	114	narration		open.danger	open.danger	54		
+Ember	55	118	enc.t25	mon.weir_snakes_2	Weir Snake B	F	1	normal	20		True	True	True	False	False	54	114	narration		open.danger	open.danger	54		
+Ember	55	118	enc.t25	mon.weir_snakes_3	Weir Snake C	F	1	normal	20		True	True	True	False	False	54	114	narration		open.danger	open.danger	54		
+Ember	65	135	enc.t30	npc.camp.dusk_13d	Pike Merrit	F	3	normal	100		True	True	True	False	False	61	127	engine	encampment	open.meeting	open.meeting	64	loc.camp.dusk_13d	
+Ember	65	135	enc.t30	npc.camp.dusk_13d_2	Bandit Lookout	F	1	normal	80		True	True	True	False	False	61	127	engine	encampment	open.meeting	open.meeting	64	loc.camp.dusk_13d	
+Ember	87	173	enc.t39	mon.creel_road_pigs_1	Wild Pig A	F	1	normal	41		True	True	True	False	False	86	169	narration		open.danger	open.danger	86		
+Ember	87	173	enc.t39	mon.creel_road_pigs_2	Wild Pig B	F	1	normal	41		True	True	True	False	False	86	169	narration		open.danger	open.danger	86		
+Ember	87	173	enc.t39	mon.creel_road_pigs_3	Wild Pig C	F	1	normal	41		True	True	True	False	False	86	169	narration		open.danger	open.danger	86		
+Ember	115	221	enc.t52	mon.foray.51	Scree Adder A	F	7	normal	44		True	True	True	True	False	113	216	engine	wild hunt	absent	not rolled	113		loc.wain_hills.kiln_banks#scree adder
+Ember	123	234	enc.t55	npc.camp.dusk_01a	Kett Red Palm	F	6	normal	130		True	True	True	False	False	119	226	engine	encampment	closed	closed	122	loc.camp.dusk_01a	
+Ember	123	234	enc.t55	npc.camp.dusk_01a_2	Bandit Lookout	F	4	normal	110		True	True	True	False	False	119	226	engine	encampment	closed	closed	122	loc.camp.dusk_01a	
+Ember	141	266	enc.t63	mon.crescree_addergiant	Scree Adder A	F	4	normal	38		True	True	True	False	False	140	261	narration		closed	closed	140		
+Flint	11	31	enc.t6	mon.foray.5	Raft Otter A	F	3	normal	50		True	True	True	False	False	9	26	engine	wild hunt	absent	not rolled	9		loc.charter_banks.ploughwake#raft otter
+Flint	11	31	enc.t6	mon.foray.5_2	Raft Otter B	F	2	normal	43		True	True	True	False	False	9	26	engine	wild hunt	absent	not rolled	9		loc.charter_banks.ploughwake#raft otter
+Flint	32	76	enc.t15r	mon.wolves_road_pack_1	Wolf A	F	1	normal	23		True	True	True	False	False	32	76	narration		open.danger	open.danger	32		
+Flint	32	76	enc.t15r	mon.wolves_road_pack_2	Wolf B	F	1	normal	23		True	True	True	False	False	32	76	narration		open.danger	open.danger	32		
+Flint	32	76	enc.t15r	mon.wolves_road_pack_3	Wolf C	F	1	normal	23		True	True	True	False	False	32	76	narration		open.danger	open.danger	32		
+Flint	37	88	enc.t18	mon.serp_meadow_1_1	Serpent A	F	1	normal	20		True	True	True	False	False	36	83	narration		open.danger	open.danger	36		
+Flint	37	88	enc.t18	mon.serp_meadow_1_2	Serpent B	F	1	normal	20		True	True	True	False	False	36	83	narration		open.danger	open.danger	36		
+Flint	49	111	enc.t23	mon.foray.22	Shingle Crawler A	F	5	normal	43		True	True	True	False	False	47	106	engine	wild hunt	absent	not rolled	47		loc.crowns_tail#shingle crawler
+Flint	59	127	enc.t27	mon.foray.26	Shingle Crawler B	F	5	normal	43		True	True	True	False	False	57	122	engine	wild hunt	absent	not rolled	57		loc.crowns_tail#shingle crawler
+Flint	59	127	enc.t27	mon.foray.26_2	Shingle Crawler C	F	6	normal	48		True	True	True	False	False	57	122	engine	wild hunt	absent	not rolled	57		loc.crowns_tail#shingle crawler
+Flint	59	127	enc.t27	mon.foray.26_3	Shingle Crawler D	F	7	normal	53		True	True	True	False	False	57	122	engine	wild hunt	absent	not rolled	57		loc.crowns_tail#shingle crawler
+Flint	73	157	enc.t33	mon.ruin_fa188127_c1_l1_e1_1	Blackroot Viper A	F	1	normal	20	minion	True	True	True	False	False	72	151	narration		not rolled	not rolled	72		
+Flint	73	157	enc.t33	mon.ruin_fa188127_c1_l1_e1_2	Blackroot Viper B	F	2	normal	24	minion	True	True	True	False	False	72	151	narration		not rolled	not rolled	72		
+Flint	97	188	enc.t44	mon.ruin_fa188127_c1_l1_e3	Old Bristle	F	9	boss	455	boss	True	False	False	False	False	96	183	narration		absent	absent	96		
+Kite	9	29	enc.t5	mon.foray.4	Indigo Silk Moth A	F	1	normal	24		True	True	True	False	False	7	23	engine	wild hunt	absent	not rolled	7		loc.blue_loom#indigo silk moth
+Kite	9	29	enc.t5	mon.foray.4_2	Indigo Silk Moth B	F	3	normal	34		True	True	True	False	False	7	23	engine	wild hunt	absent	not rolled	7		loc.blue_loom#indigo silk moth
+Kite	25	57	enc.t12	mon.foray.11	Indigo Silk Moth A	F	1	normal	24		True	True	True	False	False	23	51	engine	wild hunt	absent	not rolled	23		loc.blue_loom#indigo silk moth
+Kite	25	57	enc.t12	mon.foray.11_2	Indigo Silk Moth B	F	3	normal	34		True	True	True	False	False	23	51	engine	wild hunt	absent	not rolled	23		loc.blue_loom#indigo silk moth
+Kite	25	57	enc.t12	mon.foray.11_3	Indigo Silk Moth C	F	3	normal	34		True	True	True	False	False	23	51	engine	wild hunt	absent	not rolled	23		loc.blue_loom#indigo silk moth
+Kite	61	136	enc.t27	mon.foray.26	Scree Sentinel A	E	15	normal	266		True	False	False	False	False	59	126	engine	wild hunt	absent	not rolled	59		loc.spring_hills.the_waterglass#scree sentinel
+Kite	79	166	enc.t34	mon.foray.33	Spring Adder A	F	5	normal	36		True	True	True	False	False	77	160	engine	wild hunt	absent	not rolled	77		loc.spring_hills.the_waterglass#spring adder
+Kite	79	166	enc.t34	mon.foray.33_2	Spring Adder B	F	6	normal	40		True	True	True	False	False	77	160	engine	wild hunt	absent	not rolled	77		loc.spring_hills.the_waterglass#spring adder
+Kite	89	189	enc.t39	mon.foray.38	Crystal Beetle A	F	8	normal	58		True	True	True	False	False	87	183	engine	wild hunt	absent	not rolled	87		loc.glassmere_lakelands.ferrymans_blue#crystal beetle
+Kite	89	189	enc.t39	mon.foray.38_2	Crystal Beetle B	F	11	normal	72		True	True	True	False	False	87	183	engine	wild hunt	absent	not rolled	87		loc.glassmere_lakelands.ferrymans_blue#crystal beetle
+Kite	89	189	enc.t39	mon.foray.38_3	Crystal Beetle C	F	10	normal	67		True	True	True	False	False	87	183	engine	wild hunt	absent	not rolled	87		loc.glassmere_lakelands.ferrymans_blue#crystal beetle
+Kite	101	225	enc.t44	mon.foray.26	Scree Sentinel A	E	15	normal	266		True	True	True	False	False	59	126	engine	wild hunt	absent	not rolled	59		loc.spring_hills.the_waterglass#scree sentinel
+Reed	15	25	enc.t7	mon.crcider_vole_run	Cider Vole A	F	3	normal	22		True	True	True	False	False	14	19	narration		not rolled	not rolled	14		
+Reed	23	40	enc.t9	mon.monvoles_wall_gap_2	Cider Vole C	F	1	normal	16		True	True	True	False	False	20	30	narration		not rolled	not rolled	20		
+Reed	23	40	enc.t9	mon.cider_vole	Cider Vole B	F	3	normal	22		True	True	True	False	False	16	25	narration		absent	absent	20		
+Reed	23	40	enc.t9	mon.monvoles_wall_gap_3	Cider Vole D	F	2	normal	19		True	True	True	False	False	20	30	narration		not rolled	not rolled	20		
+Reed	79	140	enc.t36	mon.foray.35	River Slime A	F	2	normal	43		True	True	True	False	False	77	131	engine	wild hunt	absent	not rolled	77		loc.bell_vale#river slime
+Ash	9	28	enc.t5	mon.foray.4	River Slime A	F	1	normal	36		True	True	True	False	False	7	23	engine	wild hunt	absent	not rolled	7		loc.star_basin.readers_bend#river slime
+Ash	9	28	enc.t5	mon.foray.4_2	River Slime B	F	2	normal	43		True	True	True	False	False	7	23	engine	wild hunt	absent	not rolled	7		loc.star_basin.readers_bend#river slime
+Ash	9	28	enc.t5	mon.foray.4_3	River Slime C	F	2	normal	43		True	True	True	True	False	7	23	engine	wild hunt	absent	not rolled	7		loc.star_basin.readers_bend#river slime
+Ash	25	58	enc.t11	mon.foray.10	River Slime D	F	3	normal	50		True	True	True	False	False	23	54	engine	wild hunt	absent	not rolled	23		loc.star_basin.readers_bend#river slime
+Ash	35	74	enc.t16	mon.foray.15_2	River Slime B	F	1	normal	36		True	True	True	False	False	33	68	engine	wild hunt	absent	not rolled	33		loc.star_basin.readers_bend#river slime
+Ash	35	74	enc.t16	mon.foray.15	River Slime A	F	3	normal	50		True	True	True	False	False	33	68	engine	wild hunt	absent	not rolled	33		loc.star_basin.readers_bend#river slime
+Ash	35	74	enc.t16	mon.foray.15_3	River Slime C	F	2	normal	43		True	True	True	False	False	33	68	engine	wild hunt	absent	not rolled	33		loc.star_basin.readers_bend#river slime
+Ash	45	92	enc.t20	mon.monambush1_1	River Slime D	F	2	normal	43		True	True	True	False	False	42	81	narration		open.danger	open.danger	42		
+Ash	45	92	enc.t20	mon.monambush1_2	River Slime E	F	1	normal	36		True	True	True	False	False	42	81	narration		open.danger	open.danger	42		
+Briar	19	43	enc.t10	mon.foray.9_2	River Slime B	F	1	normal	36		True	True	True	False	False	17	37	engine	wild hunt	absent	not rolled	17		loc.millers_run#river slime
+Briar	19	43	enc.t10	mon.foray.9	River Slime A	F	3	normal	50		True	True	True	False	False	17	37	engine	wild hunt	absent	not rolled	17		loc.millers_run#river slime
+Briar	33	74	enc.t16	mon.boarbig	Wild Boar A	F	1	normal	41		True	True	True	False	False	32	69	narration		open.danger	open.danger	32		
+Briar	33	74	enc.t16	mon.boarsows_1	Wild Sow A	F	1	normal	41		True	True	True	False	False	32	69	narration		open.danger	open.danger	32		
+Briar	33	74	enc.t16	mon.boarsows_2	Wild Sow B	F	1	normal	41		True	True	True	False	False	32	69	narration		open.danger	open.danger	32		
+Briar	45	102	enc.t21	mon.foray.20	Scree Adder A	F	4	normal	32		True	True	True	False	False	43	95	engine	wild hunt	absent	not rolled	43		loc.wain_hills.kiln_banks#scree adder
+Briar	59	132	enc.t25	npc.camp.dusk_01a_3	Bandit Cutthroat	F	4	normal	110		True	True	True	False	False	55	124	engine	encampment	closed	closed	58	loc.camp.dusk_01a	
+Briar	59	132	enc.t25	npc.camp.dusk_01a	Kett Red Palm	F	6	normal	130		True	True	True	False	False	55	124	engine	encampment	closed	closed	58	loc.camp.dusk_01a	
+Briar	59	132	enc.t25	npc.camp.dusk_01a_2	Bandit Lookout	F	5	normal	120		True	True	True	False	False	55	124	engine	encampment	closed	closed	58	loc.camp.dusk_01a	

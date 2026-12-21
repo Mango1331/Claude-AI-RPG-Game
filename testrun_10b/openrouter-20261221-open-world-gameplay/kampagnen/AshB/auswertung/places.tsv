@@ -1,0 +1,11 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.glassmere.verge	public roadside verge outside Glassmere	site	loc.glassmere	content	start	cael-06c	Lantern Edge	0		false
+5	0	loc.star_basin	Star Basin	region	realm.caelreth	engine	atlas	cael-09	Star Basin		visited	false
+5	0	loc.star_basin.readers_bend	Readers’ Bend	wilderness	loc.star_basin	engine	atlas	cael-09b	Readers’ Bend	6	visited	false
+22	0	loc.star_basin.readers_bend.fishery_at_millwold	fishery at Millwold	site	loc.star_basin.readers_bend	reply	reply			70,82	visited	false
+26	0	loc.star_basin.readers_bend.the_lodge	the Lodge	site	loc.star_basin.readers_bend	reply	reply			32	visited	false
+30	2	loc.star_basin.readers_bend.the_guild_at_millwold	the Guild at Millwold	site	loc.star_basin.readers_bend	reply	reply				reported	false
+60	58	loc.star_basin.readers_bend.the_landing_below_the_lodge	the landing below the Lodge	site	loc.star_basin.readers_bend	reply	reply			62	visited	false
+70	79	loc.star_basin.readers_bend.the_kettle_familys_fry_house	the Kettle family's fry house	site	loc.star_basin.readers_bend	reply	reply			72	visited	false
+78	91	loc.star_basin.readers_bend.measuring_channels	measuring channels	site	loc.star_basin.readers_bend	reply	reply			84	visited	false
+78	91	loc.star_basin.readers_bend.the_mill_office	the mill office	site	loc.star_basin.readers_bend	reply	reply				reported	false

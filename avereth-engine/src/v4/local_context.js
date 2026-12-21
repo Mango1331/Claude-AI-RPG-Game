@@ -1,3 +1,4 @@
+import {rangePreview} from './ranges.js';
 import {normText} from '../util.js';
 import {atlasPlaces,atlasChildren,surroundings,parentOf,riskWords,serviceWords} from './geography.js';
 import {habitatOf,populationsOf} from './population.js';
@@ -104,6 +105,27 @@ const openings = {
     i: 'a pack splitting up to hunt under the ice',
 };
 
+// The existing optional occasion slot can point at one usable affordance.
+// No extra roll or discovery. Never name a concealed camp, leader, dungeon
+// or occupants. A visited site or an existing roster has priority.
+function firstView(s,at,place,terrain) {
+    if (place.known==='visited' || Object.values(s.entities).some(e=>e.at===at && e.kind==='creature'))
+        return 'Returning ground. Start with what has changed here. Preserve survivors and cleared ground. No replacement cast.';
+    if (place.umland_of || settlementOf(s,at) || terrain?.risk===1)
+        return 'Settled edge. Let traffic and one local livelihood show what the wild costs. A peaceful stop is welcome.';
+    const range=rangePreview(place.atlas);
+    const sign=range?.camp?.sign || range?.ruin?.sign;
+    if (sign) {
+        const source=range.camp?'distant watchfires':'old masonry';
+        return 'A chance to notice '+source+': '+sign+'. Show the sign in its terrain. Leave the source, occupants and approach for actual scouting.';
+    }
+    if (range?.adventurers)
+        return 'There may be company here. Let the sound of weapons carry from out of sight, with a clear direction. Leave the source for him to follow.';
+    if (terrain?.risk>=3)
+        return 'High risk. Bring a living local group into view pursuing its own goal. Give count and a way round. Let another traveller or the terrain complicate its task. No forced encounter.';
+    return 'Give this landscape one usable feature, an independent traveller or the visible work of a local species. Let distance and cover matter.';
+}
+
 // A hunt or an arrival can reveal what was living there all along. This is
 // narrator guidance in a free occasion slot, never a roll, roster or spawn.
 // The quiet road stays quiet. Accept only the actual authorized destination.
@@ -118,7 +140,7 @@ export function wildBrief(s, content, outcome) {
     const place = s.places[at];
     if (!place || dungeonOf(s,at) || trueDungeonOf(s,at) || placeSide(s,content,at) !== 'outside') return '';
     if (travel) {
-        if (go.after || go.guide || go.halt || go.stop || go.nearby || go.mode !== 'travel' ||
+        if (outcome.auth.gos.length!==1 || pulse.sought?.length || pulse.hunts?.length || go.after || go.guide || go.halt || go.stop || go.nearby || go.mode !== 'travel' ||
             !['wilderness','region'].includes(place.kind) || !['reported','visited','known'].includes(place.known)) return '';
     } else {
         const [check] = outcome.search_checks || [];
@@ -126,12 +148,13 @@ export function wildBrief(s, content, outcome) {
             check.at !== at || !check.success || check.stat !== null || check.expedition || check.found || check.result || check.quarry) return '';
     }
     const terrain = surroundings(s,at);
+    if (travel) return 'WILD COUNTRY · Only on actual arrival, never en route. '+firstView(s,at,place,terrain)+' Respect WORLD ENVELOPE.';
     const safe = settlementOf(s,at) || place.umland_of || terrain?.risk === 1;
-    const scope = travel ? 'Only on actual arrival, never en route' : 'Within his search and stopping point';
+    const scope = 'Within his search and stopping point';
     const searched = s.searches?.some(x => x.at === at && x.turn < s.turn);
     const example = openings[terrain?.biome] || 'an occupied ruin or the mouth of a living Dungeon';
     const scene = safe ? 'Keep settled edges safe. Signs can point towards hunting grounds.'
         : searched ? 'Develop this trail. Preserve survivors and cleared ground.'
         : `For open exploration consider ${example}. Let him pass.`;
-    return `WILD COUNTRY · ${scope}, local life can be visible even without a random incident. ${travel ? 'Consider a sighting here.' : 'For a hunt prefer living quarry in reach now.'} Show group animals together with clear count, distance and cover. ${scene} Respect WORLD ENVELOPE and his choices.`;
+    return `WILD COUNTRY · ${scope}, local life can be visible even without a random incident. For a hunt prefer living quarry in reach now. Show group animals together with clear count, distance and cover. ${scene} Respect WORLD ENVELOPE and his choices.`;
 }

@@ -4,10 +4,18 @@
 import {rankIndex,rankOf} from '../derived.js';
 import {atlasPlaces} from './geography.js';
 import {knownPlace} from './place_book.js';
-import {populationsOf,populationOf} from './population.js';
+import {habitatOf,populationsOf,populationOf} from './population.js';
 import {standing} from './wild_arrival.js';
 
 export const preyOnly = anchor => ['deer','horse','rat'].includes(anchor);
+
+// A lodge and its surroundings point to the same clash. Keep that
+// identity even when the hunter leaves or is invited along.
+export function skirmishSite(s,range,area) {
+    return range.adventurers && range.populations.some(p=>!preyOnly(p.anchor)) &&
+        !Object.values(s.entities).some(e=>e.source?.why==='skirmish' &&
+            (e.source.area || habitatOf(s,e.met_at || e.at))===area);
+}
 
 export function localInitiative(s,content,ctx,ordered) {
     const {auth,resolutions}=ctx;

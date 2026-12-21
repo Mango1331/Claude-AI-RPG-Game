@@ -95,7 +95,7 @@ function skirmish(s,content,found,foes) {
     const evidence=`${who} is holding off the ${first.species} with a ${skirmishProp(role)}.`;
     const entity={id,kind:'npc',template:first.level>=15?'experienced_adventurer':'adventurer',name,role:'adventurer',created:stamp(s),
         level:first.level,status:'alive',at:s.scene.at,location:s.scene.location,
-        descriptors:['adventurer',role],traits:role,card:{},source:{kind:'engine',why:'skirmish'}};
+        descriptors:['adventurer',role],traits:role,card:{},source:{kind:'engine',why:'skirmish',area:first.habitat}};
     found.events.push({t:'entity.created',d:{entity}},{t:'scene.entered',d:{id,band:'SHORT'}},
         {t:'scene.tactical',d:{id,relevant:true,threat:false}},
         {t:'helper.agreement',d:{who:id,phase:'accepted',via:'stance',at:s.scene.at,turn:s.turn,
@@ -112,7 +112,10 @@ export function wildEncounter(s,content,mode,profile,key) {
     const other=mode==='adventurers';
     if (other ? !here.adventurers : mode!=='hunt' && mode!=='pack') return null;
     const prey=here.populations.filter(p=>!preyOnly(p.anchor));
-    const pop=other ? prey.find(p=>p.key===key) || prey[0] : here.populations.find(p=>p.key===key);
+    // No reroll when reopening a menu. Pick among all suitable inhabitants
+    // using the same stable seed as the hunter, never a new combat roll.
+    const pop=other && !key && prey.length ? prey[draw(s,here.area+'|clash',0,prey.length-1)]
+        : (other ? prey : here.populations).find(p=>p.key===key);
     if (!pop) return null;
     const previous=Object.values(s.entities).filter(e=>e.source?.why==='wild hunt' &&
         e.source.population===pop.key && standing(s,e));

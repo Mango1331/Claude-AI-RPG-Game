@@ -15,6 +15,7 @@ import {helperRefusal,joinableHelpers} from '../../src/v4/fight_help.js';
 import {campInspection} from '../../src/v4/camp.js';
 import {validateActionSelection} from '../../src/action_input.js';
 import {rangeAt} from '../../src/v4/ranges.js';
+import {wildChoices} from '../../src/v4/wild_search.js';
 import {knownPlace} from '../../src/v4/place_book.js';
 import {wildArrival,wildBusy,wildCampId,wildEncounter} from '../../src/v4/wild_encounters.js';
 import {playerTurnV4,replyTurnV4} from '../../src/v4/turn.js';
@@ -199,7 +200,9 @@ test('White Toll · helper defeats one of several enemies unassisted before the 
     const s=district('White Toll');
     // The chosen search is executed after turn.begun, as in the direct UI reproduction.
     s.turn++;
-    const find=wildEncounter(s,c,'adventurers',rangeAt(s,c));
+    // Pin the original helper-only kill fixture independently of which trail is selected.
+    const here=rangeAt(s,c);
+    const find=wildEncounter(s,c,'adventurers',here,here.populations[0].key);
     emit(s,find.events);
     const {r}=fight(s,find.ids);
     const enc=r.state.encounter;
@@ -371,4 +374,33 @@ test('A spotted one-band step · a real attack from the observer is still possib
         {prose:name+' attacks Alaric.'});
     assert.ok(reply.events.some(e=>e.t==='encounter.started'),JSON.stringify(reply.rejected));
     assert.ok(!reply.events.some(e=>e.t==='check.recorded'));
+});
+
+test('One clash per habitat · a neighbouring site does not offer a second hunter',()=>{
+    const s=district('Silt Tongue'),range=rangeAt(s,c);
+    const clash=()=>wildChoices(s,c).some(o=>o.key==='voices');
+    assert.ok(clash());
+    emit(s,wildEncounter(s,c,'adventurers',range).events);
+    const id='loc.lodge';
+    emit(s,[{t:'place.created',d:{place:{id,name:'Lodge',parent:range.area,kind:'site',tags:[],known:'reported'}}}]);
+    move(s,id);
+    assert.ok(rangeAt(s,c)?.adventurers);
+    assert.ok(!wildBusy(s));
+    assert.ok(!clash());
+    assert.ok(wildChoices(s,c).some(o=>o.key.startsWith('hunt.')));
+});
+
+test('A clash can involve either local population without rolling campaign dice',()=>{
+    const s=district('White Toll'),range=rangeAt(s,c);
+    const found=new Set();
+    for (let seed=1;seed<=12;seed++) {
+        s.rng.seed=seed;
+        const before={...s.rng};
+        const roll=()=>wildEncounter(s,c,'adventurers',range).events[0].d.entity.species;
+        const first=roll();
+        assert.equal(roll(),first);
+        assert.deepEqual(s.rng,before);
+        found.add(first);
+    }
+    assert.deepEqual(found,new Set(range.populations.map(p=>p.species)));
 });

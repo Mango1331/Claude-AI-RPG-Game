@@ -1,3 +1,4 @@
+import {skirmishSite} from './local_danger.js';
 import {rangePreview} from './ranges.js';
 import {wildArrival} from './wild_arrival.js';
 import {onTheWay} from './arrival.js';
@@ -109,7 +110,7 @@ function fieldLead(s,at,place) {
             ? `Already mapped nearby: ${site.name}. Approach is a separate choice. No local presence implied.` : '';
         return `Possible ${range.camp?'watchfire':'masonry'} clue: ${sign}. Leave its source and occupants for scouting. Never replace a taken find.`;
     }
-    if (range.adventurers && !Object.values(s.entities).some(e=>e.source?.why==='skirmish' && e.at===at))
+    if (skirmishSite(s,range,at))
         return 'A clash involving other travellers may carry from a clear direction. Leave following it to him.';
     return '';
 }

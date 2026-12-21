@@ -31,16 +31,20 @@ export function campGuards(s,place) {
 // mistaken "here" can otherwise duplicate it, or send its named leader away.
 // Check the original person line before identity expands it into enter/leave.
 export function scoutingEcho(s,site,d) {
-    if (!site?.wildCamp || s.scene.at!==site.parent ||
+    const atCamp=s.scene.at===site?.id;
+    if (!site?.wildCamp || (!atCamp && s.scene.at!==site.parent) ||
         !['person','person.new','creature.new','enter','leave'].includes(d.type)) return false;
     const known=s.entities[d.id] || s.entities[d.who] || s.entities[d.ref];
-    if (known) return known.source?.site===site.id;
-    if (d.more || d.namesake_of) return false;
+    if (known) return !atCamp && known.source?.site===site.id;
+    // On the arrival turn extra descriptions, even labelled 'more', cannot
+    // expand the established garrison. Other visitors retain their own lines.
+    if (atCamp && (d.present===false || !['creature.new','person','person.new'].includes(d.type))) return false;
+    if (!atCamp && (d.more || d.namesake_of)) return false;
     const where=d.away?.where ?? d.scene ?? d.at;
     if (where && where!=='here' && where!==site.id &&
         normText(where?.new?.name || where)!==normText(site.name)) return false;
     const {leader,kind}=site.wildCamp;
-    if (d.name || d.who) return normText(d.name || d.who)===normText(leader);
+    if ((d.name || d.who) && (!atCamp || !d.role)) return normText(d.name || d.who)===normText(leader);
     if (normText(d.ref)===normText(leader)) return true;
     const words=normText(d.species || d.role || d.ref).split(/[^a-z]+/);
     return words.includes(kind) || words.includes(kind+'s');
@@ -56,7 +60,7 @@ export function wildArrival(s,content,to,party=[]) {
         const actors=campGuards(s,place).filter(e=>!party.includes(e.id));
         const roster=actors.map(e=>[e.name,e.species || e.role,e.type==='elite'?'elite':''].filter(Boolean).join(' '));
         return {...approachGroup(s,actors,to,'camp'),
-            note:place.name+(actors.length?' · in sight at medium range: '+roster.join(', '):' · the garrison is gone.')};
+            note:place.name+(actors.length?' · exactly '+actors.length+' in sight at medium range, leader included: '+roster.join(', '):' · the garrison is gone.')};
     }
     const actors=Object.values(s.entities).filter(e=>e.source?.why==='wild hunt' && standing(s,e) &&
         e.left?.at===to && !s.scene.present.includes(e.id) && !party.includes(e.id));

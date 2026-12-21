@@ -2138,14 +2138,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
     // Arch-P4 (§13.5): a person line becomes its steps at its own line, read against the state there (identity, then presence)
     const scouted = cPath && outcome.search_checks?.find(x=>x.expedition?.kind==='camp' && x.at===s.scene.at)?.expedition.at;
+    const campArrival=cPath && state.scene.at!==s.scene.at && s.places[s.scene.at]?.wildCamp && !pulse?.open;
     function* lines() {
         // Validate commitments against the whole visible cast, final positions
         // and awareness. A late position/aware line cannot bypass the gate.
         const attacks = [];
         for (const { d } of steps) {
             if (!allowed.has(d)) continue;
-            if (scouted && scoutingEcho(s,s.places[scouted],d)) {
-                snap(d,'camp_sighting','Scouted from outside. The recorded garrison stays at the camp.');
+            const roster=campArrival ? s.places[s.scene.at] : scouted && s.places[scouted];
+            if (roster && scoutingEcho(s,roster,d)) {
+                snap(d,'camp_sighting',campArrival ? 'The established garrison is already present. No additional guard.'
+                    : 'Scouted from outside. The recorded garrison stays at the camp.');
                 continue;
             }
             // Reading a report here does not locate its subject here. Pass

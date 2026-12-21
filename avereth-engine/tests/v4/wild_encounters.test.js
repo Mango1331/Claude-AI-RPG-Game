@@ -247,6 +247,12 @@ test('Camp · a quiet approach on foot does not disarm the watch on arrival',()=
     const {auth}=booked.last.outcome;
     assert.equal(auth.pulse.open,false);
     assert.deepEqual(auth.localInitiative,{at:to,ids});
+    const extra={seq:1,type:'creature.new',ref:'fourth',species:'goblin raider',anchor:'goblin',life:'alive',
+        count:1,more:true,present:true,threat:true,desc:['armed guard']};
+    const visitor={...extra,seq:2,ref:'wolf',species:'grey wolf',anchor:'wolf'};
+    const echo=replyTurnV4(booked,c,{expected:{},deltas:[extra,visitor]},{prose:'A fourth goblin waves. A grey wolf watches.'});
+    assert.deepEqual(echo.state.scene.present.filter(id=>!s.entities[id]),['mon.wolf']);
+    assert.ok(ids.every(id=>echo.state.scene.present.includes(id)));
     const prose=booked.entities[ids[0]].name+' attacks Alaric.';
     const reply=replyTurnV4(booked,c,{expected:{},deltas:[{type:'hostile',by:[ids[0]],seq:1}]},{prose});
     assert.equal(reply.state.scene.at,to);

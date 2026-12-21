@@ -156,17 +156,17 @@ export function envelopeLines(state, content, { c = false, pulse = null, auth = 
                 state.scene.threats?.includes(id) || HOSTILE_ROLE.test(roleText(state,id)));
         });
         if (ready.length) lines.push('Already here ('+ready.slice(0,5).map(a=>a.label).join(', ')+
-            (ready.length>5?' and their fellows':'')+'): act on their purpose now. With a clear opening they can attack Alaric first. Name the attacker and direct target together. A clash with others stays theirs.');
+            (ready.length>5?' and their fellows':'')+'): act on their purpose now. With a clear opening they can attack Alaric first. For a real strike use the exact name above as subject and Alaric as direct object. A clash with others stays theirs.');
     }
     // PULSE package A (src/v4/pulse.js): the standing rule for everyone the reply brings in (no per-turn line when quiet)
     if (pulse?.governs) {
         const exception = soughtException(state, pulse);
         const local = auth?.localInitiative;
         if (local) {
-            const where=local.at===state.scene.at ? 'Here' : 'Only on actual arrival at '+state.places[local.at].name+', never en route';
+            const where=local.at===state.scene.at ? 'Here' : 'Only on actual arrival at '+state.places[local.at].name+(local.groups?' (wilderness)':'')+', never en route';
             const actors=local.ids ? 'the visible survivors on the arrival roster' :
                 'one local group ('+local.groups.map(g=>(g.count===1?'1':'1–'+g.count)+' × '+g.species).join(' OR ')+')';
-            lines.push('LOCAL INITIATIVE — '+where+', '+actors+' may strike first. Let alert hunters or guards act on a clear opening. Show their purpose and approach. If they commit, name who attacks Alaric in the same sentence and stop before impact. Others may threaten. Nobody new takes his coin or things.');
+            lines.push('LOCAL INITIATIVE — '+where+', '+actors+' may strike first. Let alert hunters or guards act on a clear opening. Show their purpose and approach. For a committed attack use a clear subject and direct object: “<attacker> attacks Alaric”. Use the exact name or species, plural for a group acting together. Describe the strike, stop before impact. A warning alone leaves him free. Nobody new takes his coin or things.');
         } else lines.push((pulse.open && pulse.kind === 'danger'
             ? 'Someone new in this reply attacks Alaric only as the ONE hostile group the PULSE line names; nobody new takes his coin or things in this reply (they may demand).'
             : 'Nobody new in this reply attacks Alaric or takes his coin or things (they may threaten or demand; his answer is his own).') + exception);

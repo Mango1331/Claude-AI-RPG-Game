@@ -8,6 +8,7 @@ import {icon} from './icons.js';
 
 export function huntingGrounds(model,content,land,{rank,sign}={},query=''){
     if (!model.visited.has(land)) return [];
+    const band=content.rules.ranks.bands.find(r=>r.rank===rank);
     const rows=[];
     for (const {id,n,guide} of Object.values(model.db)) {
         if (!guide || model.chain(id)[1]!==land) continue;
@@ -15,7 +16,7 @@ export function huntingGrounds(model,content,land,{rank,sign}={},query=''){
         const ranks=content.rules.ranks.bands.filter(r=>bands.some(([lo,hi])=>lo<=r.max && hi>=r.min)).map(r=>r.rank);
         const high=bands.at(-1)[1];
         if (rank==='start' ? high>3 || risk>2 : rank && !ranks.includes(rank)) continue;
-        const signs=rangeSigns(id);
+        const signs=rangeSigns(id,band);
         if (sign && !signs.includes(sign)) continue;
         const notes=signs.map(k=>signLabels[k]).join(' · ');
         if (query && !(n+' '+notes).toLocaleLowerCase().includes(query)) continue;

@@ -3,11 +3,12 @@ import {rangePreview} from '../../v4/ranges.js';
 // Public terrain of a charted country only. Do not copy the profile itself
 // (identities, precise signs, rarity, secret addresses) into the atlas.
 export const signLabels={pack:'pack trails',smoke:'smoke beyond the road',stone:'old stonework',hunters:'other hunters'};
-export function rangeSigns(atlas) {
+export function rangeSigns(atlas,band) {
     const p=rangePreview(atlas);
     if (!p) return [];
     return [
-        p.populations.some(o=>o.group?.[1]>1) && 'pack',
+        p.populations.some(({group,levels:[lo,hi]})=>group?.[1]>1 &&
+            (!band || lo<=band.max && hi>=band.min)) && 'pack',
         p.camp && 'smoke',
         p.ruin && 'stone',
         p.adventurers && 'hunters',

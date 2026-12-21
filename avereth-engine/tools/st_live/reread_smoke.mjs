@@ -1,6 +1,6 @@
-// Arch-P5 (Paket 5 §7; Fachplan §13.7.4 (4)): "Erneut übernehmen" in the real host. A reply whose report has no usable
+// Arch-P5 (Paket 5 §7; Fachplan §13.7.4 (4)): "Apply again" in the real host. A reply whose report has no usable
 // line (the read and its one emergency retry unreadable) keeps the engine's results of the turn and is marked incomplete;
-// the action area offers "Erneut übernehmen" (a user action, never automatic). The click reads that reply once more with
+// the action area offers "Apply again" (a user action, never automatic). The click reads that reply once more with
 // the full contract, through the guarded path, and replaces its record as a whole: no planner or narrator call, no new
 // turn. Save and reload keep the result. Original User02 prefix through a real ST host; the model answers are scripted.
 import fs from 'node:fs';
@@ -46,19 +46,19 @@ export async function rereadSmoke({ page, send, idle, calls, driver, onReload })
     checks.unreadableKeptIncomplete = !failed.user && failed.extraction?.status === 'failed' && failed.extraction.incomplete && failed.extraction.emergency
         && !failed.scribe && !failed.errors.length;
     checks.turnReadTwice = turnCalls.filter((p) => p === 'extract').length === 2;
-    await page.waitForFunction(() => document.querySelector('#avereth-action-retry')?.textContent === 'Erneut übernehmen', null, poll).catch(() => {});
+    await page.waitForFunction(() => document.querySelector('#avereth-action-retry')?.textContent === 'Apply again', null, poll).catch(() => {});
     const offered = await snapshot();
-    checks.offerShown = offered.retry === 'Erneut übernehmen' && offered.status.startsWith('Weltübernahme unvollständig');
+    checks.offerShown = offered.retry === 'Apply again' && offered.status.startsWith('Incomplete world update');
     checks.hintOnReply = /WORLD TAKEOVER INCOMPLETE/.test(offered.shown);
     const before = calls.length;
     await page.click('#avereth-action-retry');
-    await page.waitForFunction(() => document.querySelector('#avereth-action-status')?.textContent === 'Gespeichert', null, poll).catch(() => {});
+    await page.waitForFunction(() => document.querySelector('#avereth-action-status')?.textContent === 'Saved', null, poll).catch(() => {});
     await idle();
     const reread = await snapshot();
     const again = calls.slice(before).map((c) => c.purpose);
     checks.rereadApplied = reread.extraction?.status === 'applied' && !reread.extraction.incomplete && !!reread.scribe && reread.present.includes(reread.scribe) && !reread.errors.length;
     checks.rereadOneCallOnly = again.length === 1 && again[0] === 'extract';
-    checks.offerGone = reread.retry === null && reread.status === 'Gespeichert';
+    checks.offerGone = reread.retry === null && reread.status === 'Saved';
     const saved = await driver().verifySaved(await driver().chat(), { complete: true });
     await page.evaluate(async () => { await SillyTavern.getContext().reloadCurrentChat(); });
     onReload();

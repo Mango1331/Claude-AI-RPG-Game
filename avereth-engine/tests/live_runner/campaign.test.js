@@ -266,3 +266,30 @@ test('Offline audit recomputes costs, input limits, latency and diagnostics inde
     step.calls[0].response.usd=0.07;
     assert.throws(run,/exceeded reservation/);
 });
+
+test('Desktop player · only the enabled Apply again action can recover a failed reply, never a save or provider confirmation',{skip},async()=>{
+    const {extractionCheckpoint}=await import('../../tools/st_live/live/campaign_trace.mjs');
+    const browser=await testBrowser();
+    try {
+        const page=await browser.newPage();
+        await page.setContent('<section id="avs-stage">Negotiation</section><section id="avereth-action-composer"><button id="avereth-action-retry" onclick="this.hidden=true">Check or resume turn</button></section>');
+        const retry=page.locator('#avereth-action-retry');
+        assert.equal((await observe(page)).view.controls.length,0);
+        await retry.evaluate(b=>{b.textContent='Apply again';b.toggleAttribute('data-reread',true);b.disabled=true;});
+        await assert.rejects(perform(page,await observe(page),{key:1}),/disabled/);
+        await retry.evaluate(b=>b.disabled=false);
+        const snapshot=await observe(page);
+        assert.equal(snapshot.view.controls[0].reread,true);
+        const action=await perform(page,snapshot,{key:1});
+        assert.equal(action.label,'Apply again');
+        assert.equal((await observe(page)).view.controls.length,0);
+        const row=t=>({mes:'No new turn.',is_user:false,swipe_id:0,extra:{avereth:{v:4,events:[{t,d:{}}]}}});
+        const failed=[row('extract.failed')], applied=row('extract.applied');
+        const step={action,inputs:[],calls:[{role:'player'},{role:'extract'}],patch:{from:0,tail:[applied]}};
+        assert.equal(extractionCheckpoint(failed,step,true),false);
+        for (const change of [{action:{kind:'click'}},{inputs:[1]},{patch:{from:0,tail:[{...applied,mes:'Changed'}]}},
+            {patch:{from:0,tail:failed}},{calls:[{role:'player'},{role:'narrator'}]}]) {
+            assert.throws(()=>extractionCheckpoint(failed,{...step,...change},true),/failed extraction/);
+        }
+    } finally { await browser.close(); }
+});

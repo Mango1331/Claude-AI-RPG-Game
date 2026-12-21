@@ -102,6 +102,7 @@ function toolbar(menu,cs,panel,api) {
             `${hot?'<kbd>'+key+'</kbd>':''}${icon(a)}<span>${esc(a.kind==='sprint' && a.label.includes(' STA') ? a.label : names[a.key]||a.label)}${info?'<small>'+esc(info)+'</small>':''}</span>`,
             cs.choice.action===a.key,api.planning ? !usable(api,a.skill) : api.blocked || cs.busy);
     }).join('');
+    if (api.state.encounter?.negotiation) return `<div class="ac-actions ac-negotiation">${actions}</div>`;
     return `<div class="ac-tabs">${tabs.map(g=>button(`data-avs-group="${g}"`,groups[g],g===here)).join('')}</div>
         <div class="ac-actions">${actions || 'No actions available'}</div>`;
 }
@@ -291,7 +292,9 @@ export function renderCombat(container,api,controls,prior=api.motion==='full'?ca
     sessions.set(container,panel);
     const v=combatView(state,revision,content,{relativeTo:panel.origin,menu:cs.view?.menu});
     const label=id=>v.figures.find(f=>f.id===id)?.label || 'Unknown';
-    const notes=planningBar(api,cs,v);
+    const notes=v.phase==='negotiation'
+        ? '<div class="ac-plan" role="status" data-warning>Your main action is spent. Ending negotiations resumes combat. Enemies may strike immediately.</div>'
+        : planningBar(api,cs,v);
     if(api.planning)cs={...cs,minor:null,minorMoves:false,choice:{...api.pencil.note,aim:'target'},draft:null,bands:[]};
     const a=cs.options.find(o=>o.key===cs.choice.action);
     if(panel.action!==a?.key) {

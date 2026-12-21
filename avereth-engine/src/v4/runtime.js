@@ -4,7 +4,7 @@ export { campaignStart, parseBuild, compareBuilds };
 import { knownRouteTarget, explicitJourneyClause } from './known_routes.js';
 import { travelById, travelCommands } from './travel_options.js';
 import {SurrenderTransferError} from './commands.js';
-import {negotiationExtraction,reactionError,describeTerms} from './surrender.js';
+import {negotiationExtraction,readReaction,reactionError,describeTerms} from './surrender.js';
 import {extractJsonObject} from './json.js';
 import { activeMessage, bindGeneratedReply, previousRevision, reconcileRevisions, rememberRevision } from './revisions.js';
 import { linkText } from './links.js';
@@ -334,7 +334,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     const pending=before.encounter?.negotiation;
     if (pending && !pl.commands.some(c=>c.type==='negotiation_answer')) {
         if (pending.stage==='offered')
-            return actionRefused(inputHash,'Response pending. Regenerate or end negotiations.',{plan,interp});
+            return actionRefused(inputHash,'Offer still open. Use Apply again to read the reply. Ending negotiations resumes combat.',{plan,interp});
         return executeMappedTurn(chat,content,{u,before,inputHash,llm,previous,plan,interp,typed:true,
             m:{route:'v3',intent:{kind:'negotiation_answer',accept:false}},irRec:{v:IR_VERSION,route:'v3',reason:'counteroffer declined',links:[],acts:[]}});
     }
@@ -1399,8 +1399,14 @@ export function readableAnswer(p, { negotiation = false } = {}) {
 /** The emergency contract's request (§13.7.4: person, creature, object, place, halt, dead); the full one where the
  * extractor offers none. ranOut: the first answer ran out of room before any line (runExtraction); it carries
  * extract.js's nudge for an empty previous answer ("… Do not deliberate."), as the planner's retry carries PLAN_RAN_OUT. */
-function emergencyMessages(req, reply, { ranOut = false } = {}) {
-    if (req.negotiation) return req.messages;
+function emergencyMessages(req, reply, first) {
+    const {ranOut}=first;
+    if (req.negotiation) {
+        // Only parser diagnostics belong in the prompt. Never echo a provider exception or model output.
+        const why=first.kind==='transport' ? 'No answer received.' : ranOut ? 'The answer ran out of room.' : first.error;
+        return [...req.messages,{role:'user',content:'Previous reading failed: '+why+
+            ' Return one short JSON object now. Copy only the shortest complete decision and its speaker verbatim from the reply. Use the same literal quote for the speaker in members. Check the whole reply for conflicting decisions and changed terms. If uncertain return {"choice":"unclear"}.'}];
+    }
     try {
         return extractorRequest(req.vocab, { catalog: req.catalog, actions: req.actions, player: req.player, expectedKeys: req.expectedKeys, reply, guild: req.ids.quests.length > 0, startScene: req.startScene }, { emergency: true, ...(ranOut ? { previous: '', errors: ['ran out of room'] } : {}) })?.messages || req.messages;
     } catch {
@@ -1487,9 +1493,8 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
         recovery = got.kind;
         const first = got;
         // online run 19.12.2026 (BERICHT.md 5.7): an empty first answer that ran out of room gets the nudge and more room
-        // (EXTRACT_RAN_OUT_TOKENS); an empty answer that simply stopped, and an offer's reaction, keep the plain retry
-        const ranOut = !!first.ranOut && !req.negotiation;
-        got = await read(emergencyMessages(req, chat[id].mes, { ranOut }), 'extract_emergency', ranOut ? { maxTokens: EXTRACT_RAN_OUT_TOKENS } : {});
+        // (EXTRACT_RAN_OUT_TOKENS). A semantic rejection keeps the normal budget.
+        got = await read(emergencyMessages(req, chat[id].mes, first), 'extract_emergency', first.ranOut ? { maxTokens: EXTRACT_RAN_OUT_TOKENS } : {});
         if (!current()) return stale();
         if (!got.parsed && !got.error) got.error = first.error;
         if (!got.parsed && !got.dropped?.length && first.dropped?.length) got.dropped = first.dropped;
@@ -1503,11 +1508,11 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
     return commit ? commit(apply) : apply();
 }
 
-/** Commit an extractor result (or its failure) to reply id; refused when the reply changed or a later turn began. */
 function parseNegotiation(state,content,text,prose) {
     const parsed=extractJsonObject(text);
-    const error=parsed.error || reactionError(state,content,parsed.value,prose);
-    return {valid:!error,complete:!error,missing:[],issues:[],errors:error?[error]:[],value:parsed.value};
+    if (parsed.error) return {valid:false,errors:['Expected a single JSON object.']};
+    const {value,error}=readReaction(state,content,parsed.value,prose);
+    return {valid:!error,errors:error?[error]:[],value};
 }
 
 /** The steps of the player's message whose answer the reply left open (never a way: it arrives by default, Arch-P3). */
@@ -1568,7 +1573,8 @@ function failedExtraction(chat, id, content, state, r, { hash, ms, error, hud, c
     const dropped = Array.isArray(invalid) ? invalid.length : 0;
     const extraction = { status: 'failed', incomplete: true, error_kind: errorKind, version: EXTRACTOR_VERSION, ms, repaired: false, ...(emergency ? { emergency: true } : {}), ...(recovery ? { recovery } : {}), ...(dropped ? { dropped } : {}), error: why.slice(0, 200), ...(calls.length ? { llm: calls } : {}) };
     const narration = r.narration ? { narration: r.narration } : {};
-    const incomplete = { dropped, total: true };
+    if (negotiation) extraction.negotiation=true;
+    const incomplete = incompleteOf(extraction);
     let res = null;
     if (!negotiation) {
         try {

@@ -9,7 +9,7 @@ import {startStub} from './stub_provider.mjs';
 import {toJsonLines} from '../../extract_adapter.mjs';
 import {players,playerRequest,checkNaturalAction,preferControls,stalled,observe,perform,withComposerIds,validateNavigation,openBook} from './stage_player.mjs';
 import {Tape,gateway,hash,liveBudget} from './campaign_calls.mjs';
-import {commit,versions,delta,project,fold,compare,append,read,audit,findings} from './campaign_trace.mjs';
+import {commit,versions,delta,project,fold,compare,append,read,audit,findings,extractionCheckpoint} from './campaign_trace.mjs';
 
 const script=['Mage','Choose Mage','Flame Lance','Arcane Wave','Send selection',
     {text:'I look toward the city.'},'Regenerate last reply in SillyTavern',
@@ -124,7 +124,7 @@ async function play(d,browser,ctx) {
     if (output) append(output,head,key,seen);
     let previous=hash(head);
     const memory=[], issued=new Set(), recent=[];
-    let inputCount=0;
+    let inputCount=0,unresolved=false;
     for (let i=0;i<ctx.count;i++) {
         const stepId=id+'/'+(i+1), expected=recording?.steps[i];
         if (!expected && tape.config && inputCount>=tape.config.maxInputs) break;
@@ -152,6 +152,8 @@ async function play(d,browser,ctx) {
             compare('campaign identity',identity,await d.identity());
             compare('stale revision',chat,project(await d.chat()));
             if (ctx.stop) throw Error('interrupted before action');
+            if (unresolved && !snapshot.view.controls[decision.key-1]?.reread)
+                throw Error('failed extraction at saved checkpoint');
             validateNavigation(snapshot.view,decision);
             actionIds=await withComposerIds(d.page,expected?.actionIds,async()=>{
                 action=decision.stop ? {kind:'stop'} : await perform(d.page,snapshot,decision);
@@ -200,14 +202,15 @@ async function play(d,browser,ctx) {
             append(output,step,key,seen);
             if (key && !expected) fs.rmSync(output+'.pending',{force:true});
         }
+        unresolved=extractionCheckpoint(chat,step,unresolved);
         chat=after;
         previous=hash(step);
         inputCount+=inputs.length;
         const issues=findings(step);
-        if (issues.includes('extract.failed')) throw Error('failed extraction at saved checkpoint');
+        if (unresolved && !view.controls.some(c=>c.reread && !c.disabled)) throw Error('failed extraction at saved checkpoint');
         const useControls=preferControls(step,issues);
         memory.push({move:action.next?.label || action.label || action.text,note:String(decision.note||'').slice(0,320),
-            ...(useControls ? {useControls:true} : {})});
+            ...(unresolved ? {reread:true,useControls:true} : useControls ? {useControls:true} : {})});
         if (!campaign.demo) {
             recent.push(hash([step.revision,action,step.visible]));
             if (recent.length>6) recent.shift();
@@ -218,6 +221,7 @@ async function play(d,browser,ctx) {
             break;
         }
     }
+    if (unresolved) throw Error('failed extraction at saved checkpoint');
     await d.reload();
     compare('identity after reload',identity,await d.identity());
     const disk=await saved(d);
@@ -259,7 +263,7 @@ async function run() {
     const campaign=recording?.head.campaign || {id:randomUUID(),person:cfg.person||'Ivo',seed:cfg.seed??1234,city:cfg.city||(mode==='battle'?'Alderwatch':'Glassmere'),demo:!paid};
     if (resume && (!recording.steps.length || campaign.demo || campaign.person!==cfg.person || campaign.seed!==cfg.seed || campaign.city!==cfg.city ||
         fs.existsSync(cfg.prefix+'.pending') || cfg.steps<=recording.steps.length || cfg.maxInputs<=report.inputs ||
-        report.issues.some(x=>x.reasons.includes('extract.failed')) || recording.steps.at(-1)?.decision.stop))
+        report.unresolved || recording.steps.at(-1)?.decision.stop))
         throw Error('prefix not eligible for continuation');
     if (Object.hasOwn(paths,mode)) campaign.path=mode;
     if (campaign.path && (!campaign.demo || !Object.hasOwn(paths,campaign.path))) throw Error('invalid rehearsal');

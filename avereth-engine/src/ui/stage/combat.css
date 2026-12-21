@@ -466,3 +466,6 @@
     #avs-field:has(.ac-results details) .avs-ribbon {padding-top:40px}
     #avs-field:has(.ac-results details) .avs-ribbon > :is(#avs-place,#avs-pin) {max-width:48%}
 }
+
+.avs-combat .ac-actions.ac-negotiation {justify-content:center}
+.avs-combat .ac-negotiation [data-avs-action="negotiation:refuse"] {flex:0 1 auto;color:#ffc1aa;border-color:#985e4b}

@@ -423,6 +423,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         retryButton.hidden=typeof v==='string' || !v.retry;
         // Arch-Paket 4 (§13.7.4): an incomplete world takeover offers "Erneut übernehmen" (a user action, never automatic)
         retryButton.textContent=typeof v==='object' && v.retryLabel || 'Check or resume turn';
+        retryButton.toggleAttribute('data-reread',!!v?.reread);
+        retryButton.disabled=!!v?.reread && (generating || !!block || !!binding);
         controls.querySelector('#avereth-action-send').disabled=generating || !!block;
     }
     // U28-02: the line under the aims of an area attack: what a fixed band and a foe as anchor do, and, when foes may act
@@ -462,7 +464,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // Historical panels remain history, never additional input surfaces.
         for(const p of panels)p.querySelectorAll('[data-avereth-select-skill],[data-avereth-select-target]').forEach(b=>b.disabled=p!==activePanel);
         const home=(!document.body.classList.contains('avs-active') && activePanel) || box.querySelector('#avereth-action-home');if(controls.parentNode!==home)home.append(controls);
-        const button=(a)=>`<button type="button" data-avereth-action="${escape(a.key)}" aria-pressed="${choice.action===a.key}">${escape(a.label)}</button>`;
+        const button=(a)=>`<button type="button" data-avereth-action="${escape(a.key)}" aria-pressed="${choice.action===a.key}">${escape(a.label)}${a.kind==='negotiation_answer' && !a.accept ? ' · Resume combat' : ''}</button>`;
         const items=options.filter(a=>a.kind==='use');
         // N5 B / N10 B (HUD matrix, ENT-421/426): before a fight "Näher gehen" and "Zurückweichen" stand beside the attacks
         // (the scene's step, one band; nothing starts): the step alone the engine accepts there had no button of its own
@@ -495,14 +497,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             }
         }
         const negotiation=s.encounter?.negotiation;
-        let statusText=negotiation?'Waiting for a response.':'';
+        let statusText=negotiation?'On offer · '+describeTerms(negotiation.terms):'';
         if (negotiation?.reply) {
             const reply=negotiation.reply, assets=surrenderAssets(s,content());
             const terms=reply.terms.map(l=>({...l,name:[...assets,...negotiation.released].find(a=>a.object===l.object)?.name}));
             statusText=actionLabel(s,content(),reply.speaker)+' · '+reply.evidence+
                 ' · demand '+(terms.length?describeTerms(terms):'nothing in return');
-            if (negotiation.released.length) statusText+=' · Already handed over '+describeTerms(negotiation.released);
         }
+        if (negotiation?.released.length) statusText+=' · Already handed over '+describeTerms(negotiation.released);
         controls.querySelector('#avereth-negotiation-status').textContent=statusText;
         const mobility=mobilitySkill(a);
         controls.querySelector('#avereth-mobility-label').hidden=!mobility;
@@ -781,7 +783,12 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(sendSystem('#party tactic '+value,null,{keepDraft:!!kept}) && kept) kept.rebase=kept.base_revision===stamp ? leadInstruction(stamp,value) : null;
     };
     controls.querySelector('#avereth-action-send').onclick=()=>{if(draft() && !generating && !blocked())document.getElementById('send_but')?.click();};
-    box.querySelector('#avereth-action-retry').onclick=async()=>{try{await retry();refresh();}catch(e){tell(e.message);}};
+    box.querySelector('#avereth-action-retry').onclick=async event=>{
+        const button=event.currentTarget;
+        if(button.hidden || button.disabled)return;
+        try { await retry({reread:button.hasAttribute('data-reread')}); refresh(); }
+        catch(e){tell(e.message);}
+    };
     controls.querySelector('#avereth-action-revise').onclick=async()=>{
         try {
             const c=context(),d=draft(),u=c.chat.findLastIndex(m=>m.is_user),m=c.chat[u],r=m?.extra?.avereth,old=actionInputOf(m);

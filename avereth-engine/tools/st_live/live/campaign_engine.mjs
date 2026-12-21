@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {ENGINE} from './lib.mjs';
 import {loadContentPack} from '../../../src/content.js';
-import {prepareGenerationAsync,processReplyAny,runExtraction} from '../../../src/v4/runtime.js';
+import {prepareGenerationAsync,processReplyAny,runExtraction,reopenExtraction} from '../../../src/v4/runtime.js';
 import {compare,fold,project} from './campaign_trace.mjs';
 
 export async function engine({head,steps}) {
@@ -23,6 +23,15 @@ export async function engine({head,steps}) {
             }
             return entry.response.text;
         };
+        if (step.action.reread) {
+            const id=step.patch.from;
+            if (!reopenExtraction(chat,id,content)) throw Error('stale reread '+step.id);
+            await runExtraction(chat,id,content,llm);
+            if (mismatch || queue.length) throw mismatch || Error('unused reread response '+step.id);
+            compare('reread '+step.id,step.patch.tail,project(chat.slice(id)));
+            compare('engine state '+step.id,step.state,fold(chat));
+            continue;
+        }
         chat.length=step.patch.from;
         for (const row of step.patch.tail) {
             const own=structuredClone(row), i=chat.push(own)-1;

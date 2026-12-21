@@ -123,12 +123,27 @@ export function findings(step) {
     return [...issues];
 }
 
+// A failed extraction is still a failed checkpoint unless the player's very next click
+// verifiably replaces just that reply's receipt. Keep the failed step and both sets of charges.
+export function extractionCheckpoint(chat,step,unresolved) {
+    if (unresolved && !step.action.reread) throw Error('failed extraction left unresolved');
+    if (step.action.reread) {
+        const {from,tail}=step.patch, before=chat[from], after=tail[0];
+        if (step.action.kind!=='click' || step.inputs.length || step.calls.length<2 || step.calls.length>3 ||
+            step.calls.slice(1).some(call=>call.role!=='extract') || from!==chat.length-1 || tail.length!==1 ||
+            !before || before.is_user || before.mes!==after.mes || before.swipe_id!==after.swipe_id ||
+            !messageEvents(before).some(e=>e.t==='extract.failed' || !unresolved && e.t==='extract.applied') ||
+            !messageEvents(after).some(e=>e.t==='extract.applied')) throw Error('failed extraction recovery');
+    }
+    return step.patch.tail.some(row=>messageEvents(row).some(e=>e.t==='extract.failed'));
+}
+
 export function audit({head,steps,end},partial=false) {
     if (!/^[0-9a-f-]{36}$/.test(head.campaign.id)) throw Error('invalid campaign identity');
     compare('product and contracts',head.versions,versions());
     let last=hash(head), chat=head.opening;
     let budget=head.campaign.demo ? null : liveBudget(head.budget);
-    let elapsedMs=0,inputCount=0,text=0;
+    let elapsedMs=0,inputCount=0,text=0,unresolved=false;
     const issues=[],quests=[],families=new Map();
     for (const {t,d} of chat.flatMap(messageEvents)) if (t==='quest.created') families.set(d.quest.id,d.quest.family);
     if (budget && head.planned!==budget.steps) throw Error('step plan mismatch');
@@ -153,7 +168,7 @@ export function audit({head,steps,end},partial=false) {
         if (s.action.kind==='text') text++;
         const reasons=findings(s);
         if (reasons.length) issues.push({step:i+1,action:s.action.kind,reasons});
-        if (end && reasons.includes('extract.failed')) throw Error('failed extraction in completed run');
+        unresolved=extractionCheckpoint(chat,s,unresolved);
         for (const {t,d} of s.patch.tail.flatMap(messageEvents)) {
             if (t==='quest.created') families.set(d.quest.id,d.quest.family);
             if (t==='quest.status') quests.push({step:i+1,id:d.id,family:families.get(d.id),status:d.to});
@@ -180,11 +195,12 @@ export function audit({head,steps,end},partial=false) {
         compare('fold '+id,s.state,fold(chat));
         last=hash(s);
     }
+    if (end && unresolved) throw Error('failed extraction in completed run');
     if (end) compare('end',end,{type:'end',last,totals,state:fold(chat)});
     else if (!partial) throw Error('incomplete recording');
     const events={};
     for (const e of chat.flatMap(messageEvents)) events[e.t]=(events[e.t]||0)+1;
-    return {campaign:head.campaign.id,complete:!!end,steps:steps.length,
+    return {campaign:head.campaign.id,complete:!!end,steps:steps.length,unresolved,
         local:steps.filter(s=>s.local).length,inputs:inputCount,
         elapsedMs,text,ui:steps.filter(s=>['click','fill','choose'].includes(s.action.kind)).length,issues,quests,
         byRole,totals,events,revision:hash(chat),state:fold(chat)};

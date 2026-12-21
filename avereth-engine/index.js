@@ -132,11 +132,13 @@ function bindStreamReply() {
 }
 function latestReply(c) { return c.chat[lastReplyIndex(c.chat, c.chat.length)]; }
 function actionView() {
-    const open=worldOpen();
+    const open=worldOpen(),chat=ctx().chat;
+    const id=hasCampaign(chat) ? rereadableReply(chat) : -1;
     return actionStatusView({unknown:requestControl.blocked(providerKey()),worldRunning:!!worldJobs.currentJob(),
         saving:!!persistence?.pending(),saveFailed:persistenceBlocked?.chatId===hostChatKey(ctx()),
         invalidInput:ctx().chat.some(m=>!m.avereth_inactive && m.avereth_protected_edit),
-        incomplete:incomplete(latestReply(ctx())),worldPending:!!open,worldIncomplete:hasCampaign(ctx().chat) && rereadableReply(ctx().chat)>=0,phase:actionStatus});
+        incomplete:incomplete(latestReply(ctx())),worldPending:!!open,worldIncomplete:id>=0,
+        negotiation:id>=0 && rec(chat[id]).extraction.negotiation,phase:actionStatus});
 }
 function refreshActionStatus() {
     actionComposer?.updateStatus();
@@ -170,28 +172,31 @@ function actionBlocked({slash=false}={}) {
     const c=ctx(),block=hasCampaign(c.chat)?foldBlock(projection.current(c.chat)):null;
     return block?`Locked. Message ${block.index} can no longer be applied. Load a valid save or delete all messages starting at ${block.index} .`:null;
 }
-async function resumeActionCompletion() {
+async function resumeActionCompletion({reread=false}={}) {
+    // The enabled control is bound to this operation and this reply, including across asynchronous saves.
+    const c=ctx(),chatId=hostChatKey(c),epoch=generationRequest;
+    const current=()=>ctx().chat===c.chat && hostChatKey(ctx())===chatId && generationRequest===epoch;
+    const id=reread ? rereadableReply(c.chat) : -1;
+    const selected=id>=0 ? rec(c.chat[id]) : null;
+    if (reread && (!selected || !actionView().reread)) return;
     if(requestControl.blocked(providerKey())) {
         if(!globalThis.confirm('The last request may still be running. Check the provider before retrying. Allow one retry despite possible overlap?'))return;
         if(!await requestControl.allowOne(providerKey()))throw new Error('No further retries allowed');
     }
-    const c=ctx();
-    // Arch-Paket 4 (§13.7.4): the button says "Erneut übernehmen" only for an incomplete world takeover and nothing else open
-    const reread=actionView().retryLabel==='Apply again';
-    // Retry only the exact save / extraction. Never replay the user mechanics to repair persistence.
-    await saveAtOrigin(c);persistenceBlocked=null;
-    const open=worldOpen();
-    if(open && !c.chat.slice(open.id+1).some(m=>!m.avereth_inactive && m.is_user && rec(m)?.events?.length)) {
-        await saveAtOrigin(c);await startWorld(open.id);
-    } else if(!open && reread) {
-        // the latest reply read again with the full contract through the guarded path; its record is replaced as a whole
-        const id=rereadableReply(c.chat);
-        if(id>=0 && reopenExtraction(c.chat,id,content,{hud:hudMode(settings())})) {
-            try { rerender(c,id); } catch (error) { console.error('[Avereth] display failed',error); }
-            await saveAtOrigin(c);await startWorld(id);
-        }
+    if(!current())return;
+    await saveAtOrigin(c,current);
+    if(!current())return;
+    persistenceBlocked=null;
+    if(reread) {
+        if(id!==rereadableReply(c.chat) || selected!==rec(c.chat[id]) || !reopenExtraction(c.chat,id,content,{hud:hudMode(settings())}))return;
+        try { rerender(c,id); } catch (error) { console.error('[Avereth] display failed',error); }
+        const pending=rec(c.chat[id]);
+        await saveAtOrigin(c,current);
+        if(!current() || rec(c.chat[id])!==pending)return;
     }
-    setActionStatus(worldOpen()?'World update still pending':'Saved');
+    const open=pendingExtraction(c.chat);
+    if(open>=0 && (!reread || open===id))await startWorld(open);
+    if(current())setActionStatus(worldOpen()?'World update still pending':'Saved');
 }
 
 function hostChatKey(c) { return JSON.stringify([c.characters?.[c.characterId]?.avatar || '',c.getCurrentChatId()]); }

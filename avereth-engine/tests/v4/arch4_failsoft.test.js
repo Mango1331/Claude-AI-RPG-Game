@@ -10,6 +10,12 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { loadContent, loadProductContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
+import { campaign, inject } from './patch8_lib.js';
+import { humanSheet } from '../../src/npcgen.js';
+import { initEncounter } from '../../src/combat.js';
+import { Dice } from '../../src/rng.js';
+import { naturalText } from '../../src/action_text.js';
+import { actionPrefix } from '../../src/action_input.js';
 import { foldChat, rec, turnBlock } from '../../src/host.js';
 import { LLM, applyExtraction, prepareGenerationAsync, processReplyAny, reopenExtraction, rereadableReply, runExtraction } from '../../src/v4/runtime.js';
 import { DVS_RULES, hintCardItems, hintPanelLines, pCorrections, replyHints } from '../../src/v4/reply_hints.js';
@@ -485,4 +491,119 @@ test('Arch-P4 hints (b)–(d): coupled journey, incomplete takeover and an open 
     for (const t of ['Journey conflict · Swipe', 'Unclear recipient · Swipe']) assert.ok(c.items.some((i) => i.text === t), t);
     // an open P booking as an event of its own
     assert.deepEqual(replyHints({ events: [{ t: 'open_p_identity', d: { what: '5 gold to "him"' } }] }), [{ kind: 'open_p', what: ['5 gold to "him"'] }]);
+});
+
+// A controlled opponent in a new V4 campaign. The HUD spends the actual Major and the
+// reply passes through the production reader (no legacy JSON Lines fixture adapter).
+async function negotiationHud(g,selection) {
+    const chat=g.chat, mes=naturalText(selection,g.state(),product);
+    chat.push({is_user:true,mes,extra:{avereth_action_input:{v:1,id:'i'+chat.length,revision:1,selection,
+        mode:'hud_roleplay',base_revision:actionPrefix(chat),text:mes,generated:true}}});
+    const result=await prepareGenerationAsync(chat,product,{settings:{planner:true},llm:async()=>null});
+    assert.equal(result.action,'context',result.notice);
+    assert.deepEqual(validateState(g.state(),product),[]);
+}
+
+const foe='npc.ern', assent='Ern accepts the offer.';
+async function negotiation(prose) {
+    const g=await campaign(product,{seed:7});
+    const sheet=humanSheet(product.templates.get('laborer'),{level:1},product);
+    inject(g,[{t:'entity.created',d:{entity:{id:foe,name:'Ern',kind:'npc',descriptors:['robber'],status:'alive',at:g.state().scene.at,sheet}}},
+        {t:'scene.entered',d:{id:foe,band:'ENGAGED'}}]);
+    const s=g.state();
+    const encounter=initEncounter(s,product,Dice.from(s),{actor:'pc',target:foe,engage:true},[{id:foe,side:'hostile'}],'enc.test',{c:true});
+    Object.assign(encounter,{order:['pc',foe],current:'pc',turn_index:0,round:1,trigger_done:true});
+    inject(g,[{t:'encounter.started',d:{encounter}}]);
+    await negotiationHud(g,{id:'s',kind:'surrender',target:foe,terms:[{object:'coin',qty:5,mode:'offer'}]});
+    const before=g.state(), offer=before.encounter.negotiation.id;
+    const id=g.chat.push({mes:prose,is_user:false,is_system:false,extra:{}})-1;
+    assert.equal(processReplyAny(g.chat,id,product,{}).extract,true);
+    const answer=(evidence,member=evidence)=>({offer,choice:'accept',speaker:foe,members:[{id:foe,evidence:member}],evidence,terms:[]});
+    const read=async fn=>runExtraction(g.chat,id,product,async req=>JSON.stringify(fn(req)));
+    return {g,id,answer,before,read};
+}
+
+test('Negotiation · both citations contain the same complete decision. One reading, one payment and no reroll after reload',async()=>{
+    const {g,id,before,answer,read}=await negotiation('"Let me see."\n\nHe pauses.\n\n'+assent);
+    const raw=answer('"Let me see." He pauses. '+assent,'"Let me see." ... '+assent);
+    assert.equal((await read(()=>raw)).applied,true);
+    const record=rec(g.chat[id]);
+    assert.deepEqual(record.extraction.llm.map(c=>c.purpose),['extract']);
+    assert.deepEqual(record.extraction.raw,answer(assent));
+    assert.equal(record.events.filter(e=>e.t==='transaction.completed').length,1);
+    const state=g.state();
+    assert.equal(state.entities.pc.sheet.gold,before.entities.pc.sheet.gold-5);
+    assert.equal(state.last.outcome.ended.reason,'negotiated');
+    assert.equal(state.turn,before.turn);
+    assert.deepEqual(state.rng,before.rng);
+    const copy=JSON.parse(JSON.stringify(g.chat));
+    assert.deepEqual(foldChat(copy).state,JSON.parse(JSON.stringify(state)));
+    assert.equal(reopenExtraction(copy,id,product),false);
+    assert.deepEqual(validateState(state,product),[]);
+});
+
+test('Negotiation · one guided retry, no invented assent, manual reread only on the current reply',async()=>{
+    const {g,id,before,answer,read}=await negotiation(assent);
+    const asked=[];
+    const result=await read(req=>{asked.push(req);return answer(assent,'He accepts.');});
+    assert.equal(result.applied,false);
+    assert.deepEqual(asked.map(r=>r.purpose),['extract','extract_emergency']);
+    assert.match(asked[1].messages.at(-1).content,/member evidence.*continuous verbatim quote.*shortest complete decision/);
+    assert.deepEqual(asked[1].messages.slice(0,-1),asked[0].messages);
+    assert.deepEqual(rec(g.chat[id]).events.map(e=>e.t),['extract.failed']);
+    assert.deepEqual(g.state().encounter,before.encounter);
+    assert.match(panel(g,id),/OFFER OPEN/);
+    assert.equal(rereadableReply(g.chat),id);
+    assert.ok(reopenExtraction(g.chat,id,product));
+    assert.equal((await read(()=>answer(assent))).applied,true);
+    assert.equal(g.state().entities.pc.sheet.gold,45);
+    assert.equal(reopenExtraction(g.chat,id,product),false);
+});
+
+test('Negotiation · a different speaker, a refusal, a repeated sentence or a new price cannot authorize the transfer',async()=>{
+    for (const prose of ['Ena accepts the offer.', 'The woman accepts the offer.', assent+' Ern refuses the offer.',assent+' '+assent,
+        assent+' Ern demands 7 gold.',assent+' Ern says, "Pay 7 gold."']) {
+        const {g,id,answer,before,read}=await negotiation(prose);
+        assert.equal((await read(()=>answer(prose.startsWith(assent)?assent:prose))).applied,false,prose);
+        assert.deepEqual(g.state().encounter,before.encounter);
+        assert.equal(g.state().entities.pc.sheet.gold,before.entities.pc.sheet.gold);
+        assert.deepEqual(rec(g.chat[id]).events.map(e=>e.t),['extract.failed']);
+    }
+});
+
+test('Negotiation · a counteroffer changes no property until an explicit HUD decision accepts the new price',async()=>{
+    const demand='Ern demands 7 gold.';
+    const {g,id,answer,before,read}=await negotiation(demand);
+    const counter={...answer(demand),choice:'counter',terms:[{object:'coin',qty:7,mode:'offer',quote:'7 gold'}]};
+    assert.equal((await read(req=>req.purpose==='extract'?answer(demand):counter)).applied,true);
+    assert.equal(g.state().encounter.negotiation.stage,'counter');
+    assert.equal(g.state().entities.pc.sheet.gold,before.entities.pc.sheet.gold);
+    assert.equal(reopenExtraction(g.chat,id,product),false);
+    await negotiationHud(g,{id:'yes',kind:'negotiation_answer',accept:true});
+    assert.equal(g.state().entities.pc.sheet.gold,before.entities.pc.sheet.gold-7);
+    assert.equal(g.state().last.outcome.ended.reason,'negotiated');
+});
+
+test('Negotiation · an empty answer at the limit gets room once. A changed reply cancels the retry.',async()=>{
+    const {g,id,answer}=await negotiation(assent);
+    const calls=[];
+    const result=await runExtraction(g.chat,id,product,async req=>{
+        calls.push(req);
+        if (calls.length===1)return {content:'',finish_reason:'length'};
+        return JSON.stringify(answer(assent));
+    });
+    assert.equal(result.applied,true);
+    assert.equal(calls.length,2);
+    assert.ok(calls[1].maxTokens>calls[0].maxTokens);
+    assert.match(calls[1].messages.at(-1).content,/ran out of room/);
+    const stale=await negotiation(assent);
+    let read=0;
+    const discarded=await runExtraction(stale.g.chat,stale.id,product,async()=>{
+        read++;
+        stale.g.chat[stale.id].mes='Ern refuses.';
+        return 'bad JSON';
+    });
+    assert.equal(discarded.changed,false);
+    assert.equal(read,1);
+    assert.deepEqual(stale.g.state().entities.pc.sheet,stale.before.entities.pc.sheet);
 });

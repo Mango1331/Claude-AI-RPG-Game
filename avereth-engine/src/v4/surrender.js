@@ -211,7 +211,7 @@ export function negotiationPlanText(state,content) {
 export function negotiationExtraction(state,content,prose) {
     const n=state.encounter.negotiation;
     return [
-        {role:'system',content:'You read one reply of a text RPG narrator. Extract ONLY the response to the specific open surrender offer. No attacks, damage, ordinary deltas or new player choices. Return JSON {offer,choice:"accept"|"refuse"|"counter",speaker,members:[{id,evidence}],evidence,terms:[{object,qty,mode:"offer",quote}]}. Quote a complete, attributable decision including the speaker or speech tag. Consideration and refusal are never assent. For refusal use members:[]; no consenting participant is needed. For agreement or counteroffer, members are only the speaker and eligible opponents who explicitly join, visibly assent or have established the speaker represents them. One person cannot bind independent foes. Distinct evidence for each independently assenting NPC. A counteroffer is a definite final demand. Put ALL material terms in terms, total including delivered units that count towards it. Additional prices are additional. Use exact asset IDs. A demand for the contents of a pouch is coin; the physical pouch only if explicitly demanded. For accept/refuse terms is []. If the response is missing or uncertain say {"choice":"unclear"}. Do not invent assent.'+(n.group?' Include allies:[{id,evidence}] for each named ally explicitly accepting this same group settlement. Both sides must explicitly agree to protecting the group. Optional ally.pledges:[{object,qty,quote}] only for explicit personal handovers by that ally to the negotiating recipient. Quote their complete first-person line and the precise asset name and quantity.':'')},
+        {role:'system',content:'You read one reply of a text RPG narrator. Extract ONLY the response to the specific open surrender offer. No attacks, damage, ordinary deltas or new player choices. Return JSON {offer,choice:"accept"|"refuse"|"counter",speaker,members:[{id,evidence}],evidence,terms:[{object,qty,mode:"offer",quote}]}. For each evidence field copy the shortest complete decision with speaker or speech tag, verbatim from ONE passage. Reuse it for that speaker in members. No joined paragraphs, ellipses or paraphrases. Consideration and refusal are never assent. For refusal use members:[]; no consenting participant is needed. For agreement or counteroffer, members are only the speaker and eligible opponents who explicitly join, visibly assent or have established the speaker represents them. One person cannot bind independent foes. Distinct evidence for each independently assenting NPC. A counteroffer is a definite final demand. Put ALL material terms in terms, total including delivered units that count towards it. Additional prices are additional. Use exact asset IDs. A demand for the contents of a pouch is coin; the physical pouch only if explicitly demanded. For accept/refuse terms is []. If the response is missing or uncertain say {"choice":"unclear"}. Do not invent assent.'+(n.group?' Include allies:[{id,evidence}] for each named ally explicitly accepting this same group settlement. Both sides must explicitly agree to protecting the group. Optional ally.pledges:[{object,qty,quote}] only for explicit personal handovers by that ally to the negotiating recipient. Quote their complete first-person line and the precise asset name and quantity.':'')},
         {role:'user',content:JSON.stringify({offer:n.id,...n.group?{group:Object.keys(state.encounter.participation),allyAssets:Object.fromEntries(Object.keys(state.encounter.participation).filter(id=>id!=='pc').map(id=>[id,allyAssets(state,content,id).map(({object,name,qty})=>({object,name,qty}))]))}:{},addressed:n.target,offerTerms:n.terms,released:n.released,eligible:negotiators(state).map(c=>({id:c.id,label:c.label,description:state.entities[c.id].traits,weapon:state.entities[c.id].sheet?.equipment?.weapon?.name})),assets:surrenderAssets(state,content),reply:prose})},
     ];
 }
@@ -233,11 +233,14 @@ function decisionSubject(state,subject) {
         const npc=state.entities[c.id];
         const names=[c.label,npc.name,npc.known_name].filter(Boolean).map(cleanStatement);
         if (names.includes(noun)) return true;
-        const weapon=String(npc.sheet?.equipment?.weapon?.name || '').toLowerCase().split(/\s+/);
+        const weapon=String(npc.sheet?.equipment?.weapon?.name || '').toLowerCase().split(/\s+/).filter(Boolean);
         const words=new Set([...String(npc.traits || '').toLowerCase().split(',')[0].split(/[^\p{L}]+/u),
-            ...weapon,...weapon.map(w=>w+'man'),...weapon.map(w=>w+'woman'),...(npc.descriptors || []).slice(0,1),
-            'man','woman','wielder','bearer','with','a','the']);
-        return noun.length>0 && noun.split(/\s+/).every(w=>words.has(w)) && identifiesRecipient(state,c.id,noun);
+            ...weapon,...weapon.map(w=>w+'man'),...weapon.map(w=>w+'woman'),...(npc.descriptors || []).slice(0,1)]);
+        // Connectors alone cannot identify even an unopposed negotiator.
+        const parts=noun.split(/\s+/);
+        return parts.some(w=>w.length>2 && w!=='the' && w!=='with' && words.has(w)) &&
+            parts.every(w=>words.has(w) || ['man','woman','wielder','bearer','with','a','the'].includes(w)) &&
+            identifiesRecipient(state,c.id,noun);
     });
     return ids.length===1 ? ids[0].id : null;
 }
@@ -254,8 +257,11 @@ function decisionRecords(state,prose) {
         const leading=beforeTag.exec(before), trailing=afterTag.exec(p.after.trim());
         const owner=leading?.[1] || trailing?.[1] || trailing?.[2];
         const words=prose.slice(p.start,p.end);
-        return {...p,actor:owner ? decisionSubject(state,owner) : null,attributed:!!owner,
-            predicate:words,choice:decisionOf(words),collective:/^we\b/i.test(words.trim()),spoken:true};
+        const first=cleanStatement(words.split(/[.!?]/)[0]);
+        const demand=!/^[^.!?]*\?/.test(words) && /^(?:give|hand|leave|pay|bring|promise|drop|surrender)\b/.test(first);
+        return {...p,actor:owner ? decisionSubject(state,owner) : null,demand,
+            predicate:words,choice:decisionOf(words) || (demand && goldEvidence(first).complete ? 'counter' : null),
+            collective:/^we\b/i.test(words.trim()),spoken:true};
     });
     let start=0;
     for (const boundary of prose.matchAll(/[.!?;\n]+|,?\s+but\s+|$/gi)) {
@@ -270,7 +276,8 @@ function decisionRecords(state,prose) {
             if (!choice) continue;
             const actor=decisionSubject(state,parts.slice(0,split).join(' '));
             if (actor && narratedEvent(prose,clause,{minWords:2}).ok)
-                records.push({actor,choice,predicate,start:begin,end});
+                records.push({actor,choice,predicate,start:begin,end,
+                    literal:/^[.!]/.test(boundary[0]) ? prose.slice(begin,end+1).trim() : null});
             break;
         }
     }
@@ -287,12 +294,34 @@ function citedDecision(records,prose,evidence) {
     return record;
 }
 
+// An extractor can wrap a perfectly quoted sentence in dialogue and editorial omissions.
+// Only trim to a unique, independently attributed acceptance already cited in BOTH fields.
+// Never supply an absent decision, reconstruct dialogue, change a participant or infer terms.
+export function readReaction(state,content,raw,prose) {
+    const records=decisionRecords(state,prose);
+    let value=raw;
+    if (raw?.choice==='accept' && Array.isArray(raw.members)) {
+        const speaker=raw.members.find(m=>m?.id===raw.speaker);
+        const decisions=records.filter(x=>x.choice);
+        const [one]=decisions;
+        if (decisions.length===1 && one.choice==='accept' && one.actor===raw.speaker && one.literal &&
+            [raw.evidence,speaker?.evidence].every(q=>typeof q==='string' && q.includes(one.literal))) {
+            value={...raw,evidence:one.literal,members:raw.members.map(m=>m===speaker?{...m,evidence:one.literal}:m)};
+        }
+    }
+    return {value,error:checkReaction(state,content,value,prose,records)};
+}
+
 export function reactionError(state,content,r,prose) {
+    return checkReaction(state,content,r,prose,decisionRecords(state,prose));
+}
+
+function checkReaction(state,content,r,prose,records) {
     const n=state.encounter?.negotiation;
     if (n?.stage!=='offered' || r?.offer!==n.id || !['accept','refuse','counter'].includes(r?.choice)) return 'No definite response to this current offer.';
     const eligible=negotiators(state);
-    if (!eligible.some(c=>c.id===r.speaker) || n.target && n.target!==r.speaker || !hasWords(prose,r.evidence)) return 'Identify the addressed speaker and their exact decision.';
-    const records=decisionRecords(state,prose);
+    if (!eligible.some(c=>c.id===r.speaker) || n.target && n.target!==r.speaker) return 'Speaker must be an eligible opponent addressed by this offer.';
+    if (!hasWords(prose,r.evidence)) return 'The main evidence is not a continuous verbatim quote from the reply.';
     const decision=citedDecision(records,prose,r.evidence);
     const members=r.members;
     if(r.allies != null) {
@@ -329,7 +358,7 @@ export function reactionError(state,content,r,prose) {
         return 'Quote the identified speaker actually accepting or refusing this offer.';
     if (!Array.isArray(r.terms) || r.choice!=='counter' && r.terms.length) return 'Only a counteroffer can change the terms.';
     if (r.choice==='counter') {
-        if (decision.choice && decision.choice!=='counter' || (decision.actor || decision.attributed) && decision.actor!==r.speaker)
+        if (decision.choice && decision.choice!=='counter' || decision.actor!==r.speaker)
             return 'Quote the actual demand of this speaker.';
         const words=decision.spoken ? prose.slice(decision.start,decision.end) : '';
         // Spoken demands can be imperatives or a list of the goods themselves, as in the archived ultimatum.
@@ -339,9 +368,8 @@ export function reactionError(state,content,r,prose) {
         const goods=surrenderAssets(state,content).filter(a=>a.object!=='coin');
         const namedGood=r.terms.some(t=>goods.some(a=>a.object===t?.object &&
             a.name.toLowerCase().split(/\s+/).at(-1)===item));
-        const quotedDemand=words && !/^[^.!?]*\?/.test(words) &&
-            (/^(?:give|hand|leave|pay|bring|promise|drop|surrender)\b/.test(first) || namedGood);
-        if (decision.choice!=='counter' && !quotedDemand) return 'Quote a concrete demand.';
+        const quotedGood=words && !/^[^.!?]*\?/.test(words) && namedGood;
+        if (decision.choice!=='counter' && !decision.demand && !quotedGood) return 'Quote a concrete demand.';
         const source=words || prose.slice(decision.start,decision.end);
         const error=checkTerms(state,content,r.terms,{text:source,credit:n.released,counter:true});
         if (error) return error;
@@ -370,11 +398,12 @@ export function reactionError(state,content,r,prose) {
         }
     }
     const claimed=new Set([r.speaker,...(members || []).map(m=>m?.id)]);
-    const contrary=r.choice==='refuse'?'accept':'refuse';
-    if (records.some(record=>record.choice===contrary && (claimed.has(record.actor) || record.actor==='party')))
+    if (records.some(record=>record.choice && (claimed.has(record.actor) || record.actor==='party') &&
+        record.choice!==(record.actor===r.speaker || record.actor==='party' ? r.choice : 'accept')))
         return 'A claimed participant gives a conflicting decision in the reply.';
     for (const m of members || []) {
-        if (!eligible.some(c=>c.id===m?.id) || !hasWords(prose,m.evidence)) return 'Unknown participant or missing literal evidence.';
+        if (!eligible.some(c=>c.id===m?.id)) return 'Unknown participant in members.';
+        if (!hasWords(prose,m.evidence)) return 'A member evidence field is not a continuous verbatim quote from the reply.';
         const joined=citedDecision(records,prose,m.evidence);
         if (m.id===r.speaker && joined===decision) continue;
         const entireParty=joined.actor==='party' && !n.target && members.length===eligible.length;

@@ -41,7 +41,7 @@ export function installStage({context,composer,enabled,projection,content,record
         <div id="avs-body"><aside id="avs-pools"></aside><div id="avs-scene"></div></div>
         <div id="avs-transit"></div><div id="avs-motion"></div><div id="avs-rewards"></div>
       </div>
-      <div id="avs-reader"><button id="avs-read"></button><button id="avs-hud" title="Toggle classic combat, character and board displays" aria-pressed="true">HUD</button><button id="avs-stop">■ Stop</button><button id="avs-again" title="Regenerate last reply in SillyTavern">↻ Retry</button></div>
+      <div id="avs-reader"><button id="avs-read"></button><button id="avs-hud" title="Toggle classic combat, character and board displays" aria-pressed="true">HUD</button><button id="avs-stop">■ Stop</button><button id="avs-again" title="Regenerate last reply in SillyTavern">↻ Retell</button></div>
       <div id="avs-dock"><button id="avs-tools" aria-expanded="false">Tools</button></div>
       <div id="avs-note" role="status" hidden></div>
       <div class="avs-sheet" role="dialog" aria-labelledby="avs-caption" hidden><div class="avs-title"><strong id="avs-caption"></strong>

@@ -9,7 +9,9 @@ Dieser Stand führt D2 und H mit den Korrekturen für örtliche Initiative, Schl
 1. Einen separaten SillyTavern-Desktop-Testordner verwenden. Den entpackten Ordner `avereth-engine` vollständig in `SillyTavern/data/<user>/extensions/` einsetzen. Alte Erweiterung vorher außerhalb des Erweiterungsverzeichnisses aufbewahren. Anschließend ST neu starten und den Browser neu laden.
 2. Eine eigene Erzählerkarte verwenden. Ihr Feld **Description** vollständig durch [den D2-Vertrag](content/narrator/Avereth_Narrator_Contract_v4.txt) ersetzen. In der zweiten Zeile muss `Contract revision: exploration-D2` stehen. [Das Weltbuch](lorebook/Avereth_World_Lore_v0.15.json) neu importieren und dieser Karte genau einmal zuweisen. Auch gegenüber A0 auf die Inhalte achten, der Dateiname allein kennzeichnet die Version nicht.
 3. [Avereth Narrator V4](presets/Avereth%20Narrator%20V4.json) importieren und in Chat Completion wählen. Die eigene Verbindung in ST einrichten. Erweiterung, Weltbuch, Karte und Preset gehören zusammen. Keine Zugangsdaten im Paket. Externe optionale Atmosphärenmedien sind für die Spielfunktionen entbehrlich.
-4. Eine neue Kampagne mit der Persona **Alaric** beginnen. Vorhandene Spielstände getrennt aufbewahren. Es gibt keine nachträgliche Neubuchung alter Spielzüge. Der aktuelle Stand verwendet `plan-c2.4`, `extract-H.1`, `envelope-2` und weiterhin `delta-2.5-life`.
+4. Eine neue Kampagne mit der Persona **Alaric** beginnen. Vorhandene Spielstände getrennt aufbewahren. Es gibt keine nachträgliche Neubuchung alter Spielzüge. Der aktuelle Stand verwendet `plan-c2.4`, `extract-H.1`, `envelope-2` und `delta-2.6-fauna`.
+
+Bei OpenRouter über den benutzerdefinierten ST-Endpunkt mit GLM 5.3 Flash im Feld für den zusätzlichen Request-Body ausdrücklich `reasoning_effort: low` setzen. Das Preset allein überträgt diese Einstellung dort nicht zuverlässig. Die Einstellung gilt für die verwendete Modellverbindung und gehört weder in die Erzählerkarte noch ins Weltbuch. Ohne sie blieb in den Vergleichsläufen zum Teil kein Platz für eine sichtbare Antwort.
 
 ## Historische Hinweise zur Produktbasis
 
@@ -88,7 +90,7 @@ Deterministische Spiel-Engine für die Avereth-Kampagne als **SillyTavern-Extens
 
 Auf der regulären Entwicklungslinie `experiment/211-openrouter-helper-single-runner` gilt Build `4.3.0-c.6.6.334`. Das Gildenbrett entsteht lokal ohne Modellaufruf. [Build .302](docs/BUILD_302_STREAMING_ERINNERUNG.md) · [Integration .301](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_SPIELBUEHNE/INTEGRATION_301.md) · [Questarchitektur .296](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_QUESTFORSCHUNG/12_GEGENREVIEW_INTEGRATION.md). [Entscheidung und Abnahme auf main](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md) · [Feinschliff I](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/main/recherche/AVERETH_FEINSCHLIFF_I/README.md)
 
-Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.3-handover`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.6-life`, Deltas `delta-2.5-life`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
+Solo, Party und Kampfhilfe nutzen dieselbe Positionslinie. Planner `plan-c2.3-handover`, Erzählerkarte `4.3.0-c.6.6.295`, Extractor `extract-6.6-life`, Deltas `delta-2.6-fauna`, Brett `board-engine-1`. Die Schnittstelle für die Bühne steht in `src/ui/model/combat_view.js`.
 
 ## Installation
 

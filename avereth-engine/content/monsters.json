@@ -770,6 +770,7 @@
         "feline": [
           "strike"
         ],
+        "bird": ["strike"],
         "raptor": [
           "strike"
         ],

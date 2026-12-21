@@ -967,7 +967,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     aliases.push(...GROUP_WORDS);
             }
             const otherActors = peers.flatMap(handles);
-            if (!attackCommitted(prose, d.evidence, aliases, otherActors, { danger: !!(pulse?.open && pulse.kind === 'danger') })) {
+            // An opposing pack is one side only if every other body here belongs
+            // to it. An unaligned witness still makes a pronoun ambiguous.
+            const soleOpponent = peers.every(who => actor.group && actor.group === s.entities[who]?.group);
+            if (!attackCommitted(prose, d.evidence, aliases, otherActors, { danger: !!(pulse?.open && pulse.kind === 'danger'), soleOpponent })) {
                 reject(d, 'attack_commitment', `${id}: no immediate attack established in this reply`);
                 const correction = `${entityLabel(s, id)} has not committed an attack on Alaric. A threat or fighting someone else leaves his next choice open.`;
                 if (!corrections.includes(correction)) corrections.push(correction);
@@ -3525,10 +3528,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     if (leadingGroups.size) for (const id of s.scene.present) {
         const e = s.entities[id];
         if (!leadingGroups.has(e?.group) || s.pending_combat.some(p => p.by === id)) continue;
+        // A role or a description can be sufficient to withhold an implicit
+        // reinforcement. Neither grants authority to target a person.
         const others = s.scene.present.filter(x => x !== id && x !== 'pc')
-            .flatMap(x => [s.entities[x]?.name, sceneHandle(s, content, x)]).filter(Boolean);
+            .flatMap(x => [s.entities[x]?.name, sceneHandle(s, content, x), truth(s,x,'occupation')[0]?.o,
+                ...(s.entities[x]?.descriptors || [])]).filter(x => typeof x === 'string' && x);
         if (['unaware', 'suspicious'].includes(s.scene.awareness[id]) ||
-            attackCommitted(prose, null, [e.name, sceneHandle(s, content, id)], others, { againstOther: true })) declined.add(id);
+            attackCommitted(prose, null, [e.name, sceneHandle(s, content, id)], others, { againstOther: true, ongoing: true })) declined.add(id);
     }
     const opened = openCommitted(s, content, dice, emit, { hold: false, c: cPath, exclude: [...declined] });
     if (cPath && opened?.records?.length) latch();

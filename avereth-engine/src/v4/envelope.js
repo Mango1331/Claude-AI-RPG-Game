@@ -218,12 +218,15 @@ export function conflictsWithPcTarget(d) {
 // its *object*, in order. A later witness in the same sentence is no target.
 // This narrows an extractor commitment. It never supplies a missing one.
 const ACTION = /\b(?:attacks?|attacked|lung(?:e[sd]?|ing)|pounc(?:e[sd]?|ing)|charg(?:e[sd]?|ing)|rush(?:es|ed|ing)?|surg(?:e[sd]?|ing)|ambush(?:es|ed)?|strik(?:es?|ing)|struck|stabs?|stabbed|slash(?:es)?|swings?|swung|shoots?|shot|looses?|fired|fires|launch(?:es|ed)?|leaps?|springs?|sprang|sprung|bites?|snaps?|opens? fire|hurls?|hurled|drives?|drove|brings?|throws?|threw|slams?|rams?|spews?|tears?)\b/g;
+// A fight already in progress can disqualify an implicit reinforcement,
+// but it never supplies a new commitment, intent or ally.
+const CLASH = /\b(?:(?:is |are )?(?:fighting|battling|grappling)|fights?|battles?|grapples?)(?: with)?\b/g;
 const UNCERTAIN = /\b(?:if|unless|would|could|might|will|yesterday|previously|ago|last (?:night|spring|year)|rumou?rs?|believes?|threaten\w*|ready to|prepar\w* to|about to|pretend\w* to|refus\w* to|not|never|almost|nearly)\b|n't\b/;
 const DELIVERY = /^(?:(?:his|her|its|their|a|an|the) )?(?:(?:long|short|heavy|raised) )?(?:knife|blade|sword|axe|spear|stone|boulder|fist|claw|arrow|bolt|dagger|club|hammer|jaws?|teeth)s?\b\s*/;
 const AIM = /^(?:(?:straight|directly|right|forward|down|out|up) )*(?:at|towards?|into|onto|on|for|against)\s+/;
 const PC_TARGET = /^(?:alaric|pc|you)\b(?!'s)/;
 const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-export function attackCommitted(prose, evidence = null, labels = [], others = [], { danger = false, targets = [], againstOther = false } = {}) {
+export function attackCommitted(prose, evidence = null, labels = [], others = [], { danger = false, soleOpponent = false, targets = [], againstOther = false, ongoing = false } = {}) {
     if (!prose?.trim() || (evidence && !normText(prose).includes(normText(evidence)))) return false;
     const mentions = (names, own) => [...new Set(names.filter(Boolean).map(normText))]
         .filter(name => name.length > 1 && !/^(?:a|an|the|it|he|she|they|him|alaric|you|pc)$/.test(name))
@@ -231,13 +234,13 @@ export function attackCommitted(prose, evidence = null, labels = [], others = []
     const actors = [...mentions(labels, true), ...mentions(others, false)];
     const more = targets.filter(Boolean).map(x => new RegExp(`^${esc(normText(x))}\\b`));
     const clauses = prose.replace(/"[^"\n]*"|“[^”\n]*”/g, '').replace(/[*_]/g,' ').split(/[.!?;\n]+/).map(normText);
-    let previous = null;
+    let previous = null, pcNamed = false;
     for (const clause of clauses) {
         const found = actors.flatMap(a => [...clause.matchAll(a.re)].map(m => ({ index: m.index, ...a })));
         // A specific handle outranks a kind contained in it ('Wolf B' vs 'wolf').
         const named = found.filter(a => !found.some(b => b.length > a.length && b.index <= a.index && b.index + b.length >= a.index + a.length))
             .sort((a, b) => a.index - b.index);
-        if (!UNCERTAIN.test(clause)) for (const m of clause.matchAll(ACTION)) {
+        if (!UNCERTAIN.test(clause)) for (const m of (againstOther && ongoing ? [...clause.matchAll(ACTION), ...clause.matchAll(CLASH)] : clause.matchAll(ACTION))) {
             const prefix = clause.slice(0, m.index);
             const before = named.filter(a => a.index + a.length <= m.index);
             let subject = before.at(-1);
@@ -259,6 +262,7 @@ export function attackCommitted(prose, evidence = null, labels = [], others = []
             // A weapon must have a direction. Its possessor is not its victim.
             if (DELIVERY.test(tail) && !AIM.test(tail.replace(DELIVERY, ''))) continue;
             const direct = PC_TARGET.test(aimed) ||
+                (danger && soleOpponent && pcNamed && /^him\b/.test(aimed)) ||
                 (!others.length && /^him\b/.test(aimed) && /\balaric\b/.test(prefix));
             if (againstOther) {
                 const object = aimed.replace(/^(?:the|a|an) /, '');
@@ -269,6 +273,7 @@ export function attackCommitted(prose, evidence = null, labels = [], others = []
             else if (danger && !named.some(a => !a.own && a.index > m.index) &&
                 /^(?:(?:the|his|your) camp|(?:forward |in )?to (?:attack|strike))$/.test(tail)) return true;
         }
+        pcNamed ||= /\balaric\b(?!'s)/.test(clause);
         previous = named.length === 1 ? named[0] : null;
     }
     return false;

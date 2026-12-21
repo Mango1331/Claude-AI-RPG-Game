@@ -480,6 +480,10 @@ test('Third parties · no implicit target change in a stance, attack intent, com
         const mixed = answer(turn,[report],wrong+' Vera attacks Alaric.').after;
         assert.deepEqual(foes(mixed),['npc.vera']);
     }
+    for (const clash of ['Nela attacks the hunter.', 'Nela is fighting Oren.', 'Nela grapples with the hunter.']) {
+        const mixed = answer(turn,[hostility('npc.vera')],clash+' Vera attacks Alaric.').after;
+        assert.deepEqual(foes(mixed),['npc.vera'],clash);
+    }
     const third = answer(turn,[{type:'attitude',kind:'hostile',who:'npc.nela',why:'attack',evidence:'Nela attacks Oren'}],wrong).after;
     assert.deepEqual(third.relations,turn.relations);
     const fresh = answer(s,[slime,hostility('amber')],'The resin slime strikes at Alaric.').after;
@@ -500,5 +504,24 @@ test('An explicit inconsistent target survives normalization as a refusal, with 
         }
         const ok = parseExtraction(JSON.stringify({...line,target:'pc'}),c.deltaVocab);
         assert.deepEqual(ok.rejected,[]);
+    }
+});
+
+test('Directed danger · a lone PC and a single attacking pack, with and without a third party', async () => {
+    const {Chat4} = await import('./harness.js');
+    const {burrowTurn} = await import('../../tools/st_live/burrow.mjs');
+    const turn = burrowTurn(x => x);
+    const content = await loadProductContent();
+    const rules = {...content.rules, pulse:{...content.rules.pulse, force:[{open:true,kind:'danger',when:turn.player}]}};
+    for (const bystander of [true,false]) {
+        const g = new Chat4({...content,rules});
+        await g.player('Mage');
+        await g.player('Flame Lance and Arcane Wave');
+        await g.player(turn.player,[{...turn.plan,seq:1}]);
+        const data = structuredClone(turn.answer);
+        if (bystander) data.deltas.splice(2,0,{...hunter,seq:3});
+        data.deltas.forEach((d,i)=>d.seq=i+1);
+        const {record}=await g.reply((bystander?'Oren hurries in. ':'')+turn.reply,data);
+        assert.equal(foes(g.state()).length,bystander?0:3,JSON.stringify(record.rejected));
     }
 });

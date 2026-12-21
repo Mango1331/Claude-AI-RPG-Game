@@ -24,6 +24,9 @@ export function shortcuts(state, travel) {
         if (o.enter) {
             glyph = 'door'; label = 'Enter'; priority = 0;
             detail = o.sub || detail;
+        } else if (o.group==='far' && o.to?.new) {
+            glyph='atlas'; label='Border'; priority=6;
+            detail=o.label+' · '+o.minutes+' min';
         } else if (o.kind === 'continue' || o.to?.new) {
             glyph = 'steps'; label = o.to?.new === 'down' ? 'Descend' : 'Continue'; priority = 1;
             detail = o.label.replace(/^[^:]+: /,'');

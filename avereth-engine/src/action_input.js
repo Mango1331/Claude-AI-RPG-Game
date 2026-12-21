@@ -504,6 +504,7 @@ export const hostGuided = kind => kind?.startsWith?.('trade.') || !!SELECTION_TY
 /** The command quote of a travel choice: plain words of the step (the German label is only the button's). */
 function travelQuote(state, o) {
     if (o.kind === 'continue') return 'I continue the journey';
+    if (o.group==='far' && o.to?.new) return 'I '+o.say;
     if (o.to && typeof o.to === 'object') return o.to.new === 'down' ? 'I go down' : 'I go on';
     const name = placeName(state, o.to);
     if (o.enter) return `I enter ${name}`;

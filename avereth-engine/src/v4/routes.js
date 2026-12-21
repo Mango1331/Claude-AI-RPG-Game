@@ -197,6 +197,15 @@ export function routePlanner(s,content,{mode='foot',prefer='fast'}={}){
             const length=distance(a.local||[750,550],b.local||[750,550]);
             return itinerary(from,to,[measure('town',length)]);
         }
+        // A loose roadside site has no coordinates. For a foreign destination
+        // estimate from the last charted point on this side, never a local hop.
+        if(!a.p && b.p && mode==='foot' && s.places[from].realm!==s.places[to].realm){
+            for(const id of [...(s.scene.history||[])].reverse()){
+                if(!knownPlace(s,id) || s.places[id].realm!==s.places[from].realm)continue;
+                const origin=end(s,id);
+                if(origin.p)return itinerary(from,to,[crossCountry(origin,b)]);
+            }
+        }
         if(!a.p||!b.p||a.main===b.main)return fallback('estimate');
         const route=road(a.main,b.main);
         if(!route && mode!=='foot')return null;

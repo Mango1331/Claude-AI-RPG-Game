@@ -1,7 +1,7 @@
 import { settlementRequested } from './agency.js';
 import {sealedCase,transferCase} from './field_cargo.js';
 import { staffedDesk } from './shop_staff.js';
-import {chartedTrip} from './atlas_access.js';
+import {chartedTrip,borderTrip} from './atlas_access.js';
 import { equipmentEvent } from '../gear.js';
 import { coinMove } from './cash.js';
 import { namedFor } from './quests/blocks.js';
@@ -1330,6 +1330,20 @@ const HANDLERS = {
         // Fachplan Reise/Ort/Szene §3.9 (E2, B10): the relation the HUD or the engine chose for its step (reach, enter, continue;
         // approach = to a Dungeon's gate, below); the words of a free text keep their adapters until E3
         let chosen = chosenRelation(c);
+        // A country name without a more specific destination chooses only its
+        // published border approach. Older plans often omit the relation.
+        if(envx?.c && !c.within && (!chosen || ['reach','enter','approach'].includes(chosen))){
+            const land=typeof c.to==='string' ? s.places[c.to] : typeof c.to?.new==='string' &&
+                Object.values(s.places).find(p=>p.kind==='realm' && normText(p.name)===normText(c.to.new));
+            if(land?.kind==='realm'){
+                const trip=borderTrip(s,content,land.id);
+                if(!trip)return {status:'clarify',reason:'no direct border approach',line:'CLARIFY — choose a reachable border or known destination first. He stays here.'};
+                for(const e of trip.events)emit(e);
+                ctx.extra.push('BORDER APPROACH — only the border region of '+land.name+' on arrival. No further travel or town entry.');
+                c={...c,to:trip.id,relation:'reach'};
+                chosen='reach';
+            }
+        }
         // A public map proves the address only. The regular GO below still owns the
         // trip, interruptions and eventual visit. No visit or new facts for nearby sites.
         if (envx?.c && c.to?.new && !c.within && chosen==='reach') {
@@ -1475,6 +1489,10 @@ const HANDLERS = {
             const r = resolvePlaceRef(s, c.to, { from: s.scene.at });
             if (r.existing && r.existing !== s.scene.at) c = { ...c, to: r.existing };
             else if (r.ambiguous) return { status: 'clarify', reason: 'which place', line: `CLARIFY — which place does he mean: ${r.ambiguous.map((id) => placeName(s, id)).join(' or ')}?` };
+        }
+        if(envx?.c && typeof c.to?.new==='string' && !c.within && Object.values(s.threads||{}).some(t=>
+            t.status==='open' && t.unlocated && normText(t.unlocated)===normText(c.to.new))){
+            return {status:'clarify',reason:'unlocated report',line:'CLARIFY — only a lead. Find directions or a known destination first. He stays here.'};
         }
         // A room past a known gate cannot be the first reachable step from outside.
         // Start at its gate and let the player decide about entry and its terms.

@@ -6,7 +6,7 @@
 //
 // Layers kept apart (GPT review §7.2): existent (state.places) → known (knownPlace) → offered (this module) → reachable
 // and accessible (the GO handler at execution). A known blockade is shown with its reason, never hidden.
-import {chartedTrip} from './atlas_access.js';
+import {chartedTrip,borderTrip} from './atlas_access.js';
 import {routePlanner} from './routes.js';
 import { knownPlace } from './place_book.js';
 import { exitsFrom, dungeonOf, trueDungeonOf, nearDungeons, roomKnown, dungeonText, wayBetween, isRoom, rankText } from './dungeon.js';
@@ -283,6 +283,10 @@ export function travelOptions(s, content) {
         if (realm) {
             for (const p of Object.values(s.places)) if (p.kind === 'settlement' && realmOf(s, p.id) === realm) add('far', p.id);
             for (const id of nearDungeons(s, town, realm)) add('far', id);
+        }
+        for(const p of Object.values(s.places))if(p.kind==='realm' && p.id!==realm){
+            const trip=borderTrip(s,content,p.id);
+            if(trip && !knownPlace(s,trip.id))push(trip.option);
         }
         // User29 P29: an older hint folds into "Ältere Hinweise" (still a choice, #go reaches it)
         for (const p of reportedPlaces(s)) add(olderHint(s, p.id) ? 'archive' : 'far', p.id);

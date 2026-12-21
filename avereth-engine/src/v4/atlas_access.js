@@ -1,6 +1,7 @@
 // Public terrain of a country the traveller has entered, as in world/projection.
 // Looking at a plate is read-only. Only a chosen GO can consult the chart as a source.
-import { atlasPlaces } from './geography.js';
+import {roads} from './routes_data.js';
+import { atlasPlaces, fixedAddress } from './geography.js';
 import { normText, slug } from '../util.js';
 import { knownPlace } from './place_book.js';
 import { dungeonOf } from './dungeon.js';
@@ -13,6 +14,33 @@ function entered(s,realm) {
         p.id===s.scene.at && (p.kind!=='realm' || !s.scene.passage)));
 }
 
+// Only shared printed junctions open a first approach. The destination is the
+// region on the far side, never a town, Dungeon or the junction itself.
+const borders=new Map();
+for(const [a,b,land,,,spans] of roads) {
+    for(const node of [a,b])if(node.startsWith('@')){
+        if(!borders.has(node))borders.set(node,new Map());
+        const tile=atlasPlaces.get(spans.at(node===a?0:-1)?.[1]);
+        if(tile?.type==='wild')borders.get(node).set(land,atlasPlaces.get(tile.up));
+    }
+}
+
+export function borderTrip(s,content,realm) {
+    const from=fixedAddress(s,s.places[s.scene.at]?.realm),to=fixedAddress(s,realm);
+    if(!from || !to || from===to || s.scene.passage || s.encounter || s.pending_combat?.length ||
+        dungeonOf(s,s.scene.at) || s.mode==='creation' || s.entities.pc?.status==='dead')return null;
+    let best=null;
+    for(const sides of borders.values()) {
+        const row=sides.has(from.id) && sides.get(to.id);
+        if(!row || row.realm!==realm || row.type!=='scene')continue;
+        const trip=terrainTrip(s,content,row,true);
+        if(!trip || trip.option.minutes>=(best?.option.minutes??Infinity))continue;
+        best={...trip,option:{...trip.option,key:'border:'+realm,to:{new:to.name},label:to.name,
+            say:'travel to the border of '+to.name,sub:'Border region · '+trip.option.minutes+' Min.',group:'far'}};
+    }
+    return best;
+}
+
 export function chartedTrip(s,content,name) {
     if (!name || typeof name!=='string' || s.encounter || s.pending_combat?.length || s.scene.passage ||
         dungeonOf(s,s.scene.at) || s.mode==='creation' || s.entities.pc?.status==='dead') return null;
@@ -20,7 +48,10 @@ export function chartedTrip(s,content,name) {
     const rows=[...atlasPlaces.values()].filter(r=>['scene','wild'].includes(r.type) &&
         normText(r.name)===label && entered(s,r.realm));
     if (rows.length!==1) return null;
-    const [row]=rows;
+    return terrainTrip(s,content,rows[0],false);
+}
+
+function terrainTrip(s,content,row,border) {
     const places={...s.places},events=[];
     let parent=row.realm;
     for (const tile of row.type==='scene'?[row]:[atlasPlaces.get(row.up),row]) {
@@ -48,9 +79,9 @@ export function chartedTrip(s,content,name) {
             parent=id;
         }
     }
-    if (knownPlace(s,parent) || parent===s.scene.at) return null;
+    if ((!border && knownPlace(s,parent)) || parent===s.scene.at) return null;
     const plan=travelPlan({...s,places},content,s.scene.at,parent);
-    if(!plan?.minutes) return null;
+    if(!plan?.minutes || (border && plan.legs[0]?.kind==='estimate')) return null;
     return {events,id:parent,option:{kind:'go',to:{new:row.name},label:row.name,say:'head for '+row.name,
         scope:'destination',minutes:plan.minutes}};
 }

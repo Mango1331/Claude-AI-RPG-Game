@@ -15,6 +15,8 @@ import {attackTargetHere} from '../../src/v4/scene_handles.js';
 import {indexSheets,projectAtlas,terrainGuide} from '../../src/ui/stage/world/projection.js';
 import {turnContext} from '../../src/engine.js';
 import {applyEvent} from '../../src/state.js';
+import {travelOptions,travelChoice,travelCommands} from '../../src/v4/travel_options.js';
+import {playerTurnV4,replyTurnV4} from '../../src/v4/turn.js';
 import {visitEvents} from '../../src/v4/known.js';
 
 const c=await loadProductContent();
@@ -277,4 +279,34 @@ test('U40 | every public terrain guide is only a risk and normal level bands',()
             assert.match(hint,/^Danger (low|elevated|high|very high) · Recommended Lv [0-9– /]+ \(estimate\)$/,row.id);
         else assert.equal(hint,'');
     }
+});
+
+test('First border crossing uses a public regional approach and books only that region',()=>{
+    const s=structuredClone(base), realm='realm.valedorn_crown';
+    for(const p of Object.values(s.places))if(p.realm===realm)p.known='unknown';
+    const before=structuredClone(s);
+    const option=travelOptions(s,c).options.find(o=>o.label==='Valedorn Crown');
+    assert.ok(option?.minutes>60);
+    assert.deepEqual(travelChoice(s,c,option).to,option.to);
+    assert.deepEqual(s,before);
+    for(const commands of [travelCommands(option),[{type:'go',seq:1,to:{new:option.label},quote:'Cross the bridge'}]]){
+        const t=playerTurnV4(s,c,'Cross the bridge',{commands,c:true,skipPulse:true});
+        assert.equal(t.state.places[realm].known,'unknown');
+        const r=replyTurnV4(t.state,c,{deltas:[]}).state;
+        assert.equal(r.scene.location,realm);
+        assert.equal(r.places[r.scene.at].kind,'region');
+        assert.equal(r.clock.minute-s.clock.minute,option.minutes);
+        assert.equal(r.places['loc.crownheart'].known,'unknown');
+    }
+});
+test('Unplaced written directions are leads until the site is located',()=>{
+    const row={type:'place',name:'Banner Tor',kind:'site',how:'written',known:'told',where:'above a distant ford'};
+    const {state:s}=apply(base,row);
+    assert.ok(!Object.values(s.places).some(p=>p.name===row.name));
+    assert.ok(Object.values(s.threads).some(t=>t.text.includes('Banner Tor') && t.text.includes(row.where)));
+    const turn=playerTurnV4(s,c,'Travel there',{c:true,commands:[{seq:1,type:'go',to:{new:row.name}}]});
+    assert.deepEqual(turn.events,[]);
+    assert.match(turn.command.panels[0],/only a lead/);
+    const next=apply(s,{...row,parent:'loc.ashbridge'}).state;
+    assert.ok(Object.values(next.places).some(p=>p.name===row.name && p.known==='reported'));
 });

@@ -2148,6 +2148,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 snap(d,'camp_sighting','Scouted from outside. The recorded garrison stays at the camp.');
                 continue;
             }
+            // Reading a report here does not locate its subject here. Pass
+            // an unplaced lead through the ordinary thread gate. A map, a
+            // sighting or a later report with an address can locate it.
+            const site=d.type==='place.reported' && d.place?.new;
+            if(cPath && !d.alaric_here && !d.false && ['written','rumor'].includes(d.how) &&
+                site?.name && site.kind==='site' && site.parent==null &&
+                !matchAddress(s,site,s.scene.at) && !placeIdentity(s,d.place,null,{c:true,reported:true})){
+                const text=[site.name,'location unconfirmed',d.where].filter(Boolean).join(' — ').slice(0,200);
+                yield {seq:d.seq,type:'thread',kind:'rumor',status:'open',text,unlocated:site.name};
+                continue;
+            }
             if (d.type === 'hostile' || (d.type === 'intent' && d.intent === 'attack')) attacks.push(d);
             else if (d.type === 'person' && !d.who) yield* personSteps(d);
             else yield d;
@@ -2880,7 +2891,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     if (why) reject({ seq: d.seq, type: 'thread.change', id: d.id ?? null }, 'thread_change', why);
                     else change = { changed: true, ...(planWindow(d.window, s.clock.minute) ? { window: planWindow(d.window, s.clock.minute) } : {}), ...(d.mode && target.kind === 'plan' ? { mode: d.mode } : {}), ...(typeof d.said === 'string' ? { quote: d.said } : {}) };
                 }
-                v3({ threads: [{ ...(reporter?{reporter}:{}), id: d.id || null, text: text.text, kind: d.kind, status: d.status, resolution: resolution.text || null, ...(occasion ? {recall_at:occasion} : {}), ...(terms ? {player_words:playerInput} : {}), ...(planned ? { who: planned.who } : who ? { who } : {}),
+                v3({ threads: [{ ...(d.unlocated?{unlocated:d.unlocated}:{}), ...(reporter?{reporter}:{}), id: d.id || null, text: text.text, kind: d.kind, status: d.status, resolution: resolution.text || null, ...(occasion ? {recall_at:occasion} : {}), ...(terms ? {player_words:playerInput} : {}), ...(planned ? { who: planned.who } : who ? { who } : {}),
                     ...(planned ? { mode: planned.mode, ...(planned.window ? { window: planned.window } : {}), quote: planned.quote } : {}), ...(change || {}) }] }, d);
                 break;
             }

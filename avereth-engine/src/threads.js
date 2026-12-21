@@ -250,6 +250,7 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
         // words stay with it as its place does
         ...(cur?.window || th.window ? { window: changed && th.window ? th.window : cur?.window || th.window } : {}),
         ...((cur?.kind || th.kind) === 'plan' ? { mode: cur?.mode || th.mode || 'possibility', ...(cur?.quote || th.quote ? { quote: cur?.quote || th.quote } : {}) } : {}),
+        ...(cur?.unlocated || th.unlocated ? { unlocated: cur?.unlocated || th.unlocated } : {}),
         ...(cur?.player_words || th.player_words ? { player_words: cur?.player_words || th.player_words } : {}),
         ...(status === 'resolved' ? { resolution: String(th.resolution || th.text) } : {}),
         ...(who ? { who } : {}),

@@ -167,10 +167,12 @@ export function atlasModel(s, content, active = activeAtlasQuests(s, content)) {
             entries.get(id)?.quests.push({ id: q.id, title: q.title, label });
     }
     const ongoing = [];
-    for (const { key, kind, to, label, sub, disabled, minutes, group, intent } of options) {
+    for (const { key, kind, to, label, sub, disabled, minutes, group, intent, border } of options) {
         const choice = { key, label, minutes, sub: /^Ziel: /.test(sub) ? '' : sub, disabled, ...(intent ? { intent } : {}) };
         // MV-05: the journey under way (a halt on the road, a goal he left) is offered where he stands, too
-        if (kind === 'continue' || group === 'underway') ongoing.push(choice);
+        // A public crossing is offered at the origin like a continuation.
+        // Never create a destination entry before a traveller has learned it.
+        if (kind === 'continue' || group === 'underway' || border) ongoing.push(choice);
         if (kind !== 'continue' && typeof to === 'string') entries.get(to)?.travel.push(choice);
     }
     const here = entries.has(s.scene.at) ? s.scene.at : null;

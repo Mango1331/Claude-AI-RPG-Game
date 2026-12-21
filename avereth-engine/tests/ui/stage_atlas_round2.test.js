@@ -255,5 +255,18 @@ test('Atlas IV | city entry, spatial neighbors, unified search, travel drafts an
     assert.notEqual(await page.innerText('#scale'),'100 %');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     assert.deepEqual(await log(),[['go:'+magic+':',true]]);
+    // An unvisited neighbour stays locked. Its border is a real travel
+    // draft with a duration, and looking at it never starts the journey.
+    await show(state(65));
+    await to('#crumbs button','world');
+    await click('#book button[data-id="dusk"]');
+    const approach='#book button[data-travel="border:realm.duskreach"]';
+    await page.waitForSelector(approach);
+    assert.equal(await name(),'world');
+    assert.match(await page.innerText(approach),/Duskreach.*[0-9]+ Min/s);
+    assert.deepEqual(await log(),[['go:'+magic+':',true]]);
+    await shot('13-border');
+    await click(approach);
+    assert.deepEqual((await log()).at(-1),['border:realm.duskreach',false]);
     assert.deepEqual(errors,[]);
 });

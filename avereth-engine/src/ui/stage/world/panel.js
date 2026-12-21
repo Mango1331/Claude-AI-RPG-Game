@@ -42,14 +42,20 @@ export function sidePanel(api,model,marks,waylist) {
         const drop=o.intent?`<button data-drop-goal="${esc(o.intent)}" ${blocked?'disabled':''} title="Give up this goal. Nothing else changes.">Give up goal</button>`:'';
         return `<div class="trip"><button data-travel="${esc(o.key)}" ${lock?'disabled':''}>${icon('route')}<span>${esc(label)}</span>${o.minutes!=null?'<b>'+o.minutes+' Min.</b>':''}</button>${drop}${lock?note(lock):''}${!compact&&info?note(info):''}${o.detail?'<details><summary>Details</summary>'+note(o.detail)+'</details>':''}</div>`;
     }
+    const borders=model.ongoing.map(o=>options.get(o.key)).filter(o=>o?.border);
+    function border(realm) {
+        const option=borders.find(o=>o.border===realm);
+        return option ? trip(option) : '';
+    }
     function travel(id) {
         const p=get(id);
         if(!p)return '';
         const choices=[...(p.here?model.ongoing:[]),...p.travel,...(p.here&&p.room?model.dungeon?.stubs||[]:[])]
-            .map(o=>options.get(o.key)).filter(Boolean);
-        if(!choices.length)return '';
+            .map(o=>options.get(o.key)).filter(o=>o && !o.border);
+        const departures=p.here && borders.length ?
+            '<details><summary>Border routes</summary>'+borders.map(o=>trip(o)).join('')+'</details>' : '';
         return (choices.some(o=>o.minutes!=null)?waylist(p.id):'')+
-            choices.map(o=>trip(o,choices.length===1)).join('');
+            choices.map(o=>trip(o,choices.length===1)).join('')+departures;
     }
     function info(p) {
         const explore=p.explore ? ['Explore area','Look for tracks'].map((l,i)=>
@@ -140,5 +146,5 @@ export function sidePanel(api,model,marks,waylist) {
         return text+(count?'':note('No matching routes.'));
     }
     const history=()=>small('Recent stops')+(recent.map((id,i)=>station(id,String(i+1).padStart(2,'0'),path(id))).join('')||note('No stops recorded.'));
-    return {options,shortcuts,shortcutsBar,station,detail,info,status,visits,tree,search,routes,history,travel};
+    return {options,shortcuts,shortcutsBar,station,detail,info,status,visits,tree,search,routes,history,travel,border};
 }

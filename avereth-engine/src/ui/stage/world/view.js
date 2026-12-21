@@ -491,6 +491,7 @@ function list(){
     text+=`<div class="detail"><small>${esc(label(selected))}</small><h3>${esc(a.n)}</h3><p>${esc(a.sub)}</p></div>`
  }
  const terrain=db[selected || page]
+ if(selected && terrain.t==='realm' && !visited.has(selected))text+=panelBook.border(terrain.realm)
  if(!p && !vault && ['scene','wild'].includes(terrain?.t)){
     if(terrain.guide)text+=`<p class="note">${esc(terrain.guide)}</p>`
     const rumour=rangeRumour(terrain.id)
@@ -543,8 +544,13 @@ function list(){
 function change(id,focus=null,keepTab=false,exact,remember=true){
  if(!id||!known(id))return
  if(db[id].t==='realm'&&!visited.has(id)){
-   el('caption').textContent='Visit to unlock the regional map.'
-   return
+   if(!panelBook.border(db[id].realm)){
+     el('caption').textContent='Visit to unlock the regional map.'
+     return
+   }
+   // Select the public approach on the world sheet. Keep the plate locked.
+   focus=id
+   id='world'
  }
  if(!isMap(id)){focus=id;id=holder(id)}
  const next=exact!==undefined?exact:model.reverse.get(focus||id)

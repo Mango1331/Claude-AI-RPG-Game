@@ -35,8 +35,8 @@ export function borderTrip(s,content,realm) {
         if(!row || row.realm!==realm || row.type!=='scene')continue;
         const trip=terrainTrip(s,content,row,true);
         if(!trip || trip.option.minutes>=(best?.option.minutes??Infinity))continue;
-        best={...trip,option:{...trip.option,key:'border:'+realm,to:{new:to.name},label:to.name,
-            say:'travel to the border of '+to.name,sub:'Border region · '+trip.option.minutes+' Min.',group:'far'}};
+        best={...trip,option:{...trip.option,key:'border:'+realm,border:realm,to:{new:to.name},label:to.name,
+            say:'travel to the border of '+to.name,sub:'Border region',group:'far'}};
     }
     return best;
 }

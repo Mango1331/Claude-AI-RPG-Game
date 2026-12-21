@@ -473,6 +473,9 @@ test('Third parties · no implicit target change in a stance, attack intent, com
     assert.equal(visible.entities['npc.nela'].template,'bandit');
     assert.equal(visible.entities['npc.nela'].group,visible.entities['npc.vera'].group);
     const turn = look(visible,1,'I watch.');
+    const brief=answer(turn,[attackIntent('npc.nela')],'Nela attacks Alaric. Vera is fighting Oren.').after;
+    assert.equal(brief.entities['npc.vera'].known_name,null);
+    assert.ok(!brief.pending_intents?.['npc.vera']);
     const wrong = 'Nela attacks Oren while Alaric watches.';
     for (const prose of [wrong,'Nela attacks the hunter before Alaric reacts.', "Nela slashes at Alaric's companion.",
         'Oren attacks Alaric while Nela watches.', 'Nela watches as someone else attacks Alaric.',

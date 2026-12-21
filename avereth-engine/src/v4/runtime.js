@@ -56,7 +56,7 @@ import { commandIntent } from '../intent.js';
 import { buildCatalog, extractorCatalog, guardContext, recentReferences } from './catalog.js';
 import { guardCommands } from './agency.js';
 import { readingOrder } from './report_brief.js';
-import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION, OPTIONAL_ANSWERS } from './extract.js';
+import { COMPACT, extractorRequest, emergencyVocab, parseExtraction, EXTRACTOR_VERSION, OPTIONAL_ANSWERS } from './extract.js';
 import { postBoard, BOARD_VERSION } from './guild.js';
 import { planBoard, familiesOf } from './quests/index.js';
 import { extractionFailedEvents } from './world.js';
@@ -1427,7 +1427,7 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
         if (!response.content?.trim())
             return { error: 'no JSON text in extractor response', retryable: true, kind: 'empty', ...(response.call?.finish === 'length' ? { ranOut: true } : {}) };
         const p = req.negotiation ? parseNegotiation(req.state,content,response.content,chat[id].mes)
-            : parseExtraction(response.content, req.vocab, req.ids, req.expectedKeys,
+            : parseExtraction(response.content, purpose==='extract_emergency' ? emergencyVocab(req.vocab) : req.vocab, req.ids, req.expectedKeys,
                 { sceneRequired: req.sceneRequired, startScene: req.startScene, state: req.state, content, explicitArrivals: req.sceneRequired, reply: chat[id].mes });
         if (p.discardedRoot) response.call.discarded_root = p.discardedRoot;
         // Arch-P5 fix (GPT-P34-06): an answer the call stopped at its length limit may not be all of the report

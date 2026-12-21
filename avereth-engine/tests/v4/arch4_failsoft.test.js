@@ -607,3 +607,17 @@ test('Negotiation · an empty answer at the limit gets room once. A changed repl
     assert.equal(read,1);
     assert.deepEqual(stale.g.state().entities.pc.sheet,stale.before.entities.pc.sheet);
 });
+
+test('Emergency · the six-type fallback also limits the actual reader, while keeping valid answers',async()=>{
+    const g=await walking(), id=pending(g);
+    const x=await runExtraction(g.chat,id,content,async({purpose,messages})=>{
+        if (purpose==='extract') return '';
+        assert.doesNotMatch(messages[0].content,/New thread|quest.ready/);
+        return ANSWER_STEP_1+'\n'+JSON.stringify({type:'memory',text:'A dog ran away.',who:['pc'],imp:6});
+    });
+    assert.ok(x.applied);
+    const r=rec(g.chat[id]).extraction;
+    assert.ok(r.emergency && r.partial);
+    assert.equal(r.dropped,1);
+    assert.ok(!r.raw.deltas.some(d=>d.type==='memory'));
+});

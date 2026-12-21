@@ -1037,18 +1037,13 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         events.push({ t: 'entity.updated', d: { id, set: { name: full } } });
         accepted.push(`${id} is ${full}`);
     }
-    // a name the story says now ("Sergeant Hobb says it back flat"): the player's views use it from here on
-    for (const e of heardNameEvents(state, told)) {
-        events.push(e);
-        accepted.push(`${e.d.id}: the story names ${e.d.set.known_name ?? state.entities[e.d.id].name}`);
-    }
     return { events, accepted, rejected, corrections, unidentified, unplaced };
 }
 
 /**
  * The part of each name Alaric knows that this text (a reply and his message) now says: one entity.updated per person whose
  * known part grows (known_name: '' none yet, the part said so far, null all of it; heardNamePart). Arch-P4 fix (Kanon §2
- * Namenswissen): the end of reportToEvents and, once per reply whatever lines it holds, src/v4/world.js applyWorld.
+ * Namenswissen): called once per reply in src/v4/world.js applyWorld, independently of individual deltas.
  */
 export function heardNameEvents(state, told) {
     const out = [];

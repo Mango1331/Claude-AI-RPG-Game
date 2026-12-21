@@ -3182,10 +3182,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         acceptStep(d);
         if (waitingWay && !waitsHere(waitingWay.g)) setOut(); // Arch-P3/4 fix (§13.4.2): the step it waited for is settled
     }
-    // Arch-P4 fix (Kanon §2 Namenswissen, §13.7.2): the part of a name this reply or his message says is what Alaric knows of
-    // it, whatever lines the answer holds. The pass at the end of reportToEvents runs only where a line goes through it (v3);
-    // a reply of other lines alone (a person met elsewhere, answer, place or time lines) learned nothing, so "Hild and I set
-    // off west" left her a stranger to him. Once here after the lines; where v3 already ran it, nothing is left to learn
+    // Handle every heard name once per reply. Individual one-line reports
+    // (especially combat intent) do not own changes to other people's names.
     { const was = step; step = { kind: 'delta', type: 'person', seq: 0, granted: new Set() };
         for (const e of heardNameEvents(s, `${prose}\n${s.last?.input || ''}`)) emit(e);
         step = was; }

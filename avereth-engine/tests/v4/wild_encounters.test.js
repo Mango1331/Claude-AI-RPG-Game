@@ -161,3 +161,22 @@ test('No hunts in town, from stale maps, through invalid choices or in pending c
     move(s,'loc.alderwatch');
     assert.equal(wildEncounter(s,c,'hunt',range,key),null);
 });
+
+test('White Toll · helper defeats one of several enemies unassisted before the fight ends',()=>{
+    const s=district('White Toll');
+    // The chosen search is executed after turn.begun, as in the direct UI reproduction.
+    s.turn++;
+    const find=wildEncounter(s,c,'adventurers',rangeAt(s,c));
+    emit(s,find.events);
+    const {r}=fight(s,find.ids);
+    const enc=r.state.encounter;
+    assert.equal(enc.helperOnly.length,1);
+    const [foe]=enc.helperOnly;
+    assert.ok(enc.defeated.includes(foe));
+    assert.equal(enc.pending_xp,0);
+    const fake=structuredClone(r.state);
+    fake.encounter.pending_xp+=enc.combatants[foe].fixed.defeat_xp;
+    assert.ok(validateState(fake,c).some(v=>v.includes('Pending XP')));
+    fake.encounter.combatants[foe].current.resolution.actor='pc';
+    assert.ok(validateState(fake,c).some(v=>v.includes('invalid helper-only defeat')));
+});

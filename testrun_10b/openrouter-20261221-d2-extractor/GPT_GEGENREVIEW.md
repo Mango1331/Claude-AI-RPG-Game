@@ -34,7 +34,7 @@ Wren M54: Bild Plumb „Spotted Alaric“, zwei andere suspicious, Check failure
 
 ### GPT-D2-04 · P1: Wahrheitsquelle Handel, gemeinsame Erinnerungen
 
-Iris M20 erzählt 13 Gold für Jagdbeute ohne tatsächliche Buchung; Wren erzählt bedingten anderen Preis; die tatsächliche 39/45-Transaktion ist konsistent. Mechanische Preisautorität/Tarif behalten, keine neue Wirtschaft. Preisangebot einschließlich Bedingung, Gegenstand, Käufer und bestätigtes Ergebnis aus derselben Engine-Quelle in Regie und UI; für nicht gebuchte Ansprache kein „vollzogen“. Falsche Besitz-/Rückzugserinnerung nicht durch reinen Memory-Text zum zweiten Weltzustand machen. Neue Trennung/Atlas-Gruppenfilter unterstützen, künstliche Rettung nicht als natürlichen Erfolg ausgeben. Zielbindung an differenzierte Handles und Rückfrage positiv, nicht jedes seltene Sprachproblem durch Wortliste reparieren.
+Iris M28 erzählt 13 Gold für Jagdbeute ohne tatsächliche Buchung; Wren erzählt bedingten anderen Preis; die tatsächliche 39/45-Transaktion ist konsistent. Mechanische Preisautorität/Tarif behalten, keine neue Wirtschaft. Preisangebot einschließlich Bedingung, Gegenstand, Käufer und bestätigtes Ergebnis aus derselben Engine-Quelle in Regie und UI; für nicht gebuchte Ansprache kein „vollzogen“. Falsche Besitz-/Rückzugserinnerung nicht durch reinen Memory-Text zum zweiten Weltzustand machen. Neue Trennung/Atlas-Gruppenfilter unterstützen, künstliche Rettung nicht als natürlichen Erfolg ausgeben. Zielbindung an differenzierte Handles und Rückfrage positiv, nicht jedes seltene Sprachproblem durch Wortliste reparieren.
 
 ### GPT-D2-05 · nachgelagerte Forschungsreserve: Planner + PULSE/Envelope
 

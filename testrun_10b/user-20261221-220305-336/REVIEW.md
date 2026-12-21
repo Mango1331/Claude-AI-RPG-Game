@@ -33,6 +33,17 @@ Sorge des Nutzers ist berechtigt, aber nicht pauschal für alle Dungeons/Bosse. 
 
 **Empfehlung entsprechend Nutzerfeedback:** Hunt & Scout in erster Linie als komfortables Jagdmenü behalten: gewöhnliche jagdbare Arten, Populationsfenster, Gruppensuche und bereits etablierte Fährten. Verborgene Ruinen, Bosse, Lager, Ereignisse und andere Abenteurer nicht durch vorberechnete CTA oder ungefundene Hinweise vorab anzeigen; vorhandene Inhalte und Generierung behalten. Allgemeine Erkundung, gezielte freie Suche, PULSE, Gerüchte, schon entdeckte Spuren führen zu ihnen; erst ein tatsächlich etablierter Hinweis macht einen konkreten Weg auswählbar. Bekannte Atlas-Orte und offen publizierte Kartengeographie nicht grundsätzlich verschleiern. Das ist keine neue Jagdarchitektur. Der Run hat die fraglichen Sonder-CTAs nicht betätigt; Befund über Code, nicht tatsächliche Entdeckung eines Lagers. Explizite Nutzerentscheidung über Umfang der Kartengerüchte nicht erraten; die gewünschte Grenze im nächsten Auftrag bestätigen.
 
+### Nutzerentscheidung U42-02 · 22.12.2026
+
+**Hunt & Scout ausschließlich auf die lokalen jagdbaren Populationen beschränken.** Diese Entscheidung ersetzt insbesondere die oben zunächst empfohlene separate Gruppensuche.
+
+- Pro jagdbarer Monstersorte/Tierart genau die normale Jagdoption anbieten. Keine Auswahl „einzeln“, „Gruppe“ oder „Elite“, kein festes vorab wählbares Gegnerpaket und keine spezifischen Lager-, Ruinen-, Boss- oder Ereignisangebote.
+- Bei tatsächlicher Jagd bestimmt die Engine aus der lokalen Population und den Gebietsregeln zufällig, wie viele Individuen und welche Level begegnen (einschließlich eines möglichen Einzeltiers). Nicht nach dem Spielerlevel bzw. einer gewünschten Gruppenstärke skalieren. Die allgemeine Gefahreninformation des Gebiets bleibt erhalten; die konkrete Zusammensetzung ist eine Überraschung.
+- Alles Übrige – Lager, Ruinen, Bosse, Abenteurer und besondere Begebenheiten – durch freie Erkundung, PULSE oder gefundene Spuren/Hinweise erschließen, nicht durch ungesehene vorberechnete Suchoptionen. Bereits entdeckte, tatsächlich bekannte Ziele und Spuren können über die normale Reise-/Spurenmechanik verfolgt werden. Keine Löschung des vorbereiteten Weltinhalts.
+- Technische Anschlussanforderung (GPT-Präzisierung): bestehende persistente Population, RNG und gebuchte Begegnungen weiterverwenden; weder Menüöffnung noch Reload/Swipe darf durch erneutes Würfeln eine bereits gefundene Gruppe ersetzen. Keine neue Jagdarchitektur oder feste Gruppe für diesen Fall.
+
+Die genaue Präsentation allgemeiner Gebietsrisiken bleibt unberührt. Keine Produktimplementierung durch diese Dokumentation.
+
 ## Weitere Befunde (geordnet nach Relevanz)
 
 - **U42-03 · Bewegungszeit bei freier Erkundung:** M9 verlangt bewusst weiteres Gehen tief in die Long Musters. Planner klassifiziert go.to.scene/relation continue, commands.js autorisiert „within the place“ ohne Wegzeit. M10 berichtet 20 Minuten; X meldet time/during travel, world.js weist mit time_authority ab und bucht nur 1 Minute für das Gespräch. Das ist die frühere Regel für kurze Schritte an einem Ort, jetzt auch auf ausgedehnte Wildnisbewegung angewandt. Gezielt prüfen: echte lokale Erkundungsdauer/Zeitrahmen von kostenfreien taktischen Mikroschritten trennen, ohne neue Micro-Ortszwänge oder Doppelbuchung. Keine genaue 20-Minuten-Sonderregel.

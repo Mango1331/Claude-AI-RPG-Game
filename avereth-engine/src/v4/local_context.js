@@ -2,7 +2,9 @@ import {normText} from '../util.js';
 import {atlasPlaces,atlasChildren,surroundings,parentOf,riskWords,serviceWords} from './geography.js';
 import {habitatOf,populationsOf} from './population.js';
 import {englishDescription} from './geography_en.js';
-import {streetsWay} from './movement.js';
+import {streetsWay,placeSide} from './movement.js';
+import {settlementOf} from './domain.js';
+import {dungeonOf,trueDungeonOf} from './dungeon.js';
 
 function land(row) {
     const town=parentOf(row,'settlement');
@@ -80,4 +82,56 @@ export function localPops(s,goals,input) {
     const chosen=[];
     for (let i=0;i<6 && chosen.length<6;i++) for (const rows of groups) if (rows[i] && chosen.length<6) chosen.push(rows[i]);
     return chosen;
+}
+
+// What the terrain can mean to those living off it. Examples for the
+// storyteller, never named locations, map leads or evidence for a quest.
+const openings = {
+    h: 'raiders guarding the only thawed spring',
+    r: 'a bandit lookout above an occupied quarry',
+    p: 'a goblin patrol changing watch at a logging camp',
+    b: 'adventurers holding a gravel bar against monsters',
+    u: 'a mounted patrol driving a pack off its kill',
+    w: 'a monster den in a ruined wayhouse',
+    a: 'vermin in the grain and competing trappers',
+    e: 'adventurers flushing a pack out of the hedges',
+    m: 'a bandit camp among old piles in the mire',
+    l: 'rival hunters pinning monsters against reed screens',
+    o: 'a sunken gate with living sentries',
+    c: 'a cliffside nest above a raider landing',
+    v: 'an orc patrol warming a wounded beast at a vent',
+    s: 'raiders stripping a wreck before the tide turns',
+    i: 'a pack splitting up to hunt under the ice',
+};
+
+// A hunt or an arrival can reveal what was living there all along. This is
+// narrator guidance in a free occasion slot, never a roll, roster or spawn.
+// The quiet road stays quiet. Accept only the actual authorized destination.
+export function wildBrief(s, content, outcome) {
+    const pulse = outcome.auth?.pulse;
+    if (!pulse?.governs || !pulse.rolled || pulse.open || pulse.halt || s.encounter ||
+        s.pending_combat?.length || s.scene.threats?.length || s.scene.passage ||
+        outcome.resolutions?.some(r => ['pending','refused'].includes(r.status))) return '';
+    const travel = pulse.exposure === 'travel';
+    const go = travel && outcome.auth.gos?.find(g => g.seq === pulse.leg);
+    const at = travel ? go?.to : s.scene.at;
+    const place = s.places[at];
+    if (!place || dungeonOf(s,at) || trueDungeonOf(s,at) || placeSide(s,content,at) !== 'outside') return '';
+    if (travel) {
+        if (go.after || go.guide || go.halt || go.stop || go.nearby || go.mode !== 'travel' ||
+            !['wilderness','region'].includes(place.kind) || !['reported','visited','known'].includes(place.known)) return '';
+    } else {
+        const [check] = outcome.search_checks || [];
+        if (pulse.exposure !== 'scene' || outcome.search_checks?.length !== 1 || !check.search ||
+            check.at !== at || !check.success || check.stat !== null || check.found || check.result || check.quarry) return '';
+    }
+    const terrain = surroundings(s,at);
+    const safe = settlementOf(s,at) || place.umland_of || terrain?.risk === 1;
+    const scope = travel ? 'Only on actual arrival, never en route' : 'Within his search and stopping point';
+    const searched = s.searches?.some(x => x.at === at && x.turn < s.turn);
+    const example = openings[terrain?.biome] || 'an occupied ruin or the mouth of a living Dungeon';
+    const scene = safe ? 'Keep settled edges safe. Signs can point towards hunting grounds.'
+        : searched ? 'Develop this trail. Preserve survivors and cleared ground.'
+        : `For open exploration consider ${example}. Let him pass.`;
+    return `WILD COUNTRY · ${scope}, local life can be visible even without a random incident. ${travel ? 'Consider a sighting here.' : 'For a hunt prefer living quarry in reach now.'} Show group animals together with clear count, distance and cover. ${scene} Respect WORLD ENVELOPE and his choices.`;
 }

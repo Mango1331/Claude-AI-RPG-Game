@@ -40,7 +40,7 @@ import { arrivalFloor } from './v4/arrival.js';
 import { endBridge } from './v4/turn_end.js';
 import { thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt, contextLines as livingLines } from './v4/living.js';
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere, boardKey, today } from './v4/domain.js';
-import {localBrief,localPops} from './v4/local_context.js';
+import {localBrief,localPops,wildBrief} from './v4/local_context.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
 import { deskStaff, objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES, questNotes, huntTermsText, promotionLine } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
@@ -1363,7 +1363,7 @@ export function buildContext(state, content, opts = {}) {
         const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input,content);
         if (brief) add('world_area',brief,0);
         const populations = localPops(state,goals,input);
-        if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — fixed independently of Alaric; do not rescale, rename or replace them to make a contract easy. New individuals there use this supported kind, not unrelated weak wildlife. No mandatory attack or automatic spawn.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}${p.regional ? `, typically ${p.group.join('-')}, ${p.sign}.` : '; count and risk follow the actual encounter/contract, not his level.'}`).join('\n')}`, 0);
+        if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — use local species and their group habits for credible sightings. No mandatory presence or attack. Keep identities and danger independent of Alaric and contracts.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}${p.regional ? `, typically ${p.group.join('-')}, ${p.sign}.` : '; count and risk follow the actual encounter/contract, not his level.'}`).join('\n')}`, 0);
     }
 
     // K3 (pilot 01 B2, .176): the equipment rules (priority 0) come where equipment is traded THIS turn: a present
@@ -1570,6 +1570,10 @@ export function buildContext(state, content, opts = {}) {
         // booked PULSE fact above; switch settings.hintSlot off: no hint line (src/v4/hint_slot.js occasionLines).
         // Gegenreview 2 (Nr. 15): the settlement character line above takes one of the two; the motif line gives way first
         const occasions = o?.kind === 'v4' ? occasionLines(o, { on: opts.hintSlot !== false, room: settlementLine ? 1 : 2 }) : [];
+        if (o?.kind === 'v4' && !settlementLine && !occasions.length && opts.hintSlot !== false) {
+            const wild = wildBrief(state, content, o);
+            if (wild) occasions.push(wild);
+        }
         if (occasions.length) add('occasions', occasions.join('\n'), 1, false, { entries: occasions, sep: '\n' });
         if (state.mode !== 'creation') add('report', V4_OUTPUT_LINE, 0, true);
     }

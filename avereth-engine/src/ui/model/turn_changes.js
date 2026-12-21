@@ -9,7 +9,7 @@ import { placeName, lineage } from '../../v4/domain.js';
 import { formatGold } from '../../economy.js';
 import { formatClock } from '../../util.js';
 import { deriveCharacter } from '../../derived.js';
-import { knownHandle, visiblePeople } from './visibility.js';
+import { knownHandle, visiblePeople, stealthNotice } from './visibility.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { contractReady } from '../../v4/guild.js';
 import { skillOf } from '../../content.js';
@@ -181,6 +181,9 @@ export function turnChanges(before, after, player, answer, content) {
         for (const id of previous) if (!current.has(id)) add('people', 'dim', `No longer visible ${knownHandle(before, content, id)}`);
     }
     // checks with a consequence: plain text, the dice as a detail
+    if (o?.kind === 'check' && o.check?.observer) {
+        add('check', o.check.success ? 'good' : 'bad', stealthNotice(after, content, o.check));
+    }
     for (const e of events.filter((x) => x.t === 'check.recorded')) {
         const c = e.d, f = c.feature ? after.features?.[c.feature] : null;
         if (f?.hidden) continue;
@@ -188,7 +191,9 @@ export function turnChanges(before, after, player, answer, content) {
         if (c.stat === null && !Number.isInteger(c.roll)) continue;
         const ok = c.hidden_success ?? c.success;
         const text = c.aim === 'react' && f ? `${c.success ? 'Trap avoided' : 'Trap triggered'}: ${f.name}` : `Check ${ok ? 'success' : 'failure'}: ${String(c.what || '').replace(/^Hidden /, '')}`;
-        add('check', ok ? 'good' : 'bad', text);
+        const notice = c.by === 'engine' && ['arrival stealth', 'local stealth', 'movement stealth'].includes(c.what)
+            ? stealthNotice(after, content, c) : null;
+        add('check', ok ? 'good' : 'bad', notice || text);
         // a stealth record carries its score as actor_score (no stat, no actor)
         const score = c.stat ? `${c.stat} ${c.actor}` : Number.isFinite(c.actor_score) ? String(c.actor_score) : '';
         if (Number.isInteger(c.roll)) details.push(`${String(c.what || '').replace(/^Hidden /, '').slice(0, 60)}: ${score ? `${score} ` : ''}against ${c.opposition} · ${c.chance} % · d100 ${c.roll}`);

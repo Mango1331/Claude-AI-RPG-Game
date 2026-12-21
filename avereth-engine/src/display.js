@@ -1,3 +1,4 @@
+import { stealthNotice, visibleHere } from './ui/model/visibility.js';
 import {fieldContactText} from './v4/battlefield.js';
 import { encounterArea } from './v4/domain.js';
 import { shotText } from './v4/ammo.js';
@@ -39,7 +40,7 @@ export function turnPanel(state, content) {
     const o = state.last?.outcome;
     const lines = [];
     if (o?.kind === 'combat') lines.push(...combatLines(state, content, o));
-    if (o?.kind === 'check' && o.check) lines.push(checkLine(o.check));
+    if (o?.kind === 'check' && o.check) lines.push(...checkLines(state, content, o.check));
     if (o?.kind === 'note' && o.notice) lines.push(sys(o.notice));
     lines.push(...planLines(o));
     return lines.join('\n');
@@ -258,7 +259,7 @@ export function worldPanel(state, content, reply = {}) {
         const tactical = new Set(tacticalHere(reply.state));
         const revealed = (reply.state.scene?.present || []).filter((id) => {
             const e = reply.state.entities?.[id];
-            if (!e || !tactical.has(id)) return false;
+            if (!e || !tactical.has(id) || !visibleHere(reply.state, id)) return false;
             // U28-17 (User28 T51/T53): a creature the engine set into the scene with his message, before the narration
             // (the quarry his hunt found), is revealed by this narration as well; its presence began this turn
             // (scene.since), so a later turn does not announce it again
@@ -277,7 +278,7 @@ export function worldPanel(state, content, reply = {}) {
     }
     if (o?.kind === 'v4') lines.push(...commandLines(o), ...paymentCardLines(reply.state || state, content));
     else if (o?.kind === 'combat') lines.push(...combatLines(state, content, o));
-    else if (o?.kind === 'check' && o.check) lines.push(checkLine(o.check));
+    else if (o?.kind === 'check' && o.check) lines.push(...checkLines(state, content, o.check));
     else if (o?.kind === 'note' && o.notice) lines.push(sys(o.notice));
     lines.push(...planLines(o));
     // a record of before Arch-Paket 4 (a world reading that failed without booking anything)
@@ -289,8 +290,9 @@ export function worldPanel(state, content, reply = {}) {
         lines.push(...changeLines(state, reply.state, content, reply.opened ? reply.events.slice(0, reply.opened.from) : reply.events));
         const check = reply.events.find((e) => e.t === 'check.recorded' && e.d.by === 'narrator');
         if (check) lines.push(sys(`CHECK — ${check.d.what}${check.d.stat ? ` (${check.d.stat})` : ''}: d100 ${check.d.roll} → ${check.d.success ? 'SUCCESS' : 'FAILURE'} (as the story judged it)`));
-        const arrivalStealth = reply.events.find(e => e.t === 'check.recorded' && e.d.by === 'engine' && e.d.what === 'arrival stealth');
-        if (arrivalStealth) lines.push(checkLine(arrivalStealth.d));
+        const stealth = reply.events.find(e => e.t === 'check.recorded' && e.d.by === 'engine' &&
+            ['arrival stealth', 'local stealth'].includes(e.d.what))?.d;
+        if (stealth) lines.push(...checkLines(reply.state, content, stealth));
     }
     for (const x of reply.system || []) lines.push(sys(String(x).replace(/[<>`]/g, '')));
     // .287 (V4): a refusal without consequence stays out of the count – the changed flag of a thread that is no request or plan
@@ -462,9 +464,14 @@ function planLines(o) {
     return out;
 }
 
-function checkLine(c) {
-    if (c.automatic) return sys(`CHECK — ${c.label}: automatic success (${String(c.note || 'uncontested').replace(/ \(automatic, no roll\)$/, '')})`);
-    return sys(`CHECK — ${c.label}: ${c.chance}% · d100 ${c.roll} → ${c.success ? 'SUCCESS' : 'FAILURE'}`);
+function checkLines(state, content, c) {
+    const lines = [];
+    const notice = stealthNotice(state, content, c);
+    if (notice) lines.push(sys(notice.replace(/[<>`]/g, '')));
+    const label = c.observer && !visibleHere(state, c.observer) ? 'Stealth' : c.label;
+    if (c.automatic) lines.push(sys(`CHECK — ${label}: automatic success (${String(c.note || 'uncontested').replace(/ \(automatic, no roll\)$/, '')})`));
+    else lines.push(sys(`CHECK — ${label}: ${c.chance}% · d100 ${c.roll} → ${c.success ? 'SUCCESS' : 'FAILURE'}`));
+    return lines;
 }
 
 function combatLines(state, content, o) {

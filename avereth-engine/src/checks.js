@@ -15,9 +15,12 @@ export function checkChance(actor, opposition, actorMods = [], oppMods = []) {
 }
 
 /** Resolve one check with a d100 from the campaign Dice. */
-export function resolveCheck(dice, { label, actor, opposition, actorMods = [], oppMods = [], note = null }) {
+export function resolveCheck(dice, scores) {
+    return checkWithRoll(dice.d100(scores.label), scores);
+}
+
+function checkWithRoll(roll, { label, actor, opposition, actorMods = [], oppMods = [], note = null }) {
     const c = checkChance(actor, opposition, actorMods, oppMods);
-    const roll = dice.d100(label);
     return { label, actor_score: c.actor, opposition: c.opposition, chance: c.chance, roll, success: roll <= c.chance, note };
 }
 
@@ -29,39 +32,47 @@ export function detectionScore(state, content, id) {
     return content.rules.checks.creature_detection?.value ?? 5;
 }
 
+/** A companion hides with Alaric and is never an opposing observer. */
+export function stealthObservers(state) {
+    const own = new Set(companionsHere(state));
+    return state.scene.present.filter(id => id !== 'pc' && !own.has(id) && state.entities[id] && state.entities[id].status !== 'dead');
+}
+
 /**
  * Declared stealth vs every present observer (one opposed check against the best Detection Score).
  * Success: Alaric is concealed; observers who were not already aware stay/become unaware, aware ones lose track
  * (suspicious). Failure: the best observer notices him (aware), the others become suspicious.
  * With nobody present the action is automatic (Core #7: uncontested -> no roll).
  */
-export function stealthEvents(state, content, dice, { mods = [] } = {}) {
-    // .277 (User21 R2-03): his own party here hides with him; they are never the opposing observers and what they know
-    // of him stays as it is. With only them here the action is automatic, as with nobody present.
-    const own = new Set(companionsHere(state));
-    const observers = state.scene.present.filter((id) => id !== 'pc' && !own.has(id) && state.entities[id] && state.entities[id].status !== 'dead');
-    const pc = { stats: effectiveStats(state.entities.pc.sheet, content) };
+export function stealthEvents(state, content, dice, { mods = [], roll = null } = {}) {
+    const observers = stealthObservers(state);
     const concealedOthers = state.scene.concealed.filter((x) => x !== 'pc');
     if (!observers.length) {
         return {
             events: [{ t: 'scene.concealed', d: { ids: [...concealedOthers, 'pc'] } }],
-            check: { label: 'Stealth', automatic: true, success: true, note: own.size ? 'only his own party here (automatic, no roll)' : 'nobody present to notice (automatic, no roll)' },
+            check: { label: 'Stealth', automatic: true, success: true, note: companionsHere(state).length ? 'only his own party here (automatic, no roll)' : 'nobody present to notice (automatic, no roll)' },
         };
     }
-    let best = observers[0];
-    for (const id of observers) if (detectionScore(state, content, id) > detectionScore(state, content, best)) best = id;
+    const pc = effectiveStats(state.entities.pc.sheet, content);
+    let best, opposition = -Infinity;
+    for (const id of observers) {
+        const score = detectionScore(state, content, id);
+        if (score > opposition) { best = id; opposition = score; }
+    }
     // The trigger is a visible creature within tactical range. A civilian,
     // a distant or hidden contact or an empty road cannot create this cue.
     // The opposed roll still uses the best observer and is drawn exactly once.
     const near=observers.some(id=>state.entities[id].kind==='creature' &&
         !concealedOthers.includes(id) && ['ENGAGED','SHORT','MEDIUM'].includes(state.scene.positions?.[id]?.band));
     const armor=near ? sheetSneakPct(state.entities.pc.sheet,content) : 0;
-    const check = resolveCheck(dice, {
-        label: `Stealth (AGI ${pc.stats.AGI}) vs Detection of ${state.entities[best].name || state.entities[best].descriptors?.[0] || best} (PER ${detectionScore(state, content, best)})`,
-        actor: pc.stats.AGI, opposition: detectionScore(state, content, best),
+    const scores = {
+        label: `Stealth (AGI ${pc.AGI}) vs Detection of ${state.entities[best].name || state.entities[best].descriptors?.[0] || best} (PER ${opposition})`,
+        actor: pc.AGI, opposition,
         actorMods: armor ? [...mods,armor] : mods,
         note: armor ? 'Nearby creature · armor '+armor+'% to stealth AGI' : null,
-    });
+    };
+    const check = checkWithRoll(roll ?? dice.d100(scores.label), scores);
+    check.observer = best;
     const events = [];
     if (check.success) {
         events.push({ t: 'scene.concealed', d: { ids: [...concealedOthers, 'pc'] } });
@@ -74,8 +85,8 @@ export function stealthEvents(state, content, dice, { mods = [] } = {}) {
 }
 
 /** The existing opposed check, recorded once at the action's actual place/step. */
-export function bookStealth(state, content, dice, emit, detail) {
-    const r = stealthEvents(state, content, dice);
+export function bookStealth(state, content, dice, emit, detail, roll = null) {
+    const r = stealthEvents(state, content, dice, { roll });
     r.events.forEach(emit);
     emit({ t: 'check.recorded', d: { ...r.check, by: 'engine', ...detail } });
     return r;

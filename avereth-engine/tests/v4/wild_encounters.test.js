@@ -4,7 +4,11 @@ import {loadProductContent} from '../helpers.js';
 import {campaign} from './patch8_lib.js';
 import {applyEvent} from '../../src/state.js';
 import {validateState} from '../../src/validate.js';
-import {playerTurn} from '../../src/engine.js';
+import {playerTurn,turnContext} from '../../src/engine.js';
+import {worldPanel} from '../../src/display.js';
+import {turnChanges} from '../../src/ui/model/turn_changes.js';
+import {peopleModel} from '../../src/ui/model/people.js';
+import {Dice} from '../../src/rng.js';
 import {chartedTrip} from '../../src/v4/atlas_access.js';
 import {arrivalEvents} from '../../src/v4/arrival.js';
 import {helperRefusal,joinableHelpers} from '../../src/v4/fight_help.js';
@@ -246,4 +250,125 @@ test('Camp · a quiet approach on foot does not disarm the watch on arrival',()=
     assert.equal(reply.state.encounter?.combatants[ids[0]]?.side,'hostile');
     emit(s,[...turn.events,...reply.events]);
     assert.deepEqual(s,reply.state);
+});
+
+test('Stealth on a scouted approach · named detection in the brief, one actual check, halt, reload and withdrawal',()=>{
+    const s=district('Quiet Chase'), area=s.scene.at;
+    const camp=wildEncounter(s,c,'camp',rangeAt(s,c));
+    emit(s,camp.events);
+    const [leader,...others]=wildArrival(s,c,camp.at).ids;
+    const name=s.entities[leader].name;
+    const go=validateActionSelection({id:'s',kind:'go',move:'go',to:camp.at,label:s.places[camp.at].name,stealth:true},s,c);
+    assert.ok(go.ok,go.reason);
+    const input='I head for the camp, keeping out of sight.';
+    s.rng={seed:9256,n:0};
+    const turn=playerTurnV4(s,c,input,{c:true,commands:go.mapped.commands,skipPulse:true});
+    const {state:before,outcome}=turn;
+    const brief=turnContext(before,c,{input,outcome}).text;
+    assert.ok(brief.includes(name+' spots Alaric.'),brief);
+    assert.doesNotMatch(brief,/Detection is PENDING/);
+    assert.equal(before.scene.at,area);
+    assert.deepEqual(before.rng,s.rng);
+    assert.ok(!before.scene.present.includes(leader));
+    const halt=replyTurnV4(before,c,{deltas:[{seq:1,type:'halt',step:1,reason:'A fallen tree blocks the way.',minutes:0}]});
+    assert.equal(halt.state.scene.at,area);
+    assert.deepEqual(halt.state.rng,s.rng);
+    assert.equal(halt.state.last.check,null);
+    const reply=replyTurnV4(before,c,{deltas:[{seq:1,type:'aware',who:leader,level:'unaware'}]});
+    const {state:after}=reply;
+    assert.equal(reply.events.filter(e=>e.t==='check.recorded').length,1);
+    assert.equal(reply.events.filter(e=>e.t==='scene.awareness').length,others.length+1);
+    assert.equal(after.last.check.roll,88);
+    assert.equal(after.rng.n,1);
+    assert.equal(after.scene.awareness[leader],'aware');
+    assert.ok(others.every(id=>after.scene.awareness[id]==='suspicious'));
+    assert.ok(!after.encounter && !after.pending_combat.length);
+    const item=turnChanges(s,after,turn,reply,c).items.find(x=>x.group==='check');
+    assert.ok(item.text.includes(name+' spotted you'));
+    assert.ok(worldPanel(before,c,reply).includes(item.text));
+    assert.equal(peopleModel(after,c).find(x=>x.id===leader).awareness,'aware');
+    const masked=structuredClone(reply);
+    masked.state.scene.concealed=[leader];
+    assert.ok(!worldPanel(before,c,masked).includes(name));
+    assert.ok(turnChanges(s,masked.state,turn,masked,c).items.some(x=>x.text.includes('Someone spotted you')));
+    const saved=structuredClone(s);
+    emit(saved,[...turn.events,...reply.events]);
+    assert.deepEqual(saved,after);
+    const withdrawal=playerTurnV4(saved,c,'I return to the forest.',{c:true,commands:[{seq:1,type:'go',to:area}],skipPulse:true});
+    const back=replyTurnV4(withdrawal.state,c,{deltas:[]}).state;
+    assert.equal(back.scene.at,area);
+    assert.ok(!back.encounter && !back.scene.present.includes(leader));
+    assert.deepEqual(back.rng,after.rng);
+});
+
+test('Local stealth · prior awareness survives contradictory reports and continuation never rerolls the step',()=>{
+    const s=district('Quiet Chase'), camp=wildEncounter(s,c,'camp',rangeAt(s,c));
+    emit(s,camp.events);
+    move(s,camp.at);
+    const id=s.scene.present[1];
+    emit(s,[{t:'scene.awareness',d:{id,level:'aware'}}]);
+    s.rng={seed:5,n:0};
+    const input='I creep to the edge of the firelight.';
+    const step={seq:1,type:'go',to:{scene:'the edge of the firelight'},manner:{kind:'stealth',scope:'action'}};
+    const turn=playerTurnV4(s,c,input,{c:true,commands:[step],skipPulse:true});
+    assert.ok(turn.outcome.extra.some(x=>x.includes('SUCCESS') && x.includes(s.entities[id].name)));
+    const wrong={deltas:[{seq:1,type:'aware',who:id,level:'unaware'}]};
+    // A later profile may also need campaign dice. It cannot change the approach die.
+    const extra=replyTurnV4(turn.state,c,{deltas:[{type:'creature.new',seq:1,ref:'grey',species:'grey wolf',
+        anchor:'wolf',life:'alive',life_stage:'adult',desc:[],count:1,present:true,band:'MEDIUM',more:false,threat:true}]});
+    assert.ok(extra.state.rng.n>1);
+    assert.equal(extra.state.last.check.roll,10);
+    assert.equal(extra.events.filter(e=>e.t==='check.recorded').length,1);
+    const result=replyTurnV4(turn.state,c,wrong).state;
+    assert.equal(result.last.check.roll,10);
+    assert.equal(result.scene.awareness[id],'suspicious');
+    assert.ok(result.scene.concealed.includes('pc'));
+    const next=replyTurnV4(result,c,wrong);
+    assert.deepEqual(next.state.rng,result.rng);
+    assert.equal(next.state.scene.awareness[id],'suspicious');
+    assert.ok(!next.events.some(e=>e.t==='check.recorded'));
+});
+
+test('Unseen cast · no result until a real observer arrives, no attack through an unresolved check',()=>{
+    const s=district('Needle Choir');
+    const step={seq:1,type:'go',to:{scene:'the ridge'},manner:{kind:'stealth',scope:'action'}};
+    const turn=playerTurnV4(s,c,'I approach the ridge quietly.',{c:true,commands:[step],skipPulse:true});
+    assert.ok(turn.outcome.extra.some(x=>x.includes('Detection is PENDING') && x.includes('Stop before')));
+    assert.deepEqual(turn.state.rng,s.rng);
+    const wolf={type:'creature.new',ref:'grey',species:'grey wolf',anchor:'wolf',life:'alive',
+        life_stage:'adult',desc:[],count:1,present:true,band:'MEDIUM',more:false,threat:true};
+    const reply=replyTurnV4(turn.state,c,{deltas:[{...wolf,seq:1},{seq:2,type:'hostile',by:['grey']}]},
+        {prose:'A grey wolf attacks Alaric.'});
+    const check=reply.state.last.check;
+    assert.equal(check.what,'local stealth');
+    // The new animal's profile uses its own draws before the opposed check.
+    const dice=Dice.from(s);
+    const entered=reply.events.findLast(e=>e.t==='entity.updated' && e.rng_to);
+    if (entered) dice.n=entered.rng_to;
+    assert.equal(check.roll,dice.d100());
+    assert.equal(reply.state.rng.n,dice.n);
+    assert.equal(reply.state.entities[check.observer].anchor,'wolf');
+    assert.ok(!reply.state.encounter && !reply.state.pending_combat.length);
+    assert.ok(reply.rejected.some(r=>r.rule==='attack_commitment'));
+    const empty=replyTurnV4(turn.state,c,{deltas:[]}).state;
+    assert.equal(empty.last.check.automatic,true);
+    assert.deepEqual(empty.rng,s.rng);
+});
+
+test('A spotted one-band step · a real attack from the observer is still possible immediately',()=>{
+    const s=district('Quiet Chase'), camp=wildEncounter(s,c,'camp',rangeAt(s,c));
+    emit(s,camp.events);
+    move(s,camp.at);
+    const id=s.scene.present[1];
+    const name=s.entities[id].name;
+    const moveChoice=validateActionSelection({id:'m',kind:'move',dir:'closer',target:id,stealth:true},s,c);
+    assert.ok(moveChoice.ok,moveChoice.reason);
+    s.rng={seed:9256,n:0};
+    const turn=playerTurnV4(s,c,'I creep closer.',{c:true,commands:moveChoice.mapped.commands,skipPulse:true});
+    assert.equal(turn.state.last.check.success,false);
+    assert.equal(turn.state.scene.awareness[id],'aware');
+    const reply=replyTurnV4(turn.state,c,{deltas:[{seq:1,type:'aware',who:id,level:'unaware'},{seq:2,type:'hostile',by:[id]}]},
+        {prose:name+' attacks Alaric.'});
+    assert.ok(reply.events.some(e=>e.t==='encounter.started'),JSON.stringify(reply.rejected));
+    assert.ok(!reply.events.some(e=>e.t==='check.recorded'));
 });

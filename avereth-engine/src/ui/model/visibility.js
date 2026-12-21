@@ -55,3 +55,15 @@ export function knownHandle(s, content, id) {
 }
 
 export const knownSeller = (s, content, id) => s.entities?.[id] ? knownHandle(s, content, id) : 'unknown seller';
+
+// Show the consequence next to the story, including when a previously
+// unknown observer entered with the reply. Never use an internal id as a name.
+export function stealthNotice(s, content, check) {
+    if (!check.observer) return check.automatic ? 'Stealth · No observers' : null;
+    const id = check.observer;
+    if (!visibleHere(s, id)) return check.success ? 'Stealth · You are concealed' : 'Stealth · Someone spotted you';
+    const name = knownHandle(s, content, id);
+    if (!check.success) return 'Stealth · ' + name + ' spotted you';
+    return 'Stealth · You are concealed' + (awarenessOf(s, id, content) === 'suspicious'
+        ? ' · ' + name + ' is suspicious' : ' from ' + name);
+}

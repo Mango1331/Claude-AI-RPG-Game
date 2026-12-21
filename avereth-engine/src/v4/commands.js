@@ -78,6 +78,7 @@ import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field
 import { pauseSafety, pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, selfPractice, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
+import { stealthBrief, detectionResult, sneaking } from './stealth.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, keyOf, placeState, featuresAt } from './features.js';
 import { anchorsHere, bindableNow, bindAnchorEvents } from './anchors.js';
 import { contractThings, namesThing } from './recovery.js';
@@ -1056,11 +1057,10 @@ function termsLine(s, terms, here, alone) {
 }
 
 // A manner belongs to this authorized leg, never a separate hide at its departure point.
-function travelManner(c, go, ctx) {
-    if (!c.sneak && c.manner?.kind !== 'stealth') return;
+function travelManner(c, go) {
+    if (!sneaking(c)) return;
     if (c.sneak) go.sneak = true; // linked .155 plans keep their recorded form
     if (c.manner) go.manner = { ...c.manner };
-    ctx.extra.push(`SNEAKING TRAVEL — movement and its approach are one action. ${c.manner?.scope === 'destination' ? 'Travel normally until the actual established destination is reached; no hiding or Detection roll at the source or an earlier interruption.' : 'The quiet approach applies to this actual leg, not to future journeys.'} Detection is PENDING: the engine checks against actual occupants after confirmed arrival and Dungeon population. A blocked way stays blocked. Do not invent discovery, guaranteed concealment, Ambush, further movement or an attack before the check.`);
 }
 
 /**
@@ -1282,7 +1282,7 @@ const HANDLERS = {
             stepCompany(s, go, c, envx);
             ctx.auth.go = go;
             ctx.auth.gos.push(go);
-            travelManner(c, go, ctx);
+            travelManner(c, go);
             ctx.auth.roam = true;
             ctx.auth.timeCap = Math.max(ctx.auth.timeCap, goal.place ? content.rules.time.travel_cap_min : content.rules.time.unknown_place_cap_min);
             ctx.expectedKeys[String(c.seq)] = 'go';
@@ -1312,7 +1312,7 @@ const HANDLERS = {
         stepCompany(s, go, c, envx);
         ctx.auth.go = go;
         ctx.auth.gos.push(go);
-        travelManner(c, go, ctx);
+        travelManner(c, go);
         ctx.auth.roam = true;
         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, content.rules.time.travel_cap_min);
         const leg = roadLeg(s, content, c, ctx, go, emit);
@@ -1425,7 +1425,7 @@ const HANDLERS = {
             if (c.within) return {status:'refused', reason:'focus in another place', line:`CANNOT GO — a local approach stays in this scene; "${focus.slice(0, 80)}" was placed in ${s.places[c.within] ? placeName(s, c.within) : 'another place'}, where he is not. Nothing moved.`};
             // Arch-Paket 3 (§13.4.3): a step within the place he is at (up to a thing, by the fire, up to his room) is no way of his:
             // nothing is booked for it but the time of what he does there, and he stays at the place he is at
-            const stealth = c.manner?.kind === 'stealth' || !!c.sneak;
+            const stealth = sneaking(c);
             // Arch-P5 fix (category A, a regression of Arch-Paket 3; §13.1 P: Würfe): his sneaking step within the place is
             // checked against the actual observers there (world.js: local stealth), as his local step was until Arch-Paket 3
             // (auth.local with stealth); it is still no way of his – nothing else of it is booked
@@ -1434,7 +1434,7 @@ const HANDLERS = {
             // step into (a shop, a landmark) is where he is (world.js entryLine); nothing beyond this place is reached
             const open = ['settlement', 'district', 'wilderness', 'region'].includes(s.places[origin]?.kind) && !dungeonOf(s, origin) && envx?.c;
             const reach = open ? `he stays in ${placeName(s, origin)}: where the story has him step into a place of it there (a shop, a landmark), he is there; no place beyond ${placeName(s, origin)} is reached by this step.` : `he stays at ${placeName(s, origin)}; no other place is reached by this step.`;
-            return { status: 'resolved', reason: 'within the place', line: `MOVES — to ${focus.slice(0, 120)}, within ${placeName(s, origin)}: ${reach}${stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}` };
+            return { status: 'resolved', reason: 'within the place', line: `MOVES — to ${focus.slice(0, 120)}, within ${placeName(s, origin)}: ${reach}` };
         }
         // §7.1 (review of E3, L10): a go to null whose sign binds nothing where this step sets out from (a later step of his
         // message, away from that sign) names no destination at all: no way to "somewhere"; a reply that moves him is refused
@@ -1648,7 +1648,7 @@ const HANDLERS = {
         const only = plan ? termsLine(s, cond, origin, c.alone === true && !!go.followers?.length) : '';
         ctx.auth.go = go;
         ctx.auth.gos.push(go);
-        travelManner(c, go, ctx);
+        travelManner(c, go);
         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, cap);
         ctx.expectedKeys[String(c.seq)] = 'go';
         if (startsJourney) {
@@ -2977,7 +2977,7 @@ function moveStep(s, content, c, ctx, emit, envx) {
     if (c.manner?.kind === 'stealth' && !s.encounter && !s.pending_combat.length) {
         const r = bookStealth(s, content, envx.dice, emit, { what: 'movement stealth', at: s.scene.at, turn: s.turn, seq: c.seq });
         ctx.engineLines.push(`STEALTH — ${r.check.success ? 'SUCCESS' : 'FAILURE'}${r.check.automatic ? ' (no observers, automatic)' : ` · d100 ${r.check.roll} / ${r.check.chance}%`}${r.check.note && !r.check.automatic?' · '+r.check.note:''}; use the engine observer awareness. No attack or further step was chosen.`);
-        ctx.extra.push('LOCAL STEALTH — the existing one-band step and its Detection result are booked. Do not replace it with hiding in place, another movement or a guaranteed Ambush. Detection alone is not an attack.');
+        ctx.extra.push('LOCAL STEALTH — the one-band step is booked. ' + detectionResult(s, content, r) + ' No further movement or guaranteed Ambush. Detection alone starts no fight.');
     }
     return { status: 'resolved', line: `MOVES — one step ${c.dir === 'away' ? 'back from' : 'closer to'} ${moved.map((x) => `${label(x.id)} (${x.from} → ${x.to})`).join(', ')}: the engine's distances now; tell the step and how they answer it, and put no one nearer or farther than this.` };
 }
@@ -3514,6 +3514,8 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     // C §4.7): a direct control (native_actions.js, panelUnlessOpen) is narrated only when its window opens, else it ends as
     // a system panel no narrator reads: no hint is chosen then, so none is recorded or locked as offered
     if (envx.c && !(envx.panelUnlessOpen && !ctx.auth.pulse?.open)) hintFinish(s, content, ctx, { on: envx.hintSlot !== false });
+    const stealth = stealthBrief(s, content, ctx.auth, envx.dice);
+    if (stealth) ctx.extra.push(stealth);
     delete ctx.pulse;
     delete ctx.env;
     delete ctx.searchAt;

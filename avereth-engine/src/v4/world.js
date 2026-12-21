@@ -28,7 +28,8 @@ import { questVisible } from '../content.js';
 // opens exactly as in V3 (engine.js openCommitted). Places, time, objects, offers, coin, coercion and quests are V4
 // handlers. Nothing here can change what the player's commands resolved.
 import { resolveCommands, useItem } from './commands.js';
-import { bookStealth } from '../checks.js';
+import { bookStealth, stealthObservers } from '../checks.js';
+import { sneaking, detectionResult } from './stealth.js';
 import { transferCargo, deliveryStatus, deliveryObjectives, confirmDelivery, additionalContainerReturn } from './delivery.js';
 import { Dice } from '../rng.js';
 import { applyEvent } from '../state.js';
@@ -545,7 +546,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const nearbyCamp = () => s.places[s.scene.at]?.parent === camp.origin && normText(s.places[s.scene.at].name) === normText(camp.name);
     const campAt = () => camp && !camp.far && (s.scene.at === camp.at || (camp.approach && nearbyCamp()));
     const newlySeen = [];
-    const stealthGos = (auth.gos || []).filter(g => g.sneak || g.manner?.kind === 'stealth');
+    const stealthGos = (auth.gos || []).filter(sneaking);
     let stealthGo = null;
     // Prototype C: the turn the planner read (a story turn: auth.c; a V3-routed one: the outcome's c)
     const cPath = !!(auth.c || outcome.c);
@@ -818,6 +819,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         return stealthGos.findLast(g => lastReached <= all.indexOf(g)
             && (g.manner?.scope === 'destination' ? reached(g) : all.length === 1 || reached(g))) || null;
     };
+    // A continuation reads this turn's result. It cannot grant a second attempt.
+    const bookedStealth = state.last?.check?.by === 'engine' && state.last.check.turn === state.turn &&
+        ['arrival stealth', 'local stealth', 'movement stealth'].includes(state.last.check.what) ? state.last.check : null;
+    const stealthStep = () => {
+        if (s.encounter || bookedStealth) return null;
+        if (stealthGo && stealthAt === s.scene.at && s.scene.at !== transit &&
+            (s.scene.at !== startAt || (stealthGo.booked && s.scene.at === stealthGo.to))) return stealthGo;
+        return auth.sneak?.at === s.scene.at ? auth.sneak : null;
+    };
     let freshPart = null; // Patch 8: the new part of a Living Dungeon this reply brought him into
     const conditionals = (outcome.conditionals || []).map((c) => ({ ...c, done: false }));
     const idOf = (ref, { returning = false, callName = true } = {}) => {
@@ -902,6 +912,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const actor = s.entities[id];
         if (!['npc', 'creature'].includes(actor?.kind) || !presentHere(id) || statusOf(s, id) === 'dead') {
             reject(d, 'attack_actor', 'an attack needs an identified living actor here');
+            return false;
+        }
+        if (stealthStep()) {
+            reject(d, 'attack_commitment', 'Detection is unresolved. An approach is not a combat commitment.');
             return false;
         }
         let reserve = null;
@@ -2062,6 +2076,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // the way of his with a stealthy manner whose place he reached (the arrival's opposed Stealth check, turn end)
     stealthGo = arrivalManner();
     stealthAt = stealthGo ? s.scene.at : null;
+    // The projected die is spent only at the actual approach, before any
+    // newly reported actor can consume it. Resolve against the complete cast
+    // at turn end. Empty scenes and unconfirmed destinations spend nothing.
+    const approach = stealthStep();
+    const approachRoll = approach && stealthObservers(s).some(id => !leavesInReply.has(id))
+        ? dice.d100('Stealth') : null;
     const allowed = new Set(fw.accept);
     // Arch-P4 (§13.7.3): a line the parser dropped is noted once, at its line; nothing that follows depends on it (no
     // cascade). A thing of his own TAKE whose line broke stays open: the TAKE takes no stand-in for it (custody, P)
@@ -2494,6 +2514,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const whos = wr.ids.filter(cPath ? presentHere : (who) => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d)); // Patch 7.2B: a group only with scope all
                 if (!whos.length && cPath) { const named = wr.ids.filter((x) => typeof x === 'string' && s.entities[x]); if (named.length) snap(d, 'presence', `${named.map((x) => entityLabel(s, x)).join(', ')} not here: awareness is only of those present`); }
                 if (!whos.length) break;
+                if (stealthStep() || bookedStealth?.at === s.scene.at || (outcome.kind === 'check' && outcome.check?.observer)) {
+                    snap(d, 'engine_owned', 'Stealth sets observer awareness for this step.');
+                    break;
+                }
                 if (d.level === 'aware' && s.scene.concealed?.includes('pc')) {
                     snap(d, 'engine_owned', 'the engine still has Alaric concealed');
                     break;
@@ -3473,13 +3497,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             (d.here===false || d.unseen || d.away))) staffGuildDesk(s,emit,reachedCounter);
     // Arrival resets visibility as always. Only now, after this room's complete population (including
     // the Living Dungeon fallback), can the existing opposed Stealth check resolve this one GO.
-    const arrivedStealth = stealthGo && stealthAt === s.scene.at && s.scene.at !== startAt && s.scene.at !== transit && !s.encounter;
-    // Arch-P5 fix (category A, a regression of Arch-Paket 3; §13.1 P: Würfe): his sneaking step within the place he is at
-    // (commands.js auth.sneak; "Detection awaits actual observers") is the opposed Stealth check against those present there,
-    // as the local stealth of his local step was until Arch-Paket 3 – when no sneaking way of his arrived this turn
-    const localStealth = !arrivedStealth && !!auth.sneak && auth.sneak.at === s.scene.at
-        && s.scene.present.some((id) => id !== 'pc' && statusOf(s, id) !== 'dead');
-    if (cPath && !arrivedStealth && !localStealth && !s.encounter && s.scene.at !== startAt &&
+    const detection = stealthStep();
+    if (cPath && !detection && !s.encounter && s.scene.at !== startAt &&
         s.scene.at !== transit && !s.scene.passage && !s.scene.concealed?.includes('pc')) {
         const root = trueDungeonOf(s, s.scene.at);
         let corrected = false;
@@ -3495,17 +3514,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         if (corrected) corrections.push('Ordinary arrival in sight of dungeon foes. Use engine awareness. Detection alone is not an attack.');
     }
-    if (arrivedStealth || localStealth) {
-        const r = bookStealth(s, content, dice, emit, { what: localStealth ? 'local stealth' : 'arrival stealth', at: s.scene.at, turn: s.turn, seq: localStealth ? auth.sneak.seq : stealthGo.seq });
+    if (detection) {
+        const localStealth = detection === auth.sneak;
+        const r = bookStealth(s, content, dice, emit, {
+            what: localStealth ? 'local stealth' : 'arrival stealth', at: s.scene.at, turn: s.turn, seq: detection.seq,
+        }, detection === approach ? approachRoll : null);
         if (r.check.success) {
             for (const p of [...s.pending_combat]) if (s.scene.present.includes(p.by) && s.scene.awareness[p.by] !== 'aware') {
                 emit({ t: 'combat.pending_cleared', d: { by: p.by } });
             }
         }
         if (r.check.note && !r.check.automatic) system.push(r.check.note);
-        corrections.push(`${localStealth ? 'LOCAL' : 'ARRIVAL'} STEALTH — ${placeName(s, s.scene.at)}: ${r.check.success ? 'SUCCESS; use the engine concealment and observer awareness, not an earlier narrated discovery' : 'FAILURE; use the engine observer awareness. Detection alone is not an attack'}. No further movement or attack was chosen.`);
+        corrections.push(`${localStealth ? 'LOCAL' : 'ARRIVAL'} STEALTH — ${placeName(s, s.scene.at)}. ${detectionResult(s, content, r)} Detection alone starts no fight.`);
     }
-    else if (stealthGos.some(g => g.manner?.scope === 'destination')) {
+    else if (!bookedStealth && stealthGos.some(g => g.manner?.scope === 'destination')) {
         system.push(`DESTINATION STEALTH NOT RESOLVED — current location: ${placeName(s, s.scene.at)}. The voluntary target arrival was not confirmed; no destination Detection result or future stealth permission was granted.`);
     }
     // .286 (GPT-OPT-05, C2-s286 T132): what follows is the engine's own turn end (perception, his introduction, the episode

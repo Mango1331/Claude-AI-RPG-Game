@@ -76,9 +76,15 @@ export class Dice {
         return u;
     }
 
+    /** Read the next d100 without spending it. A conditional approach can still be interrupted. */
+    peekD100() {
+        return Math.floor(uniform(this.seed, this.n) * 100) + 1;
+    }
+
     /** d100: integer 1..100. */
     d100(label = 'd100') {
-        const value = Math.floor(this.next() * 100) + 1;
+        const value = this.peekD100();
+        this.n += 1;
         this.log.push({ kind: 'd100', label, value, n: this.n - 1 });
         return value;
     }

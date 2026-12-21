@@ -1,6 +1,6 @@
 # U42 · persönlicher Usertest A0 .336 – erster Freiweltversuch
 
-21.12.2026 · [Originale und Prüfsummen](originale/MANIFEST.json) · [Nutzerfeedback](originale/USERFEEDBACK.txt) · [Isolierte Gruppenprobe](GRUPPENPROBE.json) · [Vorgänger U41](../user-20261221-121844-335/REVIEW.md).
+21.12.2026 · [Originale und Prüfsummen](originale/MANIFEST.json) · [Nutzerfeedback](originale/USERFEEDBACK.txt) · [Isolierte Gruppenprobe](GRUPPENPROBE.json) · [Nachträgliches Nutzerfeedback und Diskussion](FEEDBACK_DISKUSSION.md) · [Vorgänger U41](../user-20261221-121844-335/REVIEW.md).
 
 **Persönlicher Spielgefühlbefund negativ.** Erneut Aufteilung einer gleichzeitig anwesenden Monstergruppe in zwei Encounters. Nicht als neue allgemeine Forschung oder Balancefrage behandeln. Gezielte Korrektur der gemeinsamen Gruppen-/Reaktionslogik empfohlen; daneben Entscheidung zur Sichtbarkeit vorbereiteter Abenteuer im Atlas. Keine Produktimplementierung durch GPT.
 

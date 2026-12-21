@@ -18,7 +18,14 @@ import { effectiveStats } from '../passives.js';
 
 export const DIFFICULTIES = ['trivial', 'easy', 'moderate', 'hard', 'very_hard', 'impossible'];
 export const STATS = ['STR', 'VIT', 'AGI', 'INT', 'PER', 'WIL'];
-export const AIMS = ['examine', 'pass', 'disable'];
+export const AIMS = ['approach', 'examine', 'pass', 'disable'];
+
+// A method or a stopping point does not authorize entering the hazard.
+export function crossingEvidence(c) {
+    if (typeof c.crossing !== 'string' || typeof c.quote !== 'string') return false;
+    const crossing = normText(c.crossing), method = normText(c.approach);
+    return !!crossing && normText(c.quote).includes(crossing) && !method.includes(crossing);
+}
 
 const STOP = new Set(['the', 'a', 'an', 'of', 'to', 'in', 'on', 'at', 'for', 'with', 'and', 'old', 'his', 'its', 'this', 'that', 'there', 'here']);
 /** The words that name a thing ("the old wooden bridge" → wooden, bridge). */
@@ -197,7 +204,11 @@ export function attemptEvents(s, content, dice, emit, c) {
     const f = typeof c.feature === 'string' ? s.features?.[c.feature] : null;
     const words = String(c.approach || c.quote || '').replace(/[<>`]/g, '').slice(0, 100);
     if (!f || f.hidden || !featuresAt(s, place).some((x) => x.id === f.id)) return { status: 'resolved', line: `DOES — "${words}": no obstacle or danger the engine holds here; his own action, told as it happens. It books nothing: no HP, MP, STA or possessions change by it.` };
-    const aim = AIMS.includes(c.aim) ? c.aim : 'pass';
+    const aim = c.aim;
+    if (!AIMS.includes(aim) || (aim === 'pass' && !crossingEvidence(c)))
+        return { status: 'refused', reason: 'scope', line: `STOP — no crossing of ${f.name} authorized. Nothing spent or rolled.` };
+    if (aim === 'approach')
+        return { status: 'resolved', line: `APPROACH — stop at his stated limit before ${f.name} (${f.id}). Do not enter, cross or trigger it. No roll, no change to the feature.` };
     const hidden = aim === 'examine' ? null : springHidden(s, content, dice, emit, { place, triggers: aim === 'pass' ? ['touch', 'cross'] : ['touch'], seq: c.seq, on: f.id });
     if (aim === 'examine') {
         emit(changed(s, f, {}, 'examined'));

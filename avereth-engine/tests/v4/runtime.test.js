@@ -268,3 +268,34 @@ test('Planner transport retry reuses the request, stale or cancelled input spend
         }
     }
 });
+
+test('WE-01 Linn M129: a stopping point does not authorize entering the hazard', async () => {
+    const g = await created();
+    const id = 'feat.2';
+    const f = { id, at:g.state().scene.at, name:'sunken flags past six sound paces', kind:'hazard', hidden:false,
+        status:'active', trigger:'cross', stat:'AGI', difficulty:'moderate', harm:'hp', history:[] };
+    rec(g.chat.findLast(m => rec(m)?.events)).events.push({t:'feature.set', d:{feature:f}});
+    const original = {seq:1,type:'attempt',feature:id,aim:'pass',approach:'on the line as far as the sixth flag',
+        stat:'AGI',tool:null,possible:null,quote:'i enter on the line as far as the sixth flag'};
+    async function trial(change) {
+        const chat = structuredClone(g.chat);
+        const command = {...original,...change};
+        chat.push({is_user:true,is_system:false,mes:command.quote,extra:{}});
+        const llm = async () => JSON.stringify({commands:[command]});
+        const result = await prepareGenerationAsync(chat,content,{llm});
+        const events = rec(chat.at(-1)).events;
+        return {action:result.action,events,state:foldChat(JSON.parse(JSON.stringify(chat))).state};
+    }
+    for (const change of [{},{crossing:original.approach},{crossing:'I cross the flags'}]) {
+        const blocked = await trial(change);
+        assert.equal(blocked.action,'not_executed');
+        assert.deepEqual(blocked.events,[]);
+    }
+    const stop = await trial({aim:'approach'});
+    assert.equal(stop.action,'context');
+    assert.equal(stop.state.features[id].status,'active');
+    assert.ok(!stop.events.some(e => ['feature.set','resource.changed','check.recorded'].includes(e.t)));
+    const cross = await trial({quote:'I cross the sunken flags on the line.',approach:'on the line',crossing:'cross the sunken flags'});
+    assert.equal(cross.action,'context');
+    assert.equal(cross.events.find(e => e.t === 'check.recorded')?.d.feature,id);
+});

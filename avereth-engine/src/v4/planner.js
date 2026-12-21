@@ -1,3 +1,4 @@
+import { AIMS, crossingEvidence } from './features.js';
 import {secureChoice} from './monster_patterns.js';
 import { hasPartner } from '../combat_roles.js';
 import {negotiationPlanText, surrenderWords} from './surrender.js';
@@ -70,7 +71,7 @@ const TRAVEL_RULES = [
     'A proposal, promise for later, request for directions, another person setting out, acceptance of help alone or refusal means no movement (travel_frame:"stay"). Viewing a map never moves him. Resolve returns via RECENT ROUTE, PLACES and EXITS. In dungeons use the room id beyond a named exit, {"new":"his words"} for unexplored ways. Clarify multiple fits.',
     'Use activity search for deliberate investigation, tracking prey or pursuing a specific local sign (keep the sign in what and quote). A rumour or ordinary looking is free. Distinguish travel to a site from a scene focus.',
     '- stealth {}: hiding here independently. For a quiet go, journey.continue or local move attach manner:{"kind":"stealth","scope":"action"} to that movement instead. For sneaking only upon arrival use scope "destination" on go or journey.continue. Include his manner in quote. A separate later hide remains separate. No manner on any other action, or during combat.',
-    '- attempt {feature, aim, approach, stat, tool, possible}: dealing with a FEATURES obstacle. aim "examine", "pass" or "disable" (including opening it). approach in his words, tool a held OBJECTS id, stat AGI balance, STR force, VIT endurance, PER senses, INT mechanism, WIL resolve, or null. possible false only if plainly impossible, else null.',
+    '- attempt {feature, aim, approach, crossing, stat, tool, possible}: aim "approach" to stop before a FEATURES obstacle or hazard at his stated limit, "examine" to inspect, "disable" to disarm or open. Only "pass" enters or crosses the danger itself: crossing must quote the exact words committing to that risk, otherwise null. approach is his separate method or limit, never authority to cross. tool a held OBJECTS id, stat AGI balance, STR force, VIT endurance, PER senses, INT mechanism, WIL resolve, or null. possible false only if plainly impossible, else null.',
     'Rest, sleep and wait are separate choices now. Overnight sleep lasts until morning. Asking for a bed or paying does not buy sleep or movement. An ordinary meal without an item is other and grants no rest.',
 ].join('\n');
 
@@ -384,12 +385,12 @@ const FIELDS = {
     secure:['quote'],
     flee: ['quote'],
     stealth: ['quote'],
-    attempt: ['feature', 'aim', 'approach', 'stat', 'tool', 'possible', 'quote'],
+    attempt: ['feature', 'aim', 'approach', 'crossing', 'stat', 'tool', 'possible', 'quote'],
     field: ['act', 'target', 'quote'],
     other: ['what', 'quote'],
     clarify: ['about', 'question', 'options'],
 };
-const NULLABLE = { use_skill: ['skill', 'target'], ability_world: ['skill', 'goal'], move: ['target'], attempt: ['approach', 'stat', 'tool', 'possible'] };
+const NULLABLE = { use_skill: ['skill', 'target'], ability_world: ['skill', 'goal'], move: ['target'], attempt: ['approach', 'crossing', 'stat', 'tool', 'possible'] };
 
 /**
  * Patch 9C-1: the learning arguments of an activity: only for train or study; learn a known Skill, a learning goal or a
@@ -649,7 +650,9 @@ export function parsePlan(answer, vocab, ctx, message) {
         }
         if (type === 'attempt') {
             if (!(isNew(c.feature) || (typeof c.feature === 'string' && features.has(c.feature)))) errors.push(`${at}: feature must be an id from FEATURES or {"new": "<the thing>"}`);
-            if (!['examine', 'pass', 'disable'].includes(c.aim)) errors.push(`${at}: aim must be "examine", "pass" or "disable"`);
+            if (!AIMS.includes(c.aim)) errors.push(`${at}: aim must be one of ${AIMS.join(', ')}`);
+            else if (c.aim === 'pass' ? !crossingEvidence(c) || !flat(message).includes(flat(c.crossing)) : c.crossing !== null)
+                errors.push(`${at}: only pass needs crossing, his exact words choosing to enter the danger. For a stop before it use aim approach and crossing null.`);
             if (!(c.stat === null || ['STR', 'VIT', 'AGI', 'INT', 'PER', 'WIL'].includes(c.stat))) errors.push(`${at}: stat must be STR, VIT, AGI, INT, PER, WIL or null`);
             if (!(c.tool === null || (typeof c.tool === 'string' && heldBefore(c.tool, c)))) errors.push(`${at}: tool must be the id of a thing Alaric holds (OBJECTS) or null`);
             if (!(c.possible === null || typeof c.possible === 'boolean')) errors.push(`${at}: possible must be false or null`);

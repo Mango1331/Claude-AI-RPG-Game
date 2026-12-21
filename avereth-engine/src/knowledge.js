@@ -37,6 +37,8 @@ export function socialSince(state, id) {
     const presence = state.scene?.since?.[id];
     return presence == null ? null : state.social?.since?.[id] ?? presence;
 }
+const shares = (m, x) => (m.who || []).includes(x) || (m.witnesses || []).includes(x);
+export const sharedMoment = (m, id) => shares(m, id) && shares(m, 'pc');
 /**
  * NPC E3 (R10): has this person shared a moment with Alaric before their current encounter began? Only then is what they
  * show now a later encounter, the one a lasting trait is kept from (src/v4/world.js anchorRefusal).
@@ -47,8 +49,7 @@ export function socialSince(state, id) {
  */
 export function sharedBefore(state, id) {
     const since = socialSince(state, id);
-    const shares = (m, x) => (m.who || []).includes(x) || (m.witnesses || []).includes(x);
-    return since != null && (state.memories || []).some((m) => (m.turn ?? Infinity) < since && shares(m, id) && shares(m, 'pc'));
+    return since != null && (state.memories || []).some((m) => (m.turn ?? Infinity) < since && sharedMoment(m, id));
 }
 /**
  * .282 K4 (S10, GPT-282-03; ENT-136, ENT-383): a meaningful later experience shared with this person in their current
@@ -60,17 +61,26 @@ export function sharedBefore(state, id) {
 export function sharedDevelopment(state, id) {
     const since = socialSince(state, id);
     if (since == null) return null;
-    const shares = (m, x) => (m.who || []).includes(x) || (m.witnesses || []).includes(x);
-    const sharedBy = (t) => (state.memories || []).some((m) => (m.turn ?? Infinity) < t && shares(m, id) && shares(m, 'pc'));
-    const out = [];
-    // .282 Gegenreview (area 4, no. 5): a fight fought to its end beside him – an ally who fled or surrendered did not
-    for (const m of state.memories || []) if (m.kind === 'combat' && m.fight && (m.fight.allies || []).includes(id) && !['fled', 'surrendered'].includes(m.fight.fates?.[id]) && (m.turn ?? -1) >= since) out.push({ turn: m.turn, kind: 'fight' });
-    for (const q of Object.values(state.quests || {})) {
-        if (q.status !== 'completed' || !Object.values(q.party_work || {}).flat().includes(id)) continue;
-        const done = (q.history || []).findLast((h) => h.status === 'completed');
-        if (done && done.turn >= since) out.push({ turn: done.turn, kind: 'contract' });
+    // If the latest qualifying experience has no earlier shared moment,
+    // none of the older candidates can have one. One pass, including ties.
+    let first = Infinity, latest = null;
+    const consider = (turn, kind) => {
+        if (turn >= since && (!latest || turn > latest.turn)) latest = { turn, kind };
+    };
+    for (const m of state.memories || []) {
+        if (sharedMoment(m, id)) first = Math.min(first, m.turn ?? Infinity);
+        const fight = m.fight;
+        if (m.kind !== 'combat' || !fight?.allies?.includes(id)) continue;
+        // The recorded end of the PC's participation is his death or exit.
+        if (fight.pc_dead || fight.when?.pc?.[1] != null || ['fled', 'surrendered'].includes(fight.fates?.[id])) continue;
+        consider(m.turn, 'fight');
     }
-    return out.filter((x) => sharedBy(x.turn)).sort((a, b) => b.turn - a.turn)[0] || null;
+    for (const q of Object.values(state.quests || {})) {
+        if (q.status !== 'completed' || !Object.values(q.party_work || {}).some(team => team?.includes(id))) continue;
+        const done = (q.history || []).findLast(h => h.status === 'completed');
+        if (done) consider(done.turn, 'contract');
+    }
+    return latest && first < latest.turn ? latest : null;
 }
 /** NPC E3: the anchor predicate (voice, manner, interest) a person's reported predicate names, or null. */
 export function anchorPredicate(p) {
@@ -797,7 +807,7 @@ export function pcIdentityFor(state, who) {
 
 /** Memories an entity can recall (it was a participant or witness). */
 export function memoriesOf(state, who) {
-    return state.memories.filter((m) => (m.who || []).includes(who) || (m.witnesses || []).includes(who));
+    return state.memories.filter(m => shares(m, who));
 }
 
 /**
@@ -807,7 +817,7 @@ export function memoriesOf(state, who) {
  * shared memory already tells is not told twice. Deleting the turn-in's message takes it away (event sourced).
  */
 export function momentsWith(state, id) {
-    const mems = memoriesOf(state, 'pc').filter((m) => (m.who || []).includes(id) || (m.witnesses || []).includes(id))
+    const mems = state.memories.filter(m => sharedMoment(m, id))
         .map((m) => ({ minute: m.minute ?? 0, turn: m.turn ?? 0, text: memoryText(state, m, 'pc') }));
     const turnIns = Object.entries(state.knowledge?.[id] || {})
         .filter(([fid, k]) => fid.startsWith('f.pc.completed.') && k.stance === 'knows' && k.source === 'witnessed'
@@ -820,14 +830,13 @@ export function momentsWith(state, id) {
 }
 
 // ------------------------------------------------------------------------------------------------ .278 C-0 history
-const both = (m, a, b) => { const all = [...(m.who || []), ...(m.witnesses || [])]; return all.includes(a) && all.includes(b); };
 // the day of a moment of the history ("D3"): a span of days reads by its days; the hour adds nothing to it
 const dayOf = (minute) => formatClock(minute ?? 0).split(' (')[0].split(',')[0].replace('Day ', 'D');
 const firstPart = (place) => String(place || '').split(' › ')[0].split(',')[0].trim();
 /** A narrated moment of this person and Alaric of their own (the person acts in it, not only one of a crowd named). */
 export function personalMoment(m, id) {
     const who = m.who || [];
-    return (m.kind || 'narrated') === 'narrated' && isMeaningful(m) && who.includes(id) && both(m, id, 'pc') && who.filter((x) => x !== 'pc').length <= 2;
+    return (m.kind || 'narrated') === 'narrated' && isMeaningful(m) && who.includes(id) && sharedMoment(m, id) && who.filter((x) => x !== 'pc').length <= 2;
 }
 /** The person's party spans as the fold keeps them (party.js reduceParty), or the one span of an older record. */
 const spansOf = (member) => (member ? (member.spans?.length ? member.spans : member.mode !== 'left' ? [{ from: null }] : []) : []);
@@ -843,7 +852,7 @@ const spansOf = (member) => (member ? (member.spans?.length ? member.spans : mem
  * one by one; the latest personal moment; the open agreements between them. Nothing the person did not live through.
  */
 export function sharedHistory(state, id, { viewer = id } = {}) {
-    const mems = (state.memories || []).filter((m) => both(m, id, 'pc'));
+    const mems = (state.memories || []).filter((m) => sharedMoment(m, id));
     const meeting = mems.find((m) => m.kind === 'meeting' && (m.who || []).includes(id));
     const member = state.party?.members?.[id];
     const fights = mems.filter((m) => m.kind === 'combat' && m.fight && (m.fight.allies || []).includes(id));
@@ -1051,7 +1060,7 @@ export function salience(state, id, index = null) {
 }
 /** The memory and thread features of salience for one person (their shared memories with Alaric, an open agreement). */
 function salienceFeatures(state, id) {
-    const mems = (state.memories || []).filter((m) => both(m, id, 'pc'));
+    const mems = (state.memories || []).filter((m) => sharedMoment(m, id));
     return {
         met: mems.length > 0,
         turning: mems.some((m) => (m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat'),
@@ -1066,26 +1075,33 @@ function salienceFeatures(state, id) {
  * every person from ONE pass over the memories and one over the threads: their history as Alaric witnessed it (what
  * KNOWN PEOPLE reads: the memories he witnessed that name them) and the features of salience. Nothing is rendered.
  */
-export function personIndex(state) {
+export function personIndex(state, { includeHistory = true } = {}) {
     const history = new Map(), feats = new Map();
     const feat = (id) => feats.get(id) || feats.set(id, { met: false, turning: false, personal: false, agreement: false, regard: false }).get(id);
     for (const m of state.memories || []) {
         if (m.regard?.holder) feat(m.regard.holder).regard = true;
-        if ((m.witnesses || m.seen || m.who || []).includes('pc')) {
+        if (includeHistory && (m.witnesses || m.seen || m.who || []).includes('pc')) {
             for (const id of new Set([...(m.who || []), ...(m.about || []), ...(m.witnesses || [])])) (history.get(id) || history.set(id, []).get(id)).push(m);
         }
-        const all = new Set([...(m.who || []), ...(m.witnesses || [])]);
-        if (!all.has('pc')) continue;
-        for (const id of all) {
+        if (!shares(m, 'pc')) continue;
+        const meaningful = isMeaningful(m);
+        for (const id of new Set([...(m.who || []), ...(m.witnesses || [])])) {
             const f = feat(id);
             f.met = true;
+            f.lastMet = m.minute;
+            if (meaningful) f.lastShared = m;
             if ((m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat') f.turning = true;
             if (personalMoment(m, id)) f.personal = true;
         }
     }
     for (const t of Object.values(state.threads || {})) {
         if (!['promise', 'debt'].includes(t.kind) || t.status !== 'open' || !(t.who || []).includes('pc')) continue;
-        for (const id of t.who) feat(id).agreement = true;
+        for (const id of t.who) {
+            const f = feat(id), old = f.latestAgreement;
+            f.agreement = true;
+            const newer = (t.updated?.turn ?? 0) - (old?.updated?.turn ?? 0);
+            if (!old || newer > 0 || (!newer && String(t.id).localeCompare(String(old.id)) < 0)) f.latestAgreement = t;
+        }
     }
     const none = Object.freeze({ met: false, turning: false, personal: false, agreement: false, regard: false });
     return { history: (id) => history.get(id) || [], of: (id) => feats.get(id) || none };

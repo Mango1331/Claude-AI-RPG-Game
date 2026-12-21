@@ -524,6 +524,7 @@ function endLines(state, content, name, e, levelups = [], loot = null, rewardLin
     const fates = [...e.defeated.map((id) => `${name(id)} defeated`), ...e.escaped.filter((id) => id !== 'pc').map((id) => `${name(id)} escaped`)];
     if (e.pc_dead) fates.push(`${name('pc')} is dead`);
     if (e.reason==='negotiated') fates.push('settlement agreed');
+    for (const id of e.reunited || []) fates.push(name(id)+' reunited · waiting (Party → Follow)');
     if (e.pc_escaped) {
         fates.push(`${name('pc')} escaped`);
         for (const id of separatedThisTurn(state)) fates.push(name(id)+' left behind');

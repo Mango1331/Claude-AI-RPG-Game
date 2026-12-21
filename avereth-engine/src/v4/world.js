@@ -39,13 +39,13 @@ import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 import { conflictReference, helperRefusal } from './fight_help.js';
-import { leftBehind, separatedThisTurn } from './party_return.js';
+import { unavailableHere } from './party_return.js';
 import { helperNow } from '../combat.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
 import { engineGrantGroups, engineGrants, lootStackOf } from './loot.js';
 import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, sharedDevelopment, stanceShown, deniesOrRefuses, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName, PC_LOOK_FACT } from '../knowledge.js';
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
-import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
+import { firewall, pcWound, pcActIn, contractFactNote, POSSESSION_PREDICATES } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
 import { mayOpenFight, mayTake, attackCommitted, conflictsWithPcTarget } from './envelope.js';
 import {localAttacker} from './local_danger.js';
@@ -90,14 +90,16 @@ const reportedTrade = trade => ['smith', 'armor', 'arcane', 'herbs', 'loot', 'go
 // the predicates of a fight's moment (selective persistence: they end with the fight) and the words of a lasting mark
 const FIGHT_MOMENT = /^(?:behaviou?r|demeanou?r|position|posture|stance|gait|movement|motion|action|activity|last_attack|attack(?:ing)?|tactics?|mood|focus|wounded|bleeding|breathing|stamina|fatigue)$/;
 // Patch 3: the commands that make one of Alaric's own acts (a fact "pc ate …" after his own use is no news, no overreach)
-const ACT_COMMANDS = {
+const ACT_COMMANDS = Object.entries({
     '^(?:ate|eat|drank|drink|drunk|consum|used)': ['use'],
     '^(?:bought|buy|purchas|spent|paid)': ['trade', 'offer.accept', 'pay'],
     '^(?:sold|sell|traded|trade)': ['trade', 'offer.accept'],
     '^(?:dropped|drop|discard|left|abandon)': ['drop'],
     '^(?:gave|give)': ['give'],
     '^(?:hunt|caught|catch|gather|forag|picked|loot|butcher|skinn|cook|roast|craft|kill|slew)': ['activity', 'take', 'use'],
-};
+}).map(([re,types]) => [new RegExp(re), types]);
+const actedOn = (o,p) => ACT_COMMANDS.some(([re,types]) => re.test(p) &&
+    o.resolutions?.some(r => types.includes(r.type) && !['refused','clarify'].includes(r.status)));
 const LASTING_MARK = /\b(?:lost|loses|missing|severed|scar\w*|maimed|crippled|blinded|permanent\w*|tattoo\w*|brand\w*)\b/i;
 
 let OWNERSHIP_ASSERT = false;
@@ -165,29 +167,34 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [],
         const role = [truth(s, id, 'occupation')[0]?.o, e.traits, ...(e.descriptors || [])].filter(Boolean).join(' ');
         return /\bguild\b/i.test(role) || (!!hallOf(s, e.at || s.scene.at) && s.scene.present.includes(id) && /\b(?:clerk|registrar|receptionist|desk)\b/i.test(role));
     };
-    const names = new Map();
-    for (const e of Object.values(s.entities)) if (e.name) names.set(normText(e.name), e.id);
+    // Step-local projections. Only rules that consume them scan the cast or
+    // derive a character. A later delta sees the state at its own step.
+    let names, fight;
+    const named = ref => {
+        if (!names) {
+            names = new Map();
+            for (const e of Object.values(s.entities)) if (e.name) names.set(normText(e.name), e.id);
+        }
+        return names.get(normText(ref));
+    };
     const auth = o.auth || {};
     return {
         c: !!(auth.c || o.c), // Prototype C: the turn the planner read
         // Patch 3: the engine's mechanical state the story may not overwrite (src/v4/firewall.js)
         lifeOf: (ref) => {
-            const id = s.entities[ref] ? ref : names.get(normText(ref));
+            const id = s.entities[ref] ? ref : named(ref);
             const e = id && id !== 'pc' ? s.entities[id] : null;
             return e && (e.profile || s.encounter?.combatants?.[id]) ? (e.status === 'dead' ? 'dead' : 'alive') : null;
         },
         labelOf: (ref) => (s.entities[ref] ? entityLabel(s, ref) : null),
         // Patch 7.2C: a death of a fight the engine has not booked (src/v4/combat_truth.js)
-        combatClaim: combatTruth(s, content, chronicle, excludedFoes),
+        combatClaim: text => (fight ??= combatTruth(s, content, chronicle, excludedFoes))(text),
         // Hotfix 7.2.1: his Guild standing (a fact claiming a registration the engine has not booked is refused)
         pcRegistered: !!s.guild?.membership,
         creationComplete: s.mode !== 'creation' && s.creation?.step === 3,
-        pcHurt: (s.entities.pc?.sheet?.hp ?? 0) < deriveCharacter(s.entities.pc.sheet, content).maxHp,
-        actedOn: (p) => {
-            const done = new Set((o.resolutions || []).filter((r) => !['refused', 'clarify'].includes(r.status)).map((r) => r.type));
-            return Object.entries(ACT_COMMANDS).some(([re, types]) => new RegExp(re).test(p) && types.some((t) => done.has(t)));
-        },
-        isGuildPerson: (ref) => guildish(ref) || guildish(names.get(normText(ref))),
+        get pcHurt() { return (s.entities.pc?.sheet?.hp ?? 0) < deriveCharacter(s.entities.pc.sheet, content).maxHp; },
+        actedOn: p => actedOn(o,p),
+        isGuildPerson: (ref) => guildish(ref) || guildish(named(ref)),
         inGuildHall: !!hallOf(s, s.scene.at),
         boardFailed: o.board?.failed === true,
         isGuildPlace: ref => typeof ref === 'string' && !!s.places[ref] && !!hallOf(s, ref),
@@ -436,7 +443,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     answer = noRoleWords(answer);
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
     const contractNotes = [];
-    if (Array.isArray(answer?.deltas)) {
+    if (Array.isArray(answer?.deltas) && answer.deltas.some(d=>d?.type==='fact')) {
         const fctx = firewallContext(state, content, chronicle, [], untold, untoldTrade);
         const deltas = answer.deltas.map((d) => { const n = contractFactNote(d, fctx); if (n) contractNotes.push(n); return n || d; });
         if (contractNotes.length) answer = { ...answer, deltas };
@@ -455,7 +462,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // .286 (GPT-OPT-05, C2-s286 T132: "leave wrote memory"): the engine's perception – who sees him first, its knowledge and the
     // meeting memory (engine.js perceiveAll) – is the engine's own bookkeeping, never a write of the delta at whose step it runs
     // Arch-P4 (§13.4.6): once, at the end of the reply, for those present then; never across places (no perception set)
-    const perceive = () => { const was = step; step = { kind: 'engine' }; try { perceiveAll(s, emit); } finally { step = was; } };
+    function engineStep(run) {
+        const owner = step;
+        step = { kind: 'engine' };
+        try { return run(); } finally { step = owner; }
+    }
+    const perceive = () => engineStep(() => perceiveAll(s, emit));
     const settledAt = []; // .282 K3: the contracts settled on arriving at a hall in this reply (their report, below)
     // .282 K4: who goes and who comes in this reply as a whole (the plan's hearing reads them, not the delta order)
     const leavesInReply = new Set((answer?.deltas || []).filter((x) => x?.type === 'leave' && typeof x.who === 'string').map((x) => x.who));
@@ -480,11 +492,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * settlement; none in a Dungeon, out in an area or on the road. */
     const homeFor = (role, at) => placeBoundHome(s, role, at);
     let companyMove = null;
-    const watch = watchWindows(s, content, (judgement) => {
-        const owner = step;
-        step = { kind: 'engine' };
-        try { emit(judgement); } finally { step = owner; }
-    });
+    const watch = watchWindows(s, content, judgement => engineStep(() => emit(judgement)));
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
         const checked = OWNERSHIP_ASSERT && step.kind === 'delta';
@@ -524,7 +532,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Mechanikrunde N9 B: the System line of a card this reply makes, said at its end (a card his way on in the same reply
     // lapsed is told as lapsed, never offered for #pay)
     const cardLines = new Map();
+    const objectsNew = new Map(); // name -> object id, for object.move {new: name} of this answer
+    const refusedMoves = new Map();
     const reject = (d, rule, why) => {
+        // Includes advance refusals from the whole report, independent of
+        // line order, and refusals at the actual step of a conditional gift.
+        if (d?.type==='object.move' && rule==='pc_inventory') {
+            const id = typeof d.object==='string' ? d.object : objectRef(d.object)?.id;
+            if (id) refusedMoves.set(id,d.to);
+        }
         rejected.push({ seq: d?.seq ?? 0, type: d?.type ?? 'expected', rule, why });
         emit({ t: 'delta.rejected', d: { item: d, rule, reason: why } });
     };
@@ -577,8 +593,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     if (cPath && hallOf(s, s.scene.at) && !membership(s) && s.offers[REGISTRATION_OFFER]?.status !== 'open'
         && fw.reject.some((x) => x.rule === 'guild_canon_price' && (x.delta?.lines || []).some((l) => /\b(?:regist\w*|membership|fee)\b/i.test(String(l?.what || '')))))
         openRegistration(s, content, emit);
-    // Prototype C (4.3.0-c.6.6.3): what of Alaric's the story moved to someone else without his hand-over (quest.ready below)
-    const refusedMoves = new Set(fw.reject.filter((x) => x.rule === 'pc_inventory' && x.delta?.type === 'object.move').map((x) => objectRef(x.delta.object)?.id).filter(Boolean));
     const acceptedSteps = new Set();
     const pendingSteps = new Set(); // queued is not yet accepted evidence
     const pendingSeq = seq => [...pendingSteps].some(d => String(d.seq) === String(seq));
@@ -654,7 +668,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // 2. world deltas in story order, each against the state at its step
     const refs = new Map(); // a delta's ref -> the entity it names (person.new, creature.new of this answer)
     const groups = new Map(); // a creature.new ref with count > 1 -> its individual ids
-    const objectsNew = new Map(); // name -> object id, for object.move {new: name} of this answer
     // 4.3.0-c.6.6.48 (live 23.10.2026: the stone the shopkeeper pressed into his hand and the stone the purchase booked
     // were two stones, the bought one without its profile): goods a purchase of this turn booked are the purchase's,
     // with the offer's profile, in exactly the units paid. The story's hand-over of the same goods by that seller, in
@@ -877,6 +890,36 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         return named.length === 1 ? named[0].id : null;
     };
     const mapRef = (ref, o) => (typeof ref === 'string' ? idOf(ref, o) || ref : ref);
+    // Attribution is not a second booking. An exact disputed object id, or
+    // its catalogue noun in an account of the same exchange, also binds the
+    // accompanying note/evidence. A shared actor alone proves nothing.
+    function disputedGoods(text, actors, refs=[]) {
+        const words = keyWords(text);
+        for (const [id,to] of refusedMoves) {
+            const obj = tradeObject(s, content, id);
+            if (obj?.holder?.entity !== 'pc') continue;
+            if (refs.includes(id) || text.includes(id)) return true;
+            if ((actors.includes('pc') || actors.includes(mapRef(to))) && words.includes(keyWords(obj.name).at(-1))) return true;
+        }
+        return false;
+    }
+    // A witnessed learn can establish a fact just as a fact line can.
+    // What another NPC says about someone absent stays a reported claim.
+    function refusedAccount(d, subject) {
+        if (unavailableHere(s,subject) && (d.type==='fact' || !d.how || d.how==='witnessed')) {
+            reject(d,'engine_owned_combat','An absent companion cannot be observed here.');
+            return true;
+        }
+        if (POSSESSION_PREDICATES.has(normText(d.p)) && tradeObject(s, content, d.o)?.holder?.entity === 'pc') {
+            reject(d,'engine_owned_fact','The inventory records ownership of that item.');
+            return true;
+        }
+        if (refusedMoves.size && disputedGoods(d.p+' '+d.o, [subject], [d.s,d.o])) {
+            reject(d,'engine_owned_fact','This account concerns a transfer the engine did not book.');
+            return true;
+        }
+        return false;
+    }
     // Concrete entity handles must resolve to real entities; ordinary narrative
     // phrases remain free text. A rejected person.named must not leave a ghost fact.
     const missingEntityRef = ref => typeof ref === 'string' && (/^(?:npc|mon)\./i.test(ref) ? !s.entities[ref]
@@ -2090,7 +2133,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         reject(delta, 'schema', why);
         if (delta?.type === 'object' && typeof delta.name === 'string')
             for (const [k, name] of Object.entries(auth.takeNames || {})) if (normText(name) === normText(delta.name)) refusedDuplicateTake.add(k);
-        if (delta?.type === 'object_moved' && typeof delta.object === 'string') refusedMoves.add(delta.object);
+        if (delta?.type === 'object_moved' && typeof delta.object === 'string') refusedMoves.set(delta.object,delta.to);
     }
     // Arch-P4 (§13.5): a person line becomes its steps at its own line, read against the state there (identity, then presence)
     const scouted = cPath && outcome.search_checks?.find(x=>x.expedition?.kind==='camp' && x.at===s.scene.at)?.expedition.at;
@@ -2348,6 +2391,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const e = typeof who === 'string' && who !== 'pc' ? s.entities[who] : null;
                 if (!e || !['npc', 'creature'].includes(e.kind)) { snap(d, 'dead', `"${String(d.who).slice(0, 60)}" names no known person or creature`); break; }
                 if (statusOf(s, who) === 'dead') break;
+                if (unavailableHere(s,who)) { snap(d,'presence','No death is established for an absent companion.'); break; }
                 const fighting = s.encounter?.combatants?.[who] && !s.encounter.combatants[who].current?.defeated;
                 if (fighting) { snap(d, 'dead', `${who} fights in the running fight: the fight books its deaths`); break; }
                 emit({ t: 'entity.status', d: { id: who, status: 'dead' } });
@@ -2469,6 +2513,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Arch-P4 (§13.5): the gone line – someone goes (from here) or is reported elsewhere (away, with where if told);
                 // the story showing them again ends it (person here). Perception is the turn end's, never this line's
                 const who = mapRef(d.who);
+                if (unavailableHere(s,who)) { snap(d,'presence','Their last known location stands.'); break; }
                 const was = s.scene.present.includes(who);
                 const there = typeof d.where === 'string' && d.where.trim() ? placeKey(s, d.where, content) : null;
                 const where = there && s.places[there] && there !== s.scene.at ? there : null;
@@ -2580,6 +2625,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // such known moment-to-moment predicates, and never a lasting mark ("lost two fingers", a scar): anything
                 // else said during a fight keeps its lifetime, as everything said outside one (review of 4.2.0)
                 const subject = mapRef(d.s);
+                if (refusedAccount(d,subject)) break;
                 if (d.p === 'share_terms' && s.entities[subject]?.kind==='npc' && s.party?.members[subject]) {
                     reject(d,'party_agreement','Only a booked party agreement establishes binding shares.'); break;
                 }
@@ -2637,7 +2683,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'learn': {
                 // who/s may be concrete references; o is literal proposition text.
                 const who = mapRef(d.who);
+                if (unavailableHere(s,who)) { reject(d,'knowledge_source','The absent listener cannot learn from this scene.'); break; }
                 let subject = mapRef(d.s);
+                if (refusedAccount(d,subject)) break;
                 if (missingEntityRef(who) || missingEntityRef(subject)) {
                     snap(d, 'entity_fact', 'learning cannot reference an unknown NPC or creature');
                     break;
@@ -2704,10 +2752,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // that states a contract's status, a payout, Quest XP, Guild rank or membership goes; the rest stays
                 // Patch 3 (review): nor an act of his he did not choose (the fact firewall's pc_decision, in a memory's words:
                 // "Alaric hunted and roasted wood pigeons" on a road he only travelled); what he did stays
-                const fw = firewallContext(s, content, chronicle, excludedFoes, untold, untoldTrade);
+                const who = (d.who || []).map(mapRef);
+                if (who.some(id=>unavailableHere(s,id))) {
+                    reject(d,'engine_owned_combat','A missing companion cannot share this scene.');
+                    break;
+                }
+                if (refusedMoves.size && disputedGoods([d.text,d.regard?.note,d.regard?.evidence].join(' '),who.length ? who : ['pc'])) {
+                    reject(d,'engine_owned_memory','A refused transfer cannot become a shared memory.');
+                    break;
+                }
                 // "He" opening a later clause of a memory about Alaric is Alaric
                 const actOf = (c) => pcActIn(/^\s*alaric\b/i.test(d.text) ? c.replace(/^\s*he\b/i, 'Alaric') : c);
-                const invented = (c) => { const act = actOf(c); return !!act && !fw.actedOn(act); };
+                const invented = (c) => { const act = actOf(c); return !!act && !actedOn(outcome,act); };
                 const deaths = trueDeaths(d.text);
                 if (deaths.refused.length && !deaths.text) { reject(d, 'engine_owned_combat', `a memory of deaths the engine has not booked (${deaths.refused.map((x) => x.why).join('; ')})`); break; }
                 const cut = stripOwned(deaths.text, { store: 'memory', extra: invented });
@@ -2717,13 +2773,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     if (!corrections.includes(correction)) corrections.push(correction);
                 }
                 if (!cut.kept.length) { reject(d, acts.length ? 'pc_decision' : 'engine_owned_memory', acts.length ? `a memory of his own act he did not choose (${acts.join(', ')})` : `a memory keeps the moment; ${cut.kinds.join(', ')} is the engine's state, recorded by the engine`); break; }
-                const who = (d.who || []).map(mapRef);
-                // A failed retreat already separated the participants, even without an entry report.
-                // Alaric can still remember the separation in his own account.
-                if (separatedThisTurn(s).some(id=>who.includes(id))) {
-                    reject(d,'engine_owned_combat','A missing companion cannot share this scene.');
-                    break;
-                }
                 // .281 Etappe 11 (C-1, Fachplan C §4.3, variant R1): how one of its people regards Alaric since this moment,
                 // a note of the memory; a note that fails a check falls, the memory stays
                 let regard = null;
@@ -3057,6 +3106,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'object.mark': {
                 const o = objectRef(d.object);
                 if (!o) { reject(d, 'object', 'unknown object'); break; }
+                if (o.holder?.entity==='pc' && refusedMoves.has(o.id)) {
+                    reject(d,'pc_inventory','An unconfirmed handover cannot leave a mark on his property.');
+                    break;
+                }
                 emit({ t: 'object.marked', d: { id: o.id, mark: String(d.mark).slice(0, 120), by: idOf(d.by) || String(d.by || '').slice(0, 60) || null, turn: s.turn } });
                 break;
             }
@@ -3626,6 +3679,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         for (let i = 0; i < corrections.length; i++) if (stale.has(corrections[i])) corrections[i] = corrections.indexOf(now) >= 0 && corrections.indexOf(now) !== i ? null : now;
         for (let i = corrections.length - 1; i >= 0; i--) if (corrections[i] === null) corrections.splice(i, 1);
     }
+    for (const [id,to] of refusedMoves) {
+        const o = tradeObject(s,content,id);
+        if (o?.holder?.entity!=='pc') continue;
+        const receiver = idOf(to);
+        const label = receiver && receiver!=='pc' ? ' to '+sceneHandle(s,content,receiver) : '';
+        const line = 'NO HANDOVER — Alaric still holds '+o.name+' ×'+(o.qty || 1)+'. No handover of this item'+label+' was recorded.';
+        corrections.push(line);
+        system.push(line);
+    }
     for (const who of deniedPresence) {
         if (!s.scene.present.includes(who) && s.entities[who]?.name)
             corrections.push(`${s.entities[who].name} is absent from the confirmed scene.`);
@@ -3858,13 +3920,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     /** A known person's entry into the scene (enter, and E2-A met): the V3 entry, the .158 desk witness, their place. */
     function enterKnown(who, d) {
-        if (leftBehind(s.party?.members?.[who]) && !s.scene.present.includes(who)) {
-            snap(d,'presence','Their retreat failed. Only a reunion at the fight can bring them back.');
-            deniedPresence.add(who);
-            return;
-        }
-        if(s.rescues?.[who]?.phase==='travelling') {
-            snap(d,'presence','Their agreed journey is still in progress.');
+        if (unavailableHere(s,who)) {
+            snap(d,'presence','Their booked separation or journey still stands.');
             deniedPresence.add(who);
             return;
         }
@@ -3881,10 +3938,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     function admitPresence(who, d) {
         const person = s.entities[who];
-        const member = s.party?.members[who];
         const combatant = s.encounter?.combatants?.[who];
-        if (s.rescues?.[who]?.phase==='travelling' || person?.kind !== 'npc' || statusOf(s, who) === 'dead' ||
-            (member?.mode === 'wait' && member.at !== s.scene.at) ||
+        if (person?.kind !== 'npc' || statusOf(s, who) === 'dead' ||
             (combatant && !combatant.current.escaped && !combatant.current.defeated &&
                 (s.encounter.at || person.at || s.scene.at) !== s.scene.at)) {
             // Arch-P4 (GPT-P2-06): the dead, a companion waiting elsewhere, one bound in a fight elsewhere are not moved;
@@ -4828,7 +4883,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         const rest = own.slice(moved + 1);
         if (rest.some((e) => e.t === 'intent.set' || e.t === 'intent.ended')) grant('player.goal');
-        for (const e of rest) emit(e);
+        for (const e of rest) {
+            // Only arrivalEvents can reunite an absent member. The arrival
+            // report has no permission to edit the party or write a memory.
+            if (e.t === 'party.member' || e.t === 'memory.recorded') engineStep(() => emit(e));
+            else emit(e);
+        }
         // Arch-P4 (K3 port): in a part of a Living Dungeon, the occupants he saw there and left standing are there again,
         // with their HP as he left them (living.js witnessedOccupants)
         const occupied = cPath ? trueDungeonOf(s, id) : null;
@@ -5293,8 +5353,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // (pc_inventory), here on the object the report's words resolve to, also where the report names it as new
         if (o.holder?.entity === 'pc' && to.entity !== 'pc') {
             reject(d, 'pc_inventory', 'what Alaric holds leaves him only through his own command (give, drop, sell, use) or a coercion');
-            const fix = 'What Alaric holds stays his unless he gives, drops, sells or uses it himself; nothing of his changed hands in the last reply.';
-            if (!corrections.includes(fix)) corrections.push(fix);
             return;
         }
         if (camp && to.entity === 'pc' && o.holder?.loc &&

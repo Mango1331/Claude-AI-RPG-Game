@@ -1219,8 +1219,9 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
                 if (back.length) out.arrows = back.map((a) => ({ name: a.name, qty: a.qty }));
             }
         }
-        if (cPath) reunitedHere(s,enc).forEach(emit);
-        out.ended = end.summary;
+        const reunions = cPath ? reunitedHere(s,enc) : [];
+        reunions.forEach(emit);
+        out.ended = reunions.length ? { ...end.summary, reunited: reunions.filter(e=>e.t==='scene.entered').map(e=>e.d.id) } : end.summary;
     } else {
         out.next = `Alaric's Turn (Round ${enc.round})`;
     }
@@ -1320,9 +1321,11 @@ function fightMemory(s, content, enc, summary) {
     const fate = (c) => (s.entities[c.id].status === 'dead' ? 'killed' : c.current.peace ? 'accepted terms' : c.current.escaped ? 'fled' : c.current.surrendered ? 'surrendered' : 'survived');
     const skills = uniq(enc.log.filter((r) => r.actor === 'pc' && r.skill_name).map((r) => r.skill_name));
     const allied = foes.filter(c=>enc.participation?.[c.id]);
-    const together = allied.length ? ' with '+allied.map(c=>entityLabel(s,c.id)+' ('+fate(c)+')').join(', ') : '';
+    const allyFate = c => summary.pc_escaped && s.party?.members?.[c.id]?.lastContact?.encounter===enc.id &&
+        !c.current.escaped && !c.current.defeated ? 'left behind' : fate(c);
+    const together = allied.length ? ' with '+allied.map(c=>entityLabel(s,c.id)+' ('+allyFate(c)+')').join(', ') : '';
     const opponents = foes.filter(c=>!enc.participation?.[c.id]);
-    const text = `Fight at ${s.scene.place || entityLabel(s, s.scene.location)}: {pc}${together}${skills.length ? ` (${skills.join(', ')})` : ''} vs ${foeGroups(s, opponents, fate).join('; ')}${summary.pc_dead ? '; {pc} died' : ''}.`;
+    const text = `Fight at ${s.scene.place || entityLabel(s, s.scene.location)}: {pc}${together}${skills.length ? ` (${skills.join(', ')})` : ''} vs ${foeGroups(s, opponents, fate).join('; ')}${summary.pc_dead ? '; {pc} died' : summary.pc_escaped ? '; {pc} escaped' : ''}.`;
     const witnesses = uniq([...perceivers(s).filter((id) => s.scene.awareness[id] !== 'unaware'), ...foes.filter((c) => s.entities[c.id].status !== 'dead').map((c) => c.id)]);
     return {
         id: `m.${enc.id}`, turn: s.turn, minute: s.clock.minute, text, who: ['pc', ...foes.map((c) => c.id)], witnesses,

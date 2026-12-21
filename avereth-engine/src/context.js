@@ -5,7 +5,7 @@ import {visiblePatterns,swarmCue} from './v4/monster_patterns.js';
 import { linkReceipt } from './v4/links.js';
 import { sharedFight } from './combat_roles.js';
 import { shotText } from './v4/ammo.js';
-import { separatedThisTurn } from './v4/party_return.js';
+import { separatedThisTurn, separationNote } from './v4/party_return.js';
 import { partySummary } from './party.js';
 import { newNamesLine } from './v4/new_names.js';
 import { heldOf, openOf } from './party_rewards.js';
@@ -391,6 +391,8 @@ function companionLines(state, content, memberIds, focusNpcIds, scan, awayIds = 
         .map((m) => {
             const where = m.lastSeen?.at || m.at;
             fields[m.who] = ['away'];
+            const separation = separationNote(state,m);
+            if (separation) return `AWAY — ${playerSafeName(state, m.who)} [${m.who}] · ${separation} · NOT PRESENT: no part in this scene and no knowledge of it`;
             return `AWAY — ${playerSafeName(state, m.who)} [${m.who}] · ${m.mode === 'wait' ? 'waits' : 'away'}${where && state.places?.[where] ? ` at ${placeName(state, where)}` : ''}${m.lastSeen?.minute != null ? ` (last seen ${day(m.lastSeen.minute)})` : ''} · NOT PRESENT: no part in this scene and no knowledge of it`;
         });
     if (!lines.length && !away.length) return null;
@@ -575,6 +577,7 @@ function stateNow(state, content, outcome) {
         ...b.hp.filter((h) => h.id !== 'pc' && visibleToPc(state,h.id)).map((h) => `${name(h.id)} ${fate(h)}${!h.state && state.scene.awareness[h.id] ? `; ${state.scene.awareness[h.id]} of Alaric` : ''}`),
         ...before.map((id) => `${sceneHandle(state, content, id)} DEAD (earlier)`),
         ...separatedThisTurn(state).map(id=>name(id)+' LEFT BEHIND, separated from Alaric'),
+        ...(outcome.ended?.reunited || []).map(id=>name(id)+' reunited after this fight, waiting here until asked to follow'),
         `Alaric ${pc?.state === 'defeated' ? 'DOWN' : `${pc?.hp}/${pcMax} HP`}`,
         outcome.ended ? 'fight OVER' : state.encounter?.negotiation ? 'awaiting negotiation result' : 'fight goes on, Alaric\'s Turn',
     ];

@@ -19,6 +19,8 @@ import {statusModel} from '../../src/ui/model/status.js';
 import {partyBook} from '../../src/ui/stage/books-world.js';
 import {pools} from '../../src/ui/stage/surface.js';
 import {following} from '../../src/party.js';
+import {momentsWith,sharedHistory,sharedDevelopment} from '../../src/knowledge.js';
+import {peopleOf} from '../../src/v4/catalog.js';
 
 const c=await loadProductContent();
 const chat=gunzipSync(readFileSync(new URL('./fixtures/user22_277.jsonl.gz',import.meta.url)))
@@ -97,6 +99,13 @@ test('Shared retreat · Alaric can remember losing sight of Dole and the fight r
     const s=retreat();
     const fight=s.memories.at(-1);
     assert.equal(fight.kind,'combat');
+    assert.ok(fight.fight.when.pc[1]!=null);
+    const observer=reload(s);
+    observer.scene.since[friend]=observer.turn;
+    observer.social={since:{[friend]:observer.turn}};
+    assert.equal(sharedDevelopment(observer,friend),null);
+    delete observer.memories.at(-1).fight.when.pc;
+    assert.deepEqual(sharedDevelopment(observer,friend),{turn:observer.turn,kind:'fight'});
     assert.ok(fight.fight.allies.includes(friend));
     const prose='Dole was still below when Alaric reached cover alone.';
     const x=applyWorld(s,c,{expected:{},deltas:[
@@ -129,6 +138,17 @@ test('Party rescue · returning to the living boss is risky, clearing the room a
     assert.equal(after.entities[friend].sheet.hp,hp);
     assert.equal(after.entities[friend].sheet.xp,xp);
     assert.equal(after.party.members[friend].mode,'wait');
+    assert.equal(after.party.members[friend].lastContact,null);
+    assert.deepEqual(r.outcome.ended.reunited,[friend]);
+    assert.match(turnPanel(after,c),/Dole reunited.*Follow/);
+    assert.match(buildContext(after,c,{outcome:r.outcome}).text,/Dole reunited after this fight/);
+    assert.equal(sharedHistory(after,friend).fights.count,sharedHistory(s,friend).fights.count);
+    assert.match(momentsWith(after,friend).at(-1).text,/Dole reunited/);
+    const visit=reload(after);
+    book(visit,arrivalEvents(visit,c,{to:base.scene.history.at(-1)}));
+    book(visit,arrivalEvents(visit,c,{to:at}));
+    assert.equal(visit.memories.filter(m=>m.kind==='reunion').length,1);
+    assert.ok(visit.scene.present.includes(friend));
     assert.deepEqual(following(after),[]);
     assert.deepEqual(partyPage(after).commands,['#party follow '+friend]);
     const go=await partyControl(after,c,{...follow(after),source:'#party follow '+friend});
@@ -171,4 +191,60 @@ test('Shared retreat · two successful rolls keep the team together',()=>{
     assert.deepEqual(x.rejected,[]);
     assert.equal(x.state.memories.at(-1).text,prose);
     assert.ok(x.state.memories.at(-1).witnesses.includes(friend));
+});
+
+function nextReply(s,deltas) {
+    book(s,[{t:'turn.begun',d:{turn:s.turn+1}},{t:'outcome.recorded',d:{outcome:{kind:'v4',auth:{c:true}}}}]);
+    const r=applyWorld(s,c,{expected:{},deltas:deltas.map((d,i)=>({...d,seq:i+1}))},{msg:47,prose:'A distant sound.'});
+    assert.deepEqual(book(reload(s),r.events),reload(r.state));
+    return r;
+}
+
+test('Shared retreat · later reports cannot lend the absent member a voice, knowledge, death or passage',()=>{
+    const s=retreat();
+    const line=peopleOf(s,c,at).find(p=>p.id===friend).line;
+    assert.match(line,/Left behind/);
+    assert.doesNotMatch(line,/may or may not/);
+    assert.match(momentsWith(s,friend).at(-1).text,/Dole .left behind.*Alaric escaped/);
+    const x=nextReply(s,[
+        {type:'memory',who:['pc',friend],text:'They fled together.'},
+        {type:'learn',who:friend,how:'rumor',s:'pc',p:'fled_with',o:friend},
+        {type:'fact',s:friend,p:'not with',o:'pc'},
+        {type:'dead',who:friend},
+        {type:'person',id:friend,here:true}
+    ]);
+    assert.deepEqual(momentsWith(x.state,friend),momentsWith(s,friend));
+    assert.deepEqual(x.state.knowledge[friend],s.knowledge[friend]);
+    assert.deepEqual(x.state.facts,s.facts);
+    assert.equal(x.state.entities[friend].status,'alive');
+    assert.ok(!x.state.scene.present.includes(friend));
+    book(x.state,arrivalEvents(x.state,c,{to:base.scene.history.at(-1),party:[friend]}));
+    assert.ok(!x.state.scene.present.includes(friend));
+});
+
+for(const first of [true,false]) test('Refused handover · accounts of that item only, move '+(first?'first':'last'),()=>{
+    const s=retreat(1), blade='obj.blade';
+    s.objects[blade]={id:blade,name:'Long knife',holder:{entity:'pc'},qty:1};
+    const deltas=[
+        {type:'memory',who:['pc',friend],text:'Your mark is on this.',regard:{holder:friend,note:'He surrendered the knife.'}},
+        {type:'learn',who:friend,how:'witnessed',s:friend,p:'wrapped',o:blade},
+        {type:'fact',s:'watch',p:'wrapped',o:blade},
+        {type:'memory',who:['pc',friend],text:'Counts him as an equal after the fight.'},
+    ];
+    deltas.splice(first ? 0 : deltas.length,0,{type:'object.move',object:blade,to:friend});
+    const x=nextReply(s,deltas);
+    assert.deepEqual(x.state.objects[blade],s.objects[blade]);
+    assert.deepEqual(x.state.facts,s.facts);
+    assert.deepEqual(x.state.memories.slice(s.memories.length).map(m=>m.text),['Counts him as an equal after the fight.']);
+    assert.equal(x.rejected.filter(t=>t.rule==='engine_owned_fact').length,2);
+    assert.equal(x.corrections.filter(l=>/still holds Long knife.*Dole/.test(l)).length,1);
+});
+
+test('Possession · a standalone learn cannot assign a held object to a second owner',()=>{
+    const s=retreat(1), blade='obj.blade';
+    s.objects[blade]={id:blade,name:'Long knife',holder:{entity:'pc'},qty:1};
+    const x=nextReply(s,[{type:'learn',who:friend,how:'witnessed',s:friend,p:'owns',o:blade}]);
+    assert.deepEqual(x.state.facts,s.facts);
+    assert.deepEqual(x.state.knowledge[friend],s.knowledge[friend]);
+    assert.equal(x.rejected[0].rule,'engine_owned_fact');
 });

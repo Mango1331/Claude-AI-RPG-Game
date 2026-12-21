@@ -25,7 +25,7 @@ import { mintGear } from '../gear.js';
 // no presence, so an unlisted place is carried on the go and decided there.
 import { normText, slug } from '../util.js';
 import { statusOf, truth, entityLabel, playerLabel } from '../knowledge.js';
-import { leftBehind } from './party_return.js';
+import { unavailableHere, separationNote } from './party_return.js';
 import { resolvePersonRef } from './identity.js';
 import { unresolvedSighting } from './rejection_visibility.js';
 import { belongsAt, placeName, settlementOf, umlandOf, encounterArea, isLooseCoin, collectivePerson } from './domain.js';
@@ -137,17 +137,12 @@ function creatureCandidates(s, u) {
     return { present: present.filter((id) => alive(s, id)), ids, dead, dungeon: root || null };
 }
 
-/** Why someone is elsewhere: a party member told to wait at another place, or a reported absence (away {where?}). */
-function absenceOf(s, id) {
-    const m = s.party?.members?.[id];
-    if (m?.mode === 'wait' && m.at && (m.at !== s.scene.at || leftBehind(m))) return { why: 'party', at: m.at };
-    const away = s.entities[id]?.away;
-    return away ? { why: 'away', at: away.where || null } : null;
-}
 function lastSeen(s, id) {
-    const a = absenceOf(s, id);
-    if (a?.why === 'party') return `waits at ${placeName(s, a.at)}`;
-    if (a?.at && s.places[a.at]) return `reported at ${placeName(s, a.at)}`;
+    const m = s.party?.members?.[id];
+    if (s.rescues?.[id]?.phase === 'travelling') return 'on the agreed journey';
+    if (unavailableHere(s,id)) return separationNote(s,m) || `waits at ${placeName(s, m.at)}`;
+    const away = s.entities[id]?.away?.where;
+    if (away && s.places[away]) return `reported at ${placeName(s, away)}`;
     const e = s.entities[id];
     const at = e?.at || e?.left?.at;
     return at && s.places[at] ? `last seen at ${placeName(s, at)}` : 'not seen here';
@@ -292,7 +287,7 @@ export function unlistedDecision(s, content, c, { recent = '' } = {}) {
         // Arch-P5 fix (GPT-P34-07): a party member told to wait elsewhere is not moved by a reading of the reply (§13.6,
         // §14: no waiting companion is moved; as world.js admitPresence keeps them, GPT-P2-06): the party's own way
         // brings them back (his return there, his order)
-        if (!u.here || absenceOf(s, id)?.why === 'party') return { result: notHere(s, c, id) };
+        if (!u.here || unavailableHere(s,id)) return { result: notHere(s, c, id) };
         const kind = s.entities[id].kind;
         return { command: set(id), events: [{ t: 'scene.entered', d: { id, band: kind === 'creature' ? 'MEDIUM' : 'SHORT' } }],
             line: `PRESENT — ${entityLabel(s, id)} (${id}) is here, as the last reply shows${s.entities[id].away ? '; the reported absence is over' : ''}.` };

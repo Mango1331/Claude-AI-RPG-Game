@@ -1,6 +1,7 @@
 import {useJourneyCompanion} from "./journey_reader.js";
 import {cargoNote,fieldContinuity} from './battlefield.js';
 import { partySummary } from '../party.js';
+import { separationNote } from './party_return.js';
 import { settledShares, openOf } from '../party_rewards.js';
 import { offerAvailability, paidHere, leftText, purchaseQuantityLimit } from './trade.js';
 import { knownPlace, knownPlaceIds, placeWords } from './place_book.js';
@@ -10,7 +11,7 @@ import { questVisible } from '../content.js';
 // decisions. It has the shape of tests/eval/scenes.json, the scenes P0/S1 measured the interpreter on, and it lists
 // only ids: every reference in an answer is one of them or {new: …}. guardContext() gives the agency guard
 // (src/v4/agency.js) the same view.
-import { truth, entityLabel, statusOf, npcContinuity, sharedBefore, mentioned, REGARD_FACETS, memoriesOf, memoryText, pcIdentityFor, isMeaningful, plansAt, planWhen, knownLabel, salience } from '../knowledge.js';
+import { truth, entityLabel, statusOf, npcContinuity, sharedBefore, sharedMoment, mentioned, REGARD_FACETS, personIndex, memoryText, pcIdentityFor, plansAt, planWhen, knownLabel, salience } from '../knowledge.js';
 import { holderOf } from './place_refs.js';
 import { DIRECTORY_CAPS } from '../context_sources.js';
 import { gearTradeTurn } from './settlement.js';
@@ -78,22 +79,20 @@ export function peopleOf(state, content, place, { input = '', minute = state.clo
     const words = normText(input);
     const people = Object.values(state.entities).filter((e) => e.kind === 'npc' && !state.scene.present.includes(e.id) && statusOf(state, e.id) !== 'dead'
         && (mine(belongsAt(e)) || mine(e.away?.where) || plans.has(e.id) || (party.has(e.id) && mine(party.get(e.id).at ?? e.at))));
-    const shared = (id) => memoriesOf(state, id).filter((m) => isMeaningful(m) && ((m.who || []).includes('pc') || (m.witnesses || []).includes('pc')));
-    // an open agreement of his with them (NPC E2-B: promise/debt threads of both), the newest
-    const agreement = (id) => Object.values(state.threads || {}).filter((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id))
-        .sort((a, b) => (b.updated?.turn ?? 0) - (a.updated?.turn ?? 0) || String(a.id).localeCompare(String(b.id)))[0] || null;
-    const agreed = (id) => !!agreement(id);
+    if (!people.length) return [];
+    const index = personIndex(state, { includeHistory: false });
     const offered = (id) => Object.values(state.offers || {}).some((o) => o.status === 'open' && o.seller === id);
     const gave = (id) => Object.values(state.quests || {}).some((q) => q.giver === id && ['active', 'offered'].includes(q.status));
-    const why = (e) => [knownLabel(e) && mentioned(knownLabel(e), words) ? 'named' : null, plans.has(e.id) ? 'plan' : null, agreed(e.id) ? 'agreement' : null,
+    const why = (e) => [knownLabel(e) && mentioned(knownLabel(e), words) ? 'named' : null, plans.has(e.id) ? 'plan' : null, index.of(e.id).agreement ? 'agreement' : null,
         offered(e.id) ? 'offer' : null, gave(e.id) ? 'quest' : null, party.has(e.id) ? 'companion' : null].filter(Boolean);
-    const lastMet = (id) => memoriesOf(state, id).filter((m) => (m.who || []).includes('pc') || (m.witnesses || []).includes('pc')).at(-1)?.minute ?? -1;
-    const ranked = people.map((e) => ({ e, why: why(e), r: [salience(state, e.id), shared(e.id).length ? 1 : 0, lastMet(e.id)] }))
+    const ranked = people.map((e) => ({ e, why: why(e), r: [salience(state, e.id, index), index.of(e.id).lastShared ? 1 : 0, index.of(e.id).lastMet ?? -1] }))
         .sort((a, b) => a.r.reduce((d, x, i) => d || b.r[i] - x, 0) || a.e.id.localeCompare(b.e.id));
     const kept = [...ranked.filter((x) => x.why.length), ...ranked.filter((x) => !x.why.length).slice(0, PEOPLE_OF_CAP)];
     return kept.map(({ e, why: w }) => {
         const label = personLabel(state, content, e.id, { perspective: true });
-        const m = shared(e.id).at(-1);
+        const separated = separationNote(state, party.get(e.id));
+        if (separated) return { id: e.id, line: e.id+' — '+label+' · '+separated+' · absent until the engine confirms a reunion', protected: true };
+        const m = index.of(e.id).lastShared;
         const memory = m ? memoryText(state, m) : null;
         const plan = plans.get(e.id);
         const waits = party.get(e.id)?.mode === 'wait' && mine(party.get(e.id).at);
@@ -101,7 +100,7 @@ export function peopleOf(state, content, place, { input = '', minute = state.clo
             : e.at && !mine(e.at) ? `last seen at ${placeName(state, e.at)}` : null;
         const home = belongsAt(e);
         const usual = home && home !== place && state.places[home] && holderOf(state, home) !== place && mine(home) ? `usually in ${placeName(state, home)}` : null;
-        const deal = agreement(e.id);
+        const deal = index.of(e.id).latestAgreement;
         // what they know of his name (the card's first row until Arch-Paket 2), so a returning person does not ask it again
         const ident = pcIdentityFor(state, e.id);
         const knows = ident.partial === 'surname' ? `knows him only as "${ident.label}"` : ident.level === 'name' ? 'knows his name' : null;
@@ -680,7 +679,7 @@ export function extractorCatalog(state, content, opts = {}) {
     // the world applier checks every note (src/v4/world.js regardRefusal)
     // .281 Etappe 11 (C-3, Fachplan C §4.8 step 3.3; ENT-97): and their own concern, the existing fact agenda (a goal of
     // theirs; never a task or reward: nothing mechanical reads it)
-    const lived = (id) => (state.memories || []).some((m) => { const all = [...(m.who || []), ...(m.witnesses || [])]; return all.includes(id) && all.includes('pc'); });
+    const lived = (id) => (state.memories || []).some(m => sharedMoment(m, id));
     const history = opts.c ? (state.scene.present || []).filter((id) => state.entities[id]?.kind === 'npc'
         && statusOf(state, id) !== 'dead' && state.scene.awareness?.[id] !== 'unaware' && lived(id)) : [];
     const historyText = history.length ? `\nPEOPLE WITH HISTORY (present): ${history.map((id) => `${id} [${sceneHandle(state, content, id)}]`).join(' · ')}. If the reply SHOWS one regarding Alaric anew in own words or deeds: memory regard {holder, facet (${REGARD_FACETS.join('|')}), note (their view, ≤80 chars, no numbers), evidence (reply's words)}. Not politeness, a mood or Alaric's view. A goal one now pursues or gives up: fact p agenda (o none ends it).` : '';

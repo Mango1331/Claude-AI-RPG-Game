@@ -139,7 +139,7 @@ function partner(ctx, m) {
         note(options.some(o => o.kind === 'protect') ? 'Protectors attack anyone who hits the selected person. They do not intercept blows.' : '') +
         act(s.encounter && lead ? 'Order' : 'Request tactics', request, '', !tactic.current()) : '';
     const details = partyView(s, c, false, id).slice(1).filter(line => !line.startsWith('HP ') && line!==m.separated);
-    const follow = s.party.members[id]?.lastContact && ctx.model.controls.find(a=>a.act==='follow' && a.ref===id);
+    const follow = m.here && m.mode==='wait' && ctx.model.controls.find(a=>a.act==='follow' && a.ref===id);
     return `<div class="bb-person">${seal({ id, label: m.label, kind: 'npc', side: 'ally' })}<div>
         ${title(m.separated ? 'Left behind' : m.mode === 'wait' ? 'Waiting' : 'Following', m.label)}${m.here ? button('View person', () => api.open('people', id)) :
             note('Last known status ' + when(m.lastSeen))}</div></div>

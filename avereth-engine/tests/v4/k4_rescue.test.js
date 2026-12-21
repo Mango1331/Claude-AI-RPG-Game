@@ -4,6 +4,8 @@ import {setup} from '../../tools/sim/combat.mjs';
 import {loadProductContent} from '../helpers.js';
 import {applyEvent} from '../../src/state.js';
 import {playerTurn} from '../../src/engine.js';
+import {unlistedDecision} from '../../src/v4/unlisted.js';
+import {applyWorld} from '../../src/v4/world.js';
 import {appendClock} from '../../src/v4/runtime.js';
 import {playerTurnV4} from '../../src/v4/turn.js';
 import {partyControl,partyControls} from '../../src/v4/party_actions.js';
@@ -436,3 +438,21 @@ function checkArrivalBoundaries(s,id,foe) {
     assert.equal(escape.events.filter(e=>e.t==='quest.objective' && e.d.by==='rescue.arrived').length,1);
     assert.ok(ready(a));
 }
+
+test('K4 · the traveller cannot be summoned by the planner or made a witness during the journey',async()=>{
+    const s=await escaped();
+    const name=s.entities[person].name,prose=name+' came back.';
+    const planner=unlistedDecision(s,c,{type:'party',act:'follow',who:person,
+        unlisted:{kind:'person',name,here:true}},{recent:prose});
+    assert.equal(planner.events,undefined);
+    const x=applyWorld(s,c,{expected:{},deltas:[
+        {seq:1,type:'person',id:person,here:true},
+        {seq:2,type:'memory',who:['pc',person],text:prose},
+        {seq:3,type:'learn',who:person,s:'pc',p:'met',o:'a traveller',how:'rumor'}
+    ]},{msg:5,prose});
+    assert.equal(x.state.rescues[person].phase,'travelling');
+    assert.ok(!x.state.scene.present.includes(person));
+    assert.deepEqual(x.state.memories,s.memories);
+    assert.deepEqual(x.state.knowledge[person],s.knowledge[person]);
+    assert.deepEqual(book(reload(s),x.events),reload(x.state));
+});

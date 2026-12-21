@@ -1,4 +1,4 @@
-import {remainingDanger} from './party_return.js';
+import {leftBehind,remainingDanger,reunionEvents,unavailableHere} from './party_return.js';
 // Arch-Paket 3 (§13.4.1–13.4.4): the arrival of a way of his as one set of events. An authorized way arrives by default:
 // the GO handler books it at command time where steps of his message depend on it (coupled travel, commands.js), the
 // World before the reply's deltas otherwise (open travel, world.js) – unless PULSE or the report's halt stopped it.
@@ -78,6 +78,7 @@ export function travelTimeEvents(s, content, minutes, travellers = ['pc']) {
  */
 export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, journey = null, c = true, transitRealm = false }) {
     const events = [];
+    party = party.filter(id => !unavailableHere(s,id));
     const returning = s.scene.history?.at(-1) === to && sameSettlement(s, from, to) && !trueDungeonOf(s, to) && !trueDungeonOf(s, from);
     // whoever does not come along stays at the place he leaves (entity.at); a living creature stays where it was (entity.left).
     // N9-01 (RETURN-01, P3-R-43002-N8-T1 #35–#41): he walked away from it, it did not walk off: standing, so his return to
@@ -101,6 +102,10 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
             const danger=remainingDanger(s,member);
             for (const id of danger) guards.add(id);
             if (danger.length) continue;
+            if (leftBehind(member)) {
+                events.push(...reunionEvents(s,member,locationOf(s,to)));
+                continue;
+            }
         }
         // a companion left in the public room is met there again on the direct return (saved place and separation agree)
         const stayed = returning && (member.standard || member.duty) && member.mode === 'follow' && npc.at === to && member.lastSeen?.at === to;

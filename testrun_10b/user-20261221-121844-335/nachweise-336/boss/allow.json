@@ -1,0 +1,57 @@
+{
+ "n": "allow",
+ "status": {
+  "msg": "One request allowed in this chat. Previous completion unknown. Keep this turn or read it again.",
+  "btn": "Apply again",
+  "leases": [
+   [
+    "unknown"
+   ]
+  ]
+ },
+ "length": 66,
+ "at": "loc.glimmerdeep_grotto.l1_s4",
+ "present": [
+  "pc",
+  "mon.glimmerdeep_grotto_c1_l1_e3"
+ ],
+ "hp": 74,
+ "mp": 188,
+ "fold": "163cdb6640a10d4cbdaa710e4315cfb493bb87e2157005e9ba726ff0a083911f",
+ "last": "failed",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Caelreth · Glimmerdeep Grotto · part 4 of level 1",
+  "ACTIVE · 165 GOLD\nBounty on the Glimmer Queen\n0/1 Objectives",
+  "Glimmerdeep Grotto",
+  "Show on map · Glimmerdeep Grotto",
+  "Alaric · 5\nMage · 90 gold",
+  "Stats and growth",
+  "Starter Runebook · MATK +10",
+  "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+  "Alaric\nMage",
+  "Glimmer Queen\nSpotted Alaric",
+  "Stealth",
+  "To exit Glimmerdeep Grotto · via known routes",
+  "part 3 of level 1",
+  "Show all travel options on the map",
+  "Present · 1",
+  "Party",
+  "Growth",
+  "Rest",
+  "Read ＋",
+  "Toggle classic combat, character and board displays",
+  "Regenerate last reply in SillyTavern",
+  "Tools",
+  "Apply again"
+ ]
+}

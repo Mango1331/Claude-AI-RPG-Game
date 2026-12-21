@@ -1,0 +1,289 @@
+{
+ "source": "f5e9b49c9cafe0452dfb551ab50be90a640cc7e2",
+ "origin": "7207adc917f04c7644628c1e989d692a29f71f3acc02a7f6c6cf4d1dfb93d7b5",
+ "calls": [
+  {
+   "role": "N",
+   "ms": 1797858203142,
+   "size": 30162,
+   "status": 200
+  },
+  {
+   "role": "X",
+   "ms": 1797858204528,
+   "size": 33221,
+   "status": 200
+  },
+  {
+   "role": "aux",
+   "ms": 1797858217106,
+   "size": 2137,
+   "status": 200
+  },
+  {
+   "role": "N",
+   "ms": 1797858248678,
+   "size": 30415,
+   "status": 200
+  },
+  {
+   "role": "X",
+   "ms": 1797858251369,
+   "size": 33351,
+   "status": 200
+  }
+ ],
+ "steps": [
+  {
+   "n": "before",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 41,
+   "at": "loc.glimmerdeep_grotto",
+   "present": [
+    "pc",
+    "npc.glimmerdeep_watcher"
+   ],
+   "hp": 76,
+   "mp": 81,
+   "fold": "93adc7a0d4052c83edbeaa77465eec0466d9bdafd1af5b1071bb2b0320021342",
+   "last": "applied"
+  },
+  {
+   "n": "enter",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 41,
+   "at": "loc.glimmerdeep_grotto",
+   "present": [
+    "pc",
+    "npc.glimmerdeep_watcher"
+   ],
+   "hp": 76,
+   "mp": 81,
+   "fold": "93adc7a0d4052c83edbeaa77465eec0466d9bdafd1af5b1071bb2b0320021342",
+   "last": "applied"
+  },
+  {
+   "n": "inside",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": [
+     []
+    ]
+   },
+   "length": 43,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "hp": 76,
+   "mp": 83,
+   "fold": "76452cbdfe950da639d8515d54d7b8bcaa0e3fbe1ac5962cd6f49fb4c86bfb56",
+   "last": "applied"
+  },
+  {
+   "n": "mark",
+   "status": {
+    "msg": "Target selected Crystal Beetle A. Choose a skill, then press “Send action” to attack.",
+    "btn": "Check or resume turn",
+    "leases": [
+     []
+    ]
+   },
+   "length": 43,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "hp": 76,
+   "mp": 83,
+   "fold": "76452cbdfe950da639d8515d54d7b8bcaa0e3fbe1ac5962cd6f49fb4c86bfb56",
+   "last": "applied"
+  },
+  {
+   "n": "wave",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": [
+     []
+    ]
+   },
+   "length": 43,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "hp": 76,
+   "mp": 83,
+   "fold": "76452cbdfe950da639d8515d54d7b8bcaa0e3fbe1ac5962cd6f49fb4c86bfb56",
+   "last": "applied"
+  },
+  {
+   "n": "wave2",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": [
+     []
+    ]
+   },
+   "length": 45,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "enc": [
+    "mon.glimmerdeep_grotto_c1_l1_e1_3",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "pc"
+   ],
+   "hp": 35,
+   "mp": 69,
+   "fold": "f8b72d6fb7036bddbdba890f90b6167373490969ad882a4482ebd2bd7940682b"
+  },
+  {
+   "n": "continue",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": [
+     []
+    ]
+   },
+   "length": 45,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "enc": [
+    "mon.glimmerdeep_grotto_c1_l1_e1_3",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "pc"
+   ],
+   "hp": 35,
+   "mp": 69,
+   "fold": "f8b72d6fb7036bddbdba890f90b6167373490969ad882a4482ebd2bd7940682b"
+  },
+  {
+   "n": "last",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": [
+     []
+    ]
+   },
+   "length": 45,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "enc": [
+    "mon.glimmerdeep_grotto_c1_l1_e1_3",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "pc"
+   ],
+   "hp": 35,
+   "mp": 69,
+   "fold": "f8b72d6fb7036bddbdba890f90b6167373490969ad882a4482ebd2bd7940682b"
+  },
+  {
+   "n": "victory",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": [
+     []
+    ]
+   },
+   "length": 47,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "hp": 35,
+   "mp": 69,
+   "fold": "c4094ba9e5322c0d74a4c661f88d1fa9341f05ffe7e96fdbd0f1fe330b37c057"
+  },
+  {
+   "n": "outbound",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": [
+     []
+    ]
+   },
+   "length": 47,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "hp": 35,
+   "mp": 69,
+   "fold": "c4094ba9e5322c0d74a4c661f88d1fa9341f05ffe7e96fdbd0f1fe330b37c057"
+  },
+  {
+   "n": "return",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": [
+     []
+    ]
+   },
+   "length": 49,
+   "at": "loc.glimmerdeep_grotto",
+   "present": [
+    "pc",
+    "npc.glimmerdeep_watcher"
+   ],
+   "hp": 35,
+   "mp": 71,
+   "fold": "71cad917ce0439efb21248eef7bbc0fdea4e2184bc6671df5bf0f0b6bfdf439a",
+   "last": "applied"
+  }
+ ],
+ "pageErrors": [],
+ "browser": "156.0.8078.79",
+ "witnesses": [
+  "pc"
+ ],
+ "reload": true
+}

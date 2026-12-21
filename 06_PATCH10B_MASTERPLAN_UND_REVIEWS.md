@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 21.12.2026 · A0 .336 · Kandidat | [U41-Gegenreview](testrun_10b/user-20261221-121844-335/CODEX_GEGENREVIEW_336.md) · [Korrekturen und Bühnenabnahme](testrun_10b/user-20261221-121844-335/KORREKTUR_336.md) |
 | 21.12.2026 · A0 .335 · ENT-536 | [Integration und Paketprüfung](testrun_10b/openrouter-20261221-final-335/INTEGRATION_335.md) · [Architektur](testrun_10b/openrouter-20261221-final-335/AUDIT.md) · [Abnahme](testrun_10b/openrouter-20261221-final-335/PRUEFUNGEN.md) · [GPT-Gegenreview](testrun_10b/openrouter-20261221-final-335/GPT_GEGENREVIEW.md) |
 | 20.12.2026 · A0 .334 · Kandidat | [U40-Korrekturen und eigene Gegenreview](testrun_10b/user-20261220-191349-333/KORREKTUR_334.md) · [Persönlicher Test .333](testrun_10b/user-20261220-191349-333/REVIEW.md) · ENT-491 aktualisiert |
 | 20.12.2026 · A0 .333 | [Questabgabe und Kampfhilfe](testrun_10b/openrouter-20261220-a0-328/KORREKTUR_333.md) · [GPT-Gegenreview .332](testrun_10b/openrouter-20261220-a0-328/GPT_GEGENREVIEW_332.md) |

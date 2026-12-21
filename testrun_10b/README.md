@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**A0 .336 · U41-Korrekturkandidat** · [Gegenreview und Zeitvergleich](user-20261221-121844-335/CODEX_GEGENREVIEW_336.md) · [Korrekturen, Bühnenprobe und Installation](user-20261221-121844-335/KORREKTUR_336.md) · [Nachweise](user-20261221-121844-335/nachweise-336/README.md). Persönliche Probe nach GPT-Abschlussreview und Nutzerentscheidung.
+
 **A0 .335 · übernommen** · [Integration und Paketprüfung](openrouter-20261221-final-335/INTEGRATION_335.md) · [GPT-Gegenreview](openrouter-20261221-final-335/GPT_GEGENREVIEW.md) · [Ergebnis und Installation](openrouter-20261221-final-335/README.md) · [Architektur und Altlasten](openrouter-20261221-final-335/AUDIT.md) · [Spielproben und Kosten](openrouter-20261221-final-335/SPIELPROBEN.md) · [Abnahmen](openrouter-20261221-final-335/PRUEFUNGEN.md)
 
 **D2 und Extractor H · Experiment ab D** · [Abschlussbericht](openrouter-20261221-d2-extractor/ABSCHLUSSBERICHT.md) · [Labor und Gegenargumente](openrouter-20261221-d2-extractor/EXTRACTOR.md) · [Kampagnen, Kosten und Prüfnachweise](openrouter-20261221-d2-extractor/README.md)

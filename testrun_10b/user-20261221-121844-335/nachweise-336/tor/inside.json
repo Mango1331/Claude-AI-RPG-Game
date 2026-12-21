@@ -1,0 +1,58 @@
+{
+ "n": "inside",
+ "status": {
+  "msg": "Saved",
+  "btn": "Check or resume turn",
+  "leases": [
+   []
+  ]
+ },
+ "length": 43,
+ "at": "loc.glimmerdeep_grotto.l1_s1",
+ "present": [
+  "pc",
+  "mon.glimmerdeep_grotto_c1_l1_e1_1",
+  "mon.glimmerdeep_grotto_c1_l1_e1_2",
+  "mon.glimmerdeep_grotto_c1_l1_e1_3"
+ ],
+ "hp": 76,
+ "mp": 83,
+ "fold": "76452cbdfe950da639d8515d54d7b8bcaa0e3fbe1ac5962cd6f49fb4c86bfb56",
+ "last": "applied",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Caelreth · Glimmerdeep Grotto · part 1 of level 1",
+  "ACTIVE · 165 GOLD\nBounty on the Glimmer Queen\n0/1 Objectives",
+  "Glimmerdeep Grotto",
+  "Show on map · Glimmerdeep Grotto",
+  "Alaric · 3\nMage · 90 gold",
+  "Stats and growth",
+  "Starter Runebook · MATK +10",
+  "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+  "Alaric\nMage",
+  "Crystal Beetle A\nSpotted Alaric",
+  "Crystal Beetle B\nSpotted Alaric",
+  "Crystal Beetle C\nSpotted Alaric",
+  "Stealth",
+  "Continue (unexplored): part 2 of level 1 · dungeon rules apply",
+  "Exit Glimmerdeep Grotto",
+  "Show all travel options on the map",
+  "Present · 3",
+  "Party",
+  "Growth",
+  "Rest",
+  "Read ＋",
+  "Toggle classic combat, character and board displays",
+  "Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

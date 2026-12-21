@@ -1,0 +1,146 @@
+{
+ "source": "567ebaa757c7b4ed3328a907d30ec5c6dd287f80",
+ "origin": "7207adc917f04c7644628c1e989d692a29f71f3acc02a7f6c6cf4d1dfb93d7b5",
+ "calls": [
+  {
+   "role": "N",
+   "ms": 1797856837006,
+   "size": 29344,
+   "status": 200
+  },
+  {
+   "role": "X",
+   "ms": 1797856838621,
+   "size": 35078,
+   "status": 524
+  },
+  {
+   "role": "X",
+   "ms": 1797856847979,
+   "size": 35078,
+   "status": 524
+  }
+ ],
+ "steps": [
+  {
+   "n": "before",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 64,
+   "at": "loc.glimmerdeep_grotto.l1_s3",
+   "present": [
+    "pc"
+   ],
+   "hp": 74,
+   "mp": 186,
+   "fold": "6a769bb67986a085d346380a0d645f6e2b5a4f92d0d01e04336f73c75e1ccf3f"
+  },
+  {
+   "n": "draft",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 64,
+   "at": "loc.glimmerdeep_grotto.l1_s3",
+   "present": [
+    "pc"
+   ],
+   "hp": 74,
+   "mp": 186,
+   "fold": "6a769bb67986a085d346380a0d645f6e2b5a4f92d0d01e04336f73c75e1ccf3f"
+  },
+  {
+   "n": "failure",
+   "status": {
+    "msg": "Provider status unknown. Automatic retry disabled.",
+    "btn": "Check or resume turn",
+    "leases": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "length": 66,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "hp": 74,
+   "mp": 188,
+   "fold": "6c4eeb756cb5e32d6fce98345f7729d546711543e7c5d79cf00310042929a130",
+   "last": "failed"
+  },
+  {
+   "n": "recover",
+   "status": {
+    "msg": "Incomplete world update · Apply again · Swipe",
+    "btn": "Apply again",
+    "leases": [
+     []
+    ]
+   },
+   "length": 66,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "hp": 74,
+   "mp": 188,
+   "fold": "6c4eeb756cb5e32d6fce98345f7729d546711543e7c5d79cf00310042929a130",
+   "last": "failed"
+  },
+  {
+   "n": "second",
+   "status": {
+    "msg": "Provider status unknown. Automatic retry disabled.",
+    "btn": "Check or resume turn",
+    "leases": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "length": 66,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "hp": 74,
+   "mp": 188,
+   "fold": "6c4eeb756cb5e32d6fce98345f7729d546711543e7c5d79cf00310042929a130",
+   "last": "failed"
+  },
+  {
+   "n": "loop",
+   "status": {
+    "msg": "No further retries allowed",
+    "btn": "Check or resume turn",
+    "leases": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "length": 66,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "hp": 74,
+   "mp": 188,
+   "fold": "6c4eeb756cb5e32d6fce98345f7729d546711543e7c5d79cf00310042929a130",
+   "last": "failed"
+  }
+ ],
+ "pageErrors": [],
+ "browser": "156.0.8078.79"
+}

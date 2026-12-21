@@ -1,0 +1,57 @@
+{
+ "n": "swipe",
+ "status": {
+  "msg": "Saved",
+  "btn": "Check or resume turn",
+  "leases": [
+   []
+  ]
+ },
+ "queen": 104,
+ "length": 68,
+ "at": "loc.glimmerdeep_grotto.l1_s4",
+ "present": [
+  "pc",
+  "mon.glimmerdeep_grotto_c1_l1_e3"
+ ],
+ "enc": [
+  "mon.glimmerdeep_grotto_c1_l1_e3",
+  "pc"
+ ],
+ "hp": 52,
+ "mp": 188,
+ "fold": "ca62b01ace2702416d8980bcf936929407a84c3f1652add516583ca11ad222c2",
+ "last": "applied",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Caelreth · Glimmerdeep Grotto · part 4 of level 1",
+  "ACTIVE · 165 GOLD\nBounty on the Glimmer Queen\n0/1 Objectives",
+  "List",
+  "Initiative",
+  "Alaric · 5",
+  "HP 52/100MP 188/208STA 100/100XP 230/500",
+  "Combat positions",
+  "!Alaric\nYou\nHP 52/100",
+  "Glimmer Queen\nSpotted Alaric\nEnemy\nHP 104/145",
+  "Choose target",
+  "Skills",
+  "Move",
+  "Retreat & negotiation",
+  "Basic Attack",
+  "Arcane Wave",
+  "Flame Lance",
+  "Read ＋",
+  "Toggle classic combat, character and board displays",
+  "Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

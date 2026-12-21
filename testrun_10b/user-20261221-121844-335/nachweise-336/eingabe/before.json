@@ -1,0 +1,58 @@
+{
+ "n": "before",
+ "status": {
+  "msg": "Last input was not played. No turn spent. Select your action again or resend your text.",
+  "btn": "Check or resume turn",
+  "leases": []
+ },
+ "length": 46,
+ "at": "loc.glimmerdeep_grotto.l1_s1",
+ "present": [
+  "pc",
+  "npc.glimmerdeep_watcher",
+  "mon.glimmerdeep_grotto_c1_l1_e1_1",
+  "mon.glimmerdeep_grotto_c1_l1_e1_2",
+  "mon.glimmerdeep_grotto_c1_l1_e1_3"
+ ],
+ "enc": [
+  "mon.glimmerdeep_grotto_c1_l1_e1_3",
+  "mon.glimmerdeep_grotto_c1_l1_e1_1",
+  "mon.glimmerdeep_grotto_c1_l1_e1_2",
+  "pc"
+ ],
+ "hp": 35,
+ "mp": 69,
+ "fold": "26f717287a90e23a04d999776766e5314d031a441398b8c38a55b9b96b0c4fa8",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Caelreth · Glimmerdeep Grotto · part 1 of level 1",
+  "ACTIVE · 165 GOLD\nBounty on the Glimmer Queen\n0/1 Objectives",
+  "List · including bystanders",
+  "Initiative",
+  "Alaric · 3",
+  "HP 35/90MP 69/152STA 100/100XP 30/300",
+  "Combat positions",
+  "!Alaric\nYou\nHP 35/90",
+  "Crystal Beetle C\nSpotted Alaric\nEnemy\nHP 4/43",
+  "Choose target",
+  "Skills",
+  "Move",
+  "Retreat & negotiation",
+  "Basic Attack",
+  "Arcane Wave",
+  "Flame Lance",
+  "Read ＋",
+  "Toggle classic combat, character and board displays",
+  "Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

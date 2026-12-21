@@ -1,0 +1,197 @@
+{
+ "source": "f5e9b49c9cafe0452dfb551ab50be90a640cc7e2",
+ "origin": "7207adc917f04c7644628c1e989d692a29f71f3acc02a7f6c6cf4d1dfb93d7b5",
+ "calls": [
+  {
+   "role": "N",
+   "ms": 1797858291689,
+   "size": 29447,
+   "status": 200
+  },
+  {
+   "role": "X",
+   "ms": 1797858294753,
+   "size": 35328,
+   "status": 524
+  }
+ ],
+ "steps": [
+  {
+   "n": "before",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 64,
+   "at": "loc.glimmerdeep_grotto.l1_s3",
+   "present": [
+    "pc"
+   ],
+   "hp": 74,
+   "mp": 186,
+   "fold": "6a769bb67986a085d346380a0d645f6e2b5a4f92d0d01e04336f73c75e1ccf3f"
+  },
+  {
+   "n": "draft",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 64,
+   "at": "loc.glimmerdeep_grotto.l1_s3",
+   "present": [
+    "pc"
+   ],
+   "hp": 74,
+   "mp": 186,
+   "fold": "6a769bb67986a085d346380a0d645f6e2b5a4f92d0d01e04336f73c75e1ccf3f"
+  },
+  {
+   "n": "failure",
+   "status": {
+    "msg": "Provider unconfirmed. Plain combat buttons work locally. For narration or retry, check the provider first.",
+    "btn": "Allow one request…",
+    "leases": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "length": 66,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "hp": 74,
+   "mp": 188,
+   "fold": "163cdb6640a10d4cbdaa710e4315cfb493bb87e2157005e9ba726ff0a083911f",
+   "last": "failed"
+  },
+  {
+   "n": "recover",
+   "status": {
+    "msg": "Provider unconfirmed. Plain combat buttons work locally. For narration or retry, check the provider first.",
+    "btn": "Allow one request…",
+    "leases": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "length": 66,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "hp": 74,
+   "mp": 188,
+   "fold": "163cdb6640a10d4cbdaa710e4315cfb493bb87e2157005e9ba726ff0a083911f",
+   "last": "failed"
+  },
+  {
+   "n": "target",
+   "status": {
+    "msg": "Provider unconfirmed. Plain combat buttons work locally. For narration or retry, check the provider first.",
+    "btn": "Allow one request…",
+    "leases": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "length": 66,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "hp": 74,
+   "mp": 188,
+   "fold": "163cdb6640a10d4cbdaa710e4315cfb493bb87e2157005e9ba726ff0a083911f",
+   "last": "failed"
+  },
+  {
+   "n": "mark",
+   "status": {
+    "msg": "Target selected Glimmer Queen. Choose a skill, then press “Send action” to attack.",
+    "btn": "Allow one request…",
+    "leases": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "length": 66,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "hp": 74,
+   "mp": 188,
+   "fold": "163cdb6640a10d4cbdaa710e4315cfb493bb87e2157005e9ba726ff0a083911f",
+   "last": "failed"
+  },
+  {
+   "n": "draft2",
+   "status": {
+    "msg": "Provider unconfirmed. Plain combat buttons work locally. For narration or retry, check the provider first.",
+    "btn": "Allow one request…",
+    "leases": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "length": 66,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "hp": 74,
+   "mp": 188,
+   "fold": "163cdb6640a10d4cbdaa710e4315cfb493bb87e2157005e9ba726ff0a083911f",
+   "last": "failed"
+  },
+  {
+   "n": "round",
+   "status": {
+    "msg": "Provider unconfirmed. Plain combat buttons work locally. For narration or retry, check the provider first.",
+    "btn": "Allow one request…",
+    "leases": [
+     [
+      "unknown"
+     ]
+    ]
+   },
+   "queen": 104,
+   "length": 68,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "present": [
+    "pc",
+    "mon.glimmerdeep_grotto_c1_l1_e3"
+   ],
+   "enc": [
+    "mon.glimmerdeep_grotto_c1_l1_e3",
+    "pc"
+   ],
+   "hp": 52,
+   "mp": 188,
+   "fold": "ca62b01ace2702416d8980bcf936929407a84c3f1652add516583ca11ad222c2"
+  }
+ ],
+ "pageErrors": [],
+ "browser": "156.0.8078.79",
+ "roster": [
+  "This is a solitary boss. No escort or other members of the group are present, even in the background."
+ ],
+ "diff": [
+  "last"
+ ],
+ "reload": true
+}

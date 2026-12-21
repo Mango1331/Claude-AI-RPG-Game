@@ -1,0 +1,188 @@
+[
+ {
+  "i": 6,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.glassmere.guild_hall",
+  "present": [
+   "pc",
+   "npc.clerkglassmereguild"
+  ],
+  "errors": [
+   "guild_canon_price",
+   "ambient",
+   "ambient"
+  ]
+ },
+ {
+  "i": 10,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.glassmere.guild_hall",
+  "present": [
+   "pc",
+   "npc.clerkglassmereguild",
+   "npc.aldous"
+  ],
+  "errors": [
+   "ambient"
+  ]
+ },
+ {
+  "i": 12,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "realm.caelreth",
+  "present": [
+   "pc",
+   "mon.hawk_roadside"
+  ],
+  "errors": []
+ },
+ {
+  "i": 16,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.star_basin.silver_balance",
+  "present": [
+   "pc"
+  ],
+  "errors": []
+ },
+ {
+  "i": 18,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.star_basin.silver_balance",
+  "present": [
+   "pc",
+   "mon.monhusk_slime_near",
+   "mon.monhusk_slime_far"
+  ],
+  "errors": []
+ },
+ {
+  "i": 28,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.star_basin.silver_balance",
+  "present": [
+   "pc",
+   "mon.monhusk_slime_near",
+   "mon.monhusk_slime_far"
+  ],
+  "errors": [
+   "pc_inventory"
+  ]
+ },
+ {
+  "i": 32,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.glassmere.guild_hall",
+  "present": [
+   "pc",
+   "npc.clerkglassmereguild"
+  ],
+  "errors": []
+ },
+ {
+  "i": 40,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.glimmerdeep_grotto",
+  "present": [
+   "pc",
+   "npc.glimmerdeep_watcher"
+  ],
+  "errors": []
+ },
+ {
+  "i": 42,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.glimmerdeep_grotto.l1_s1",
+  "present": [
+   "pc",
+   "npc.glimmerdeep_watcher",
+   "mon.glimmerdeep_grotto_c1_l1_e1_1",
+   "mon.glimmerdeep_grotto_c1_l1_e1_2",
+   "mon.glimmerdeep_grotto_c1_l1_e1_3"
+  ],
+  "watch": "loc.glimmerdeep_grotto.l1_s1",
+  "errors": [
+   "regard_value"
+  ]
+ },
+ {
+  "i": 53,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.glimmerdeep_grotto.l1_s2",
+  "present": [
+   "pc",
+   "mon.glimmerdeep_grotto_c1_l1_e2"
+  ],
+  "watch": "loc.glimmerdeep_grotto.l1_s1",
+  "errors": []
+ },
+ {
+  "i": 61,
+  "calls": [
+   "extract"
+  ],
+  "status": "applied",
+  "delta": [],
+  "at": "loc.glimmerdeep_grotto.l1_s3",
+  "present": [
+   "pc"
+  ],
+  "watch": "loc.glimmerdeep_grotto.l1_s1",
+  "errors": []
+ },
+ {
+  "i": 65,
+  "calls": [
+   "extract"
+  ],
+  "status": "failed",
+  "delta": [],
+  "at": "loc.glimmerdeep_grotto.l1_s4",
+  "present": [
+   "pc",
+   "mon.glimmerdeep_grotto_c1_l1_e3"
+  ],
+  "watch": "loc.glimmerdeep_grotto.l1_s1",
+  "errors": []
+ }
+]

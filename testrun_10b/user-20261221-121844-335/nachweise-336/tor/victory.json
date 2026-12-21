@@ -1,0 +1,56 @@
+{
+ "n": "victory",
+ "status": {
+  "msg": "Saved",
+  "btn": "Check or resume turn",
+  "leases": [
+   []
+  ]
+ },
+ "length": 47,
+ "at": "loc.glimmerdeep_grotto.l1_s1",
+ "present": [
+  "pc",
+  "mon.glimmerdeep_grotto_c1_l1_e1_1",
+  "mon.glimmerdeep_grotto_c1_l1_e1_2",
+  "mon.glimmerdeep_grotto_c1_l1_e1_3"
+ ],
+ "hp": 35,
+ "mp": 69,
+ "fold": "c4094ba9e5322c0d74a4c661f88d1fa9341f05ffe7e96fdbd0f1fe330b37c057",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Caelreth · Glimmerdeep Grotto · part 1 of level 1",
+  "ACTIVE · 165 GOLD\nBounty on the Glimmer Queen\n0/1 Objectives",
+  "Glimmerdeep Grotto",
+  "Show on map · Glimmerdeep Grotto",
+  "Alaric · 4\nMage · 90 gold",
+  "Stats and growth",
+  "5 Points",
+  "Starter Runebook · MATK +10",
+  "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+  "Stealth",
+  "Continue (unexplored): part 2 of level 1 · dungeon rules apply",
+  "Exit Glimmerdeep Grotto",
+  "Show all travel options on the map",
+  "Party",
+  "Growth",
+  "Rest",
+  "Turn summary · Victory · +600 XP",
+  "Dismiss",
+  "Assign 5 points",
+  "Read ＋",
+  "Toggle classic combat, character and board displays",
+  "Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

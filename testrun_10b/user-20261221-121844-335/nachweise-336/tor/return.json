@@ -1,0 +1,54 @@
+{
+ "n": "return",
+ "status": {
+  "msg": "Saved",
+  "btn": "Check or resume turn",
+  "leases": [
+   []
+  ]
+ },
+ "length": 49,
+ "at": "loc.glimmerdeep_grotto",
+ "present": [
+  "pc",
+  "npc.glimmerdeep_watcher"
+ ],
+ "hp": 35,
+ "mp": 71,
+ "fold": "71cad917ce0439efb21248eef7bbc0fdea4e2184bc6671df5bf0f0b6bfdf439a",
+ "last": "applied",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Caelreth · Glimmerdeep Grotto",
+  "ACTIVE · 165 GOLD\nBounty on the Glimmer Queen\n0/1 Objectives",
+  "Glimmerdeep Grotto",
+  "Show on map · Glimmerdeep Grotto",
+  "Alaric · 4\nMage · 90 gold",
+  "Stats and growth",
+  "5 Points",
+  "Starter Runebook · MATK +10",
+  "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+  "Alaric\nMage",
+  "Watcher",
+  "Stealth",
+  "Enter Glimmerdeep Grotto · Fee waived (quest)",
+  "Show all travel options on the map",
+  "Present · 1",
+  "Party",
+  "Growth",
+  "Rest",
+  "Read ＋",
+  "Toggle classic combat, character and board displays",
+  "Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

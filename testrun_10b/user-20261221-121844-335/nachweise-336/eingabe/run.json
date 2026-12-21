@@ -1,0 +1,82 @@
+{
+ "source": "51afa8be5c6d100c02a7cac0778a5c1f9b10da2f",
+ "origin": "7207adc917f04c7644628c1e989d692a29f71f3acc02a7f6c6cf4d1dfb93d7b5",
+ "calls": [],
+ "steps": [
+  {
+   "n": "before",
+   "status": {
+    "msg": "Last input was not played. No turn spent. Select your action again or resend your text.",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 46,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "npc.glimmerdeep_watcher",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "enc": [
+    "mon.glimmerdeep_grotto_c1_l1_e1_3",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "pc"
+   ],
+   "hp": 35,
+   "mp": 69,
+   "fold": "26f717287a90e23a04d999776766e5314d031a441398b8c38a55b9b96b0c4fa8"
+  },
+  {
+   "n": "draft",
+   "status": {
+    "msg": "Last input was not played. No turn spent. Select your action again or resend your text.",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 46,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "npc.glimmerdeep_watcher",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "enc": [
+    "mon.glimmerdeep_grotto_c1_l1_e1_3",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "pc"
+   ],
+   "hp": 35,
+   "mp": 69,
+   "fold": "26f717287a90e23a04d999776766e5314d031a441398b8c38a55b9b96b0c4fa8"
+  },
+  {
+   "n": "played",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 48,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "present": [
+    "pc",
+    "npc.glimmerdeep_watcher",
+    "mon.glimmerdeep_grotto_c1_l1_e1_1",
+    "mon.glimmerdeep_grotto_c1_l1_e1_2",
+    "mon.glimmerdeep_grotto_c1_l1_e1_3"
+   ],
+   "hp": 35,
+   "mp": 69,
+   "fold": "06b9e939c543c1f384ce465f3e7371ab69f678a120797c89f1f2a9de0fa7a8f9"
+  }
+ ],
+ "pageErrors": [],
+ "browser": "156.0.8078.79",
+ "reload": true
+}

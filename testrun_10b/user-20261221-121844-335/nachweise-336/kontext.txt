@@ -1,0 +1,16 @@
+M27 → M28
+- LOOT (the engine's automatic loot at the fight's end, already in Alaric's pack): F-Rank Husk Slime Gel ×1. It is no decision of his and took no time: mention it in a few words or leave it to the HUD; do not show him skinning, carving or searching bodies, and add no other drop, coin or item. Leave unlisted remains in place. Only this loot enters his magic pouch: no weight, bulk, packing, straps or carrying effort, now or later.
+
+M31 → M32
+- npc.clerkglassmereguild — clerk, gray-haired, ink to his knuckles; knows his name; away; last seen at Adventurers' Guild hall, Glassmere; may or may not be here now
+
+M41 → M42
+DUNGEON AHEAD (the engine's) — inside level 1: 3 crystal beetles. If the journey reaches this section, bring exactly this encounter and end the walk there.
+
+M60 → M61
+DEPARTURE — already dead here: quartz ooze. Leave them behind. Begin after the fight.
+DUNGEON AHEAD (the engine's) — the next part of level 1 he goes into holds no foe: shape this room with a find, tracks or other signs within it; no fight there. Carry the walk to it, not further.
+
+M64 → M65
+DUNGEON AHEAD (the engine's) — going on into a part of level 1 he has not seen: there he meets The Glimmer Queen (crystal beetle queen), the master of this Dungeon. That is where this walk ends; bring exactly these, and the quiet way there is told in passing (a sound, a shadow or old tracks without consequence are no stop).
+This is a solitary boss. No escort or other members of the group are present, even in the background.

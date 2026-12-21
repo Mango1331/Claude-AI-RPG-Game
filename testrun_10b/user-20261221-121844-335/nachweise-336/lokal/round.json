@@ -1,0 +1,46 @@
+{
+ "n": "round",
+ "status": {
+  "msg": "Provider unconfirmed. Plain combat buttons work locally. For narration or retry, check the provider first.",
+  "btn": "Allow one request…",
+  "leases": [
+   [
+    "unknown"
+   ]
+  ]
+ },
+ "queen": 104,
+ "length": 68,
+ "at": "loc.glimmerdeep_grotto.l1_s4",
+ "present": [
+  "pc",
+  "mon.glimmerdeep_grotto_c1_l1_e3"
+ ],
+ "enc": [
+  "mon.glimmerdeep_grotto_c1_l1_e3",
+  "pc"
+ ],
+ "hp": 52,
+ "mp": 188,
+ "fold": "ca62b01ace2702416d8980bcf936929407a84c3f1652add516583ca11ad222c2",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Caelreth · Glimmerdeep Grotto · part 4 of level 1",
+  "Turn summary",
+  "Combat speed",
+  "Skip",
+  "Read ＋",
+  "Toggle classic combat, character and board displays",
+  "!Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

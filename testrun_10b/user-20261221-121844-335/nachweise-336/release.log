@@ -1,0 +1,6 @@
+> avereth-engine@4.3.0-c.6.6.336 test:release
+> node tools/test_profile.mjs release
+
+node passed (177739 ms) 1552/1552 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:release] 4.3.0-c.6.6.336 f5e9b49c · 210 Dateien · 177.7 s · OK
+Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated

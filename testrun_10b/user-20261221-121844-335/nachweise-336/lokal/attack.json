@@ -1,0 +1,577 @@
+[
+ {
+  "t": "turn.begun",
+  "d": {
+   "turn": 29,
+   "input_hash": "ef237dd2",
+   "input": "I go for Glimmer Queen."
+  }
+ },
+ {
+  "t": "encounter.started",
+  "d": {
+   "encounter": {
+    "id": "enc.t29",
+    "phase": "ACTIVE",
+    "round": 2,
+    "order": [
+     "mon.glimmerdeep_grotto_c1_l1_e3",
+     "pc"
+    ],
+    "turn_index": 1,
+    "current": "pc",
+    "combatants": {
+     "pc": {
+      "id": "pc",
+      "name": "Alaric",
+      "side": "pc",
+      "model": "character",
+      "fixed": {
+       "level": 5,
+       "rank": "F",
+       "class": "mage",
+       "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 8,
+        "INT": 23,
+        "PER": 5,
+        "WIL": 6
+       },
+       "max_hp": 100,
+       "max_mp": 208,
+       "max_sta": 100,
+       "atk": 0,
+       "matk": 10,
+       "def": 3,
+       "mdef": 4,
+       "init": 10,
+       "type": "normal",
+       "armor_class": "Light",
+       "armor_direct": {
+        "id": "starter_light_robes",
+        "name": "Starter Light Robes",
+        "def": 2,
+        "mdef": 3
+       },
+       "actions": {
+        "mage.basic_attack": {
+         "prof": 2,
+         "pp": 40
+        },
+        "mage.arcane_wave": {
+         "prof": 1,
+         "pp": 36
+        },
+        "mage.flame_lance": {
+         "prof": 1,
+         "pp": 0
+        }
+       },
+       "weapon_family": "focus",
+       "offhand": null,
+       "temperament": null,
+       "sapient": true
+      },
+      "current": {
+       "hp": 52,
+       "mp": 188,
+       "sta": 100,
+       "ammo": {},
+       "reserve": {},
+       "quiver_cap": 5,
+       "ammo_active": null,
+       "arrows": {},
+       "band": "ENGAGED",
+       "cover": "none",
+       "effects": [],
+       "defeated": false,
+       "escaped": false,
+       "surrendered": false
+      }
+     },
+     "mon.glimmerdeep_grotto_c1_l1_e3": {
+      "id": "mon.glimmerdeep_grotto_c1_l1_e3",
+      "name": "Glimmer Queen",
+      "side": "hostile",
+      "model": "creature",
+      "fixed": {
+       "level": 8,
+       "rank": "F",
+       "type": "boss",
+       "body_plan": "Arthropod / insectoid",
+       "max_hp": 145,
+       "atk": 26,
+       "def": 7,
+       "mdef": 1,
+       "init": 14,
+       "attack": {
+        "name": "Bite/Sting",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       },
+       "temperament": "aggressive",
+       "sapient": false,
+       "defeat_xp": 1200
+      },
+      "current": {
+       "hp": 104,
+       "band": "ENGAGED",
+       "cover": "none",
+       "effects": [],
+       "defeated": false,
+       "escaped": false,
+       "surrendered": false
+      },
+      "label": "Glimmer Queen"
+     }
+    },
+    "pc_rank": "F",
+    "pending_xp": 0,
+    "defeated": [],
+    "escaped": [],
+    "trigger": {
+     "actor": "pc",
+     "target": "mon.glimmerdeep_grotto_c1_l1_e3",
+     "skill": "mage.basic_attack",
+     "move": null,
+     "move_target": null
+    },
+    "log": [
+     {
+      "round": 1,
+      "actor": "mon.glimmerdeep_grotto_c1_l1_e3",
+      "kind": "sprint",
+      "dir": "closer",
+      "focus": "pc",
+      "from": 2,
+      "via": 1,
+      "to": 0,
+      "change": "2 → 1 → 0",
+      "why": "closing distance"
+     },
+     {
+      "round": 1,
+      "actor": "pc",
+      "kind": "attack",
+      "target": "mon.glimmerdeep_grotto_c1_l1_e3",
+      "opening": false,
+      "skill": "mage.basic_attack",
+      "skill_name": "Basic Attack",
+      "raw": 42.75,
+      "raw_text": "4 + INT 23×1.25 + MATK 10 = 42.75",
+      "strikes": [
+       {
+        "target": "mon.glimmerdeep_grotto_c1_l1_e3",
+        "level_gap_pct": -6,
+        "power": 42.75,
+        "defense": 1,
+        "post_def": 41.75,
+        "variance": 1.05,
+        "final": 41,
+        "absorbed": 0,
+        "hp_before": 145,
+        "hp_after": 104,
+        "steps": [
+         "Raw 42.75",
+         "MDEF 1: max(42.75-1, 42.75×0.10) = 41.75",
+         "×1.05 variance = 43.8375",
+         "Level -6% = 41.20725",
+         "round once = 41"
+        ]
+       }
+      ],
+      "band": "ENGAGED"
+     },
+     {
+      "round": 2,
+      "actor": "mon.glimmerdeep_grotto_c1_l1_e3",
+      "kind": "attack",
+      "target": "pc",
+      "opening": false,
+      "skill_name": "Bite/Sting",
+      "raw": 26,
+      "raw_text": "natural attack Raw = ATK 26",
+      "strikes": [
+       {
+        "target": "pc",
+        "level_gap_pct": 6,
+        "protectionImpact": [
+         {
+          "actionId": "[\"enc.t29\",2,\"mon.glimmerdeep_grotto_c1_l1_e3\",2]",
+          "strikeIndex": 0,
+          "effectId": "armor:pc",
+          "originActionId": null,
+          "revision": "starter_light_robes",
+          "provider": "pc",
+          "recipient": "pc",
+          "foe": "mon.glimmerdeep_grotto_c1_l1_e3",
+          "dangerRef": {
+           "sourceKind": "slot",
+           "sourceId": "[\"loc.glimmerdeep_grotto\",1,\"queen\"]",
+           "generation": "[1,\"l1c1\"]"
+          },
+          "kind": "armor",
+          "family": "Light",
+          "skillRef": null,
+          "skill": "Starter Light Robes",
+          "statSaved": 2,
+          "absorbed": 0,
+          "hpSaved": 0,
+          "substantial": false,
+          "eligible": true,
+          "reason": "effective"
+         }
+        ],
+        "power": 26,
+        "defense": 3,
+        "post_def": 23,
+        "variance": 0.91,
+        "final": 22,
+        "absorbed": 0,
+        "hp_before": 74,
+        "hp_after": 52,
+        "steps": [
+         "Raw 26",
+         "DEF 3: max(26-3, 26×0.10) = 23",
+         "×0.91 variance = 20.93",
+         "Level +6% = 22.1858",
+         "round once = 22"
+        ]
+       }
+      ],
+      "band": "ENGAGED",
+      "weapon": "Bite/Sting"
+     }
+    ],
+    "opening": null,
+    "started": {
+     "turn": 29,
+     "minute": 1340
+    },
+    "intents": {},
+    "ambush": false,
+    "ambush_reason": "target awareness: aware -> no Ambush; the trigger action waits for Alaric's Turn",
+    "line": {
+     "x": {
+      "pc": 0,
+      "mon.glimmerdeep_grotto_c1_l1_e3": 0
+     }
+    },
+    "round_marker": 2.01,
+    "pp": {
+     "used": {
+      "mage.basic_attack": "an attack on a foe"
+     },
+     "wait": null,
+     "threatened": true,
+     "last": "mage.basic_attack",
+     "answer": "mage.basic_attack",
+     "guarding": null,
+     "offense": {
+      "mage.basic_attack": true
+     },
+     "trial": {
+      "start": 74,
+      "low": 52,
+      "foes": [
+       "mon.glimmerdeep_grotto_c1_l1_e3"
+      ],
+      "taken": {
+       "physical": 22,
+       "magical": 0
+      }
+     },
+     "marks": {
+      "mage.basic_attack": [
+       "riposte"
+      ]
+     }
+    },
+    "trigger_done": true,
+    "career": {
+     "damage": {
+      "mon.glimmerdeep_grotto_c1_l1_e3": 41
+     },
+     "personal": {
+      "mon.glimmerdeep_grotto_c1_l1_e3": 41
+     },
+     "evidence": [
+      {
+       "actionId": "[\"enc.t29\",1,\"pc\",1]",
+       "strikeIndex": 0,
+       "provider": "pc",
+       "beneficiary": "pc",
+       "foe": "mon.glimmerdeep_grotto_c1_l1_e3",
+       "dangerRef": {
+        "sourceKind": "slot",
+        "sourceId": "[\"loc.glimmerdeep_grotto\",1,\"queen\"]",
+        "generation": "[1,\"l1c1\"]"
+       },
+       "kind": "hit",
+       "skillRef": "mage.basic_attack",
+       "skill": "Basic Attack",
+       "family": "focus",
+       "levels": {
+        "pc": 5,
+        "foe": 8,
+        "rank": "F"
+       },
+       "tags": [
+        "Arcane"
+       ],
+       "reason": "effective",
+       "effective": true,
+       "amount": 41,
+       "path": "arcane"
+      },
+      {
+       "actionId": "[\"enc.t29\",1,\"pc\",1]",
+       "strikeIndex": 0,
+       "provider": "pc",
+       "beneficiary": "pc",
+       "foe": "mon.glimmerdeep_grotto_c1_l1_e3",
+       "dangerRef": {
+        "sourceKind": "slot",
+        "sourceId": "[\"loc.glimmerdeep_grotto\",1,\"queen\"]",
+        "generation": "[1,\"l1c1\"]"
+       },
+       "kind": "hit",
+       "skillRef": "mage.basic_attack",
+       "skill": "Basic Attack",
+       "family": "focus",
+       "levels": {
+        "pc": 5,
+        "foe": 8,
+        "rank": "F"
+       },
+       "tags": [
+        "Arcane"
+       ],
+       "reason": "effective",
+       "effective": true,
+       "amount": 41,
+       "path": "spell"
+      },
+      {
+       "actionId": "[\"enc.t29\",2,\"mon.glimmerdeep_grotto_c1_l1_e3\",2]",
+       "strikeIndex": 0,
+       "provider": "pc",
+       "beneficiary": "pc",
+       "foe": "mon.glimmerdeep_grotto_c1_l1_e3",
+       "dangerRef": {
+        "sourceKind": "slot",
+        "sourceId": "[\"loc.glimmerdeep_grotto\",1,\"queen\"]",
+        "generation": "[1,\"l1c1\"]"
+       },
+       "kind": "armor",
+       "skillRef": null,
+       "skill": "Starter Light Robes",
+       "family": "Light",
+       "levels": {
+        "pc": 5,
+        "foe": 8,
+        "rank": null
+       },
+       "tags": [],
+       "reason": "effective",
+       "effective": true,
+       "effectId": "armor:pc",
+       "revision": "starter_light_robes",
+       "originActionId": null,
+       "statSaved": 2,
+       "hpSaved": 0,
+       "absorbed": 0,
+       "substantial": false,
+       "path": "defense"
+      }
+     ],
+     "impacts": {
+      "mage.basic_attack": {
+       "level": 8,
+       "family": "focus"
+      }
+     },
+     "practice": {
+      "weapon.focus": 1,
+      "armor.Light": 1
+     },
+     "lastWound": "mon.glimmerdeep_grotto_c1_l1_e3"
+    }
+   }
+  },
+  "rng_to": 22
+ },
+ {
+  "t": "resource.changed",
+  "d": {
+   "id": "pc",
+   "resource": "hp",
+   "value": 52
+  }
+ },
+ {
+  "t": "outcome.recorded",
+  "d": {
+   "outcome": {
+    "kind": "combat",
+    "started": {
+     "reason": "target awareness: aware -> no Ambush; the trigger action waits for Alaric's Turn",
+     "order": "Glimmer Queen > Alaric",
+     "ambush": false
+    },
+    "records": [
+     {
+      "round": 1,
+      "actor": "mon.glimmerdeep_grotto_c1_l1_e3",
+      "kind": "sprint",
+      "dir": "closer",
+      "focus": "pc",
+      "from": 2,
+      "via": 1,
+      "to": 0,
+      "change": "2 → 1 → 0",
+      "why": "closing distance"
+     },
+     {
+      "round": 1,
+      "actor": "pc",
+      "kind": "attack",
+      "target": "mon.glimmerdeep_grotto_c1_l1_e3",
+      "opening": false,
+      "skill": "mage.basic_attack",
+      "skill_name": "Basic Attack",
+      "raw": 42.75,
+      "raw_text": "4 + INT 23×1.25 + MATK 10 = 42.75",
+      "strikes": [
+       {
+        "target": "mon.glimmerdeep_grotto_c1_l1_e3",
+        "level_gap_pct": -6,
+        "power": 42.75,
+        "defense": 1,
+        "post_def": 41.75,
+        "variance": 1.05,
+        "final": 41,
+        "absorbed": 0,
+        "hp_before": 145,
+        "hp_after": 104,
+        "steps": [
+         "Raw 42.75",
+         "MDEF 1: max(42.75-1, 42.75×0.10) = 41.75",
+         "×1.05 variance = 43.8375",
+         "Level -6% = 41.20725",
+         "round once = 41"
+        ]
+       }
+      ],
+      "band": "ENGAGED"
+     },
+     {
+      "round": 2,
+      "actor": "mon.glimmerdeep_grotto_c1_l1_e3",
+      "kind": "attack",
+      "target": "pc",
+      "opening": false,
+      "skill_name": "Bite/Sting",
+      "raw": 26,
+      "raw_text": "natural attack Raw = ATK 26",
+      "strikes": [
+       {
+        "target": "pc",
+        "level_gap_pct": 6,
+        "protectionImpact": [
+         {
+          "actionId": "[\"enc.t29\",2,\"mon.glimmerdeep_grotto_c1_l1_e3\",2]",
+          "strikeIndex": 0,
+          "effectId": "armor:pc",
+          "originActionId": null,
+          "revision": "starter_light_robes",
+          "provider": "pc",
+          "recipient": "pc",
+          "foe": "mon.glimmerdeep_grotto_c1_l1_e3",
+          "dangerRef": {
+           "sourceKind": "slot",
+           "sourceId": "[\"loc.glimmerdeep_grotto\",1,\"queen\"]",
+           "generation": "[1,\"l1c1\"]"
+          },
+          "kind": "armor",
+          "family": "Light",
+          "skillRef": null,
+          "skill": "Starter Light Robes",
+          "statSaved": 2,
+          "absorbed": 0,
+          "hpSaved": 0,
+          "substantial": false,
+          "eligible": true,
+          "reason": "effective"
+         }
+        ],
+        "power": 26,
+        "defense": 3,
+        "post_def": 23,
+        "variance": 0.91,
+        "final": 22,
+        "absorbed": 0,
+        "hp_before": 74,
+        "hp_after": 52,
+        "steps": [
+         "Raw 26",
+         "DEF 3: max(26-3, 26×0.10) = 23",
+         "×0.91 variance = 20.93",
+         "Level +6% = 22.1858",
+         "round once = 22"
+        ]
+       }
+      ],
+      "band": "ENGAGED",
+      "weapon": "Bite/Sting"
+     }
+    ],
+    "illegal": null,
+    "next": "Alaric's Turn (Round 2)",
+    "board": {
+     "round": 2,
+     "order": [
+      {
+       "id": "mon.glimmerdeep_grotto_c1_l1_e3",
+       "init": 14
+      },
+      {
+       "id": "pc",
+       "init": 10
+      }
+     ],
+     "hp": [
+      {
+       "id": "mon.glimmerdeep_grotto_c1_l1_e3",
+       "hp": 104,
+       "max": 145,
+       "state": null,
+       "band": "ENGAGED",
+       "cover": "none"
+      },
+      {
+       "id": "pc",
+       "hp": 52,
+       "max": 100,
+       "state": null
+      }
+     ],
+     "labels": {
+      "mon.glimmerdeep_grotto_c1_l1_e3": "Glimmer Queen"
+     },
+     "pc": {
+      "mp": 188,
+      "max_mp": 208,
+      "sta": 100,
+      "max_sta": 100,
+      "arrows": 0,
+      "reserve": 0
+     }
+    },
+    "c": true
+   },
+   "situations": []
+  }
+ }
+]

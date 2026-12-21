@@ -1,0 +1,28 @@
+61 quartz ooze 1 false 0 pc,mon.outsider []
+61 quartz ooze 1 true 0 pc [ 'dungeon_foe' ]
+65 crystal beetle soldier 4 false 0 pc,mon.glimmerdeep_grotto_c1_l1_e3 []
+65 crystal beetle worker 12 false 0 pc,mon.glimmerdeep_grotto_c1_l1_e3 []
+65 crystal beetle 4 true 0 pc,mon.glimmerdeep_grotto_c1_l1_e3 []
+65 crystal beetle queen 5 true 0 pc,mon.glimmerdeep_grotto_c1_l1_e3 []
+65 bat 1 false 0 pc,mon.outsider,mon.glimmerdeep_grotto_c1_l1_e3 []
+43 panels turn.begun encounter.started resource.changed resource.changed entity.status fact.asserted knowledge.gained knowledge.gained knowledge.gained knowledge.gained entity.status fact.asserted knowledge.gained knowledge.gained knowledge.gained outcome.recorded
+state 35 [
+  'pc',
+  'npc.glimmerdeep_watcher',
+  'mon.glimmerdeep_grotto_c1_l1_e1_1',
+  'mon.glimmerdeep_grotto_c1_l1_e1_2',
+  'mon.glimmerdeep_grotto_c1_l1_e1_3'
+] loc.glimmerdeep_grotto.l1_s1 undefined
+knowledge.gained {"who":"npc.glimmerdeep_watcher","about":"f.mon.glimmerdeep_grotto_c1_l1_e1_1.status.t20","stance":"knows","source":"witnessed","turn":20,"minute":1053}
+knowledge.gained {"who":"npc.glimmerdeep_watcher","about":"f.mon.glimmerdeep_grotto_c1_l1_e1_2.status.t20","stance":"knows","source":"witnessed","turn":20,"minute":1053}
+46 panels turn.begun encounter.updated entity.status fact.asserted knowledge.gained knowledge.gained xp.changed level.up skill.progress skill.progress growth.noted career.recorded encounter.ended entity.updated memory.recorded entity.updated entity.updated entity.updated dungeon.gear_checked object.created outcome.recorded time.advanced dungeon.booked
+state 35 [
+  'pc',
+  'npc.glimmerdeep_watcher',
+  'mon.glimmerdeep_grotto_c1_l1_e1_1',
+  'mon.glimmerdeep_grotto_c1_l1_e1_2',
+  'mon.glimmerdeep_grotto_c1_l1_e1_3'
+] loc.glimmerdeep_grotto.l1_s1 undefined
+knowledge.gained {"who":"npc.glimmerdeep_watcher","about":"f.mon.glimmerdeep_grotto_c1_l1_e1_3.status.t21","stance":"knows","source":"witnessed","turn":21,"minute":1053}
+entity.updated {"id":"npc.glimmerdeep_watcher","set":{"wary":{"turn":21,"minute":1053,"encounter":"enc.t20"}}}
+memory.recorded {"memory":{"id":"m.enc.t20","turn":21,"minute":1053,"text":"Fight at Glimmerdeep Grotto › part 1 of level 1: {pc} (Arcane Wave, Basic Attack) vs 3 crystal beetles — killed.","who":["pc","mon.glimmerdeep_grotto_c1_l1_e1_1","mon.glimmerdeep_grotto_c1_l1_e1_2","mon.glimmerdeep_grotto_c1_l1_e1_3"],"witnesses":["pc","npc.glimmerdeep_watcher"],"seen":["p

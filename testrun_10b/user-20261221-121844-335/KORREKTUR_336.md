@@ -1,0 +1,54 @@
+# A0 .336 · U41-Korrektur und technische Abnahme
+
+21.12.2026 · [Gegenreview](CODEX_GEGENREVIEW_336.md) · [Auftrag](AUFTRAG_336.md) · [Nachweise](nachweise-336/README.md) · [Gesamtdiff](https://github.com/Mango1331/Claude-AI-RPG-Game/compare/567ebaa757c7b4ed3328a907d30ec5c6dd287f80...f5e9b49c9cafe0452dfb551ab50be90a640cc7e2)
+
+**Kandidat für den GPT-Abschlussreview.** A0 `experiment/211-openrouter-helper-single-runner`, [4.3.0-c.6.6.336 · f5e9b49c](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/f5e9b49c9cafe0452dfb551ab50be90a640cc7e2). Die persönliche Abnahme von .335 ist gescheitert. Für .336 stehen der Review und die Nutzerentscheidung aus. Keine Gebühren, kein Zugriff auf ein persönliches Profil.
+
+## Wenn der Anbieter nicht antwortet
+
+Bei einem bereits verbuchten Zug bleibt die Ankunft bestehen. Die Bühne zeigt „Turn recorded · World update incomplete · Check provider“. Im Bossraum kann man jetzt auf zwei Wegen fortsetzen.
+
+1. **Lokal angreifen.** Glimmer Queen anklicken, **Mark target**, **Basic Attack**, **Send action**. Begleittext leer und **Narrate round** aus lassen. Das Spiel führt die lokale Runde aus. Die Warnung über den unbekannten Abschluss bleibt stehen.
+2. **Mit Modell fortsetzen.** Zuerst beim Anbieter prüfen, ob der Auftrag noch läuft. **Allow one request…** und die Warnung bestätigen. Ein fernes Ergebnis kann noch ausstehen. Bei abgeschlossener Buchung erzeugt die Bestätigung allein keine Anfrage. **Apply again** wertet die letzte Antwort erneut aus. Alternativ die Buchung behalten und die nächste erzählte Aktion senden. Bei tatsächlich ausstehender Übernahme kann deren Fortsetzung den erlaubten Versuch bereits verwenden.
+
+Ein zweiter Ausfall zeigt die Warnung erneut. Jede weitere Freigabe erfordert eine neue bewusste Bestätigung. Solange ein eigener Request aktiv ist oder die Speicherung noch läuft, hat dessen Abschluss Vorrang. Niemand muss den Browser-Speicher löschen. Ein lokaler Zug ersetzt keinen noch offenen Spielzug.
+
+[.335 nach dem zweiten Fehler](nachweise-336/335/loop.png) · [.336 nach dem Fehler](nachweise-336/boss/failure.png) · [Freigabe und Apply again](nachweise-336/boss/allow.png) · [Ausgewählter Angriff](nachweise-336/boss/draft2.png) · [Nach Swipe](nachweise-336/boss/swipe.png)
+
+## Was geändert wurde
+
+| Teilstand | Korrektur und bestehende Anschlüsse |
+|---|---|
+| [fa0e5a5a](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fa0e5a5a5209007b2d731703612a9e882eced7c8) | Das dauerhafte Transportprotokoll bleibt bis zum tatsächlichen Versand bestehen. Die Einmalerlaubnis gilt im bestätigenden Tab für Anbieter, Chat und die konkrete fehlgeschlagene Anfrage. Vergleich und Verbrauch erfolgen unter derselben Sperre wie der Versand. Bei Chatwechsel wird die Erlaubnis verworfen. Ein später Abschluss kann keine neuere Anfrage abräumen. Unveränderte Einträge werden beim Abfragen wiederverwendet. |
+| [fa0e5a5a · Host und Bühne](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/fa0e5a5a5209007b2d731703612a9e882eced7c8/avereth-engine/index.js) | Status, Meldung, Retell und Wiederaufnahme unterscheiden ausstehende, fehlgeschlagene und gespeicherte Schritte. Chat, Generation, Eingabe und Revision werden am Versand geprüft. Verspätete Erzählungen und veraltete Auswertungen sollen den aktuellen Zug nicht überschreiben. Ein verwaister Eingabetext erhält eine sichtbare Meldung. Eine unbestätigte Auswahl darf nicht als freie Ersatzaktion abgeschickt werden. |
+| [51afa8be](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/51afa8be5c6d100c02a7cac0778a5c1f9b10da2f) | Abreisekontakte werden vor und zwischen Reiseabschnitten mit ihrem Ort vermerkt. Die bestehende Präsenzprüfung trennt Kontakte am Ausgang, Mitreisende und ausdrücklich gemeldete Treffen. Ein bloßes „hier“ und Positions- oder Wahrnehmungsdaten heben den Ortswechsel nicht auf. Die Übergabe vor Abreise bleibt möglich. Bei unterbrochener Reise werden neue Gegenstände auf die tatsächliche Haltestelle begrenzt. |
+| [f5e9b49c](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/f5e9b49c9cafe0452dfb551ab50be90a640cc7e2) | Die vorhandene Dungeonprüfung berücksichtigt passive Meldungen über die Arten der laufenden Besetzung einschließlich gemischter Gruppen. Eine fremde Gruppe kann einem einzelnen Bewohner nicht per Körperform untergeschoben werden. Die Ankunftsregie nennt Tote am Ausgang und einen alleinigen Boss ausdrücklich. Die Ortsliste behält einen weiteren kurzen Hinweis auf namenlose Kontakte. Präzisierte Beute- und Extraktionshinweise, `extract-H.2`. |
+
+Der lokale Angriff verwendet den regulären Kampfablauf mit mechanischer Ausgabe und dem vorhandenen Aktionsdatensatz. Zulässig sind generierte HUD-Angriffe ohne Zusatztext und ohne erzwungene Erzählung. Der Laufzeitpfad prüft die tatsächliche lokale Ausgabe vor der Übernahme. Ein zusätzlicher Planer, Kommentar oder eine automatische Ersatzerzählung wäre in diesem Modus unzulässig. Mischtexte, freie Modellzüge und Umschreiben einer alten Buchung bleiben gesperrt. Die Lösung eröffnet keine allgemeine Offline-Kampagne.
+
+## Gezielte Abnahme auf der Bühne
+
+SillyTavern 1.19.1 und Chromium 156.0.8078.79, getrennte temporäre Profile. Echte ST-Nachrichten, Erweiterung, DOM-Bedienung, Host-HTTP-Pfad, Speicherung, Swipe und Reload. Die Anbieterseite lief ausschließlich lokal über Loopback. Die 524 sind kontrollierte HTTP-Antworten ohne minutenlanges Warten. N bezeichnet Erzählung, X die Übernahme der Antwort.
+
+| Probe | Ablauf und Befund |
+|---|---|
+| [.335 Referenz](nachweise-336/335/run.json) | M0–63 aus dem Archiv. Stealth, Continue und Send action. N mit M65-Text, X 524. Voller Zustand gleich M65. Check or resume turn und bestätigtes erneutes Übernehmen, X 524. Anschließend keine weitere Freigabe möglich. Drei Requests. |
+| [.336 lokal](nachweise-336/lokal/run.json) | Derselbe Eintritt, N und X 524. [Angriff ohne weitere Anfrage](nachweise-336/lokal/round.png). Ein Zug 29, ein Kampfbeginn, Warnung bleibt, Reload identisch. |
+| [.336 manuell](nachweise-336/boss/run.json) | N → X 524 → manuell X 524 → erneut bestätigen → Queen markieren → Basic Attack mit Erzählung → N → X → nativer ST-Swipe mit geändertem Text → N → X. Genau sieben Requests einschließlich beider Fehler. Eine Kampfrunde. Swipe-ID 1, gleicher aktiver Kampf und gleicher gefalteter Zustand nach Swipe und Reload. |
+| [Tor bis Rückkehr](nachweise-336/tor/run.json) | M0–40, **Enter** mit originalem Rollenspieltext. N und X aus M42. [Nur drei Käfer](nachweise-336/tor/inside.png), Arcane Wave auf A mit nachgeführtem Ziel, ein Kampfkommentar, Basic Attack auf C. [Sieg](nachweise-336/tor/victory.png), nur `pc` als Zeuge. Exit und eine simulierte Begegnung am Tor über N und X. [Eine Wache mit derselben ID](nachweise-336/tor/return.png), gespeichert und neu geladen. Fünf Requests. |
+| [M45 auf Teilstand 51afa8be](nachweise-336/eingabe/run.json) | Original bis einschließlich M45. [Hinweis zur ungespielten Aktion](nachweise-336/eingabe/before.png), Basic Attack und Versand. Kein Modellrequest. M45 bleibt ohne Buchung. M46 verbucht einen Zug, 35 HP nach Sieg und Reload. Auch mit korrigiertem Eintritt separat im [Replay](nachweise-336/fix-proben.txt) geprüft. |
+
+**Abgleich.** Der neue Hinweis zur Einzelbesetzung ändert beim erneuten Senden von M64 ausschließlich `last.outcome.extra` gegenüber dem historischen Endzustand. Zwei Fehlversuche und die Freigaben ändern den gefalteten Zustand nicht. Die Ereignisse M64/M65 bleiben über den Angriff hinweg bis auf die separat geprüfte Fehlertelemetrie unverändert. Damit bleiben Eintritt, Zeit, MP, Tarnwurf, Gegner und Quest einmalig. [Lokale Ereignisse](nachweise-336/lokal/attack.json) und [erzählte Ereignisse](nachweise-336/boss/attack.json) enden im selben Zustand. Queen 145 → 104 HP, Alaric 74 → 52 HP, 188 MP und 230/500 XP. Beim Swipe wird die neue Prosa verarbeitet, die Angriffsereignisse bleiben gleich.
+
+**Kontrollfälle.** Zweiter Tab, neuer Chat, zweimal 429 und alte Freigabe sind [gezielt geprüft](nachweise-336/controls.json). Die [77 gezielten Tests](nachweise-336/focused.log) decken auch Abbruch vor und nach Versand, laufenden Body, fehlendes Stream-Ende, aktive Sperre, verspätete Antwort, geänderte Revision, fehlgeschlagene Speicherung, Übergabe am Ausgang, legitime gemeinsame Reise, Wiederbegegnung und gemischte Besetzung ab. Die echte Bühnenprobe verwendet den nicht gestreamten Weg von M65. Die Tests zum Stream und zum konkurrierenden Tab sind technische Gegenproben.
+
+Bei der Entwicklung des Prüflaufs wurde einmal ein fester Abstand statt des mitwandernden Ziels gewählt. Die Käfer verließen vor Alarics Aktion die Reichweite. Ein weiterer Probeaufbau ordnete dem Hilfsaufruf irrtümlich schon die Rückkehrantwort zu. Die dokumentierte Kette folgt dem Originalziel und trennt Kampfkommentar und Rückkehr. Die erste Prüfsummenannahme für den neuen M64-Kontext wurde auf die konkrete zusätzliche Regiezeile eingegrenzt. Diese Vorversuche wurden nicht als bestandene Abnahmen gezählt.
+
+## Abschluss und Installation
+
+- [Release](nachweise-336/release.log) auf `f5e9b49c` einmalig, 1.552/1.552 in 210 Dateien, 177,7 s. Keine Auslassungen.
+- [Isolierte ST-Abnahme](nachweise-336/st.json) auf demselben sauberen Stand, einmal `campaign_current`, 82/82 in 181 s. Keine Seitenfehler. Alle 63 HTTP-Modellaufrufe dieser Abnahme liefen gegen die lokale Simulation. [Zeitprotokoll](nachweise-336/accept.log).
+- [Paketprüfung](nachweise-336/install.json) für `Avereth-4.3.0-c.6.6.336-f5e9b49c.zip`. 1.244 abgeglichene Git-Dateien und vier Beigaben, 93.192.577 Bytes. SHA-256 `fbba056b05ca9e9324a2213d92c1eaef7fa5606cb9b835ddd5f16b1deb6e291f`. CRC und Kartenbeschreibung geprüft. Paket separat zum Auftrag bereitgestellt. [Paketwerkzeug](nachweise-336/werkzeuge/pack.py) für denselben sauberen Git-Stand.
+- Bei korrekter .335-Einrichtung reicht der vollständige Austausch des Erweiterungsordners bei geschlossenem ST mit anschließendem Neustart und Neuladen. D2, Lore und V4-Preset blieben inhaltlich gleich. Die mitgelieferten Importe für eine getrennte Einrichtung tragen eindeutige Versionsnamen. Keine doppelte Weltbuchzuordnung. Die alte persönliche Begrüßung mit Silber bei Bedarf durch den neutralen Start ersetzen.
+
+**Grenzen.** Die archivierte Kopie ließ sich über den Bossraum hinaus spielen. Früher verbuchte Zeugen, Objekte und Widersprüche werden nicht nachträglich entfernt. Für den nächsten persönlichen Test nach Review einen frischen .336-Chat verwenden. Die Präzisierungen im [wirklichen Enginekontext](nachweise-336/kontext.txt) erhöhen die Eindeutigkeit. Freie Modellprosa kann weiterhin abweichen. Anbieter-Verfügbarkeit und Durchsatz bleiben offen. Start, Wachstum, Ausrüstung, Handel, PULSE-Häufigkeit, Weltzugang und Balance wurden nicht umgebaut. Die freie Erkundung wartet weiter auf ihren ersten persönlichen Test.

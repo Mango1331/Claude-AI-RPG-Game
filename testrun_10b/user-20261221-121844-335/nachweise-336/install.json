@@ -1,0 +1,16 @@
+{
+  "commit": "f5e9b49c9cafe0452dfb551ab50be90a640cc7e2",
+  "version": "4.3.0-c.6.6.336",
+  "name": "Avereth-4.3.0-c.6.6.336-f5e9b49c.zip",
+  "files": 1244,
+  "extras": [
+    "START.md",
+    "Import/Avereth .336.json",
+    "Import/Avereth World Lore 336.json",
+    "Import/Avereth Narrator V4.json"
+  ],
+  "bytes": 93192577,
+  "sha256": "fbba056b05ca9e9324a2213d92c1eaef7fa5606cb9b835ddd5f16b1deb6e291f",
+  "allGitBlobsMatch": true,
+  "crcOK": true
+}

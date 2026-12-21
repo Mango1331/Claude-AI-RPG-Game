@@ -140,6 +140,7 @@
         "tests/v4/kampfregie3.test.js",
         "tests/v4/kampfregie4.test.js",
         "tests/v4/mv317_combat.test.js",
+        "tests/v4/party_return.test.js",
         "tests/ui/mv317_composer.test.js",
         "tests/v4/r281_combat_choice.test.js"
       ]

@@ -1,0 +1,24 @@
+1 click Show all travel options on the map
+2 click Last Glimmer
+3 click Lantern Edge
+4 click Hunting grounds
+5 fill Search atlas
+6 click F
+Cloudfall
+Lv 1–7 · high danger · 340 min
+pack trails · old stonework · ot
+7 click Plan journey · Cloudfall · 340 min
+8 click Send action
+Request narrator 4096 AVERETH NARRATOR — STYLE
+Write in English, third 
+narrator 1 stop 4950 0.000282166
+Request extract 6400 You read one reply of a text RPG narrator. Report
+extract 2 stop 7442 0.000486656
+State loc.mirror_weald.cloudfall [ 'pc', 'mon.resin_slime_a', 'mon.resin_slime_b' ] undefined 85
+Last he fall of the ground, glossy where the afternoon caught them. The village sat in a bowl among the trees, slate roofs dark with pitch, a board walkway crossing the lowest lane where the amber had taken the road twice. Smoke rose from a kiln. No one stood in the lane.
+
+Two shapes rested by the windthrow at the bowl's rim, ten paces off the path: low mounds of clear amber, each with a darker core, no more than knee-high, still as spilled honey. As Alaric's boots struck the board walkway, the nearer mound quivered, gathered itself, and rolled.
+
+The resin slime committed down the slope at him, core pulsing, a thread of amber stretching behind it.
+Events turn.begun cmd.interpreted place.created place.created intent.set cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated place.updated intent.set time.advanced feature.set entity.created scene.entered entity.updated entity.updated entity.created scene.entered entity.updated entity.updated entity.updated scene.position scene.awareness delta.rejected memory.recorded pulse.outcome extract.applied
+Reload 93fad8dd6024217da4e86ad6087088701f954b00fd09707503d23696d35bf87b

@@ -1,0 +1,13 @@
+set -eu
+cd /workspace/fpass
+test "${PASS_PAID:-}" = yes || exit 1
+case $1 in
+camp) bash shot Ivo 8501 camp WrenRRR 52 '^The Bent Survey' '^Send action$';;
+camp-low) bash shot Ivo 8501 camp-low WrenRRR 52 '^The Bent Survey' '^Send action$';;
+hike) bash shot Mara 8502 hike Cairn 4 '^Show all travel options' '^Last Glimmer$' '^Lantern Edge$' '^Hunting grounds' '^Search atlas::Cloudfall' '^F Cloudfall ' '^Plan journey .*Cloudfall' '^Send action$';;
+final) bash shot Mara 8502 final Cairn 4 '^Show all travel options' '^Last Glimmer$' '^Lantern Edge$' '^Hunting grounds' '^Search atlas::Cloudfall' '^F Cloudfall ' '^Plan journey .*Cloudfall' '^Send action$';;
+stand) bash shot Mara 8502 stand +final 6 'TEXT::I hold my ground beside the fallen trunks and watch the one in front. My sword stays sheathed.';;
+hike-low) bash shot Mara 8502 hike-low Cairn 4 '^Show all travel options' '^Last Glimmer$' '^Lantern Edge$' '^Hunting grounds' '^Search atlas::Cloudfall' '^F Cloudfall ' '^Plan journey .*Cloudfall' '^Send action$';;
+iris) bash shot Linn 8503 iris IrisR 44 '^Apply again';;
+sneak) bash shot Linn 8503 sneak WrenRRR 52 '^The Bent Survey' '^Arrive quietly' '^Send action$';;
+esac

@@ -1,0 +1,552 @@
+{
+ "source": "bee7bed0ed8be91e93355e7b3da9944ff66c1b92",
+ "n": "WrenRRR",
+ "k": "52",
+ "origin": "c4b6310105920acf8855abf23dce8b6f23f4cad0c9b444c7f60cdda527ff9ca3",
+ "start": "10d34c004821bc87b32b35d7a464964bc6e383027f56fa60fc18c5d79426ab87",
+ "campaign": {
+  "id": "4530800f-76d3-4ff1-8821-7e4b40a561e8"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "^The Bent Survey",
+   "action": {
+    "key": 20,
+    "kind": "click",
+    "label": "The Bent Survey · reported only · 15 Min. · arrive ≈ Day 2, 05:09 (early morning)",
+    "near": "Stealth\nCamp\nThe Bent Survey · 15 min\nAll routes\nHunt & scout"
+   }
+  },
+  {
+   "i": 2,
+   "val": "^Arrive quietly",
+   "action": {
+    "key": 30,
+    "kind": "click",
+    "label": "Arrive quietly"
+   }
+  },
+  {
+   "i": 3,
+   "val": "^Send action$",
+   "action": {
+    "key": 34,
+    "kind": "click",
+    "label": "Send action",
+    "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate journey\nSend action"
+   },
+   "done": true
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 2,
+ "messages": 55,
+ "events": [
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 23,
+     "input_hash": "13d50ad2",
+     "input": "I head for The Bent Survey, keeping out of sight."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.4",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": "loc.camp.cael_09c",
+       "relation": "reach",
+       "quote": "I go to The Bent Survey",
+       "manner": {
+        "kind": "stealth",
+        "scope": "destination"
+       }
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.5",
+      "goal": "reach The Bent Survey",
+      "place": "loc.camp.cael_09c",
+      "status": "active",
+      "since": {
+       "turn": 23,
+       "minute": 1734
+      },
+      "updated": {
+       "turn": 23,
+       "minute": 1734
+      },
+      "quote": "I go to The Bent Survey",
+      "why": "he set off for it"
+     }
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "authorized",
+     "quote": "I go to The Bent Survey"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 23,
+     "at": "loc.star_basin.meridian_fields",
+     "exposure": "travel",
+     "frame": "travel",
+     "phase": "night",
+     "base": 15,
+     "region": "outdoor",
+     "misses_before": 1,
+     "p": 16,
+     "roll": 44.53,
+     "open": false,
+     "kind": null,
+     "leg": 1,
+     "halt": false,
+     "passing": false
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to The Bent Survey: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+      ],
+      "extra": [
+       "ON ARRIVAL ONLY — The Bent Survey · in sight at medium range: Boss Plumb goblin raider elite, goblin raider, goblin shaman Established occupants. Do not invent replacements. Respect their awareness and the world envelope.",
+       "THE ROAD — this leg toward The Bent Survey is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.",
+       "SNEAKING TRAVEL — Only on reaching the destination, never en route. On contact with these observers show the result — FAILURE. Boss Plumb spots Alaric. Suspicious only — Goblin Raider A, Goblin Shaman A. No attack or extra step."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "I go to The Bent Survey"
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": {
+        "seq": 1,
+        "to": "loc.camp.cael_09c",
+        "name": "The Bent Survey",
+        "hall": false,
+        "newName": null,
+        "relation": "reach",
+        "with": [
+         "npc.foray.19"
+        ],
+        "along": true,
+        "mode": "continue",
+        "enter": null,
+        "scope": null,
+        "followers": [
+         "npc.foray.19"
+        ],
+        "solo": false,
+        "manner": {
+         "kind": "stealth",
+         "scope": "destination"
+        },
+        "couple": {
+         "seq": 1,
+         "name": "The Bent Survey",
+         "streets": null
+        }
+       },
+       "gos": [
+        {
+         "seq": 1,
+         "to": "loc.camp.cael_09c",
+         "name": "The Bent Survey",
+         "hall": false,
+         "newName": null,
+         "relation": "reach",
+         "with": [
+          "npc.foray.19"
+         ],
+         "along": true,
+         "mode": "continue",
+         "enter": null,
+         "scope": null,
+         "followers": [
+          "npc.foray.19"
+         ],
+         "solo": false,
+         "manner": {
+          "kind": "stealth",
+          "scope": "destination"
+         },
+         "couple": {
+          "seq": 1,
+          "name": "The Bent Survey",
+          "streets": null
+         }
+        }
+       ],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 10080,
+       "road": "quiet",
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "travel",
+        "leg": 1,
+        "eligible": true,
+        "frame": "travel",
+        "phase": "night",
+        "p": 16,
+        "roll": 44.53,
+        "misses": 1,
+        "open": false,
+        "kind": null,
+        "halt": false,
+        "passing": false
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "mon.foray.19",
+       "npc.foray.19"
+      ],
+      "scene_at": "loc.star_basin.meridian_fields",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "scene.moved",
+    "d": {
+     "at": "loc.camp.cael_09c",
+     "location": "realm.caelreth",
+     "place": "The Bent Survey",
+     "reset_present": true,
+     "track_history": true
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.foray.19",
+     "band": "SHORT"
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.camp.cael_09c",
+     "set": {
+      "known": "visited",
+      "visited": {
+       "turn": 23,
+       "minute": 1734
+      }
+     }
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.5",
+      "goal": "reach The Bent Survey",
+      "place": "loc.camp.cael_09c",
+      "status": "done",
+      "since": {
+       "turn": 23,
+       "minute": 1734
+      },
+      "updated": {
+       "turn": 23,
+       "minute": 1734
+      },
+      "quote": "I go to The Bent Survey",
+      "why": "he arrived at The Bent Survey"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.camp.cael_09c",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.camp.cael_09c_2",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.camp.cael_09c_3",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 15,
+     "why": "travel",
+     "travellers": [
+      "pc",
+      "npc.foray.19"
+     ]
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.camp.cael_09c",
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "rng_to": 19
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.camp.cael_09c_2",
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.camp.cael_09c_3",
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t23.m54.d11_4.1",
+      "s": "mon.camp.cael_09c",
+      "p": "spotted",
+      "o": "Alaric's movement where the hedge thinned",
+      "since": {
+       "turn": 23,
+       "minute": 1749
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 54,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "scene.concealed",
+    "d": {
+     "ids": []
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.camp.cael_09c",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.camp.cael_09c_2",
+     "level": "suspicious"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.camp.cael_09c_3",
+     "level": "suspicious"
+    }
+   },
+   {
+    "t": "check.recorded",
+    "d": {
+     "label": "Stealth (AGI 17) vs Detection of Boss Plumb (PER 5)",
+     "actor_score": 17,
+     "opposition": 5,
+     "chance": 77.27,
+     "roll": 96,
+     "success": false,
+     "note": null,
+     "observer": "mon.camp.cael_09c",
+     "by": "engine",
+     "what": "arrival stealth",
+     "at": "loc.camp.cael_09c",
+     "turn": 23,
+     "seq": 1
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t23.m54.ep",
+      "turn": 23,
+      "minute": 1749,
+      "text": "The Bent Survey: {pc}: \"I head for The Bent Survey, keeping out of sight.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.foray.19",
+       "mon.camp.cael_09c",
+       "mon.camp.cael_09c_2",
+       "mon.camp.cael_09c_3"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.caelreth",
+      "place": "The Bent Survey",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 54
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 23,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     },
+     "halt": false
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.1",
+     "source": "extractor",
+     "ms": 26428,
+     "repaired": false,
+     "deltas": 10,
+     "rejected": 0,
+     "snaps": [
+      {
+       "seq": 1,
+       "type": "expected",
+       "rule": "presence",
+       "why": "the recorded state keeps mon.camp.cael_09c where they are"
+      },
+      {
+       "seq": 1,
+       "type": "expected",
+       "rule": "presence",
+       "why": "the recorded state keeps mon.camp.cael_09c_2 where they are"
+      },
+      {
+       "seq": 1,
+       "type": "expected",
+       "rule": "presence",
+       "why": "the recorded state keeps mon.camp.cael_09c_3 where they are"
+      },
+      {
+       "seq": 8,
+       "type": "aware",
+       "rule": "engine_owned",
+       "why": "Stealth sets observer awareness for this step."
+      },
+      {
+       "seq": 9,
+       "type": "aware",
+       "rule": "engine_owned",
+       "why": "Stealth sets observer awareness for this step."
+      },
+      {
+       "seq": 10,
+       "type": "aware",
+       "rule": "engine_owned",
+       "why": "Stealth sets observer awareness for this step."
+      }
+     ]
+    }
+   }
+  ]
+ ],
+ "end": "8354b43bc368000eae45e63a334222b717014c853405b26c22d891c3ee92a30e",
+ "reload": true
+}

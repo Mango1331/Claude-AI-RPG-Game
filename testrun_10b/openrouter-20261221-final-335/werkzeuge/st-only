@@ -1,0 +1,19 @@
+set -eu
+d=/workspace/fpass/logs
+cd /workspace/ow/avereth-engine
+test "$(git rev-parse HEAD)" = "$(cat "$d/candidate.sha")"
+test -z "$(git status --porcelain)"
+unset OPENROUTER_API_KEY
+export AVERETH_ST_SANDBOX=/workspace/we/pilot/st
+run_acceptance() {
+  kind=$1
+  shift
+  date -u >"$d/$kind.time"
+  status=0
+  "$@" >"$d/$kind.log" 2>&1 || status=$?
+  echo "$status" >"$d/$kind.status"
+  date -u >>"$d/$kind.time"
+  tail -n 7 "$d/$kind.log" |cut -c1-170
+}
+run_acceptance smoke npm run --silent smoke:st:isolated &
+wait

@@ -1,0 +1,30 @@
+✔ K4.4 · one living person, no automatic consent, no benefit from a hidden threat or unrelated encounter (31.27451ms)
+✔ K4.4 · a normal helper decides on the route separately. False or omitted never grants travel (7.609484ms)
+✔ K4.5 · longer combat does not push back departure. Boundary, chronological jump, refold and no private quest (45.49921ms)
+✔ K4.5 · immediate following uses PC travel once and has a witnessed arrival (7.803482ms)
+✔ K4.5 · a changed link, closed hall and death stop a journey. A late live arrival retains its date (19.079578ms)
+✔ K4.5 · pause risk and PULSE interruption are owned by the normal pause path alone (11.345529ms)
+✔ K4.5 · native host accepts a visible courier offer without a model, folds it and reverses it on deletion (17.144752ms)
+✔ K4.4 · actual recipient, wrong place, revocation and an existing conflict (12.314379ms)
+✔ I3 · repeatable helper-only defeats buy neither XP nor personal career credit (14.297238ms)
+✔ I3 · a tested Ward earns the full shared XP of its attacker, never that of the other helper-only kill (5.169176ms)
+✔ H1 × E1 · real trail, explicit offer, separate escape, meeting at the staffed hall and one receipt (223.719916ms)
+✔ K4 · the traveller cannot be summoned by the planner or made a witness during the journey (9.080522ms)
+✔ Shared retreat · missed roll stays binding across the reply, planner and party UI (83.920797ms)
+✔ Shared retreat · false shared memory before a denied entry (14.095828ms)
+✔ Shared retreat · false shared memory without an entry (10.567422ms)
+✔ Shared retreat · Alaric can remember losing sight of Dole and the fight record stays intact (26.12235ms)
+✔ Party rescue · returning to the living boss is risky, clearing the room allows an explicit Follow (47.059515ms)
+✔ Party rescue · every blocker matters, including non-dungeon opponents, with no free returns for the dead (8.167103ms)
+✔ Shared retreat · two successful rolls keep the team together (10.510919ms)
+✔ Shared retreat · later reports cannot lend the absent member a voice, knowledge, death or passage (18.010329ms)
+✔ Refused handover · accounts of that item only, move first (12.652872ms)
+✔ Refused handover · accounts of that item only, move last (11.874596ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 756.354238

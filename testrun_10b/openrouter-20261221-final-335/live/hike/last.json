@@ -1,0 +1,164 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nCloudfall\nCaelreth · Day 1, 14:40\nAlaric · 1\nWarrior · 50 gold\nHP\n85/85\nMP\n60/60\nSTA\n100/100\nXP\n0/100\nStarter Longsword\nATK +10\nStarter Light Armor\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nWarrior\nStealth\nAll routes\nHunt & scout\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nUpdating world. Your draft will be kept",
+ "dialog": false,
+ "chat": [
+  "Long Measure: Wake Cut + Cleave",
+  "[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Cleave (P1), Wake Cut (P1)\nSTARTING STYLE: Long Measure\nSTARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior\nHP 85/85 | MP 60/60 | STA 100/100\nSTR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0\nATK 10 | MATK 0 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(AGI + PER × 0.5))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Longsword [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.",
+  "I head for Cloudfall.\nTravel to Cloudfall · Selection + roleplay",
+  "The road answered at once. The east gate gave him up into the morning traffic, past a fishmonger chipping the last ice and an apprentice hugging a polished disc to his chest, and by the first mile Glassmere's grinders had rung themselves out behind him.\nHe spent the morning in the lakelands: reed-beds, a drover's cart rolling water barrels, a shrine where the road forked north. He did not stop. Past noon the pines took over, black trunks and windthrow with root-plates reared in the air, and the light went dim and green under the canopy. Cloud came down through a gap in the ridge ahead, not falling so much as pouring, and he walked into it in the middle of the afternoon.\nCloudfall reached him by smell first, pitch and cut fir. Tap-buckets hung in rows along the nearer trunks, and smoke stood above the canopy further in, where axes knocked. The road in ran between a fallen giant and the tapped trees.\nWhat he took for spilled resin lay glass-flat in the wheel ruts ahead. It shivered. The ground was carrying his footfalls through it. Behind it a second gleam hung in the shadow of a root-plate, and a third had climbed to a tap-b\nWorld — Day 1, 14:40 · Caelreth · Cloudfall"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Caelreth · Cloudfall",
+   "near": "Cloudfall\nCaelreth · Day 1, 14:40"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nWarrior · 50 gold",
+   "near": "Alaric · 1\nWarrior · 50 gold\nHP\n85/85\nMP\n60/60\nSTA\n100/100\nXP\n0/100\nStarter Longsword\nATK +10\nStarter Light Armor\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nWarrior · 50 gold\nHP\n85/85\nMP\n60/60\nSTA\n100/100\nXP\n0/100\nStarter Longsword\nATK +10\nStarter Light Armor\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Longsword · ATK +10",
+   "near": "Starter Longsword\nATK +10\nStarter Light Armor\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Armor · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Longsword\nATK +10\nStarter Light Armor\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nWarrior"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Stealth",
+   "disabled": true
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Hunt & scout",
+   "near": "Stealth\nAll routes\nHunt & scout",
+   "disabled": true
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Party",
+   "near": "Party\nGrowth\nRest"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Party\nGrowth\nRest"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Party\nGrowth\nRest"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell",
+   "disabled": true
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}

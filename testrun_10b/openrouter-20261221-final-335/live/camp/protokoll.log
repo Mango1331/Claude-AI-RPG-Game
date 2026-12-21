@@ -1,0 +1,31 @@
+1 click The Bent Survey · reported only · 15 Min. · arrive ≈ Day 2, 05:09 (early mo
+2 click Send action
+Request narrator 4096 AVERETH NARRATOR — STYLE
+Write in English, third 
+narrator 1 length 10224 0.00101104
+Request narrator 4096 AVERETH NARRATOR — STYLE
+Write in English, third 
+narrator 2 length 10224 0.00101104
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+    at shot (/workspace/fpass/stage.mjs:54:39)
+    at /workspace/fpass/stage.mjs:89:11
+    at async desktop (/workspace/ow/avereth-engine/tools/st_live/live/desktop.mjs:49:16)
+    at async file:///workspace/fpass/stage.mjs:47:2 {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1

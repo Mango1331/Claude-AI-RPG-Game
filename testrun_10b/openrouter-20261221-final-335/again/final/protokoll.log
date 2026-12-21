@@ -1,0 +1,24 @@
+1 click Show all travel options on the map
+2 click Last Glimmer
+3 click Lantern Edge
+4 click Hunting grounds
+5 fill Search atlas
+6 click F
+Cloudfall
+Lv 1–7 · high danger · 340 min
+pack trails · old stonework · ot
+7 click Plan journey · Cloudfall · 340 min
+8 click Send action
+Request narrator 4096 AVERETH NARRATOR — STYLE
+Write in English, third 
+Request extract 6400 You read one reply of a text RPG narrator. Report
+State loc.mirror_weald.cloudfall [ 'pc', 'mon.slime_lead', 'mon.slime_others_1', 'mon.slime_others_2' ] undefined 85
+Last s boots found old cart ruts half-filled with needles.
+
+He came down into the hollow where Cloudfall stood — a few roofs among the conifers, a sawmill's wheel turning slow — and the sweet smell thickened.
+
+Ahead of him, where the track bent uphill between two fallen trunks, a low amber pool was moving. It climbed the slope against gravity, sticky and slow, its surface tightening as it came. A second gleamed deeper in the hollow beside a cut stump, quilling outward. A third hung back at the treeline, barely wider than a shield.
+
+The leading pool drew itself up into a shape the size of a barrel and flowed at him, fast for something with no legs.
+Events turn.begun cmd.interpreted place.created place.created intent.set cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated place.updated intent.set time.advanced entity.created scene.entered entity.updated entity.updated entity.created scene.entered entity.created scene.entered entity.updated entity.updated entity.updated entity.updated entity.updated entity.updated scene.position scene.awareness scene.awareness scene.awareness thread.set delta.rejected delta.rejected memory.recorded pulse.outcome extract.applied
+Reload ccceca93e25aab807d9449b85d878642e5ba72181913ccf307f240d45afe40ba

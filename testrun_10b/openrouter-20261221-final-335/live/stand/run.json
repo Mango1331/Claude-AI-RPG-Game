@@ -1,0 +1,280 @@
+{
+ "source": "567ebaa757c7b4ed3328a907d30ec5c6dd287f80",
+ "n": "+final",
+ "k": "6",
+ "origin": "b3360a747113d5bd87aac2842c2db1392fcef23a5a5da8387a4de24f3732d475",
+ "start": "3859654f26e699e51336a5dadb8f4e95addf5ecbf304413d069ec88ef23a4607",
+ "campaign": {
+  "id": "d143ee0a-085f-4852-98f9-e4dd8e83dd85"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "TEXT::I hold my ground beside the fallen trunks and watch the one in front. My sword stays sheathed.",
+   "action": {
+    "kind": "text",
+    "text": "I hold my ground beside the fallen trunks and watch the one in front. My sword stays sheathed."
+   },
+   "done": true
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 3,
+ "messages": 9,
+ "events": [
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 4,
+     "input_hash": "f319d916",
+     "input": "I hold my ground beside the fallen trunks and watch the one in front. My sword stays sheathed."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.4",
+     "source": "json",
+     "ms": 6048,
+     "failed": false,
+     "commands": [],
+     "dropped": []
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response."
+      ],
+      "extra": [
+       "STILL HERE (PULSE) — Amber Slime A, Amber Slime B, Amber Slime C: the threat is still present; no new foe is brought into this scene while it is."
+      ],
+      "resolutions": [],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "held",
+        "held": [
+         "mon.slime_lead",
+         "mon.slime_others_1",
+         "mon.slime_others_2"
+        ]
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "mon.slime_lead",
+       "mon.slime_others_1",
+       "mon.slime_others_2"
+      ],
+      "scene_at": "loc.mirror_weald.cloudfall",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "scene.left",
+    "d": {
+     "id": "mon.slime_lead"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.slime_lead",
+     "set": {
+      "left": {
+       "at": "loc.mirror_weald.cloudfall",
+       "minute": 880,
+       "turn": 4,
+       "leg": false
+      }
+     }
+    }
+   },
+   {
+    "t": "scene.left",
+    "d": {
+     "id": "mon.slime_others_1"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.slime_others_1",
+     "set": {
+      "left": {
+       "at": "loc.mirror_weald.cloudfall",
+       "minute": 880,
+       "turn": 4,
+       "leg": false
+      }
+     }
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.slime_others_2",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.t8.brass_boot_buckle",
+      "name": "Brass Boot Buckle",
+      "kind": "item",
+      "stack": false,
+      "qty": 1,
+      "unit": null,
+      "use": "tool",
+      "holder": {
+       "entity": "mon.slime_lead"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 4,
+       "how": "story"
+      }
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 3,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t4.m8.d6_4.1",
+      "turn": 4,
+      "minute": 883,
+      "text": "The leading amber slime held a dissolved sapling and a whole brass boot buckle inside it, and leaned toward his scabbard as if tasting the steel before pouring off toward the sawmill wheel.",
+      "who": [
+       "pc"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.caelreth",
+      "place": "Cloudfall",
+      "importance": 6,
+      "kind": "narrated",
+      "msg": 8
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t4.m8.ep",
+      "turn": 4,
+      "minute": 883,
+      "text": "Cloudfall: {pc}: \"I hold my ground beside the fallen trunks and watch the one in front. My sword stays sheathed.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.slime_others_2"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.caelreth",
+      "place": "Cloudfall",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 8
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 4,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 1,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.1",
+     "source": "extractor",
+     "ms": 10053,
+     "repaired": false,
+     "deltas": 6,
+     "rejected": 0
+    }
+   }
+  ]
+ ],
+ "end": "875b73eb68256cdc7e1955eb2dd442461dd7960f9ae82004df86759f1691f38b",
+ "reload": true
+}

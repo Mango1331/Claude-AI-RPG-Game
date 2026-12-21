@@ -1,0 +1,47 @@
+
+> avereth-engine@4.3.0-c.6.6.335 test:release
+> node tools/test_profile.mjs release
+
+node failed (241243 ms) 1541/1543 · Fehler 2 · Abbruch 0 · Skip 0 · TODO 0
+failed tests/ui/stage_atlas.test.js:81 Atlas | every exposed choice comes from the current travel options, including the combat lock
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+-   'border:realm.ashen_scale_dominion',
+-   'border:realm.caelreth',
+-   'border:realm.duskreach',
+    'go:loc.alderwatch.guild_hall:',
+    'go:loc.alderwatch.the_mitre_and_key:',
+    'go:loc.alderwatch.umland.charcoal_burners_hut:',
+    'go:loc.alderwatch.umland.the_cider_orchards_and_wood_edge_at_hollowbrook_hamlet_half_a_day_northeast_of_alderwatch:',
+    'go:loc.alderwatch.umland.the_mill_ford_on_the_alder_water_an_hour_downstream_of_alderwatch.the_mill_at_the_alder_water_ford:',
+
+    at TestContext.<anonymous> (file:///workspace/ow/avereth-engine/tests/ui/stage_atlas.test.js:90:20)
+    at Test.runInAsyncScope (node:async_hooks:227:14)
+    at Test.run (node:internal/test_runner/test:1402:25)
+    at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    at Test.postRun (node:internal/test_runner/test:1542:19)
+    at Test.run (node:internal/test_runner/test:1467:12)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+failed tests/ui/stage_rig_cast.test.js:107 All habitat, anchor and dungeon figures have three articulated silhouettes and finite tracks
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'kestrel'
+- 'unnamed shape'
+
+    at TestContext.<anonymous> (file:///workspace/ow/avereth-engine/tests/ui/stage_rig_cast.test.js:115:40)
+    at Test.runInAsyncScope (node:async_hooks:227:14)
+    at Test.run (node:internal/test_runner/test:1402:25)
+    at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    at Test.postRun (node:internal/test_runner/test:1542:19)
+    at Test.run (node:internal/test_runner/test:1467:12)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+[test:release] 4.3.0-c.6.6.335 bcf79115 · 210 Dateien · 241.2 s · FEHLER
+Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

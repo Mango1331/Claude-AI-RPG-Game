@@ -1,0 +1,14 @@
+M24 mallard drake bird bird
+M27 recorded loot [
+  [ 'F-Rank Mallard Drake Scale', 5 ],
+  [ 'F-Rank Mallard Drake Tooth', 2 ]
+]
+M27 same encounter, controlled death [ 'F-Rank Mallard Drake Feather ×4' ]
+M34 dressed drake food 3657
+M67 [
+  '1. USES — whole fire kit wrapped and ready — flint, steel, char-cloth and a tin to keep the cloth dry, with a fresh-cut steel (a tool: it stays with him, not used up; the story tells what it achieves). Using it gives him no Skill, no Learning Progress and no new ability or power: the engine books those, and it booked none here.',
+  '2. PREPARES FOOD — roasting the drake on the shingle away from the sheds for a while (at most 120 minutes). The same portion remains in his inventory until eaten.'
+] { entity: 'pc' }
+M69 [
+  '1. EATS — 1 bird of dressed drake; none left. No other meal is eaten or used up.'
+] { consumed: 'pc' }

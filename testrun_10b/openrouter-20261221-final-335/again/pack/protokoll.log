@@ -1,0 +1,22 @@
+1 click Show all travel options on the map
+2 click Last Glimmer
+3 click Lantern Edge
+4 click Hunting grounds
+5 fill Search atlas
+6 click F
+Cloudfall
+Lv 1–7 · high danger · 340 min
+pack trails · old stonework · ot
+7 click Plan journey · Cloudfall · 340 min
+8 click Send action
+Request narrator 4096 AVERETH NARRATOR — STYLE
+Write in English, third 
+Request extract 6400 You read one reply of a text RPG narrator. Report
+State loc.mirror_weald.cloudfall [ 'pc', 'mon.pack_1', 'mon.pack_2', 'mon.pack_3' ] [ 'pc', 'mon.pack_3', 'mon.pack_2', 'mon.pack_1' ] 85
+Last d and a dog trotted the fence line to watch him pass. The light shifted as the morning went. By midday he had climbed away from the lake into rolling country where the farms thinned and the first dark conifers stood up against the sky like a wall someone had forgotten to finish.
+
+The forest announced Cloudfall before he reached it. Windthrow lay across the ground in long silvered trunks, and the air under the trees carried a smell like warm pine sap and something sweeter beneath it. The road narrowed to a track. His boots found old cart ruts half-filled with needles.
+
+Three amber slimes pour over the trunks together. The slimes attack Alaric.
+Events turn.begun cmd.interpreted place.created place.created intent.set cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated place.updated intent.set time.advanced entity.created scene.entered entity.created scene.entered entity.created scene.entered entity.updated entity.updated entity.updated entity.updated entity.updated entity.updated entity.updated entity.updated entity.updated combat.pending combat.pending combat.pending memory.recorded combat.pending_cleared encounter.started scene.awareness scene.awareness scene.awareness ammo.loaded pulse.outcome extract.applied
+Reload 0631c19a769b3288e0f7e3df94caaf5aeb47517c913b1b35c0d22e7429d85290

@@ -1,0 +1,64 @@
+WrenRRR 54 I head for The Bent Survey, keeping out of sight.
+Original {"at":"loc.camp.cael_09c","turn":23,"rng":19,"present":["pc","npc.foray.19","mon.camp.cael_09c","mon.camp.cael_09c_2","mon.camp.cael_09c_3"],"awareness":{"mon.camp.cael_09c":"aware","mon.camp.cael_09c_2":"suspicious","mon.camp.cael_09c_3":"suspicious"},"concealed":[],"check":{"label":"Stealth (AGI 17) vs Detection of Boss Plumb (PER 5)","actor_score":17,"opposition":5,"chance":77.27,"roll":96,"success":false,"note":null,"by":"engine","what":"arrival stealth","at":"loc.camp.cael_09c","turn":23,"seq":1}}
+Regie [
+  'ON ARRIVAL ONLY — The Bent Survey · in sight at medium range: Boss Plumb goblin raider elite, goblin raider, goblin shaman Established occupants. Do not invent replacements. Leave the choice to engage to Alaric.',
+  'SNEAKING TRAVEL — Only on reaching the destination, never en route. On contact with these observers show the result — FAILURE. Boss Plumb spots Alaric. Suspicious only — Goblin Raider A, Goblin Shaman A. No attack or extra step.'
+]
+Vor Narration loc.star_basin.meridian_fields 18
+Original-Regie e58797c4-c1ac-4031-8902-fdc6f0cd2dcd/19/1 [
+  'SNEAKING TRAVEL — movement and its approach are one action. Travel normally until the actual established destination is reached; no hiding or Detection roll at the source or an earlier interruption. Detection is PENDING: the engine checks against actual occupants after confirmed arrival and Dungeon population. A blocked way stays blocked. Do not invent discovery, guaranteed concealment, Ambush, further movement or an attack before the check.'
+]
+Original-Awareness [
+  [ 'mon.camp.cael_09c', 'unaware' ],
+  [ 'mon.camp.cael_09c_2', 'unaware' ],
+  [ 'mon.camp.cael_09c_3', 'unaware' ],
+  [ 'mon.camp.cael_09c', 'aware' ],
+  [ 'mon.camp.cael_09c_2', 'suspicious' ],
+  [ 'mon.camp.cael_09c_3', 'suspicious' ]
+]
+Original-X-Antwort e58797c4-c1ac-4031-8902-fdc6f0cd2dcd/19/2
+Welt {"at":"loc.camp.cael_09c","turn":23,"rng":19,"present":["pc","npc.foray.19","mon.camp.cael_09c","mon.camp.cael_09c_2","mon.camp.cael_09c_3"],"awareness":{"mon.camp.cael_09c":"aware","mon.camp.cael_09c_2":"suspicious","mon.camp.cael_09c_3":"suspicious"},"concealed":[],"check":{"label":"Stealth (AGI 17) vs Detection of Boss Plumb (PER 5)","actor_score":17,"opposition":5,"chance":77.27,"roll":96,"success":false,"note":null,"observer":"mon.camp.cael_09c","by":"engine","what":"arrival stealth","at":"loc.camp.cael_09c","turn":23,"seq":1}}
+Awareness-Ereignisse [
+  [ 'mon.camp.cael_09c', 'aware' ],
+  [ 'mon.camp.cael_09c_2', 'suspicious' ],
+  [ 'mon.camp.cael_09c_3', 'suspicious' ]
+]
+Offline X [ 'extract' ] applied
+Reload identisch
+Karte [
+  '<span class="av-chip av-chip-bad">⚄ Stealth · Boss Plumb spotted you'
+]
+Panel [
+  '`Stealth · Boss Plumb spotted you`',
+  '`CHECK — Stealth (AGI 17) vs Detection of Boss Plumb (PER 5): 77.27% · d100 96 → FAILURE`'
+]
+Bühne [
+  [ 'Boss Plumb', 'Spotted Alaric' ],
+  [ 'Goblin Raider A', 'Suspicious' ],
+  [ 'Goblin Shaman A', 'Suspicious' ]
+]
+Abbruch vor Ziel loc.star_basin.meridian_fields 18 null
+Cairn 28 I press on into the unexplored part 3 of level 1, keeping out of sight.
+Original {"at":"loc.ruin_6589bb8c.l1_s3","turn":13,"rng":12,"present":["pc","mon.ruin_6589bb8c_c1_l1_e2"],"awareness":{"mon.ruin_6589bb8c_c1_l1_e2":"unaware"},"concealed":["pc"],"check":{"label":"Stealth (AGI 8) vs Detection of Nine Keys (PER 5)","actor_score":8,"opposition":5,"chance":61.54,"roll":33,"success":true,"note":null,"by":"engine","what":"arrival stealth","at":"loc.ruin_6589bb8c.l1_s3","turn":13,"seq":1}}
+Regie [
+  '- ARRIVAL STEALTH — part 2 of level 1: SUCCESS; use the engine concealment and observer awareness, not an earlier narrated discovery. No further movement or attack was chosen.',
+  'SNEAKING TRAVEL — Only this leg. Detection is PENDING. Show the approach and occupants. Stop before anyone reacts to Alaric or shows whether they noticed him. No attack, Ambush or extra step.'
+]
+Vor Narration loc.ruin_6589bb8c.l1_s2 11
+Original-Regie 4a158502-2868-47e5-83b7-c51ffad8aaf1/53/1 [
+  'SNEAKING TRAVEL — movement and its approach are one action. The quiet approach applies to this actual leg, not to future journeys. Detection is PENDING: the engine checks against actual occupants after confirmed arrival and Dungeon population. A blocked way stays blocked. Do not invent discovery, guaranteed concealment, Ambush, further movement or an attack before the check.'
+]
+Original-Awareness [ [ 'mon.ruin_6589bb8c_c1_l1_e2', 'unaware' ] ]
+Original-X-Antwort 4a158502-2868-47e5-83b7-c51ffad8aaf1/53/2
+Welt {"at":"loc.ruin_6589bb8c.l1_s3","turn":13,"rng":12,"present":["pc","mon.ruin_6589bb8c_c1_l1_e2"],"awareness":{"mon.ruin_6589bb8c_c1_l1_e2":"unaware"},"concealed":["pc"],"check":{"label":"Stealth (AGI 8) vs Detection of Nine Keys (PER 5)","actor_score":8,"opposition":5,"chance":61.54,"roll":33,"success":true,"note":null,"observer":"mon.ruin_6589bb8c_c1_l1_e2","by":"engine","what":"arrival stealth","at":"loc.ruin_6589bb8c.l1_s3","turn":13,"seq":1}}
+Awareness-Ereignisse [ [ 'mon.ruin_6589bb8c_c1_l1_e2', 'unaware' ] ]
+Offline X [ 'extract' ] applied
+Reload identisch
+Karte [
+  '<span class="av-chip av-chip-good">⚄ Stealth · You are concealed from Nine Keys'
+]
+Panel [
+  '`Stealth · You are concealed from Nine Keys`',
+  '`CHECK — Stealth (AGI 8) vs Detection of Nine Keys (PER 5): 61.54% · d100 33 → SUCCESS`'
+]
+Bühne [ [ 'Nine Keys', 'Unaware' ] ]

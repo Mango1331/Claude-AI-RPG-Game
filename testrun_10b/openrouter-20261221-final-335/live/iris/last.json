@@ -1,0 +1,181 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nthe vault under the Walmsley orchards\nValedorn Crown · Day 1, 13:42\nAlaric · 2\nMage · 0 gold\nHP\n17/85\nMP\n58/88\nSTA\n100/100\nXP\n35/200\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nRobber\nStealth\nLeave\nAll routes\nPresent · 1\nParty\nGrowth\nRest\nRead ＋\nHUD\n↻ Retell\nTools\nSaved",
+ "dialog": false,
+ "chat": [
+  "I try Flame Lance on Robber.\nFlame Lance → Robber · 16 MP · may act before you Robber · Selection + roleplay",
+  "COMBAT START\nInitiative: Robber 11 · Alaric 10 → Turn order: Robber › Alaric\n— Round 1 —\nRobber: Long Lunge → Alaric\n28 damage → Alaric HP 70 - 28 = 42\nAlaric: Flame Lance → Robber · MP 74 - 16 = 58\n46 damage → Robber HP 90 - 46 = 44\n— Round 2 —\nRobber: Long Lunge → Alaric\n25 damage → Alaric HP 42 - 25 = 17\nAlaric's attacks vs Robber: Basic Attack 19–23 · Flame Lance 38–46 (6% crit ×1.5) damage\nThe knife man read the word as a prayer and lunged through it — a long, practiced drive, the blade sliding along the runebook's edge and opening Alaric's forearm to the elbow. Warm ran down inside his sleeve. The cold from the arch found the cut and bit it.\nFlame Lance answered.\nThe spear of fire left his hand low and hard, no step, no flourish, and took the robber square in the chest. Wool charred black around a fist of burning air; the man slammed back against the shaft's wall, mud and all, and the knife point dropped for the first time since it had levelled. His breath came out in a cough, singed spit on his lip.\nHe came on anyway. Wounded, half-cooked, he still knew his trade better than the mage knew his — the second lunge went under the raised hand this time, blade driving into Alaric's side, a white bar of pain that folded him at the waist.\nBoth of them stood now on the sill's stone, robber and mage, each holding the other upright as much as fighting. The robber's coat smoldered at the collar. His grip on the knife shifted, knuckles slick.\n\"Still want the boots?\" he rasped, and the knife came up between them again.",
+  "I offer Robber terms to end the fight.\nSurrender → Robber · 50 × Coin (gold) + 2 × F-Rank Old Boar Tusk · Selection + roleplay",
+  "— Round 2 —\nAlaric: surrender_offer\nHP: Robber 44/90 · Alaric 17/85\nRange: Robber ENGAGED\nAlaric: MP 58/88 · STA 100/100\nNext: Alaric's Turn (Round 3)\nCOIN -50 gold → 0 gold · combat surrender\nITEM - F-Rank Old Boar Tusk → the robber\nSettlement completed. 50 gold + 2 × F-Rank Old Boar Tusk\nCOMBAT END — negotiated\nThe pouch came up in Alaric's bleeding hand, and beside it he laid the two old tusks on the sill stone, pale as teeth against the dark. Fifty gold, and the tusks to sweeten it — more than a knife man sees in a season of orchard work.\nThe robber weighed it. His eyes went from the purse to the smolder eating at his own collar, to the red running down the mage's sleeve, to the arch breathing its wrong cold at both their backs. The knife sank an inch.\n\"Tusks I can sell. Gold I can spend.\" He spat, thumbed the wet onto his palm, and held the hand out over the blades' width of stone between them. \"Done. Gold across the palm, then the tusks, and I'm up that rope before that arch wakes whatever's listening for us.\"\nHe said it plain, and he waited with the knife low and his grip steady for the pay.\nThe robber accepts the offer.\nWorld — Day 1, 13:42 · Valedorn Crown · the vault under the Walmsley orchards · 1 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Valedorn Crown · the vault under the Walmsley orchards",
+   "near": "the vault under the Walmsley orchards\nValedorn Crown · Day 1, 13:42"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 2\nMage · 0 gold",
+   "near": "Alaric · 2\nMage · 0 gold\nHP\n17/85\nMP\n58/88\nSTA\n100/100\nXP\n35/200\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 2\nMage · 0 gold\nHP\n17/85\nMP\n58/88\nSTA\n100/100\nXP\n35/200\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage",
+   "near": "Alaric\nMage\nRobber"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Robber",
+   "near": "Alaric\nMage\nRobber"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Walmsley orchards · 15 Min. · arrive ≈ Day 1, 13:57 (midday)",
+   "near": "Stealth\nLeave\nAll routes"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nLeave\nAll routes"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Present · 1",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\nHUD\n↻ Retell"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Toggle classic combat, character and board displays",
+   "near": "Read ＋\nHUD\n↻ Retell",
+   "pressed": false
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\nHUD\n↻ Retell"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}

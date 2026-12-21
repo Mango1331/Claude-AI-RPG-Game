@@ -1,0 +1,31 @@
+{
+ "source": "e7c39dcffb2c37225848347cd1f29dd936e2669e",
+ "n": "IrisR",
+ "k": "44",
+ "origin": "5c6a83a557b1de893939b3f56ffd136a0ff01af99edea5c37ca162037c901b3f",
+ "start": "a3266e36159d68c14c9ca905703f7460c76a2d89b5f60b0c17697cb662edf20c",
+ "campaign": {
+  "id": "b4dfffe3-c918-4e8d-997d-4173d611b36e"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "^Apply again",
+   "action": {
+    "key": 24,
+    "kind": "click",
+    "label": "Apply again",
+    "reread": true,
+    "near": "Tools\nIncomplete world update · Apply again · Swipe Apply again"
+   },
+   "done": true
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 1,
+ "messages": 45,
+ "events": [],
+ "end": "ae2a1a66f98fa90d75af933fe601a18292c3a31be8be8563e103f4407b045a1c",
+ "reload": true
+}

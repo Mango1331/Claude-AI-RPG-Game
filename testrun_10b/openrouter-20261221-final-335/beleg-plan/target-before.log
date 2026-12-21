@@ -1,0 +1,30 @@
+✖ A complete handle from another group cannot donate a short letter to the planned target (219.152817ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 490.046606
+
+✖ failing tests:
+
+test at tests/v4/arch4_unlisted.test.js:318:1
+✖ A complete handle from another group cannot donate a short letter to the planned target (219.152817ms)
+  AssertionError [ERR_ASSERTION]: the planner chose a wolf, not the named dog
+  + actual - expected
+  
+  + 'context'
+  - 'panels'
+  
+      at TestContext.<anonymous> (file:///workspace/fpass/plan/avereth-engine/tests/v4/arch4_unlisted.test.js:328:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'context',
+    expected: 'panels',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

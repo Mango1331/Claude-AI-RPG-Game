@@ -1,0 +1,562 @@
+{
+ "source": "e7c39dcffb2c37225848347cd1f29dd936e2669e",
+ "n": "Cairn",
+ "k": "4",
+ "origin": "10f4d7d4c240c94d0c930eb69582391d944d603cf34189af338b16a43c2e8e54",
+ "start": "2e6dc84a584fff0ba259068af57599b74c5bde2dd85c979459ba87452fbf9b94",
+ "campaign": {
+  "id": "86936f72-b4a8-4c6f-bd52-05069fcd55e1"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "^Show all travel options",
+   "action": {
+    "key": 18,
+    "kind": "click",
+    "label": "Show all travel options on the map",
+    "near": "Stealth\nAll routes"
+   }
+  },
+  {
+   "i": 2,
+   "val": "^Last Glimmer$",
+   "action": {
+    "key": 20,
+    "kind": "click",
+    "label": "Last Glimmer",
+    "near": "➤\nThe Waterglass\n➤\nSinging Banks\n➤\nLast Glimmer\n➤\nWriter’s Bank\n➤\nEvening Pens\nOutside Glassmere"
+   }
+  },
+  {
+   "i": 3,
+   "val": "^Lantern Edge$",
+   "action": {
+    "key": 21,
+    "kind": "click",
+    "label": "Lantern Edge",
+    "near": "➤\nFerryman’s Blue\n➤\nThe Deep Lens\n➤\nLantern Edge\n➤\nDyers’ Stretch\n➤\nReaders’ Bend"
+   }
+  },
+  {
+   "i": 4,
+   "val": "^Hunting grounds",
+   "action": {
+    "key": 33,
+    "kind": "click",
+    "label": "Hunting grounds"
+   }
+  },
+  {
+   "i": 5,
+   "val": "^Search atlas::Cloudfall",
+   "action": {
+    "key": 32,
+    "kind": "fill",
+    "label": "Search atlas",
+    "value": "Cloudfall"
+   }
+  },
+  {
+   "i": 6,
+   "val": "^F Cloudfall ",
+   "action": {
+    "key": 41,
+    "kind": "click",
+    "label": "F\nCloudfall\nLv 1–7 · high danger · 340 min\npack trails · old stonework · other hunters",
+    "near": "Beginner\nRank F\nRank E\nPacks\nOld stone\nSmoke\nHunters\nCaelreth · 1 grounds · estimates only\nF\nCloudfall\nLv 1–7 · high danger · 340 min\npack trails · old stonework · other hunters"
+   }
+  },
+  {
+   "i": 7,
+   "val": "^Plan journey .*Cloudfall",
+   "action": {
+    "key": 30,
+    "kind": "click",
+    "label": "Plan journey · Cloudfall · 340 min"
+   }
+  },
+  {
+   "i": 8,
+   "val": "^Send action$",
+   "action": {
+    "key": 27,
+    "kind": "click",
+    "label": "Send action",
+    "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate journey\nSend action"
+   },
+   "done": true
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 3,
+ "messages": 7,
+ "events": [
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 3,
+     "input_hash": "982e8385",
+     "input": "I head for Cloudfall."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.4",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "new": "Cloudfall"
+       },
+       "relation": "reach",
+       "quote": "I go on"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "loc.mirror_weald",
+      "name": "Mirror Weald",
+      "kind": "region",
+      "parent": "realm.caelreth",
+      "realm": "realm.caelreth",
+      "tags": [],
+      "atlas": "cael-04",
+      "by": "engine",
+      "created": {
+       "turn": 3,
+       "minute": 540
+      },
+      "known": "reported",
+      "reports": [
+       {
+        "turn": 3,
+        "minute": 540,
+        "how": "map",
+        "by": null,
+        "where": "Regional atlas"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "loc.mirror_weald.cloudfall",
+      "name": "Cloudfall",
+      "kind": "wilderness",
+      "parent": "loc.mirror_weald",
+      "realm": "realm.caelreth",
+      "tags": [],
+      "atlas": "cael-04b",
+      "by": "engine",
+      "created": {
+       "turn": 3,
+       "minute": 540
+      },
+      "known": "reported",
+      "reports": [
+       {
+        "turn": 3,
+        "minute": 540,
+        "how": "map",
+        "by": null,
+        "where": "Regional atlas"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.1",
+      "goal": "reach Cloudfall",
+      "place": "loc.mirror_weald.cloudfall",
+      "status": "active",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "updated": {
+       "turn": 3,
+       "minute": 540
+      },
+      "quote": "I go on",
+      "why": "he set off for it"
+     }
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "authorized",
+     "quote": "I go on"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 3,
+     "at": "loc.glassmere.verge",
+     "exposure": "travel",
+     "frame": "travel",
+     "phase": "day",
+     "base": 10,
+     "region": "outdoor",
+     "misses_before": 0,
+     "p": 12,
+     "roll": 49.15,
+     "open": false,
+     "kind": null,
+     "leg": 1,
+     "halt": false,
+     "passing": false,
+     "road": {
+      "minutes": 340,
+      "checks": [
+       [
+        11,
+        null
+       ],
+       [
+        83,
+        null
+       ],
+       [
+        99,
+        null
+       ],
+       [
+        136,
+        null
+       ],
+       [
+        220,
+        null
+       ],
+       [
+        226,
+        null
+       ],
+       [
+        277,
+        null
+       ]
+      ],
+      "site": {
+       "after": 11,
+       "type": "wild",
+       "phase": "day",
+       "kind": null
+      },
+      "encounters": {},
+      "before": []
+     }
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to Cloudfall: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+      ],
+      "extra": [
+       "THE ROAD — 340 min to Cloudfall on this leg. No visits or discoveries en route. Quiet journey. Carry him through without interruption."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "I go on"
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": {
+        "seq": 1,
+        "to": "loc.mirror_weald.cloudfall",
+        "name": "Cloudfall",
+        "hall": false,
+        "newName": null,
+        "relation": "reach",
+        "mode": "travel",
+        "enter": null,
+        "scope": null,
+        "couple": {
+         "seq": 1,
+         "name": "Cloudfall",
+         "streets": null
+        }
+       },
+       "gos": [
+        {
+         "seq": 1,
+         "to": "loc.mirror_weald.cloudfall",
+         "name": "Cloudfall",
+         "hall": false,
+         "newName": null,
+         "relation": "reach",
+         "mode": "travel",
+         "enter": null,
+         "scope": null,
+         "couple": {
+          "seq": 1,
+          "name": "Cloudfall",
+          "streets": null
+         }
+        }
+       ],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 10080,
+       "road": "quiet",
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "travel",
+        "leg": 1,
+        "eligible": true,
+        "frame": "travel",
+        "phase": "day",
+        "p": 12,
+        "roll": 49.15,
+        "misses": 0,
+        "open": false,
+        "kind": null,
+        "road": {
+         "minutes": 340,
+         "site": {
+          "after": 11,
+          "type": "wild",
+          "phase": "day",
+          "kind": null
+         },
+         "before": []
+        },
+        "halt": false,
+        "passing": false
+       },
+       "localInitiative": {
+        "at": "loc.mirror_weald.cloudfall",
+        "groups": [
+         {
+          "population": "loc.mirror_weald.cloudfall#resin slime",
+          "species": "resin slime",
+          "anchor": "slime",
+          "count": 3
+         }
+        ]
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc"
+      ],
+      "scene_at": "loc.glassmere.verge",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "scene.moved",
+    "d": {
+     "at": "loc.mirror_weald.cloudfall",
+     "location": "realm.caelreth",
+     "place": "Cloudfall",
+     "reset_present": true,
+     "track_history": true
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.mirror_weald.cloudfall",
+     "set": {
+      "known": "visited",
+      "visited": {
+       "turn": 3,
+       "minute": 540
+      }
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.mirror_weald",
+     "set": {
+      "known": "visited",
+      "visited": {
+       "turn": 3,
+       "minute": 540
+      }
+     }
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.1",
+      "goal": "reach Cloudfall",
+      "place": "loc.mirror_weald.cloudfall",
+      "status": "done",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "updated": {
+       "turn": 3,
+       "minute": 540
+      },
+      "quote": "I go on",
+      "why": "he arrived at Cloudfall"
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 340,
+     "why": "travel",
+     "travellers": [
+      "pc"
+     ]
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t3.1",
+      "text": "At Cloudfall the resin lying glass-flat in the wheel ruts shivers and carries his footfalls through it; a second gleam hangs in a root-plate's shadow and a third climbs toward a tap-bucket",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 3,
+       "minute": 880
+      },
+      "updated": {
+       "turn": 3,
+       "minute": 880
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "at": "loc.mirror_weald.cloudfall"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.m6.ep",
+      "turn": 3,
+      "minute": 880,
+      "text": "Cloudfall: {pc}: \"I head for Cloudfall.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.caelreth",
+      "place": "Cloudfall",
+      "importance": 2,
+      "kind": "episode",
+      "msg": 6
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 3,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     },
+     "halt": false
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.1",
+     "source": "extractor",
+     "ms": 20038,
+     "repaired": false,
+     "deltas": 2,
+     "rejected": 0
+    }
+   }
+  ]
+ ],
+ "end": "18702aec0e93265f288fc1dedd985d6118b45d6dea135c56534102d32284402a",
+ "reload": true
+}

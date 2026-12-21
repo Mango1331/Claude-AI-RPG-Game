@@ -1,0 +1,34 @@
+{
+ "source": "e7c39dcffb2c37225848347cd1f29dd936e2669e",
+ "n": "WrenRRR",
+ "k": "52",
+ "origin": "c4b6310105920acf8855abf23dce8b6f23f4cad0c9b444c7f60cdda527ff9ca3",
+ "start": "10d34c004821bc87b32b35d7a464964bc6e383027f56fa60fc18c5d79426ab87",
+ "campaign": {
+  "id": "975b94f2-6ab0-4ab9-9a4e-def43bfcc5c9"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "^The Bent Survey",
+   "action": {
+    "key": 20,
+    "kind": "click",
+    "label": "The Bent Survey · reported only · 15 Min. · arrive ≈ Day 2, 05:09 (early morning)",
+    "near": "Stealth\nCamp\nThe Bent Survey · 15 min\nAll routes\nHunt & scout"
+   }
+  },
+  {
+   "i": 2,
+   "val": "^Send action$",
+   "action": {
+    "key": 34,
+    "kind": "click",
+    "label": "Send action",
+    "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate journey\nSend action"
+   }
+  }
+ ],
+ "browser": "156.0.8078.79"
+}

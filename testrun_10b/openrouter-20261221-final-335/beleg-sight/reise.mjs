@@ -1,0 +1,44 @@
+import {gunzipSync} from 'node:zlib';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
+const load=p=>import(resolve(process.cwd(),p));
+const {loadProductContent}=await load('tests/helpers.js');
+const {foldChat,rec}=await load('src/host.js');
+const {playerTurnV4,replyTurnV4}=await load('src/v4/turn.js');
+const {travelOptions}=await load('src/v4/travel_options.js');
+const c=await loadProductContent();
+const raw=n=>gunzipSync(readFileSync('/workspace/explorer/testrun_10b/openrouter-20261220-world-explorer-334/kampagnen/'+n+'/b.chat.jsonl.gz')).toString().trim().split('\n').slice(1).map(l=>JSON.parse(l));
+const m=raw('Mara'), i=raw('Ivo'),s=foldChat(m.slice(0,269)).state, is=foldChat(i.slice(0,286)).state;
+
+const {validateActionSelection}=await load('src/action_input.js');
+const realm='realm.valedorn_crown';
+const option=travelOptions(s,c).options.find(o=>o.label==='Valedorn Crown');
+const ui=(s,o)=>validateActionSelection({kind:'go',id:'choice',move:'go',to:o.to},s,c).mapped.commands;
+console.log('Mara M269',m[269].mes,rec(m[269]).interp.commands,option,ui(s,option));
+const step=(s,commands,raw,skipPulse=false)=>replyTurnV4(playerTurnV4(s,c,m[269].mes,{c:true,commands,skipPulse}).state,c,raw).state;
+const r=step(s,rec(m[269]).interp.commands,rec(m[270]).extraction.raw);
+assert.equal(r.places[realm].known,'unknown');
+assert.equal(r.scene.location,'realm.duskreach');
+const next=travelOptions(r,c).options.find(o=>o.group==='underway');
+console.log('Mara M270',r.scene.location,r.clock.minute-s.clock.minute,r.scene.passage,next);
+const arrived=step(r,ui(r,next),{deltas:[]},true);
+assert.equal(arrived.scene.location,realm);
+assert.equal(arrived.clock.minute-s.clock.minute,option.minutes);
+assert.equal(arrived.places['loc.crownheart'].known,'unknown');
+console.log('Fortsetzung',arrived.scene.at,arrived.scene.location,arrived.clock.minute-r.clock.minute);
+const direct=step(s,ui(s,option),rec(m[270]).extraction.raw,true);
+assert.equal(direct.scene.at,arrived.scene.at);
+assert.equal(direct.clock.minute-s.clock.minute,option.minutes);
+console.log('Kontrolle ohne Halt',direct.scene.at,direct.scene.location,direct.clock.minute-s.clock.minute);
+const leads=replyTurnV4(is,c,rec(i[286]).extraction.raw).state;
+for(const d of rec(i[286]).extraction.raw.deltas.filter(d=>d.type==='place.reported' && !d.place.new.parent)){
+    const name=d.place.new.name;
+    const hint=Object.values(leads.threads).find(t=>t.unlocated===name);
+    assert.ok(hint);
+    assert.ok(!Object.values(leads.places).some(p=>p.name===name));
+    const t=playerTurnV4(leads,c,name,{c:true,commands:[{seq:1,type:'go',to:{new:name}}]});
+    const result=t.command.panels[0];
+    assert.deepEqual(t.events,[]); assert.match(result,/only a lead/);
+    console.log('Ivo M286',hint.text,result);
+}

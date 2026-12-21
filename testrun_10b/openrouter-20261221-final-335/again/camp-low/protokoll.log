@@ -1,0 +1,17 @@
+1 click The Bent Survey · reported only · 15 Min. · arrive ≈ Day 2, 05:09 (early mo
+2 click Send action
+Request narrator 4096 AVERETH NARRATOR — STYLE
+Write in English, third 
+Request extract 6400 You read one reply of a text RPG narrator. Report
+State loc.camp.cael_09c [
+  'pc',
+  'npc.foray.19',
+  'mon.camp.cael_09c',
+  'mon.camp.cael_09c_2',
+  'mon.camp.cael_09c_3'
+] undefined 105
+Last and took the nearest bundle of three. Under the wine-cask Boss Plumb opened both eyes this time, and the chain of office clicked as he sat forward into the firelight. From behind the canvas ridge a third shape rose slower — a lean goblin with dried mud painted in bands down its arms, and the air by its hands carried a smell like struck flint.
+
+"Road's flooded, chief," Plumb called out, in the trade-tongue, flat and carrying across the water. "Flooded roads bring thieves or the Guild, and you've no ledger on you." The long-armed one shifted its grip, stake low, point angled at the mud in front of Alaric's boots — a line drawn, not yet crossed.
+Events turn.begun cmd.interpreted intent.set cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered place.updated intent.set scene.entered scene.entered scene.entered time.advanced fact.asserted scene.position scene.position scene.position scene.awareness scene.awareness scene.awareness combat.intent combat.intent combat.intent delta.rejected fact.asserted knowledge.gained thread.set memory.recorded pulse.outcome extract.applied
+Reload cc7e503a16894a574a88a8f2394e9e55239c3438c21bd40632d5b997437ddbab

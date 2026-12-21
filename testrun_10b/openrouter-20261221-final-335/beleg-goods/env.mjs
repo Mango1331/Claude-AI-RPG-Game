@@ -1,0 +1,16 @@
+import {gunzipSync} from "node:zlib";
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+export const load=p=>import(resolve(p));
+export const {foldChat,tradeSinceBlock}=await load("src/host.js");
+export const {loadProductContent}=await load("tests/helpers.js");
+export const {buildContext}=await load("src/context.js");
+export const {applyWorld}=await load("src/v4/world.js");
+export const {applyEvent}=await load("src/state.js");
+export const {bookOf,tradeDraft,counterOffers,tradeCommands,boundTradeCommand,choosableOffer}=await load("src/trade_input.js");
+export const {resolveCommands}=await load('src/v4/commands.js');
+export const {validateState}=await load('src/validate.js');
+export const c=await loadProductContent();
+export const archive=name=>gunzipSync(readFileSync(resolve(process.argv[2],name==='Kite'?'openrouter-20261221-open-world-gameplay':'openrouter-20261221-d2-extractor','kampagnen',name,'tape.jsonl.gz.raw.jsonl.gz'))).toString().trim().split('\n').slice(1).map(l=>JSON.parse(l));
+export const fold=(chat,i)=>foldChat(chat.slice(0,i+1)).state;
+export const read=(chat,i)=>applyWorld(fold(chat,i-1),c,chat[i].extra.avereth.extraction.raw,{msg:i,prose:chat[i].mes});

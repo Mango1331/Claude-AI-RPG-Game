@@ -1,0 +1,147 @@
+{
+  "source": "7e200a6c552117a9ca3c076a2f8689f7a60098f4c9807ffdd4ada6a276e8058c",
+  "fields": [
+    "HP",
+    "Gold",
+    "Hauer bei",
+    "Stück",
+    "Zug",
+    "Minute",
+    "Zufallszähler",
+    "Status"
+  ],
+  "originalFailed": [
+    17,
+    50,
+    "pc",
+    2,
+    21,
+    822,
+    15,
+    "offered"
+  ],
+  "originalDeath": [
+    0,
+    50,
+    "pc",
+    2,
+    22,
+    823,
+    16,
+    null
+  ],
+  "first": {
+    "applied": true,
+    "calls": [
+      "extract"
+    ],
+    "events": [
+      "combat.negotiation",
+      "coin.changed",
+      "object.created",
+      "transaction.completed",
+      "object.moved",
+      "scene.tactical",
+      "encounter.updated",
+      "career.recorded",
+      "encounter.ended",
+      "resource.changed",
+      "resource.changed",
+      "scene.position",
+      "entity.updated",
+      "memory.recorded",
+      "outcome.recorded",
+      "extract.applied"
+    ],
+    "state": [
+      17,
+      0,
+      "npc.robber_shaft",
+      2,
+      21,
+      822,
+      15,
+      "negotiated"
+    ],
+    "stateSha256": "ae2a1a66f98fa90d75af933fe601a18292c3a31be8be8563e103f4407b045a1c"
+  },
+  "post44and46": "identisch, ab M47 gesperrt",
+  "guided": {
+    "applied": true,
+    "calls": [
+      "extract",
+      "extract_emergency"
+    ],
+    "retry": "Previous reading failed: A member evidence field is not a continuous verbatim quote from the reply. Return one short JSON object now. Copy only the shortest complete decision and its speaker verbatim from the reply. Use the same literal quote for the speaker in members. Check the whole reply for conflicting decisions and changed terms. If uncertain return {\"choice\":\"unclear\"}.",
+    "events": [
+      "combat.negotiation",
+      "coin.changed",
+      "object.created",
+      "transaction.completed",
+      "object.moved",
+      "scene.tactical",
+      "encounter.updated",
+      "career.recorded",
+      "encounter.ended",
+      "resource.changed",
+      "resource.changed",
+      "scene.position",
+      "entity.updated",
+      "memory.recorded",
+      "outcome.recorded",
+      "extract.applied"
+    ],
+    "state": [
+      17,
+      0,
+      "npc.robber_shaft",
+      2,
+      21,
+      822,
+      15,
+      "negotiated"
+    ],
+    "stateSha256": "ae2a1a66f98fa90d75af933fe601a18292c3a31be8be8563e103f4407b045a1c"
+  },
+  "cases": {
+    "fremdeStimme": "Quote the identified speaker actually accepting or refusing this offer.",
+    "falscheID": "Speaker must be an eligible opponent addressed by this offer.",
+    "abweichenderPreis": "A claimed participant gives a conflicting decision in the reply.",
+    "widerspruch": "A claimed participant gives a conflicting decision in the reply.",
+    "keinBeleg": "A member evidence field is not a continuous verbatim quote from the reply."
+  },
+  "counter": {
+    "held": {
+      "applied": true,
+      "calls": [
+        "extract"
+      ],
+      "events": [
+        "combat.negotiation",
+        "encounter.updated",
+        "extract.applied"
+      ],
+      "state": [
+        17,
+        50,
+        "pc",
+        2,
+        21,
+        822,
+        15,
+        "counter"
+      ],
+      "stateSha256": "61108b11f0f3eb6f79fef95460fdc1a34b7557bb036de1d1b3d37580aa553642"
+    },
+    "after": [
+      17,
+      10,
+      "pc",
+      2,
+      22,
+      823,
+      15,
+      "negotiated"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+Mara M269 i cross the stone bridge into valedorn crown [
+  {
+    seq: 1,
+    type: 'go',
+    to: { new: 'Valedorn Crown' },
+    quote: 'i cross the stone bridge into valedorn crown',
+    within: null
+  }
+] {
+  tags: [],
+  sub: 'Border region · 650 Min.',
+  rank: 13,
+  kind: 'go',
+  to: { new: 'Valedorn Crown' },
+  label: 'Valedorn Crown',
+  say: 'travel to the border of Valedorn Crown',
+  scope: 'destination',
+  minutes: 650,
+  key: 'border:realm.valedorn_crown',
+  group: 'far'
+} [
+  {
+    seq: 1,
+    type: 'go',
+    to: { new: 'Valedorn Crown' },
+    relation: 'reach',
+    quote: 'I travel to the border of Valedorn Crown'
+  }
+]
+Mara M270 realm.duskreach 508 {
+  at: 'realm.duskreach',
+  from: 'loc.the_queens_road',
+  to: 'loc.reedmere',
+  total: 650,
+  path: 'wild',
+  paid: 508
+} {
+  tags: [ 'heard', 'Target' ],
+  sub: 'reported only · remaining 142 Min. · arrive ≈ Day 3, 17:50 (afternoon)',
+  rank: -2,
+  key: 'go:loc.reedmere:',
+  kind: 'go',
+  to: 'loc.reedmere',
+  label: 'Continue to Reedmere',
+  say: 'head for Reedmere',
+  group: 'underway',
+  scope: 'destination',
+  minutes: 142,
+  arrive: 'Day 3, 17:50 (afternoon)'
+}
+Fortsetzung loc.reedmere realm.valedorn_crown 142
+Kontrolle ohne Halt loc.reedmere realm.valedorn_crown 650
+Ivo M286 Ravenhill beacon — location unconfirmed — a watch-hill station whose tower base and stair are still whole [SYSTEM // CLARIFY]
+only a lead. Find directions or a known destination first. He stays here.
+Nothing was booked; name it and send the message again.
+Ivo M286 Twelford wardstone — location unconfirmed — a wardstone in a meadow above a ford, carved on two faces [SYSTEM // CLARIFY]
+only a lead. Find directions or a known destination first. He stays here.
+Nothing was booked; name it and send the message again.
+Ivo M286 the Grey Sister — location unconfirmed — a standing stone on the old column-line where the paved way forked; its carving is not of the same hand or age as the others, and no college will claim it [SYSTEM // CLARIFY]
+only a lead. Find directions or a known destination first. He stays here.
+Nothing was booked; name it and send the message again.

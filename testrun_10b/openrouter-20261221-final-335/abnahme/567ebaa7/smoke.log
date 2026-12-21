@@ -1,0 +1,4 @@
+[st-isolated] smoke campaign_current: node tools/st_live/run_c.mjs (1 switches) → /workspace/we/pilot/st/out/2026-12-21T10-29-20-118Z/campaign_current
+[st-isolated] campaign_current: OK 82/82 – /workspace/we/pilot/st/out/2026-12-21T10-29-20-118Z/campaign_current/run.log
+[st-isolated] report: /workspace/we/pilot/st/out/2026-12-21T10-29-20-118Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: OK (campaign_current 82/82)

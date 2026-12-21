@@ -1,0 +1,19 @@
+Cairn Cloudfall context undefined undefined false travel [
+  '- LOCAL INITIATIVE — Only on actual arrival at Cloudfall (wilderness), never en route, one local group (1–3 × resin slime) may strike first. Let alert hunters or guards act on a clear opening. Show their purpose and approach. For a committed attack use a clear subject and direct object: “<attacker> attacks Alaric”. Use the exact name or species, plural for a group acting together. Describe the strike, stop before impact. A warning alone leaves him free. Nobody new takes his coin or things.'
+]
+After: loc.mirror_weald.cloudfall [ 'pc', 'mon.pack_1', 'mon.pack_2' ] [ 'pc', 'mon.pack_2', 'mon.pack_1' ] [] [] []
+WrenRRR The Bent Survey context undefined undefined false continue [
+  '- LOCAL INITIATIVE — Only on actual arrival at The Bent Survey, never en route, the visible survivors on the arrival roster may strike first. Let alert hunters or guards act on a clear opening. Show their purpose and approach. For a committed attack use a clear subject and direct object: “<attacker> attacks Alaric”. Use the exact name or species, plural for a group acting together. Describe the strike, stop before impact. A warning alone leaves him free. Nobody new takes his coin or things.',
+  'ON ARRIVAL ONLY — The Bent Survey · exactly 3 in sight at medium range, leader included: Boss Plumb goblin raider elite, goblin raider, goblin shaman Established occupants. Do not invent replacements. Respect their awareness and the world envelope.'
+]
+After: loc.camp.cael_09c [
+  'pc',
+  'npc.foray.19',
+  'mon.camp.cael_09c',
+  'mon.camp.cael_09c_2',
+  'mon.camp.cael_09c_3'
+] [ 'pc', 'npc.foray.19', 'mon.camp.cael_09c' ] [] [] []
+PikeR The Cold Cuts context undefined undefined true travel []
+IrisR Ringer Pines context undefined undefined false travel [
+  '- Nobody new in this reply attacks Alaric or takes his coin or things (they may threaten or demand; his answer is his own).'
+]

@@ -1,0 +1,214 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nThe Bent Survey\nCaelreth · Day 2, 05:09\nAlaric · 4\nRogue · 56 gold\nHP\n105/105\nMP\n60/60\nSTA\n100/100\nXP\n315/400\nStarter Dagger\nATK +10\nStarter Light Armor\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nWynne\nHP 175/175\nMP 60/60\nSTA 100/100\nAlaric\nRogue\nBoss Plumb\nSpotted Alaric\nGoblin Raider A\nSpotted Alaric\nGoblin Shaman A\nSpotted Alaric\nWynne\nStealth\nBack\nMeridian Fields · 15 min\nBorder\nBorder\nAll routes\nPresent · 4\nParty\nGrowth\nRest\nRead ＋\nHUD\n↻ Retell\nTools\nSaved",
+ "dialog": false,
+ "chat": [
+  "I scout the watchfires.\nScout the watchfires · Selection + roleplay",
+  "SCOUT · 30 min — measuring stakes have been sharpened into spears. Spotted The Bent Survey from outside. 3 goblin raiders under Boss Plumb. Choose the camp in the Atlas to approach.\nThe flood settled for spread, not speed. Water found the lowest of the meadow and stood there, drinking its way wider, and Wynne waded them both to the high hedge-line with the dead runner's feathers still on her cap.\n\"There,\" she said, and pointed with her chin.\nTwo fires burned in the next field over, past a spinney, close enough that the flames' light reached the wet grass between. The Bent Survey's camp, if camp was the word: a low canvas ridge sheltered under the oaks, and driven into the mud around it a ring of measuring stakes — each one cut fresh to a point, whittled pale where the knife had worked. Not tools anymore. Spears, leaned in bundles of three and four within arm's reach of each sleeper.\nThree of them. Two sat the fires, small grey shapes wrapped in surveyor's sacking against the damp — one broad and bandy, working at a whetstone with a patience that made small of the sound, the other long-armed, turning a sharpened stake across the flames as if checking it for warp. The third was the big one, and the big one slept sitting up against a wine-cask with a chain of office, or the ruined half of one, hung across his chest like a harness. Boss Plumb. A roasted bird lay in the coals nearest him, turned to the fire side, and nobody had touched it.\n\"The surveyors,\" Wynne said, low. \"The stakes were theirs, I'd wager. And the chain.\"\nBelow the camp the flood had found the field drain, and the drain ran black and noisy under the hedge. The long-armed one looked up from his stake, listened to the water, and said something to the broad one. The broad one spat and went back to the whetstone.\nPlumb opened one eye.\nWorld — Day 2, 04:54 · Caelreth · Meridian Fields · 1 present",
+  "I head for The Bent Survey.\nTravel The Bent Survey · Selection + roleplay",
+  "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nACTIVE SCENE — Boss Plumb · HP 173/173 · MEDIUM · partial cover\nACTIVE SCENE — Goblin Raider A · HP 90/90 · SHORT\nACTIVE SCENE — Goblin Shaman A · HP 72/72 · MEDIUM · partial cover\nThe wet meadow gave him quiet going — no stealth needed or offered, only the suck of water and Wynne a pace behind with the bow strung and an arrow pinched to the string, unasked. The spinney passed on the left, black and dripping. Then the stake ring came up out of the dark, pale points in a circle, and the fires beyond it had burned down to red.\nThe long-armed one saw them at twenty paces. No challenge first — it came off its log with a sharpened stake already in hand and planted itself between the fires and the dark, calling back over its shoulder in a cracked tongue. The broad one stood up from the whetstone, reached sideways without looking, and took the nearest bundle of three. Under the wine-cask Boss Plumb opened both eyes this time, and the chain of office clicked as he sat forward into the firelight. From behind the canvas ridge a third shape rose slower — a lean goblin with dried mud painted in bands down its arms, and the air by its hands carried a smell like struck flint.\n\"Road's flooded, chief,\" Plumb called out, in the trade-tongue, flat and carrying across the water. \"Flooded roads bring thieves or the Guild, and you've no ledger on you.\" The long-armed one shifted its grip, stake low, point angled at the mud in front of Alaric's boots — a line drawn, not yet crossed.\nWorld — Day 2, 05:09 · Caelreth · The Bent Survey · 4 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Caelreth · The Bent Survey",
+   "near": "The Bent Survey\nCaelreth · Day 2, 05:09"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 4\nRogue · 56 gold"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Dagger · ATK +10",
+   "near": "Starter Dagger\nATK +10\nStarter Light Armor\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Armor · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Dagger\nATK +10\nStarter Light Armor\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Wynne"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Alaric\nRogue",
+   "near": "Alaric\nRogue\nBoss Plumb\nSpotted Alaric\nGoblin Raider A\nSpotted Alaric\nGoblin Shaman A\nSpotted Alaric\nWynne"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Boss Plumb\nSpotted Alaric",
+   "near": "Alaric\nRogue\nBoss Plumb\nSpotted Alaric\nGoblin Raider A\nSpotted Alaric\nGoblin Shaman A\nSpotted Alaric\nWynne"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Goblin Raider A\nSpotted Alaric",
+   "near": "Alaric\nRogue\nBoss Plumb\nSpotted Alaric\nGoblin Raider A\nSpotted Alaric\nGoblin Shaman A\nSpotted Alaric\nWynne"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Goblin Shaman A\nSpotted Alaric",
+   "near": "Alaric\nRogue\nBoss Plumb\nSpotted Alaric\nGoblin Raider A\nSpotted Alaric\nGoblin Shaman A\nSpotted Alaric\nWynne"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Wynne",
+   "near": "Alaric\nRogue\nBoss Plumb\nSpotted Alaric\nGoblin Raider A\nSpotted Alaric\nGoblin Shaman A\nSpotted Alaric\nWynne"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Meridian Fields · 15 Min. · arrive ≈ Day 2, 05:24 (early morning)",
+   "near": "Stealth\nBack\nMeridian Fields · 15 min\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region · 435 Min.",
+   "near": "Stealth\nBack\nMeridian Fields · 15 min\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Verdant Fang Court · Border region · 335 Min.",
+   "near": "Stealth\nBack\nMeridian Fields · 15 min\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nBack\nMeridian Fields · 15 min\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Present · 4",
+   "near": "Present · 4\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 4\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 4\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 4\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\nHUD\n↻ Retell"
+  },
+  {
+   "key": 32,
+   "kind": "click",
+   "label": "Toggle classic combat, character and board displays",
+   "near": "Read ＋\nHUD\n↻ Retell",
+   "pressed": false
+  },
+  {
+   "key": 33,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\nHUD\n↻ Retell"
+  },
+  {
+   "key": 34,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}

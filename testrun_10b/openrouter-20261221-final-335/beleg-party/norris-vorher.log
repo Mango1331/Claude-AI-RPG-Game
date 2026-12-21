@@ -1,0 +1,17 @@
+{"msg":236,"at":"loc.the_salters_path.the_old_workings","present":["pc","npc.salter_woman","npc.fowler_woman","npc.colley"],"gos":[{"seq":1,"to":null,"name":"the dark gap under the fall","hall":false,"newName":"the dark gap under the fall","relation":"enter","mode":"travel","enter":null,"scope":null,"nearby":true}],"expected":{"1":{"with":null,"met":[{"who":"npc.norris","evidence":"Norris — the young salter, the one who'd carried wedges at the smoking bend — lay wedged in the angle where a prop had folded... Alive."}]}},"place":{"type":"place.reported","place":{"new":{"name":"the dark gap under the fall","kind":"interior","parent":"loc.the_salters_path.the_old_workings"}},"by":null,"how":"seen","where":null,"false":null,"alaric_here":true,"seq":2}}
+{"strict":false,"initialIssues":0,"refoldOK":true,"entered":[{"t":"scene.entered","d":{"id":"npc.norris","band":null}}],"at":"loc.the_salters_path.the_old_workings","present":["pc","npc.salter_woman","npc.fowler_woman","npc.colley","npc.norris"],"snaps":[{"seq":3,"type":"object.new","rule":"object_identity","why":"old coin, green-crusted, worn near blind exists here already (obj.t226.old_coin_green_crusted_worn_near_blind): the line means that thing"}]}
+file:///workspace/fpass/party/avereth-engine/src/v4/world.js:499
+            if (why) throw new Error(`Decision Ownership: ${why}`);
+                           ^
+
+Error: Decision Ownership: place.reported wrote scene (scene.entered), which it does not own and has no gate for
+    at emit (file:///workspace/fpass/party/avereth-engine/src/v4/world.js:499:28)
+    at Array.forEach (<anonymous>)
+    at v3 (file:///workspace/fpass/party/avereth-engine/src/v4/world.js:1111:18)
+    at enterKnown (file:///workspace/fpass/party/avereth-engine/src/v4/world.js:3909:9)
+    at admitPresence (file:///workspace/fpass/party/avereth-engine/src/v4/world.js:3932:45)
+    at applyWorld (file:///workspace/fpass/party/avereth-engine/src/v4/world.js:2930:81)
+    at replay (file:///workspace/fpass/beleg-party/norris.mjs:20:10)
+    at file:///workspace/fpass/beleg-party/norris.mjs:30:14
+
+Node.js v24.22.1

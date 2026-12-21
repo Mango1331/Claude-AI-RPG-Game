@@ -1,0 +1,19 @@
+ea7e15e5c646b0b7c0978eb8dbbbfacf41303e5f Let local populations and surviving sentries act independently of road rolls
+d133cab3cd3700aa2a085af9a093121ec830fae8 Bind surrender to the cited decision and expose guarded rereads in the stage runner
+6aac914dd1041e138ab1346691e9cf5932ebee2a Bind public encounter figures, expose opening risks and trim combat preview work
+3138f5965d9945d437daa449aab0fdd39d84aea2 Streamline planner contracts, HUD dispatch and retries, bind group handles before attacks
+0591d93b24e65aeea46dbfd20d81cc86449f0ff9 Verify Sera's public bow across guild and gate and the unarmed clerk
+ea4d9e956d66f3aeac8637c029264d3e95d7884d Brief known observers before narration and resolve one stealth check on contact
+944b0a0d86e123725917d3e72af96717ad85fb71 Apply the restricted fallback vocabulary and resolve heard names once per reply
+46412a828717ba124d7cda321325be20276265f8 Package the .335 experiment with explicit installation and contract versions
+a6815c723f99800729ae5018a4a7aff4cfa5a4e9 Bind trade prompts, offers and sale confirmations to current tariffs, conditions and receipts
+e7c39dcffb2c37225848347cd1f29dd936e2669e Bind shared accounts to booked presence and handovers, record reunions and index local history once
+3235720e16b4bfc0476d9d6f7f497ec441861561 Share one skirmish across neighbouring sites and vary its local quarry
+7064b4f1e78d5bedecd6ae52cca5f28f88acca12 Separate stopping before a feature from committing to a crossing (WE-01)
+bee7bed0ed8be91e93355e7b3da9944ff66c1b92 Check reported meetings at reached destinations under their own entry step
+d2b8deec68ad23ed9804be49964dd0894f75400c Route ordinary birds through their own feather yield and prepare counted game without duplicating portions
+7bf73c8ea47d5e52d871e6d1960d95516a109990 Align the fauna schema, bird drops and desktop connection notes
+f30d0b1745395046bddea514b97cabfcc063f7d6 Route first crossings to charted border regions and keep unlocated reports as leads
+bcf791154ade3ed5b1cd220d24a8ab025440c715 Respect known garrisons at arrival and disambiguate local attack targets
+ba2aa294a153683a37b7d58bf5589060590f96ff Use the booked population for local limits and expose unconfirmed attacks and kestrels on stage
+567ebaa757c7b4ed3328a907d30ec5c6dd287f80 Offer border departures on the atlas without unlocking the destination sheet

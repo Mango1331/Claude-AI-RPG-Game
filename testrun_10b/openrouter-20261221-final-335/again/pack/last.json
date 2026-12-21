@@ -1,0 +1,213 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nCloudfall\nCaelreth · Day 1, 14:40\nRound 1\nList\nInitiative\n▸ Alaric 7\nAmber Slime C 4\nAmber Slime B 4\nAmber Slime A 4\nAlaric · 1\nHP 85/85MP 60/60STA 100/100XP 0/100\nx 0 ENGAGED\nAlaric\nYou\nHP 85/85\n↔2x +2 MEDIUM (+2)\nAmber Slime A\nSpotted Alaric\nEnemy\nHP 36/36\nAmber Slime B\nSpotted Alaric\nEnemy\nHP 50/50\nAmber Slime C\nSpotted Alaric\nEnemy\nHP 50/50\nChoose target\nDraft Choose a figure or skill\nSkills\nMove\nRetreat & negotiation\n1\nBasic Attack\nENGAGED\n2\nCleave\nENGAGED · 10 STA\n3\nWake Cut\nSHORT · 8 STA\nTurn summary\nRead ＋\nHUD\n↻ Retell\nTools\nSaved",
+ "dialog": false,
+ "chat": [
+  "Long Measure: Wake Cut + Cleave",
+  "[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Cleave (P1), Wake Cut (P1)\nSTARTING STYLE: Long Measure\nSTARTER GEAR EQUIPPED: Starter Longsword [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Warrior\nHP 85/85 | MP 60/60 | STA 100/100\nSTR 6 | VIT 6 | AGI 5 | INT 5 | PER 5 | WIL 5 | Free Stat Points 0\nATK 10 | MATK 0 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(AGI + PER × 0.5))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Longsword [F] (ATK 10), Starter Light Armor [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.",
+  "I head for Cloudfall.\nTravel to Cloudfall · Selection + roleplay",
+  "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nACTIVE SCENE — Amber Slime A · HP 36/36 · MEDIUM\nACTIVE SCENE — Amber Slime B · HP 50/50 · MEDIUM\nACTIVE SCENE — Amber Slime C · HP 50/50 · MEDIUM\nCOMBAT START — Amber Slime A, Amber Slime B, Amber Slime C attack Alaric\nInitiative: Alaric 7 · Amber Slime C 4 · Amber Slime B 4 · Amber Slime A 4 → Turn order: Alaric › Amber Slime C › Amber Slime B › Amber Slime A\nAlaric's attacks vs Amber Slime A: Wake Cut 21–25 damage\nThe road out of Glassmere answered him with the city's own sounds: a fishmonger's blade cracking the last block of ice, a lens-grinder calling across a courtyard that the morning line was good, a gatewarden who looked at the longsword on his hip and waved him through without a word.\nBeyond the walls the lakelands opened. The road ran west along the shore, then turned from it through hedged farmland where women stacked firewood and a dog trotted the fence line to watch him pass. The light shifted as the morning went. By midday he had climbed away from the lake into rolling country where the farms thinned and the first dark conifers stood up against the sky like a wall someone had forgotten to finish.\nThe forest announced Cloudfall before he reached it. Windthrow lay across the ground in long silvered trunks, and the air under the trees carried a smell like warm pine sap and something sweeter beneath it. The road narrowed to a track. His boots found old cart ruts half-filled with needles.\nThree amber slimes pour over the trunks together. The slimes attack Alaric."
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": true
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Caelreth · Cloudfall",
+   "near": "Cloudfall\nCaelreth · Day 1, 14:40"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "List",
+   "near": "Round 1\nList",
+   "pressed": false
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Initiative"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Alaric · 1",
+   "near": "Alaric · 1\nHP 85/85MP 60/60STA 100/100XP 0/100"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "HP 85/85MP 60/60STA 100/100XP 0/100",
+   "near": "Alaric · 1\nHP 85/85MP 60/60STA 100/100XP 0/100"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Combat positions"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Alaric\nYou\nHP 85/85",
+   "disabled": true
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Amber Slime A\nSpotted Alaric\nEnemy\nHP 36/36",
+   "near": "Amber Slime A\nSpotted Alaric\nEnemy\nHP 36/36\nAmber Slime B\nSpotted Alaric\nEnemy\nHP 50/50\nAmber Slime C\nSpotted Alaric\nEnemy\nHP 50/50",
+   "pressed": false
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Amber Slime B\nSpotted Alaric\nEnemy\nHP 50/50",
+   "near": "Amber Slime A\nSpotted Alaric\nEnemy\nHP 36/36\nAmber Slime B\nSpotted Alaric\nEnemy\nHP 50/50\nAmber Slime C\nSpotted Alaric\nEnemy\nHP 50/50",
+   "pressed": false
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Amber Slime C\nSpotted Alaric\nEnemy\nHP 50/50",
+   "near": "Amber Slime A\nSpotted Alaric\nEnemy\nHP 36/36\nAmber Slime B\nSpotted Alaric\nEnemy\nHP 50/50\nAmber Slime C\nSpotted Alaric\nEnemy\nHP 50/50",
+   "pressed": false
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Choose target",
+   "pressed": true
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Skills",
+   "near": "Skills\nMove\nRetreat & negotiation",
+   "pressed": true
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Move",
+   "near": "Skills\nMove\nRetreat & negotiation",
+   "pressed": false
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Retreat & negotiation",
+   "near": "Skills\nMove\nRetreat & negotiation",
+   "pressed": false
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Basic Attack",
+   "near": "1\nBasic Attack\nENGAGED\n2\nCleave\nENGAGED · 10 STA\n3\nWake Cut\nSHORT · 8 STA",
+   "pressed": false
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Cleave",
+   "near": "1\nBasic Attack\nENGAGED\n2\nCleave\nENGAGED · 10 STA\n3\nWake Cut\nSHORT · 8 STA",
+   "pressed": false
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Wake Cut",
+   "near": "1\nBasic Attack\nENGAGED\n2\nCleave\nENGAGED · 10 STA\n3\nWake Cut\nSHORT · 8 STA",
+   "pressed": false
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Turn summary"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\nHUD\n↻ Retell"
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Toggle classic combat, character and board displays",
+   "near": "Read ＋\nHUD\n↻ Retell",
+   "pressed": false
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\nHUD\n↻ Retell"
+  },
+  {
+   "key": 32,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}

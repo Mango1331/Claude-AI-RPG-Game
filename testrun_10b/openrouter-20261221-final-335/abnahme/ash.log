@@ -1,0 +1,34 @@
+✔ P · narrator receives local hunting opportunities without a danger roll or a state change (39.677816ms)
+✔ P · only at the destination and never on top of a PULSE incident, a fight or an unknown route (0.554023ms)
+✔ C · the optional voice follows risk, actual signs and revisits, without changing travel or exposing a secret (41.151006ms)
+✔ D2 · a free step in an E habitat gets real ranges and danger, never an extra attack permit (40.876799ms)
+✔ D2 · camp clue is replaced by the mapped target, never a new arrival (76.53696ms)
+✔ D2 · ruin clue is replaced by the mapped target, never a new arrival (10.898885ms)
+✔ D2 · a local walk stays local and gives way to stealth, an active roster or a halt (3.293617ms)
+✔ D2 · known countryside without a visit marker gets the safe arrival cue (0.510499ms)
+✔ Queensbank · discovery informs, arrival populates, attacking the rear involves the entire band (40.309415ms)
+✔ Quiet Chase · discovery informs, arrival populates, attacking the rear involves the entire band (20.569074ms)
+✔ Kingless Heights · discovery informs, arrival populates, attacking the rear involves the entire band (14.051082ms)
+✔ Return to a raided camp · no respawn, no fresh profile, no free supplies while defenders survive (8.631984ms)
+✔ Queensbank · a distant sighting neither clones guards nor brings them into reach (85.21274ms)
+✔ Quiet Chase · a distant sighting neither clones guards nor brings them into reach (15.903827ms)
+✔ Local pack · reload, break contact, track the same survivors and continue after clearing (12.134112ms)
+✔ The independent hunter fights this pack alone and never duplicates on a second search (24.086784ms)
+✔ No hunts in town, from stale maps, through invalid choices or in pending combat (5.345258ms)
+✔ White Toll · helper defeats one of several enemies unassisted before the fight ends (35.137334ms)
+✔ Kite · a hunter fighting a pack can miss the hidden PC, but stays in their own fight (19.855463ms)
+✔ Camp · a quiet approach on foot does not disarm the watch on arrival (24.157489ms)
+✔ Stealth on a scouted approach · named detection in the brief, one actual check, halt, reload and withdrawal (34.269995ms)
+✔ Local stealth · prior awareness survives contradictory reports and continuation never rerolls the step (15.560467ms)
+✔ Unseen cast · no result until a real observer arrives, no attack through an unresolved check (4.625017ms)
+✔ A spotted one-band step · a real attack from the observer is still possible immediately (5.908104ms)
+✔ One clash per habitat · a neighbouring site does not offer a second hunter (2.768597ms)
+✔ A clash can involve either local population without rolling campaign dice (14.188696ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1146.604118

@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**.335 · Abschlusskandidat ab D2 und H** · [Ergebnis und Installation](openrouter-20261221-final-335/README.md) · [Architektur und Altlasten](openrouter-20261221-final-335/AUDIT.md) · [Spielproben und Kosten](openrouter-20261221-final-335/SPIELPROBEN.md) · [Abnahmen](openrouter-20261221-final-335/PRUEFUNGEN.md)
+
 **D2 und Extractor H · Experiment ab D** · [Abschlussbericht](openrouter-20261221-d2-extractor/ABSCHLUSSBERICHT.md) · [Labor und Gegenargumente](openrouter-20261221-d2-extractor/EXTRACTOR.md) · [Kampagnen, Kosten und Prüfnachweise](openrouter-20261221-d2-extractor/README.md)
 
 **Narrator und Lore · Forschung ab W3** · [Ergebnis und offene Risiken](openrouter-20261221-narrator-lore/ABSCHLUSSBERICHT.md) · [Vier Varianten](openrouter-20261221-narrator-lore/VERSUCHE.md) · [Spielberichte, Originale, Kosten](openrouter-20261221-narrator-lore/README.md) · [Bühne](openrouter-20261221-narrator-lore/BUEHNE.md) · [Prüfungen](openrouter-20261221-narrator-lore/PRUEFUNGEN.md). Nur Experiment, Review und Nutzerentscheidung offen.

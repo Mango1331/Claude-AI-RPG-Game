@@ -1,0 +1,16 @@
+Pike {"scene":"meadow","cast":[["warrior","-","sword"],["slime","-","-"],["slime","-","-"],["slime","-","-"],["traveller","-","-"]],"kit":[["weapon",-40,36],["armor",-3,73],["offhand",-3,36]],"pool":[930,77,77]}
+IrisR {"scene":"crypt","cast":[["mage","-","focus"],["traveller","-","knife"]],"kit":[["weapon",-55,36],["armor",-3,51]],"pool":[930,92,92]}
+Actions [
+  'skill:mage.basic_attack',
+  'skill:mage.arcane_wave',
+  'skill:mage.flame_lance'
+]
+Draft Draft Robber may act twice before your next choice · Flame Lance · 16 MP · 3× more at this price · Range LONG · ENGAGED · Robber
+WrenRR {"scene":"meadow","cast":[["rogue","-","knife"],["chief","elite","spear"],["goblin","-","-"],["shaman","-","-"],["traveller","-","bow"]],"kit":[["weapon",-55,36],["armor",-3,51]],"pool":[930,92,92]}
+Actions [
+  'skill:rogue.basic_attack',
+  'skill:rogue.guarded_cut',
+  'skill:rogue.fan_of_blades'
+]
+Draft Draft 3 enemies may act before your next choice · 0 → +1 · Fan of Blades · 10 STA · 9× more at this price · If active · Goblin Shaman A · in reach · Anchor Goblin Shaman A · Range SHORT · SHORT · Goblin Shaman A · Boss Plumb · Goblin Raider A
+Cairn {"scene":"cave","cast":[["warrior","-","sword"],["crab","boss","-"]],"kit":[["weapon",-55,36],["armor",-3,51]],"pool":[930,92,92]}

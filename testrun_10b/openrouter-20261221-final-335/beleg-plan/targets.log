@@ -1,0 +1,16 @@
+✔ Avereth HUD: deterministic choices reject control lines even in roleplay mode (364.683802ms)
+✔ Mixed HUD: retry preserves the typed selection. A conflicting target cannot execute either attack (113.330095ms)
+✔ Mixed HUD: a malformed nested binding cannot bypass validation or poison regeneration (112.052735ms)
+✔ A complete handle from another group cannot donate a short letter to the planned target (512.973737ms)
+✔ A third party is the actor of its quoted attack. Only the player can commit a player attack (132.975686ms)
+✔ The planner advertises current commands once and leaves story-only actions out of combat (3.722425ms)
+✔ D2 Pike M27: empty or length-limited plans get one larger retry, never a partial turn (267.742984ms)
+✔ Planner transport retry reuses the request, stale or cancelled input spends nothing (44.566835ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2056.478672

@@ -1,0 +1,8 @@
+{
+ "text": "{\"type\":\"answer\",\"step\":\"1\",\"with\":null,\"met\":null}\n{\"type\":\"creature\",\"life\":\"alive\",\"here\":true,\"ref\":\"pack\",\"species\":\"amber slime\",\"anchor\":\"slime\",\"count\":3,\"desc\":[\"amber slimes\"],\"threat\":true}\n{\"type\":\"hostile\",\"by\":[\"pack\"]}",
+ "finish": "stop",
+ "input": 0,
+ "output": 0,
+ "tokens": 0,
+ "cost": 0
+}

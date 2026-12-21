@@ -1,0 +1,27 @@
+1 click Show all travel options on the map
+2 click Last Glimmer
+3 click Lantern Edge
+4 click Hunting grounds
+5 fill Search atlas
+6 click F
+Cloudfall
+Lv 1–7 · high danger · 340 min
+pack trails · old stonework · ot
+7 click Plan journey · Cloudfall · 340 min
+8 click Send action
+Request narrator 4096 AVERETH NARRATOR — STYLE
+Write in English, third 
+narrator 1 length 8523 0.000939598
+Request narrator 4096 AVERETH NARRATOR — STYLE
+Write in English, third 
+narrator 2 length 8523 0.000935182
+Request extract 6400 You read one reply of a text RPG narrator. Report
+extract 3 stop 6901 0.000387254
+State loc.mirror_weald.cloudfall [ 'pc' ] undefined 85
+Last nd the light went dim and green under the canopy. Cloud came down through a gap in the ridge ahead, not falling so much as pouring, and he walked into it in the middle of the afternoon.
+
+Cloudfall reached him by smell first, pitch and cut fir. Tap-buckets hung in rows along the nearer trunks, and smoke stood above the canopy further in, where axes knocked. The road in ran between a fallen giant and the tapped trees.
+
+What he took for spilled resin lay glass-flat in the wheel ruts ahead. It shivered. The ground was carrying his footfalls through it. Behind it a second gleam hung in the shadow of a root-plate, and a third had climbed to a tap-b
+Events turn.begun cmd.interpreted place.created place.created intent.set cmd.resolved pulse.rolled outcome.recorded scene.moved place.updated place.updated intent.set time.advanced thread.set memory.recorded pulse.outcome extract.applied
+Reload 18702aec0e93265f288fc1dedd985d6118b45d6dea135c56534102d32284402a

@@ -1,0 +1,22 @@
+1 click The Bent Survey · reported only · 15 Min. · arrive ≈ Day 2, 05:09 (early mo
+2 click Arrive quietly
+3 click Send action
+Request narrator 4096 AVERETH NARRATOR — STYLE
+Write in English, third 
+narrator 1 stop 6584 0.000339292
+Request extract 6400 You read one reply of a text RPG narrator. Report
+extract 2 stop 9087 0.00059579
+State loc.camp.cael_09c [
+  'pc',
+  'npc.foray.19',
+  'mon.camp.cael_09c',
+  'mon.camp.cael_09c_2',
+  'mon.camp.cael_09c_3'
+] undefined 105
+Last wed was the kind that carries.
+
+Plumb's eye had not shut. It found him across forty paces of open grass — found the movement where the hedge thinned — and the boss came off his cask in one motion, chain of office swinging, a hand going to the nearest bundle of sharpened stakes. The broad one rose with the whetstone still in his fist. The long-armed one didn't rise at all; he turned his head, unhurried, and looked straight down the line of the hedge to where the shadow stopped being hedge-shaped.
+
+Three faces, one direction, nobody calling out. Plumb planted the stake like a staff and waited to see what the grey light would finish showing him.
+Events turn.begun cmd.interpreted intent.set cmd.resolved pulse.rolled outcome.recorded scene.moved scene.entered place.updated intent.set scene.entered scene.entered scene.entered time.advanced scene.position scene.position scene.position fact.asserted scene.concealed scene.awareness scene.awareness scene.awareness check.recorded memory.recorded pulse.outcome extract.applied
+Reload 8354b43bc368000eae45e63a334222b717014c853405b26c22d891c3ee92a30e

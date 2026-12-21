@@ -1,0 +1,28 @@
+{
+  "button": {
+    "key": 23,
+    "kind": "click",
+    "label": "Apply again",
+    "reread": true,
+    "near": "Tools\nDecision unconfirmed. Read this reply again without spending a turn. Apply again"
+  },
+  "calls": [
+    "extract"
+  ],
+  "status": [
+    17,
+    0,
+    "npc.robber_shaft",
+    2,
+    21,
+    822,
+    15,
+    "negotiated"
+  ],
+  "replay": {
+    "inputs": 0,
+    "replies": 1,
+    "state": "ae2a1a66f98fa90d75af933fe601a18292c3a31be8be8563e103f4407b045a1c"
+  },
+  "problems": []
+}

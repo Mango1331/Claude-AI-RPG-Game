@@ -1,0 +1,3 @@
+set -eu
+cd /workspace/fpass
+bash again.sh Ivo 8501 pack Cairn 4 '^Show all travel options' '^Last Glimmer$' '^Lantern Edge$' '^Hunting grounds' '^Search atlas::Cloudfall' '^F Cloudfall ' '^Plan journey .*Cloudfall' '^Send action$'

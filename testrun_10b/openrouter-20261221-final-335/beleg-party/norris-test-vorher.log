@@ -1,0 +1,25 @@
+✖ A find in the same room admits only its expected visitor under the ordinary entry rules (273.916836ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 684.404175
+
+✖ failing tests:
+
+test at ../../beleg-party/vorher-test.tmp.mjs:120:1
+✖ A find in the same room admits only its expected visitor under the ordinary entry rules (273.916836ms)
+  Error: Decision Ownership: place.reported wrote scene (scene.entered), which it does not own and has no gate for
+      at emit (file:///workspace/fpass/beleg-party/vorher-world.tmp.mjs:499:28)
+      at Array.forEach (<anonymous>)
+      at v3 (file:///workspace/fpass/beleg-party/vorher-world.tmp.mjs:1111:18)
+      at enterKnown (file:///workspace/fpass/beleg-party/vorher-world.tmp.mjs:3909:9)
+      at admitPresence (file:///workspace/fpass/beleg-party/vorher-world.tmp.mjs:3932:45)
+      at applyWorld (file:///workspace/fpass/beleg-party/vorher-world.tmp.mjs:2930:81)
+      at lines (file:///workspace/fpass/beleg-party/vorher-test.tmp.mjs:27:12)
+      at TestContext.<anonymous> (file:///workspace/fpass/beleg-party/vorher-test.tmp.mjs:134:17)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

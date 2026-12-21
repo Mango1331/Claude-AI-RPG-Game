@@ -140,3 +140,32 @@ test('A find in the same room admits only its expected visitor under the ordinar
     const event = { t: 'scene.entered', d: { id: orla } };
     assert.match(ownershipViolation({ kind: 'delta', type: 'place.reported' }, event, s), /wrote scene/);
 });
+
+test('U41 · a departure contact is not carried through the default GO by a bare here flag or tactical line', async () => {
+    const {g,verge,brakk}=await leaving();
+    const start=g.state();
+    const contact={type:'person',id:brakk,here:true};
+    const evidence='Brakk stamped the permit and stayed at his desk. Alaric reached the verge.';
+    const stayed=lines(start,J(contact,{type:'position',who:brakk,band:'SHORT',cover:'none'},
+        {type:'aware',who:brakk,level:'aware'}),evidence);
+    assert.equal(stayed.state.scene.at,verge);
+    assert.equal(stayed.state.entities[brakk].at,HALL);
+    assert.ok(!stayed.state.scene.present.includes(brakk));
+    assert.ok(!stayed.events.some(e=>e.t==='scene.entered' && e.d.id===brakk));
+    const joined=lines(start,J({type:'answer',step:'1',with:[brakk]},contact),'Brakk accompanied him to the verge.');
+    assert.ok(joined.state.scene.present.includes(brakk));
+    assert.equal(joined.events.filter(e=>e.t==='scene.entered' && e.d.id===brakk).length,1);
+    const met=lines(start,J({type:'answer',step:'1',met:[{who:brakk,evidence:'Brakk met him at the verge.'}]},contact),'Brakk met him at the verge.');
+    assert.ok(met.state.scene.present.includes(brakk));
+});
+
+test('U41 · a wayside find cannot be booked at the unreached destination',async()=>{
+    const {g,verge}=await leaving();
+    const r=lines(g.state(),J({type:'halt',step:1,reason:'a cart blocks the gate',minutes:10},
+        {type:'object',ref:'box',name:'oak box',kind:'item',qty:1,at:verge}),
+        'At the gate an overturned cart stopped him. An oak box lay in the road.');
+    assert.notEqual(r.state.scene.at,verge);
+    const box=Object.values(r.state.objects).find(o=>o.name==='oak box');
+    assert.ok(box);
+    assert.deepEqual(box.holder,{loc:r.state.scene.at});
+});

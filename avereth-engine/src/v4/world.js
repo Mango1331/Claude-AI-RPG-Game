@@ -485,6 +485,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // (their offer to him), is with him at the place he reached
     const cameInReply = new Map();
     const leftByMove = new Map();
+    // A reply may describe business before each leg. A bare "here" cannot
+    // transport a contact through the default arrival booked before the lines.
+    const departed = new Map();
+    for (const id of presentAtStart) {
+        const at = s.entities[id]?.at;
+        if (at && at !== s.scene.at && !s.scene.present.includes(id)) departed.set(id, at);
+    }
     // Arch-Paket 2 (§13.5): the place he is at as a person's home reads it (an older campaign's room: the place that holds it)
     // Arch-Paket 2 (§13.4.6): present in the current scene now (a position or awareness is only about them)
     const presentHere = (who) => s.scene.present.includes(who);
@@ -3974,6 +3981,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             deniedPresence.add(who);
             return false;
         }
+        if (!s.scene.present.includes(who) && departed.has(who) && departed.get(who) !== s.scene.at &&
+            person.at !== s.scene.at && !d.met && !metAtArrival.has(who)) {
+            snap(d, 'presence', 'A departure contact needs a shared journey or a meeting at the destination.');
+            return false;
+        }
         if (!s.scene.present.includes(who)) enterKnown(who, d);
         return s.scene.present.includes(who);
     }
@@ -4875,6 +4887,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const fresh = cPath && !!livingOf(s, trueDungeonOf(s, id)) && id !== trueDungeonOf(s, id) && !visited(s, id);
         // Arch-P3: the arrival's own events (arrival.js, the same as a coupled arrival at command time): who stays, the move,
         // who comes in with him, the visit, his goals, the journey, the decisions of the place he leaves
+        if (explicitTravel && from !== id) for (const who of s.scene.present) {
+            if (s.entities[who]?.kind === 'npc') departed.set(who, from);
+        }
         const own = arrivalEvents(s, content, { to: id, party, from, journey: auth.journey || null, c: cPath,
             transitRealm: !!route && s.places[id]?.kind==='realm' });
         const moved = own.findIndex((e) => e.t === 'scene.moved');
@@ -5070,6 +5085,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return;
         }
         let holder = holderOf(d.holder);
+        // An interrupted journey cannot establish a newly seen object at
+        // the intended destination. Do not scatter it across a whole realm either.
+        if (holder?.loc && holder.loc !== s.scene.at && haltedNow() &&
+            (auth.gos || []).some(g => g.to === holder.loc && (g.halt === 'road' || reportHalt?.g === g))) {
+            if (s.places[s.scene.at]?.kind === 'realm') {
+                reject(d, 'unreached_location', 'No confirmed local site for an object on an interrupted journey.');
+                return;
+            }
+            snap(d, 'halt', 'The object is at the stop, before the destination.');
+            holder = {loc:s.scene.at};
+        }
         if (!holder) { reject(d, 'object', `unknown holder ${String(d.holder).slice(0, 40)}`); return; }
         // User29 P33 (#136; Fachplan §6 P33, §16.3): what the engine's fight end granted this turn is no second object
         const engineDup = engineDuplicate(d, holder);

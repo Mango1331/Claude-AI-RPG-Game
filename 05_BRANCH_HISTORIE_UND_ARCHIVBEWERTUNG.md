@@ -1,6 +1,6 @@
 # Avereth – Branch- und Archivstrategie
 
-**Rollenabgleich 20.12.2026.** Aktuelle Arbeitscommits stehen ausschließlich in [03](03_AKTUELLER_PROJEKTSTAND.md). Live-Branchinventur ergab 43 Remote-Branches (ein Teil historische Referenzen, Claude-Arbeitsbranches oder isolierte Werkzeuge). Ein vorhandener Branch ist kein aktiver Auftrag. Keine Branchlöschung oder Tagänderung beauftragt.
+**Rollenabgleich 21.12.2026.** Aktuelle Arbeitscommits stehen ausschließlich in [03](03_AKTUELLER_PROJEKTSTAND.md). Live-Branchinventur ergab 44 Remote-Branches (ein Teil historische Referenzen, Claude-Arbeitsbranches oder isolierte Werkzeuge). Ein vorhandener Branch ist kein aktiver Auftrag. Keine Branchlöschung oder Tagänderung beauftragt.
 
 ## Dauerhafte Rollen
 
@@ -14,6 +14,7 @@
 
 | Branch | Rolle |
 |---|---|
+| `experiment/avereth-open-world-gameplay` | W3, Narrator D, D2/H und Abschlussstand [als .335 in A0 übernommen](testrun_10b/openrouter-20261221-final-335/INTEGRATION_335.md). Der Experimentzweig bleibt als Referenz erhalten. |
 | `experiment/avereth-gd5-integration` | [GD5 und K1–K5](recherche/AVERETH_KAMPFLABOR/UMSETZUNG.md) bis `a3d0db2d7` einschließlich GPT-327-01 auf A0 übernommen. Weitere Produktarbeit auf A0 |
 | `experiment/avereth-kampflabor` | abgeschlossene, fachlich gegengeprüfte Kampfforschung ab korrigiertem GD5; keine Produktfreigabe/kein Merge |
 | `experiment/avereth-open-architecture` | abgeschlossenes Client-/Architekturexperiment als spätere Referenz; ausgewählte unabhängige Verbesserungen in .325/.326 auf A0 |

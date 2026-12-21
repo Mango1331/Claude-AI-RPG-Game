@@ -1,7 +1,7 @@
 {
  "meta": {
-  "stand": "2026-12-20",
-  "produkt": "af46ae90d007f8c9f2d65d8cf49f69744f0efb4c",
+  "stand": "2026-12-21",
+  "produkt": "567ebaa757c7b4ed3328a907d30ec5c6dd287f80",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
  },
@@ -32704,6 +32704,36 @@
     [
      "A0 .333 · Questabgabe und Kampfhilfe nach GPT-332",
      "testrun_10b/openrouter-20261220-a0-328/KORREKTUR_333.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-536",
+   "titel": "A0 .335 · Gesamtimplementierung zur freien Welterkundung übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer · Abnahme der Gesamtimplementierung und Auftrag zur Integration in A0 am 21.12.2026",
+   "gueltig": "gilt",
+   "grund": "Fast-Forward auf 567ebaa7 mit W3, D2, Extractor H.1 und den geprüften Anschlusskorrekturen. Am erreichten Ort dürfen bekannte Wachen und in gefährlicher Wildnis passende örtliche Gruppen auch bei geschlossenem PULSE angreifen. Die Engine prüft Präsenz, Wahrnehmung und Angriffsrichtung und regelt die Initiative. Kein zweiter Ereigniswurf. Die Häufigkeit spontaner Angriffe und die Langzeitbalance bleiben zu beobachten.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "21.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-519",
+    "ENT-535"
+   ],
+   "belege": [
+    [
+     "A0 .335 · Nutzerabnahme, Integration und Paketprüfung",
+     "testrun_10b/openrouter-20261221-final-335/INTEGRATION_335.md"
+    ],
+    [
+     "GPT-Abschlussgegenreview",
+     "testrun_10b/openrouter-20261221-final-335/GPT_GEGENREVIEW.md"
+    ],
+    [
+     "Architektur und Altlasten",
+     "testrun_10b/openrouter-20261221-final-335/AUDIT.md"
     ]
    ]
   }

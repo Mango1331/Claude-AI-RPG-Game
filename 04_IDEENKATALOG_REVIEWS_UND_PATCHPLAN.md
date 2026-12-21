@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-20:** 215 Einträge (50 umgesetzt, 80 teilweise, 83 nicht umgesetzt, 2 ungeklärt) · 535 Entscheidungen.
+**Stand 2026-12-21:** 215 Einträge (50 umgesetzt, 80 teilweise, 83 nicht umgesetzt, 2 ungeklärt) · 536 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -806,6 +806,7 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-533](ideenregister/REGISTER.md#ent-533) | Kampfüberarbeitung · H1 und I1 · Eigenständiger Ausbruch und Schutz | festgelegt | Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 | gilt |
 | [ENT-534](ideenregister/REGISTER.md#ent-534) | Kampfüberarbeitung · J1, bedingtes K1 und L1 mit Gegenprobe · Technik und Rüstung | festgelegt | Nutzerauftrag Gesamtimplementierung K1–K5 vom 20.12.2026 | gilt |
 | [ENT-535](ideenregister/REGISTER.md#ent-535) | A0 · GD5 und K1–K5 einschließlich GPT-327-01 übernehmen | festgelegt | Nutzerauftrag A0-Integration und gezielter OpenRouter-Integrationstest vom 20.12.2026 | gilt |
+| [ENT-536](ideenregister/REGISTER.md#ent-536) | A0 .335 · Gesamtimplementierung zur freien Welterkundung übernehmen | festgelegt | Nutzer · Abnahme der Gesamtimplementierung und Auftrag zur Integration in A0 am 21.12.2026 | gilt |
 
 ## Historische Quellen
 

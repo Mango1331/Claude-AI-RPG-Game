@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**Snapshot 20.12.2026 · Pre-Beta · keine automatische Produktfreigabe.** Bei Chatwechsel nur diese Seite und den [GPT-Kurzeinstieg in 01](01_ARBEITSWEISE_GPT_CODEX.md#gpt-kurzeinstieg--pflichtlektüre-bei-chatwechsel) lesen. HEADs vor Arbeit live prüfen.
+**Snapshot 21.12.2026 · Pre-Beta · keine automatische Produktfreigabe.** Bei Chatwechsel nur diese Seite und den [GPT-Kurzeinstieg in 01](01_ARBEITSWEISE_GPT_CODEX.md#gpt-kurzeinstieg--pflichtlektüre-bei-chatwechsel) lesen. HEADs vor Arbeit live prüfen.
 
 ## Referenzen
 
@@ -33,7 +33,7 @@ Engine ist Autorität für Mechanik, Schutzfolgen, Zustand und Weltgedächtnis; 
 
 ## Offene Arbeiten und Freigaben
 
-1. **[World Explorer · GPT-Gegenreview](testrun_10b/openrouter-20261220-world-explorer-334/GPT_GEGENREVIEW.md)**: 441 Inputs, Originalevents/Orte/Kosten unabhängig abgeglichen; 57 besuchte Antwortorte, 15 Rückkehren, kein Länderwechsel/echter Dungeon. Vorrang: bindende Handlungsscope, erstmaliger Reichszugang/Fernhinweise, Beute/Versorgung und Ownership T1. Freie Dungeonentdeckung und U40-05 als Gameplay-Designauftrag; Nutzerentscheidung abwarten, keine Folgeimplementierung beauftragt. Persönlicher Usertest nur nach persönlicher Freigabe mit frischem V4-Chat. Bell Vale ergänzend vorgemerkt.
+1. **[World Explorer · GPT-Gegenreview](testrun_10b/openrouter-20261220-world-explorer-334/GPT_GEGENREVIEW.md)**: 441 Inputs, Originalevents/Orte/Kosten unabhängig abgeglichen; 57 besuchte Antwortorte, 15 Rückkehren, kein Länderwechsel/echter Dungeon. **Nutzerpräzisierung 21.12.: [Vertiefung & kreativer Codex-Experimentauftrag](testrun_10b/openrouter-20261220-world-explorer-334/GPT_GEGENREVIEW.md#5-vertiefung-zum-spielgefühl-und-ausdrückliche-nutzerpräzisierung--21122026).** Freie Jagd/U40-05, aktive Gegnergruppen (auch E-Reviere), Goblin-/Orc-/Banditenlager, echte Dungeonabenteuer, andere Abenteurer und mehr Spielinhalt auch bei geschlossenem PULSE haben Vorrang. Codex als Spieler/Entwickler im Experiment, zuerst Prompt/Lore, bei Bedarf robuste datengetriebene Engine-/Content-Erweiterung; keine A0-Integration. Die früheren Korrekturbefunde bleiben offen, nur Blocker gezielt mit zu bearbeiten. Neuer Experimentstand und Providerbudget noch nicht belegt. Persönlicher Usertest nur nach persönlicher Freigabe mit frischem V4-Chat. Bell Vale ergänzend vorgemerkt.
 2. **Beobachten** bleiben die Ortsdeutung nach Flucht, natürliche Sprache über Ise und die Fracht, B1v, Paarpreis, Rüstung sowie Lesbarkeit und Timing auf persönlicher Hardware. Vor weiteren Änderungen die persönliche F/E-Erfahrung auswerten. Keine neue Massensimulation.
 3. [Adventure Lab](recherche/AVERETH_ADVENTURE_SIMULATION_LAB/README.md) und F/E-Studien nutzen; alte Baseline nicht unbesehen übertragen, keine neuen W1/E1-Altaufträge.
 4. Zurückgestellt: Feilschwurf/Handelsrest, Preis-/Ökonomiefragen, weltweites Revier, Questhäufigkeiten, Bühnen-/Hardwarebeobachtung und Codekonsolidierung Phase 2. Siehe [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) und Register; keine Beauftragung. Eigenständiger Client bleibt Experiment, C/D-Ränge und Feldschlachten später.

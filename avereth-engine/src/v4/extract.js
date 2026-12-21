@@ -1,3 +1,4 @@
+import { REPORT_BRIEF, CONTRACT_BRIEF } from './report_brief.js';
 import { normText } from '../util.js';
 import { thresholdSlot } from './living.js';
 import { journeySection } from './movement.js';
@@ -39,7 +40,7 @@ const AWAY = O({ where: N(S()) });
 // User29 AP4 (Fachplan §6 P17, P19, P33): extract-6.1-exp-u29 – person distinct_from and returning (P17), gone also for
 // someone who stays behind while Alaric moves on (P19), object same_as and ENGINE GRANTED THIS TURN (P33, AP7)
 // User30 .289 (A2, C30-08): extract-6.2-exp-u30 – person count for a group of visible adversaries (delta-2.2-exp-u30)
-export const EXTRACTOR_VERSION = 'extract-6.6-life';
+export const EXTRACTOR_VERSION = 'extract-X';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -161,20 +162,16 @@ export function formatRules(vocab) {
     return FORMAT_RULES.map(r => r.replace('{ranks}', vocab.outdoorRanks).replace('{marketRank}', vocab.marketRank));
 }
 
-/** System prompt of the extractor (the same every turn). */
-export function extractorSystem(vocab) {
+// Keep the full schema as the source of truth. No contract operations are
+// possible without contract IDs. Callers without state get all capabilities.
+export function extractorSystem(vocab, { guild = true } = {}) {
+    const lines = vocab.deltas.filter(d => guild || !/^(?:quest|listing)\./.test(d.type));
     return [
-        'You read one reply of a text RPG narrator and report, line by line, what the reply established in the world. Alaric is the player character. You write no story.',
-        '',
-        'Rules:',
-        ...vocab.rules.map((r) => `- ${r}`),
-        '',
-        'FORMAT:',
-        ...formatRules(vocab).map(r => `- ${r}`),
-        '',
-        'Line types:',
-        deltaVocabularyText(vocab),
-        '',
+        REPORT_BRIEF,
+        ...(guild && !vocab.emergency ? [CONTRACT_BRIEF] : []),
+        ...formatRules(vocab).slice(0, vocab.emergency ? 5 : undefined),
+        ...(vocab.emergency ? ['Emergency: only these six line types and requested answers.'] : []),
+        ...lines.map(d => `- ${d.type} {${fieldList(d)}}`),
         EXTRACT_PLAIN_FORMAT,
     ].join('\n');
 }
@@ -183,7 +180,7 @@ export function extractorSystem(vocab) {
 export const NOTHING_LINE = '{"type":"nothing"}';
 export const EXTRACT_PLAIN_FORMAT = `Return only JSON Lines: one object per line, {"type": "<line type>", <its fields>}, the answer lines included; nothing before or after them. A reply that establishes nothing and asks no step: return the one line ${NOTHING_LINE}.`;
 
-export function extractorUser({ catalog, actions, player = null, expectedKeys, vocab, reply }) {
+export function extractorUser({ catalog, actions, player = null, expectedKeys, vocab, reply, guild = true }) {
     return [
         catalog || 'CATALOG: –',
         '',
@@ -195,7 +192,7 @@ export function extractorUser({ catalog, actions, player = null, expectedKeys, v
         '',
         `REPLY:\n${reply}`,
         '',
-        'QUEST OUTCOME CHECK: Before answering, compare this reply with every active Guild contract\'s desired end state in the CATALOG. If one is clearly achieved in this reply, a quest.ready line is required; a fact or memory alone is not enough.',
+        guild && 'QUEST OUTCOME CHECK: Before answering, compare this reply with every active Guild contract\'s desired end state in the CATALOG. If one is clearly achieved in this reply, a quest.ready line is required; a fact or memory alone is not enough.' || '',
     ].join('\n');
 }
 
@@ -205,10 +202,10 @@ export const COMPACT = 'Keep every line compact on one line; leave out fields ma
  * The messages of an extractor call, and of its one repair (the previous answer and its errors appended). Arch-P4: the
  * emergency contract (§13.7.4) is the same request over emergencyVocab.
  */
-export function extractorRequest(vocab, { catalog, actions, player = null, expectedKeys, reply }, { previous = null, errors = null, emergency = false } = {}) {
+export function extractorRequest(vocab, { catalog, actions, player = null, expectedKeys, reply, guild = true }, { previous = null, errors = null, emergency = false } = {}) {
     const words = emergency ? emergencyVocab(vocab) : vocab;
-    const system = extractorSystem(words);
-    const user = extractorUser({ catalog, actions, player, expectedKeys, vocab: words, reply });
+    const system = extractorSystem(words, { guild });
+    const user = extractorUser({ catalog, actions, player, expectedKeys, vocab: words, reply, guild });
     const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
     if (previous !== null && errors && !String(previous).trim()) {
         messages.push({ role: 'user', content: 'Your previous answer was empty. Answer now with the JSON Lines alone, at once and short: every asked answer line and only what the reply plainly establishes. Do not deliberate.' });

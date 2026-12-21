@@ -1360,7 +1360,7 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     if (gone.length || traded.coin.length) actions += `\nLOCAL TRADE SINCE THE LAST REPLY (booked by the engine with a receipt, already in effect)${gone.length ? `: Alaric no longer has ${gone.map((o) => `${(o.qty ?? 1) > 1 ? `${o.qty}× ` : ''}${o.name} (${o.id}, now with ${entityLabel(state, o.holder?.entity) || 'its buyer'})`).join('; ')}` : ''}${traded.coin.length ? `; coin already booked: ${traded.coin.map((c) => `${c.delta > 0 ? '+' : '−'}${Math.abs(c.delta)} gold (${String(c.why || '').slice(0, 60)})`).join(', ')}` : ''}. The reply telling this trade books nothing again: no object line for these things (if you write one, give its id as same_as), no coin line for this coin.`;
     const expectedKeys = o.expected_keys || {};
     const vocab = content.deltaVocab;
-    const req = extractorRequest(vocab, { catalog: cat.text, actions, player, expectedKeys, reply: msg.mes });
+    const req = extractorRequest(vocab, { catalog: cat.text, actions, player, expectedKeys, reply: msg.mes, guild: cat.quests.length > 0 });
     return { ...req, vocab, hash: r.text_hash, expectedKeys, state, startScene: state.scene.at, sceneRequired: !!(o.c || o.auth?.c), ids: { places: cat.places, quests: cat.quests, objects: cat.objects }, catalog: cat.text, actions, player };
 }
 
@@ -1394,7 +1394,7 @@ export function readableAnswer(p, { negotiation = false } = {}) {
 function emergencyMessages(req, reply, { ranOut = false } = {}) {
     if (req.negotiation) return req.messages;
     try {
-        return extractorRequest(req.vocab, { catalog: req.catalog, actions: req.actions, player: req.player, expectedKeys: req.expectedKeys, reply, startScene: req.startScene }, { emergency: true, ...(ranOut ? { previous: '', errors: ['ran out of room'] } : {}) })?.messages || req.messages;
+        return extractorRequest(req.vocab, { catalog: req.catalog, actions: req.actions, player: req.player, expectedKeys: req.expectedKeys, reply, guild: req.ids.quests.length > 0, startScene: req.startScene }, { emergency: true, ...(ranOut ? { previous: '', errors: ['ran out of room'] } : {}) })?.messages || req.messages;
     } catch {
         return req.messages;
     }

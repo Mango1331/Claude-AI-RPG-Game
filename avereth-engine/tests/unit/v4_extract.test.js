@@ -16,9 +16,14 @@ const { loadProductContent } = await import('../helpers.js');
 const vocab = (await loadProductContent()).deltaVocab;
 const ids = { places: ['loc.redmarch', 'loc.redmarch.guild_hall'], quests: ['quest.herb_run_marshmint'], objects: ['obj.guild_plate'] };
 
-test('the extractor prompt states every rule and every constraint the validator checks, and no <avereth> block', () => {
+test('the extractor prompt provides the validated wire grammar and active authority rules, and no <avereth> block', () => {
     const sys = extractorSystem(vocab);
-    for (const r of vocab.rules) assert.ok(sys.includes(r.replace('{ranks}', vocab.outdoorRanks)), r.slice(0, 40));
+    assert.ok(sys.length < 17000);
+    assert.match(sys, /quest.ready/);
+    const free = extractorSystem(vocab, { guild: false });
+    assert.doesNotMatch(free, /quest\.ready|listing\.gone/);
+    assert.match(free, /more:true/);
+    assert.match(free, /combat between others/);
     for (const r of formatRules(vocab)) assert.ok(sys.includes(r), r.slice(0, 40));
     for (const d of vocab.deltas) assert.ok(sys.includes(`- ${d.type} {`), d.type);
     assert.ok(!/<avereth>/.test(sys));

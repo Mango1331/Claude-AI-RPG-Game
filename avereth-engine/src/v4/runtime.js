@@ -53,6 +53,7 @@ import { storySequence, replyTurnV4 } from './turn.js';
 import { readTurn, irRecord, IR_VERSION } from '../ir.js';
 import { buildCatalog, extractorCatalog, guardContext, recentReferences } from './catalog.js';
 import { guardCommands } from './agency.js';
+import { readingOrder } from './report_brief.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION, OPTIONAL_ANSWERS } from './extract.js';
 import { postBoard, BOARD_VERSION } from './guild.js';
 import { planBoard, familiesOf } from './quests/index.js';
@@ -80,7 +81,7 @@ export const RECORD_V4 = 3;
 // the first call and in its repair (no answer left: no story turn); the extractor its 2500 once. The Forge, at 900 as the
 // planner, gets room as well. A repair asks with the budget of its call (ask below)
 export const LLM = {
-    extract: { temperature: 0.1, maxTokens: 4000 },
+    extract: { temperature: 0.1, maxTokens: 6400 },
     plan: { temperature: 0.1, maxTokens: 2000 },
     forge: { temperature: 0.6, maxTokens: 1500 },
     // Kampfregie: the short commentary of a local fight round (30–80 words asked; room for a model that runs long)
@@ -1303,6 +1304,7 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     });
     const recent = chat.slice(Math.max(0,id-10),id).filter(m => activeMessage(m) && !m.avereth_unplayed).flatMap(m => messageEvents(m));
     cat.text += recentReferences(state, content, recent, cat.text);
+    cat.text += '\n' + readingOrder(state, o.auth?.gos || []);
     // Kampfregie: the fight time the engine booked with this round (combat_director.js combatClock) is the fight's own
     const fightMin = (rec(chat[lastUserIndex(chat, id)])?.events || []).filter((e) => e.t === 'time.advanced' && e.d?.why === 'combat').reduce((n, e) => n + e.d.minutes, 0);
     let actions = o.kind === 'v4' ? [...o.actions, ...(o.extra || [])].join('\n')
@@ -1404,7 +1406,7 @@ function emergencyMessages(req, reply, { ranOut = false } = {}) {
 // Online run 19.12.2026 (BERICHT.md 5.7): every extractor call of the browser run ended at finish 'length' with all of its
 // 4000 tokens spent on reasoning and no text; the emergency retry went out with the same budget and no word of it and ran
 // out the same way. A retry after such an answer gets the nudge and this room (the planner's recovery, planMessage)
-export const EXTRACT_RAN_OUT_TOKENS = 6000;
+export const EXTRACT_RAN_OUT_TOKENS = 8000;
 
 /**
  * Arch-Paket 4 (§13.7.4): read reply id with the extractor – one call with the full contract. An answer with at least one

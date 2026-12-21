@@ -1,4 +1,4 @@
-import { LEDGER, CONTRACT_BRIEF } from './report_brief.js';
+import { REPORT_BRIEF, CONTRACT_BRIEF } from './report_brief.js';
 import { normText } from '../util.js';
 import { thresholdSlot } from './living.js';
 import { journeySection } from './movement.js';
@@ -40,7 +40,7 @@ const AWAY = O({ where: N(S()) });
 // User29 AP4 (Fachplan §6 P17, P19, P33): extract-6.1-exp-u29 – person distinct_from and returning (P17), gone also for
 // someone who stays behind while Alaric moves on (P19), object same_as and ENGINE GRANTED THIS TURN (P33, AP7)
 // User30 .289 (A2, C30-08): extract-6.2-exp-u30 – person count for a group of visible adversaries (delta-2.2-exp-u30)
-export const EXTRACTOR_VERSION = 'extract-Y';
+export const EXTRACTOR_VERSION = 'extract-Z';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -167,12 +167,12 @@ export function formatRules(vocab) {
 export function extractorSystem(vocab, { guild = true } = {}) {
     const lines = vocab.deltas.filter(d => guild || !/^(?:quest|listing)\./.test(d.type));
     return [
-        LEDGER,
+        REPORT_BRIEF,
         ...(guild && !vocab.emergency ? [CONTRACT_BRIEF] : []),
-        ...formatRules(vocab).slice(5, vocab.emergency ? 5 : undefined),
+        ...formatRules(vocab).slice(0, vocab.emergency ? 5 : undefined),
         ...(vocab.emergency ? ['Emergency: only these six line types and requested answers.'] : []),
         ...lines.map(d => `- ${d.type} {${fieldList(d)}}`),
-        'Only the keyed JSON Lines and the requested answer lines.',
+        EXTRACT_PLAIN_FORMAT,
     ].join('\n');
 }
 
@@ -192,7 +192,7 @@ export function extractorUser({ catalog, actions, player = null, expectedKeys, v
         '',
         `REPLY:\n${reply}`,
         '',
-        guild && 'QUEST OUTCOME CHECK: Before answering, compare this reply with every active Guild contract\'s desired end state in the CATALOG. If one is clearly achieved in this reply, a quest.ready line is required; a fact or memory alone is not enough.' || '',
+        ...(guild ? ['QUEST OUTCOME CHECK: Before answering, compare this reply with every active Guild contract\'s desired end state in the CATALOG. If one is clearly achieved in this reply, a quest.ready line is required; a fact or memory alone is not enough.'] : []),
     ].join('\n');
 }
 
@@ -449,19 +449,7 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
     for (const r of all) {
         const x = readRecord(r);
         if (x.error) { dropLine(r, x.error); continue; }
-        let v = x.value;
-        // Adapt the keyed stream to the *same* validator. A second operation
-        // or a conflicting type cannot become another implicit instruction.
-        if (v && typeof v === 'object' && !Array.isArray(v) && !Object.hasOwn(v,'type')) {
-            const ops = Object.keys(v).filter(k => specs.has(k));
-            const op = ops[0], fields = v[op], actor = op === 'person' || op === 'creature';
-            if (ops.length !== 1 || !fields || typeof fields !== 'object' || Array.isArray(fields) ||
-                Object.hasOwn(fields,'type') || Object.keys(v).some(k => k !== op && !(actor && ['band','cover','awareness'].includes(k)))) {
-                dropLine(r,'expected one operation'); continue;
-            }
-            if (actor) r.sight = { band:v.band, cover:v.cover, level:v.awareness };
-            v = { type:op, ...fields };
-        }
+        const v = x.value;
         if (!v || typeof v !== 'object' || Array.isArray(v)) { dropLine(r, 'not a JSON object'); continue; }
         if (typeof v.type !== 'string' || !v.type.trim()) { dropLine(r, 'no "type"', v); continue; }
         read.push({ ...r, v });
@@ -547,18 +535,6 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
             continue;
         }
         usableLines.push({ r, x, type: spec.type });
-        if (r.sight && x.here === true) {
-            const who = x.id || x.ref;
-            const {band,cover,level} = r.sight;
-            for (const [type,raw] of [['position',band != null || cover != null ? {who,band,cover} : null],['aware',level != null ? {who,level} : null]]) {
-                if (!raw) continue;
-                const shape = specs.get(type);
-                if (!shape || !who) { dropLine(r,'invalid sight reference',v); continue; }
-                const entry = softLine(raw,shape,state);
-                if (validate(entry,lineSchema(shape,refs)).length) dropLine(r,'invalid '+type,v);
-                else usableLines.push({r,x:entry,type});
-            }
-        }
     }
     // §13.7.3: an ordinary line naming the ref of a broken person line of this answer snaps onto a nameless person of the
     // scene (one, made from that ref at the broken line's place); a P line naming it stays open, never applied to them

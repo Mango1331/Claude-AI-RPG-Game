@@ -213,3 +213,45 @@ test('A02/A10: a present actor outside the current initiative can be selected wi
  const real=playerTurn(s,content,'',{intent:check.mapped.intent,c:true});
  assert.ok(real.events.some(e=>e.t==='outcome.recorded'));
 });
+
+test('Avereth HUD: deterministic choices reject control lines even in roleplay mode', async () => {
+ const g=await fixture(), {before,msg}=input(g,selection,'  #  status','hud_roleplay');
+ const result=await prepareGenerationAsync(g.chat,content);
+ assert.equal(result.action,'not_executed');
+ assert.match(result.notice,/Commands cannot include HUD actions/);
+ assert.equal(rec(msg).plan,undefined);
+ assert.deepEqual(g.state(),before);
+});
+
+test('Mixed HUD: retry preserves the typed selection. A conflicting target cannot execute either attack',async()=>{
+ const g=await fixture(),{before,msg}=input(g,selection,'I attack Barkscorpion B instead.','hud_free');
+ const calls=[];
+ const result=await prepareGenerationAsync(g.chat,content,{llm:async q=>{
+  calls.push(q);
+  if(calls.length===1)return {content:'',finish_reason:'length'};
+  return JSON.stringify({commands:hudCommands({...selection,target:'mon.barkscorpion_2'}),hud_binding:{id:selection.id,decision:'use',seqs:[1]}});
+ }});
+ assert.equal(result.action,'not_executed');
+ assert.equal(calls.length,2);
+ assert.deepEqual(calls[1].messages.slice(0,-1),calls[0].messages);
+ assert.match(calls[0].messages.at(-1).content,/HOST HUD SELECTION/);
+ assert.ok(rec(msg).plan.hud_conflict);
+ assert.deepEqual(rec(msg).events,[]);
+ assert.deepEqual(g.state(),before);
+});
+
+test('Mixed HUD: a malformed nested binding cannot bypass validation or poison regeneration', async () => {
+ const g=await fixture(), {before,msg}=input(g,selection,'I strike as selected.','hud_free');
+ const choice=hudCommands(selection)[0];
+ const malformed=JSON.stringify({commands:[{...choice,hud_binding:{id:selection.id,decision:'use',seqs:[1]}},null]});
+ const result=await prepareGenerationAsync(g.chat,content,{llm:async()=>malformed});
+ assert.equal(result.action,'not_executed');
+ assert.equal(rec(msg).plan.llm.length,2);
+ assert.deepEqual(rec(msg).events,[]);
+ assert.deepEqual(g.state(),before);
+ const corrected=await prepareGenerationAsync(g.chat,content,{type:'regenerate',llm:async()=>JSON.stringify({
+  commands:[choice],hud_binding:{id:selection.id,decision:'use',seqs:[1]}
+ })});
+ assert.equal(corrected.action,'context');
+ assert.equal(rec(msg).plan.llm.length,1);
+});

@@ -222,15 +222,21 @@ export function resolveTarget(text, state, content, { hostileOnly = false } = {}
     return { none: true };
 }
 
+/** A control line cannot accompany a HUD choice, even in roleplay mode. */
+export function commandIntent(raw) {
+    const cmd = String(raw ?? '').match(/^\s*#\s*([a-z]+)\s*([\s\S]*)$/i);
+    return cmd ? { kind: 'command', name: cmd[1].toLowerCase(), arg: cmd[2].trim() } : null;
+}
+
 /**
  * @returns {object} intent: {kind: 'command'|'creation.class'|'creation.skills'|'creation.invalid'|'attack'|'skill'
  *   |'move'|'flee'|'stealth'|'narrative'|'ambiguous_target'|'unknown_skill'|'no_target', ...}
  */
 export function parseIntent(text, state, content, { masked = null } = {}) {
     const raw = String(text || '');
+    const command = commandIntent(raw);
+    if (command) return command;
     const t = normText(raw);
-    const cmd = raw.match(/^\s*#\s*([a-z]+)\s*([\s\S]*)$/i);
-    if (cmd) return { kind: 'command', name: cmd[1].toLowerCase(), arg: cmd[2].trim() };
 
     if (state.mode === 'creation') {
         if (state.creation.step === 1) {

@@ -315,6 +315,25 @@ test('A dead peer still here cannot turn a conflicting quote into an attack on t
     assert.deepEqual(g.state(), before);
 });
 
+test('A complete handle from another group cannot donate a short letter to the planned target', async () => {
+    const g = await twoSightings(true);
+    for (const id of ['mon.dog1', 'mon.dog2']) {
+        inject(g, [{ t: 'entity.created', d: { entity: { ...g.state().entities['mon.old'], id, species: 'wild dog' } } },
+            { t: 'scene.entered', d: { id, band: 'SHORT' } }]);
+    }
+    const before = structuredClone(g.state());
+    const quote = 'I cast Flame Lance at Wild Dog B.';
+    for (const id of ['mon.old', 'mon.new']) {
+        const r = await say(g, quote, { ...lance(id), quote });
+        assert.equal(r.action, 'panels', 'the planner chose a wolf, not the named dog');
+        assert.match(r.panels[0], /CLARIFY/);
+        assert.deepEqual(lastUser(g).events, []);
+        assert.deepEqual(foldChat(JSON.parse(JSON.stringify(g.chat))).state, before);
+    }
+    await say(g, quote, { ...lance('mon.dog2'), quote });
+    assert.equal(outcomeOf(g)?.records.find(r => r.actor === 'pc' && r.kind === 'attack')?.target, 'mon.dog2');
+});
+
 test('Repeating a handle and mentioning a different kind with its own letter do not add another wolf', async () => {
     const g = await twoSightings(true);
     for (const id of ['mon.dog1', 'mon.dog2']) {
@@ -456,4 +475,17 @@ test('P4-R swipe, edit and reload: the created person is an event of the player 
     assert.equal(asked.length, 1, 'planned anew');
     assert.ok(!lastUser(g).events.some((e) => e.t === 'entity.created'));
     assert.ok(!g.state().entities['npc.quartermaster'] && !g.state().scene.present.includes('npc.quartermaster'));
+});
+
+test('A third party is the actor of its quoted attack. Only the player can commit a player attack', async () => {
+    const g = await twoSightings(true, true);
+    const quote = 'Milo strikes Grey Wolf A.';
+    const before = structuredClone(g.state());
+    await say(g, quote, { ...lance('mon.old'), quote });
+    assert.ok(lastUser(g).plan.dropped.some(d => d.rule === 'npc_actor'));
+    assert.equal(g.state().encounter, null);
+    assert.equal(g.state().entities.pc.sheet.mp, before.entities.pc.sheet.mp);
+    const attack = 'I cast Flame Lance at Grey Wolf A.';
+    await say(g, attack, { ...lance('mon.old'), quote:attack });
+    assert.equal(outcomeOf(g)?.records.find(r => r.actor === 'pc' && r.kind === 'attack')?.target, 'mon.old');
 });

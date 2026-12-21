@@ -39,3 +39,19 @@ test('N2 protection: the interpreter text and a fight keep their prompts', () =>
     }
     assert.ok(vocab.rules.includes(OLD), 'the vocabulary itself is unchanged');
 });
+
+test('The planner advertises current commands once and leaves story-only actions out of combat', () => {
+    const story = plannerSystem(vocab);
+    const fight = plannerSystem(vocab, {fight:true});
+    for (const sys of [story,fight]) {
+        assert.match(sys, /Other actors’ deeds/);
+        for (const name of ['party','use','use_skill','activity','move','clarify'])
+            assert.equal(sys.split('\n').filter(line => line.startsWith('- '+name+' {')).length, 1, name);
+        assert.doesNotMatch(sys, /offer\.accept|passive\.accept|passive\.decline|smoked fish/);
+        assert.match(sys, /act help/);
+    }
+    assert.ok(vocab.commands.find(c=>c.type==='party').args.act.enum.includes('help'));
+    assert.match(story, /- development\.accept/);
+    assert.match(story, /- go \{to, relation, mark, after, guide, alone\}/);
+    assert.doesNotMatch(fight, /- (?:go|trade|quest\.accept|stealth) \{|book sleep|quest\.turn_in/);
+});

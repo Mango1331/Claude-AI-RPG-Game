@@ -3,12 +3,6 @@
 // interpreter call of Runtime V4-A (path A) used the same parts; they keep its names.
 import { O, S, B, I, E, A, N, REF } from './schema.js';
 
-/** The command vocabulary without private quests: quest.accept is an official Guild listing only. */
-export function commandVocabFor(vocab) {
-    return { ...vocab, commands: vocab.commands.map(c => c.type === 'quest.accept'
-        ? { ...c, summary: 'Alaric explicitly accepts an official Guild listing; NPC help is ordinary world interaction, never formal acceptance.' } : c) };
-}
-
 // Note (.281 Etappe 12 Teil D, I-P0; Fachplan I Beleg 02 §4.2 row 6, ENT-202, ENT-227): the ferryman's second line is
 // "smoked fish" and its example message "Six of the fish" (before, smoked eel: a weak eel motif in every prompt); the
 // number of examples, their commands and every form are unchanged, so the version stays.

@@ -208,3 +208,63 @@ test('a fight in a V4 campaign: his attack opens it, his next attack goes to the
     assert.ok(s.encounter, 'the fight goes on');
     assert.deepEqual(validateState(s, content), []);
 });
+
+test('D2 Pike M27: empty or length-limited plans get one larger retry, never a partial turn', async () => {
+    const g = await created();
+    const before = structuredClone(g.state());
+    // Original words. The archive has two empty "length" answers.
+    const msg = { is_user: true, extra: {}, mes: '"Orvald, get behind the frames. Coin, Theobald. You owe Fergal two paddles." I plant my feet between the boars and the boy, sword out behind my shield.' };
+    g.chat.push(msg);
+    const calls = [];
+    const llm = async q => { calls.push(q); return { content: '', finish_reason: 'length' }; };
+    const refusal = await prepareGenerationAsync(g.chat, content, { llm });
+    assert.equal(refusal.action, 'not_executed');
+    assert.match(refusal.notice, /no complete action list/);
+    assert.deepEqual(calls.map(q => [q.purpose,q.maxTokens]), [['plan',2000],['plan_repair',4000]]);
+    assert.deepEqual(calls[1].messages.slice(0,-1), calls[0].messages);
+    assert.equal(rec(msg).plan.recovery, 'empty');
+    assert.deepEqual(rec(msg).events, []);
+    assert.deepEqual(foldChat(JSON.parse(JSON.stringify(g.chat))).state, before);
+
+    // Even a parseable prefix at the length cap cannot commit an action.
+    const turn = T('t1');
+    const retry = await created();
+    const prior = structuredClone(retry.state());
+    retry.chat.push({ is_user: true, extra: {}, mes: turn.player });
+    const answer = JSON.stringify({ commands: turn.commands });
+    const partial = await prepareGenerationAsync(retry.chat, content, { llm: async () => ({content:answer, finish_reason:'length'}) });
+    assert.equal(partial.action, 'not_executed');
+    assert.deepEqual(retry.state(), prior);
+    const complete = await prepareGenerationAsync(retry.chat, content, { type:'regenerate', llm:async q =>
+        q.purpose === 'plan' ? { content:'', finish_reason:'length' } : answer });
+    assert.equal(complete.action, 'context');
+    assert.deepEqual(retry.state().last.outcome.resolutions.map(r => r.status), ['authorized']);
+});
+
+test('Planner transport retry reuses the request, stale or cancelled input spends nothing', async () => {
+    for (const kind of ['transport','stale','cancelled']) {
+        const g = await created();
+        const msg = { is_user:true, extra:{}, mes:'I watch the road.' };
+        g.chat.push(msg);
+        const before = structuredClone(g.state());
+        const calls = [];
+        const llm = async q => {
+            calls.push(q);
+            if (kind === 'stale') { msg.mes = 'I change my mind.'; return '{bad'; }
+            if (kind === 'cancelled') throw Object.assign(new Error(kind), { code:'LLM_CANCELLED' });
+            return calls.length === 1 ? null : '{"commands":[]}';
+        };
+        const out = await prepareGenerationAsync(g.chat, content, { llm });
+        if (kind === 'transport') {
+            assert.deepEqual(calls.map(q=>q.purpose), ['plan','plan_recovery']);
+            assert.deepEqual(calls[0].messages, calls[1].messages);
+            assert.equal(out.action, 'context');
+            assert.equal(rec(msg).plan.recovery, 'transport');
+        } else {
+            assert.equal(calls.length, 1);
+            assert.equal(out.action, 'abort');
+            if (kind === 'stale') assert.equal(rec(msg), undefined);
+            assert.deepEqual(g.state(), before);
+        }
+    }
+});

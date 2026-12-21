@@ -52,6 +52,7 @@ import { hash32, clone, stripReasoning, stripTrackerBlocks } from '../util.js';
 import { engineGrantGroups, engineGrants } from './loot.js';
 import { storySequence, replyTurnV4 } from './turn.js';
 import { readTurn, irRecord, IR_VERSION } from '../ir.js';
+import { commandIntent } from '../intent.js';
 import { buildCatalog, extractorCatalog, guardContext, recentReferences } from './catalog.js';
 import { guardCommands } from './agency.js';
 import { readingOrder } from './report_brief.js';
@@ -67,7 +68,7 @@ import { skillDrafts, offerSkills, skillEvidence } from './skill_growth.js';
 import { classDrafts, offerClass } from './class_growth.js';
 import { developmentFeats } from './feats.js';
 import { classForgeRequest, parseClassForge } from './forge.js';
-import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerRequest, parsePlan, mapPlan, recentText, announcedAbandon, ineffectiveMoves } from './planner.js';
+import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerRequest, planRepairMessage, parsePlan, mapPlan, recentText, announcedAbandon, ineffectiveMoves } from './planner.js';
 import { unlistedIntent } from './unlisted.js';
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
@@ -78,9 +79,7 @@ import { skillOf } from '../content.js';
 import { incompleteOf } from './reply_hints.js';
 
 export const RECORD_V4 = 3;
-// 4.3.0-c.6.6.51 (live 23.10.2026 11:07): the planner's reasoning used up its 900 tokens on a message of three steps, in
-// the first call and in its repair (no answer left: no story turn); the extractor its 2500 once. The Forge, at 900 as the
-// planner, gets room as well. A repair asks with the budget of its call (ask below)
+// Default call budgets. A truncated plan has one longer retry (planMessage).
 export const LLM = {
     extract: { temperature: 0.1, maxTokens: 6400 },
     plan: { temperature: 0.1, maxTokens: 2000 },
@@ -173,97 +172,53 @@ async function ask(llm, messages, purpose, overrides = {}) {
     }
 }
 
-// ------------------------------------------------------------------------------------------------ planner (prototype C)
-export const PLAN_RAN_OUT = 'Your previous answer was empty: it ran out of room before the JSON. Answer the PLAYER MESSAGE now with the JSON object alone, at once and short: {"commands":[...]} with every mechanical action he takes in this message, {"commands":[]} only when he takes none. Do not deliberate; no prose.';
-
-/** The planner call (src/v4/planner.js) with its one repair. */
-export async function planMessage(llm, content, ctx, text, { recent = '', isCurrent = () => true, moveHints = null } = {}) {
-    const vocab = content.commandVocab;
-    const req = plannerRequest(vocab, ctx, text, { recent });
-    const first = await ask(llm, req.messages, 'plan');
-    let ms = first.ms;
-    const calls = [first.call];
-    if (!first.ok) {
-        if (!first.retryable) return { commands: null, failed: true, error: first.error, ms, repaired: false, raw: [], calls };
-        // 10B-4c.4: unlike a malformed JSON answer, a transport failure has
-        // supplied no Planner evidence. Give the same untouched request just
-        // ONE more chance. No normal repair after that retry, no fourth call.
-        // Swipes/chat changes must not spawn a doomed extra provider request.
-        if (!isCurrent()) return { commands: null, failed: true, error: 'stale request', ms, repaired: false, raw: [], calls };
-        const second = await ask(llm, req.messages, 'plan_recovery');
-        ms += second.ms;
-        calls.push(second.call);
-        if (!second.ok) return { commands: null, failed: true, error: second.error, ms, repaired: true, recovery: 'transport', raw: [], calls };
-        const p2 = parsePlan(second.content, vocab, ctx, text);
-        const raw = [String(second.content).slice(0, 2000)];
-        return p2.commands
-            ? { travel_frame:p2.travel_frame, hud_binding:p2.hud_binding, hud_normalized:p2.hud_normalized, hud_conflict:p2.hud_conflict, commands: p2.commands, failed: false, error: null, ms, repaired: true, recovery: 'transport', raw, calls }
-            : { commands: null, failed: true, error: (p2.errors || []).join('; ').slice(0, 200) || 'invalid answer', ms, repaired: true, recovery: 'transport', raw, calls };
-    }
-    const raw = [String(first.content).slice(0, 2000)];
-    let p = parsePlan(first.content, vocab, ctx, text);
-    let repaired = false;
-    let recovery = null;
-    if (!p.commands) {
-        if (!isCurrent()) return { commands: null, failed: true, error: 'stale request', ms, repaired: false, raw, calls };
-        // .187 (P1f; natural batch 14.11.2026: 16 of 192 first plans were empty at the 2000-token cap, the budget spent on
-        // reasoning; prompt size does not tell them apart): an answer that ran out of room before any JSON is told so,
-        // not that its JSON was invalid, and asked for the short object at once – the same retry as the extractor's for
-        // an empty answer. Same call, same budget; the bounded recovery below is unchanged
-        const ranOut = !String(first.content).trim() && first.call?.finish === 'length';
-        const rep = ranOut ? { messages: [...plannerRequest(vocab, ctx, text, { recent }).messages, { role: 'user', content: PLAN_RAN_OUT }] }
-            : plannerRequest(vocab, ctx, text, { recent, previous: first.content, errors: p.errors });
-        const second = await ask(llm, rep.messages, 'plan_repair');
-        ms += second.ms;
-        calls.push(second.call);
-        repaired = true;
-        if (second.ok) {
-            raw.push(String(second.content).slice(0, 2000));
-            p = parsePlan(second.content, vocab, ctx, text);
-        }
-        // 10B-4a: two reasoning-only/empty answers can exhaust the usual 2000-token
-        // budget without returning any JSON. Make one fresh, bounded attempt with
-        // more output room. Never manufacture commands or replay the player's turn.
-        if (!p.commands && !first.content.trim() && second.ok && !second.content.trim()) {
-            const fresh = plannerRequest(vocab, ctx, text, { recent });
-            const messages = [...fresh.messages, { role: 'user', content:
-                'Both previous attempts returned no JSON text. Answer the PLAYER MESSAGE now with exactly one short JSON object {"commands":[...]}. If the player takes no action, return {"commands":[]}. Return no prose.' }];
-            recovery = 'empty';
-            if (!isCurrent()) return { commands: null, failed: true, error: 'stale request', ms, repaired, raw, calls };
-            const third = await ask(llm, messages, 'plan_recovery', { maxTokens: 4000 });
-            ms += third.ms;
-            calls.push(third.call);
-            if (third.ok) {
-                raw.push(String(third.content).slice(0, 2000));
-                p = parsePlan(third.content, vocab, ctx, text);
-            }
-        }
-    }
-    // Build .142 (§4.4): a valid plan that leaves a named price or coin without its evidence gets the same one repair as
-    // a hint; the first valid plan stands if the repair brings none (no further call)
-    // .190 (4B): and a move that moves him relative to nobody (ineffectiveMoves) gets the same one repair
-    if (p.commands && !repaired && moveHints) { const mh = moveHints(p.commands); if (mh.length) p = { ...p, hints: [...(p.hints || []), ...mh] }; }
-    if (p.commands && p.hints?.length && !repaired) {
-        if (!isCurrent()) return { commands: null, failed: true, error: 'stale request', ms, repaired, raw, calls };
-        const rep = plannerRequest(vocab, ctx, text, { recent, previous: first.content, errors: p.hints });
-        const second = await ask(llm, rep.messages, 'plan_repair');
-        ms += second.ms;
-        calls.push(second.call);
-        repaired = true;
-        if (second.ok) {
-            raw.push(String(second.content).slice(0, 2000));
-            const q = parsePlan(second.content, vocab, ctx, text);
-            if (q.commands) p = q;
-        }
-    }
-    return p.commands ? { travel_frame:p.travel_frame, hud_binding:p.hud_binding, hud_normalized:p.hud_normalized, hud_conflict:p.hud_conflict, commands: p.commands, failed: false, error: null, ms, repaired, raw, calls, ...(recovery ? { recovery } : {}) } : { commands: null, failed: true, error: (p.errors || []).join('; ').slice(0, 200) || 'invalid answer', ms, repaired, raw, calls, ...(recovery ? { recovery } : {}) };
-}
+// ------------------------------------------------------------------------------------------------ planner
+export const PLAN_RAN_OUT = 'The previous answer was empty or cut off. Return the complete short JSON object now, with all actions the PLAYER MESSAGE authorizes and any required hud_binding. Use {"commands":[]} only when he takes no action. No deliberation or prose.';
 
 /**
- * Prototype C: one free-text message read by the planner (settings.planner on). The result goes to the engine's
- * existing inputs (src/v4/planner.js mapPlan); the record has the same shape as A's, plus `plan`, so swipes and
- * regenerations reuse it exactly as they reuse the interpreter's (nothing is planned again for the same message).
+ * One request and at most one retry. Reuse its exact catalog and HUD input.
+ * A transport retry has no earlier answer to repair. Truncated output must
+ * never reach the tolerant parser, which can close a partial list of actions.
  */
+export async function planMessage(llm, content, ctx, text, { recent = '', isCurrent = () => true, moveHints = null } = {}) {
+    const vocab = content.commandVocab;
+    const { messages } = plannerRequest(vocab, ctx, text, { recent });
+    const calls = [], raw = [];
+    let recovery;
+    const read = async (prompt, purpose, options) => {
+        const answer = await ask(llm, prompt, purpose, options);
+        calls.push(answer.call);
+        if (!answer.ok) return { error: answer.error, retryable: answer.retryable, transport: true };
+        raw.push(answer.content.slice(0, 2000));
+        if (answer.call.finish === 'length' || !answer.content.trim())
+            return { error: 'empty or truncated plan', retryable: true, incomplete: true };
+        const parsed = parsePlan(answer.content, vocab, ctx, text);
+        return { ...parsed, retryable: true, content: answer.content };
+    };
+    let p = await read(messages, 'plan');
+    const hints = p.commands && !p.hud_conflict
+        ? [...(p.hints || []), ...(moveHints?.(p.commands) || [])] : [];
+    if (p.retryable && (!p.commands || hints.length)) {
+        if (!isCurrent()) return { commands: null, failed: true, error: 'stale request', ms: calls[0].ms, repaired: false, raw, calls };
+        if (p.transport) {
+            recovery = 'transport';
+            p = await read(messages, 'plan_recovery');
+        } else if (p.incomplete) {
+            recovery = 'empty';
+            p = await read([...messages, { role: 'user', content: PLAN_RAN_OUT }], 'plan_repair', { maxTokens: 4000 });
+        } else {
+            const retry = await read([...messages, { role: 'assistant', content: p.content },
+                { role: 'user', content: planRepairMessage(p.errors?.length ? p.errors : hints) }], 'plan_repair');
+            // A hint is optional. Do not lose a valid plan if the second answer is invalid.
+            if (retry.commands || !p.commands) p = retry;
+        }
+    }
+    const meta = { ms: calls.reduce((sum,c) => sum + c.ms, 0), repaired: calls.length > 1, raw, calls, ...(recovery ? { recovery } : {}) };
+    if (!p.commands) return { ...meta, commands: null, failed: true, error: (p.error || p.errors?.join('; ') || 'invalid answer').slice(0, 200) };
+    const { commands, travel_frame, hud_binding, hud_normalized, hud_conflict } = p;
+    return { ...meta, commands, travel_frame, hud_binding, hud_normalized, hud_conflict, failed: false, error: null };
+}
+
 // A single GO may contain two explicit decisions. Split the organisational prefix only when
 // the remainder is itself a chosen movement, so its agency proof quotes the actual traveller.
 function splitPartyDeparture(state, input, commands) {
@@ -286,7 +241,7 @@ function splitPartyDeparture(state, input, commands) {
     return [{type:'party', seq:1, act, who, quote:prefix}, {...commands[0], seq:2, quote:departure}];
 }
 
-async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous = null, isCurrent = () => true, settings = {} }) {
+async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, isCurrent = () => true, settings = {} }) {
     const msg = chat[u];
     const p = lastReplyIndex(chat, u);
     const recent = p >= 0 ? recentText(chat[p].mes) : '';
@@ -297,8 +252,6 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     const ctx = withContentSkills(planContext(before, content, catalog), content, before);
     const actionInput=actionInputOf(msg);
     if(actionInput)ctx.actionInput=actionInput;
-    const priorBinding = actionInput && previous?.plan?.raw?.length ? parsePlan(previous.plan.raw.at(-1),content.commandVocab,ctx,msg.mes) : null;
-    const reuse = previous?.plan && previous.interp?.commands ? {travel_frame:previous.plan.travel_frame, hud_binding:previous.plan.hud_binding || priorBinding?.hud_binding, hud_normalized:previous.plan.hud_normalized || priorBinding?.hud_normalized, commands: previous.interp.commands, failed: false, error: null, ms: 0, repaired: !!previous.interp.repaired, raw: previous.plan.raw || [], calls: previous.plan.llm, recovery: previous.plan.recovery || null } : null;
     const moveHints = commands => {
         const hints = ineffectiveMoves(before, ctx, commands);
         if (actionInput || ctx.fight) return hints;
@@ -308,8 +261,9 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
             hints.push("Recheck the player's stated destination and the actual scene. Preserve their chosen journey toward an unvisited place or back along a route. A destination elsewhere is not a standpoint here. Preserve obstacles and leave arrival for the world report.");
         return hints;
     };
-    const pl = reuse || await planMessage(llm, content, ctx, msg.mes, { recent, isCurrent, moveHints });
-    if (!reuse && !pl.failed && !ctx.fight && !actionInput && pl.commands?.length === 0 &&
+    const pl = await planMessage(llm, content, ctx, msg.mes, { recent, isCurrent, moveHints });
+    if (!isCurrent()) return null;
+    if (!pl.failed && !ctx.fight && !actionInput && pl.commands?.length === 0 &&
         (!pl.travel_frame || pl.travel_frame === 'local')) {
         const go = localApproach(before,msg.mes,p >= 0 ? chat[p].mes : '');
         if (go) pl.commands = [go];
@@ -335,13 +289,13 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     if (pending && !pl.commands.some(c=>c.type==='negotiation_answer')) {
         if (pending.stage==='offered')
             return actionRefused(inputHash,'Offer still open. Use Apply again to read the reply. Ending negotiations resumes combat.',{plan,interp});
-        return executeMappedTurn(chat,content,{u,before,inputHash,llm,previous,plan,interp,typed:true,
+        return executeMappedTurn(chat,content,{u,before,inputHash,llm,recent,plan,interp,typed:true,
             m:{route:'v3',intent:{kind:'negotiation_answer',accept:false}},irRec:{v:IR_VERSION,route:'v3',reason:'counteroffer declined',links:[],acts:[]}});
     }
     const negotiated=plannedNegotiation(pl.commands,actionInput,hud,before,content,msg.mes);
     if (negotiated) {
         if (!negotiated.ok) return actionRefused(inputHash,negotiated.reason,{plan,interp});
-        return executeMappedTurn(chat,content,{u,before,m:negotiated.mapped,inputHash,llm,previous,plan,interp,typed:true,
+        return executeMappedTurn(chat,content,{u,before,m:negotiated.mapped,inputHash,llm,recent,plan,interp,typed:true,
             irRec:{v:IR_VERSION,route:'v3',reason:actionInput?'hud':'planner',links:[],acts:pl.commands}});
     }
     const combatChoice = hud?.phase || (actionInput?.selection.link ? actionInput.selection : null) || (actionInput?.selection.kind === 'phase' ? actionInput.selection : null);
@@ -357,7 +311,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         }
         const valid = validateActionSelection(combatChoice,before,content);
         if (!valid.ok) return actionRefused(inputHash,valid.reason,{plan,interp});
-        return executeMappedTurn(chat,content,{u,before,m:valid.mapped,inputHash,llm,previous,plan,interp,typed:true,
+        return executeMappedTurn(chat,content,{u,before,m:valid.mapped,inputHash,llm,recent,plan,interp,typed:true,
             irRec:{v:IR_VERSION,route:'v3',reason:'hud',links:[],acts:(combatChoice.steps || [combatChoice]).map(s=>({...s,source:'player'}))}});
     }
     if (!actionInput) pl.commands = splitPartyDeparture(before, msg.mes, pl.commands);
@@ -380,7 +334,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
             messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
         if (!local.combatRequest) return {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),plan,interp,...local};
         const turn=await executeMappedTurn(chat,content,{u,before:after(before,local.events),m:{route:'v3',intent:{kind:'hold'}},
-            inputHash,llm,previous:null,plan,interp,typed:true,irRec:{v:IR_VERSION,route:'v3',reason:'planner',links:ir.links,acts:[{...pc,act:'party',source:'planner'}].map(({type,...a})=>a)}});
+            inputHash,llm,recent,plan,interp,typed:true,irRec:{v:IR_VERSION,route:'v3',reason:'planner',links:ir.links,acts:[{...pc,act:'party',source:'planner'}].map(({type,...a})=>a)}});
         if (turn.action_error) return turn;
         turn.events.unshift(...local.events);
         turn.events.findLast(e=>e.t==='outcome.recorded').d.outcome.party_answer=local.combatRequest;
@@ -476,7 +430,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         ...guarded.dropped.map((x) => ({ act: x.command?.type ?? null, seq: x.command?.seq ?? null, quote: x.command?.quote ?? null, source: 'planner', dropped: x.rule })),
     ].map(({ type, ...a }) => a);
     const irRec = { v: IR_VERSION, route: m.route === 'v4' ? 'v4' : 'v3', reason: 'planner', links: ir.links, acts };
-    const turn=await executeMappedTurn(chat,content,{u,before,m,guarded,inputHash,llm,previous,plan,interp,irRec,typed:!!actionInput,isCurrent,hintSlot:settings.hintSlot !== false});
+    const turn=await executeMappedTurn(chat,content,{u,before,m,guarded,inputHash,llm,recent,plan,interp,irRec,typed:!!actionInput,isCurrent,hintSlot:settings.hintSlot !== false});
     if (organisation && !turn.action_error) {
         turn.events=[...organisation.events,...turn.events];
         const outcome=turn.events.findLast(e=>e.t==='outcome.recorded')?.d.outcome;
@@ -502,11 +456,14 @@ async function nativePartyControl(before,content,input,ask,isCurrent) {
     return {events,party_calls:calls,command:{panels:['[SYSTEM // PARTY]\n'+lines.join('\n')],llm:null}};
 }
 
-async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true,routine=null}) {
+async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,recent,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true,routine=null}) {
     const msg=chat[u],pl={ms:interp?.ms || 0,repaired:interp?.repaired};
-    // Arch-Paket 4 (§13.6): the end of the last reply, as the planner read it (unlisted.js: the guard against invented targets)
-    const lastReply = lastReplyIndex(chat, u);
-    const recent = lastReply >= 0 ? recentText(chat[lastReply].mes) : '';
+    // Free text uses the same excerpt it was planned against. A checked HUD
+    // combat action has no unlisted targets and needs no narration excerpt.
+    if (recent === undefined && m.route === 'v4') {
+        const lastReply = lastReplyIndex(chat, u);
+        recent = lastReply >= 0 ? recentText(chat[lastReply].mes) : '';
+    }
     if (m.refused) return actionRefused(inputHash,m.panel,{plan,interp});
     if (m.route === 'panel') return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, events: [], command: { panels: [m.panel], llm: null } };
     if (m.route === 'v3') {
@@ -535,7 +492,7 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
             recorded.d.outcome.job = { job: m.intent.job, seq: m.intent.job_seq, type: 'use_skill', quote: m.intent.job_quote };
             applyEvent(t.state, recorded);
         }
-        const growth = await withGrowth(t, content, llm, previous);
+        const growth = await withGrowth(t, content, llm);
         return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, ...(ownPhaseRefused ? {own_phase_refused:true} : {}), ...growth, ...(m.intent.kind === 'ambiguous_target' ? {target_question:m.intent.candidates} : {}), events: [...(made && t.events.length ? made.events : []), ...growth.events], command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
     }
     // research 09: the board a reading needs is the engine's, made before the story (no model call)
@@ -564,7 +521,7 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     const posted = arrival ? engineBoard(t.state, content, arrival) : null;
     if (!isCurrent()) return actionRefused(inputHash,'Input changed.');
     if (posted) postArrival(t, content, posted);
-    const growth = await withGrowth(t, content, llm, previous);
+    const growth = await withGrowth(t, content, llm);
     const local = routine && !t.command ? (routine.kind === 'trade.accept' ? localTradePanel(routine, t, growth) : localGuildPanel(routine, t, growth, content)) : null;
     if (local) t.command = local;
     // Handel Stufe 1.7 (Fachplan Handel 11 §5.1, V1): a trade booked with a local receipt keeps what it booked with its
@@ -586,19 +543,14 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
  * (src/v4/growth.js finalizeGrowth: checked on a private copy, all or nothing per goal). Its events join the turn's
  * record before the outcome, which names what he learned. A question, a panel or a running fight books none.
  */
-async function withGrowth(t, content, llm, previous) {
+async function withGrowth(t, content, llm) {
     if (!t?.state || t.command || !t.events.length) return { events: t.events };
     // Patch 9C-2b: the Skill Stones this turn activated join the same drafts, Forge and grant
     const activations = activationsOf(t.outcome);
     const drafts = growthDrafts(t.state, content, activations);
-    // Pre-Forge records (.42) already booked deterministic names. Board retry must retain those too.
-    const cached = { entries: { ...previous?.forge?.entries } };
-    for (const d of drafts) {
-        const close = previous?.events?.find((e) => e.t === 'growth.closed' && e.d.goal === d.key);
-        const skill = close && previous.events.find((e) => e.t === 'skill.defined' && e.d.skill.id === close.d.skill)?.d.skill;
-        if (skill && !cached.entries[d.key]) cached.entries[d.key] = { hash: d.hash, name: skill.name, ...(skill.flavor ? { flavor: skill.flavor } : {}) };
-    }
-    let forge = drafts.length ? await generateForge(llm, t.state, content, drafts, cached) : null;
+    // Regeneration reuses the whole booked record in prepareGenerationAsync.
+    // The former board retry never passes a partial record to this path.
+    let forge = drafts.length ? await generateForge(llm, t.state, content, drafts) : null;
     const f = finalizeGrowth(t.state, content, forge?.entries, activations);
     // Patch 9C-2c: the developments this safe turn offers (src/v4/passive_growth.js): every pending evidence, the one an
     // ordinary goal just completed in it too, named by its own Forge request (the same reuse by key and hash)
@@ -613,7 +565,7 @@ async function withGrowth(t, content, llm, previous) {
         try { s2 = after(s2, deeds); } catch { s2 = null; }
     }
     const pdrafts = s2 ? passiveDrafts(s2, content) : [];
-    const pforge = pdrafts.length ? await generateForge(llm, s2, content, pdrafts, cached, { request: passiveForgeRequest, parse: parsePassiveForge }) : null;
+    const pforge = pdrafts.length ? await generateForge(llm, s2, content, pdrafts, null, { request: passiveForgeRequest, parse: parsePassiveForge }) : null;
     const offered = pdrafts.length ? offerPassives(s2, content, pdrafts, pforge?.entries) : { events: [], offers: [] };
     f.events.push(...offered.events);
     if (pforge) forge = forge ? { ...forge, entries: { ...forge.entries, ...pforge.entries }, ms: forge.ms + pforge.ms, llm: [...forge.llm, ...pforge.llm], repaired: forge.repaired || pforge.repaired } : pforge;
@@ -627,13 +579,13 @@ async function withGrowth(t, content, llm, previous) {
         s3 = after(s3, evidence);
     }
     const sdrafts = s3 ? skillDrafts(s3, content) : [];
-    const sforge = sdrafts.length ? await generateForge(llm, s3, content, sdrafts, cached) : null;
+    const sforge = sdrafts.length ? await generateForge(llm, s3, content, sdrafts) : null;
     const skilled = sdrafts.length ? offerSkills(s3, content, sdrafts, sforge?.entries) : { events: [], offers: [] };
     f.events.push(...skilled.events);
     if (sforge) forge = forge ? { ...forge, entries: { ...forge.entries, ...sforge.entries }, ms: forge.ms + sforge.ms, llm: [...forge.llm, ...sforge.llm], repaired: forge.repaired || sforge.repaired } : sforge;
     let s4 = s3 ? after(s3, skilled.events) : null;
     const cdrafts = s4 ? classDrafts(s4, content) : [];
-    const cforge = cdrafts.length ? await generateForge(llm, s4, content, cdrafts, cached, { request: classForgeRequest, parse: parseClassForge }) : null;
+    const cforge = cdrafts.length ? await generateForge(llm, s4, content, cdrafts, null, { request: classForgeRequest, parse: parseClassForge }) : null;
     const classified = cdrafts.length ? offerClass(s4, content, cdrafts, cforge?.entries) : { events: [], offers: [] };
     f.events.push(...classified.events);
     if (cforge) forge = forge ? { ...forge, entries: { ...forge.entries, ...cforge.entries }, ms: forge.ms + cforge.ms, llm: [...forge.llm, ...cforge.llm], repaired: forge.repaired || cforge.repaired } : cforge;
@@ -860,7 +812,7 @@ function turnPerf(r, t0, f0, waited) {
 /**
  * Before a generation: the latest player message is resolved once (stored on it, so swipes and regenerations reuse
  * the plan, the board and the dice): '#' commands, character creation and a dead PC through the deterministic control
- * route (engine.js playerTurn), every other message through the planner and the handlers (plannedTurn).
+ * route, HUD actions through the checked selection, free text and mixed actions through plannedTurn.
  * @returns {{action: 'none'|'clear'|'abort'|'panels'|'context'|'not_executed'|'fold_blocked', dirty: boolean, panels?: string[], context?: object, index?: number}}
  */
 export async function prepareGenerationAsync(chat, content, { type = 'normal', settings = {}, llm = null, waited = null, isCurrent = () => true } = {}) {
@@ -908,19 +860,21 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         const blocked = foldBlock(fold);
         if (blocked) return { action: 'fold_blocked', dirty: false, index: u, block: blocked, notice: blocked.notice };
         const before = fold.state;
-        // the message read once (Gen 3.5 Intent IR): its route, its links, the parsed act the V3 engine resolves
-        const ir = readTurn(msg.mes, before, content);
-        // prototype C: the planner reads every free-text message; '#' commands, character creation and a dead PC stay
-        // the deterministic control channels they are in A
-        const control = ir.reason === 'creation' || ir.reason === 'dead' || ir.intent?.kind === 'command';
+        // A HUD choice in roleplay mode already supplies the entire action.
+        // Check the control channel, but do not parse labels or speech as deeds.
+        const directHud = actionInput?.mode === 'hud_roleplay';
+        const ir = directHud ? null : readTurn(msg.mes, before, content);
+        const control = directHud
+            ? before.mode === 'creation' || before.entities.pc?.status === 'dead' || !!commandIntent(msg.mes)
+            : ir.reason === 'creation' || ir.reason === 'dead' || ir.intent?.kind === 'command';
         if (before.encounter?.negotiation && control && !/^#(?:system|status|sheet|inventory|help)\b/i.test(msg.mes.trim())) {
             r=actionRefused(inputHash,'Respond or end negotiations first.');commit();
             return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
         }
         let routine = guildRoutine(actionInput, before, content);
+        const checked = actionInput && validateActionSelection(actionInput.selection,before,content);
         if(actionInput){
-            const valid=validateActionSelection(actionInput.selection,before,content);
-            if (actionInput.selection?.kind === 'trade.accept' && valid.ok) {
+            if (actionInput.selection?.kind === 'trade.accept' && checked.ok) {
                 const trade = tradeDraft(before, content, actionInput.selection);
                 if (actionInput.tradeRoutine === true && trade.routine && trade.label === actionInput.text) {
                     routine = actionInput.selection;
@@ -933,7 +887,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                 r=actionRefused(inputHash,'Confirm registration at the guild desk.');commit();
                 return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
             }
-            const reason=actionInput.text!==msg.mes?'Saved selection and text differ. Review your input.':control?'Commands cannot include HUD actions':actionInput.base_revision!==actionPrefix(chat,u)?'The world has changed since your selection':!['hud_roleplay','hud_free'].includes(actionInput.mode)?'Unknown input mode':!valid.ok?valid.reason:null;
+            const reason=actionInput.text!==msg.mes?'Saved selection and text differ. Review your input.':control?'Commands cannot include HUD actions':actionInput.base_revision!==actionPrefix(chat,u)?'The world has changed since your selection':!['hud_roleplay','hud_free'].includes(actionInput.mode)?'Unknown input mode':!checked.ok?checked.reason:null;
             if (actionInput.selection?.kind === 'trade.accept' && actionInput.mode !== 'hud_roleplay') {
                 r=actionRefused(inputHash,'Confirm price and quantity or use a free trade draft.');commit();
                 return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
@@ -957,12 +911,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // decides everything else exactly as for the panel or the planner
             const choice = before.entities.pc?.status!=='dead' ? travelById(before, content, dest[1]) : null;
             r = choice
-                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir),hintSlot:settings.hintSlot !== false})
+                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,typed:true,irRec:irRecord(ir),hintSlot:settings.hintSlot !== false})
                 : actionRefused(inputHash,'Destination unavailable from here.');
         } else if (native?.combatRequest) {
             // A standalone coordination request already uses the PC's hold in battle.
             r=await executeMappedTurn(chat,content,{u,before:after(before,native.events),m:{route:'v3',intent:{kind:'hold'}},
-                inputHash,llm,previous:null,typed:true,irRec:irRecord(ir)});
+                inputHash,llm,typed:true,irRec:irRecord(ir)});
             r.events.unshift(...native.events);
             r.events.findLast(e=>e.t==='outcome.recorded').d.outcome.party_answer=native.combatRequest;
             r.party_call=native.party_call;
@@ -970,16 +924,16 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             if(clock)appendClock(before,content,r.events,clock);
         } else if (native) {
             r = {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),events:native.events,command:native.command,...(native.party_call?{party_call:native.party_call}:{}),...(native.party_calls?{party_calls:native.party_calls}:{})};
-        } else if(actionInput?.mode==='hud_roleplay' || spokenChoice) {
+        } else if(directHud || spokenChoice) {
             const selection=spokenChoice || actionInput.selection;
-            const valid=selection.refuse ? {reason:selection.refuse} : validateActionSelection(selection,before,content);
+            const valid = selection.refuse ? { reason: selection.refuse } : checked || validateActionSelection(selection,before,content);
             if (!valid.ok) {
                 r=actionRefused(inputHash,valid.reason);
                 commit();
                 return {action:'not_executed',dirty:true,index:u,notice:r.action_error};
             }
             const m=valid.mapped;
-            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,isCurrent:current,routine,hintSlot:settings.hintSlot !== false,
+            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,typed:true,isCurrent:current,routine,hintSlot:settings.hintSlot !== false,
                 irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...selection,source:spokenChoice?'player':'hud'}]}});
             // Kampfregie (.303): a HUD round without own words may stay local (no N, no X):
             // a System panel and the stage; its records reach the next told turn (combat_director.js combatSinceBlock)
@@ -1046,8 +1000,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         } else
         if (!control) {
             if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the planner');
-            r = await plannedTurn(chat, content, { u, before, ir, inputHash, llm, previous: null, isCurrent: current, settings });
-            if (!current()) return stale();
+            r = await plannedTurn(chat, content, { u, before, ir, inputHash, llm, isCurrent: current, settings });
+            if (!r || !current()) return stale();
             r.perf = turnPerf(r, t0, f0, waited);
             if(r.action_error){commit();return {action:'not_executed',dirty:true,index:u,notice:r.action_error};}
             // a fight his typed step ended took its time, as a HUD round's does (combat_director.js combatClock), in every mode
@@ -1124,6 +1078,7 @@ export function notExecutedCause(r) {
     if (/is not what his words .* say|ambiguous price or quantity/.test(text)) return 'price or quantity unclear';
     if (/quote .* is not in the message|quote must be his exact words|must copy the counterparty/.test(text)) return 'the action could not be matched to the exact words';
     if (/target must be an id|is a creature or person: use use_skill/.test(text)) return 'the target is unclear';
+    if (text === 'empty or truncated plan') return 'the planner returned no complete action list';
     const calls = r?.plan?.llm || r?.interp?.llm || [];
     if (calls.length && calls.every((x) => x.error)) return 'the planner received no answer';
     return null;

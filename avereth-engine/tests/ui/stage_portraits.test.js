@@ -103,3 +103,26 @@ test('Rank is a present creature’s own engine designation, never the name or a
     s.scene.concealed=[id];
     assert.deepEqual(see(),f);
 });
+
+test('Visible gear uses public, current evidence or the witnessed skirmish, never a private loadout',()=>{
+    const s=actor(), e=s.entities[id];
+    const see=()=>art(portrait(s,[],{id,kind:'npc',label:'Visitor'}));
+    const fact={id:'f',s:id,p:'armed',o:'knife',visibility:'secret'};
+    s.facts={f:fact};
+    e.sheet={equipment:{weapon:'secret sword'}};
+    assert.match(see(),/data-weapon=""/);
+    fact.visibility='public';
+    assert.match(see(),/data-weapon="knife".*data-resident/s);
+    fact.until={minute:2};
+    assert.match(see(),/data-weapon=""/);
+    e.source={kind:'engine',why:'skirmish'};
+    for (const [traits,weapon] of [['archer','bow'],['swordswoman','sword'],['mage','focus']]){
+        e.traits=traits;
+        const svg=see();
+        assert.ok(svg.includes('data-weapon="'+weapon+'"'));
+        if (traits==='archer')assert.match(svg,/data-joint="fetch"/);
+        if (traits==='mage')assert.match(svg,/data-runebook="open"/);
+    }
+    s.scene.concealed=[id];
+    assert.match(see(),/data-weapon=""/);
+});

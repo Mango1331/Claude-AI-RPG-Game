@@ -23,7 +23,7 @@ import {chatOrigin,originKey} from './v4/action_persistence.js';
 import {guardArea} from './ui/view/guard.js';
 import {randomId} from './util.js';
 import {tacticAsk,leadInstruction,leadBooked} from './ui/model/tactic_ask.js';
-import {areaAim,aimLabel} from './ui/model/area_aim.js';
+import {areaAim,aimLabel,openingWarning} from './ui/model/area_aim.js';
 import {naturalText} from './action_text.js';
 import {arrowChoices} from './v4/ammo.js';
 import {combatNarration} from './v4/combat_director.js';
@@ -435,8 +435,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // now (combat.js expected_band against act.target): if that foe leaves it before his turn or falls, the attack lapses
         // at no cost, even if others stand there; a foe as anchor is followed, and only on his turn does the engine check
         // reach and whom the area strikes there
-        const ahead=a?.ahead.length?`${a.ahead.map(name).join(', ')} ${a.ahead.length>1?'may':'may'} act before you. `:'';
-        const band=a=>`The attack targets the ${a.band}range band where ${name(a.target)} stands. If ${name(a.target)} leaves or falls before your turn, the attack is cancelled at no cost, even if others remain.`;
+        const ahead=a?.ahead.length?`${a.ahead.map(name).join(', ')} may act before you. `:'';
+        const band=a=>`The attack targets the ${a.band} range band where ${name(a.target)} stands. If ${name(a.target)} leaves or falls before your turn, the attack is cancelled at no cost, even if others remain.`;
         const follow=a=>`The attack follows ${name(a.target)} to their range band. Range and hits are checked on your turn.`;
         if(a?.aim==='band' && a.target)return (ahead?'Warning '+ahead:'')+band(a)+(ahead?' Select an enemy to follow their position.':'');
         if(a?.aim==='target' && a.target)return ahead+follow(a);
@@ -532,6 +532,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         let aims='';
         if(a?.area){
             const choices=bands({id:'preview',kind:a.kind,skill:a.skill,approach:false});
+            view.bands=choices;
             aims=choices.map(b=>`<button type="button" data-avereth-band="${b.band}" data-avereth-reference="${escape(b.target)}" aria-pressed="${choice.band===b.band}">${b.band}${b.at && b.at!==b.band?' → '+b.at:''} · ${b.targets.map(id=>escape(actionLabel(s,content(),id))).join(', ')}</button>`).join('');
             // U28-02 (User28 T18: Arcane Wave on MEDIUM, both beetles sprinted to ENGAGED before his turn and the wave was
             // lost): the two ways to aim an area attack side by side, named: a fixed band, or a foe the area follows to the
@@ -622,14 +623,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         tacticMode();
     }
     // HUD-01: a single attack out of reach that the step closer before it reaches – the hint says how to choose both
-    function reachHint(selection,check){
-        if(selection.kind!=='attack' || selection.approach || !/step closer first/.test(check.reason || ''))return {text:'',approach:false};
+    function reachHint(selection,check,area=false){
+        if(selection.kind!=='attack' || selection.approach || !check.range || check.range.moved)return {text:'',approach:false};
         const step=minorChoices().find(m=>m.kind==='move' && m.dir==='closer');
-        const both=step && {id:selection.id,kind:'phase',steps:[{kind:'move',id:uid(),dir:'closer',target:selection.target},selection]};
+        const both=step && {id:selection.id,kind:'phase',steps:[{kind:'move',id:uid(),dir:'closer',target:area?null:selection.target},selection]};
         // N1-B-41003 Zug 15: Bei LONG bringt der Schritt nur auf MEDIUM; die Kombination ist gültig (ENT-421 N5 B), aber der
         // Angriff bleibt aus (preview.approach_only). Der Hinweis verspricht dann nicht mehr, dass beides zusammen geht.
         const v=both && validateActionSelection(both,state(),content());
-        if(!v?.ok)return {text:'',approach:false};
+        if(!v?.ok || area && !v.preview?.targets?.includes(selection.target))return {text:'',approach:false};
         // GPT-K307 (Nichtblocker): die Stufe der Annäherung kommt aus der Vorschau, nicht aus dem eigenen Hinweistext
         const only=!!v.preview?.approach_only;
         return {approach:only?'only':'both',text:only ? ' — Choose “Move closer” to approach. You will still be out of range to attack.' : ' — Choose “Move closer” to move and attack together.'};
@@ -676,8 +677,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             if (aim.missing) {
                 const anchor=aim.missing==='target' ? targets.find(t=>t.id===choice.target)
                     : targets.find(t=>t.hostile && !t.surrendered && t.band===choice.band) || (!available.length && targets.find(t=>t.hostile && !t.surrendered));
-                const attempted=anchor && compose({...selection, target:anchor.id, band:anchor.band});
-                const reason=attempted && validateActionSelection(attempted,state(),content()).reason;
+                const attempted=anchor && compose({...selection,target:anchor.id});
+                const check=attempted && validateActionSelection(attempted,state(),content());
+                if(aim.missing==='target' && check?.range) {
+                    const hint=reachHint(attempted,check,true);
+                    choice.approach=hint.approach;
+                    return explain(check.reason+hint.text);
+                }
+                const reason=check?.reason;
                 return explain(reason || (aim.missing==='target'?'Out of reach. Choose another target or range.'
                     : available.length?'Select a range band.':'No range band in reach.'));
             }
@@ -734,7 +741,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(state().encounter && selection.kind!=='phase' && combatSlot(a,content(),state())==='minor')label+=' · side action only · ends your turn';
         // .280 (FV4): before the fight begins, who may act first (no promise: the order is drawn as it begins)
         // U28-02: a fixed band is no promise that the foes stay in it; a chosen foe is followed (aimHint says it in full)
-        if(check.preview?.ahead?.length)label+=' · may act before you '+check.preview.ahead.map(id=>actionLabel(state(),content(),id)).join(', ')+(main.aim==='band'?' (fixed range)':main.aim==='target'?' (follows target)':'');
+        const opening=openingWarning(check.preview,id=>actionLabel(state(),content(),id));
+        if(opening)label+=' · '+opening+(main.aim==='band'?' (fixed range)':main.aim==='target'?' (follows target)':'');
         const area=a.area && main.band?{aim:main.aim,band:main.band,target:main.target,ahead:check.preview?.ahead || []}:undefined;
         drafts.set(key(),{selection,label,mode:settings().actionTextMode || 'hud_free',base_revision:stampNow(),...(area?{area}:{})});refresh();
     }
@@ -915,9 +923,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     function stageState(snapshot) {
         const a=options.find(a=>a.key===choice.action);
+        const current=snapshot && view?.state===snapshot?view:null;
         return {choice:{...choice},minor:minor.value,minorMoves:movingMinor(),direction:direction.value,options,targets,draft:draft(),
-            view:snapshot && view?.state===snapshot?view:null,
-            bands:a?.area?bands({id:'preview',kind:a.kind,skill:a.skill,approach:false}):[],
+            view:current,
+            bands:a?.area?current?.bands ?? bands({id:'preview',kind:a.kind,skill:a.skill,approach:false}):[],
             arrows:a?.kind==='attack' && skillOf(content(),a.skill,state())?.ammo?arrowChoices(state(),content(),choice.ammo):[],
             generating,busy:generating || !!binding || !!blocked()};
     }

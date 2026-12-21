@@ -7,6 +7,7 @@ import {activeWard,glint} from './combat-aegis.js';
 import {combatCast,combatView,combatSkillInfo,preview} from '../model/combat_view.js';
 import {skillOf} from '../../content.js';
 import {bandRank} from '../model/combat_line.js';
+import {openingWarning} from '../model/area_aim.js';
 import {bridge,breathe,camera} from './continuity.js';
 import {actorLayer} from './actor-layer.js';
 import {portrait} from './portraits.js';
@@ -140,7 +141,7 @@ const threatText=(risk,label)=>{
 function planDetails(p,label) {
     const next=p.followUp;
     const lines=[];
-    if (p.ahead?.length) lines.push('If the situation still allows your action after initiative');
+    if (p.ahead?.length) lines.push('If they go first, they can act before your move and again next round before you choose. Your action must still be legal on your turn.');
     for (const entry of p.ledger || []) {
         const {step,slot,resource,name,before,after,condition,effect}=entry;
         const unit=resource==='reserve'?'Reserve · '+name:name || resource.toUpperCase();
@@ -202,11 +203,12 @@ function plan(a,cs,panel,projected,label) {
     const dose=p.restore && p.restore.resource.toUpperCase()+' '+p.restore.before+' → '+p.restore.after+' / '+p.restore.max;
     const text=[...before,action,a?.kind==='switch_weapon' && !cs.minor && 'Add an attack under Skills or end your turn',dose,...costs,times,p.objectiveDelta?.find(d=>d.kind!=='raid')?.text,risk && 'If active · '+threatText(risk,label),ref,action && impact?.reach && 'Range '+impact.reach,
         action && impact && [impact.band,...impact.targets.map(label)].filter(Boolean).join(' · '),
-        ...after,...changes,warning,p.ahead?.length && 'May act first · '+p.ahead.map(label).join(', '),
+        ...after,...changes,warning,
         panel.move && 'Choose movement target',!a && 'Choose a figure or skill'].filter(Boolean);
-    const summary='<b>Draft</b> '+draftTrace(p.paths)+esc(text.join('  ·  '));
+    const opening=openingWarning(p,label);
+    const summary='<b>Draft</b> '+(opening?'<strong>'+esc(opening)+'</strong> · ':'')+draftTrace(p.paths)+esc(text.join('  ·  '));
     const body=details.length?'<details><summary>'+summary+'</summary>'+details.map(x=>'<div>'+esc(x)+'</div>').join('')+'</details>':summary;
-    return `<div class="ac-plan" role="status"${warning?' data-warning':''}>${body}</div>`;
+    return `<div class="ac-plan" role="status"${warning || opening?' data-warning':''}>${body}</div>`;
 }
 function field(v,panel,api,cs,a,p,cast) {
     const c=cs.choice;

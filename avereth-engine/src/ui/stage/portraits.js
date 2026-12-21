@@ -1,8 +1,9 @@
 import {publicAppearance} from '../../v4/battlefield.js';
+import {skirmishProp} from '../../v4/wild_encounters.js';
 import { resident } from './rig-resident.js';
 import { armorClass, itemOf, weaponOf } from '../../derived.js';
 import { hash32 } from '../../util.js';
-import { visibleHere, knownRole } from '../model/visibility.js';
+import { visibleHere, knownRole, knownArmament } from '../model/visibility.js';
 
 // A costume, never a new fact. No hidden name, anchor, sheet, rejected delta or model diagnostics.
 // Use the active, recorded public story only. First matching observation wins through a return visit.
@@ -52,7 +53,7 @@ export function propType(name) {
         /\b(?:(?:long|short)?bow|(?:kurz|lang|jagd)?bogen)\b/i.test(words)?'bow':
         /\b(?:\w*sword|blade|sabre|saber|rapier|machete|(?:lang|kurz)?schwert)\b/i.test(words)?'sword':
         /\b(?:\w*staff|wand|rod|(?:zauber|wander)?stab)\b/i.test(words)?'staff':
-        /\b(?:focus|runebook|fetish|orb)\b/i.test(words)?'focus':'';
+        /\b(?:focus|rune ?book|fetish|orb)\b/i.test(words)?'focus':'';
 }
 
 // The class and equipment remain on the sheet after evolution. A public
@@ -100,7 +101,7 @@ export function portrait(s, chat, f, content) {
         return {...f,...extra};
     }
     if (!e || f.kind === 'pc' || !visibleHere(s, f.id)) return f;
-    const role = knownRole(s, f.id);
+    const generated = e.source?.kind === 'engine' ? e.source.why : null;
     const first = e.source?.kind === 'narration' ? e.source.msg : null;
     const witnessed = Number.isInteger(first) && story(chat?.[first]) &&
         chat[first].extra.avereth.events?.some(evt => evt.t === 'entity.created' && evt.d?.entity?.id === f.id);
@@ -111,10 +112,13 @@ export function portrait(s, chat, f, content) {
         const fixed=s.encounter?.combatants?.[f.id]?.fixed;
         const rank=fixed?.type ?? e.profile?.type ?? e.type;
         const grade=rank==='boss'||rank==='elite'?rank:undefined;
-        const observed=witnessed || (e.source?.kind==='engine' && e.source.why==='hunt');
+        const observed=witnessed || ['hunt','wild hunt','encampment'].includes(generated);
         const attack=observed && e.profile?.attack;
         return { ...f, grade, species: observed ? e.species : '', weapon:attack?.weapon===true ? propType(attack.name) : '' };
     }
+    const role = knownRole(s, f.id);
+    const armed = knownArmament(s,f.id) ?? (generated==='skirmish' ? skirmishProp(e.traits) : '');
+    const weapon = propType(armed);
     const label = [f.label,role].filter(Boolean).join(' ');
     const look = publicAppearance(s,e) || (witnessed ? String(e.traits || '').split(/[,;]|\bwith\b/i)[0] : '');
     const dress = costume(look) || costume(label) || (witnessed && /\b(clerk|registrar)\b/i.test(label)
@@ -122,5 +126,6 @@ export function portrait(s, chat, f, content) {
     const older=/\b(old|older|elderly|gr[ea]y-haired|fifty-odd|sixty-odd|seventy-odd)\b/i.test(look);
     const stout=/\b(stout|heavyset|fat|rotund)\b/i.test(look);
     const person=e.kind==='npc' ? resident(parseInt(hash32(f.id),16),role||f.label,dress,look,older,stout) : null;
-    return { ...f,role,dress,older,stout,...(person?{resident:person}:{}) };
+    return { ...f,role,dress,older,stout,...(person?{resident:person}:{}),
+        ...(weapon?{weapon,book:weapon==='focus' && /rune ?book/i.test(armed)}:{}) };
 }

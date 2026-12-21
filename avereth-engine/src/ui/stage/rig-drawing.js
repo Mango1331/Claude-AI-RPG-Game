@@ -256,7 +256,7 @@ function person(type,j,weapon,look) {
     // standing silhouette, even with swept hair or a helmet.
     const head=ink(dark,'M-7 0 -6 -11 4 -11 6 0Z')+path('#c27b56','M-1 -8 4 -8 5 -1 -2 -3Z')+
         group(visage,'transform="translate(0 -5) scale(.73 .78)"');
-    const sleeves=far=>resident?sleeveAndHand(j,far,c,look.skin):arm(j,type,c,plate,far,weapon,look?.armor,far?look?.shield:null,look?.book);
+    const sleeves=far=>resident&&!weapon?sleeveAndHand(j,far,c,look.skin):arm(j,type,c,plate,far,weapon,look?.armor,far?look?.shield:null,look?.book);
     const neck=resident?ink('#f5e1b4','M-9 -52 5 -46 15 -52 13 -42 8 -37 5 -44 0 -37 -9 -43Z'):look&&rogue&&!plate?foldedHood(c,look.armor):collar(c,plate,look?.armor);
     const sash=!resident&&look&&rogue?fastener('rogue',look.armor):'';
     // Cloth and plume follow through after the shoulder has settled.

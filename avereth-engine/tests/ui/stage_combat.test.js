@@ -12,6 +12,8 @@ import {npcTemplate} from '../../src/content.js';
 import {humanSheet} from '../../src/npcgen.js';
 import {joinHelper} from '../../src/combat.js';
 import {combatCast,combatView,combatSkillInfo,preview,resultView} from '../../src/ui/model/combat_view.js';
+import {openingWarning} from '../../src/ui/model/area_aim.js';
+import {duel} from '../../tools/stage_gallery/duels.mjs';
 
 const content=await loadProductContent();
 const chat=gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user22_277.jsonl.gz',import.meta.url)))
@@ -34,6 +36,47 @@ function person(s,id,name,band='SHORT',sheet) {
 const turn=(s,intent)=>playerTurn(s,content,'Ich handle.',{intent,c:true});
 const entered=(s,r)=>resultView(r.state,'next',{before:s,events:r.events}).timeline.filter(e=>e.kind==='enter').map(e=>e.actor);
 const lance=target=>({kind:'attack',skill:'mage.flame_lance',target});
+
+test('Opening initiative shows possible second turns, distinct from an ambush or a step alone',()=>{
+    const skill='rogue.fan_of_blades', s=duel(content,skill).api.receipt.before;
+    const initiative=s.encounter.combatants.pc.fixed.init;
+    s.encounter=null;
+    const target='mon.a', peer='mon.b';
+    for (const id of [target,peer]){
+        s.scene.positions[id].band='MEDIUM';
+        s.entities[id].group='band';
+        s.entities[id].profile.init=initiative+1;
+    }
+    const attack={id:'a',kind:'attack',skill,target,aim:'target'};
+    const selection={id:'p',kind:'phase',steps:[{id:'m',kind:'move',dir:'closer',target:null},attack]};
+    const plan=(state=s)=>preview(state,'r',content,{base_revision:'r',encounter:state.encounter?.id,selection});
+    const run=()=>turn(s,validateActionSelection(selection,s,content).mapped.intent);
+    const before=structuredClone(s), p=plan();
+    assert.deepEqual(s,before);
+    assert.deepEqual(p.ahead,[target,peer]);
+    assert.equal(p.responders,2);
+    assert.match(openingWarning(p,x=>x),/twice before your next choice/);
+    const r=run();
+    assert.deepEqual(r.outcome.records.filter(x=>x.actor===target).map(x=>x.round),[1,2]);
+    assert.equal(r.state.encounter.current,'pc');
+    assert.equal(openingWarning(plan(r.state),x=>x),'');
+    s.scene.awareness[target]='unaware';
+    assert.deepEqual(plan().ahead,[]);
+    assert.deepEqual(run().outcome.records.filter(x=>x.actor===target).map(x=>x.round),[1]);
+    s.scene.awareness[target]='aware';
+    s.scene.concealed=[peer];
+    s.entities[target].profile.init=initiative;
+    assert.deepEqual(plan().ahead,[target],'a tie can go either way');
+    assert.doesNotMatch(JSON.stringify(plan()),/mon\.b|2 enemies/);
+    s.entities[target].profile.init=initiative-1;
+    assert.equal(openingWarning(plan(),x=>x),'');
+    s.entities[target].profile.init=initiative+1;
+    s.scene.positions[target].band='LONG';
+    selection.steps[0].target=target;
+    const step=plan();
+    assert.equal(step.status,'approach_only');
+    assert.equal(openingWarning(step,x=>x),'');
+});
 
 test('G20 · Direkter Angriff auf einen Außenstehenden belegt genau einen Eintritt vor dem Angriff',()=>{
     const s=field();

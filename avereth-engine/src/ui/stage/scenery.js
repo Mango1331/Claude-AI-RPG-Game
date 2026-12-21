@@ -1,4 +1,5 @@
 import { dayPart, headNoun } from '../../v4/settlement.js';
+import { surroundings } from '../../v4/geography.js';
 import { placeClass } from '../model/atmosphere.js';
 import { knownHandle, visiblePeople } from '../model/visibility.js';
 import { sceneBackgroundState } from '../view/background_layer.js';
@@ -40,6 +41,7 @@ function locationArt(state,content,cls,name) {
         if (/^(shop|store|outfitter|laden)$/.test(word)) return 'shop';
         if (/^(smithy|forge|schmiede)$/.test(word)) return 'smith';
         if (/^(inn|tavern|alehouse|taverne|gasthaus)$/.test(word)) return 'inn';
+        if (/^(vaults?|crypts?|tombs?|catacombs?|gewölbe|gruft)$/.test(word)) return 'crypt';
         if (/^(cave|cavern|grotto|tunnel|mine|höhle)$/.test(word)) return 'cave';
         return 'house';
     }
@@ -56,6 +58,14 @@ function locationArt(state,content,cls,name) {
     if (cls.motif === 'forest' || /^(wald|forst|hain)$/.test(word)) return 'forest';
     if (cls.motif === 'water' || /^(fluss|ufer|furt|bach)$/.test(word)) return 'river';
     if (cls.motif === 'hill' || /^(mountains?|peaks?|gebirge|berg|berge)$/.test(word)) return 'mountain';
+    // At an unlabelled stretch or its camp, draw the local terrain. Do not
+    // infer a dungeon entrance from a camp or read a planned destination.
+    if (cls.frame === 'wild') {
+        const biome = surroundings(state,cls.place)?.biome;
+        if (['p','w'].includes(biome)) return 'forest';
+        if (['h','r','i','v'].includes(biome)) return 'mountain';
+        if (['b','m','l','o','c','s'].includes(biome)) return 'river';
+    }
     return cls.frame === 'road' ? 'road' : 'meadow';
 }
 
@@ -64,7 +74,7 @@ export function sceneryFor(state,content) {
     const cls = placeClass(state,content);
     const name = state.places?.[state.scene?.at]?.name || '';
     const art = locationArt(state,content,cls,name);
-    const part = !cls || cls.frame === 'dungeon' || art === 'cave' ? 'day' : dayPart(state);
+    const part = !cls || cls.frame === 'dungeon' || art === 'cave' || art === 'crypt' ? 'day' : dayPart(state);
     const variant = art === 'market' && part === 'evening' ||
         part === 'night' && ['guild','forest','road','street'].includes(art);
     const key = variant ? art+'-'+part : art;

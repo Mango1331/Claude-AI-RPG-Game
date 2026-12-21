@@ -8,7 +8,12 @@ import {loadProductContent} from '../helpers.js';
 import {foldChat} from '../../src/host.js';
 import {chartedTrip} from '../../src/v4/atlas_access.js';
 import {travelOptions} from '../../src/v4/travel_options.js';
-import {discoverDungeon} from '../../src/v4/wild_dungeons.js';
+import {discoverDungeon,ruinDesign} from '../../src/v4/wild_dungeons.js';
+import {arrivalEvents} from '../../src/v4/arrival.js';
+import {applyEvent} from '../../src/state.js';
+import {knownHandle} from '../../src/ui/model/visibility.js';
+import {portrait} from '../../src/ui/stage/portraits.js';
+import {rig,rigType} from '../../src/ui/stage/rig.js';
 import {atlasPlaces} from '../../src/v4/geography.js';
 import {wildEncounter} from '../../src/v4/wild_encounters.js';
 import {rangeAt,rangePreview} from '../../src/v4/ranges.js';
@@ -34,6 +39,41 @@ function excursion(atlas) {
 }
 const field=excursion(atlas);
 const at=field.scene.at;
+
+test('All generated ruin formations have a body from their public species, independent of title or anchor',()=>{
+    for(const [type,body] of Object.entries({aqueduct:'crab',kiln:'shaman',press:'armadillo',vault:'ghoul',belfry:'wisp'})){
+        const design=ruinDesign({ruin:{type,extra:true},dungeon:{levels:{1:{},2:{}},rank:{min:'F'}}});
+        for(const floor of Object.values(design.floors))for(const slot of floor.slots)
+            for(const {species} of slot.formations.flat()){
+                const actor={kind:'monster',species,label:slot.name,anchor:'wolf'};
+                assert.notEqual(rigType(actor),'unknown',species);
+                if(slot.role==='boss'){
+                    assert.equal(rigType(actor),body);
+                    assert.match(rig({...actor,grade:'boss'}),/data-grade="boss".*data-joint="crest"/s);
+                }
+            }
+    }
+});
+
+test('Camp guards use individual figures only after arrival, including on reload',()=>{
+    for(const [area,expected] of [['vale-05c','traveller'],['vale-04e','chief'],['vale-03a','ogre']]){
+        const s=excursion(area),found=wildEncounter(s,content,'camp',rangeAt(s,content));
+        for(const event of found.events)applyEvent(s,event);
+        const leader=found.events.find(ev=>ev.t==='entity.created').d.entity;
+        const f={id:leader.id,kind:leader.kind,label:leader.name};
+        assert.deepEqual(portrait(s,[],f),f);
+        for(const event of arrivalEvents(s,content,{to:found.at}))applyEvent(s,event);
+        const load=JSON.parse(JSON.stringify(s));
+        assert.equal(rigType(portrait(load,[],f)),expected);
+        for(const id of load.scene.present.filter(id=>id!=='pc')){
+            const actor=portrait(load,[],{id,kind:load.entities[id].kind,label:knownHandle(load,content,id)});
+            assert.notEqual(rigType(actor),'unknown');
+            if(id!==f.id)assert.equal(actor.grade,undefined);
+        }
+        load.scene.concealed=[f.id];
+        assert.deepEqual(portrait(load,[],f),f);
+    }
+});
 
 test('Hunting grounds · public, ranked, filtered, restricted to visited countries and read only',()=>{
     const read=k=>JSON.parse(readFileSync(new URL('../../src/ui/stage/world/plates/'+k+'.json',import.meta.url)));

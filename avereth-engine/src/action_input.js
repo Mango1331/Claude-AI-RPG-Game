@@ -161,19 +161,20 @@ export function lowerActionSelection(selection,state,content) {
     if(state.encounter && restoreOf(content,o))return {route:'v3',intent:{kind:'item',item:o.id}};
     return {route:'v4',commands:[{seq:1,type:'use',object:o.id,qty:1}]};
 }
-/**
- * .280 (Fable F17, FV4): before a fight begins, who may act before him: the foes whose fixed initiative is above his,
- * or equal (a tie is drawn). Only a hint: the order itself is drawn when the fight begins; nothing is promised.
- */
+// An open attack commits the player's first regular turn. A faster foe can
+// act on either side of it. Ambush spends only the opening action, so even
+// faster foes get at most one turn before the next choice. Ties stay open.
 function firstUp(state,enc) {
     const pc=enc?.combatants?.pc;
-    if(state.encounter || !pc || enc.ambush)return {};
-    const ahead=Object.values(enc.combatants).filter(c=>c.id!=='pc' && visibleToPc(state,c.id) && c.side==='hostile' && (c.fixed?.init ?? 0)>=(pc.fixed?.init ?? 0)).map(c=>c.id);
-    return ahead.length?{ahead}:{};
+    if(state.encounter || !pc)return {};
+    const foes=Object.values(enc.combatants).filter(c=>c.side==='hostile' && alive(c) && visibleToPc(state,c.id));
+    const ahead=foes.filter(c=>c.fixed.init>=pc.fixed.init).map(c=>c.id);
+    const count=enc.ambush?ahead.length:foes.length;
+    return {...(!enc.ambush && ahead.length?{ahead}:{}),...(count>1?{responders:count}:{})};
 }
 // The legal path is the ordinary step checked by reachOnly, even for an extra-band skill.
-function approachPreview(partial,state,enc) {
-    return {approach_only:true,attack_not_made:partial.illegal,move:partial.move,costs:[],...firstUp(state,enc)};
+function approachPreview(partial) {
+    return {approach_only:true,attack_not_made:partial.illegal,move:partial.move,costs:[]};
 }
 function validatePhase(selection,state,content,projection) {
     if (!selection.id || typeof selection.id !== 'string' || Object.keys(selection).some(k => !['id','kind','steps'].includes(k)) ||
@@ -199,7 +200,7 @@ function validatePhase(selection,state,content,projection) {
         if (checked.ok) return {...checked,preview:{...checked.preview,costs:checked.preview.cost && resource?[{amount:checked.preview.cost,resource}]:[]}};
         const partial=enc && reachOnly({enc,state,content,c:true},second,first);
         if(!partial || partial.refuse) return partial?.refuse ? refusal(partial.refuse) : checked;
-        return {ok:true,mapped:lowerActionSelection(single,state,content),preview:approachPreview(partial,state,enc)};
+        return {ok:true,mapped:lowerActionSelection(single,state,content),preview:approachPreview(partial)};
     }
     if (!state.encounter && enc?.ambush) return refusal('Ambush allows one opening action. Choose the attack alone.');
     if (!enc || !state.encounter && !target) return refusal('Combos require a regular combat turn or an open first strike');
@@ -221,7 +222,7 @@ function validatePhase(selection,state,content,projection) {
     if(checked.illegal) {
         const partial=phase[1]?.kind==='attack' && reachOnly({enc,content,state:projected,c:true},phase[1],phase[0]);
         if(!partial || partial.refuse) return refusal(partial?.refuse || checked.illegal);
-        return {ok:true,mapped:{route:'v3',intent:{...phase[1],phase}},preview:approachPreview(partial,state,enc)};
+        return {ok:true,mapped:{route:'v3',intent:{...phase[1],phase}},preview:approachPreview(partial)};
     }
     const lead = phase.find(a => a.kind === 'attack') || phase.find(a => combatSlot(a,content,state) === 'major') || phase[0];
     const attack = checked.records.find(r => r.kind === 'attack');
@@ -705,9 +706,10 @@ export function validateActionSelection(selection,state,content,{ordered = false
     if(preview.range && s.approach) {
         const partial=reachOnly({enc,state,content,c:true},mapped.intent,{kind:'move',dir:'closer',target:mapped.intent.move_target,...way(s)});
         if(partial?.refuse) return refusal(partial.refuse);
-        if(partial) return {ok:true,mapped,preview:approachPreview(partial,state,enc)};
+        if(partial) return {ok:true,mapped,preview:approachPreview(partial)};
     }
-    return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview:s.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
+    if(preview.illegal) return {...refusal(preview.illegal),...(preview.range?{range:preview.range}:{})};
+    return {ok:true,mapped,preview:mapped.intent?.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
 }
 export function actionLabel(state,content,id) {
     // A conflict may be rendered with only the already public battle roster.

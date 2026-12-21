@@ -51,9 +51,15 @@ const patterns=[
     ['ant',/\b(ants?|insects?|arthropods?|insectoids?)\b/],['ray',/\brays?\b/],['seal',/\bseals?\b/],['narwhal',/narwhal/],
     ['shark',/shark/],['pike',/\b(pikes?|fish|aquatic)\b/]
 ];
+// Public species from the generated ruin and camp rosters. These are
+// illustration keys only. A combat anchor can describe a different body.
+const roster=new Map([
+    ['sluice keeper','crab'],['glassblower shaman','shaman'],
+    ['thorn shell','armadillo'],['orc raider','ogre']
+]);
 export function creatureType(words){
     const s=String(words||'').toLowerCase().replace(/[_-]/g,' ');
-    return patterns.find(([,re])=>re.test(s))?.[0] || 'unknown';
+    return roster.get(s) || patterns.find(([,re])=>re.test(s))?.[0] || 'unknown';
 }
 
 // Public costume keys for named encounters on reload when the original
@@ -69,5 +75,6 @@ const titles=new Map([
     ['copper sleeper','spring bear'],['pearl diver','vault ray']
 ]);
 export function publicCostume(f){
+    if(f.grade && f.species==='goblin raider')return 'goblin chief';
     return f.species || (f.grade && titles.get(String(f.label).toLowerCase().replace(/^the /,''))) || f.label;
 }

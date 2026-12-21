@@ -23,3 +23,12 @@ export function aimLabel(selection, name) {
     if (selection.band) return ` → Band ${selection.band}`;
     return selection.target ? ` → ${name(selection.target)}` : '';
 }
+
+// Shared by the selected draft and the combat stage. Describe possible turns,
+// never a guaranteed hit, target or tie result.
+export function openingWarning(p, name) {
+    const group=p?.responders>1?p.responders+' enemies may act':'';
+    if(!p?.ahead?.length)return group && group+' before your next choice';
+    const twice=p.ahead.map(name).join(', ')+' may act twice before your next choice';
+    return group?group+' · '+twice:twice;
+}

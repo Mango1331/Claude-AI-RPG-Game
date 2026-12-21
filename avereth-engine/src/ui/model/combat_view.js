@@ -96,13 +96,16 @@ export function preview(state,revision,content,draft) {
     const strike=steps.find(s=>s.kind==='attack');
     const skill=skillOf(content,(strike || sel).skill,state);
     const cast=action=>sel.kind==='phase'?{...sel,steps:steps.map(s=>s===strike?action:s)}:action;
-    const bands=strike && skill?.effects?.some(e=>e.shape==='target_band')?actionBands(strike,state,content,cast):[];
-    const options=strike?availableActions(state,content).targets.flatMap(t=>{
+    // The composer owns the choices. Once a target has been picked, the
+    // stage needs only that projection, not a second pass over every foe.
+    const choosing=strike && !strike.target;
+    const bands=choosing && skill?.effects?.some(e=>e.shape==='target_band')?actionBands(strike,state,content,cast):[];
+    const options=choosing?availableActions(state,content).targets.flatMap(t=>{
         const {band,...base}=strike;
         const check=validateActionSelection(cast({...base,target:t.id}),state,content);
         return check.ok?[{id:t.id,band:check.preview.area_band??check.preview.band??null,targets:check.preview.targets||[],approachOnly:!!check.preview.approach_only}]:[];
     }):[];
-    if(strike && !strike.target) return {status:'choose',bands,options};
+    if(choosing) return {status:'choose',bands,options};
     const projection={frames:[]};
     const v=validateActionSelection(sel,state,content,{projection});
     if(!v.ok) {
@@ -126,7 +129,7 @@ export function preview(state,revision,content,draft) {
     return clone({status:p.approach_only?'approach_only':'legal',reason:p.attack_not_made??null,paths,steps:p.steps||[],
         impact:strike?{x,band:p.area_band??p.band??null,reach:skill?.range?.band??null,targets:p.targets||[],
             reference:strike.target,aim:strike.aim || (strike.band?'band':'target')}:null,
-        bands,options,costs,...extra,...(p.restore?{restore:p.restore}:{}),ahead:p.ahead||[],revision});
+        bands,options,costs,...extra,...(p.restore?{restore:p.restore}:{}),ahead:p.ahead||[],responders:p.responders,revision});
 }
 
 export function resultView(state,revision,{events=[],opened=null,previousRevision,before}={}) {

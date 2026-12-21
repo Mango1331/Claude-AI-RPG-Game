@@ -14,7 +14,9 @@ export const visiblePeople = (s) => (s.scene?.present || []).filter(id => id !==
 
 export const visibleGround = (s, o) => !o?.hidden && !s.features?.[o?.in]?.hidden && groundAccess(s, o).ok;
 export const visibleFact = (s, f) => (f.visibility || 'public') === 'public' || !!s.knowledge?.pc?.[f.id];
-export const knownRole = (s, id) => s.facts ? truth(s, id, 'occupation').find(f => visibleFact(s, f))?.o || null : null;
+const knownFact = (s, id, key) => s.facts ? truth(s, id, key).find(f => visibleFact(s, f))?.o || null : null;
+export const knownRole = (s, id) => knownFact(s, id, 'occupation');
+export const knownArmament = (s, id) => knownFact(s, id, 'armed');
 
 // Keep sceneHandle's canonical letters, species and namesakes. Its ordinary inputs also serve the engine and include
 // private occupations, fallback roles and concealed peers. Restrict just the inputs to this one display calculation.

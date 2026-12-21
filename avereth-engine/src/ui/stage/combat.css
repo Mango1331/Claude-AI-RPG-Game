@@ -104,6 +104,7 @@
 .avs-combat .ac-plan {flex:none;padding:6px 8px;background:var(--ac-surface);overflow:auto;max-height:70px;overflow-wrap:anywhere;border-left:2px solid var(--ac-cyan)}
 .avs-combat .ac-plan b {color:var(--ac-cyan);margin-right:5px}
 .avs-combat .ac-plan[data-warning] {border-color:#ffad7d}
+.avs-combat .ac-plan strong {color:#ffc396}
 .avs-combat .ac-tabs button {font-size:13px;flex:auto;white-space:nowrap}
 .avs-combat .ac-actions button {position:relative;display:flex;flex:1 0 auto;align-self:stretch;align-items:center;justify-content:center;gap:5px;padding:5px 8px}
 .avs-combat .ac-actions button span {overflow-wrap:anywhere;max-width:23ch}

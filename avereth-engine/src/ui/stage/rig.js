@@ -29,7 +29,11 @@ export function rigType({archetype,role,kind,label,species,grade}={}) {
 
 export function rig(f) {
     const type=rigType(f),weapon=equipment(type,f.weapon);
-    if((f.resident || f.kind==='npc') && type==='traveller')return drawActor(type,poses(type,'rest','')[0],'',false,paintResident(f.resident||resident(17,f.role||f.label,f.dress,'',f.older,f.stout)));
+    if((f.resident || f.kind==='npc') && type==='traveller'){
+        const paint=paintResident(f.resident||resident(17,f.role||f.label,f.dress,'',f.older,f.stout));
+        if(weapon==='focus' && f.book===true)paint.book='open';
+        return drawActor(type,poses(type,'rest',weapon,{book:paint.book})[0],weapon,false,paint);
+    }
     const paint=f.kind==='pc'||f.kind==='shopkeeper'?paintLook(type,f.look):null;
     if(paint){
         const initial={warrior:'heavy',rogue:'light',mage:'robe'}[type];

@@ -4,6 +4,36 @@ import {skip} from '../helpers/browser.js';
 import {stage} from '../helpers/stage_browser.js';
 import {lastDose,hud} from '../v4/k_last_dose_lib.js';
 import {secureChoice} from '../../src/v4/monster_patterns.js';
+import {loadProductContent} from '../helpers.js';
+import {duel} from '../../tools/stage_gallery/duels.mjs';
+
+test('Pike and Wren · shield stays in view and moving into area range previews the group',{skip},async t=>{
+    const c=await loadProductContent();
+    const sample=skill=>({state:{...duel(c,skill).api.receipt.before,encounter:null},chat:[]});
+    const knight=sample('warrior.heavy_slash'), rogue=sample('rogue.fan_of_blades');
+    for(const id of ['mon.a','mon.b']){
+        rogue.state.entities[id].group='pack';
+        rogue.state.scene.positions[id].band='MEDIUM';
+    }
+    const {open,page}=await stage(t,{knight,rogue});
+    await page.setViewportSize({width:1400,height:1000});
+    await open('knight');
+    const kit=page.locator('#avs-pools .avr-kit button');
+    assert.equal(await kit.count(),3);
+    for (const width of [760,1400]){
+        await page.setViewportSize({width,height:1000});
+        assert.ok(await kit.evaluateAll(items=>items.every(b=>
+            b.getBoundingClientRect().bottom<=b.closest('#avs-pools').getBoundingClientRect().bottom)));
+    }
+    await open('rogue');
+    await page.locator('nav [data-avs-open="fight"]').click();
+    await page.locator('[data-avs-action="skill:rogue.fan_of_blades"]').click();
+    await page.locator('[data-avs-figure="mon.b"]').click();
+    await page.locator('[data-avs-approach]').click();
+    await page.locator('.ac-plan strong').waitFor();
+    assert.match(await page.locator('.ac-plan').innerText(),/2 enemies may act before your next choice.*Anchor Goblin B/s);
+    assert.equal(await page.evaluate(()=>window.__u38.sent.length),0);
+});
 
 test('Bell Vale in Chromium · visible warning, player draft, then committed rope playback',{skip},async t=>{
     const {g,foe}=await lastDose();

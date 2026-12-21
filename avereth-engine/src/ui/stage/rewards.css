@@ -31,7 +31,18 @@
     #avs-pools .avr-kit > button { gap: 4px; font-size: 11px; }
     #avs-pools .avr-kit b { font-size: 10px; }
 }
+@container field (740px < width <= 960px) {
+    /* A third slot shares the weapon column. Keep the full armour note
+       alongside it, including the sprint cost and stealth penalty. */
+    #avs-pools > .avr-kit:has(button:nth-child(3)) {
+        width: min(37cqw,345px); grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+@container field (max-width: 960px) {
+    #avs-pools .avr-kit button[data-avs-focus=armor]:nth-last-child(2) { grid-row: span 2; }
+}
 @container field (max-width: 740px) {
+    #avs-pools:has(.avr-kit button:nth-child(3)) { max-height: 144px; }
     #avs-pools > .avr-kit { width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); order: 2; }
     #avs-pools:has(.avs-companion) > .avr-kit { width: auto; margin-inline-start: auto; }
     #avs-pools:has(.avs-companion) .avr-kit > button > span { display: none; }

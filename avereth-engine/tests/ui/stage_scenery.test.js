@@ -65,12 +65,25 @@ test('Stage III | painted scenery follows the actual place, not text about anoth
         ["broad low shop with a smith's sign and a painted tusk-and-pelt board",'shop','site'],
         ['Library','study','site'], ['Chapel of the Dawn','temple','site'],
         ['Millhouse','house','interior'], ['Chapel Street','street','site'],
+        ['the vault under the Walmsley orchards','crypt','interior'],
+        ['the inn by the vault','inn','site'], ['Vault Street','street','site'],
     ]) {
         const state = visit(label,kind);
         const snapshot = structuredClone(state);
         assert.equal(view(state).key,want,label);
         assert.deepEqual(state,snapshot);
     }
+});
+
+test('Unmarked wilderness and its camp use the terrain of the current atlas area',()=>{
+    const s=visit('White Toll');
+    s.places.test.atlas='vale-02b';
+    assert.equal(view(s).key,'river');
+    s.places.camp={id:'camp',name:'Watchfires',kind:'site',parent:'test',wildCamp:{},tags:[]};
+    s.scene.at='camp';
+    assert.equal(view(s).key,'river');
+    s.places.test.atlas='vale-02a';
+    assert.equal(view(s).key,'forest');
 });
 
 test('Stage III | gate, passage and great hall stay distinct, concealed or absent guards never affect the plate',()=>{

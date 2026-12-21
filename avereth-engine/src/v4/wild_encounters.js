@@ -79,6 +79,10 @@ function roster(s,content,actors) {
     return events;
 }
 
+// Public props of the witnessed skirmish. Keep the written evidence and
+// the stage in agreement even on a reload before the helper has a sheet.
+export const skirmishProp = role => ({archer:'bow',mage:'rune book',swordsman:'sword',swordswoman:'sword'})[role];
+
 // Someone else is already holding off this particular pack. Their deed
 // grants neither party membership nor assistance in unrelated fights.
 function skirmish(s,content,found,foes) {
@@ -88,7 +92,7 @@ function skirmish(s,content,found,foes) {
     const name=names?.[female?'female':'male']?.[0] || null;
     const role=['archer',female?'swordswoman':'swordsman','mage'][draw(s,id+'|class',0,2)];
     const who=name || 'An adventurer';
-    const evidence=`${who} is holding off the ${first.species} with a ${role==='archer'?'bow':role==='mage'?'rune book':'sword'}.`;
+    const evidence=`${who} is holding off the ${first.species} with a ${skirmishProp(role)}.`;
     const entity={id,kind:'npc',template:first.level>=15?'experienced_adventurer':'adventurer',name,role:'adventurer',created:stamp(s),
         level:first.level,status:'alive',at:s.scene.at,location:s.scene.location,
         descriptors:['adventurer',role],traits:role,card:{},source:{kind:'engine',why:'skirmish'}};

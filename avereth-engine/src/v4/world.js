@@ -35,7 +35,7 @@ import { applyEvent } from '../state.js';
 import { clone, normText, slug, hash32, formatClock } from '../util.js';
 import { trainingOfferWhy } from './growth.js';
 import { deriveCharacter } from '../derived.js';
-import { reportToEvents, makeResolver, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
+import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 import { conflictReference, helperRefusal } from './fight_help.js';
 import { helperNow } from '../combat.js';
@@ -45,7 +45,7 @@ import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anch
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
-import { mayOpenFight, mayTake, attackCommitted } from './envelope.js';
+import { mayOpenFight, mayTake, attackCommitted, conflictsWithPcTarget } from './envelope.js';
 import { fitsDanger } from './pulse_encounter.js';
 import { soughtMatch, CAUSE_SHORT, motifOf, huntOwed } from './pulse.js';
 import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
@@ -674,7 +674,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // that feature for the rest of the reply – a way it bars (passage.feature) is barred by it, whatever its display name
     const featureRefs = new Map();
     const hostileRefs = new Set(fw.accept.filter((d) => d.type === 'hostile').flatMap((d) => d.by || []).map((x) => normText(x)));
-    const joinedByNew = new Set();
+    const declined = new Set();
     const bornHere = new Set(); // the people and creatures this answer introduces (an ambush is the world's move)
     // K1 (pilot 01 B1): the creatures this answer bound to the slot DUNGEON AHEAD reserved for THIS turn (living.js
     // slotForNew, x.ahead.turn): the Dungeon's own foes, governed by its slot and envelope rules, not by PULSE's refusal
@@ -689,6 +689,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const pulse = auth.pulse || null;
     const pulseHostile = new Set(), pulseAttackers = new Set();
     const regionalDanger = pulse?.kind === 'danger' && pulse.encounter;
+    const local = pulse?.governs && !pulse.open && pulse.exposure === 'scene' && pulse.localInitiative;
+    const arriving = (id) => bornHere.has(id) || pulseArrivedNpcs.has(id) ||
+        (s.entities[id]?.kind === 'creature' && !state.scene.present.includes(id) && !boundAtStart.has(id));
     // .278 B1 (1D, U6, GPT-B-03): the group of the danger that cut his pause short may come on the camp unseen only where
     // no watch saw it in time (pulse.interrupt.watch.seen, decided before the story): then it is concealed from him and
     // its attack is an Ambush (combat.js, Core #24); seen in time it stays in plain sight. The reply's unseen counts
@@ -889,17 +892,28 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!corrections.includes(correction)) corrections.push(correction);
     };
     // the World Envelope at this step (docs/ARCHITECTURE_GEN35.md §2.3): may this actor turn on Alaric of its own accord?
-    const envelopeAllows = (id, d) => {
-        if (typeof id !== 'string' || !s.entities[id] || !['npc', 'creature'].includes(s.entities[id].kind)) { grant('envelope.fight'); return true; } // the V3 rules refuse unknown attackers
-        // PULSE package A (src/v4/pulse.js, plan §6 A): in a turn PULSE governs, nobody the reply brings in turns on him
-        // unless the turn's window is open for DANGER (then one group) - on a leg as anywhere else. First the contact he
-        // actively sought this turn (an authorized GO or a successful search, §5.8), at the place he actually reached:
-        // it follows the envelope as ever, before any road or window rule. Whoever was there before is not touched.
-        if (pulse?.governs && (bornHere.has(id) || pulseArrivedNpcs.has(id)) && (!s.encounter || regionalDanger) && !aheadBorn.has(id)) {
+    const checkAttack = (id, d) => {
+        // V3 also accepts a free description and may create an attacker from it.
+        // On this path only a resolved actor in the final scene may commit.
+        const actor = s.entities[id];
+        if (!['npc', 'creature'].includes(actor?.kind) || !presentHere(id) || statusOf(s, id) === 'dead') {
+            reject(d, 'attack_actor', 'an attack needs an identified living actor here');
+            return false;
+        }
+        let reserve = null;
+        // A sought contact where he really reached it keeps its exception.
+        // Otherwise new attackers need a bound danger or the narrower local
+        // permission. Reserve a place only after a real attack is established.
+        if (pulse?.governs && arriving(id) && (!s.encounter || regionalDanger) && !aheadBorn.has(id)) {
             if (!soughtMatch(s, content, [...(pulse.sought || []), ...(pulse.hunts || [])], id)) {
                 const g = s.entities[id].group || (s.entities[id].kind === 'npc' ? 'people' : id);
-                const fits = fitsDanger(s, regionalDanger, s.entities[id], pulseAttackers);
-                if (!(fits && pulse.open && pulse.kind === 'danger' && (!pulseHostile.size || pulseHostile.has(g)))) {
+                const fits = fitsDanger(s, regionalDanger || local, actor, pulseAttackers);
+                const lone = local && local.at === s.scene.at && !s.scene.passage && !s.encounter && !actor.group &&
+                    actor.profile?.type === 'normal' && !actor.variation && actor.threat !== false &&
+                    actor.species === local.group.species && !actor.slot && !actor.special &&
+                    !s.scene.concealed?.includes(id) && !s.scene.present.some(other =>
+                        other !== id && s.entities[other]?.species === actor.species && statusOf(s, other) !== 'dead');
+                if (!(fits && (lone || (pulse.open && pulse.kind === 'danger')) && (!pulseHostile.size || pulseHostile.has(g)))) {
                     const travel = pulse.exposure === 'travel';
                     const why = !fits ? 'outside the local group or its size' : pulse.open && pulse.kind === 'danger' ? 'only one hostile group was authorized' : travel ? 'this leg of the road was uneventful' : 'no new attacker was authorized in this scene';
                     reject(d, travel ? 'road' : 'pulse', `${id} does not turn on Alaric: ${why}`);
@@ -909,8 +923,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     if (!corrections.includes(correction)) corrections.push(correction);
                     return false;
                 }
-                pulseHostile.add(g);
-                pulseAttackers.add(id);
+                reserve = g;
             }
         } else if (!pulse?.governs && auth.road === 'quiet' && bornHere.has(id) && !s.encounter) {
             // Patch 5 (older campaigns, commands.js roadLine): on a leg the engine gave as uneventful nobody the reply
@@ -920,27 +933,46 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!corrections.includes(correction)) corrections.push(correction);
             return false;
         }
+        if (actor.surrendered_to || actor.custody || actor.fled || actor.expired || s.scene.concealed?.includes('pc') ||
+            ['unaware', 'suspicious'].includes(s.scene.awareness[id]) || s.scene.positions[id]?.cover === 'full' ||
+            conflictsWithPcTarget(d)) {
+            reject(d, 'attack_commitment', id + ': no perceived, available attack on Alaric');
+            return false;
+        }
         const v = mayOpenFight(s, content, id, { newInAnswer: bornHere.has(id), c: cPath });
         if (v.ok) {
-            const actor = s.entities[id];
-            const aliases = [actor.name, sceneHandle(s, content, id), ...[...refs].filter(([, who]) => who === id).map(([ref]) => ref)];
+            const peers = s.scene.present.filter(who => who !== id && who !== 'pc');
+            const handles = who => {
+                const e = s.entities[who], handle = sceneHandle(s, content, who);
+                const short = e?.kind === 'creature' && / [A-Z]$/.test(handle) ? handle.split(' ').slice(-2).join(' ') : null;
+                return [e?.name, handle, short].filter(Boolean);
+            };
+            const aliases = [...handles(id), ...[...refs].filter(([, who]) => who === id).map(([ref]) => ref)];
             if (!actor.name || actor.kind === 'creature') {
                 const anchor = content.anchors.get(actor.anchor || actor.profile?.anchor);
-                aliases.push(actor.species, actor.descriptors?.[0], ...(anchor?.aliases || []));
+                const same = anchor ? peers.filter(who => s.entities[who]?.anchor === anchor.id) : [];
+                if (!same.length) aliases.push(actor.species, actor.descriptors?.[0], ...(anchor?.aliases || []));
                 const kind = actor.species?.split(/\s+/).at(-1);
-                if (kind) aliases.push(kind, `${kind}s`);
+                if (kind && !same.length) aliases.push(kind);
+                if (kind && actor.group && same.every(who => s.entities[who].group === actor.group))
+                    aliases.push(kind.endsWith('f') ? kind.slice(0, -1) + 'ves' : kind + 's');
                 for (const desc of actor.descriptors || []) if (/^[a-z]+(?:_[a-z]+)+$/i.test(desc)) aliases.push(desc.replace(/_/g, ' '), desc.split('_').at(-1));
                 if (actor.group) aliases.push(actor.group.split(/[._\s]/).at(-1));
                 for (const [ref, ids] of groups) if (ids.includes(id)) aliases.push(ref.replace(/^[a-z]+\./, '').replace(/_/g, ' '));
                 // A collective noun still goes through the existing group identity/scope gate first.
-                if (actor.group) aliases.push(...GROUP_WORDS);
+                if (actor.group && !peers.some(who => s.entities[who]?.group && s.entities[who].group !== actor.group))
+                    aliases.push(...GROUP_WORDS);
             }
-            const otherActors = s.scene.present.filter((who) => who !== id && who !== 'pc').flatMap((who) => [s.entities[who]?.name, sceneHandle(s, content, who)]).filter(Boolean);
-            if (!attackCommitted(prose, d.evidence, aliases, otherActors)) {
+            const otherActors = peers.flatMap(handles);
+            if (!attackCommitted(prose, d.evidence, aliases, otherActors, { danger: !!(pulse?.open && pulse.kind === 'danger') })) {
                 reject(d, 'attack_commitment', `${id}: no immediate attack established in this reply`);
-                const correction = `${entityLabel(s, id)} has not committed an attack. Threats, demands and raised weapons leave negotiation and Alaric's next choice open; no attack or damage was booked.`;
+                const correction = `${entityLabel(s, id)} has not committed an attack on Alaric. A threat or fighting someone else leaves his next choice open.`;
                 if (!corrections.includes(correction)) corrections.push(correction);
                 return false;
+            }
+            if (reserve) {
+                pulseHostile.add(reserve);
+                pulseAttackers.add(id);
             }
             grant('envelope.fight'); return true;
         }
@@ -953,6 +985,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const correction = `${label} did not turn on Alaric in the last reply (${v.why}); no fight started. ${v.rule === 'provoked_only' ? 'Only harm, or hostility the story first shows them act on (not words alone), turns them against him.' : 'An animal like this one attacks only when cornered or within reach.'}`;
         if (!corrections.includes(correction)) corrections.push(correction);
         return false;
+    };
+    const envelopeAllows = (id, d) => {
+        const ok = checkAttack(id, d);
+        if (!ok) declined.add(id);
+        return ok;
     };
     // .281 Etappe 11 (C-1; ENT-309, ENT-314): what of a reported fight stance or regard note the reply really shows: the
     // person (a living person here who has noticed him), their own conduct or words in the reply (knowledge.js shownBy),
@@ -980,6 +1017,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .282 K4 (S11, GPT-281-E11-01/C.2, P1): and what it shows must be that stance: their own deed aimed at him or his
         // side for hostile, a pledge or deed not denied for ally/stand_down (knowledge.js stanceShown); otherwise social
         const side = Object.values(s.party?.members || {}).filter((m) => m.mode !== 'left').map((m) => m.who);
+        if (d.kind === 'hostile' && conflictsWithPcTarget(d)) return 'the stated target is not Alaric';
         const shown = stanceShown(s, who, prose, d.evidence, d.kind, side);
         if (!shown.ok) return `${entityLabel(s, who)}: the evidence does not show their own ${d.kind === 'hostile' ? 'hostile deed' : 'stance'} (${shown.why})`;
         // .282 GPT-282-R1: and the stance itself, by the engine's own readers. Hostile: an attack of theirs (envelope.js
@@ -994,10 +1032,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const around = aroundOf(d.evidence);
         // the others here: an attack of theirs on one of them is no attack on him (his side excepted)
         const others = s.scene.present.filter((x) => x !== who && x !== 'pc' && !side.includes(x)).flatMap((x) => [s.entities[x]?.name, sceneHandle(s, content, x)]).filter(Boolean);
-        const attacks = labels.length > 0 && attackCommitted(around, null, labels, others);
+        const attacks = labels.length > 0 && attackCommitted(around, null, labels, others, { targets: side.map(id => sceneHandle(s, content, id)) });
         if (d.kind === 'hostile' && !attacks)
             return `${entityLabel(s, who)}: the evidence shows no attack of theirs (a look, a word, a threat or a raised weapon is no hostile deed that may open violence)`;
-        const fightsForHim = labels.length > 0 && attackCommitted(around, null, labels, []) && !/\b(?:at|on|into|toward|towards)\s+(?:alaric|him)\b/i.test(around);
+        const fightsForHim = labels.length > 0 && attackCommitted(around, null, labels, others, { againstOther: true }) && !/\b(?:at|on|into|toward|towards)\s+(?:alaric|him)\b/i.test(around);
         if (d.kind==='ally' && fightsForHim) helperDeeds.add(d);
         if (d.kind === 'ally' && !fightsForHim && !STANCE_PLEDGE.test(deed))
             return `${entityLabel(s, who)}: the evidence shows no pledge or deed of theirs on his side (ordinary words are no alliance)`;
@@ -1018,9 +1056,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         return null;
     };
     let calls = 0;
-    const v3 = (report, d) => {
+    const v3 = (report, d, reinforcements = []) => {
         calls += 1;
-        const r = reportToEvents(report, s, content, { msg, prose, idTag: `d${d?.seq ?? 0}${calls > 1 ? `_${calls}` : ''}` });
+        const r = reportToEvents(report, s, content, { msg, prose, reinforcements, idTag: `d${d?.seq ?? 0}${calls > 1 ? `_${calls}` : ''}` });
         r.events.forEach(emit);
         for (const x of r.rejected) reject(d, 'world_rule', x.reason);
         return r;
@@ -1446,17 +1484,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // last pack, one left far behind): the V3 rules would take it for that one, and the newcomer would be lost
             // Patch 7.2B (live Glimmerdeep: the twelfth beetle of a swarm of eleven living, one dead, was numbered 12, the ref
             // of beetle L, and taken for it): a ref the engine numbers for a newcomer names no creature that exists at all
-            const numbered = own.length > 0 || count > 1;
+            // A counted single named by an extractor key like 'pack' is
+            // still an individual for both combat and the UI's target list.
+            const numbered = own.length > 0 || count > 1 || (kind === 'creature' && isGroup(content, ref));
+            if (numbered && ref === d.ref) ref += ' 1';
             for (let n = count + 1; kind === 'creature' && n < count + 64 && (entries.some((x) => normText(x.ref) === normText(ref)) || (numbered ? takenRef(ref) : absentRef(ref))); n++) ref = `${d.ref} ${n}`;
             const member=hit?.slot.roster?.[i-1];
             entries.push(kind === 'npc'
-                ? { ref, kind: 'npc', name: d.name || undefined, anonymous: !d.name, desc: [...(d.role ? [d.role] : []), ...(d.desc || [])], traits: (d.desc || []).join(', '), band: d.band || undefined, ...(d.newcomer ? { newcomer: true } : {}) }
+                ? { ref, kind: 'npc', template: d.role ? templateFor(content, d.role)?.id : undefined, name: d.name || undefined, anonymous: !d.name, desc: [...(d.role ? [d.role] : []), ...(d.desc || [])], traits: (d.desc || []).join(', '), band: d.band || undefined, ...(d.newcomer ? { newcomer: true } : {}) }
                 : { ref, present: d.present !== false, kind: 'creature', name: undefined, species: member?.species || d.species, anchor: member?.anchor || d.anchor, desc: sightAt ? [d.desc[i-1]] : member ? [member.species] : spread && d.desc?.length === count ? [d.desc[i - 1]] : d.desc || [], band: member?.band || bandOf(i) || unplaced });
         }
-        const joins = !regionalDanger && kind === 'creature' && d.present !== false && s.encounter && hostileRefs.has(normText(d.ref));
-        if (joins) grant('envelope.fight'); // introduced by this reply: an ambush or a reinforcement is the world's move
-        const r = entries.length ? v3({ new: entries, ...(joins ? { combat: entries.map((e) => ({ by: e.ref })) } : {}) }, d) : { events: [], accepted: [] };
-        if (joins) joinedByNew.add(normText(d.ref));
+        const joins = kind === 'creature' && d.present !== false && s.encounter && hostileRefs.has(normText(d.ref));
+        const r = entries.length ? v3({ new: entries }, d, joins ? entries.map(e => e.ref) : []) : { events: [], accepted: [] };
         const created = r.events.filter((e) => e.t === 'entity.created').map((e) => e.d.entity.id).filter((id) => !before.has(id));
         if (d.present !== false) for (const id of created) bornHere.add(id);
         // Arch-Paket 2 (§13.5): a person of a place-bound role belongs to the place they were met at
@@ -2031,15 +2070,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Arch-P4 (§13.5): a person line becomes its steps at its own line, read against the state there (identity, then presence)
     const scouted = cPath && outcome.search_checks?.find(x=>x.expedition?.kind==='camp' && x.at===s.scene.at)?.expedition.at;
     function* lines() {
+        // Validate commitments against the whole visible cast, final positions
+        // and awareness. A late position/aware line cannot bypass the gate.
+        const attacks = [];
         for (const { d } of steps) {
             if (!allowed.has(d)) continue;
             if (scouted && scoutingEcho(s,s.places[scouted],d)) {
                 snap(d,'camp_sighting','Scouted from outside. The recorded garrison stays at the camp.');
                 continue;
             }
-            if (d.type === 'person' && !d.who) yield* personSteps(d);
+            if (d.type === 'hostile' || (d.type === 'intent' && d.intent === 'attack')) attacks.push(d);
+            else if (d.type === 'person' && !d.who) yield* personSteps(d);
             else yield d;
         }
+        yield* attacks;
     }
     for (const d of lines()) {
         step = { kind: 'delta', type: d.type, seq: d.seq ?? 0, granted: new Set() };
@@ -2446,6 +2490,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const whos = wr.ids.filter(cPath ? presentHere : (who) => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d)); // Patch 7.2B: a group only with scope all
                 if (!whos.length && cPath) { const named = wr.ids.filter((x) => typeof x === 'string' && s.entities[x]); if (named.length) snap(d, 'presence', `${named.map((x) => entityLabel(s, x)).join(', ')} not here: awareness is only of those present`); }
                 if (!whos.length) break;
+                if (d.level === 'aware' && s.scene.concealed?.includes('pc')) {
+                    snap(d, 'engine_owned', 'the engine still has Alaric concealed');
+                    break;
+                }
                 const wary = d.level === 'unaware' ? whos.filter(who=>recentlyAlert(s,who,content)) : [];
                 if (wary.length) {
                     reject({ ...d, who: wary.length === whos.length ? d.who : wary }, 'engine_owned', `${wary.map((x) => entityLabel(s, x)).join(', ')} fought Alaric or watched his fight a short while ago and is still aware of him`);
@@ -2461,7 +2509,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Patch 7.2B: a group only with scope all; an attack of a group the engine cannot tell apart is not booked
                 const r = whoOf(d, d.who);
                 if (r.kind === 'unclear' && d.intent === 'attack') unbooked(d.who, r.why);
-                const whos = r.ids.filter((who) => !(d.intent === 'attack' && (!s.encounter || regionalDanger) && !envelopeAllows(who, d)));
+                const whos = r.ids.filter((who) => !(d.intent === 'attack' && s.encounter?.combatants?.[who]?.side !== 'hostile' && !envelopeAllows(who, d)));
                 if (!whos.length) break;
                 grant('narrated_intent');
                 v3({ intent: whos.map((who) => ({ who, intent: d.intent })) }, d);
@@ -2476,9 +2524,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const other = new Set(fw.accept.filter((x) => x.type === 'intent' && x.intent !== 'attack').flatMap((x) => resolveRef(s, content, x.who, { scope: 'all', evidence: null, prose, groups, refs, single: mapRef }).ids));
                 const by = (d.by || []).flatMap((x) => {
                     const r = whoOf(d, x);
-                    if (r.kind === 'unclear') { if (!joinedByNew.has(normText(x))) unbooked(x, r.why); return []; }
+                    if (r.kind === 'unclear') { unbooked(x, r.why); return []; }
                     return r.kind === 'all' ? r.ids.filter((id) => !other.has(id)) : r.ids;
-                }).filter((x) => !joinedByNew.has(normText(x)));
+                });
                 // who turns on Alaric: inside the World Envelope at this step (an attitude the reply lowered before is
                 // a cause); outside it nobody attacks, the next engine block says why
                 const left = by.filter((x) => !(typeof x === 'string' && s.encounter?.combatants?.[x])).filter((x) => envelopeAllows(x, d));
@@ -3463,7 +3511,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         bindPartyEquipment(s,content,member.who,emit);
     }
     const fightFrom = events.length;
-    const opened = openCommitted(s, content, dice, emit, { hold: false, c: cPath });
+    // A refusal, lack of perception or an attack on a third person
+    // cannot turn into a commitment through a group mate's attack.
+    const leadingGroups = new Set((s.pending_combat || []).map(p => s.entities[p.by]?.group).filter(Boolean));
+    if (leadingGroups.size) for (const id of s.scene.present) {
+        const e = s.entities[id];
+        if (!leadingGroups.has(e?.group) || s.pending_combat.some(p => p.by === id)) continue;
+        const others = s.scene.present.filter(x => x !== id && x !== 'pc')
+            .flatMap(x => [s.entities[x]?.name, sceneHandle(s, content, x)]).filter(Boolean);
+        if (['unaware', 'suspicious'].includes(s.scene.awareness[id]) ||
+            attackCommitted(prose, null, [e.name, sceneHandle(s, content, id)], others, { againstOther: true })) declined.add(id);
+    }
+    const opened = openCommitted(s, content, dice, emit, { hold: false, c: cPath, exclude: [...declined] });
     if (cPath && opened?.records?.length) latch();
     if (opened) opened.from = fightFrom;
     if (cPath && !opened) openEquipmentStock(s, content, emit, (id) => marketOf(s, content, id));

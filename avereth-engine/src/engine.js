@@ -1387,7 +1387,7 @@ function discloseName(s, emit, factId, nameFact, { naming = false } = {}) {
  * message. A commitment during an ACTIVE encounter joins the fixed Turn order.
  * @returns {null|{kind: 'started'|'joined', ids: string[], board: object, records?: object[], ended?: object, levelups?: string[]}}
  */
-export function openCommitted(s, content, dice, emit, { hold = false, c = false } = {}) {
+export function openCommitted(s, content, dice, emit, { hold = false, c = false, exclude = [] } = {}) {
     if (s.mode === 'creation' || s.entities.pc?.status === 'dead' || !(s.pending_combat || []).length) return null;
     const committed = s.pending_combat.map((p) => p.by).filter((by) => s.entities[by] && s.entities[by].status !== 'dead' && s.scene.present.includes(by));
     if (!committed.length) return null;
@@ -1397,7 +1397,7 @@ export function openCommitted(s, content, dice, emit, { hold = false, c = false 
     if (!s.encounter) {
         // Patch 8.1: an attacker's hostile group attacks with it (those unaware of him are none of them: he is not hidden
         // from one that attacks him, and its pack hears it)
-        const group = groupJoiners(s, content, committed, { c });
+        const group = groupJoiners(s, content, committed, { c, exclude });
         ids = uniq([...combatants(s, committed[0], committed), ...group.now, ...group.later]);
         for (const id of ids) materialise(s, content, dice, emit, id);
         enc = initEncounter(s, content, dice, { actor: committed[0], target: 'pc' }, ids.map((id) => ({ id, side: 'hostile' })), `enc.t${s.turn}r`, { c });
@@ -1417,7 +1417,7 @@ export function openCommitted(s, content, dice, emit, { hold = false, c = false 
         enc = clone(s.encounter);
         ids = committed.filter((id) => !enc.combatants[id]);
         if (!ids.length) return null;
-        const group = groupJoiners(s, content, ids, { c, exclude: Object.keys(enc.combatants) });
+        const group = groupJoiners(s, content, ids, { c, exclude: [...exclude, ...Object.keys(enc.combatants)] });
         ids = uniq([...ids, ...group.now, ...group.later]);
         for (const id of ids) {
             materialise(s, content, dice, emit, id);

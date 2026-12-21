@@ -256,7 +256,7 @@ function oneCreature(content, text) {
  * @param {object} [opts] msg = chat index of the reply; prose = the reply's text (names written in it)
  * @returns {{events: object[], accepted: string[], rejected: {item: any, reason: string}[], corrections: string[]}}
  */
-export function reportToEvents(report, state, content, { msg = null, prose = '', idTag = '' } = {}) {
+export function reportToEvents(report, state, content, { msg = null, prose = '', idTag = '', reinforcements = [] } = {}) {
     const events = [];
     const accepted = [];
     const rejected = [];
@@ -378,6 +378,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
     const commitments = arr(report.combat).flatMap((cb) => (typeof cb === 'string' ? [{ by: cb }] : cb && Array.isArray(cb.by) ? cb.by.map((by) => ({ ...cb, by })) : [cb]));
     const refKey = (x) => normText(x).replace(/_/g, ' ');
     const committedRefs = new Set(commitments.filter((cb) => cb && typeof cb.by === 'string').map((cb) => refKey(cb.by)));
+    // V4 introduces a potential reinforcement first. It receives no combat
+    // commitment until a separate hostile line passes the world envelope.
+    for (const ref of reinforcements) committedRefs.add(refKey(ref));
     // new entities
     for (const n of arr(report.new)) {
         if (!n || !n.ref) { reject(n, 'new entity needs a ref'); continue; }

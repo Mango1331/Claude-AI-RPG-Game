@@ -137,9 +137,9 @@ for (const [area,key] of [['Quiet Chase','camp'],['Crownless Horns','ruin']]) {
         const site=rangePreview(s.places[at].atlas)[key];
         assert.ok(wildBrief(s,content,o).includes(site.sign));
         arrivalEvents(s,content,{to:at}).forEach(e=>applyEvent(s,e));
-        const option=wildChoices(s,content).find(x=>x.key===key);
-        assert.ok(option.hint.includes(site.sign));
-        const v=validateActionSelection({id:'s',kind:'wild.search',at,key,label:option.label},s,content);
+        assert.ok(wildChoices(s,content).every(x=>x.key.startsWith('hunt.')&&!x.hint.includes(site.sign)));
+        const option={label:'local landmarks'};
+        const v=validateActionSelection({id:'s',kind:'area.explore',at,tracks:false},s,content);
         assert.ok(v.ok);
         const {state:after,outcome}=playerTurnV4(s,content,option.label,{c:true,msg:24,commands:v.mapped.commands});
         assert.equal(wildBrief(after,content,outcome),'');

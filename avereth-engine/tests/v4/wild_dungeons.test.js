@@ -33,9 +33,12 @@ async function region(name='Crownless Horns') {
     return local(s,arrivalEvents(s,c,{to:trip.id}));
 }
 
+function surveyCommand(s,pick){
+    return playerTurnV4(s,c,'local landmarks',{c:true,msg:s.turn+1,commands:validateActionSelection(pick,s,c).mapped.commands});
+}
 function survey(s) {
-    const {key,label}=wildChoices(s,c).find(x=>x.key==='ruin');
-    const pick={kind:'wild.search',at:s.scene.at,id:'survey',key,label};
+    const label='local landmarks';
+    const pick={kind:'area.explore',at:s.scene.at,id:'survey',tracks:false};
     const check=validateActionSelection(pick,s,c);
     assert.ok(check.ok);
     const r=playerTurnV4(s,c,label,{c:true,msg:s.turn+1,commands:check.mapped.commands});
@@ -82,7 +85,8 @@ test('Remote survey spends time and reveals a reachable gate, no teleport, clear
     assert.deepEqual(state.entities.pc.sheet,s.entities.pc.sheet);
     assert.deepEqual(state.dungeons,s.dungeons);
     assert.deepEqual(local(structuredClone(s),JSON.parse(JSON.stringify(events))),state);
-    assert.equal(validateActionSelection(pick,state,c).ok,false);
+    const again=surveyCommand(state,pick);
+    assert.ok(!again.events.some(e=>e.t==='place.created' && e.d.place.ruin));
     assert.equal(discoverDungeon(state,c,rangeAt(state,c)),null);
     const city=(await campaign(c)).state();
     assert.equal(discoverDungeon(city,c,rangeAt(s,c)),null);

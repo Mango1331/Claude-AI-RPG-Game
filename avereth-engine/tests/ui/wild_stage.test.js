@@ -17,7 +17,7 @@ import {rig,rigType} from '../../src/ui/stage/rig.js';
 import {atlasPlaces} from '../../src/v4/geography.js';
 import {wildEncounter} from '../../src/v4/wild_encounters.js';
 import {rangeAt,rangePreview} from '../../src/v4/ranges.js';
-import {rangeRumour, searchDraft} from '../../src/ui/stage/wild.js';
+import {searchDraft} from '../../src/ui/stage/wild.js';
 import {indexSheets,projectAtlas} from '../../src/ui/stage/world/projection.js';
 import {huntingGrounds} from '../../src/ui/stage/world/grounds.js';
 import {atlasModel} from '../../src/ui/stage/atlas-model.js';
@@ -89,34 +89,18 @@ test('Hunting grounds · public, ranked, filtered, restricted to visited countri
     }
     assert.ok(list({rank:'start'}).length);
     assert.ok(list({rank:'start'}).every(r=>r.high<=3 && r.risk<=2));
-    for (const sign of ['smoke','stone','pack','hunters']) assert.ok(list({sign}).length);
-    const reports=list({sign:'smoke'}), camp=rangePreview(atlas).camp;
+    const reports=list({}),camp=rangePreview(atlas).camp;
+    assert.deepEqual(list({sign:'smoke'}),reports);
     assert.ok(reports.some(r=>r.id===atlas));
     for(const hidden of [camp.leader,camp.name,camp.sign]) assert.ok(!JSON.stringify(reports).includes(hidden));
 });
 
-test('Hunting grounds · one population must support the requested rank and pack size',()=>{
-    // Blind Facets has a lone E and F packs. Twilight Downs supports both ranks in groups.
-    const db=Object.fromEntries(['cael-02a','cael-10d'].map(id=>[id,{id,n:rangePreview(id).name,guide:true}]));
-    const model={db,visited:new Set(['cael']),chain:()=>['world','cael']};
-    const list=filter=>huntingGrounds(model,content,'cael',filter).map(row=>row.id).sort();
-    assert.deepEqual(list({rank:'E'}),Object.keys(db));
-    assert.deepEqual(list({sign:'pack'}),Object.keys(db));
-    assert.deepEqual(list({rank:'F',sign:'pack'}),Object.keys(db));
-    assert.deepEqual(list({rank:'E',sign:'pack'}),['cael-10d']);
-});
-
 test('Field guide · no camp contents in public directions, no remote or busy drafts',()=>{
     const before=structuredClone(field), region=rangeAt(field,content);
-    const rumour=rangeRumour(atlas);
-    assert.ok(rumour.includes('smoke'));
-    for(const secret of [region.camp.name,region.camp.leader,region.camp.sign,...region.populations.map(o=>o.species)])
-        assert.ok(!rumour.includes(secret));
-    assert.equal(rangeRumour('unknown'),'');
     const book=atlasModel(field,content);
     const choices=book.entries.get(at).searches;
     assert.ok(choices.some(o=>o.key.startsWith('hunt')));
-    assert.ok(choices.some(o=>o.key.startsWith('camp')));
+    assert.ok(choices.every(o=>o.key.startsWith('hunt.')));
     assert.ok([...book.entries.values()].every(p=>p.here || !p.searches.length));
     assert.deepEqual(field,before);
     const sent=[];
@@ -208,9 +192,9 @@ test('Hunt & scout · dismiss without sending, then choose the same draft from s
     await page.getByRole('button',{name:'Beginner'}).click();
     assert.match(await page.locator('.ground').first().innerText(),/Lv 1/);
     await page.getByRole('button',{name:'Rank F'}).click();
-    await page.getByRole('button',{name:'Old stone'}).click();
+    assert.equal(await page.locator('[data-sign]').count(),0);
     const target=page.locator('.ground').first();
-    assert.match(await target.innerText(),/old stonework/);
+    assert.doesNotMatch(await target.innerText(),/old stonework|smoke|packs/i);
     const estimate=(await target.innerText()).match(/(\d+) min/);
     assert.ok(estimate);
     await target.click();

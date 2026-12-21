@@ -329,3 +329,21 @@ test('U41 | renaming a defeated member and marking it peaceful does not recreate
     const ok=apply(s,{...line,species:'bat',anchor:'bird'});
     assert.ok(ok.events.some(e=>e.t==='entity.created' && e.d.entity.species==='bat'));
 });
+
+test('U42 · only a reported company reacts, never species alone',async()=>{
+    const {groupJoiners}=await import('../../src/v4/group_combat.js');
+    const line={type:'creature',ref:'scout',life:'alive',species:'grain imp',anchor:'goblin',threat:false,here:true};
+    for (const [extra,linked] of [[{},false],[{together:'scout'},true],[{ref:'scout_others'},true],[{ref:'scout_others',more:true},false]]) {
+        const {state:s,rejected}=apply(base,line,{...line,ref:'strangers',count:2,...extra});
+        assert.deepEqual(rejected,[]);
+        const [lead,a,b]=s.scene.present.filter(id=>s.entities[id].kind==='creature');
+        assert.ok(b);
+        const react=()=>groupJoiners(s,c,[lead],{c:true,pcAttacks:true});
+        assert.deepEqual(groupJoiners(s,c,[lead],{c:true}).now,[]);
+        assert.deepEqual(react().now,linked?[a,b]:[]);
+        s.scene.positions={[lead]:{cluster:'west'},[a]:{cluster:'east'},[b]:{cover:'full'}};
+        assert.deepEqual(react().now,[]);
+        s.scene.positions={};s.scene.concealed=['pc'];s.scene.awareness={[a]:'unaware'};
+        assert.deepEqual(react().later,linked?[a]:[]);
+    }
+});

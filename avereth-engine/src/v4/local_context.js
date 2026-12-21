@@ -97,7 +97,7 @@ export function localPops(s,goals,input) {
     return chosen;
 }
 
-// The map supplies the same sign as the field menu. The site, its occupants
+// A sign belongs to the field, never to the public map. The site, its occupants
 // and the decision to approach are separate. A booked site replaces its sign.
 function fieldLead(s,at,place) {
     const range=rangePreview(place.atlas);
@@ -108,7 +108,7 @@ function fieldLead(s,at,place) {
             (range.camp ? p.wildCamp : p.ruin?.range===range.atlas));
         if (site) return knownPlace(s,site.id)
             ? `Already mapped nearby: ${site.name}. Approach is a separate choice. No local presence implied.` : '';
-        return `Possible ${range.camp?'watchfire':'masonry'} clue: ${sign}. Leave its source and occupants for scouting. Never replace a taken find.`;
+        return `Possible ${range.camp?'watchfire':'masonry'} clue: ${sign}. Keep the source beyond the sign until explored. Never replace a taken find.`;
     }
     if (skirmishSite(s,range,at))
         return 'A clash involving other travellers may carry from a clear direction. Leave following it to him.';
@@ -134,6 +134,17 @@ function firstView(s,content,at,place,terrain,travel) {
 // nor permission to attack. A free step can be an ordinary "other" action.
 export function wildBrief(s, content, outcome) {
     const auth=outcome.auth, pulse=auth?.pulse;
+    // A trace can refer to an actual local opportunity. Never put a
+    // destination clue on a halted road or reveal its name in advance.
+    if (pulse?.governs && pulse.open && pulse.kind==='trace' && !pulse.halt &&
+        !s.encounter && !auth.rest && !outcome.search_checks?.length) {
+        const to=auth.gos?.length===1 ? auth.gos[0].to : !auth.gos?.length ? s.scene.at : null;
+        const p=s.places[to];
+        if (p?.atlas && ['region','wilderness'].includes(p.kind) && !dungeonOf(s,to)) {
+            const lead=fieldLead(s,to,p);
+            return lead ? (to===s.scene.at?'Here. ':'Only on arrival. ')+lead : '';
+        }
+    }
     if (!pulse?.governs || pulse.open || pulse.halt || pulse.sought?.length || pulse.hunts?.length ||
         s.encounter || s.pending_combat?.length || s.scene.threats?.length || s.scene.passage ||
         outcome.interp_failed || outcome.resolutions?.some(r=>['pending','refused','clarify'].includes(r.status))) return '';

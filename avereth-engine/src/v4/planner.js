@@ -38,7 +38,7 @@ import { fieldOptions } from './field.js';
 
 import { wildChoices } from './wild_search.js';
 
-export const PLANNER_VERSION = 'plan-c2.4';
+export const PLANNER_VERSION = 'plan-c2.5';
 
 export const MECH_TYPES = ['secure','use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'field', 'other', 'clarify'];
 
@@ -171,7 +171,7 @@ const FIGHT_RULES = [
     'Use one command per decision in order (seq 1, 2, …). Return {"commands":[]} when he takes no action.',
 ].join('\n');
 
-export const RELATION_RULE = 'go.relation: approach only when he sets a limit or goes to a standpoint (up to it, he stays outside); reach to go to a place or something shown; enter to go in through an entrance; exit to go out of a building, room or Dungeon part (to: the place he comes out into); search to search the area or follow a track here, also for a business (never also an activity search); continue to go on along his stored way. A question about a place, a way or a business is no go and no search. Every message in which he himself changes where he is now has its go, however short: stepping in or back out (enter, exit, also through the door right here), walking, running or climbing over to something or someone shown (reach or approach), going along with someone he agrees to follow (guide). "I step out of X and cross to Y" is exit out of X, then a go to Y. What he does on getting there is a command of its own. after is only something he waits for, never a time limit ("before the bell", "by noon").';
+export const RELATION_RULE = 'go.relation: approach only when he sets a limit or goes to a standpoint (up to it, he stays outside); reach to go to a place or something shown; enter to go in through an entrance; exit to go out of a building, room or Dungeon part (to: the place he comes out into); search to search the area or follow a track here, also for a business (never also an activity search); continue to go on along his stored way, or with to.scene for sustained exploration deeper within the current wilderness. For a few steps use approach. A question about a place, a way or a business is no go and no search. Every message in which he himself changes where he is now has its go, however short: stepping in or back out (enter, exit, also through the door right here), walking, running or climbing over to something or someone shown (reach or approach), going along with someone he agrees to follow (guide). "I step out of X and cross to Y" is exit out of X, then a go to Y. What he does on getting there is a command of its own. after is only something he waits for, never a time limit ("before the bell", "by noon").';
 
 // Arch-Paket 4 (Fachplan §13.6): a target without a catalog id – read in this call, from the end of the last reply (RECENT);
 // the engine checks state and identity only (src/v4/unlisted.js)
@@ -292,7 +292,7 @@ export function plannerUser(ctx, text, { recent = '' } = {}) {
     const L = [catalogText(ctx.catalog)];
     if (ctx.journeyTarget && !ctx.fight) L.push(`His earlier journey stopped short of ${ctx.journeyTarget}. If he now chooses to travel on to that destination, book GO to that ID. A local stop, a different chosen destination or no movement does not resume the journey.`);
     if (ctx.negotiationText) L.push(ctx.negotiationText);
-    if (ctx.expeditions?.length) L.push('LOCAL SEARCHES: for a single dedicated hunt of that species or following that exact sign, activity kind search, copy the matching label into what. A group hunt only when he explicitly seeks a group. For ordinary looking, tracks, talk, travel, duration or unrelated searches keep his own focus.', ...ctx.expeditions.map(o=>o.label+' ('+o.hint+')'));
+    if (ctx.expeditions?.length) L.push('LOCAL SEARCHES: for a dedicated hunt copy only the species label into activity kind search, what. Numbers, levels and leaders are never selectable. For a general survey of the surrounding country use search what "local landmarks". For ordinary looking, tracks, talk, travel, duration or unrelated searches keep his own focus.', ...ctx.expeditions.map(o=>o.label+' ('+o.hint+')'));
     if (ctx.fieldWork?.length) L.push('FIELD WORK (his active Guild contracts; the command field with act and id):', ...ctx.fieldWork.map((f) => `- ${f.act} ${f.target}: ${f.what} (${f.contract})`));
     L.push('KNOWN SKILLS (the only skill ids):');
     for (const s of ctx.skills) L.push(`- ${s.id}: ${s.name} — ${s.text}`);

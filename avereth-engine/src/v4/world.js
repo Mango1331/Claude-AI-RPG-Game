@@ -2678,6 +2678,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // such known moment-to-moment predicates, and never a lasting mark ("lost two fingers", a scar): anything
                 // else said during a fight keeps its lifetime, as everything said outside one (review of 4.2.0)
                 const subject = mapRef(d.s);
+                if (Object.hasOwn(s.places, d.p) || Object.hasOwn(s.threads || {}, d.p)) {
+                    reject(d, 'fact_predicate', 'A place or thread id cannot serve as a relationship.'); break;
+                }
                 if (refusedAccount(d,subject)) break;
                 if (d.p === 'share_terms' && s.entities[subject]?.kind==='npc' && s.party?.members[subject]) {
                     reject(d,'party_agreement','Only a booked party agreement establishes binding shares.'); break;

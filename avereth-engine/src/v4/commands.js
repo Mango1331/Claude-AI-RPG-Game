@@ -1257,6 +1257,26 @@ function searchAnchors(s, place) {
         .filter((x) => x.contract);
 }
 
+function bookExpedition(s,ctx,emit,c,outing) {
+    const {minutes,pop,events,ids,note,kind,label,at}=outing;
+    const result={kind,ids,at,minutes,note};
+    const record={what:label,stat:null,success:true,claimed:true,by:'engine',seq:c.seq,search:true,
+        at:s.scene.at,focus:keyOf(label),sig:placeState(s,s.scene.at),expedition:result,
+        ...(pop ? {hunt:true,quarry:{area:pop.area,population:pop.key,species:pop.species,
+            anchor:pop.anchor,goal:'individual'},result:{kind:'contact',ref:ids[0],ids}} : {})};
+    emit({t:'check.recorded',d:record});
+    ctx.searchChecks.push(record);
+    if (pop && ctx.pulse) pulseSought(ctx,{population:pop.key});
+    emit({t:'time.advanced',d:{minutes,why:'search'}});
+    ctx.auth.booked_min=(ctx.auth.booked_min||0)+minutes;
+    ctx.auth.timeCap=ctx.auth.booked_min;
+    ctx.expectedKeys[String(c.seq)]='activity';
+    events.forEach(emit);
+    return {status:'resolved',cap:minutes,success:true,display:label+' · '+minutes+' min · '+note,
+        line:label+' · '+minutes+' minutes elapsed, now '+formatClock(s.clock.minute)+'. '+note+
+            ' Show this exact find from here. No extra arrivals, movement, rewards or attacks. Leave the decision to Alaric.'};
+}
+
 const HANDLERS = {
     party(s, content, command, ctx, emit, env) {
         if (!env.c) return {status:'refused',line:'Party requires the current campaign rules.'};
@@ -1364,6 +1384,10 @@ const HANDLERS = {
         // The destination the planner wrote stays his choice (L10: a relation it misread ends in a safe partial success, never
         // in another destination or none): a continue or an exit to a place of its own is his way there (reach)
         const plan = !!envx?.c;
+        // Capture the declared local leg before the route resolver normalizes
+        // continue to reach. A stored journey always retains its own clock.
+        const ranging = plan && chosen==='continue' && typeof c.to?.scene==='string' &&
+            !s.scene.approaching && !c.after && !c.within && !s.encounter && ctx.env.commands.length===1;
         const cond = plan ? stepTerms(s, content, c) : {};
         const origin = ctx.auth.gos.at(-1)?.to || s.scene.at;
         const asReach = () => { chosen = 'reach'; c = { ...c, relation: 'reach' }; };
@@ -1450,6 +1474,28 @@ const HANDLERS = {
             // AP-01 (II-B L14, I288): from the open street of a town or the open land of an area, a site of it the story has him
             // step into (a shop, a landmark) is where he is (world.js entryLine); nothing beyond this place is reached
             const open = ['settlement', 'district', 'wilderness', 'region'].includes(s.places[origin]?.kind) && !dungeonOf(s, origin) && envx?.c;
+            if (open && !stealth && !c.after && !c.guide && !c.needs && !s.encounter &&
+                ['region','wilderness'].includes(s.places[origin].kind)) {
+                // A regional sign can be followed by its existing MARK. An
+                // unrelated story thread must keep its own destination.
+                const thread=s.threads?.[mark];
+                if (thread && !s.scene.approaching) {
+                    const trail={seq:c.seq,type:'activity',kind:'search',what:thread.text,mark,quote:c.quote};
+                    const site=expedition(s,content,trail,ctx);
+                    if (site) return bookExpedition(s,ctx,emit,trail,site);
+                }
+            }
+            if (ranging && !mark && !stealth && !c.guide && !c.needs && open && ['region','wilderness'].includes(s.places[origin].kind)) {
+                const survey={seq:c.seq,type:'activity',kind:'search',what:'local landmarks',quote:c.quote};
+                const find=expedition(s,content,survey,ctx);
+                if (find) return bookExpedition(s,ctx,emit,survey,find);
+                const minutes=content.rules.time.engine_clock.exploration_min;
+                emit({t:'time.advanced',d:{minutes,why:'search'}});
+                ctx.auth.booked_min=(ctx.auth.booked_min||0)+minutes;
+                ctx.auth.timeCap=ctx.auth.booked_min+content.rules.time.engine_clock.go_min_same_settlement;
+                return {status:'resolved',reason:'within the place',cap:minutes,
+                    line:'EXPLORES — '+focus.slice(0,120)+' within '+placeName(s,origin)+'. '+minutes+' minutes already elapsed. No journey to another area.'};
+            }
             const reach = open ? `he stays in ${placeName(s, origin)}: where the story has him step into a place of it there (a shop, a landmark), he is there; no place beyond ${placeName(s, origin)} is reached by this step.` : `he stays at ${placeName(s, origin)}; no other place is reached by this step.`;
             return { status: 'resolved', reason: 'within the place', line: `MOVES — to ${focus.slice(0, 120)}, within ${placeName(s, origin)}: ${reach}` };
         }
@@ -1929,25 +1975,7 @@ const HANDLERS = {
                 return denyStay('stay','Choose a separate pause. One continuous plan covers at most 24 hours under the same conditions.');
         }
         const outing = envx?.c && envx.dice && expedition(s,content,c,ctx);
-        if (outing) {
-            const {minutes,pop,events,ids,note,kind,label,at}=outing;
-            const result={kind,ids,at,minutes,note};
-            const record={what:label,stat:null,success:true,claimed:true,by:'engine',seq:c.seq,search:true,
-                at:s.scene.at,focus:keyOf(label),sig:placeState(s,s.scene.at),expedition:result,
-                ...(pop ? {hunt:true,quarry:{area:pop.area,population:pop.key,species:pop.species,
-                    anchor:pop.anchor,goal:'individual'},result:{kind:'contact',ref:ids[0],ids}} : {})};
-            emit({t:'check.recorded',d:record});
-            ctx.searchChecks.push(record);
-            if (pop && ctx.pulse) pulseSought(ctx,{population:pop.key});
-            emit({t:'time.advanced',d:{minutes,why:'search'}});
-            ctx.auth.booked_min=(ctx.auth.booked_min||0)+minutes;
-            ctx.auth.timeCap=ctx.auth.booked_min;
-            ctx.expectedKeys[String(c.seq)]='activity';
-            events.forEach(emit);
-            return {status:'resolved',cap:minutes,success:true,display:label+' · '+minutes+' min · '+note,
-                line:label+' · '+minutes+' minutes elapsed, now '+formatClock(s.clock.minute)+'. '+note+
-                    ' Show this exact find from here. No extra arrivals, movement, rewards or attacks. Leave the decision to Alaric.'};
-        }
+        if (outing) return bookExpedition(s,ctx,emit,c,outing);
         if (c.wildRef) return {status:'refused',reason:'unavailable search',line:'These signs are gone. No time spent.'};
         // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second roll
         // and nothing more to find (src/v4/features.js); another focus or method is a new search

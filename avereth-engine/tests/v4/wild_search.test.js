@@ -24,12 +24,13 @@ function arrive(name){
 for(const [name,mode] of [['Silt Tongue','voices'],['Needle Choir','hunt'],['Quiet Chase','camp']]){
     test('Free expeditions · '+mode+' from a real Atlas destination',()=>{
         const s=arrive(name);
-        const o=wildChoices(s,c).find(x=>x.key.startsWith(mode));
+        const o=mode==='hunt'?wildChoices(s,c)[0]:{label:'local landmarks',hint:mode==='camp'?'30':'15'};
         assert.ok(o,name+JSON.stringify(wildChoices(s,c)));
-        const sel={kind:'wild.search',at:s.scene.at,key:o.key,label:o.label,id:'field'};
+        const sel=mode==='hunt'?{kind:'wild.search',at:s.scene.at,key:o.key,label:o.label,id:'field'}:
+            {kind:'area.explore',at:s.scene.at,tracks:false,id:'field'};
         const v=validateActionSelection(sel,s,c);
         assert.ok(v.ok);
-        for (const patch of [{at:'other'},{key:'loot'},{minutes:1},{label:'boss'}])
+        if(mode==='hunt') for (const patch of [{at:'other'},{key:'loot'},{minutes:1},{label:'boss'}])
             assert.equal(validateActionSelection({...sel,...patch},s,c).ok,false);
         const run=commands=>playerTurnV4(s,c,o.label,{c:true,msg:24,commands});
         const r=run(v.mapped.commands);
@@ -40,7 +41,8 @@ for(const [name,mode] of [['Silt Tongue','voices'],['Needle Choir','hunt'],['Qui
         assert.equal(r.state.scene.at,s.scene.at);
         assert.deepEqual(r.state.quests,s.quests);
         assert.deepEqual(r.state.entities.pc.sheet,s.entities.pc.sheet);
-        assert.ok(!validateActionSelection(sel,r.state,c).ok);
+        if(mode==='hunt') assert.ok(!validateActionSelection(sel,r.state,c).ok);
+        else assert.equal(r.events.filter(e=>e.t==='encounter.started').length,0);
         assert.equal(r.state.clock.minute-s.clock.minute,parseInt(o.hint));
         const text=turnContext(r.state,c,{input:o.label,outcome:r.outcome}).text;
         assert.ok(text.includes(o.label));
@@ -59,18 +61,23 @@ for(const [name,mode] of [['Silt Tongue','voices'],['Needle Choir','hunt'],['Qui
     });
 }
 
-test('Deliberate group hunt · extra time, same local species and level range, no scaled or duplicate foes',()=>{
+test('U42 · only species are selectable and one draw survives replay',()=>{
     const s=arrive('Silt Tongue');
-    const o=wildChoices(s,c).find(x=>x.key.startsWith('pack.'));
+    const choices=wildChoices(s,c),o=choices[0];
+    assert.ok(choices.every(x=>x.key.startsWith('hunt.') && !/Lv |possible/.test(x.hint)));
+    for(const key of ['camp','voices','ruin','pack.1']) assert.ok(!validateActionSelection({
+        kind:'wild.search',id:'s',at:s.scene.at,key,label:o.label},s,c).ok);
     assert.ok(o);
     const sel={kind:'wild.search',at:s.scene.at,key:o.key,label:o.label,id:'field'};
     const v=validateActionSelection(sel,s,c);
     const r=playerTurnV4(s,c,o.label,{c:true,msg:24,commands:v.mapped.commands});
     const result=r.outcome.search_checks[0];
     const ids=result.result.ids;
-    assert.ok(ids.length>=2);
+    assert.ok(ids.length>=1);
+    const replay=playerTurnV4(JSON.parse(JSON.stringify(s)),c,o.label,{c:true,msg:24,commands:v.mapped.commands});
+    assert.deepEqual(replay.events,r.events);
     assert.ok(ids.every(id=>r.state.entities[id].species===result.quarry.species));
-    assert.equal(r.state.clock.minute-s.clock.minute,90);
+    assert.equal(r.state.clock.minute-s.clock.minute,45);
     assert.equal(wildChoices(r.state,c).length,0);
     assert.deepEqual(validateState(r.state,c),[]);
     assert.ok(!validateActionSelection(sel,r.state,c).ok);
@@ -78,4 +85,35 @@ test('Deliberate group hunt · extra time, same local species and level range, n
         {seq:1,type:'activity',kind:'search',what:o.label,minutes:5,quote:'I look for five minutes.'}
     ]});
     assert.ok(!limited.outcome.search_checks.some(x=>x.expedition));
+});
+
+test('U42 · continuing in the open books one local span, a step does not',()=>{
+    const s=arrive('Quiet Chase'),input='I keep going through the trees.';
+    function move(state,relation){
+        return playerTurnV4(state,c,input,{c:true,msg:24,commands:[{seq:1,type:'go',to:{scene:'through the trees'},relation,quote:input}]});
+    }
+    const step=move(s,'approach');
+    assert.equal(step.state.clock.minute,s.clock.minute);
+    const first=move(s,'continue');
+    assert.equal(first.outcome.search_checks[0].expedition.kind,'camp');
+    assert.equal(first.state.scene.at,s.scene.at);
+    assert.ok(!first.state.encounter);
+    const again=move(JSON.parse(JSON.stringify(first.state)),'continue');
+    assert.equal(Object.values(again.state.places).filter(p=>p.wildCamp).length,1);
+    assert.deepEqual(validateState(again.state,c),[]);
+});
+
+test('U42 · following a regional sign realizes that mark once',async()=>{
+    const s=arrive('Quiet Chase'),at=s.scene.at;
+    const {rangeAt}=await import('../../src/v4/ranges.js');
+    const {marksOf}=await import('../../src/v4/movement.js');
+    const id='thread.t1.1',text=rangeAt(s,c).camp.sign;
+    const stamp={turn:s.turn,minute:s.clock.minute};
+    s.threads[id]={id,kind:'sign',status:'open',text,at,recall_at:at,since:stamp,updated:stamp,source:{kind:'narration',msg:20}};
+    const quote='I follow that trail.';
+    const r=playerTurnV4(s,c,quote,{c:true,msg:24,commands:[{seq:1,type:'go',to:null,relation:'reach',mark:id,quote}]});
+    assert.equal(r.state.scene.at,at);
+    assert.ok(Object.values(r.state.places).some(p=>p.wildCamp && p.realizes===id));
+    assert.ok(!marksOf(r.state,c).some(t=>t.id===id));
+    assert.deepEqual(validateState(r.state,c),[]);
 });

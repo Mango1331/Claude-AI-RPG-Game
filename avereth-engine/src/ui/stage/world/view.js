@@ -1,5 +1,5 @@
 import {groundsPanel} from './grounds.js';
-import {rangeRumour, searchDraft} from '../wild.js';
+import {searchDraft} from '../wild.js';
 import {chartedTrip} from '../../../v4/atlas_access.js';
 import {stageClock} from '../animation-clock.js';
 import { sidePanel, esc } from './panel.js';
@@ -393,7 +393,7 @@ const widths=new Map()
 const measure=document.createElement('canvas').getContext('2d')
 function el(id){return root.getElementById(id)}
 let page='world',mode='geo',tab='places',selected=null,tracking=null
-const huntFilters={rank:null,sign:null,count:8}
+const huntFilters={rank:null,count:8}
 const country=()=>chain(page==='world'?at:page)[1]
 const tabs=['places','tree','routes','history','quests']
 const flags={goals:true,services:true,finds:true,names:true}
@@ -450,7 +450,7 @@ function contents(){
  const land=country()
  el('grounds').hidden=!!vault || !visited.has(land) || !['places','grounds'].includes(tab)
  el('grounds').setAttribute('aria-expanded',String(tab==='grounds'))
- el('search').placeholder=tab==='grounds'?'Find a region or sign…':'Find a place, district or shop…'
+ el('search').placeholder=tab==='grounds'?'Find a region…':'Find a place, district or shop…'
  if(tab==='grounds' && visited.has(land))read.innerHTML=groundsPanel(model,api.content,land,huntFilters,query(),api.state)
  else if(tab==='routes')read.innerHTML=panelBook.routes(query())
  else if(query())read.innerHTML=panelBook.search(query())
@@ -494,8 +494,6 @@ function list(){
  if(selected && terrain.t==='realm' && !visited.has(selected))text+=panelBook.border(terrain.realm)
  if(!p && !vault && ['scene','wild'].includes(terrain?.t)){
     if(terrain.guide)text+=`<p class="note">${esc(terrain.guide)}</p>`
-    const rumour=rangeRumour(terrain.id)
-    if(rumour)text+=`<p class="note">${esc(rumour)}</p>`
     const trip=chartedTrip(api.state,api.content,terrain.n)
     if(trip)text+=`<div class="trip"><button data-terrain="${esc(terrain.id)}" ${model.blocked||api.blocked?'disabled':''}>Plan journey · ${esc(terrain.n)} · ${trip.option.minutes} min</button></div>`
  }
@@ -523,7 +521,7 @@ function list(){
    if(a.art==='Seat of power')sub='Seat of power'
    if(['D','R','H','F'].includes(a.t))sub=label(id)
    if(mode==='pol'&&a.rule)sub=a.rule
-   if(a.guide)sub=[a.guide,!me&&rangeRumour(a.id),status?.visited&&!me&&'Visited'].filter(Boolean).join(' · ')
+   if(a.guide)sub=[a.guide,status?.visited&&!me&&'Visited'].filter(Boolean).join(' · ')
    if(a.t==='realm'&&!visited.has(id))sub='Visit to unlock map'
    return `<button class="row ${selected===id?'chosen':''}" data-id="${id}"><span class="badge ${me?'here':''}" style="${a.color?'color:#fff2c4;background:'+a.color:''}">${icon(emblem(a))}</span><span class="name">${esc(a.role==='market'?a.n:a.title||a.n)}${sub?'<em>'+esc(sub)+'</em>':''}</span>${me?'<span class="here" title="My location">'+icon('here')+'</span>':''}${qs?'<span class="hot" title="Quests">'+icon('quest')+'</span>':''}${isMap(id)?icon('next'):''}</button>`
  }
@@ -679,7 +677,7 @@ root.addEventListener('click',e=>{
  if(b.dataset.place)return choose(b.dataset.place)
  if(board.contains(b))return
  if(tab==='grounds' && b.closest('.grounds-filter')){
-   const k=b.dataset.rank?'rank':'sign'
+   const k='rank'
    huntFilters[k]=huntFilters[k]===b.dataset[k]?null:b.dataset[k]
    huntFilters.count=8;contents();el('book').scrollTop=0
    el('book').querySelector('[data-'+k+'="'+b.dataset[k]+'"]')?.focus({preventScroll:true})

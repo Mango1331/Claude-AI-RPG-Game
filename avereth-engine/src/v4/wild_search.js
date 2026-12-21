@@ -1,5 +1,6 @@
 // A deliberate expedition uses the existing search and ACTIVITY turn. Ordinary
 // searches, tracks and contract quarry keep their existing meaning.
+import {marksOf} from './movement.js';
 import {rangeAt} from './ranges.js';
 import {wildBusy, wildCampId, wildEncounter} from './wild_encounters.js';
 import {discoverDungeon} from './wild_dungeons.js';
@@ -7,8 +8,6 @@ import {skirmishSite} from './local_danger.js';
 import {standing} from './wild_arrival.js';
 import {hash32} from '../util.js';
 
-const span = ([low,high]) => low===high ? low : low+'–'+high;
-const difficulty = p => 'Lv '+span(p.levels)+' · '+span(p.group)+' possible';
 function options(s,r) {
     if (!r || s.places[s.scene.at]?.wildCamp || wildBusy(s)) return [];
     const choices=[];
@@ -24,17 +23,8 @@ function options(s,r) {
     for (const p of r.populations) {
         const survivors=remaining.get(p.key);
         add('hunt.'+hash32(p.key),'Hunt '+p.species,
-            survivors ? 'Pick up the trail · '+survivors+' still at large'
-                : difficulty(p)+(p.sign?' · '+p.sign:''),45,p);
-        if (!survivors && p.group[0]===1 && p.group[1]>1 && !s.places[r.area].umland_of)
-            add('pack.'+hash32(p.key),'Track a group of '+p.species,
-                'Lv '+span(p.levels)+' · '+span([2,p.group[1]])+' together · wait for crossing trails',90,p);
+            survivors ? 'Pick up the trail' : p.sign || 'Search the habitat',45,p);
     }
-    if (r.camp && !s.places[wildCampId(r)]) add('camp','Scout the watchfires',
-        r.camp.sign+' · '+difficulty(r.camp),30);
-    if (r.ruin && !Object.values(s.places).some(p=>p.ruin?.range===r.atlas))
-        add('ruin','Trace the old masonry',r.ruin.sign+' · look for an entrance',45);
-    if (skirmishSite(s,r,r.area)) add('voices','Follow the clash of weapons','Cries for help carry through the wind',15);
     return choices;
 }
 
@@ -50,14 +40,39 @@ export function expedition(s,content,c,ctx) {
     if (c.kind!=='search' || c.until || c.minutes || c.trailRef || c.via || c.after ||
         ctx.searchAt || ctx.env.commands.length!==1) return null;
     const r=rangeAt(s,content);
-    const option=options(s,r).find(o=>o.label===c.what && (!c.wildRef || c.wildRef===o.key));
-    if (!option) return null;
-    const {key,pop,minutes,label}=option;
-    if (key==='ruin') {
-        const d=discoverDungeon(s,content,r);
-        return d && {events:d.events,at:d.id,kind:'ruin',ids:[],note:d.name+' · '+d.detail,label,minutes};
+    if (!r || wildBusy(s) || s.places[s.scene.at]?.wildCamp) return null;
+    const option=!c.mark && options(s,r).find(o=>o.label===c.what && (!c.wildRef || c.wildRef===o.key));
+    if (!option) {
+        if (c.wildRef || s.scene.at!==r.area) return null;
+        const marks=marksOf(s,content);
+        const mark=marks.find(t=>t.id===c.mark);
+        if (c.mark && !mark) return null;
+        const focus=String(mark?.text || c.what||'').trim().toLowerCase();
+        const survey=!mark && focus==='local landmarks';
+        const follows=sign=>sign && focus.includes(sign.toLowerCase());
+        function connect(site,sign) {
+            const matches=marks.filter(t=>t.text?.toLowerCase().includes(sign.toLowerCase()));
+            const link=mark || (matches.length===1 && matches[0]);
+            const place=site.events.find(e=>e.t==='place.created')?.d.place;
+            if (link && place) place.realizes=link.id;
+            return site;
+        }
+        if (r.camp && !s.places[wildCampId(r)] && (survey || follows(r.camp.sign))) {
+            const camp=wildEncounter(s,content,'camp',r);
+            if (camp) return connect({...camp,minutes:30,label:c.what},r.camp.sign);
+        }
+        if (r.ruin && (survey || follows(r.ruin.sign))) {
+            const d=discoverDungeon(s,content,r);
+            if (d) return connect({events:d.events,at:d.id,kind:'ruin',ids:[],note:d.name+' · '+d.detail,label:c.what,minutes:45},r.ruin.sign);
+        }
+        if (survey && skirmishSite(s,r,r.area)) {
+            const help=wildEncounter(s,content,'adventurers',r);
+            if (help) return {...help,minutes:15,label:c.what};
+        }
+        return null;
     }
-    const mode=key.startsWith('pack.')?'pack':pop?'hunt':key==='voices'?'adventurers':key;
+    const {pop,minutes,label}=option;
+    const mode='hunt';
     const result=wildEncounter(s,content,mode,r,pop?.key);
     return result && {...result,minutes,label,pop};
 }

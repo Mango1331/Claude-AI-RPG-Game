@@ -15,7 +15,7 @@ test('Current product contracts match the reviewed revisions', async () => {
         planner: PLANNER_VERSION, extract: EXTRACTOR_VERSION, delta: content.deltaVocab.version,
         board: BOARD_VERSION, narrator: NARRATOR_CONTRACT_REVISION,
     }, {
-        planner: 'plan-c2.4', // Compact story and combat instructions
+        planner: 'plan-c2.5', // Compact story and combat instructions
         extract: 'extract-H.3', delta: 'delta-2.7-company', // creature.life and non-predatory birds
         board: 'board-engine-1', narrator: 'Contract revision: exploration-D2',
     });

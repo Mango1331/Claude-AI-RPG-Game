@@ -15,6 +15,7 @@ import {helperRefusal,joinableHelpers} from '../../src/v4/fight_help.js';
 import {campInspection} from '../../src/v4/camp.js';
 import {validateActionSelection} from '../../src/action_input.js';
 import {rangeAt} from '../../src/v4/ranges.js';
+import {skirmishSite} from '../../src/v4/local_danger.js';
 import {wildChoices} from '../../src/v4/wild_search.js';
 import {knownPlace} from '../../src/v4/place_book.js';
 import {wildArrival,wildBusy,wildCampId,wildEncounter} from '../../src/v4/wild_encounters.js';
@@ -114,9 +115,9 @@ test('Return to a raided camp · no respawn, no fresh profile, no free supplies 
 for (const name of ['Queensbank','Quiet Chase']) {
     test(name+' · a distant sighting neither clones guards nor brings them into reach',()=>{
         const s=district(name), profile=rangeAt(s,c), at=wildCampId(profile);
-        const action={kind:'wild.search',id:'s',at:s.scene.at,key:'camp',label:'Scout the watchfires'};
+        const action={kind:'area.explore',tracks:false,id:'s',at:s.scene.at};
         const {mapped}=validateActionSelection(action,s,c);
-        const r=playerTurnV4(s,c,action.label,{c:true,msg:s.turn+20,commands:mapped.commands});
+        const r=playerTurnV4(s,c,'local landmarks',{c:true,msg:s.turn+20,commands:mapped.commands});
         const ids=wildArrival(r.state,c,at).ids;
         const wolf={type:'creature.new',ref:'grey',species:'grey wolf',anchor:'wolf',life:'alive',
             life_stage:'adult',desc:[],count:1,present:true,band:'MEDIUM',more:false,threat:true};
@@ -384,7 +385,8 @@ test('A spotted one-band step · a real attack from the observer is still possib
 
 test('One clash per habitat · a neighbouring site does not offer a second hunter',()=>{
     const s=district('Silt Tongue'),range=rangeAt(s,c);
-    const clash=()=>wildChoices(s,c).some(o=>o.key==='voices');
+    const clash=()=>skirmishSite(s,rangeAt(s,c),range.area);
+    assert.ok(!wildChoices(s,c).some(o=>o.key==='voices'));
     assert.ok(clash());
     emit(s,wildEncounter(s,c,'adventurers',range).events);
     const id='loc.lodge';

@@ -45,7 +45,7 @@ const patterns=[
     ['ram',/\b(ewes?|sheep|rams?|schaf|lambs?)\b/],['goat',/goat|ibex/],
     ['doe',/\b(does?|roe|fawns?)\b/],['deer',/\b(elks?|deer|stags?|harts?|hirsch|antelope)\b/],
     ['crow',/\b(crows?|ravens?|rooks?)\b/],['owl',/\bowls?\b/],['bat',/\bbats?\b/],
-    ['bird',/\b(hawks?|falcons?|eagles?|raptors?|birds?|adler|grouse|petrels?|gulls?|vultures?|swifts?|harriers?|divers?|sandpipers?|larks?|runners?)\b/],
+    ['bird',/\b(hawks?|falcons?|kestrels?|eagles?|raptors?|birds?|adler|grouse|petrels?|gulls?|vultures?|swifts?|harriers?|divers?|sandpipers?|larks?|runners?)\b/],
     ['worm',/\bworms?\b/],['eel',/\beels?\b/],['serpent',/snake|serpent|viper|\badders?\b|schlange/],
     ['scorpion',/scorpion|skorpion/],['spider',/spider|spinne/],['crayfish',/crayfish|lobster/],
     ['crab',/crab/],['crawler',/centipede|crawler/],['moth',/moth|butterfl/],['wasp',/wasp|hornet/],

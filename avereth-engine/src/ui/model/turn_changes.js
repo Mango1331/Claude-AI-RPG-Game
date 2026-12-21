@@ -240,6 +240,12 @@ export function turnChanges(before, after, player, answer, content) {
     // Arch-Paket 4 (§13.7.5): the hints under the answer, each with the swipe (overreach, coupled journey contradicted,
     // incomplete world takeover with "erneut übernehmen", a P booking left open for an unclear identity)
     if (world !== 'pending') for (const i of hintCardItems(answer)) add('note', i.tone, i.text);
+    // A reported attack can remain a threat. Explain the current choice
+    // once, without revealing the identity or number of hidden attackers.
+    if (!world && !before.encounter && !after.encounter && !after.pending_combat?.length &&
+        !events.some(e=>e.t==='encounter.started') &&
+        answer?.events?.some(e=>e.t==='delta.rejected' && e.d.rule==='attack_commitment'))
+        add('note','dim','No fight started. You still have the next move.');
     // refusals of the answer: the ones that matter in plain text, the rest as details
     for (const e of (answer?.events || []).filter((x) => x.t === 'delta.rejected')) {
         const t = e.d.item?.type, rule = e.d.rule;

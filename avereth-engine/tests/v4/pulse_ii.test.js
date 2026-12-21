@@ -542,3 +542,17 @@ test('Between PULSE windows · an established habitat permits a pack without ano
     assert.equal(foes(answer(s,[pack,hostility('pack')],'The pack attacks Alaric.').after).length,2);
     assert.deepEqual(foes(answer(s,[pack,hunter,hostility('pack')],'The pack attacks Oren.').after),[]);
 });
+
+test('Local initiative · the habitat key binds variant names and caps their combined count',async()=>{
+    const s=await quietTeeth();
+    const amber=creature('lead','amber slime','slime');
+    const text='The amber slime attacks Alaric.';
+    const result=answer(s,[amber,hostility('lead')],text).after;
+    assert.equal(result.entities['mon.lead'].population,'dusk-02b#resin slime');
+    assert.deepEqual(foes(result),['mon.lead']);
+    const other=creature('back','resin slime','slime',3);
+    const crowded=answer(s,[amber,other,hostility('lead')],text).after;
+    assert.equal(crowded.scene.present.length,5);
+    assert.deepEqual(foes(crowded),[]);
+    assert.deepEqual(foes(answer(s,[amber,hunter,hostility('lead')],'The amber slime attacks Oren.').after),[]);
+});

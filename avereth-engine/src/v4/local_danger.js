@@ -70,12 +70,18 @@ export function localAttacker(s,local,actor) {
     if (local.ids) return local.ids.includes(actor.id);
     if (actor.kind!=='creature' || actor.profile?.type!=='normal' || actor.variation ||
         actor.slot || actor.special || actor.habitat!==local.at) return false;
-    const group=local.groups.find(g=>g.species===actor.species && g.anchor===(actor.profile?.anchor || actor.anchor));
-    return !!group && populationOf(s,actor)?.key===group.population &&
-        s.scene.present.filter(id=>{
-            const e=s.entities[id];
-            return standing(s,e) && e.species===actor.species;
-        }).length<=group.count;
+    // Take-over may legitimately preserve a local name (for instance
+    // different colours). Use the same habitat key for identity and size.
+    const key=populationOf(s,actor)?.key;
+    const group=local.groups.find(g=>g.population===key && g.anchor===(actor.profile?.anchor || actor.anchor));
+    if (!group) return false;
+    let count=0;
+    for (const id of s.scene.present) {
+        const e=s.entities[id];
+        if (!standing(s,e) || e.habitat!==local.at || populationOf(s,e)?.key!==key) continue;
+        if (++count>group.count) return false;
+    }
+    return count>0;
 }
 
 // Do not replace a live adversary's reaction by a movement-only panel.

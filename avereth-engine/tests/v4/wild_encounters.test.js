@@ -410,3 +410,11 @@ test('A clash can involve either local population without rolling campaign dice'
     }
     assert.deepEqual(found,new Set(range.populations.map(p=>p.species)));
 });
+
+test('An unconfirmed hostile report leaves one visible result without hidden names',()=>{
+    const s=district('Quiet Chase'), after=structuredClone(s);
+    const declined={t:'delta.rejected',d:{rule:'attack_commitment',item:{type:'hostile'},reason:'secret'}};
+    const what=(...events)=>turnChanges(s,after,null,{events},c).items.filter(i=>i.text.includes('No fight'));
+    assert.deepEqual(what(declined,declined).map(x=>x.text),['No fight started. You still have the next move.']);
+    assert.deepEqual(what(declined,{t:'encounter.started',d:{}}),[]);
+});

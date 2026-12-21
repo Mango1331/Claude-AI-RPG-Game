@@ -47,6 +47,7 @@ import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
 import { mayOpenFight, mayTake, attackCommitted, conflictsWithPcTarget } from './envelope.js';
+import {localAttacker} from './local_danger.js';
 import { fitsDanger } from './pulse_encounter.js';
 import { soughtMatch, CAUSE_SHORT, motifOf, huntOwed } from './pulse.js';
 import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
@@ -692,7 +693,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const pulse = auth.pulse || null;
     const pulseHostile = new Set(), pulseAttackers = new Set();
     const regionalDanger = pulse?.kind === 'danger' && pulse.encounter;
-    const local = pulse?.governs && !pulse.open && pulse.exposure === 'scene' && pulse.localInitiative;
+    const local = auth.localInitiative;
     const arriving = (id) => bornHere.has(id) || pulseArrivedNpcs.has(id) ||
         (s.entities[id]?.kind === 'creature' && !state.scene.present.includes(id) && !boundAtStart.has(id));
     // .278 B1 (1D, U6, GPT-B-03): the group of the danger that cut his pause short may come on the camp unseen only where
@@ -910,17 +911,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (pulse?.governs && arriving(id) && (!s.encounter || regionalDanger) && !aheadBorn.has(id)) {
             if (!soughtMatch(s, content, [...(pulse.sought || []), ...(pulse.hunts || [])], id)) {
                 const g = s.entities[id].group || (s.entities[id].kind === 'npc' ? 'people' : id);
-                const fits = fitsDanger(s, regionalDanger || local, actor, pulseAttackers);
-                const lone = local && local.at === s.scene.at && !s.scene.passage && !s.encounter && !actor.group &&
-                    actor.profile?.type === 'normal' && !actor.variation && actor.threat !== false &&
-                    actor.species === local.group.species && !actor.slot && !actor.special &&
-                    !s.scene.concealed?.includes(id) && !s.scene.present.some(other =>
-                        other !== id && s.entities[other]?.species === actor.species && statusOf(s, other) !== 'dead');
-                if (!(fits && (lone || (pulse.open && pulse.kind === 'danger')) && (!pulseHostile.size || pulseHostile.has(g)))) {
+                const fits = local ? localAttacker(s,local,actor) :
+                    fitsDanger(s, regionalDanger, actor, pulseAttackers);
+                if (!fits || (!local && !(pulse.open && pulse.kind === 'danger')) ||
+                    (pulseHostile.size && !pulseHostile.has(g))) {
                     const travel = pulse.exposure === 'travel';
                     const why = !fits ? 'outside the local group or its size' : pulse.open && pulse.kind === 'danger' ? 'only one hostile group was authorized' : travel ? 'this leg of the road was uneventful' : 'no new attacker was authorized in this scene';
                     reject(d, travel ? 'road' : 'pulse', `${id} does not turn on Alaric: ${why}`);
-                    const correction = travel && !pulse.open
+                    const correction = travel && !pulse.open && !local
                         ? `${entityLabel(s, id)} did not attack Alaric in the last reply: that leg of his journey was uneventful (no ambush or attack on it); no fight started. Whoever the story brought onto the road is there, nothing more.`
                         : `${entityLabel(s, id)} did not attack Alaric in the last reply: ${why} (the engine's PULSE); no fight started. Whoever the story brought in is there, nothing more; a threat or a demand leaves his choice open.`;
                     if (!corrections.includes(correction)) corrections.push(correction);
@@ -936,7 +934,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!corrections.includes(correction)) corrections.push(correction);
             return false;
         }
-        if (actor.surrendered_to || actor.custody || actor.fled || actor.expired || s.scene.concealed?.includes('pc') ||
+        if (actor.surrendered_to || actor.custody || actor.fled || actor.expired || s.party?.members?.[id] || s.scene.concealed?.includes('pc') ||
             ['unaware', 'suspicious'].includes(s.scene.awareness[id]) || s.scene.positions[id]?.cover === 'full' ||
             conflictsWithPcTarget(d)) {
             reject(d, 'attack_commitment', id + ': no perceived, available attack on Alaric');

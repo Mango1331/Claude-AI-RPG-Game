@@ -89,8 +89,9 @@ export function populationFor(s, area, species, { content = null, anchor = null 
  */
 export function populationOf(s, e) {
     if (!e?.habitat || e.kind !== 'creature') return null;
-    return populationsOf(s, e.habitat).find((p) => sameSpecies(p.species, e.species || ''))
-        || (e.population ? populationsOf(s, e.habitat).find((p) => p.key === e.population) || null : null);
+    const populations=populationsOf(s,e.habitat);
+    return populations.find(p=>sameSpecies(p.species,e.species || ''))
+        || (e.population && populations.find(p=>p.key===e.population)) || null;
 }
 
 /** The life stage of a creature: young only when stated (the engine's quarry carries the contract's), else adult. */

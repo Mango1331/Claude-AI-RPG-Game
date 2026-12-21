@@ -15,6 +15,7 @@ import { tradeDraft } from '../trade_input.js';
 import { localTradePanel, tradeLocalOf, untoldTrade } from './counter.js';
 import { huntComment } from './quarry.js';
 import { guildRoutine, localGuildPanel, readArrivalBoard } from './guild_routine.js';
+import {localPressure} from './local_danger.js';
 import { localTravel } from './local_travel.js';
 import { nativeAction } from './native_actions.js';
 import { localApproach } from './travel_continuation.js';
@@ -1008,6 +1009,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
                 !before.encounter && !before.pending_combat?.length && !outcome?.auth?.pulse?.open &&
                 outcome?.resolutions?.length === 1 && outcome.resolutions[0].type === 'move' &&
                 outcome.resolutions[0].status === 'resolved' && r.events.some(e => e.t === 'scene.position') &&
+                !outcome.auth?.localInitiative && !localPressure(before) &&
                 !r.events.some(e => e.t === 'scene.awareness' && (before.entities[e.d.id]?.kind === 'npc' || before.entities[e.d.id]?.profile?.sapient))) {
                 const end = localTurnEnd(after(before, r.events), content);
                 if (!end.opened && !end.corrections.length && !end.rejected.length) {

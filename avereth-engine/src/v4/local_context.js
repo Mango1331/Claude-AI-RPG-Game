@@ -167,10 +167,10 @@ export function wildBrief(s, content, outcome) {
                 !['wilderness','region'].includes(place.kind)) return '';
             scope='If exploring here, develop the current situation first.';
         }
-        // The envelope supplies the exact local group and limit this turn.
-        // Do not counter it with another species, extra signs or an incident.
-        if (pulse.localInitiative?.at===at)
-            return 'WILD COUNTRY · '+scope+' If that group appears, ground its motive in this terrain. Show detection and the opening for action. Respect WORLD ENVELOPE.';
     }
+    // The envelope supplies the exact local group and limit this turn.
+    // Do not counter it with another species, extra signs or an incident.
+    if (auth.localInitiative?.at===at)
+        return 'WILD COUNTRY · '+scope+' If that group appears, ground its motive in this terrain. Show detection and the opening for action. Respect WORLD ENVELOPE.';
     return 'WILD COUNTRY · '+scope+' '+firstView(s,content,at,place,terrain,travel)+' Respect WORLD ENVELOPE.';
 }

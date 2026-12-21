@@ -410,17 +410,22 @@ const foes = s => Object.keys(s.encounter?.combatants || {}).filter(id=>s.encoun
 test('Free exploration · permission survives reload, never creates a creature or attacks on its own',async()=>{
     const s = JSON.parse(JSON.stringify(await quietTeeth()));
     const pulse = s.last.outcome.auth.pulse;
-    assert.deepEqual(pulse.localInitiative, {at:'dusk-02b', group:{
-        population:'dusk-02b#resin slime',species:'resin slime',anchor:'slime',count:1}});
+    const auth=s.last.outcome.auth;
+    assert.equal(pulse.localInitiative,undefined);
+    assert.equal(auth.localInitiative.at,'dusk-02b');
+    const [group]=auth.localInitiative.groups;
+    assert.equal(group.population,'dusk-02b#resin slime');
+    assert.equal(group.anchor,'slime');
+    assert.equal(group.count,populationByKey(s,group.population).group[1]);
     assert.deepEqual(s.scene.present,['pc']);
     assert.ok(!s.encounter);
     const {envelopeLines} = await import('../../src/v4/envelope.js');
-    assert.match(envelopeLines(s,c,{c:true,pulse}).join(' '),/LOCAL INITIATIVE.*resin slime/);
+    assert.match(envelopeLines(s,c,{c:true,pulse,auth}).join(' '),/LOCAL INITIATIVE.*resin slime/);
     const direct = 'A resin slime lunges at Alaric.';
     assert.deepEqual(foes(answer(s,[slime,hostility('amber')],direct).after),['mon.amber']);
     assert.deepEqual(foes(answer(s,[slime],direct).after),[]);
     assert.deepEqual(foes(answer(s,[slime,hostility('amber')],'A resin slime shivers.').after),[]);
-    for (const patch of [{stronger:true},{threat:false},{count:2}]) {
+    for (const patch of [{stronger:true},{threat:false},{count:group.count+1}]) {
         assert.deepEqual(foes(answer(s,[{...slime,...patch},hostility('amber')],direct).after),[]);
     }
     const blocked = answer(s,[wolf,hostility('grey')],'The cleft wolf attacks Alaric.').after;
@@ -524,4 +529,13 @@ test('Directed danger · a lone PC and a single attacking pack, with and without
         const {record}=await g.reply((bystander?'Oren hurries in. ':'')+turn.reply,data);
         assert.equal(foes(g.state()).length,bystander?0:3,JSON.stringify(record.rejected));
     }
+});
+
+test('Between PULSE windows · an established habitat permits a pack without another roll',async()=>{
+    const first=await quietTeeth();
+    const s=look(answer(first,[],'The woods are quiet.').after,1);
+    assert.equal(s.last.outcome.auth.pulse.rolled,false);
+    const pack={...slime,ref:'pack',count:2};
+    assert.equal(foes(answer(s,[pack,hostility('pack')],'The pack attacks Alaric.').after).length,2);
+    assert.deepEqual(foes(answer(s,[pack,hunter,hostility('pack')],'The pack attacks Oren.').after),[]);
 });

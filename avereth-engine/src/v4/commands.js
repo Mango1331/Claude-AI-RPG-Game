@@ -5,6 +5,7 @@ import {chartedTrip} from './atlas_access.js';
 import { equipmentEvent } from '../gear.js';
 import { coinMove } from './cash.js';
 import { namedFor } from './quests/blocks.js';
+import {localInitiative} from './local_danger.js';
 import {wildArrival} from './wild_arrival.js';
 import {expedition} from './wild_search.js';
 import { chosenQuarry, findIndividual, quarryTrail } from './quarry.js';
@@ -1664,7 +1665,10 @@ const HANDLERS = {
         }
         if (envx?.c && go.to && go.to!==s.scene.at && !go.after && !go.nearby) {
             const roster=wildArrival(s,content,go.to);
-            if (roster) ctx.extra.push('ON ARRIVAL ONLY — '+roster.note+' Established occupants. Do not invent replacements. Leave the choice to engage to Alaric.');
+            if (roster) {
+                ctx.arrivalRoster=roster;
+                ctx.extra.push('ON ARRIVAL ONLY — '+roster.note+' Established occupants. Do not invent replacements. Respect their awareness and the world envelope.');
+            }
         }
         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
         if (ctx.pulse) for (const x of goSought(s, go, c)) pulseSought(ctx, x);
@@ -3502,6 +3506,9 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     if (envx.c) for (const d of (s.decisions || []).filter((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && (x.turn < s.turn || x.at !== s.scene.at)))
         emit({ t: 'decision.closed', d: { id: d.id, status: 'expired' } });
     pulseFinish(s, content, ctx, emit, ordered);
+    const opening = localInitiative(s,content,ctx,ordered);
+    if (opening) ctx.auth.localInitiative = opening;
+    delete ctx.arrivalRoster;
     // .281 Etappe 10 (Fachplan B 2F): the turn's one optional hint, after every handler and the window (the planner path;
     // switch settings.hintSlot, on unless false: off, no hint is chosen). Gegenreview 2 (Nr. 9; ENT-142, Fachplan B §2.4,
     // C §4.7): a direct control (native_actions.js, panelUnlessOpen) is narrated only when its window opens, else it ends as

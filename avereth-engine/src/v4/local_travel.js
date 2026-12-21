@@ -48,7 +48,7 @@ export function localTravel({ before, r, outcome, settings, content, input }) {
         typeof choice.to !== 'string' || choice.to !== go?.to || input.text !== naturalText(choice,before,content)) return false;
     if (!quiet(before) || r.command || r.action_error || r.forge || steps?.length !== 1 ||
         steps[0].type !== 'go' || steps[0].status !== 'authorized' || go.enter || go.booked || go.newName ||
-        auth.journey || go.journey || go.guild_candidate ||
+        auth.localInitiative || auth.journey || go.journey || go.guild_candidate ||
         go.stop || go.halt || go.front || go.nearby || go.after || go.guide || go.with?.length || go.followers?.length ||
         !['local','travel'].includes(go.mode) || auth.gos?.length !== 1 || auth.sneak ||
         auth.take?.length || auth.rest || auth.gather || outcome.conditionals?.length ||

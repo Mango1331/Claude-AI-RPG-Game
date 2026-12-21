@@ -228,3 +228,22 @@ test('Kite · a hunter fighting a pack can miss the hidden PC, but stays in thei
     assert.equal(enc.combatants[hunter].side,'ally');
     assert.equal(s.scene.awareness[hunter],'unaware');
 });
+
+test('Camp · a quiet approach on foot does not disarm the watch on arrival',()=>{
+    const s=district('Quiet Chase'),range=rangeAt(s,c),to=wildCampId(range);
+    emit(s,wildEncounter(s,c,'camp',range).events);
+    const {ids}=wildArrival(s,c,to);
+    const walk=validateActionSelection({kind:'go',id:'s',move:'go',to},s,c);
+    assert.ok(walk.ok,walk.reason);
+    const turn=playerTurnV4(s,c,'I walk into the camp.',{c:true,msg:s.turn+20,commands:walk.mapped.commands});
+    const booked=JSON.parse(JSON.stringify(turn.state));
+    const {auth}=booked.last.outcome;
+    assert.equal(auth.pulse.open,false);
+    assert.deepEqual(auth.localInitiative,{at:to,ids});
+    const prose=booked.entities[ids[0]].name+' attacks Alaric.';
+    const reply=replyTurnV4(booked,c,{expected:{},deltas:[{type:'hostile',by:[ids[0]],seq:1}]},{prose});
+    assert.equal(reply.state.scene.at,to);
+    assert.equal(reply.state.encounter?.combatants[ids[0]]?.side,'hostile');
+    emit(s,[...turn.events,...reply.events]);
+    assert.deepEqual(s,reply.state);
+});

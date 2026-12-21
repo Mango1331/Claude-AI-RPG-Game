@@ -5,6 +5,7 @@
 // hesitates. After the reply, the world applier asks the same functions about what the extractor reported, at the
 // state of each step: one constraint, two uses. Nothing here is a new rule: the violence policy is the fight's own
 // (src/policy.js, shared with npcDecide), who may take Alaric's coin or things is the world applier's coercion rule.
+import {canReact} from './local_danger.js';
 import { normText } from '../util.js';
 import { opensViolence } from '../policy.js';
 import { templateFor } from '../content.js';
@@ -130,7 +131,7 @@ const TENDENCY_LINES = {
  * an animal's temperament is named as the tendency it is there.
  * @returns {string[]}
  */
-export function envelopeLines(state, content, { c = false, pulse = null } = {}) {
+export function envelopeLines(state, content, { c = false, pulse = null, auth = null } = {}) {
     if (state.mode === 'creation') return [];
     const env = reactionEnvelope(state, content, { c });
     if (env.fight) return [];
@@ -144,24 +145,28 @@ export function envelopeLines(state, content, { c = false, pulse = null } = {}) 
     if (fine.length || rob.length) {
         lines.push(`Only ${[fine.length ? `${fine.join(', ')} (a fine or confiscation)` : null, rob.length ? `${rob.join(', ')} (a robbery)` : null].filter(Boolean).join(' and ')} may take Alaric's coin or things.`);
     }
-    if (c && pulse?.exposure === 'scene' && !['growth', 'learning', 'hard_stop', 'invalid'].includes(pulse.reason) && !state.scene.concealed?.includes('pc') && !state.scene.passage) {
-        const ready = env.actors.filter(({ id, fight }) => {
-            const e = state.entities[id];
-            if (e.source?.why === 'wild hunt' && e.created?.turn === state.turn) return false;
-            return fight.ok && !e.fled && !e.surrendered_to && !e.custody && !state.party?.members?.[id] &&
-                (e.kind === 'creature' ? e.threat !== false : state.scene.threats?.includes(id) || actorTraits(state, content, id, { c }).hostileRole) &&
-                !state.scene.concealed?.includes(id) && state.scene.positions?.[id]?.cover !== 'full' &&
-                !['unaware', 'suspicious'].includes(state.scene.awareness?.[id]);
+    // A visible resident needs an opportunity, not a random encounter.
+    // Leaving, searching a bound group and concealing yourself retain their own rules.
+    if (c && !auth?.gos?.length && !auth?.sneak && !auth?.rest && !state.scene.passage &&
+        pulse?.exposure !== 'pause' && !['growth','learning','hard_stop','invalid','board','dungeon_ahead'].includes(pulse?.reason)) {
+        const ready = env.actors.filter(({id,fight}) => {
+            const e=state.entities[id];
+            if (e.source?.why==='wild hunt' && e.created?.turn===state.turn) return false;
+            return fight.ok && canReact(state,id) && (e.kind==='creature' ? e.threat!==false :
+                state.scene.threats?.includes(id) || HOSTILE_ROLE.test(roleText(state,id)));
         });
-        if (ready.length) lines.push('Already here (' + ready.slice(0, 5).map(a => a.label).join(', ') +
-            (ready.length > 5 ? ' and their fellows' : '') + '): act on their purpose now. If they spot an opening, they can attack Alaric first. Show who is fighting whom and any shift of attention.');
+        if (ready.length) lines.push('Already here ('+ready.slice(0,5).map(a=>a.label).join(', ')+
+            (ready.length>5?' and their fellows':'')+'): act on their purpose now. With a clear opening they can attack Alaric first. Name the attacker and direct target together. A clash with others stays theirs.');
     }
     // PULSE package A (src/v4/pulse.js): the standing rule for everyone the reply brings in (no per-turn line when quiet)
     if (pulse?.governs) {
         const exception = soughtException(state, pulse);
-        const local = !pulse.open && pulse.exposure === 'scene' && pulse.localInitiative;
-        if (local && local.at === state.scene.at) {
-            lines.push(`LOCAL INITIATIVE — here a lone visible ${local.group.species} noticing Alaric may attack him at once. Show its approach and motive. Other new arrivals, including groups, give him time to react. Nobody new takes his coin or things.`);
+        const local = auth?.localInitiative;
+        if (local) {
+            const where=local.at===state.scene.at ? 'Here' : 'Only on actual arrival at '+state.places[local.at].name+', never en route';
+            const actors=local.ids ? 'the visible survivors on the arrival roster' :
+                'one local group ('+local.groups.map(g=>(g.count===1?'1':'1–'+g.count)+' × '+g.species).join(' OR ')+')';
+            lines.push('LOCAL INITIATIVE — '+where+', '+actors+' may strike first. Let alert hunters or guards act on a clear opening. Show their purpose and approach. If they commit, name who attacks Alaric in the same sentence and stop before impact. Others may threaten. Nobody new takes his coin or things.');
         } else lines.push((pulse.open && pulse.kind === 'danger'
             ? 'Someone new in this reply attacks Alaric only as the ONE hostile group the PULSE line names; nobody new takes his coin or things in this reply (they may demand).'
             : 'Nobody new in this reply attacks Alaric or takes his coin or things (they may threaten or demand; his answer is his own).') + exception);
@@ -199,8 +204,8 @@ function soughtException(state, pulse) {
 }
 
 /** The engine block's section, or ''. */
-export function envelopeBlock(state, content, { c = false, pulse = null } = {}) {
-    const lines = envelopeLines(state, content, { c, pulse });
+export function envelopeBlock(state, content, { c = false, pulse = null, auth = null } = {}) {
+    const lines = envelopeLines(state, content, { c, pulse, auth });
     return lines.length ? `WORLD ENVELOPE (causal limits for this reply; inside them the story is free):\n${lines.map((l) => `- ${l}`).join('\n')}` : '';
 }
 

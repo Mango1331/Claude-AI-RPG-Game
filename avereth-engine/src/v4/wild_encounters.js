@@ -10,7 +10,7 @@ import {placeLabel} from './place_book.js';
 import {newNameChoices} from './new_names.js';
 import {huntPack, rangeAt} from './ranges.js';
 
-const preyOnly = anchor => ['deer','horse','rat'].includes(anchor);
+import {preyOnly} from './local_danger.js';
 const stamp = s => ({turn:s.turn,minute:s.clock.minute});
 const draw = (s,key,lo,hi) => lo + parseInt(hash32(s.rng.seed+'|'+key),16) % (hi-lo+1);
 

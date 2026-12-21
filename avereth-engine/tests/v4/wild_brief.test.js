@@ -121,7 +121,7 @@ test('D2 · a free step in an E habitat gets real ranges and danger, never an ex
     assert.match(context(walk),/WILD COUNTRY .*High risk.*way round/);
     assert.doesNotMatch(context(walk),/LOCAL INITIATIVE/);
     const step=structuredClone(walk);
-    step.auth.pulse.localInitiative={at};
+    step.auth.localInitiative={at};
     assert.match(wildBrief(s,content,step),/Show detection/);
     assert.doesNotMatch(wildBrief(s,content,step),/clue/);
     for(const patch of [{open:true},{exposure:'pause'},{rolled:false,reason:'held'},{hunts:[{}]}])

@@ -40,6 +40,7 @@ function serializableAuth(auth) {
         ...(auth.stayDenied ? { stayDenied:auth.stayDenied } : {}),
         ...(auth.stayUntil ? { stayUntil:auth.stayUntil } : {}),
         rest: auth.rest, timeCap: auth.timeCap, ...(auth.journey ? { journey: auth.journey } : {}), ...(auth.road ? { road: auth.road } : {}), ...(auth.pulse ? { pulse: auth.pulse } : {}),
+        ...(auth.localInitiative ? {localInitiative:auth.localInitiative} : {}),
         // .281 Etappe 10 (Fachplan B §2.2, 2F): the turn's one hint {src, type, key, id}; the fold's lock reads it (state.js)
         ...(auth.hint ? { hint: auth.hint } : {}),
         // Handel Stufe 1.3 (Fachplan Handel 11 §7.2): the trade partners of this turn's trade steps, the narrator's focus

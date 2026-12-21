@@ -1542,7 +1542,7 @@ export function buildContext(state, content, opts = {}) {
     if (rulesTexts.length) add('rules', `RULES (situational):\n${rulesTexts.join('\n---\n')}`, 0, true);
     // Gen 3.5: the World Envelope (src/v4/envelope.js): the causal limits of this reply, nothing for a scene without them.
     // Its own allowance, like the rules and the output line: it displaces no retrieved section (memories, lore)
-    if (!opts.systemQuery && opts.envelope !== false) add('envelope', envelopeBlock(state, content, { c: !!(opts.outcome?.auth?.c || opts.outcome?.c), pulse: opts.outcome?.auth?.pulse || null }), 0, true);
+    if (!opts.systemQuery && opts.envelope !== false) add('envelope', envelopeBlock(state, content, { c: !!(opts.outcome?.auth?.c || opts.outcome?.c), pulse: opts.outcome?.auth?.pulse || null, auth: opts.outcome?.auth }), 0, true);
     add('chronicle', chronicleLine(opts.chronicle), 0, true);
     // Kampfregie (.303): the rounds no reply has told yet, and why this one is told
     // (never in a System answer: it tells nothing, and its rounds stay untold for the next story turn)

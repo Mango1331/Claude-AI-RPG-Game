@@ -151,6 +151,7 @@ function profile(line) {
     const [species,anchor,w,max,sign]=line.split('|');
     return {species,anchor,levels:spans[w],group:[1,Number(max)],sign,regional:true};
 }
+const fauna=new Map(Object.entries(families).map(([name,line])=>[name,profile(line)]));
 const plains=new Map();
 for(const [realm,rows] of Object.entries(landscapes)) rows.forEach((line,i)=>
     plains.set(realm+'-'+String(i+1).padStart(2,'0'),profile(line)));
@@ -158,6 +159,6 @@ export function regionalProfiles(id) {
     const row=atlasPlaces.get(id);
     if (row?.type==='scene') return [plains.get(id)];
     if (row?.type!=='wild') return [];
-    const core=plains.get(row.up), local=profile(families[row.family]);
+    const core=plains.get(row.up), local=fauna.get(row.family);
     return core.species===local.species ? [core] : [local,core];
 }

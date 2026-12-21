@@ -613,6 +613,12 @@ export function aheadEvents(s, content, { into = false, root: dest = null, floor
     const here = s.scene.at === root || trueDungeonOf(s, s.scene.at) !== root ? 1 : floorAt(s, s.scene.at);
     const lines = [];
     const say = slot => encounterRoster(s,slot) || slotSay(slot);
+    // Keep the departure state adjacent to the destination, especially
+    // after panel-only combat that still ends on a live foe in prose.
+    const fallen = x.run.floors[here]?.slots.filter(sl => sl.at === s.scene.at)
+        .flatMap(sl => sl.entities.map(id => s.entities[id]))
+        .filter(e => e?.status === 'dead').map(e => e.name || e.species);
+    if (fallen?.length) lines.push('DEPARTURE — already dead here: '+fallen.join(', ')+'. Leave them behind. Begin after the fight.');
     // .281 (ENT-346, DQ-B1/V5): the place he goes to holds a met encounter that is not resolved (where he left its
     // individuals, or where a wandering minion met him): the walk goes to that encounter, the same individuals with their
     // HP and status (its roster), whichever way he walks; nothing is placed or rolled for it (until .280 the walk back
@@ -650,6 +656,9 @@ export function aheadEvents(s, content, { into = false, root: dest = null, floor
         lines.push(`DUNGEON AHEAD (the engine's) — previously met foes of level ${floor} still stand${where.length ? ` (${where.join('; ')})` : ''}; no new encounter in this section. Invent no extra guardian or boss.`);
     } else if (x.run.floors[floor]) {
         lines.push(`DUNGEON AHEAD (the engine's) — level ${floor} holds nothing more that stands against him this cycle${x.run.floors[floor].cleared ? ' (cleared)' : ''}; what he finds there is quiet. Invent no new guardian or boss.`);
+    }
+    if (n?.role === 'boss' && n.count === 1 && !n.entities.length) {
+        lines.push('This is a solitary boss. No escort or other members of the group are present, even in the background.');
     }
     const coffer = cofferAt(s, x, floor, section);
     if (coffer) lines.push(`Upon reaching this part show a sealed mineral coffer. Inscription: "${coffer.clue}" Rune choices: ${coffer.options.map(o => o.label).join(', ')}. Let the traveller choose or walk past. Only the seal control opens it or gives its contents.`);

@@ -1,15 +1,17 @@
 # Avereth Engine
 
-**Kandidat 4.3.0-c.6.6.335 · experiment/avereth-open-world-gameplay**
+**Kandidat 4.3.0-c.6.6.336 · A0 · experiment/211-openrouter-helper-single-runner**
 
-Dieser Stand führt D2 und H mit den Korrekturen für örtliche Initiative, Schleichproben, Kampf, Gruppe, Handel, Verhandlungen und Bühne zusammen. Die reguläre A0-Linie bleibt auf .334. Die Entscheidung über eine Übernahme und den persönlichen Spieltest steht beim Nutzer.
+U41 · Bei unklarem Providerstatus bleiben rein lokale Angriffe ohne Begleittext oder Erzählung möglich. Vor einer weiteren Anfrage den Provider prüfen. **Allow one request…** erlaubt nach Bestätigung einen Versuch in diesem Chat. **Apply again** liest die letzte Antwort erneut. Wer weiterspielt, behält den gebuchten Zug. Ein erneuter Ausfall erfordert eine neue Bestätigung.
+
+Die Korrekturen betreffen außerdem ungebuchte Eingaben, Anwesenheit nach Reisen, Dungeonbesetzung und Erzählkontext. Die Importinhalte D2, Weltbuch und V4-Preset sind gegenüber .335 unverändert. Für die nächste persönliche Probe nach dem Review einen frischen Chat verwenden. Alte Buchungen bleiben erhalten.
 
 ## Installation des Kandidaten
 
 1. Einen separaten SillyTavern-Desktop-Testordner verwenden. Den entpackten Ordner `avereth-engine` vollständig in `SillyTavern/data/<user>/extensions/` einsetzen. Alte Erweiterung vorher außerhalb des Erweiterungsverzeichnisses aufbewahren. Anschließend ST neu starten und den Browser neu laden.
-2. Eine eigene Erzählerkarte verwenden. Ihr Feld **Description** vollständig durch [den D2-Vertrag](content/narrator/Avereth_Narrator_Contract_v4.txt) ersetzen. In der zweiten Zeile muss `Contract revision: exploration-D2` stehen. [Das Weltbuch](lorebook/Avereth_World_Lore_v0.15.json) neu importieren und dieser Karte genau einmal zuweisen. Auch gegenüber A0 auf die Inhalte achten, der Dateiname allein kennzeichnet die Version nicht.
+2. Eine eigene Erzählerkarte verwenden. Ihr Feld **Description** vollständig durch [den D2-Vertrag](content/narrator/Avereth_Narrator_Contract_v4.txt) ersetzen. In der zweiten Zeile muss `Contract revision: exploration-D2` stehen. [Das Weltbuch](lorebook/Avereth_World_Lore_v0.15.json) neu importieren und dieser Karte genau einmal zuweisen. Bei einer korrekten .335-Einrichtung können Karte, Weltbuch und Preset beibehalten werden.
 3. [Avereth Narrator V4](presets/Avereth%20Narrator%20V4.json) importieren und in Chat Completion wählen. Die eigene Verbindung in ST einrichten. Erweiterung, Weltbuch, Karte und Preset gehören zusammen. Keine Zugangsdaten im Paket. Externe optionale Atmosphärenmedien sind für die Spielfunktionen entbehrlich.
-4. Eine neue Kampagne mit der Persona **Alaric** beginnen. Vorhandene Spielstände getrennt aufbewahren. Es gibt keine nachträgliche Neubuchung alter Spielzüge. Der aktuelle Stand verwendet `plan-c2.4`, `extract-H.1`, `envelope-2` und `delta-2.6-fauna`.
+4. Eine neue Kampagne mit der Persona **Alaric** beginnen. Vorhandene Spielstände getrennt aufbewahren. Es gibt keine nachträgliche Neubuchung alter Spielzüge. Der aktuelle Stand verwendet `plan-c2.4`, `extract-H.2`, `envelope-2` und `delta-2.6-fauna`.
 
 Bei OpenRouter über den benutzerdefinierten ST-Endpunkt mit GLM 5.3 Flash im Feld für den zusätzlichen Request-Body ausdrücklich `reasoning_effort: low` setzen. Das Preset allein überträgt diese Einstellung dort nicht zuverlässig. Die Einstellung gilt für die verwendete Modellverbindung und gehört weder in die Erzählerkarte noch ins Weltbuch. Ohne sie blieb in den Vergleichsläufen zum Teil kein Platz für eine sichtbare Antwort.
 

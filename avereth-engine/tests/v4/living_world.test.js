@@ -310,3 +310,22 @@ test('Unplaced written directions are leads until the site is located',()=>{
     const next=apply(s,{...row,parent:'loc.ashbridge'}).state;
     assert.ok(Object.values(next.places).some(p=>p.name===row.name && p.known==='reported'));
 });
+
+test('U41 | renaming a defeated member and marking it peaceful does not recreate a target',async()=>{
+    const {game,root}=await reachScarpHold(ashbridge);
+    await delve(game,'Outer relay',{root});
+    await fightAll(game);
+    const s=structuredClone(game.state());
+    const slot=s.dungeons[root].run.floors[1].slots[0];
+    const fallen=slot.entities.map(id=>s.entities[id]).find(e=>e.status==='dead');
+    assert.ok(fallen);
+    s.last={rejected:[],outcome:{auth:{c:true},c:true}};
+    const line={type:'creature',life:'alive',here:true,ref:'stray',species:fallen.species,
+        anchor:slot.roster.find(m=>m.species===fallen.species).anchor,count:1,threat:false};
+    const denied=apply(s,line);
+    assert.ok(denied.events.some(e=>e.t==='delta.rejected' && e.d.rule==='dungeon_foe'));
+    assert.equal(denied.state.entities[fallen.id].status,'dead');
+    assert.deepEqual(Object.keys(denied.state.entities),Object.keys(s.entities));
+    const ok=apply(s,{...line,species:'bat',anchor:'bird'});
+    assert.ok(ok.events.some(e=>e.t==='entity.created' && e.d.entity.species==='bat'));
+});

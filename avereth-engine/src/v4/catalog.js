@@ -89,7 +89,12 @@ export function peopleOf(state, content, place, { input = '', minute = state.clo
         .sort((a, b) => a.r.reduce((d, x, i) => d || b.r[i] - x, 0) || a.e.id.localeCompare(b.e.id));
     const kept = [...ranked.filter((x) => x.why.length), ...ranked.filter((x) => !x.why.length).slice(0, PEOPLE_OF_CAP)];
     return kept.map(({ e, why: w }) => {
-        const label = personLabel(state, content, e.id, { perspective: true });
+        let label = personLabel(state, content, e.id, { perspective: true });
+        // A short second cue helps distinguish a returning unnamed contact.
+        if (!knownLabel(e)) {
+            const cue = e.descriptors?.slice(0,3).find(d => d && !/[_.]/.test(d) && !normText(label).includes(normText(d)));
+            if (cue) label += ', '+clip(cue,55);
+        }
         const separated = separationNote(state, party.get(e.id));
         if (separated) return { id: e.id, line: e.id+' — '+label+' · '+separated+' · absent until the engine confirms a reunion', protected: true };
         const m = index.of(e.id).lastShared;

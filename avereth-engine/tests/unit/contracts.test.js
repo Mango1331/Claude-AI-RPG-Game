@@ -16,7 +16,7 @@ test('Current product contracts match the reviewed revisions', async () => {
         board: BOARD_VERSION, narrator: NARRATOR_CONTRACT_REVISION,
     }, {
         planner: 'plan-c2.4', // Compact story and combat instructions
-        extract: 'extract-H.1', delta: 'delta-2.6-fauna', // creature.life and non-predatory birds
+        extract: 'extract-H.2', delta: 'delta-2.6-fauna', // creature.life and non-predatory birds
         board: 'board-engine-1', narrator: 'Contract revision: exploration-D2',
     });
 });

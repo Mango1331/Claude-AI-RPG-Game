@@ -31,6 +31,7 @@ const patterns=[
     ['queen',/beetle queen|glimmer queen/],['beetle',/beetle|käfer/],
     ['slime',/slime|ooze|schleim|jell(?:y|ies)/],['wisp',/\b(spirits?|wisps?|geist|ghosts?|spectres?|specters?|wraiths?|shades?|elementals?)\b/],
     ['golem',/golem|scree sentinel/],['walker',/bark walker/],['griffin',/griffin|gryphon/],
+    ['bird',/\b(?:waterfowl|mallards?|ducks?|geese|goose|herons?)\b/],
     ['dragon',/dragon|drake|wyvern|drache/],['rhino',/rhinoceros|tusker/],
     ['turtle',/tortoise|turtle|snapper|bulwark/],['armadillo',/armo[u]?red beast|armadillo|kiln crawler/],
     ['croc',/crocodile|alligator|monitor/],['toad',/\b(toads?|frogs?)\b/],['beaver',/beaver/],

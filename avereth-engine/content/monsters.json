@@ -101,7 +101,8 @@
         "doe",
         "roe",
         "antelope",
-        "goat"
+        "goat",
+        "sheep"
       ],
       "temperament": "skittish",
       "source_line": "27 / 7 / 0 / 0 / 14 | Kick/Antler | Physical | ENGAGED"
@@ -215,6 +216,7 @@
         "hawk",
         "eagle",
         "falcon",
+        "kestrel",
         "owl",
         "raptor",
         "crow",
@@ -222,6 +224,27 @@
       ],
       "temperament": "skittish",
       "source_line": "18 / 7 / 0 / 0 / 15 | Talons/Beak | Physical | ENGAGED",
+      "kinds": [
+        "bird"
+      ]
+    },
+    {
+      "id": "bird",
+      "name": "Bird / waterfowl",
+      "hp": 18,
+      "atk": 7,
+      "def": 0,
+      "mdef": 0,
+      "init": 15,
+      "attack": "Beak",
+      "damage_type": "physical",
+      "range": "ENGAGED",
+      "notes": [
+        "Flight is ecological access/positioning; it does not grant extra Range-Band movement unless an explicit capability says so."
+      ],
+      "aliases": ["bird", "waterfowl", "duck", "mallard", "goose", "gull", "heron", "grouse"],
+      "temperament": "skittish",
+      "source_line": "18 / 7 / 0 / 0 / 15 | Beak | Physical | ENGAGED",
       "kinds": [
         "bird"
       ]
@@ -265,6 +288,7 @@
         "This body-plan assumes functional movement in water. Do not invent a hidden numeric movement penalty/bonus from terrain; use only established environmental or explicit mechanics."
       ],
       "aliases": [
+        "fish",
         "pike",
         "shark",
         "eel",
@@ -988,6 +1012,9 @@
           "value_gold": 5
         }
       ],
+      "bird": [
+        { "key": "feather", "name": "{species} Feather", "qty": [2, 5], "value_gold": 1 }
+      ],
       "raptor": [
         {
           "key": "feather",
@@ -1246,6 +1273,7 @@
     "goblin": [1, 4],
     "arthropod": [1, 3],
     "raptor": [1, 2],
+    "bird": [1, 2],
     "aquatic": [1, 2],
     "armored_beast": [1, 2]
   },

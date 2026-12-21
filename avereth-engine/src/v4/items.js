@@ -85,6 +85,10 @@ export function usedUpByUse(content, o) {
  * @param {{name: string, kind?: string, use?: string, template?: string}} o an object, or a sheet item
  */
 export function useOf(content, o) {
+    // Whole game taken as provisions is counted in animals. This also covers
+    // old saves where the resource default was recorded as consumable.
+    if (o?.kind === 'resource' && !o.material && !o.effect && !o.profile && !o.fieldCargo &&
+        (!o.use || o.use === 'consumable') && ['bird', 'fish', 'carcass'].includes(o.unit)) return 'food';
     if (o?.use) return o.use;
     // .281 Etappe 6 (I3, ENT-364): what the thing is typed as decides before a word of its name: its own profile (gear
     // is equipment; an explicit null is an ordinary thing, whatever template shares its name), its template by id, and a
@@ -792,7 +796,7 @@ export function restoreEffect(content, p, { level, current, max }) {
  */
 export function itemTraits(content, { name, kind = 'item', unit = null, effect = null, teaches = null, balance = false }, minute, profile = undefined) {
     const own = profile !== undefined ? profile : itemProfile(content, { name, kind, effect, teaches, balance });
-    const use = own?.kind === 'gear' ? 'equipment' : own?.kind === 'ammo' ? 'consumable' : useOf(content, { name, kind });
+    const use = own?.kind === 'gear' ? 'equipment' : own?.kind === 'ammo' ? 'consumable' : useOf(content, { name, kind, unit });
     if (own) return { use, profile: own };
     if (use !== 'food') return { use };
     const p = patterns(content);

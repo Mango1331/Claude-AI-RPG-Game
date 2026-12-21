@@ -2002,15 +2002,22 @@ const HANDLERS = {
             if (cut && !cut.at_end) return { status: 'resolved', cap: minutes, display, line: `${r.line.replace(/ Narrate the practice;.*$/, '')} CUT SHORT by the engine after ${minutes} of the ${planned} minutes (REST INTERRUPTED below): it is now ${formatClock(s.clock.minute)}. Narrate the practice up to that moment and what ends it; he does not get the rest of it.` };
             return { status: 'resolved', cap: minutes, display, line: `${r.line} ${minutes} minutes pass; it is now ${formatClock(s.clock.minute)}. Narrate it at that length${cut ? '; as it ends comes what REST INTERRUPTED below names' : ''}.` };
         }
+        let preparing = false;
         if (envx?.c && c.kind === 'craft' && c.material) {
             const material = s.objects[c.material];
-            const qty = c.qty;
+            const use = material && useOf(content, material);
+            preparing = use === 'food';
+            const qty = c.qty ?? (preparing && material.qty === 1 ? 1 : null);
             if (!material || material.holder?.entity !== 'pc' || material.kind !== 'resource' || material.for_quests?.length ||
-                useOf(content, material) !== 'consumable' || material.effect || !Number.isSafeInteger(qty) || qty < 1 || qty > material.qty) {
+                (!preparing && use !== 'consumable') || material.fieldCargo || material.effect || !Number.isSafeInteger(qty) || qty < 1 || qty > material.qty) {
                 return { status:'refused', reason:'unavailable craft material', line:'CANNOT SPEND MATERIAL — identify held raw stock and its exact available quantity. Tools and reserved items stay with their holders.' };
             }
-            ctx.conditionals.push({seq:c.seq,kind:'craft',material:material.id,qty,at:s.scene.at});
-            ctx.extra.push(`MATERIAL — ${qty} of ${material.name} will be used up if the craft is completed here. Its tools stay with their holders.`);
+            if (preparing) {
+                ctx.extra.push(`PREPARES — ${qty} of ${material.name}. Keep the same food and its shelf life. No new item. Eating it later requires Use.`);
+            } else {
+                ctx.conditionals.push({seq:c.seq,kind:'craft',material:material.id,qty,at:s.scene.at});
+                ctx.extra.push(`MATERIAL — ${qty} of ${material.name} will be used up if the craft is completed here. Its tools stay with their holders.`);
+            }
         }
         const t = content.rules.time;
         // PULSE package C (src/v4/pulse.js pulseClaimPause, plan §6 C): a pause the engine books is decided before its
@@ -2021,7 +2028,7 @@ const HANDLERS = {
         const cap = cut && !cut.at_end ? Math.ceil(cut.after_min * t.minutes_factor)
             : c.until ? untilMinutes(content, s, c.until) : c.minutes ? Math.ceil(c.minutes * t.minutes_factor) : t.default_cap_min;
         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, cap);
-        if (!view && YIELDING.has(c.kind)) ctx.auth.gather = true;
+        if (!view && !preparing && YIELDING.has(c.kind)) ctx.auth.gather = true;
         if (!view && ROAMING.has(c.kind)) ctx.auth.roam = true;
         // Fachplan Reise/Ort/Szene §3.2/§3.9 (E1): a search, a gathering or an errand without a way of its own in this message
         // is a local step: it may find a place of the area he is in (the habitat, the settlement, the land around him),
@@ -2181,6 +2188,7 @@ const HANDLERS = {
                 : `SEARCH CHECK${hunting && besides.length ? ` for ${besides.join(' ')}` : stake?.afar ? ` for ${stake.afar.spec.name}` : envx.c ? ' for what is hidden here' : ''} (PER ${check.actor_score} vs ${check.opposition}): ${check.chance}% (d100 ${check.roll})`;
             return { status: 'authorized', success: sought, cap, line: `SEARCHES ${c.what ? `${c.what} ` : ''}${span}${where}. ${rolled} → ${result}.` };
         }
+        if (preparing) return { status:'authorized', cap, line:`PREPARES FOOD — ${c.what || s.objects[c.material].name} ${span} (at most ${cap} minutes). The same portion remains in his inventory until eaten.` };
         return { status: 'authorized', cap, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} (at most ${cap} minutes; the story decides how long it takes and what it yields).` };
     },
     take(s, content, c, ctx, emit, envx) {

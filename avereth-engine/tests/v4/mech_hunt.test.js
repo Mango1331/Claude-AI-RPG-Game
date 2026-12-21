@@ -168,3 +168,38 @@ test('T9: a living creature that left his scene in this area is offered to the e
     assert.match(line, /mon\.she_wolf .*wounded yes/);
     for (const id of ['mon.far_wolf', 'mon.old_wolf', 'mon.dead_wolf']) assert.doesNotMatch(line, new RegExp(id.replace('.', '\\.')));
 });
+
+test('Hunting · waterfowl use the bird profile without changing named predators or unrelated drakes', async () => {
+    const { speciesAnchor } = await import('../../src/content.js');
+    const { lootEvents } = await import('../../src/v4/loot.js');
+    const { scaleCreature } = await import('../../src/npcgen.js');
+    const { parseExtraction } = await import('../../src/v4/extract.js');
+    const line = {type:'creature', life:'alive', species:'sand skimmer', ref:'skimmer', here:true, anchor:'bird'};
+    assert.equal(parseExtraction(JSON.stringify(line),content.deltaVocab).usable,1);
+    const bird = speciesAnchor(content,'mallard drake','aquatic');
+    assert.equal(bird.id,'bird');
+    assert.equal(speciesAnchor(content,'marsh waterfowl').id,bird.id);
+    assert.equal(speciesAnchor(content,'river drake','aquatic').id,'aquatic');
+    assert.equal(speciesAnchor(content,'hawk').id,'raptor');
+    const w=world(),profile=scaleCreature(bird,1,'normal',content);
+    const id=kill(w,{species:'mallard drake',anchor:bird.id,profile});
+    const enc={id:'enc.test',combatants:{pc:{id:'pc',current:{hp:10}},[id]:{id,side:'hostile',current:{defeated:true}}}};
+    const r=lootEvents(w.s,content,enc);
+    assert.deepEqual(r.events.filter(e=>e.t==='object.created').map(e=>e.d.object.material),['feather']);
+    w.s.entities[id].looted=true;
+    assert.equal(lootEvents(w.s,content,enc).lines.length,0);
+});
+
+test('Hunting · whole game is one food unit, trophy materials remain resources', async () => {
+    const { itemTraits, useOf } = await import('../../src/v4/items.js');
+    const { useItem } = await import('../../src/v4/commands.js');
+    const w=world(), id='obj.game', item={id,name:'Dressed wildfowl',kind:'resource',unit:'bird',qty:1,holder:{entity:'pc'}};
+    const traits=itemTraits(content,item,w.s.clock.minute);
+    assert.equal(traits.use,'food');
+    assert.ok(traits.fresh_until>w.s.clock.minute);
+    assert.equal(useOf(content,{...item,material:'feather'}),'consumable');
+    w.emit({t:'object.created',d:{object:{...item,use:'consumable'}}});
+    const result=useItem(w.s,content,w.s.objects[id],{emit:w.emit,c:true});
+    assert.match(result.line,/EATS/);
+    assert.equal(w.s.objects[id].holder.consumed,'pc');
+});

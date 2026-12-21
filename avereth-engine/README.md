@@ -1,10 +1,17 @@
 # Avereth Engine
 
-**A0 · 4.3.0-c.6.6.334 · GD5 + K1–K5 · experiment/211-openrouter-helper-single-runner**
+**Kandidat 4.3.0-c.6.6.335 · experiment/avereth-open-world-gameplay**
 
-**U40 · Korrekturkandidat zur GPT-Gegenreview.** Noch keine persönliche Spieltestfreigabe. Der Atlas zeigt vor der Reise öffentliche Schätzwerte. Bestätigtes Ortswissen bleibt separat. Der Extractor meldet den Lebenszustand jeder Kreatur. Bestehende Eventverläufe bleiben unverändert.
+Dieser Stand führt D2 und H mit den Korrekturen für örtliche Initiative, Schleichproben, Kampf, Gruppe, Handel, Verhandlungen und Bühne zusammen. Die reguläre A0-Linie bleibt auf .334. Die Entscheidung über eine Übernahme und den persönlichen Spieltest steht beim Nutzer.
 
-Nach Freigabe eine neue V4-Kampagne für die Spielabnahme starten. Den vollständigen Ordner `avereth-engine` in einer separaten ST-Testinstallation einsetzen, dann ST neu laden. Die Anleitung im Abschnitt [Installation](#installation) gilt weiter. Die Erzählerkarte, das V4-Preset und das Lorebook bleiben bestehen. Der Planner verwendet `plan-c2.3-handover`. Historische Spielstände getrennt aufbewahren. Die integrierte Fassung erhält den Tod des Wächters bei eigenem Rückzug. Erst nach Klärung der Restgefahr kann die verbliebene Fracht geborgen werden.
+## Installation des Kandidaten
+
+1. Einen separaten SillyTavern-Desktop-Testordner verwenden. Den entpackten Ordner `avereth-engine` vollständig in `SillyTavern/data/<user>/extensions/` einsetzen. Alte Erweiterung vorher außerhalb des Erweiterungsverzeichnisses aufbewahren. Anschließend ST neu starten und den Browser neu laden.
+2. Eine eigene Erzählerkarte verwenden. Ihr Feld **Description** vollständig durch [den D2-Vertrag](content/narrator/Avereth_Narrator_Contract_v4.txt) ersetzen. In der zweiten Zeile muss `Contract revision: exploration-D2` stehen. [Das Weltbuch](lorebook/Avereth_World_Lore_v0.15.json) neu importieren und dieser Karte genau einmal zuweisen. Auch gegenüber A0 auf die Inhalte achten, der Dateiname allein kennzeichnet die Version nicht.
+3. [Avereth Narrator V4](presets/Avereth%20Narrator%20V4.json) importieren und in Chat Completion wählen. Die eigene Verbindung in ST einrichten. Erweiterung, Weltbuch, Karte und Preset gehören zusammen. Keine Zugangsdaten im Paket. Externe optionale Atmosphärenmedien sind für die Spielfunktionen entbehrlich.
+4. Eine neue Kampagne mit der Persona **Alaric** beginnen. Vorhandene Spielstände getrennt aufbewahren. Es gibt keine nachträgliche Neubuchung alter Spielzüge. Der aktuelle Stand verwendet `plan-c2.4`, `extract-H.1`, `envelope-2` und weiterhin `delta-2.5-life`.
+
+## Historische Hinweise zur Produktbasis
 
 - Bei einer Kampfwahl den Entwurf aufklappen. Er zeigt Schrittfolge, mögliche Antworten und Folgekosten. Im Nahkampf mit einer angekündigten Haltung kann Abstand helfen oder gerade einen Sprung ermöglichen.
 - In Alderwatch auf einem erneuerten Novice-Brett ab Stufe 5 nach „Medicine at Bell Vale“ schauen. Auch ohne Auftrag in Bell Vale die Spur am Kräuterbeutel untersuchen. Für eine unabhängige Reise unter „Invites & help“ die Flucht zum Ziel vorschlagen. Bestand und Herkunft der Arznei gelten auch bei einer Rückkehr. Nach dem Kampf selbst bergen und bei der Gilde übergeben. Die Auszahlung separat über „Turn in“ wählen oder ausdrücklich zusammen mit der Übergabe verlangen.

@@ -14,7 +14,7 @@ import { truth, statusOf } from '../knowledge.js';
 import { sceneHandle } from './scene_handles.js';
 import { populationByKey } from './population.js';
 
-export const ENVELOPE_VERSION = 'envelope-1';
+export const ENVELOPE_VERSION = 'envelope-2';
 
 // who may fine or confiscate (an authority) and who may rob (a hostile robber), by role
 const AUTHORITY_ROLE = /\b(?:guard|watch(?:man)?|sergeant|captain|constable|reeve|bailiff|magistrate|official|officer|toll ?keeper|tax|customs|steward|marshal|warden)\b/i;

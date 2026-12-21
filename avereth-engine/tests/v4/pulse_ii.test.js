@@ -387,3 +387,118 @@ test('PULSE II · superior opponents are telegraphed with observable cues, never
     assert.doesNotMatch(cue(low),/\b(?:rank|levels?|HP|15|17|18|21|40)\b/i);
     assert.match(cue(low),/retreat, negotiate or fight/);
 });
+
+// Same closed window, two inhabitants with different strength. No roll
+// substitutes for an actual decision in the reply.
+async function quietTeeth() {
+    const s = await atlas();
+    s.scene.at = 'dusk-02b';
+    s.scene.present = ['pc'];
+    const t = look(s, 1);
+    assert.equal(t.last.outcome.auth.pulse.open, false);
+    return t;
+}
+const creature = (ref, species, anchor, count=1) =>
+    ({type:'creature', life:'alive', ref, species, anchor, count, here:true, threat:true, desc:[species]});
+const hostility = (...by) => ({type:'hostile', by});
+const attackIntent = who => ({type:'intent', who, intent:'attack'});
+const hunter = {type:'person',ref:'hunter',name:'Oren',role:'hunter',here:true,relevant:true};
+const slime = creature('amber','resin slime','slime');
+const wolf = creature('grey','cleft wolf','wolf');
+const foes = s => Object.keys(s.encounter?.combatants || {}).filter(id=>s.encounter.combatants[id].side==='hostile');
+
+test('Free exploration · permission survives reload, never creates a creature or attacks on its own',async()=>{
+    const s = JSON.parse(JSON.stringify(await quietTeeth()));
+    const pulse = s.last.outcome.auth.pulse;
+    assert.deepEqual(pulse.localInitiative, {at:'dusk-02b', group:{
+        population:'dusk-02b#resin slime',species:'resin slime',anchor:'slime',count:1}});
+    assert.deepEqual(s.scene.present,['pc']);
+    assert.ok(!s.encounter);
+    const {envelopeLines} = await import('../../src/v4/envelope.js');
+    assert.match(envelopeLines(s,c,{c:true,pulse}).join(' '),/LOCAL INITIATIVE.*resin slime/);
+    const direct = 'A resin slime lunges at Alaric.';
+    assert.deepEqual(foes(answer(s,[slime,hostility('amber')],direct).after),['mon.amber']);
+    assert.deepEqual(foes(answer(s,[slime],direct).after),[]);
+    assert.deepEqual(foes(answer(s,[slime,hostility('amber')],'A resin slime shivers.').after),[]);
+    for (const patch of [{stronger:true},{threat:false},{count:2}]) {
+        assert.deepEqual(foes(answer(s,[{...slime,...patch},hostility('amber')],direct).after),[]);
+    }
+    const blocked = answer(s,[wolf,hostility('grey')],'The cleft wolf attacks Alaric.').after;
+    assert.deepEqual(foes(blocked),[]);
+    assert.ok(blocked.entities['mon.grey'].profile.level>=12);
+    const held = look(blocked,1,'I stay still.');
+    const next = held.last.outcome.auth.pulse;
+    assert.equal(next.reason,'held');
+    assert.equal(next.rolled,false);
+    assert.match(envelopeLines(held,c,{c:true,pulse:next}).join(' '),/attack Alaric first/);
+    assert.deepEqual(foes(answer(held,[hostility('mon.grey')],'The cleft wolf attacks Alaric.').after),['mon.grey']);
+});
+
+test('Local initiative · no concealed PC, third-party target, late cover, absent or unaware attacker',async()=>{
+    const s = await quietTeeth();
+    const direct = 'A resin slime attacks Alaric.';
+    for (const guard of [
+        {type:'position',who:'amber',band:'SHORT',cover:'full'},
+        {type:'aware',who:'amber',level:'unaware'},
+        {type:'aware',who:'amber',level:'suspicious'},
+    ]) {
+        for (const action of [hostility('amber'),attackIntent('amber')]) {
+            const after = answer(s,[slime,action,guard],direct).after;
+            assert.deepEqual(foes(after),[]);
+            assert.ok(!after.pending_intents?.['mon.amber']);
+        }
+    }
+    const unknown = answer(s,[hostility('wolf')],'A wolf attacks Oren while Alaric watches.').after;
+    assert.deepEqual(unknown.scene.present,['pc']);
+    const hidden = answer(s,[wolf],'A cleft wolf looks inland.').after;
+    hidden.scene.concealed=['pc'];
+    hidden.scene.awareness['mon.grey']='unaware';
+    const turn = look(hidden,1,'I listen.');
+    const after = answer(turn,[{type:'aware',who:'mon.grey',level:'aware'},hostility('mon.grey')],
+        'The cleft wolf attacks Alaric.').after;
+    assert.deepEqual(foes(after),[]);
+    assert.equal(after.scene.awareness['mon.grey'],'unaware');
+    assert.deepEqual(after.scene.concealed,['pc']);
+});
+
+test('Third parties · no implicit target change in a stance, attack intent, commitment or grouped reinforcement',async()=>{
+    const s = await quietTeeth();
+    const bandit = name => ({type:'person',ref:name,name,role:'bandit',desc:["a woodsman's coat"],here:true,relevant:true,threat:true});
+    const visible = answer(s,[hunter,bandit('Nela'),bandit('Vera')],'Two bandits corner Oren.').after;
+    assert.equal(visible.entities['npc.nela'].template,'bandit');
+    assert.equal(visible.entities['npc.nela'].group,visible.entities['npc.vera'].group);
+    const turn = look(visible,1,'I watch.');
+    const wrong = 'Nela attacks Oren while Alaric watches.';
+    for (const prose of [wrong,'Nela attacks the hunter before Alaric reacts.', "Nela slashes at Alaric's companion.",
+        'Oren attacks Alaric while Nela watches.', 'Nela watches as someone else attacks Alaric.',
+        'Nela strikes at him as Alaric approaches.', 'Nela drives her knife at Oren beside Alaric.']) {
+        const {after} = answer(turn,[hostility('npc.nela'),attackIntent('npc.nela')],prose);
+        assert.deepEqual(foes(after),[],prose);
+        assert.ok(!after.pending_intents?.['npc.nela']);
+    }
+    for (const report of [hostility('npc.nela','npc.vera'),hostility('npc.vera')]) {
+        const mixed = answer(turn,[report],wrong+' Vera attacks Alaric.').after;
+        assert.deepEqual(foes(mixed),['npc.vera']);
+    }
+    const third = answer(turn,[{type:'attitude',kind:'hostile',who:'npc.nela',why:'attack',evidence:'Nela attacks Oren'}],wrong).after;
+    assert.deepEqual(third.relations,turn.relations);
+    const fresh = answer(s,[slime,hostility('amber')],'The resin slime strikes at Alaric.').after;
+    const ongoing = look(fresh,1,'I keep my guard up.');
+    const clash = [hunter,wolf,hostility('grey')];
+    const off = answer(ongoing,clash,'The cleft wolf attacks Oren while Alaric watches.').after;
+    assert.deepEqual(foes(off),['mon.amber']);
+    const on = answer(ongoing,clash,'The cleft wolf attacks Alaric while Oren watches.').after;
+    assert.deepEqual(foes(on),['mon.amber','mon.grey']);
+});
+
+test('An explicit inconsistent target survives normalization as a refusal, with unrelated lines kept',()=>{
+    for (const line of [hostility('grey'),attackIntent('grey'),{type:'attitude',kind:'hostile',why:'attack',who:'Nela'}]) {
+        for (const target of ['Oren',null,['pc','Oren']]) {
+            const p = parseExtraction([hunter,{...line,target}].map(x=>JSON.stringify(x)).join('\n'),c.deltaVocab);
+            assert.equal(p.rejected.length,1);
+            assert.deepEqual(p.value.deltas.map(d=>d.type),['person']);
+        }
+        const ok = parseExtraction(JSON.stringify({...line,target:'pc'}),c.deltaVocab);
+        assert.deepEqual(ok.rejected,[]);
+    }
+});

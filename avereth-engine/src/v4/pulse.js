@@ -28,7 +28,7 @@
 // decides its window when the handler authorizes it (pulseClaimLeg), before the steps that depend on it: on the way out
 // of a town before the gate, its fee and the Dungeon's reservation; on the way out of a Dungeon after the traps of its
 // way. A halt stops every later step of the message ('road halted'); nothing is booked and taken back.
-import {regionalEncounter, authorizedEncounter, encounterCue, glimpse} from './pulse_encounter.js';
+import {localInitiative, regionalEncounter, authorizedEncounter, encounterCue, glimpse} from './pulse_encounter.js';
 import {travelPlan} from './routes.js';
 import {roadEvidence,roadWindows} from './road_exposure.js';
 import { hash32, normText, formatClock } from '../util.js';
@@ -1063,6 +1063,8 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
     // a travel leg always has its one line (held, quiet or open), as ROAD AHEAD had; a scene or pause only when open or held
     const line = lineFor(s, content, d, exposure, reason === 'held' ? held : [], later);
     if (line) ctx.extra.push(line);
+    const local = localInitiative(s, content, ctx, ordered, auth);
+    if (local) auth.localInitiative = local;
     ctx.auth.pulse = auth;
     // .281 Etappe 10 (2D): where the window happened, and for a leg the place he goes to, for the hint slot's sources
     // (hint_slot.js hintFinish, right after this; ctx.pulse goes with the turn)

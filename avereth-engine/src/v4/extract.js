@@ -1,5 +1,6 @@
 import { REPORT_BRIEF, CONTRACT_BRIEF } from './report_brief.js';
 import { normText } from '../util.js';
+import { conflictsWithPcTarget } from './envelope.js';
 import { thresholdSlot } from './living.js';
 import { journeySection } from './movement.js';
 import { pcNamePart, REGARD_FACETS } from '../knowledge.js';
@@ -521,6 +522,13 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
         }
         const spec = specs.get(v.type);
         if (!spec) { dropLine(r, `unknown line type "${v.type}"`, v); continue; }
+        // softLine strips unknown fields. A stated different victim must
+        // never disappear that way and make this an attack on the player.
+        if ((v.type === 'hostile' || (v.type === 'intent' && v.intent === 'attack') ||
+                (v.type === 'attitude' && v.kind === 'hostile')) && conflictsWithPcTarget(v)) {
+            dropLine(r, 'Only a commitment against Alaric can turn on him. Keep third-party fights separate.', v);
+            continue;
+        }
         const x = softLine(v, spec, state);
         const bad = validate(x, lineSchema(spec, refs));
         const structural = bad.length ? null : lineProblem(x, spec.type);

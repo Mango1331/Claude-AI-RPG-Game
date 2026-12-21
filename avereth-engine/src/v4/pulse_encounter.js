@@ -1,6 +1,6 @@
 // Specialise an *open* PULSE window. No rolling for exposure, no clock,
 // no entity creation and no writes to either the campaign or the atlas.
-import {parentOf, fixedAddress, navigationAddress, surroundings} from './geography.js';
+import {atlasPlaces, parentOf, fixedAddress, navigationAddress, surroundings} from './geography.js';
 import {realmOf, settlementOf} from './domain.js';
 import {settlementSize} from './settlement.js';
 import {habitatOf, populationOf, populationsOf} from './population.js';
@@ -189,4 +189,27 @@ export function fitsDanger(s,e,actor,admitted) {
     if (g.npc) return actor.kind === 'npc' && actor.template === g.npc;
     if (actor.kind !== 'creature' || !g.anchor || (actor.profile?.anchor || actor.anchor) !== g.anchor) return false;
     return g.anonymous || populationOf(s,actor)?.key === g.population;
+}
+
+// Free exploration, independent of the window's chance and streak. The existing
+// population determines the creature and its full level range. A mismatch in
+// strength only postpones first contact violence, never scales the occupants.
+export function localInitiative(s,content,ctx,ordered,pulse) {
+    const at=s.scene.at, place=s.places[at], row=atlasPlaces.get(place?.atlas);
+    if (!pulse.governs || !pulse.rolled || pulse.open || pulse.frame!=='wild' || pulse.exposure!=='scene' ||
+        pulse.sought?.length || pulse.hunts?.length || ctx.auth.gos?.length || ctx.auth.sneak || ctx.auth.rest ||
+        s.scene.passage || s.scene.approaching || s.scene.concealed?.includes('pc') || s.scene.threats?.length ||
+        s.encounter || s.pending_combat?.length || place?.kind!=='wilderness' || place.umland_of ||
+        row?.type!=='wild' || !(row.risk>=3) || habitatOf(s,at)!==at) return;
+    if (!ordered.length || ordered.some(c=>c.type!=='other' && !(c.type==='activity' && c.kind==='search') &&
+        !(c.type==='go' && ctx.resolutions.some(r=>r.seq===c.seq && r.reason==='within the place'))) ||
+        ctx.resolutions.some(r=>!['authorized','resolved'].includes(r.status)) ||
+        ctx.searchChecks?.some(k=>!k.search || k.at!==at || !k.success || k.stat!==null || k.quarry || k.found || k.expedition || k.result)) return;
+    const level=s.entities.pc.sheet?.level;
+    const p=populationsOf(s,at).find(p=>p.regional && p.group?.[0]===1 &&
+        content.anchors.has(p.anchor) && content.anchors.get(p.anchor).temperament!=='skittish' &&
+        (p.anchor!=='aquatic' || 'bmlocsi'.includes(row.biome)));
+    if (!p || !level || !(p.levels?.[1]<=level+2) ||
+        rankIndex(rankOf(p.levels[1],content),content)>rankIndex(rankOf(level,content),content)) return;
+    return {at,group:{population:p.key,species:p.species,anchor:p.anchor,count:1}};
 }

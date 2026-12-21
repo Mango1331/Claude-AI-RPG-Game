@@ -144,10 +144,25 @@ export function envelopeLines(state, content, { c = false, pulse = null } = {}) 
     if (fine.length || rob.length) {
         lines.push(`Only ${[fine.length ? `${fine.join(', ')} (a fine or confiscation)` : null, rob.length ? `${rob.join(', ')} (a robbery)` : null].filter(Boolean).join(' and ')} may take Alaric's coin or things.`);
     }
+    if (c && pulse?.exposure === 'scene' && !['growth', 'learning', 'hard_stop', 'invalid'].includes(pulse.reason) && !state.scene.concealed?.includes('pc') && !state.scene.passage) {
+        const ready = env.actors.filter(({ id, fight }) => {
+            const e = state.entities[id];
+            if (e.source?.why === 'wild hunt' && e.created?.turn === state.turn) return false;
+            return fight.ok && !e.fled && !e.surrendered_to && !e.custody && !state.party?.members?.[id] &&
+                (e.kind === 'creature' ? e.threat !== false : state.scene.threats?.includes(id) || actorTraits(state, content, id, { c }).hostileRole) &&
+                !state.scene.concealed?.includes(id) && state.scene.positions?.[id]?.cover !== 'full' &&
+                !['unaware', 'suspicious'].includes(state.scene.awareness?.[id]);
+        });
+        if (ready.length) lines.push('Already here (' + ready.slice(0, 5).map(a => a.label).join(', ') +
+            (ready.length > 5 ? ' and their fellows' : '') + '): act on their purpose now. If they spot an opening, they can attack Alaric first. Show who is fighting whom and any shift of attention.');
+    }
     // PULSE package A (src/v4/pulse.js): the standing rule for everyone the reply brings in (no per-turn line when quiet)
     if (pulse?.governs) {
         const exception = soughtException(state, pulse);
-        lines.push((pulse.open && pulse.kind === 'danger'
+        const local = !pulse.open && pulse.exposure === 'scene' && pulse.localInitiative;
+        if (local && local.at === state.scene.at) {
+            lines.push(`LOCAL INITIATIVE — here a lone visible ${local.group.species} noticing Alaric may attack him at once. Show its approach and motive. Other new arrivals, including groups, give him time to react. Nobody new takes his coin or things.`);
+        } else lines.push((pulse.open && pulse.kind === 'danger'
             ? 'Someone new in this reply attacks Alaric only as the ONE hostile group the PULSE line names; nobody new takes his coin or things in this reply (they may demand).'
             : 'Nobody new in this reply attacks Alaric or takes his coin or things (they may threaten or demand; his answer is his own).') + exception);
     }
@@ -189,39 +204,72 @@ export function envelopeBlock(state, content, { c = false, pulse = null } = {}) 
     return lines.length ? `WORLD ENVELOPE (causal limits for this reply; inside them the story is free):\n${lines.map((l) => `- ${l}`).join('\n')}` : '';
 }
 
-/** A threat permits a response, but is not yet an attack. Evidence quotes must come from this reply. */
-export function attackCommitted(prose, evidence = null, labels = [], others = []) {
-    if (!prose?.trim()) return false;
-    if (evidence && !normText(prose).includes(normText(evidence))) return false;
-    const escape = (x) => normText(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const mentions = (names, own) => [...new Set(names.filter(Boolean).map(normText))].map((name) => ({ re: new RegExp(`\\b${escape(name)}\\b`, 'g'), own, length: name.length }));
+// The V4 commitment already means an attack on Alaric. A nonstandard
+// explicit target may contradict that meaning, never silently change it.
+export function conflictsWithPcTarget(d) {
+    return ['target', 'targets', 'against'].some(key => {
+        if (!Object.hasOwn(d, key)) return false;
+        const names = [d[key]].flat();
+        return names.length !== 1 || typeof names[0] !== 'string' || !['pc', 'alaric'].includes(normText(names[0]));
+    });
+}
+
+// Evidence of an actual directed deed. Look for an actor, an action and
+// its *object*, in order. A later witness in the same sentence is no target.
+// This narrows an extractor commitment. It never supplies a missing one.
+const ACTION = /\b(?:attacks?|attacked|lung(?:e[sd]?|ing)|pounc(?:e[sd]?|ing)|charg(?:e[sd]?|ing)|rush(?:es|ed|ing)?|surg(?:e[sd]?|ing)|ambush(?:es|ed)?|strik(?:es?|ing)|struck|stabs?|stabbed|slash(?:es)?|swings?|swung|shoots?|shot|looses?|fired|fires|launch(?:es|ed)?|leaps?|springs?|sprang|sprung|bites?|snaps?|opens? fire|hurls?|hurled|drives?|drove|brings?|throws?|threw|slams?|rams?|spews?|tears?)\b/g;
+const UNCERTAIN = /\b(?:if|unless|would|could|might|will|yesterday|previously|ago|last (?:night|spring|year)|rumou?rs?|believes?|threaten\w*|ready to|prepar\w* to|about to|pretend\w* to|refus\w* to|not|never|almost|nearly)\b|n't\b/;
+const DELIVERY = /^(?:(?:his|her|its|their|a|an|the) )?(?:(?:long|short|heavy|raised) )?(?:knife|blade|sword|axe|spear|stone|boulder|fist|claw|arrow|bolt|dagger|club|hammer|jaws?|teeth)s?\b\s*/;
+const AIM = /^(?:(?:straight|directly|right|forward|down|out|up) )*(?:at|towards?|into|onto|on|for|against)\s+/;
+const PC_TARGET = /^(?:alaric|pc|you)\b(?!'s)/;
+const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function attackCommitted(prose, evidence = null, labels = [], others = [], { danger = false, targets = [], againstOther = false } = {}) {
+    if (!prose?.trim() || (evidence && !normText(prose).includes(normText(evidence)))) return false;
+    const mentions = (names, own) => [...new Set(names.filter(Boolean).map(normText))]
+        .filter(name => name.length > 1 && !/^(?:a|an|the|it|he|she|they|him|alaric|you|pc)$/.test(name))
+        .map(name => ({ re: new RegExp(`\\b${esc(name)}\\b`, 'g'), own, length: name.length }));
     const actors = [...mentions(labels, true), ...mentions(others, false)];
-    // This is positive, local evidence, not a default permission based on an extractor label.
-    // One attack may have an unusual weapon/body; it still needs a directed action by this actor.
-    const action = /\b(?:attacks?|attacked|lung\w*|pounc\w*|charg\w*|rush\w*|surg\w*|ambush\w*|strik\w*|struck|stabs?|stabbed|swings?|swung|shoots?|shot|looses?|fired|fires|launch\w*|leaps?|springs?|sprang|sprung|bites?|snaps? at|comes? at|are on him|opens? fire|straight at him|both of them committed|comes? down[^.!?;]{0,40} at|claws first[^.!?;]{0,60} at|(?:hurls?|hurled|drives?|drove|brings?)\b[^.!?;]{0,45}\b(?:knife|blade|sword|axe|spear|stone|boulder|fist|claw)s?\b(?:[^.!?;]{0,25}\bdown)?|slams? into|rams? into|spews?[^.!?;]{0,40} toward|tears? toward)\b/g;
+    const more = targets.filter(Boolean).map(x => new RegExp(`^${esc(normText(x))}\\b`));
+    const clauses = prose.replace(/"[^"\n]*"|“[^”\n]*”/g, '').replace(/[*_]/g,' ').split(/[.!?;\n]+/).map(normText);
     let previous = null;
-    const clauses = prose.replace(/"[^"\n]*"|“[^”\n]*”/g, '').split(/[.!?;\n]+/).map(normText);
     for (const clause of clauses) {
-        const found = actors.flatMap((a) => [...clause.matchAll(a.re)].map((m) => ({ index: m.index, ...a })));
-        // A specific handle outranks a kind contained in it ('Wolf B', not merely 'wolf').
-        const named = found.filter((a) => !found.some((b) => b.length > a.length && b.index <= a.index && b.index + b.length >= a.index + a.length)).sort((a, b) => a.index - b.index);
-        const uncertain = /\b(?:if|unless|would|could|might|will|yesterday|previously|ago|last (?:night|spring|year)|rumou?rs?|believes?|threaten\w*|ready to|prepar\w* to|about to|pretend\w* to|refus\w* to|does not|do not|did not|never)\b/.test(clause);
-        if (!uncertain) for (const m of clause.matchAll(action)) {
+        const found = actors.flatMap(a => [...clause.matchAll(a.re)].map(m => ({ index: m.index, ...a })));
+        // A specific handle outranks a kind contained in it ('Wolf B' vs 'wolf').
+        const named = found.filter(a => !found.some(b => b.length > a.length && b.index <= a.index && b.index + b.length >= a.index + a.length))
+            .sort((a, b) => a.index - b.index);
+        if (!UNCERTAIN.test(clause)) for (const m of clause.matchAll(ACTION)) {
             const prefix = clause.slice(0, m.index);
-            if (/\b(?:a|an|the|his|her|their|of|about|after|before)\s+$/.test(prefix) && !named.some((a) => a.index + a.length === prefix.trimEnd().length)) continue; // exclude noun mentions, but keep handles ending in A
-            const before = named.filter((a) => a.index < m.index);
-            let subject = before.at(-1) || (/\b(?:he|she|it|they)\b/.test(clause.slice(0, m.index)) ? previous : null);
-            // Coordinated subjects act together; an intervening predicate ('Rask smiles while Bren ...') does not.
-            for (let i = before.length - 2; i >= 0; i--) {
-                const a = before[i]; const next = before[i + 1];
-                if (a.index + a.length > next.index || !/^[\s,]*(?:and|&)?[\s,]*$/.test(clause.slice(a.index + a.length, next.index))) break;
-                if (a.own) subject = a;
-            }
-            const target = clause.slice(m.index + m[0].length);
-            const otherTarget = named.some((a) => !a.own && a.index > m.index);
-            if (subject?.own && (!otherTarget || /\b(?:alaric|him|pc)\b/.test(target))) return true;
+            const before = named.filter(a => a.index + a.length <= m.index);
+            let subject = before.at(-1);
+            // Do not attribute an intervening predicate or an unnamed third
+            // actor's action to the last named person. Allow coordinated subjects.
+            if (subject) {
+                const gap = prefix.slice(subject.index + subject.length).trim();
+                if (gap && !/^(?:[a-z]+ly|now|then|and|both|all)$/.test(gap) &&
+                    !(/\band$/.test(gap) && !/\b(?:as|while|when|who|that|if|then|the other|he|she|they|it)\b/.test(gap))) continue;
+                for (let i = before.length - 2; i >= 0; i--) {
+                    const a = before[i], next = before[i + 1];
+                    if (a.index + a.length > next.index || !/^[\s,]*(?:and|&)?[\s,]*$/.test(clause.slice(a.index + a.length, next.index))) break;
+                    if (a.own) subject = a;
+                }
+            } else if (!others.length && /^(?:he|she|it|they)\s+$/.test(prefix)) subject = previous;
+            if (!subject?.own) continue;
+            const tail = clause.slice(m.index + m[0].length).trim();
+            const aimed = tail.replace(DELIVERY, '').replace(AIM, '');
+            // A weapon must have a direction. Its possessor is not its victim.
+            if (DELIVERY.test(tail) && !AIM.test(tail.replace(DELIVERY, ''))) continue;
+            const direct = PC_TARGET.test(aimed) ||
+                (!others.length && /^him\b/.test(aimed) && /\balaric\b/.test(prefix));
+            if (againstOther) {
+                const object = aimed.replace(/^(?:the|a|an) /, '');
+                if (!direct && named.some(a => !a.own && a.index === clause.length - object.length)) return true;
+            } else if (direct || more.some(re => re.test(aimed))) return true;
+            // An already bound danger can rush his camp or launch an
+            // unqualified assault together. No named third-party object.
+            else if (danger && !named.some(a => !a.own && a.index > m.index) &&
+                /^(?:(?:the|his|your) camp|(?:forward |in )?to (?:attack|strike))$/.test(tail)) return true;
         }
-        if (named.length) previous = named.at(-1);
+        previous = named.length === 1 ? named[0] : null;
     }
     return false;
 }

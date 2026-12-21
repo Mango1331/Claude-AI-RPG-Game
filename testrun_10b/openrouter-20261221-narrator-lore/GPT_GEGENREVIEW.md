@@ -53,4 +53,51 @@
 
 **Stand der Abnahme:** Diff W3→D acht Dateien (Vertrag, Lore, Preset, context/local_context, util, zwei Tests), keine Änderung von envelope/world/planner/Kernkampf. Vertragskennung `exploration-D` in tatsächlich gesendeten Prompts, Engine .334. Codex-Tests: gezielte 249/249 je Variante; Abschluss-Release 1467/1468 (Skip-Button/Browser), isolierter gezielter Datei-Nachlauf 8/8; isolierte ST-Abnahme zunächst 81/82 (stale write), unverändert wiederholt 82/82, zero page errors. Originalprotokolle gelesen, keine eigene Suite; **nicht** als vollständig grüne Gesamtabnahme bezeichnen. Für den nächsten stabilen Abschlusskandidaten betroffene Verträge/Spielerhoheit/Welt/Kampf sowie gezielt Extract-/Save-Anschluss, dann einmal geeignete Release-/ST-Abnahme. Kein pauschales weiteres Redo dieser Suite für reine Dokumentation. Keine Produktänderung/Integration/Installationsfreigabe.
 
+## 6. Nutzerentscheidung und Folgeforschung · D + Extractor-Modernisierung (21.12.2026)
+
+**Ausdrückliche Nutzerpräzisierung nach dem Gegenreview:** D gefällt dem Nutzer. Der verkürzte Narrator soll erhalten und weiterentwickelt werden. Eigenständig entstehende Erlebnisse dürfen gerne **überwiegend Kampfgelegenheiten** sein; es besteht kein Bedarf, dafür künstlich ein ausgewogenes Verhältnis zu Gesprächen, Alltag oder friedlichen Rätseln herzustellen. Keine starre Kampfquote pro Eingabe, keine Zwangskämpfe durch Figuren, die sachlich keinen Angriff wollen. Die Abenteuersituation soll aus dem Gebiet, den tatsächlichen regionalen Populationen, der örtlichen Gefahrenstufe und dem Handeln seiner Bewohner entstehen, auch ohne ausdrücklich erfragte Begegnung und ohne offenen PULSE. PULSE kommt als zusätzlicher Impuls hinzu. F/E-Rang, Gegnergruppen, Camps, Ruinen, Loot/Upgrades und freie Reise bleiben die Spielrichtung; stärkere Gefahr muss lesbar sein, Rückzug/Umgehung und mechanische Autorität erhalten bleiben. Das ist eine Ergänzung der Spielprioritäten in §2–4, keine A0-Übernahmefreigabe.
+
+Der Nutzer beauftragt außerdem die **grundlegende, gestalterisch offene Modernisierung des Extractors** mit mehreren tatsächlich erprobten Alternativen analog zur Narrator-/Charakterbeschreibungsforschung. Auch die bisherige technische Umsetzung darf kritisch hinterfragt werden: eine alte Architektur ist kein Selbstzweck. Keine bloße Reparatur einzelner Sätze und keine Beschränkung der Narrator-Kreativität allein aus Rücksicht auf den Extractor. Die Aufgabe der Weltübernahme ist es, die kreative Narration zuverlässig und effizient mit der vorhandenen Engine zu verbinden.
+
+### 6.1 Nachprüfung der tatsächlichen Leistung und des Ausgabelimits
+
+Erneute eigene Auswertung aller 13 Original-Receiptjournale aus dem Narrator-Experiment. Aufrufe je lokaler Schritt-ID/Rolle gruppiert; keine Spielerrollen oder Stopps als Providerrequests gezählt.
+
+| Messwert | Ergebnis |
+|---|---:|
+| Narrator: Median Input / Output / Providerzeit (220 Aufrufe) | 5.766 / 674,5 Tokens / 8,10 s |
+| Planner: Median Input / Output / Providerzeit (174 Aufrufe) | 13.950,5 / 217,5 Tokens / 2,40 s |
+| Extractor: Median Input / Output / Providerzeit (255 Aufrufe inkl. Retries) | 10.975 / 2.602 Tokens / 18,55 s |
+| Extractor: reguläre erste Aufrufe | 178/220 |
+| Extractor: `finish=length` der ersten Aufrufe | 42/220 (19,1 %) |
+| Davon ohne jeden sichtbaren Antworttext | 34/42 |
+| Übernahmen mit Wiederholungsaufruf | 35/220 |
+| Median je regulärer Übernahme (Providerzeit, ohne weitere UI-/Enginezeit) | 15,98 s |
+| Median je vom Limit betroffener Übernahme, einschließlich Retry(s) | 43,69 s |
+| Extractor-Kosten | 0,224852544 USD / 0,433745924 USD gesamt (51,84 %) |
+
+Die D-Erstankünfte im kontrollierten Paar benötigen rund 60 % weniger Eingabetokens als W3. Der Median der Narratorantwort in den kurzen Paarläufen beträgt W3 8,97 s gegenüber D 7,87 s; die längeren D-Läufe liegen bei 10,37 s und sind nicht direkt vergleichbar. Die verkürzte Beschreibung spart klar Kontext, nicht automatisch denselben Prozentsatz gesamter Zugzeit. Möglicherweise ist auch der Planner eine spätere Effizienzreserve; diesmal steht die Weltübernahme im Mittelpunkt, kein pauschaler Umbau aller Modellrollen.
+
+Die **tatsächlich versendete reguläre Extractor-Systemanweisung hat weiterhin 39.030 Zeichen**, auch unter D; das Kürzen der Narratorbeschreibung hat sie nicht gekürzt. Im Originalrequest laufen alle Extractor-Aufrufe auf GLM 5.3 Flash via Wafer mit `temperature=0.1` und `reasoning_effort=low`. Reguläres Ausgabelimit 4.000; der bekannte verkürzte Notauftrag verwendet 6.000. Beispiel Cliff Schritt 80: erster Aufruf bei vollem Vertrag 4.000 gemeldete Ausgabetokens, null sichtbare Zeichen, `length`, 48,54 s; verkürzter Folgeauftrag (11.384 Zeichen) mit 6.000 Limit: 1.779 gemeldete Ausgabetokens, 309 sichtbare Zeichen, `stop`, 19,82 s. Das ist kein kontrollierter Beweis für einen der beiden Änderungen, weil Auftrag und Tokenlimit zugleich wechseln.
+
+| Variante | Erstaufrufe mit Limit / Übernahmen |
+|---|---:|
+| W3 | 4/26 |
+| A | 5/27 |
+| B inkl. Hazel | 15/68 |
+| C | 7/26 |
+| D inkl. Cliff/Sedge | 11/73 |
+
+Kein Narrator-Request unter den 220 endete mit `length`. D liegt ungefähr auf dem W3-Niveau bei Extract-Längenenden; ein kausaler Anstieg allein durch kreativere Erzählungen ist nicht belegt (ungleiche Inhalte, Länge und Profile). Das Ausgabelimit ist nicht mit einem vollen Eingabekontext zu verwechseln. 34 leere Antworten bei gemeldeten 4.000 Ausgabetokens sprechen für hohen nicht sichtbaren Tokenverbrauch oder ein Anbieter-/Ausgabeproblem; **die Receipts enthalten keine belastbare separate Aufschlüsselung der Reasoning-Tokens**, daher nicht behaupten, dass das Modell sicher 4.000 Denk-Tokens verbraucht. Auf dieser Basis den tatsächlichen Request, Providerparameter, sichtbaren Output und mögliche Reasoning-Metrik prüfen. Keine Vermutung über persönliche Provider-/Modelleinstellungen ohne Beleg.
+
+### 6.2 Forschungsrichtung für den Folgeauftrag
+
+- **D weiterentwickeln:** die festgestellten Schutz-/Zielbindungsprobleme generisch lösen; positive Abenteuerregie, regionale Population und konkrete Gefahr so verbinden, dass auch gewöhnliches Wandern zu einer realen Begegnung oder zu einer glaubwürdigen Initiative von Gegnern führt. Bereits anwesende Gegner und Drittkonflikte zuverlässig abbilden; bei belegter Notwendigkeit PULSE-/Envelope-Regeln für neue Angreifer gezielt ändern und sichere Reisesituationen abgrenzen. Bestehende W3-Jagd, Atlas, Camps, Dungeons und Bühnenaktionen nicht zurückbauen; an neuen organischen Entdeckungen wirklich nutzen. Nicht weitere reine Prosa oder eine neue große Ortsbibliothek als Ersatz für Gameplay.
+- **Extractor frei untersuchen und neu entwerfen:** tatsächlichen Full-/Retry-Vertrag, übermittelten Kontext, Rolle, Schema/Antwortformat, Delta-/Validierungsübergabe, Retry/Teilübernahme und redundante Regeln zwischen Planner, Narrator, Engine und Extractor bewerten. Der Nutzer erlaubt kreative, deutlich voneinander abweichende Alternativen, auch neue sinnvolle Kontext-/Vertragsarchitektur oder vereinfachte technische Umsetzung im Experiment. Schützenswert sind die fachlichen Ergebnisse, nicht der alte Wortlaut oder die bestehende Implementierung um jeden Preis. Bestehende mechanische Zuständigkeit/Spielerhoheit, genaue Identitäten, persistente Orte/Entities, Besitz/Geld, HP/XP, Entscheidungen, Save/Fold und UI-Anschluss nicht opfern. Keine unkontrollierte zweite Weltzustandsautorität. Nicht für jede einzelne Fehlformulierung Spezialregeln hinzufügen.
+- **Direkte kontrollierte OpenRouter-Proben:** unveränderte Full-Requests problematischer Situationen bei bisherigem und größerem Limit zuerst als kausale Vergleichsmöglichkeit; bei Eignung Reasoning-Ausgabe/Provider-Verhalten separat prüfen. Anschließend unterschiedliche kreative Extractor-Varianten auf denselben tatsächlichen Narrationen und Zuständen vergleichen, einschließlich normaler und anspruchsvoller Szenen sowie wichtiger Schutzfälle. Dasselbe Modell/Provider für den direkten Vergleich, bewusst andere Settings/Modelle nur als klar gekennzeichnete Zusatzvariante. Anzahl und Struktur der Varianten frei; die Auswertung soll Ausgabekorrektheit, tatsächliche Zustandsübernahme statt bloßer parsebarer JSON-Zeilen, Identität/Angriffsziel, falsche/fehlende Folgen, Wiederholungen, sichtbaren und gemeldeten Tokenverbrauch, Latenz, Kosten und Save-/UI-Konsistenz abdecken. Mehr Tokenbudget ist ein Vergleich, keine bereits beschlossene Endlösung. Lokale Offline-Gegenproben nutzen, keine unnötigen Kosten für sämtliche Altarchive.
+- **Verknüpfte neue natürliche Partien** mit dem besten Extractor und D-Folgefassung im isolierten ST-Profil: Codex spielt selbst, bevorzugt UI, freie Erkundung und bewusste E-/F-Abenteuer, kein Gilden-Hauptpfad; OpenRouter nur Spielmodellrollen. Angriffe, Gruppen, Dungeon-/Lagererlebnisse, Beute, Charakterentwicklung, Versorgung, andere Gebiete und eigenständige Gegner/NPCs tatsächlich erleben, ohne die Entstehung jeder Begegnung über Freitext zu erfragen. Keine vorgeschriebene Geschichte, keine erzwungene 100%-Erledigung sämtlicher Ziele in einer Partie. Wiederkehr/Reload und eine sinnvolle Mechanik-Anschlusskette mit prüfen. Direkte Zielwahl-/Drittkampf-Schutzfälle und technische Mockproben separat vom natürlichen Spiel halten.
+- **Abschluss:** mehrere Alternativen, konkrete Gegenbelege und bestbegründeter Kandidat statt endloser Korrekturschleife; Original-Requests-/Response-/Event-/Tape-Nachweise, vergleichbare Messwerte, Spielberichte und Bühnenbilder, Commit-gebundene Revisionen. Experimentbranch und Dokumentation auf main, keine automatische A0-Integration, Kanonänderung oder persönliche Freigabe. Alte W3-Befunde (E+Packs, Gefährtenrettung, Handel) aus §5 in den passenden Anschlüssen berücksichtigen und offene Restpunkte kenntlich machen. Kostenpflichtige Versuche nur im neu vom Nutzer mit dem Auftrag freigegebenen Hardcap; vorherige Budgets gelten nicht automatisch weiter.
+
+Diese Ergänzung selbst enthält ausschließlich Dokumentation und aus vorhandenen Originalbelegen erneut berechnete Zahlen. Kein Produktwrite, kein eigener Modellaufruf.
+
 [Codex-Bericht](ABSCHLUSSBERICHT.md) · [Varianten](VERSUCHE.md) · [Originale](README.md) · [Langspiel](LANGSPIEL.md) · [Technische Prüfungen](PRUEFUNGEN.md).

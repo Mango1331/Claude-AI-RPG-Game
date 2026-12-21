@@ -25,6 +25,7 @@ import { mintGear } from '../gear.js';
 // no presence, so an unlisted place is carried on the go and decided there.
 import { normText, slug } from '../util.js';
 import { statusOf, truth, entityLabel, playerLabel } from '../knowledge.js';
+import { leftBehind } from './party_return.js';
 import { resolvePersonRef } from './identity.js';
 import { belongsAt, placeName, settlementOf, umlandOf, encounterArea, isLooseCoin, collectivePerson } from './domain.js';
 import { holderOf as placeHolder, placeBoundHome } from './place_refs.js';
@@ -122,7 +123,7 @@ function creatureCandidates(s, u) {
 /** Why someone is elsewhere: a party member told to wait at another place, or a reported absence (away {where?}). */
 function absenceOf(s, id) {
     const m = s.party?.members?.[id];
-    if (m?.mode === 'wait' && m.at && m.at !== s.scene.at) return { why: 'party', at: m.at };
+    if (m?.mode === 'wait' && m.at && (m.at !== s.scene.at || leftBehind(m))) return { why: 'party', at: m.at };
     const away = s.entities[id]?.away;
     return away ? { why: 'away', at: away.where || null } : null;
 }

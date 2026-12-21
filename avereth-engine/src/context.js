@@ -5,6 +5,7 @@ import {visiblePatterns,swarmCue} from './v4/monster_patterns.js';
 import { linkReceipt } from './v4/links.js';
 import { sharedFight } from './combat_roles.js';
 import { shotText } from './v4/ammo.js';
+import { separatedThisTurn } from './v4/party_return.js';
 import { partySummary } from './party.js';
 import { newNamesLine } from './v4/new_names.js';
 import { heldOf, openOf } from './party_rewards.js';
@@ -504,6 +505,7 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
     if (r.kind === 'skill') return `${who}: ${r.skill_name}${r.protection && r.target!==r.actor?' protects '+name(r.target):''} [${r.cost ? `${r.cost.resource.toUpperCase()} ${r.cost.before}->${r.cost.after}` : 'no cost'}]: ${r.effects.join('; ')}`;
     // Patch 7.2: a restorative drunk as his main action of the Turn: exactly this much, nothing else
     if (r.kind === 'item' && r.restore) return `${who}: ${r.step ? `moves (${r.step}), then ` : ''}drinks ${r.item_name} (his ${r.phase_slot === 'minor' || r.secondary ? 'secondary' : 'main'} action this Turn; ${r.used_up || 'used up'}): ${r.restore.resource.toUpperCase()} ${r.restore.before}->${r.restore.after} (+${r.restore.amount}${r.restore.amount < r.restore.of ? `, the rest lost at his maximum ${r.restore.max}` : ''}); no other effect`;
+    if (r.kind==='flee' && r.escaped===false) return who+' tried to flee and FAILED to escape';
     if (r.kind === 'move' || r.kind === 'flee') return `${who}: ${r.kind === 'flee' ? 'flees' : `moves ${r.dir}`} (${r.change || ''})${r.escaped ? ' — ESCAPED' : ''}${r.why ? ` — ${r.why}` : ''}`;
     // .282 K9 (S2): a sprint is two steps and the whole turn (no attack, no flight)
     if (r.kind === 'sprint') return `${who}: sprints ${r.dir}, two steps, the whole turn (${r.change || ''})${r.why ? ` — ${r.why}` : ''}`;
@@ -572,6 +574,7 @@ function stateNow(state, content, outcome) {
     const bits = [
         ...b.hp.filter((h) => h.id !== 'pc' && visibleToPc(state,h.id)).map((h) => `${name(h.id)} ${fate(h)}${!h.state && state.scene.awareness[h.id] ? `; ${state.scene.awareness[h.id]} of Alaric` : ''}`),
         ...before.map((id) => `${sceneHandle(state, content, id)} DEAD (earlier)`),
+        ...separatedThisTurn(state).map(id=>name(id)+' LEFT BEHIND, separated from Alaric'),
         `Alaric ${pc?.state === 'defeated' ? 'DOWN' : `${pc?.hp}/${pcMax} HP`}`,
         outcome.ended ? 'fight OVER' : state.encounter?.negotiation ? 'awaiting negotiation result' : 'fight goes on, Alaric\'s Turn',
     ];
@@ -650,7 +653,7 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
             if (line) lines.push('- '+line);
         }
         // Prototype C (4.3.0-c.6.6.7): where everyone stands once these steps are done; a place they left is behind them
-        const stand = outcome.c && outcome.records.length && outcome.board ? outcome.board.hp.filter((h) => h.id !== 'pc' && h.band && !h.state && visibleToPc(state,h.id)) : [];
+        const stand = outcome.c && outcome.records.length && outcome.board ? outcome.board.hp.filter((h) => h.id !== 'pc' && h.band && !h.state && visibleToPc(state,h.id) && (!outcome.ended?.pc_escaped || state.scene.present.includes(h.id))) : [];
         if (stand.length) lines.push(`- Where everyone stands after these steps (end the narration with them there; a place they left, a den or cover, is behind them): ${stand.map((h) => `${fightLabel(state, h.id, outcome.board.labels)} ${h.band}${h.cover && h.cover !== 'none' ? ` (${h.cover} cover)` : ''}`).join(', ')}.`);
         if (outcome.negotiation_result==='accepted') lines.push('The agreed participants have accepted and the authorized handover is complete. Continue from that fact, with no second demand or confirmation.');
         if (outcome.note) lines.push(`- ${outcome.note}`);

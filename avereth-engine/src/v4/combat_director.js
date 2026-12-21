@@ -392,6 +392,7 @@ function stepText(r, labels) {
         const gain = r.actor === 'pc' ? [r.siphon && ` +${r.siphon} HP`, r.refund && ` +${r.refund.amount} ${r.refund.resource.toUpperCase()}`].filter(Boolean).join('') : '';
         return `${who}${mv} ${r.skill_name}${r.opening ? ' (ambush)' : ''} -> ${hits.join(', ')}${cost}${gain}${linkReceipt(r)}`;
     }
+    if (r.kind==='flee' && r.escaped===false) return who+' failed to escape';
     if (r.kind === 'flee' || r.kind === 'move' || r.kind === 'sprint') return `${who} ${r.kind === 'flee' || r.fleeing ? 'flees' : r.kind === 'sprint' ? 'sprints' : 'moves'}${r.dir ? ` ${r.dir}` : ''}${r.escaped ? ' and ESCAPES' : ''}`;
     if (r.kind === 'surrender') return `${who} SURRENDERS`;
     if (r.kind==='secure' || r.kind==='steal' || r.kind==='hold' && (r.pattern || r.departure)) return who+' · '+r.why;
@@ -682,6 +683,7 @@ export function commentRequest(before, after, outcome, content, { previous = nul
             return `${who}${r.move ? ' closed in and' : ''} used ${r.skill_name || 'an attack'}${skillLook(r)}${linkReceipt(r)}${r.opening ? ' from ambush' : ''} — ${hits.join('; ') || 'no target'}`;
         }
         if (r.kind === 'move') return `${who} ${r.dir === 'closer' ? 'closed in' : r.dir === 'away' ? 'fell back' : 'moved'}`;
+        if (r.kind==='flee' && r.escaped===false) return who+' failed to escape';
         if (r.kind === 'flee' || r.kind === 'sprint') return `${who} ${r.kind === 'flee' || r.fleeing ? 'fled' : 'sprinted'}${r.escaped ? ' and escaped' : ''}`;
         if (r.kind === 'surrender') return `${who} surrendered`;
         if (r.kind === 'cover') return `${who} took cover`;

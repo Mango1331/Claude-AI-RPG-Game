@@ -12,7 +12,7 @@ import {portrait} from './portraits.js';
 const actionNames={
     enter:'joins combat',move:'Step',sprint:'Sprint',sidestep:'Dodge',withdraw:'withdraws',
     turn_hostile:'changes sides',hold:'waits',attack:'Attack',surrender:'Surrender',skill:'Skill',
-    flee:'Retreat',item:'Item used',negotiation:'Negotiation',negotiation_answer:'Response'
+    flee:'Escape failed',item:'Item used',negotiation:'Negotiation',negotiation_answer:'Response'
 };
 const signed=n=>n>0?'+'+n:String(n).replace('-','−');
 const summary=(e,hero)=>e.pcDead?hero+' is dead':e.pcEscaped?hero+' escaped':e.reason==='negotiated'?'Agreement':

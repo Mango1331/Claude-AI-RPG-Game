@@ -35,7 +35,7 @@ export function pools(m, state, content) {
       <button class="avs-meters" data-avs-open="growth" aria-label="Stats and growth">
       ${meter('HP',m.hp)}${meter('MP',m.mp)}${meter('STA',m.sta)}${meter('XP',m.xp)}
       </button>${growth}${gear}
-      ${m.party.map(p=>`<button data-avs-open="party" class="avs-companion"><strong>${esc(p.label)}${p.here?'':' · last known'}</strong>
+      ${m.party.map(p=>`<button data-avs-open="party" data-avs-focus="${esc(p.id)}" class="avs-companion" title="${esc(p.separated || p.label)}"><strong>${esc(p.label)}${p.here?'':p.separated?' · left behind':' · last known'}</strong>
       <span>${pool('HP',p.hp,p.max)}${pool('MP',p.mp,p.maxMp)}${pool('STA',p.sta,p.maxSta)}</span></button>`).join('')}`;
 }
 const layouts=new WeakMap();

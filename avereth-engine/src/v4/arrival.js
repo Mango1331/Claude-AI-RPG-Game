@@ -1,3 +1,4 @@
+import {remainingDanger} from './party_return.js';
 // Arch-Paket 3 (§13.4.1–13.4.4): the arrival of a way of his as one set of events. An authorized way arrives by default:
 // the GO handler books it at command time where steps of his message depend on it (coupled travel, commands.js), the
 // World before the reply's deltas otherwise (open travel, world.js) – unless PULSE or the report's halt stopped it.
@@ -13,7 +14,7 @@ import {travelPlan,baseMinutes} from './routes.js';
 import {cityDirectory} from './city_directory.js';
 import { visitEvents } from './known.js';
 import { reachedEvents } from './intents.js';
-import { wildArrival } from './wild_arrival.js';
+import { wildArrival, approachGroup } from './wild_arrival.js';
 
 /** The content or V4 settlement a node belongs to: the scene's "location" for the V3 views (HUD, lore, facts). */
 export function locationOf(s, id) {
@@ -91,10 +92,16 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
     const dun = dungeonOf(s, to);
     events.push({ t: 'scene.moved', d: { at: to, location: locationOf(s, to), place: dun && dun !== to ? `${s.places[dun].name} › ${s.places[to].name}` : placeName(s, to), reset_present: true, ...(c ? { track_history: true } : {}) } });
     for (const who of party) events.push({ t: 'scene.entered', d: { id: who, band: 'SHORT' } });
+    const guards = new Set();
     for (const member of Object.values(s.party?.members || {})) {
         const npc = s.entities[member.who];
-        if (!npc || npc.status === 'dead' || party.includes(member.who) || member.lastContact?.danger?.some((foe) => !s.entities[foe]?.expired)) continue;
+        if (!npc || npc.status === 'dead' || party.includes(member.who)) continue;
         const waiting = member.mode === 'wait' && member.at === to;
+        if (waiting) {
+            const danger=remainingDanger(s,member);
+            for (const id of danger) guards.add(id);
+            if (danger.length) continue;
+        }
         // a companion left in the public room is met there again on the direct return (saved place and separation agree)
         const stayed = returning && (member.standard || member.duty) && member.mode === 'follow' && npc.at === to && member.lastSeen?.at === to;
         if (waiting || stayed) events.push({ t: 'scene.entered', d: { id: member.who, band: 'SHORT' } });
@@ -125,7 +132,15 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
     for (const dec of (s.decisions || []).filter((x) => c && x.kind === 'purchase' && x.turn === s.turn && !x.at && x.destination?.name)) {
         if (normText(dec.destination.name) === normText(s.places[to]?.name || '')) events.push({ t: 'decision.opened', d: { decision: { ...dec, at: to } } });
     }
-    if (c && !transitRealm && to!==from) events.push(...(wildArrival(s,content,to,party)?.events || []));
+    if (c && !transitRealm && to!==from) {
+        events.push(...(wildArrival(s,content,to,party)?.events || []));
+        // Camps, hunts and living dungeons already restore their own opponents.
+        // An ordinary encounter may have no other way to find the same foe.
+        const others=[...guards].map(id=>s.entities[id]).filter(e=>!e.slot &&
+            (e.left?.at || e.at)===to && !s.scene.present.includes(e.id) &&
+            !events.some(ev=>ev.t==='scene.entered' && ev.d.id===e.id));
+        if (others.length) events.push(...approachGroup(s,others,to,'return').events);
+    }
     return events;
 }
 

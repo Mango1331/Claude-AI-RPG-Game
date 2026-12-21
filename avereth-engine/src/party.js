@@ -1,3 +1,4 @@
+import { separationNote } from './v4/party_return.js';
 import { equipmentEvent } from './gear.js';
 import { knownHandle, visibleHere } from './ui/model/visibility.js';
 import { allyAssets, decisionOf } from './v4/surrender.js';
@@ -553,7 +554,8 @@ export function partyDecision(s, content, command, source, actor, emit, contract
             return failure('Quote the change of travel arrangement.');
         // .280 (Fable F19): what is earned on leaving, the same booking as the HUD's "remove" (party_rewards.js)
         if (c.act==='leave') vestOnLeave(s,content,emit,contractReady);
-        memberEvent({wait:'wait',follow:'follow',leave:'left'}[c.act],member.request ? {request:null}:{});
+        memberEvent({wait:'wait',follow:'follow',leave:'left'}[c.act],{
+            ...(member.request ? {request:null}:{}), ...(c.act==='follow' && member.lastContact ? {lastContact:null}:{})});
     }
     const response = c.act === 'offer' && actor === 'pc'
         ? ' The proposal is open. Let the partner answer freely. Put their name with their spoken decision in the same paragraph, so its speaker and terms are clear. No journey or other player action has been chosen by making this offer.'
@@ -587,7 +589,9 @@ export function partySummary(s) {
         // .279 (User22 M54, K5.3): a member who went off stays a member, never shown as here
         const away = !s.scene.present.includes(m.who)
             ? 'NOT PRESENT'+(m.lastSeen?.at && s.places?.[m.lastSeen.at] ? ' (last seen at '+s.places[m.lastSeen.at].name+')' : '') : null;
-        return [m.who,e?.name,m.mode,away,m.combat?'combat ready':'traveller',m.agreement,
+        const separated = separationNote(s,m);
+        return [m.who,e?.name,m.mode,separated ? 'NOT PRESENT · '+separated : away,
+            separated ? null : m.combat?'combat ready':'traveller',m.agreement,
             m.request?'asked, awaiting reply: '+m.request.quote:null].filter(Boolean).join(' · ');
     });
     for (const a of agreementsOf(s).filter(a=>a.phase==='open' || (s.party.members[a.who]?.mode!=='left' && s.party.members[a.who]?.agreement===a.id)))
@@ -613,11 +617,14 @@ export function partyView(s,content,compact=false,who=null) {
         const e=s.entities[m.who];
         const here=visibleHere(s,m.who);
         const sheet=here ? e?.sheet : m.lastSeen?.sheet;
+        const separated=separationNote(s,m);
+        if (compact && separated) lines.push(knownHandle(s,content,m.who)+' · '+separated);
         if (compact && (m.mode==='left' || !here)) continue;
         const known = here ? s.scene.at : m.lastSeen?.at || '?';
         const mode = (here?e?.status:m.lastSeen?.status)==='dead' ? 'dead' : m.mode;
         lines.push([knownHandle(s,content,m.who),mode,here ? '' : 'last seen '+known+' · minute '+(m.lastSeen?.minute ?? '?'),
             sheet ? 'L'+sheet.level+' '+(sheet.class || sheet.training)+' · Rank '+deriveCharacter(sheet,content).rank : 'profile pending'].filter(Boolean).join(' · '));
+        if (separated) lines.push(separated);
         if (sheet) {
             const d=deriveCharacter(sheet,content);
             lines.push(`HP ${sheet.hp}/${d.maxHp} · MP ${sheet.mp}/${d.maxMp} · STA ${sheet.sta}/${d.maxSta}`+

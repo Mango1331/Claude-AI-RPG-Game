@@ -38,6 +38,7 @@ import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 import { conflictReference, helperRefusal } from './fight_help.js';
+import { leftBehind } from './party_return.js';
 import { helperNow } from '../combat.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
 import { engineGrantGroups, engineGrants, lootStackOf } from './loot.js';
@@ -2643,6 +2644,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // .281 Etappe 11 (C-1, Fachplan C §4.3, variant R1): how one of its people regards Alaric since this moment,
                 // a note of the memory; a note that fails a check falls, the memory stays
                 const who = (d.who || []).map(mapRef);
+                if (who.some(id=>deniedPresence.has(id) && leftBehind(s.party?.members?.[id]) &&
+                    s.party.members[id].lastContact.turn===s.turn)) {
+                    reject(d,'engine_owned_combat','A missing companion cannot share this scene.');
+                    break;
+                }
                 let regard = null;
                 if (d.regard != null) {
                     const holder = typeof d.regard === 'object' ? mapRef(d.regard.holder) : null;
@@ -3765,6 +3771,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     /** A known person's entry into the scene (enter, and E2-A met): the V3 entry, the .158 desk witness, their place. */
     function enterKnown(who, d) {
+        if (leftBehind(s.party?.members?.[who]) && !s.scene.present.includes(who)) {
+            snap(d,'presence','Their retreat failed. Only a reunion at the fight can bring them back.');
+            deniedPresence.add(who);
+            return;
+        }
         if(s.rescues?.[who]?.phase==='travelling') {
             snap(d,'presence','Their agreed journey is still in progress.');
             deniedPresence.add(who);

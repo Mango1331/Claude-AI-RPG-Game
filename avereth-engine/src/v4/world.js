@@ -71,7 +71,8 @@ import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
-import { ankaufGold, marketOf } from './counter.js';
+import { appraisal, bidTariff, marketOf } from './counter.js';
+import { knownSeller } from '../ui/model/visibility.js';
 import { tradeOpenNow } from './settlement.js';
 import { staffCounter, staffGuildDesk, guildAttendant } from './shop_staff.js';
 import { wareKey, freeObjectId, itemTraits, itemProfile, priceAudit, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields, priceOf, tableKey } from './items.js';
@@ -4305,8 +4306,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return refuse('coin_already_received', 'an existing handover or its recount never creates another payment', 'it recounts a handover already booked');
         if (d.phase !== 'transferred')
             return refuse('coin_phase', d.phase === 'promised' ? 'a promised or offered payment is no handover now' : 'the report does not say that coin changed hands now', 'no coin changed hands now');
-        if (d.relation === 'trade_settlement')
-            return refuse('engine_booked', 'proceeds or change of a trade come only through the trade itself (its accepted bid or offer), never as a gift', 'proceeds of a trade are paid only through its accepted bid or offer');
+        if (d.relation === 'trade_settlement') {
+            reject(d, 'engine_booked', 'proceeds or change of a trade come only through the trade itself (its accepted bid or offer), never as a gift');
+            // A reported settlement cannot authorize a trade. Use the actual ledger,
+            // including local receipts, to distinguish a recount from a failed sale.
+            const paid = from && (s.credits || []).findLast(c => c.from === from && c.for && !c.gift && !c.quest && c.turn === s.turn);
+            const local = untoldTrade?.coin?.findLast(c => c.with === from && c.delta > 0);
+            const party = knownSeller(s, content, from);
+            const line = paid || local
+                ? `SALE AS BOOKED — ${party} · ${paid?.for || local?.why} · ${paid?.gold ?? local.delta} gold already credited. No extra payment.`
+                : `NO TRADE CREDIT — ${party} · ${d.gold} gold not booked. A price alone transfers nothing. Sell only by accepting a firm bid in Trade.`;
+            if (!system.includes(line)) system.push(line);
+            if (!corrections.includes(line)) corrections.push(line);
+            return;
+        }
         if (d.relation !== 'independent')
             return refuse('coin_relation', 'the report does not say whether this coin is a gift or part of a trade', 'it is not known what this coin is for');
         // Build .281 (Wirtschaftsreview U2/S6, ENT-365): the report's phase says the coin changes hands now; the reply's
@@ -5469,14 +5482,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }).filter(Boolean);
         // a price the reply does not carry is not offered (review of c.6.6.11); the seller's other lines stand
         const unproven = priced.filter(l => l.price_gold === null && Number.isInteger(l.raw_price));
+        const estimate = appraisal(s, content, {seller, lines:priced.filter(l => !unproven.includes(l))});
         if (unproven.length) {
             reject({ ...d, lines: unproven.map(l=>l.raw_line) }, 'offer', 'a price the reply does not name');
             const correction = `No price was recorded for ${unproven.map((l) => `${String(l.what).slice(0, 40)}${l.why ? ` (${l.why})` : ''}`).join(', ')}: the last reply does not carry such a price. A price stands only as the story names it.`;
             if (!corrections.includes(correction)) corrections.push(correction);
             // Build .144 (S2): a firm price is one total for exactly the goods; say plainly what is missing
-            priceOpen(entityLabel(s, seller), unproven.map((l) => unitsText(l.what, l.qty ?? 1)).join(', '), 'sell');
+            if (!estimate) priceOpen(entityLabel(s, seller), unproven.map((l) => unitsText(l.what, l.qty ?? 1)).join(', '), 'sell');
         }
         for (const l of priced.filter(l => !unproven.includes(l) && l.terms && l.terms !== 'firm')) {
+            if (estimate) {
+                const note = `APPRAISAL — ${knownSeller(s, content, seller)} · ${l.what} · ${l.price_gold} gold · ${l.condition}. No trade yet. Request a firm bid.`;
+                system.push(note);
+                corrections.push(note);
+                continue;
+            }
             system.push(`NOT A BINDING OFFER — ${l.what}${Number.isInteger(l.price_gold) ? ` (${l.price_gold} gold)` : ''}: ${l.why}. It cannot be bought yet.`);
             const correction = `${entityLabel(s, seller)}'s price for ${String(l.what).slice(0, 60)} is not binding: ${l.why}. Nothing was bought; a purchase needs a binding offer and Alaric's acceptance.`;
             if (!corrections.includes(correction)) corrections.push(correction);
@@ -5622,7 +5642,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // time, as for a buyer's bid); an unchanged one stays and is not offered twice
         // Build .142: the same terms are part of "the same price"; an unconfirmed new report never closes a standing offer
         const same = openOffers(s).filter((o) => !o.bid && !o.canon && o.seller === seller && o.lines.some((x) => lines.some((l) => sameArticle(l,x))));
-        const twin = (l, x) => normText(l.what) === normText(x.what) && x.price_gold === l.price_gold && (x.qty ?? 1) === (l.qty ?? 1) && (x.terms ?? 'firm') === (l.terms ?? 'firm');
+        const twin = (l, x) => normText(l.what) === normText(x.what) && x.price_gold === l.price_gold && (x.qty ?? 1) === (l.qty ?? 1)
+            && (x.terms ?? 'firm') === (l.terms ?? 'firm') && (x.condition ?? null) === (l.condition ?? null);
         const unchanged = (l) => same.some((o) => o.lines.some((x) => twin(l, x)));
         if (same.length && lines.every(unchanged)) return;
         // the standing positions a line reported again unchanged is: they stay, whatever other line of this report shares a word
@@ -5689,10 +5710,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * one total for exactly these goods); the narrator is told that whoever means to deal names that total – a price
      * per piece, part prices or "done" without the sum bind nothing. No automatic price, no repair call.
      */
-    function priceOpen(party, goods, side) {
-        const line = `PRICE OPEN — ${party} for ${goods}: no binding total was named. Nothing was ${side === 'buy' ? 'sold' : 'bought'}; ask for the total price of exactly these goods.`;
+    function priceOpen(party, goods, side, tariff = null) {
+        const line = `PRICE OPEN — ${party} for ${goods}: no binding total was named. Nothing was ${side === 'buy' ? 'sold' : 'bought'}; ask for the total price of exactly these goods.` +
+            (tariff ? ` Tariff if accepted: ${tariff} gold.` : '');
         if (!system.includes(line)) system.push(line);
-        const correction = `PRICE CONTRACT: ${party} named no binding total for ${goods}. If ${party} means to ${side} them, ${party} says one total in coin for exactly these goods (for example "fifty-six gold for the fourteen plates"); a price per piece, part prices or agreeing without saying the sum bind nothing.`;
+        const correction = `PRICE CONTRACT: ${party} named no binding total for ${goods}. If willing to ${side}, quote one total for exactly these goods${tariff ? ' (' + tariff + ' gold, fixed)' : ' in gold'}. Stop at the quote. No payment, exchange or acceptance was booked.`;
         if (!corrections.includes(correction)) corrections.push(correction);
     }
     function dealTerms(x, { units = 1, reported = null, enginePrice = null, goods = [],
@@ -5815,15 +5837,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Handel Stufe 1.5 (Fachplan Handel 11 §7.2, R3; GPT-Korrektur 4): kauft dieser Käufer alle Posten zur Engine-Zeile
         // (ankaufGold), wird das erzählte Gebot nicht erfasst: es gilt der Ankaufspreis, der erzählte Betrag ist told
         // (nur wo das Gebot sonst fest und bindend erfasst würde; ein bedingtes oder unbelegtes bleibt, was es war: nichts Bindendes)
-        const ankauf = cPath && !t.contradicted && Number.isSafeInteger(t.price) && t.terms === 'firm' ? lines.map((l) => ankaufGold(s, content, buyer, l.object, l.qty, { firmBid:true })) : [];
-        if (ankauf.length && ankauf.every(Number.isSafeInteger)) {
-            const sum = ankauf.reduce((n, x) => n + x, 0);
-            const said = Number.isSafeInteger(t.price) ? t.price : d.price_gold;
-            if (Number.isSafeInteger(said) && said !== sum) {
+        const party = knownSeller(s, content, buyer);
+        const tariff = cPath && !t.contradicted ? bidTariff(s, content, buyer, lines) : null;
+        const fixed = tariff !== null && Number.isSafeInteger(t.price) && t.terms === 'firm';
+        if (fixed) {
+            const sum = tariff, said = t.price;
+            if (said !== sum) {
                 reject({ seq: d.seq ?? 0, type: 'bid', seller: buyer, bid: true, objects: lines.map((l) => l.object), what: goods, told_gold: said, price_gold: sum },
                     'price_told', `the reply named ${said} gold for ${goods}; the engine buys at ${sum} gold`);
-                corrections.push(`${entityLabel(s, buyer)} buys ${goods} at the engine's fixed price, ${formatGold(sum)}; the ${said} gold the story named does not apply. Tell that price if the story names one.`);
-                system.push(`CONFIRMED PRICE — ${entityLabel(s, buyer)} buys ${goods} · ${sum} Gold (quoted ${said} gold, confirmed price applies)`);
+                corrections.push(`${party} bids ${formatGold(sum)} for ${goods} (fixed). The quoted ${said} gold does not apply. No sale until accepted.`);
+                system.push(`CONFIRMED PRICE — ${party} buys ${goods} · ${sum} Gold (quoted ${said} gold, confirmed price applies)`);
             }
             t = { ...t, price: sum };
         }
@@ -5835,7 +5858,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (t.price === null) {
             reject(d, 'offer', `${d.price_gold} gold is no sum the reply carries (${t.evidence.reason})`);
             corrections.push(`No bid was recorded for ${goods}: the last reply's words do not carry the price ${d.price_gold} gold. Nothing was sold; Alaric still holds them and his coin is unchanged.`);
-            priceOpen(entityLabel(s, buyer), goods, 'buy');
+            priceOpen(party, goods, 'buy', tariff);
             return;
         }
         if (t.price !== d.price_gold) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d.seq ?? 0, type: 'bid', reported_gold: d.price_gold, said: String(d.said ?? '').slice(0, 60), gold: t.price } });
@@ -5845,12 +5868,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const madeNow = new Set(events.filter((e) => e.t === 'offer.created').map((e) => e.d.offer.id));
         if (t.terms !== 'unverified') for (const old of openOffers(s).filter(x => x.bid && x.seller === buyer && !madeNow.has(x.id)
             && x.lines.some(l => lines.some(n => n.object === l.object)))) emit({ t: 'offer.closed', d: { id: old.id, status: 'expired' } });
+        // A named firm bid also supersedes a matching, nonbinding appraisal.
+        // Never convert the appraisal itself into a sale or a price.
+        if (t.terms === 'firm') {
+            const stock = lines.map(l => tradeObject(s, content, l.object)).filter(Boolean);
+            for (const old of openOffers(s).filter(o => o.seller === buyer && o.at === s.scene.at && appraisal(s, content, o, stock)))
+                emit({ t: 'offer.closed', d: { id: old.id, status: 'expired' } });
+        }
         const id = `offer.t${tag}.${Object.keys(s.offers).length + 1}`;
         emit({ t: 'offer.created', d: { offer: { id, seller: buyer, bid: true, at: s.scene.at, status: 'open', canon: false, turn: s.turn, price_gold: t.price, lines,
-            terms: t.terms, condition: t.condition, ...(t.price !== d.price_gold ? { reported_gold: d.price_gold } : {}), evidence: t.evidence } } });
+            terms: t.terms, condition: t.condition, ...(fixed ? {src: 'engine'} : {}), ...(t.price !== d.price_gold ? { reported_gold: d.price_gold } : {}), evidence: t.evidence } } });
         if (t.terms !== 'firm') {
-            system.push(`NOT A BINDING BID — ${entityLabel(s, buyer)} for ${goods} (${t.price} gold): ${t.why}. Nothing was sold.`);
-            corrections.push(`${entityLabel(s, buyer)}'s bid for ${goods} is not binding: ${t.why}. Nothing was sold; Alaric still holds the goods and his coin is unchanged. A sale needs a binding price from the buyer and Alaric's acceptance.`);
+            system.push(`NOT A BINDING BID — ${party} for ${goods} (${t.price} gold): ${t.why}. Nothing was sold.`);
+            corrections.push(`${party}'s bid for ${goods} is not binding: ${t.why}. Nothing was sold; Alaric still holds the goods and his coin is unchanged. A sale needs a binding price from the buyer and Alaric's acceptance.`);
+        } else {
+            system.push(`BID — ${party} · ${goods} · ${t.price} gold. Nothing sold yet. Accept in Trade.`);
             return;
         }
     }

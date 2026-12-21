@@ -4,16 +4,17 @@ import { mintGear } from '../gear.js';
 // Quotes are projections of the folded offer ledger, never a saved shop inventory.
 import { hash32 } from '../util.js';
 import { deriveCharacter, rankIndex } from '../derived.js';
-import { knownRole } from '../ui/model/visibility.js';
+import { visibleToPc } from '../party_line.js';
+import { knownRole, knownSeller, visiblePeople } from '../ui/model/visibility.js';
 import { gearOf, gearOfferName, gearOfferProfile, gearProfile, gearRetailPrice, itemProfile,
     openEquipmentStock, priceOf, spoiled, tableKey, useOf, valueOf, wareKey } from './items.js';
 import { settlementSize, shopClosed } from './settlement.js';
 import { atlasPlaces } from './geography.js';
 import { settlementOf } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
-import { deferredTreatment, paidWorkLine, purchaseLines, tradeObject, treatmentPatient } from './trade.js';
+import { carriedObjects, heldUnits, offerLocationWhy, deferredTreatment, paidWorkLine, purchaseLines, sameWords, tradeObject, treatmentPatient } from './trade.js';
 import { trainingOfferWhy } from './growth.js';
-import { deskStaff } from './guild.js';
+import { deskStaff, PLATE_ID } from './guild.js';
 import { hallOf } from './domain.js';
 import { activeMessage } from './revisions.js';
 
@@ -107,7 +108,7 @@ function available(s, party, projected = true, content = null) {
  * Doppelbuchungsschutz über die konkrete Zeile und Objekt-ID statt über den ganzen Händler.
  */
 export function lineLocked(s, o, l) {
-    return (s.decisions || []).some((d) => (d.kind === 'payment' && d.picks?.some((p) => p.offer === o.id && p.line === l.id))
+    return (s.decisions || []).some((d) => (d.kind === 'payment' && d.route !== 'sale' && d.picks?.some((p) => p.offer === o.id && p.line === l.id))
         || (d.kind === 'purchase' && !o.bid && (!d.seller || d.seller === o.seller) && typeof d.what === 'string' && purchaseLines(d.what, [l]).length > 0)
         || (d.kind === 'sale' && !!l.object && l.object === d.object));
 }
@@ -190,10 +191,45 @@ export function ankaufGold(s, content, buyer, objectId, units, { firmBid = false
     // A firm bid establishes demand for this lot, even outside the buyer's
     // normal stock. Encounter trophies still use their regular material rate.
     // No extra counter offers or profession change for the bidder.
-    const trophy = firmBid && obj.kind === 'resource' && obj.source?.how === 'loot' &&
-        obj.source.encounter && obj.material && positive(obj.value_gold);
-    const each = resale(s, content, trophy ? 'loot' : tradeOf(s, buyer, content), obj);
-    return positive(each) ? each * units : null;
+    const each = resale(s, content, firmBid && trophy(obj) ? 'loot' : tradeOf(s, buyer, content), obj);
+    return positive(each * units) ? each * units : null;
+}
+
+const trophy = obj => obj.kind === 'resource' && obj.source?.how === 'loot' &&
+    obj.source.encounter && obj.material && positive(obj.value_gold);
+
+// Price the exact selected lot IF the buyer agrees. This grants no demand or
+// consent. A mixed lot without a tariff for every item has no computed total.
+export function bidTariff(s, content, buyer, lines) {
+    if (!lines?.length || !s.scene.present.includes(buyer)) return null;
+    let total = 0;
+    const seen = new Set();
+    for (const { object, qty } of lines) {
+        const price = ankaufGold(s, content, buyer, object, qty, { firmBid: true });
+        if (!price || seen.has(object) || qty > (tradeObject(s, content, object)?.qty ?? 1)) return null;
+        seen.add(object);
+        total += price;
+    }
+    return positive(total) ? total : null;
+}
+
+// On a journey the buyer may not exist yet. Project only the carried, priced
+// encounter materials. This must not create an offer, a shop or an NPC.
+export function trophyRates(s, content) {
+    return Object.values(s.objects || {}).flatMap(obj => {
+        if (!trophy(obj)) return [];
+        const each = resale(s, content, 'loot', obj), qty = obj.qty ?? 1;
+        return positive(each * qty) ? [{ what: obj.name, qty, price_gold: each * qty }] : [];
+    });
+}
+
+// A buyer may appraise a lot before the report gives us unambiguous ids.
+// The appraisal is information only. Never infer a bid from similar names.
+export function appraisal(s, content, offer, stock = null) {
+    if (offer.bid || !offer.lines.length || !offer.lines.every(l => l.terms === 'conditional' && !l.object && l.kind === 'goods')
+        || tradeOf(s, offer.seller, content) !== 'loot') return false;
+    return (stock || saleStock(s, content)).some(obj => trophy(obj) &&
+        offer.lines.some(l => (obj.qty ?? 1) === l.qty && sameWords(l.what, obj.name)));
 }
 
 // Handel Stufe 1.2 (Fachplan Handel 11 §7.2; ENT-438, HF1 d): der 24-h-Nachschub (replenish) entfällt. Alltagsware am
@@ -206,12 +242,14 @@ export function ankaufGold(s, content, buyer, objectId, units, { firmBid = false
 // settlement (a site or room there; never the road, the wild or a Dungeon). The shop words of the name stay the fallback.
 const ATLAS_TRADE = { forge: true, market: true };
 const SHOP_NAME = /\b(shop|workshop|forge|smithy|armou?ry|apothecary|alchemy|store|market|marketplace|stall|bazaar|emporium|outfitter|trading post|exchange|trader|merchant|vendor|laden|markt|stand|apotheke|kontor|schmiede)\b/i;
-function venueOf(s, place, party, content) {
+export function shopVenue(place) {
     if (tagged(place).length || trades[place?.sub] || ['shop','market','workshop','store','stall'].includes(place?.kind)) return true;
     const row = place?.atlas ? atlasPlaces.get(place.atlas) : null;
-    if (row?.type === 'service' && ATLAS_TRADE[row.detail]) return true;
-    if (roleTrade(s, party, content) && ['site','interior'].includes(place?.kind) && settlementOf(s, place.id) && !trueDungeonOf(s, place.id)) return true;
-    return SHOP_NAME.test(place?.name || '');
+    return !!(row?.type === 'service' && ATLAS_TRADE[row.detail]) || SHOP_NAME.test(place?.name || '');
+}
+function venueOf(s, place, party, content) {
+    return shopVenue(place) || (['site','interior'].includes(place?.kind) && settlementOf(s, place.id)
+        && !trueDungeonOf(s, place.id) && !!roleTrade(s, party, content));
 }
 
 export function counterQuotes(s, content, party, offers, stock) {
@@ -319,7 +357,10 @@ export function counterQuotes(s, content, party, offers, stock) {
         const issued = Object.keys(s.offers).filter(id=>id === key + 'supply' || id.startsWith(key + 'supply.')).length;
         quotes.push({ ...common, id: issued ? key + 'supply.' + issued : key + 'supply', lines: supplies });
     }
-    if (!offers.some(o => o.bid)) {
+    // A nonbinding appraisal can arrive as an offer with no object ids.
+    // Do not infer a sale from names. Until a real bid identifies the lot,
+    // the same buyer cannot bypass the condition via their automatic tariff.
+    if (!offers.some(o => o.bid || appraisal(s, content, o, stock))) {
         const taken = new Set([...Object.values(s.offers).filter(o => o.status === 'open').flatMap(o => o.lines.map(l => l.object)),
             ...(s.decisions || []).filter(d => d.kind === 'sale').map(d => d.object)]);
         const lines = stock.flatMap(obj => {
@@ -334,6 +375,38 @@ export function counterQuotes(s, content, party, offers, stock) {
     return quotes.filter(o => ordinaryOffer(s,content,o));
 }
 
+// Shared by actions, the narrator and confirmation of a pending payment.
+export function tradePartners(s) {
+    if (!s.scene || s.mode === 'creation' || s.entities.pc?.status === 'dead' || s.encounter || s.pending_combat?.length) return [];
+    return visiblePeople(s).filter(id => {
+        const e = s.entities[id];
+        return e?.kind === 'npc' && e.status !== 'dead' && (!e.at || e.at === s.scene.at);
+    });
+}
+
+export function localOffers(s, party, content = null) {
+    return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && o.seller === party && visibleToPc(s, party) && !offerLocationWhy(s, o, content));
+}
+
+export function saleStock(s, content) {
+    const sheet = s.entities.pc.sheet;
+    const worn = new Set(Object.values(sheet.equipment || {}).map(v => typeof v === 'string' ? v : v?.object ?? v?.id));
+    return carriedObjects(s, content).filter(o => o && !o.fieldCargo && heldUnits(s, o.id) > 0
+        && !worn.has(o.id) && !(o.template && worn.has(o.template)) && o.id !== PLATE_ID && !o.for_quests?.length);
+}
+
+export function counterOffers(s, content, party) {
+    if (!tradePartners(s).includes(party)) return [];
+    const offers = localOffers(s, party, content);
+    // Handel Stufe 1.6: eine Zeile mit offener Entscheidung fehlt am Tresen, der Rest des Händlers bleibt; ein Gebot ist
+    // ein Ganzes und fehlt mit seiner gesperrten Zeile
+    const unlocked = (o) => {
+        const lines = o.lines.filter((l) => !lineLocked(s, o, l));
+        return lines.length === o.lines.length ? o : o.bid || !lines.length ? null : { ...o, lines };
+    };
+    return [...offers.filter(o => ordinaryOffer(s, content, o)), ...counterQuotes(s, content, party, offers, saleStock(s, content))].map(unlocked).filter(Boolean);
+}
+
 export function localTradePanel(order, turn, growth) {
     const { state, outcome } = turn, pulse = outcome?.auth?.pulse;
     if (turn.command || !state || growth.forge || !pulse || !(pulse.rolled || pulse.reason === 'repeat') || pulse.open || state.encounter
@@ -346,8 +419,13 @@ export function localTradePanel(order, turn, growth) {
         || receipts[i].d.gold !== p.total_gold || (receipts[i].d.to === 'pc') !== (order.direction === 'sell'))) return null;
     const sold = receipt.to === 'pc';
     const items = order.terms.map(l => l.units + ' × ' + l.name).join(' · ');
+    const party = sold ? receipt.from : receipt.seller;
+    if (party !== order.party || receipts.some(e => (sold ? e.d.from : e.d.seller) !== party)) return null;
+    const total = receipts.reduce((sum,e) => sum + e.d.gold, 0);
+    if (order.total_gold !== total) return null;
     const line = (sold ? 'Sold' : 'Purchased') + ' · ' + items + '\n' +
-        (sold ? '+' : '−') + order.total_gold + ' Gold · Pouch ' + state.entities.pc.sheet.gold + ' Gold';
+        (sold ? '+' : '−') + total + ' Gold · Pouch ' + state.entities.pc.sheet.gold + ' Gold · ' +
+        (sold ? 'To ' : 'From ') + knownSeller(state, null, party);
     const notes = [];
     for (const e of growth.events) {
         if (e.t === 'service.granted') notes.push(({training:'Lessons paid · study separately',lodging:'Lodging paid · rest separately',

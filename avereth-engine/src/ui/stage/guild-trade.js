@@ -1,7 +1,8 @@
 import {commissions,claims} from '../../v4/workshop.js';
 import { mountCounter } from './counter.js';
 import { counterOffers, tradePartnerOrder, localOffers, remoteOffers, choosableOffer, offerRows, saleStock, tradeDraft } from '../../trade_input.js';
-import { heldUnits, linePrice } from '../../v4/trade.js';
+import { bidTerms, heldUnits, linePrice } from '../../v4/trade.js';
+import { appraisal } from '../../v4/counter.js';
 import { offerCard } from '../../v4/items.js';
 import { placeName } from '../../v4/domain.js';
 import { paymentsModel } from '../model/panes.js';
@@ -103,13 +104,15 @@ function wares(box, s, content, source, who, update, initial) {
         }
     } else {
         const { rows, lot } = offerRows(s, source);
-        const info = !source.bid && offerCard(s, content, source, { seller: who });
+        const estimate = appraisal(s, content, source);
+        const info = !source.bid && !estimate && offerCard(s, content, source, { seller: who });
+        if (estimate) box.append(el('p', 'g-note', 'Conditional appraisal. Request a firm bid before selling.'));
         if (lot) box.append(el('p', 'g-highlight', 'Bundle bid · sell the whole lot together.'));
-        if (source.bid && (source.terms ?? 'firm') !== 'firm') box.append(el('p', 'g-note', source.condition || 'Estimated bid'));
+        if (source.bid && (source.terms ?? 'firm') !== 'firm') box.append(el('p', 'g-note', bidTerms(source)));
         for (const [i, l] of source.lines.entries()) {
             const open = rows.find(row => row.line === l);
             const stock = open && open.max !== Number.MAX_SAFE_INTEGER ? 'Available ' + open.max : '';
-            const state = lot ? 'In bundle × ' + l.qty : !open ? 'Information only' : stock;
+            const state = lot ? 'In bundle × ' + l.qty : !open ? 'Information only × ' + (l.qty ?? 1) : stock;
             const meta = line(price(l), state, l.condition);
             const row = ware(box, l.what, meta, info?.[i]);
             if (open) choose(row, l.id, l.what, open.max, linePrice(l, 1).error ? l.qty : 1);
@@ -124,7 +127,7 @@ function shopPage(api, stamp, page, party, source) {
     const who = knownHandle(s, content, party);
     const offer = typeof source === 'object' ? source : null;
     const inventory = source === 'inventory';
-    const mode = inventory ? 'Offer goods' : !offer ? 'Ask about stock' : offer.bid ? 'Bid' : 'Offer';
+    const mode = inventory ? 'Offer goods' : !offer ? 'Ask about stock' : offer.bid ? 'Bid' : appraisal(s, content, offer) ? 'Appraisal' : 'Offer';
     const sheet = el('div', 'g-sheet');
     const header = el('div', 'g-head');
     header.append(signet('trade'), heading(who, line(mode, offer && !choosableOffer(s, offer) && 'Information only')));
@@ -165,7 +168,7 @@ function shopPage(api, stamp, page, party, source) {
         submit.textContent = line(verb, gold(shown.selection?.total_gold));
         submit.disabled = free.disabled = api.blocked || !shown.ok;
         negotiate.disabled = !!api.blocked;
-        output.textContent = shown.ok ? shown.label : shown.reason;
+        output.textContent = shown.ok ? [shown.label, shown.estimate].filter(Boolean).join(' ') : shown.reason;
     }
     function send(event, how) {
         if (event.detail > 1 || api.blocked) return;
@@ -258,14 +261,14 @@ export function mountTrade(root, api) {
         const pay = api.focus === 'payments' && cards.length;
         const counters = party ? counterOffers(s, content, party).filter(o => offerRows(s,o).rows.some(r => r.max > 0)) : [];
         const priority = latest && !counters.includes(latest) ? latest : null;
-        const fallback = pay ? 'cards' : priority || (counters.length ? 'counter' : null) || latest || offers.find(o => o.bid) || (party ? 'inventory' : cards.length ? 'cards' : 'far');
+        const fallback = pay ? 'cards' : priority || (counters.length ? 'counter' : null) || latest || offers.find(o => o.bid || appraisal(s, content, o)) || (party ? 'inventory' : cards.length ? 'cards' : 'far');
         const choices = [];
         const orders=[...claims(s,content),...(party?commissions(s,content,party):[])];
         if(orders.length) choices.push(['workshop','Workshop','Commissions and collections']);
         if (counters.length) choices.push(['counter', 'At the counter', 'View and trade']);
         for (const o of [...open, ...offers.filter(o => !open.includes(o))]) {
             const what = o.lines.map(l => l.what).join(', ');
-            const category = o.bid ? 'Bid' : 'Offer';
+            const category = o.bid ? 'Bid' : appraisal(s, content, o) ? 'Appraisal' : 'Offer';
             choices.push([o, what, line(category, !open.includes(o) ? 'Information only'
                 : o.lines.length === 1 ? price(o.lines[0]) : o.lines.length + ' Items')]);
         }

@@ -1157,3 +1157,11 @@ export function bidSale(s, offer, lineIds = null, positions = null) {
 
 /** "F-Rank Mudwyrm Skin ×2, F-Rank Mudwyrm Fang ×2": the things of a bid. */
 export const bidText = (lines) => lines.map((l) => `${l.what} ×${l.qty}`).join(', ');
+
+/** A buyer prices an indivisible lot on the bid itself. Preserve that price
+ * and its condition even when there is no selectable row in the UI. */
+export function bidTerms(o) {
+    const total = Number.isSafeInteger(o.price_gold) && !o.settled?.length ? o.price_gold + ' gold' : '';
+    const status = (o.terms ?? 'firm') === 'firm' ? '' : o.condition || 'Price unconfirmed';
+    return [total, status].filter(Boolean).join(' · ');
+}

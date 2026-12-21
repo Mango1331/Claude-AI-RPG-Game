@@ -1,8 +1,9 @@
 import {gearFeature} from './gear.js';
 import { offerRows, tradePartners, tradePartnerOrder, localOffers, saleStock, tradeDraft, choosableOffer, remoteOffers } from './trade_input.js';
 import { knownSeller } from './ui/model/visibility.js';
-import { offerLocationWhy, heldUnits } from './v4/trade.js';
+import { bidTerms, offerLocationWhy, heldUnits } from './v4/trade.js';
 import { offerCard } from './v4/items.js';
+import { appraisal } from './v4/counter.js';
 import { learningNeed } from './v4/growth.js';
 
 function element(tag, text) {
@@ -106,7 +107,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         confirm.disabled = !result.ok || empty;
         free.hidden = c.kind !== 'trade.accept';
         free.disabled = confirm.disabled;
-        output.textContent = empty ? 'Add items to offer or choose a quantity.' : result.ok ? result.label : result.reason;
+        output.textContent = empty ? 'Add items to offer or choose a quantity.' : result.ok ? [result.label, result.estimate].filter(Boolean).join(' ') : result.reason;
         if (!offer()) confirm.textContent = source.value === 'catalog' ? 'Ask about stock' : 'Request a bid';
         else {
             const verb = offer().bid ? 'Sell' : 'Buy';
@@ -127,7 +128,9 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
                 numberField(rows,item.id,[item.name,gearFeature(s.objects[item.id]?.profile)].filter(Boolean).join(' · '),qty,1,'Stock ' + qty);
             }
         } else if (o) {
-            const cards = !o.bid && offerCard(s,content,o,{seller:knownSeller(s,content,o.seller)});
+            const cards = !o.bid && (appraisal(s,content,o)
+                ? o.lines.map(l => [l.what + ' ×' + l.qty, l.price_gold + ' gold', l.condition].join(' · '))
+                : offerCard(s,content,o,{seller:knownSeller(s,content,o.seller)}));
             for (const [i,l] of o.lines.entries()) {
                 // GV-07 (.317): a manual a learning goal still needs is named as such on the sale line
                 const need = o.bid && learningNeed(s, content, l.object);
@@ -137,7 +140,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
                 else numberField(rows,l.id,label,row.max,l.price_gold % (l.qty ?? 1) === 0 ? 1 : l.qty);
             }
             if (selectedLot) rows.append(element('div','Bid for the entire lot.'));
-            if (o.bid && (o.terms ?? 'firm') !== 'firm') rows.append(element('div',o.condition || 'No firm bid.'));
+            if (o.bid && (o.terms ?? 'firm') !== 'firm') rows.append(element('div',bidTerms(o)));
         }
         updatePrice();
     }
@@ -151,14 +154,14 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         offers = [...open, ...info];
         source.replaceChildren();
         for (const o of offers) {
-            const label = (o.bid ? 'Bid' : 'Buy') + ' · ' + o.lines.map(l=>l.what).join(', ') + (info.includes(o) ? ' · information only, unavailable for purchase' : '');
+            const label = (o.bid ? 'Bid' : appraisal(s,content,o) ? 'Appraisal' : 'Buy') + ' · ' + o.lines.map(l=>l.what).join(', ') + (info.includes(o) ? ' · information only, unavailable for purchase' : '');
             source.add(new Option(label,o.id));
         }
         source.add(new Option('Sell from inventory','inventory'));
         source.add(new Option('Ask about stock','catalog'));
         const newest = open.reduce((a, o) => (!a || (o.turn ?? 0) >= (a.turn ?? 0) ? o : a), null);
         if (keep && picked && [...source.options].some(x => x.value === prev)) source.value = prev;
-        else { picked = false; source.value = newest?.id || offers.find(o=>o.bid)?.id || 'inventory'; }
+        else { picked = false; source.value = newest?.id || offers.find(o=>o.bid || appraisal(s,content,o))?.id || 'inventory'; }
         drawRows();
     }
     function drawElsewhere() {

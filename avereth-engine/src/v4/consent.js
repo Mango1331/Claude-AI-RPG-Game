@@ -25,7 +25,7 @@ export function namedGold(quote) {
 function tagShown(s, row) {
     return (s.decisions || []).some((d) => d.kind === 'payment' && d.state === 'needs_confirmation'
         && ((d.picks || []).some((p) => p.offer === row.offer && (row.line === null || p.line === row.line))
-            || (d.route === 'sale' && d.seller === row.party && (row.objects || [{ id: row.object }]).some((x) => (d.items || [{ object: d.object }]).some((y) => y.object === x.id)))));
+            || (!d.picks && d.route === 'sale' && d.seller === row.party && (row.objects || [{ id: row.object }]).some((x) => (d.items || [{ object: d.object }]).some((y) => y.object === x.id)))));
 }
 
 /**
@@ -98,7 +98,9 @@ export function consentOf(s, commands, { book, recent = '' }) {
             const limit = row.lot ? 1 : row.side === 'sell' ? row.left ?? row.qty : row.stock === 'ample' ? Infinity : stored && line ? purchaseQuantityLimit(s, stored, line) : row.left;
             const before = taken.get(row.ref) || 0;
             taken.set(row.ref, before + units);
-            if (before + units > limit) { z1 = z1 || { why: 'stock', it }; continue; }
+            if (before + units > limit || (stored?.bid && line && line.price_gold == null && units !== row.qty)) {
+                z1 = z1 || { why: 'stock', it }; continue;
+            }
             if (row.side === 'buy') { wallet -= total ?? 0; if (wallet < 0) { z1 = z1 || { why: 'purse', it }; continue; } } else wallet += total ?? 0;
             const money = namedGold(c.quote);
             const fits = new Set([total, sum(items.filter((x) => x.c.quote === c.quote && x.row.side === row.side)), sum(items.filter((x) => x.row.side === row.side))]);

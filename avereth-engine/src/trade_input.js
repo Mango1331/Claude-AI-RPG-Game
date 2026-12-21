@@ -1,25 +1,18 @@
 import {gearFeature} from './gear.js';
 // A HUD choice is a request against the folded state. It owns no stock, prices or transactions.
-import { counterQuotes, lineLocked, ordinaryOffer } from './v4/counter.js';
+import { bidTariff, tradePartners, localOffers, saleStock, counterOffers, lineLocked, ordinaryOffer } from './v4/counter.js';
 import { personLabel } from './v4/catalog.js';
 import { knownLabel, lookOf, truth } from './knowledge.js';
 import { visibleToPc } from './party_line.js';
-import { knownRole, knownSeller, visiblePeople } from './ui/model/visibility.js';
-import { bidSale, carriedObjects, heldUnits, pricePositions, offerLocationWhy, offerAvailability,
+import { knownRole, knownSeller } from './ui/model/visibility.js';
+import { bidSale, heldUnits, pricePositions, offerLocationWhy, offerAvailability,
     tradeTermsWhy, purchaseQuantityLimit, paidWorkLine, paidAgainWhy, claimAgainWhy, paidServices } from './v4/trade.js';
-import { PLATE_ID } from './v4/guild.js';
 import { traderHere } from './v4/planner.js';
 import { knownPlace } from './v4/place_book.js';
 import { openOffers } from './v4/domain.js';
 import { wareKey } from './v4/items.js';
 
-export function tradePartners(s) {
-    if (!s.scene || s.mode === 'creation' || s.entities.pc?.status === 'dead' || s.encounter || s.pending_combat?.length) return [];
-    return visiblePeople(s).filter(id => {
-        const e = s.entities[id];
-        return e?.kind === 'npc' && e.status !== 'dead' && (!e.at || e.at === s.scene.at);
-    });
-}
+export { tradePartners, localOffers, saleStock, counterOffers };
 
 /**
  * E2 (UI masterplan §6.3, Aktionskatalog §3.4): the order of the trade panel's partner list (its first is preselected):
@@ -52,6 +45,7 @@ export function selectableLine(offer, line) {
  */
 export function offerRows(s, o) {
     const lot = !!o?.bid && !o.lines.every(l => Number.isSafeInteger(l.price_gold));
+    if (o?.bid && tradeTermsWhy(o)) return { lot: false, rows: [] };
     return { lot, rows: !o || lot ? [] : o.lines.filter(l => selectableLine(o, l))
         .map(line => ({ line, max: o.bid ? Math.min(line.qty, heldUnits(s, line.object)) : purchaseQuantityLimit(s, o, line) })) };
 }
@@ -59,7 +53,7 @@ export function offerRows(s, o) {
 /** User29 P08: an offer with something to choose now (a selectable line, or a lot bid taken whole), by offerRows alone. */
 export function choosableOffer(s, o) {
     const r = offerRows(s, o);
-    return r.lot || r.rows.length > 0;
+    return r.lot ? !bidSale(s, o).error : r.rows.some(row => row.max > 0);
 }
 
 /**
@@ -69,29 +63,6 @@ export function choosableOffer(s, o) {
 export function remoteOffers(s) {
     return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && !o.canon && !o.bid && o.at
         && visibleToPc(s, o.seller) && ['another offer location', 'the seller is not here'].includes(offerLocationWhy(s, o)) && knownPlace(s, o.at));
-}
-
-export function localOffers(s, party, content = null) {
-    return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && o.seller === party && visibleToPc(s, party) && !offerLocationWhy(s, o, content));
-}
-
-export function saleStock(s, content) {
-    const sheet = s.entities.pc.sheet;
-    const worn = new Set(Object.values(sheet.equipment || {}).map(v => typeof v === 'string' ? v : v?.object ?? v?.id));
-    return carriedObjects(s, content).filter(o => o && !o.fieldCargo && heldUnits(s, o.id) > 0
-        && !worn.has(o.id) && !(o.template && worn.has(o.template)) && o.id !== PLATE_ID && !o.for_quests?.length);
-}
-
-export function counterOffers(s, content, party) {
-    if (!tradePartners(s).includes(party)) return [];
-    const offers = localOffers(s, party, content);
-    // Handel Stufe 1.6: eine Zeile mit offener Entscheidung fehlt am Tresen, der Rest des Händlers bleibt; ein Gebot ist
-    // ein Ganzes und fehlt mit seiner gesperrten Zeile
-    const unlocked = (o) => {
-        const lines = o.lines.filter((l) => !lineLocked(s, o, l));
-        return lines.length === o.lines.length ? o : o.bid || !lines.length ? null : { ...o, lines };
-    };
-    return [...offers.filter(o => ordinaryOffer(s, content, o)), ...counterQuotes(s, content, party, offers, saleStock(s, content))].map(unlocked).filter(Boolean);
 }
 
 /**
@@ -112,7 +83,7 @@ export function bookOf(s, content) {
             rows.push({ ref: o.id, offer: o.id, line: null, lines: o.lines.map((l) => l.id), party: o.seller ?? null, seller, side: 'sell',
                 what: 'the whole lot: ' + o.lines.map((l) => `${l.what || l.object} ×${l.qty ?? 1}`).join(', '), object: null,
                 objects: o.lines.map((l) => ({ id: l.object, qty: l.qty ?? 1 })), qty: 1, left: 1, price: o.price_gold, each: o.price_gold,
-                key: null, src: o.stock ? 'engine' : 'captured', stock: null, terms: o.terms ?? 'firm', origin, canon: false, gate: false, lot: true });
+                key: null, src: o.src || (o.stock ? 'engine' : 'captured'), stock: null, terms: o.terms ?? 'firm', origin, canon: false, gate: false, lot: true });
             return;
         }
         // GELD-03 (M3-R-32053 #37): eine bezahlte, noch geschuldete Leistung (das Frühstück zum Bett) ist keine Kaufzeile,
@@ -128,8 +99,8 @@ export function bookOf(s, content) {
                 ref: `${o.id}/${l.id}`, offer: o.id, line: l.id, party: o.seller ?? null, seller, side: o.bid ? 'sell' : 'buy',
                 ...(l.profile?.effects?.length && {feature:gearFeature(l.profile)}),
                 what: l.what || l.object, object: l.object || null, qty, left, price, each: price !== null && qty ? price / qty : null,
-                key: l.key || wareKey(content, l.profile || l, { offer: o.id }) || null, src: l.src || (o.stock ? 'engine' : 'captured'),
-                stock: l.stock ?? null, terms: l.terms ?? 'firm', origin, canon: !!o.canon, gate: !!o.gate,
+                key: l.key || wareKey(content, l.profile || l, { offer: o.id }) || null, src: l.src || o.src || (o.stock ? 'engine' : 'captured'),
+                stock: l.stock ?? null, terms: l.terms ?? 'firm', ...(l.condition ? {condition:l.condition} : {}), origin, canon: !!o.canon, gate: !!o.gate,
             });
         }
     };
@@ -151,7 +122,7 @@ export function bookText(rows) {
         if (r.claim) return `${r.ref} (${r.party}: ${r.seller} OWES Alaric: ${r.what}; paid already, given when he asks for it)`;
         const units = r.stock === 'ample' ? `${r.qty} on the shelf, more on request` : r.left < r.qty ? `${r.left} of ${r.qty} left` : r.qty > 1 ? `${r.qty} units` : '1 unit';
         const price = r.price === null ? 'price not named yet' : r.qty > 1 ? `${r.price} gold for ${r.qty} (${+(r.each).toFixed(2)} each)` : `${r.price} gold`;
-        const firm = r.terms !== 'firm' ? '; price not binding yet' : '';
+        const firm = r.terms !== 'firm' ? '; price not binding yet' + (r.condition ? ' (' + r.condition + ')' : '') : '';
         return `${r.ref} (${r.party ? `${r.party}: ` : ''}${r.seller} ${r.side === 'buy' ? 'SELLS to Alaric' : 'BUYS from Alaric'}: ${r.what}${r.feature ? ' ['+r.feature+']' : ''}${r.object ? ` [${r.object}]` : ''}; ${units}; ${price}${firm})`;
     };
     return `BOOK (the open trade lines here; trade names ONE line id; the engine holds every price): ${rows.map(part).join(' · ')}`;
@@ -229,7 +200,8 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = [], fo
             label = 'I ask '+who+' for better terms on '+line.what+' ('+line.price_gold+' Gold for '+(line.qty || 1)+'). I have not accepted the deal.';
         } else if (offer) label = 'I ask ' + who + ' for better terms on ' + o.lines.map(l => l.what).join(', ') + '. I have not accepted the deal.';
         if (picks.length) label = 'I ask ' + who + ' for a bid on ' + describe(picks) + '. The goods stay mine until I accept.';
-        return {ok:true, selection, label};
+        const tariff = picks.length && bidTariff(s, content, party, positions.map(p => ({object:p.id, qty:p.units})));
+        return {ok:true, selection, label, ...(tariff ? {estimate:`Tariff for this lot if accepted · ${tariff} gold. No sale yet.`} : {})};
     }
     // User24 (Fachplan §2): an offer chosen and nothing of it yet – what he can do with it, by the panel's own rows
     // (offerRows): its specific reason first, then an offer without a line to choose (services and fees are agreed in the

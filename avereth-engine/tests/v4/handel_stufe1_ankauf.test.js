@@ -149,3 +149,88 @@ test('Trade · a firm bid from outside the usual trade uses the trophy tariff on
         assert.equal(tradeDraft(deal.state,content,draft).ok,false);
     }
 });
+
+test('Trade · asking a non-specialist for a lot quotes the actual tariff without making an offer or booking', async () => {
+    const { buildContext } = await import('../../src/context.js');
+    const s = fold(shopChat(content, 'guard'));
+    const object = 'obj.test.pelt';
+    s.objects[object].source.encounter = 'enc.test';
+    const ask = tradeDraft(s, content, { kind:'trade.ask', party, rows:[{id:object, units:4}] });
+    assert.match(ask.estimate, /44 gold/);
+    assert.ok(!ask.selection.total_gold);
+    const r = run(s, [{seq:1,type:'trade',with:party,object,side:'sell',qty:4,line:null}], ask.label);
+    assert.deepEqual(r.out.auth.trade, [party]);
+    const ctx = buildContext(r.state, content, {input:ask.label, outcome:r.out}).text;
+    assert.match(ctx, /Maren .*quote exactly 44 gold total. No sale yet/);
+    assert.equal(coin(r.state),coin(s));
+    assert.equal(bookOf(r.state,content).some(x => x.side === 'sell'), false);
+});
+
+test('Trade · a conditional bid is information in the UI and direction, invalidating a pending sale card', async () => {
+    const { nativePay } = await import('../../src/v4/native_pay.js');
+    const { buildContext } = await import('../../src/context.js');
+    const { choosableOffer, offerRows } = await import('../../src/trade_input.js');
+    const s = guildDesk(), object = 'obj.test.pelt';
+    const ask = 'I sell my wolf pelts to the clerk.';
+    const priced = run(s, [SELL(s, object, ask)], ask).state;
+    const cmd = '#pay ' + priced.decisions.find(d => d.route === 'sale').id;
+    const ok = nativePay(priced,content,cmd);
+    assert.equal(ok.paid,true);
+    assert.equal(ok.events.filter(e => e.t === 'transaction.completed').length,1);
+    const paid = structuredClone(priced);
+    for(const ev of JSON.parse(JSON.stringify(ok.events))) applyEvent(paid,ev);
+    assert.equal(coin(paid),coin(s)+88);
+    assert.equal(nativePay(paid,content,cmd).paid,false);
+    priced.last.outcome = { c:true };
+    const said = 'Fifty gold for all eight pelts once my partner arrives';
+    const condition = 'my partner must arrive';
+    const r = applyWorld(priced,content,{expected:{},deltas:[{seq:1,type:'bid',buyer:party,lines:[{object,qty:8}],
+        price_gold:50,said,phase:'conditional',condition,pricing:{basis:'total',quote:said}}]}, {msg:100, prose:'Maren nods. "' + said + '."'});
+    const t = JSON.parse(JSON.stringify(r.state));
+    const bid = Object.values(t.offers).find(o => o.bid && o.terms === 'conditional');
+    assert.ok(bid, JSON.stringify(r.rejected));
+    assert.equal(choosableOffer(t,bid),false);
+    assert.deepEqual(offerRows(t,bid).rows,[]);
+    const text = buildContext(t,content,{input:'Is that final?'}).text;
+    assert.match(text,/50 gold.*my partner must arrive.*Maren/);
+    assert.equal(coin(t),coin(s));
+    assert.ok(t.decisions.some(d=>'#pay '+d.id===cmd));
+    assert.equal(nativePay(t,content,cmd).paid,false);
+    assert.equal(t.objects[object].holder.entity,'pc');
+});
+
+test('Trade · conditional appraisal of carried loot cannot be bypassed with the automatic counter price', () => {
+    const s = fold(shopChat(content,'hide buyer'));
+    s.objects['obj.test.pelt'].source.encounter = 'enc.test';
+    s.last.outcome = { c:true };
+    const quote = (what) => {
+        const said = 'Fifteen gold for eight ' + what + ' when the partner returns';
+        return applyWorld(s,content,{expected:{},deltas:[{seq:1,type:'offer',seller:party,lines:[{what,qty:8,
+            price_gold:15,kind:'goods',said,pricing:{basis:'total',quote:said},phase:'conditional',
+            condition:'When the partner returns'}]}]},{msg:100,prose:'Maren nods. "' + said + '."'});
+    };
+    const result = quote('Wolf Pelt');
+    assert.match(result.system.join(' '),/APPRAISAL .*15 gold.*partner returns/,JSON.stringify(result.rejected));
+    assert.equal(counterOffers(result.state,content,party).some(o=>o.bid),false);
+    assert.equal(coin(result.state),coin(s));
+    assert.equal(counterOffers(quote('Cloth').state,content,party).some(o=>o.bid),true);
+});
+
+test('Trade · a reported cash settlement cannot create a sale or pay it twice', () => {
+    const s = fold(shopChat(content,'hide buyer')), object = 'obj.test.pelt';
+    const report = state => {
+        state.last.outcome = { c:true };
+        const said = 'Maren hands him fifty gold for the pelts';
+        return applyWorld(state,content,{expected:{},deltas:[{seq:1,type:'coin.gift',from:party,gold:50,why:'sale of pelts',
+            said,phase:'transferred',relation:'trade_settlement',money:{quote:'fifty gold'}}]}, {msg:100,prose:said+'.'});
+    };
+    const unconfirmed = report(s);
+    assert.match(unconfirmed.system.join(' '),/NO TRADE CREDIT .*Maren.*50 gold not booked/,JSON.stringify(unconfirmed.rejected));
+    assert.equal(coin(unconfirmed.state),coin(s));
+    const text = 'I sell all eight pelts for 88 gold.';
+    const paid = run(s,[SELL(s,object,text)],text).state;
+    assert.equal(coin(paid),coin(s)+88);
+    const repeated = report(paid);
+    assert.match(repeated.system.join(' '),/SALE AS BOOKED .*Maren.*88 gold already credited/);
+    assert.equal(coin(repeated.state),coin(paid));
+});

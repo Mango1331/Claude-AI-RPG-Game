@@ -74,6 +74,7 @@ import { classOffer, classSelection, acceptClass } from './class_growth.js';
 
 import { foreignOwner, PRICE_TOLD, paidWorkLine, treatmentText, redeemTreatment, paidServices, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, unitsText, bookSale, bidSale, bidText, tradeTermsWhy, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines } from './trade.js';
 import { sceneStep, sceneSprint, sceneHandle, tacticalHere } from './scene_handles.js';
+import { knownSeller } from '../ui/model/visibility.js';
 import { fieldChoices, fieldChoice, fieldEvents, playerPanelLine } from './field_action.js';
 import { pauseSafety, pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, selfPractice, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -699,7 +700,8 @@ function tradeTag(s, content, b, c, ctx, emit) {
         const items = sells.flatMap((x) => (x.row.lot ? x.row.objects.map((o) => ({ object: o.id, units: o.qty })) : [{ object: x.row.object, units: x.units }]));
         const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
         emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'sale', seller: b.party, at: s.scene.at, amount_gold: total(sells), what: sells.map((x) => unitsText(x.row.what, x.units)).join('; '),
-            object: items[0].object, units: items[0].units, items, turn: s.turn, source } } });
+            object: items[0].object, units: items[0].units, items, turn: s.turn, source,
+            picks: sells.map(x => ({offer:x.row.offer, line:x.row.line, units:x.units, gold:x.total})) } } });
         cards.unshift(`Sale card ${id}: sell ${priced(sells)} to ${who(s, b.party)} for ${formatGold(total(sells))}.`);
     }
     cardAnswer(ctx, c);
@@ -810,7 +812,8 @@ function acceptBid(s, content, c, ctx, emit, o) {
     // sold are settled, a position priced on its own that he did not sell stays open; the whole lot closes the bid
     closeLines(s, emit, o.id, sale.lines.map((l) => l.id), 'accepted');
     for (const d of s.decisions.filter((x) => x.kind === 'sale' && sale.lines.some((l) => l.object === x.object))) emit({ t: 'decision.closed', d: { id: d.id, status: 'sold' } });
-    return { status: 'resolved', line: `SELLS — ${what} to ${who(s, o.seller)} for ${formatGold(sale.gold)}: the coin is his now, the things are ${who(s, o.seller)}'s (the engine booked both).` };
+    const buyer = knownSeller(s, content, o.seller);
+    return { status: 'resolved', line: `SELLS — ${what} to ${buyer} for ${formatGold(sale.gold)}: the coin is his now, the things are ${buyer}'s (the engine booked both).` };
 }
 
 /**
@@ -3479,7 +3482,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         if (!failedAttempt && (r.done || !['refused', 'pending', 'clarify'].includes(r.status))) happened.add(c.seq);
         // Handel Stufe 1.3 (Fachplan Handel 11 §7.2, Leser): the partner of a trade step is the merchant in the narrator's
         // focus (context.js tradeHere): his lines alone are shown, by the step's own reference, no word reading
-        const partner = c.type === 'trade' ? ctx.consent?.verdicts.get(c.seq)?.basket?.party ?? null : c.type === 'pay' ? c.to
+        const partner = c.type === 'trade' ? ctx.consent?.verdicts.get(c.seq)?.basket?.party ?? (present(s, c.with) ? c.with : null) : c.type === 'pay' ? c.to
             : c.type === 'offer.accept' || c.type === 'offer.decline' ? s.offers?.[String(c.offer || '').split('/')[0]]?.seller : null;
         if (typeof partner === 'string' && s.entities[partner] && !(ctx.auth.trade ||= []).includes(partner)) ctx.auth.trade.push(partner);
         ctx.resolutions.push({ seq: c.seq, type: c.type, status: r.status, ...(r.reason ? { reason: r.reason } : {}), ...(r.cap ? { cap: r.cap } : {}), ...(r.condition ? { condition: r.condition } : {}), quote: c.quote ?? null });

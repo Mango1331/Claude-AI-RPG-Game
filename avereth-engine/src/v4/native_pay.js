@@ -15,12 +15,13 @@
 // credit) and checks everything again at that moment: the card itself (this turn, this place, the other side here),
 // the offer lines and their prices, his coin, the thing he sells, the handover not booked already.
 import { coinMove } from './cash.js';
+import { counterOffers } from './counter.js';
 import { entityLabel } from '../knowledge.js';
 import { formatGold } from '../economy.js';
 import { cardSnapshot } from './domain.js';
 import { applyEvent } from '../state.js';
 import { clone, slug } from '../util.js';
-import { bookPurchase, bookSale, pricePositions, picksText, treatmentText } from './trade.js';
+import { bidSale, tradeTermsWhy, offerAvailability, closeLines, bookPurchase, bookSale, pricePositions, picksText, treatmentText } from './trade.js';
 import { REGISTRATION_OFFER, registerEvents } from './guild.js';
 import { hallOf, membership } from './domain.js';
 
@@ -115,12 +116,37 @@ export function nativePay(s, content, text) {
         return { events, paid: true, line: `REGISTERED — the Guild registration fee, ${formatGold(d.amount_gold)}, paid at the desk (card ${id}): Guild Rank ${content.rules.guild.ranks[0]}, Power Rank ${power}, Guild plate. Wallet ${coin} gold → ${w.entities.pc.sheet.gold} gold.` };
     }
     if (d.route === 'sale') {
-        const out = [];
         // Nutzertest D3 (ENT-430): a card for a lot (items) sells all of it for its one total, or nothing
         const lot = Array.isArray(d.items) && d.items.length ? d.items : [{ object: d.object, units: d.units }];
-        const r = bookSale(w, (e) => out.push(e), { items: lot.map((x) => ({ ref: x.object, units: x.units, splitId: `${x.object}_c${s.turn}` })), buyer: d.seller, gold: d.amount_gold, what, floor: d.floor ?? null });
+        // A later quote, condition or change of stock can invalidate the sale
+        // after the price card was drawn. Check the same book as free text.
+        // Earlier saves have no picks for sale cards.
+        const accepted = [];
+        if (d.picks) {
+            const counter = counterOffers(w, content, d.seller);
+            const items = [];
+            for (const id of new Set(d.picks.map(p => p.offer))) {
+                const offer = w.offers[id] || counter.find(o => o.id === id);
+                if (!offer?.bid || offer.seller !== d.seller || offerAvailability(w, offer, content) || tradeTermsWhy(offer))
+                    return no('The bid has changed. Request a firm price again.');
+                const picks = d.picks.filter(p => p.offer === id);
+                const positions = picks.map(p => ({id:p.line, units:p.units}));
+                const sale = bidSale(w, offer, null, picks.length === 1 && picks[0].line === null ? null : positions);
+                if (sale.error || sale.gold !== picks.reduce((sum,p) => sum + p.gold, 0)) return no('The goods or price changed.');
+                items.push(...sale.lines.map(l => ({object:l.object, units:l.qty})));
+                if (w.offers[id]) accepted.push({id, lines:sale.lines.map(l => l.id)});
+            }
+            if (d.picks.reduce((sum,p) => sum + p.gold, 0) !== d.amount_gold || items.length !== lot.length ||
+                items.some((x,i) => x.object !== lot[i].object || x.units !== lot[i].units)) return no('The goods or price changed.');
+        }
+        const offer = accepted.length === 1 && d.picks.every(p => p.offer === accepted[0].id) ? w.offers[accepted[0].id] : null;
+        const r = bookSale(w, e => {
+            // The chosen lines close as accepted below, even for a basket of several bids.
+            if (e.t === 'offer.closed' && accepted.some(b => b.id === e.d.id)) return;
+            add(mark(e));
+        }, { offer, items: lot.map((x) => ({ ref: x.object, units: x.units, splitId: `${x.object}_c${s.turn}` })), buyer: d.seller, gold: d.amount_gold, what, floor: d.floor ?? null });
         if (r?.error) return no(`${what}: ${r.error}.`);
-        out.forEach((e) => add(mark(e)));
+        for (const bid of accepted) if (w.offers[bid.id]?.status === 'open') closeLines(w, add, bid.id, bid.lines, 'accepted');
         for (const x of (w.decisions || []).filter((x) => x.kind === 'sale' && lot.some((y) => y.object === x.object))) add({ t: 'decision.closed', d: { id: x.id, status: 'sold' } });
         return { events, paid: true, line: `SOLD — ${what} to ${name} for ${formatGold(d.amount_gold)} (card ${id}). Wallet ${coin} gold → ${w.entities.pc.sheet.gold} gold.` };
     }

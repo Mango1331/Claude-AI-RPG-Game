@@ -47,9 +47,9 @@ import { deskStaff, objectiveText, proofText as guildProofText, defeatTally, tal
 import { isV2 } from './v4/contract_terms.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
-import { paidHere, ammoStacks, offerLocationWhy, leftText } from './v4/trade.js';
+import { paidHere, ammoStacks, offerLocationWhy, leftText, bidTerms, heldUnits } from './v4/trade.js';
 import { counterOffers } from './trade_input.js';
-import { tradeOf } from './v4/counter.js';
+import { appraisal, bidTariff, shopVenue, tradeOf, trophyRates } from './v4/counter.js';
 import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arrivalChain } from './v4/settlement.js';
 import { profileOf, sourceText, gearText, gearMarketText, restoreText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
@@ -541,7 +541,7 @@ export function playerActionsBlock(outcome, { content = null, talk = false } = {
     const cue = eventCue(outcome.auth?.pulse, { content, talk });
     if (cue) lines.push(cue);
     if ((outcome.resolutions || []).some((r) => (r.type === 'trade' || r.type === 'pay') && r.status === 'pending')) {
-        lines.push('PENDING TRADE IS A HARD STOP: state the seller\'s actual price and stop BEFORE any payment, delivery, drinking, eating or other action that depends on the unaccepted purchase. A later player turn can explicitly accept the offer, at which point the engine debits coin and grants the goods/service. An unrelated independent action is unaffected.');
+        lines.push('PENDING TRADE IS A HARD STOP: the buyer or seller can decline or state one total and any conditions. Stop BEFORE acceptance, payment, delivery or use. Only the engine books a later trade. Independent actions can continue.');
     }
     // Patch 3 (live 18.10.2026: on the road Alaric "hunted a pair of wood pigeons, roasted and ate them"): where time
     // passes or he travels, the story fills the road, never his choices about his own things
@@ -1039,36 +1039,42 @@ const inFocus = (focus, id) => !focus.length || !id || focus.includes(id);
 /** Handel Stufe 1.3: the open positions here (of the merchants in focus) are all engine lines, and he has no open trade decision here. */
 function engineOnlyHere(state, focus, counter = [], content = null) {
     const offers = [...Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o, content) && inFocus(focus, o.seller)), ...counter];
-    return offers.length > 0 && offers.every((o) => o.stock === 'counter' || (o.lines || []).every((l) => ENGINE_SRC.has(l.src)))
+    return offers.length > 0 && offers.every((o) => o.stock === 'counter' || ENGINE_SRC.has(o.src) || (o.lines || []).every((l) => ENGINE_SRC.has(l.src)))
         && !(state.decisions || []).some((d) => ['purchase', 'sale'].includes(d.kind) && (!d.at || d.at === state.scene.at));
 }
 
 // GPT-HU-02: any engine line of the merchants in focus (shown as fixed in TRADE HERE NOW)
 function engineAnyHere(state, focus, counter = [], content = null) {
     return [...Object.values(state.offers || {}).filter((o) => o.status === 'open' && !o.gate && !o.canon && !offerLocationWhy(state, o, content) && inFocus(focus, o.seller)), ...counter]
-        .some((o) => o.stock === 'counter' || (o.lines || []).some((l) => ENGINE_SRC.has(l.src)));
+        .some((o) => o.stock === 'counter' || ENGINE_SRC.has(o.src) || (o.lines || []).some((l) => ENGINE_SRC.has(l.src)));
 }
 
 function tradeHere(state, content, focus = [], counter = []) {
     const who = (id) => (state.entities[id] ? `${sceneHandle(state, content, id)} [${id}]` : anyLabel(state, content, id));
     // Handel Stufe 1.3 (HF2-A): an engine line's price is fixed; the narrator names it and invents no other for it. The
     // counter's own lines (its shelf and its Ankauf, counter.js counterQuotes) are the engine's throughout
-    const fixed = (l, o) => (ENGINE_SRC.has(l.src) || o?.stock === 'counter' ? ' (engine price, fixed)' : '');
+    const fixed = (l, o = l) => (ENGINE_SRC.has(l.src) || o?.stock === 'counter' ? ' (engine price, fixed)' : '');
     // .282 K6 (GPT-281-E9-06): a price that does not bind says so, with its condition
     const terms = (l) => ((l.terms ?? 'firm') !== 'firm' ? ` (price not binding yet${l.condition ? `: only ${String(l.condition).slice(0, 80)}` : ''})` : '');
     // .282 K6 (GPT-281-E8-02): a bid names only what he still holds; separately priced positions are no package
-    const his = (l) => !l.object || state.objects?.[l.object]?.holder?.entity === 'pc';
+    const his = (l) => !l.object || heldUnits(state, l.object) >= (l.qty ?? 1);
     const goods = [], services = [], bids = [], decisions = [];
     for (const o of [...Object.values(state.offers || {}), ...counter]) {
         if (o.status !== 'open' || o.gate || offerLocationWhy(state, o, content) || (!counter.includes(o) && !inFocus(focus, o.seller))) continue;
+        if (appraisal(state, content, o)) {
+            decisions.push(`Appraisal by ${who(o.seller)} (no sale): ${o.lines.map(l => l.what + ' ' + l.price_gold + ' gold if ' + l.condition).join(' | ')}`);
+            continue;
+        }
         if (o.bid) {
             const lines = (o.lines || []).filter(his);
             if (!lines.length) continue; // a bid for things he no longer holds is no bid here
             const each = lines.every((l) => Number.isInteger(l.price_gold));
             const whole = lines.length === (o.lines || []).length;
-            const price = each ? lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what} ${l.price_gold} gold${fixed(l, o)}`).join(', ')
-                : Number.isInteger(o.price_gold) && whole ? `${o.price_gold} gold for all of it, one package` : 'no price named';
-            bids.push(`${lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what}`).join(', ')} (his) · ${price}${(o.terms ?? 'firm') !== 'firm' ? ' (not binding yet)' : ''} — bid by ${who(o.seller)}`);
+            const price = each ? lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what} ${l.price_gold} gold${fixed(l, o)}${terms(l)}`).join(', ')
+                + (whole && lines.length > 1 && !o.settled?.length ? ' · total ' + o.price_gold + ' gold' : '')
+                : lines.map(l => (l.qty ?? 1) + ' × ' + l.what).join(', ') + ' (his) · ' +
+                    (whole ? bidTerms(o) + fixed(o) + ', one package' : 'no price named');
+            bids.push(`${price}${(o.terms ?? 'firm') !== 'firm' ? ' (not binding yet)' : ''} — bid by ${who(o.seller)}`);
             continue;
         }
         const rows = [];
@@ -1090,6 +1096,11 @@ function tradeHere(state, content, focus = [], counter = []) {
         // .282 K6 (GPT-281-E8-02): a limit he named bounds "any price" (the booking boundary reads it first, too)
         if (d.kind === 'purchase') decisions.push(`to buy ${d.qty ? `${d.qty} ` : ''}${d.what}${d.seller ? ` from ${who(d.seller)}` : ''} · ${Number.isInteger(d.max_gold) ? `at most ${d.max_gold} gold (his own words)` : d.any_price ? 'at any price (his own words)' : 'no price agreed'}`);
         else decisions.push(`to sell ${d.qty > 1 ? `${d.qty} ` : ''}${d.what}${d.object ? ` [${d.object}]` : ''}${d.seller ? ` to ${who(d.seller)}` : ''} · ${Number.isInteger(d.min_gold) ? `at least ${d.min_gold} gold (his own words)` : 'no price agreed'}`);
+    }
+    const requests = (state.decisions || []).filter(d => d.kind === 'sale' && d.at === state.scene.at && d.seller && inFocus(focus, d.seller));
+    for (const id of new Set(requests.map(d => d.seller))) {
+        const total = bidTariff(state, content, id, requests.filter(d => d.seller === id));
+        if (total) decisions.push(`If ${who(id)} bids on this selection, quote exactly ${total} gold total. No sale yet.`);
     }
     return [
         ...goods.map((t) => `RECORDED GOODS: ${t}`),
@@ -1392,9 +1403,21 @@ export function buildContext(state, content, opts = {}) {
     // trade, an open offer or his open decision here, or the gear market's own turn) the trade here now is mandatory
     // data of "Kontextplan v2": the positions with what is left and their price, the counterparty, a bid as one package,
     // his limits; closed offers and bought-up positions are none of it
-    if ((trading || gearTurn || counterBook.length) && !npcFight && state.mode !== 'creation') {
+    // A customer can ask for a price while arriving, before a local buyer or
+    // active trade exists. Quote the carried trophies once, without spawning a buyer.
+    const destination = state.places?.[opts.outcome?.auth?.go?.to];
+    const arrivalMarket = destination && shopVenue(destination);
+    if ((trading || gearTurn || counterBook.length || arrivalMarket) && !npcFight && state.mode !== 'creation') {
         const lines = tradeHere(state, content, tradeFocus(opts), counterBook);
-        if (lines.length) add('trade_open', `TRADE HERE NOW (the engine's record; only these can be bought or sold here now: what was bought up, sold or closed is not on offer; use only listed prices, never invent a discount or quote a price missing here):\n${lines.join('\n')}`, 0);
+        if (arrivalMarket) {
+            const rates = trophyRates(state, content);
+            if (rates.length) {
+                const shown = rates.slice(0, 8);
+                const total = rates.length > shown.length ? 'partial list, ask which lot' : rates.reduce((sum, l) => sum + l.price_gold, 0) + ' gold total';
+                lines.push(`ON ARRIVAL only if asked: trophy tariff ${shown.map(l => l.qty + ' × ' + l.what + ' ' + l.price_gold + ' gold').join(', ')} · ${total}. No buyer or sale assumed.`);
+            }
+        }
+        if (lines.length) add('trade_open', `TRADE HERE NOW (engine prices stand. Only booked trades in PLAYER ACTIONS change hands. For a new bid name one total in gold and any condition, then stop before acceptance or payment):\n${lines.join('\n')}`, 0);
     }
 
     // AP-11 (II-B Ivo I221): his question about his Guild rank gets the engine's condition of the next rank
@@ -1548,7 +1571,7 @@ export function buildContext(state, content, opts = {}) {
     // (never in a System answer: it tells nothing, and its rounds stay untold for the next story turn)
     if (opts.combatSince && !opts.systemQuery) add('combat_since', opts.combatSince, 0, true);
     // Handel Stufe 1.7 (Fachplan Handel 11 §5.1, V3): the trades booked with a local receipt since the last told reply
-    if (opts.tradeSince && !opts.systemQuery) add('trade_since', 'PAST RECEIPTS — already finished and shown. Start with the current action. Do not replay these trades.\n'+opts.tradeSince, 0, true);
+    if (opts.tradeSince && !opts.systemQuery) add('trade_since', 'PAST RECEIPTS — already finished and shown. The named parties and totals supersede earlier quotes and conditions. Start with the current action. Do not replay these trades.\n'+opts.tradeSince, 0, true);
     // .190 (N1): where he is, which travel this turn has and who he speaks of that is not here, at the head of the block;
     // the location sentences of the corrections it replaces are not repeated at their end
     const settled = Object.values(state.quests || {}).filter(q=>q.status==='completed').slice(-3);

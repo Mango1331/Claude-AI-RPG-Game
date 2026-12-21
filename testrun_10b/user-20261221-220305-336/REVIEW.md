@@ -56,6 +56,20 @@ Die Nutzerfrage, ob PULSE bereits ausreichend mit den Gebieten verbunden ist, er
 
 Selbst statisch am Code und den bestehenden Testdefinitionen geprüft; nicht als bereits umgesetzt oder als gemessene Entdeckungsquote ausgeben.
 
+### Experimentierfrage · PULSE auf mechanische Ereignisse reduzieren (22.12.2026)
+
+Nutzer stimmt der Richtung zu: Reise- und Rastunterbrechungen bleiben als eigenständige mechanische Aufgaben wichtig. Ob die gewöhnliche Welt mit Charakterbeschreibung D2, lokaler Initiative und Weltübernahme ausreichend eigenständig belebt ist, soll ein vergleichender OpenRouter-Spieltest messen. Keine sofortige Entfernung von PULSE und keine Modellkostenfreigabe durch die Diskussion.
+
+Empfohlener Versuchsaufbau **erst auf derselben korrigierten U42-Basis** (insbesondere Gruppenreaktion, Population-only und natürliche Entdeckung bereits funktionsfähig):
+
+- A – Referenz: heutige regionale PULSE-Fenster für freie Szenen, Reisen und Rast, bestehende lokale Initiative.
+- B – mechanischer PULSE: keine zusätzliche PULSE-Ereignislotterie und kein PULSE-abhängiger erzählerischer Sperrtext in gewöhnlichen freien Szenen. Narrator gestaltet freie Begegnungen; lokale Gefahren-/Initiative-, Envelope-, Gruppen-, Sicht-, Spielerhoheits- und Buchungsregeln bleiben aktiv. Reise-/Rastunterbrechungen und vorhandene Dungeonmechanik unverändert wirksam. Natürliche vorbereitete Entdeckung muss beiderseits denselben Anschluss nutzen. Kein einfaches Abschalten von governs, das implizit Schutzregeln oder Regie aushebelt. Vor Liveprobe kurzer Offline-Nachweis der Pfade und Konfiguration.
+- C – nur bei belegtem Bedarf: reduzierter PULSE als seltenes Auffangereignis bei längerer ergebnisarmer Exploration. Nicht voreilig zusätzliche Mechanik einführen.
+
+Paarweise gleiche Ausgangslage (Modell, D2/H, Seed, Level/Ausrüstung, Normal- und Risikogebiet, vergleichbare Zahl berechtigter freier Aktionen); keine Gildenroute oder gezielte Jagd mit freier Erkundung vermischen. Natürlicher Spieler mit denselben Profilregeln, plausible Folgeentscheidungen zulassen, ohne gleiche Resultate zu erzwingen. Richtwert zwei kurze freie Explorer-Proben pro Variante; konkrete Länge/Budget vom Nutzer bei Auftrag bestimmen. Mode, Fenster, reale Gelegenheit, Modell- und Spielereingriffe sowie Ereignis-ID getrennt protokollieren.
+
+Auswertung pro 10 vergleichbare freie Expositionen bzw. getrennt pro Reise/Rast: neue tatsächliche Begegnungen, neutrale/beobachtete/bedrohliche/angreifende Gruppen, selbständig eröffnete vs. spielereröffnete Kämpfe, untersuchbare Spuren, konkrete vorbereitete Entdeckungen, betretbare/realisierte Lager/Dungeons, leere/repetitive Züge, anschließende echte Entscheidung/Aktion, gültig gebuchte Zeit/Angriff/Präsenz, korrekte Unterbrechungen, Rückkehr-/Doppelbuchungsfehler. PULSE-Impulse, vom Narrator entwickelte Situationen und enginegebundene Funde getrennt zählen, keine bloßen Prosaerwähnungen als Mechanik zählen. N-/X-/P-Aufrufe, Dauer und Kosten ebenfalls ausweisen. Kleine Stichprobe als Richtungsentscheidung, nicht statistisch gesicherte allgemeine Quote; nicht mehr Ereignisse um jeden Preis. Besteht B qualitativ und mechanisch, weiterer Kandidat zur Entschlackung; andernfalls konkrete Ursache prüfen, ggf. C. Keine automatische Produktübernahme.
+
 ## Weitere Befunde (geordnet nach Relevanz)
 
 - **U42-03 · Bewegungszeit bei freier Erkundung:** M9 verlangt bewusst weiteres Gehen tief in die Long Musters. Planner klassifiziert go.to.scene/relation continue, commands.js autorisiert „within the place“ ohne Wegzeit. M10 berichtet 20 Minuten; X meldet time/during travel, world.js weist mit time_authority ab und bucht nur 1 Minute für das Gespräch. Das ist die frühere Regel für kurze Schritte an einem Ort, jetzt auch auf ausgedehnte Wildnisbewegung angewandt. Gezielt prüfen: echte lokale Erkundungsdauer/Zeitrahmen von kostenfreien taktischen Mikroschritten trennen, ohne neue Micro-Ortszwänge oder Doppelbuchung. Keine genaue 20-Minuten-Sonderregel.

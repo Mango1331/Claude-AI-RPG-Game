@@ -1207,7 +1207,7 @@ export function gatherEvents(s, root, what = '') {
     const general = !words.some(thingWord);
     const node = named || (general && nodes.length === 1 ? nodes[0] : null);
     if (!node) return null;
-    return gatherNode(s, x, node);
+    return gatherNode(s, root, x, node);
 }
 
 /** Optional cache in a surveyed Dungeon. Only an explicit, current choice can
@@ -1215,11 +1215,11 @@ export function gatherEvents(s, root, what = '') {
 export function ruinPuzzleEvents(s, action, emit) {
     const option = ruinPuzzle(s)?.options.find(o => o.command === action.command);
     if (!option) return { text: 'No coffer here.' };
-    const x = livingOf(s, trueDungeonOf(s, s.scene.at));
+    const root = trueDungeonOf(s, s.scene.at), x = livingOf(s, root);
     const node = x.resources_spec.find(n => n.riddle);
     const won = option.label === ruinAnswer(x);
     if (won) {
-        for (const e of gatherNode(s, x, node).events) emit(e);
+        for (const e of gatherNode(s, root, x, node).events) emit(e);
     } else {
         emit({ t: 'dungeon.resource', d: { id: x.id, node: node.id, left: 0 } });
     }
@@ -1228,8 +1228,8 @@ export function ruinPuzzleEvents(s, action, emit) {
         'The coffer locks until the Dungeon renews. The way onward remains open.' };
 }
 
-function gatherNode(s, x, node) {
-    const root = x.id, floor = node.floor;
+function gatherNode(s, root, x, node) {
+    const floor = node.floor;
     const left = x.run.resources?.[node.id] ?? 0;
     if (left <= 0) return { events: [], line: `GATHERS — the ${node.name} is spent this cycle: nothing to take until the Dungeon renews (the engine's).` };
     const id = `obj.res.${slug(root.replace(/^loc\./, ''))}.${node.id}`;

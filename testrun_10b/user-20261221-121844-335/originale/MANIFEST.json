@@ -1,0 +1,61 @@
+{
+  "run": "U41",
+  "build": "4.3.0-c.6.6.335",
+  "reference_commit": "567ebaa757c7b4ed3328a907d30ec5c6dd287f80",
+  "reference_note": "Alle 45 Exportzeilen melden .335; exakter Remote-A0-Commit verifiziert. Lokaler Installations-Git-SHA nicht im Export enthalten.",
+  "seed": 925653700,
+  "files": [
+    {
+      "source": "Avereth Engine Test v4 - 2026-12-21@12h18m44s504ms.jsonl",
+      "raw_bytes": 699048,
+      "raw_sha256": "7207adc917f04c7644628c1e989d692a29f71f3acc02a7f6c6cf4d1dfb93d7b5",
+      "archive": "chat.original.jsonl.gz",
+      "archive_bytes": 87631,
+      "archive_sha256": "795e72658befdbd3921e7bed682d30b849fa4bc93879f044fd7e844c93313e52",
+      "decoded_bytes": 699048,
+      "decoded_sha256": "7207adc917f04c7644628c1e989d692a29f71f3acc02a7f6c6cf4d1dfb93d7b5",
+      "description": "byte-identisch",
+      "git_sha": "e4937c57f79adb9667d83da30e9c2321746a89f3"
+    },
+    {
+      "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-21@12h18m44s504ms_].json",
+      "raw_bytes": 388376,
+      "raw_sha256": "280a66b17198a84d242eec46cf6c4e66e9f5325f9bbe1deef08850d118365a32",
+      "archive": "events.original.json.gz",
+      "archive_bytes": 46030,
+      "archive_sha256": "83046e3403fbd12aa04e808fb1982685ae8a1c73a61a9e8549afd79cbd046d56",
+      "decoded_bytes": 388376,
+      "decoded_sha256": "280a66b17198a84d242eec46cf6c4e66e9f5325f9bbe1deef08850d118365a32",
+      "description": "byte-identisch",
+      "git_sha": "7eb5224e822e5e7f9ad4a39cdac705b93dc80203"
+    },
+    {
+      "source": "ST_2026-12-21_12-18-04.txt",
+      "raw_bytes": 1747438,
+      "raw_sha256": "1b977986125bac7e188403e9e8d73dd9edc67f2729123495570332983ffe4e3a",
+      "archive": "st.redacted.txt.gz",
+      "archive_bytes": 379440,
+      "archive_sha256": "91e790c56e68199268e2efbff05bc109cf4b6784dd103205ac4e52e0f34720c2",
+      "decoded_bytes": 1747374,
+      "decoded_sha256": "9a1e5905e5c42f0c868b2511d9f0e3bc03c58cbe98321aaa123f39b9faaabbb8",
+      "description": "UTF-16-Log, redigiert: lokaler absoluter Serverpfad, öffentliche IP und Cloudflare-Ray-ID; keine sonstigen Änderungen am Inhalt, Zeit-/Request-/Response-/Fehlernachweise unverändert. Unredigiertes Original nicht auf GitHub.",
+      "git_sha": "bf730aa0a411e22fd8d1f90c536373b657b1042d"
+    },
+    {
+      "source": "Nutzerfeedback im Chat (zwei Nachrichten)",
+      "raw_bytes": 324,
+      "raw_sha256": "b91db4b44ead455710e1c76a8325ceb0eb1a2fb505acd825a290e37214781e15",
+      "archive": "USERFEEDBACK.txt",
+      "archive_bytes": 324,
+      "archive_sha256": "b91db4b44ead455710e1c76a8325ceb0eb1a2fb505acd825a290e37214781e15",
+      "decoded_sha256": "b91db4b44ead455710e1c76a8325ceb0eb1a2fb505acd825a290e37214781e15",
+      "description": "Wörtliche Transkription aus dem Chat, mit Überschrift; keine separat hochgeladene Feedbackdatei.",
+      "git_sha": "82c1c30ea65f101a6ccef41a2aa5f70360e5a407"
+    }
+  ],
+  "missing": [
+    "Screenshots/Video",
+    "Browser-DevTools-Log und providerseitige Requeststatusnachweise",
+    "separat hochgeladene Feedbackdatei (durch zwei wörtliche Chatnachrichten ersetzt)"
+  ]
+}

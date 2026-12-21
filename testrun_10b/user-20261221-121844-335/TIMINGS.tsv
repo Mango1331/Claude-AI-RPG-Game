@@ -1,0 +1,37 @@
+run	message	narration_ms	extraction_ms	extraction_status	ttft_ms	model
+U40	6	14159	11996	applied		zai-org/GLM-5.3-Flash
+U40	12	16647	13763	applied		zai-org/GLM-5.3-Flash
+U40	14	12571	5178	applied		zai-org/GLM-5.3-Flash
+U40	22	16019	4833	applied		zai-org/GLM-5.3-Flash
+U40	30	16043	26113	applied		zai-org/GLM-5.3-Flash
+U40	32	14592	14177	applied		zai-org/GLM-5.3-Flash
+U40	34	18082	3516	applied		zai-org/GLM-5.3-Flash
+U40	44	13337	9157	applied		zai-org/GLM-5.3-Flash
+U40	46	18763	5575	applied		zai-org/GLM-5.3-Flash
+U40	52	12985	3002	applied		zai-org/GLM-5.3-Flash
+U40	58	23979	13260	applied		zai-org/GLM-5.3-Flash
+U40	68	24483	3715	applied		zai-org/GLM-5.3-Flash
+U40	74	22230	18494	applied		zai-org/GLM-5.3-Flash
+U40	78	15160	7238	applied		zai-org/GLM-5.3-Flash
+U40	84	13387	4984	applied		zai-org/GLM-5.3-Flash
+U40	90	12962	11671	applied		zai-org/GLM-5.3-Flash
+U40	92	13661	4941	applied		zai-org/GLM-5.3-Flash
+U40	96	13401	19896	applied		zai-org/GLM-5.3-Flash
+U40	102	12963	7192	applied		zai-org/GLM-5.3-Flash
+U40	110	19329	10692	applied		zai-org/GLM-5.3-Flash
+U40	112	14993	17875	applied		zai-org/GLM-5.3-Flash
+U40	120	19522	15877	applied		zai-org/GLM-5.3-Flash
+U40	122	17199	10938	applied		zai-org/GLM-5.3-Flash
+U40	126	14279	9059	applied		zai-org/GLM-5.3-Flash
+U41	6	24543	11784	applied	12390	zai-org/GLM-5.3-Flash
+U41	10	199398	16346	applied	182131	zai-org/GLM-5.3-Flash
+U41	12	23201	22313	applied		zai-org/GLM-5.3-Flash
+U41	16	28980	11698	applied		zai-org/GLM-5.3-Flash
+U41	18	32877	10851	applied		zai-org/GLM-5.3-Flash
+U41	28	12020	7764	applied		zai-org/GLM-5.3-Flash
+U41	32	14076	19071	applied		zai-org/GLM-5.3-Flash
+U41	40	16827	19163	applied		zai-org/GLM-5.3-Flash
+U41	42	18214	16083	applied		zai-org/GLM-5.3-Flash
+U41	53	18710	9479	applied		zai-org/GLM-5.3-Flash
+U41	61	135615	11999	applied		zai-org/GLM-5.3-Flash
+U41	65	65302	125841	failed		zai-org/GLM-5.3-Flash

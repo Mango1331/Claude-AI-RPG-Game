@@ -451,7 +451,7 @@ function contents(){
  el('grounds').hidden=!!vault || !visited.has(land) || !['places','grounds'].includes(tab)
  el('grounds').setAttribute('aria-expanded',String(tab==='grounds'))
  el('search').placeholder=tab==='grounds'?'Find a region or sign…':'Find a place, district or shop…'
- if(tab==='grounds' && visited.has(land))read.innerHTML=groundsPanel(model,api.content,land,huntFilters,query())
+ if(tab==='grounds' && visited.has(land))read.innerHTML=groundsPanel(model,api.content,land,huntFilters,query(),api.state)
  else if(tab==='routes')read.innerHTML=panelBook.routes(query())
  else if(query())read.innerHTML=panelBook.search(query())
  else if(tab==='tree')read.innerHTML=panelBook.tree()

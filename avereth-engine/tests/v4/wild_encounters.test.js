@@ -7,7 +7,7 @@ import {validateState} from '../../src/validate.js';
 import {playerTurn} from '../../src/engine.js';
 import {chartedTrip} from '../../src/v4/atlas_access.js';
 import {arrivalEvents} from '../../src/v4/arrival.js';
-import {joinableHelpers} from '../../src/v4/fight_help.js';
+import {helperRefusal,joinableHelpers} from '../../src/v4/fight_help.js';
 import {campInspection} from '../../src/v4/camp.js';
 import {validateActionSelection} from '../../src/action_input.js';
 import {rangeAt} from '../../src/v4/ranges.js';
@@ -208,4 +208,23 @@ test('White Toll · helper defeats one of several enemies unassisted before the 
     assert.ok(validateState(fake,c).some(v=>v.includes('Pending XP')));
     fake.encounter.combatants[foe].current.resolution.actor='pc';
     assert.ok(validateState(fake,c).some(v=>v.includes('invalid helper-only defeat')));
+});
+
+test('Kite · a hunter fighting a pack can miss the hidden PC, but stays in their own fight',()=>{
+    const s=district('Silt Tongue'), range=rangeAt(s,c);
+    const pack=wildEncounter(s,c,'adventurers',range,range.populations[1].key);
+    emit(s,pack.events);
+    const [hunter]=Object.keys(s.helpers);
+    emit(s,[{t:'scene.awareness',d:{id:hunter,level:'unaware'}}]);
+    assert.match(helperRefusal(s,hunter),/noticed/);
+    assert.deepEqual(joinableHelpers(s,['npc.other']),[]);
+    const ordinary=structuredClone(s);
+    delete ordinary.entities[hunter].source;
+    assert.deepEqual(joinableHelpers(ordinary,pack.ids),[]);
+    s.scene.concealed=[hunter];
+    assert.deepEqual(joinableHelpers(s,pack.ids),[]);
+    s.scene.concealed=[];
+    const {enc}=fight(s,pack.ids);
+    assert.equal(enc.combatants[hunter].side,'ally');
+    assert.equal(s.scene.awareness[hunter],'unaware');
 });

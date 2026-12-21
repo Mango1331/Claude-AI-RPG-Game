@@ -160,7 +160,10 @@ test('Hunt & scout · dismiss without sending, then choose the same draft from s
     await page.getByRole('button',{name:'Old stone'}).click();
     const target=page.locator('.ground').first();
     assert.match(await target.innerText(),/old stonework/);
+    const estimate=(await target.innerText()).match(/(\d+) min/);
+    assert.ok(estimate);
     await target.click();
+    assert.ok((await page.locator('[data-terrain]').innerText()).endsWith(estimate[0]));
     assert.equal((await page.evaluate(()=>window.drafts)).length,2);
     await page.locator('#quiet').check();
     await page.locator('[data-terrain]').click();

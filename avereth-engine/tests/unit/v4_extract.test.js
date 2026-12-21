@@ -18,7 +18,9 @@ const ids = { places: ['loc.redmarch', 'loc.redmarch.guild_hall'], quests: ['que
 
 test('the extractor prompt provides the validated wire grammar and active authority rules, and no <avereth> block', () => {
     const sys = extractorSystem(vocab);
-    assert.ok(sys.length < 17000);
+    assert.ok(sys.length < 25000);
+    for (const type of ['thread','creature','time','person','dungeon']) assert.ok(sys.includes(vocab.deltas.find(d=>d.type===type).summary));
+    assert.match(sys,/New thread: omit id/);
     assert.match(sys, /quest.ready/);
     const free = extractorSystem(vocab, { guild: false });
     assert.doesNotMatch(free, /quest\.ready|listing\.gone/);

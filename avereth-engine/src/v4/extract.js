@@ -41,7 +41,7 @@ const AWAY = O({ where: N(S()) });
 // User29 AP4 (Fachplan §6 P17, P19, P33): extract-6.1-exp-u29 – person distinct_from and returning (P17), gone also for
 // someone who stays behind while Alaric moves on (P19), object same_as and ENGINE GRANTED THIS TURN (P33, AP7)
 // User30 .289 (A2, C30-08): extract-6.2-exp-u30 – person count for a group of visible adversaries (delta-2.2-exp-u30)
-export const EXTRACTOR_VERSION = 'extract-Z';
+export const EXTRACTOR_VERSION = 'extract-H';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -166,13 +166,17 @@ export function formatRules(vocab) {
 // Keep the full schema as the source of truth. No contract operations are
 // possible without contract IDs. Callers without state get all capabilities.
 export function extractorSystem(vocab, { guild = true } = {}) {
+    // Field types alone do not describe the semantics of count, source,
+    // a conditional commitment or an actual transfer. Keep these canonical
+    // domain notes next to their signature, including the financial evidence.
+    const notes = new Set(['person','creature','object_moved','place','hostile','thread','time','dungeon','coin.gift','quest.ready','quest.close']);
     const lines = vocab.deltas.filter(d => guild || !/^(?:quest|listing)\./.test(d.type));
     return [
         REPORT_BRIEF,
         ...(guild && !vocab.emergency ? [CONTRACT_BRIEF] : []),
         ...formatRules(vocab).slice(0, vocab.emergency ? 5 : undefined),
         ...(vocab.emergency ? ['Emergency: only these six line types and requested answers.'] : []),
-        ...lines.map(d => `- ${d.type} {${fieldList(d)}}`),
+        ...lines.map(d => `- ${d.type} {${fieldList(d)}}` + (notes.has(d.type) && !vocab.emergency ? ' '+d.summary : '')),
         EXTRACT_PLAIN_FORMAT,
     ].join('\n');
 }

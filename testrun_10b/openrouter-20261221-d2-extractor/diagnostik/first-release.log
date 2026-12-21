@@ -1,0 +1,12 @@
+
+> avereth-engine@4.3.0-c.6.6.334 test:release
+> node tools/test_profile.mjs release
+
+node passed (141659 ms) 1491/1491 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:release] 4.3.0-c.6.6.334 1b07dcad · 210 Dateien · 141.7 s · OK
+Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

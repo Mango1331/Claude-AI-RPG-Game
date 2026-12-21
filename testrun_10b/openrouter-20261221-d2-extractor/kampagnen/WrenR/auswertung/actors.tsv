@@ -1,0 +1,14 @@
+id	name	kind	M	S	at	last	status
+npc.mirabel_farrow	Mirabel Farrow	npc	8	0	loc.glassmere.mirabel_farrows_apothecary	11	alive
+mon.slate_crow_pair_1		creature	12	0	realm.caelreth	27	dead
+mon.slate_crow_pair_2		creature	12	0	realm.caelreth	27	dead
+mon.slate_crow_diver		creature	12	0	realm.caelreth	27	dead
+npc.hunter_older		npc	20	15	realm.caelreth	27	alive
+npc.hunter_younger		npc	20	15	realm.caelreth	27	alive
+mon.wounded_sow		creature	22	16	realm.caelreth	27	dead
+npc.child_gap		npc	22	16	realm.caelreth	27	alive
+mon.foray.14		creature	29	30	loc.slatefold	35	dead
+mon.foray.14_2		creature	29	30	loc.slatefold	35	dead
+npc.exchange_woman	Agatha Stockdale	npc	36	45	loc.slatefold.hunters_exchange_at_the_slatefold_fishmarket	39	alive
+mon.foray.19		creature	41	61	loc.star_basin.meridian_fields	44	dead
+npc.foray.19	Wynne	npc	41	61	loc.star_basin.meridian_fields	44	alive

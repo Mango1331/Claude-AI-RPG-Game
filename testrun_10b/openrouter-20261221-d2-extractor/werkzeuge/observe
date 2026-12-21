@@ -1,0 +1,19 @@
+set -eu
+date -u +%T
+python count.py Pike PikeR Wren WrenR WrenRR WrenRRR Iris IrisR Cairn
+python - <<'PY'
+from pathlib import Path
+import json
+from decimal import Decimal as D
+total=D(0)
+for f in sorted(Path('.').glob('*/tape.jsonl.gz.raw.jsonl.receipts')):
+ r=[json.loads(l,parse_float=D) for l in f.read_text().splitlines() if l.endswith('}')]
+ n=f.parent
+ cost=sum(v['response']['usd'] for v in r)
+ total+=cost
+ last=r[-1]
+ p=n/'tape.jsonl.gz.pending'
+ called=(json.loads(p.read_bytes()).get('pending')or{}).get('role','-') if p.exists() else 'none'
+ print(n, (n/'log').read_text().splitlines()[-1][:38],last['role'],last['response']['finish'],cost,'pending',called)
+print('USD',total+D('.108858174'))
+PY

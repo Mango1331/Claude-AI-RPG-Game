@@ -1,0 +1,14 @@
+Iris 24 inputs 3 fights 2 hostile deaths 45 paid requests 0.023363988 USD + 0.000000000 reserved complete
+Pike 16 inputs 2 fights 3 hostile deaths 22 paid requests 0.011992274 USD + 0.034000000 reserved complete
+Wren 39 inputs 6 fights 9 hostile deaths 47 paid requests 0.022242592 USD + 0.034000000 reserved PARTIAL
+Cairn 23 inputs 2 fights 3 hostile deaths 17 paid requests 0.005961826 USD + 0.034000000 reserved PARTIAL
+Total 131 unique generations 0.063560680 USD. Upper bound with open requests 0.165560680 USD.
+Schritte 51 Aufrufe 52 weitere ms 3711 {'extract.applied': 50, 'extract.failed': 1}
+Alle n 51 length 0 leer 0 Median {'words': 236, 'inTokens': 6757, 'totalMs': 25022}
+stop n 51 length 0 leer 0 Median {'words': 236, 'inTokens': 6757, 'totalMs': 25022}
+<300 Wörter n 41 length 0 leer 0 Median {'words': 230, 'inTokens': 6676, 'totalMs': 22995}
+≥300 Wörter n 10 length 0 leer 0 Median {'words': 323.5, 'inTokens': 7044.0, 'totalMs': 33243.5}
+102 turns 51 reports Counter({('applied', False): 47, ('applied', True): 3, ('failed', False): 1})
+13 Counter({('player', 'pc', True): 6, ('player', 'hostile', False): 6, ('player', 'pc', False): 1})
+51 {'populations': 37, 'country': 6, 'blocked': 36, 'local': 0}
+H 50 6757.5 1727.0 25081.0 63951

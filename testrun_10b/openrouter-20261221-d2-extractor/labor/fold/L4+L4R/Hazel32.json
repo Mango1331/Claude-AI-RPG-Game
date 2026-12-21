@@ -1,0 +1,861 @@
+{
+ "case": "Hazel32",
+ "mode": "L4",
+ "retryMode": "L4R",
+ "run": "Hazel",
+ "M": 32,
+ "S": 40,
+ "lines": [
+  79,
+  80
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "partial",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true,
+  "rereadReplaces": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840518-7Ug34Ukp1beSpPrJKgmy",
+   "engine": "4bf373db0e7d043053eee2707ec15d79a83e117367af94e0e95d90589b734de8",
+   "sent": "4bf373db0e7d043053eee2707ec15d79a83e117367af94e0e95d90589b734de8",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 41093,
+   "finish": "length"
+  },
+  {
+   "purpose": "extract_emergency",
+   "id": "gen-1797840817-cccaxqSa8pYAF5OPHFIp",
+   "engine": "c6bafec3995936fdec3897543cea68cd14ec20031273f5ba50ea1ae69c19c89a",
+   "sent": "c6bafec3995936fdec3897543cea68cd14ec20031273f5ba50ea1ae69c19c89a",
+   "sameRetryRequest": true,
+   "maxTokens": 6000,
+   "sentMaxTokens": 6000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 10603,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "43682942906a759f75e6f4f7ee78f0280a14a2299574910af0183c23594ed71e",
+ "player": "I head for Slate slab row upriver.",
+ "actions": "1. GOES — to Slate slab row upriver: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\nPEOPLE OF Slate slab row upriver (known there; when the story shows people of that place, these are they, by these ids, not new persons; presence only as the story shows it):\n- npc.eira_kemble — Eira Kemble, scholar, of the Third College; knows his name; shared: \"Eira looked at him properly for the first time and said his crow story would be filed…\"; may or may not be here now\nGO 1: loc.slatefold.writers_bank.slate_slab_row_upriver.\nHUD SELECTION (the engine's record of his choice, not his words): \"Travel Slate slab row upriver\"",
+ "reply": "The grass track kept to the bank, and the morning stayed with it. A quarter hour of water noise, a heron standing its ground until he was ten paces off, then one of the grey segmented bodies basking flat on a shoal, clicking faintly to itself as it worked its own patch of gravel. He passed it at the top of the bank and it never lifted its head end.\n\nThe slab row announced itself by sound: a dry scratch, steady, like a joiner's file. Slatefold came into view past the willow line — a long shelf of bank where split tablets stood propped in rows like loaves at a market, some knee-high, some lying flat, all dressed clean of moss. Gulls kept their distance on a midstream rock.\n\nEira Kemble was on her knees at the third row with a slate in one hand and a chalk in the other, rubbing sideways, her sleeves pinned back, a canvas roll of paper wedged under one arm. She heard him before she looked.\n\n\"If you've come to tell me a crow story,\" she said, not turning, \"it wants a better ending than the last one.\"\n\nThen she did turn, and her eyes went straight to the rolled paper in his hand.\n\n\"You've read it.\"",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "2d8e8396b7e6eb4630625368163c4ba7ab93a9bb2bf7f5212eac08b6669bd5a0",
+  "turn": 16,
+  "clock": {
+   "minute": 687
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.the_broken_slab",
+   "place": "the broken slab",
+   "present": [
+    "pc",
+    "mon.shingle_crawlers",
+    "mon.slate_crow"
+   ],
+   "positions": {
+    "mon.shingle_crawlers": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.slate_crow": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "mon.shingle_crawlers": "Segmented Shingle-Crawler A",
+   "mon.slate_crow": "Slate Crow A"
+  },
+  "attackTargetHere": [
+   "mon.shingle_crawlers",
+   "mon.slate_crow"
+  ],
+  "tacticalHere": [
+   "mon.shingle_crawlers",
+   "mon.slate_crow"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t12.bronze_seal_strip": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 23,
+   "roll": 30.15,
+   "misses": 8,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "npc.surveyor": {
+    "label": "Surveyor",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.shingle_crawlers": {
+    "label": "Segmented Shingle-Crawler A",
+    "status": "alive"
+   },
+   "mon.slate_crow": {
+    "label": "Slate Crow A",
+    "status": "alive"
+   },
+   "mon.snail_tablet": {
+    "label": "Banded River Snail A",
+    "status": "alive"
+   },
+   "mon.freshwater_mussel": {
+    "label": "Freshwater Mussel A",
+    "status": "alive"
+   },
+   "npc.eira_kemble": {
+    "label": "Eira Kemble",
+    "status": "alive",
+    "template": "hedge_mage"
+   },
+   "mon.heron_shallows": {
+    "label": "Heron A",
+    "status": "alive"
+   }
+  },
+  "objects": {
+   "obj.t8.split_river_slate_tablet": {
+    "name": "split river slate tablet",
+    "holder": {
+     "entity": "mon.slate_crow"
+    },
+    "qty": 1
+   },
+   "obj.t10.wedge_shaped_pebble": {
+    "name": "wedge-shaped pebble",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t12.bronze_seal_strip": {
+    "name": "bronze seal strip",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t18.half_finished_rubbing": {
+    "name": "half-finished rubbing",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t24.chalk_stick": {
+    "name": "chalk stick",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "d7007fb0702c64fa626539a33c2602f016cd409c6c04bb710385d99a53f647df",
+  "turn": 16,
+  "clock": {
+   "minute": 702
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.slate_slab_row_upriver",
+   "place": "Slate slab row upriver",
+   "present": [
+    "pc",
+    "npc.eira_kemble",
+    "mon.heron_shallows",
+    "mon.shingle_crawlers"
+   ],
+   "positions": {
+    "mon.heron_shallows": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.shingle_crawlers": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.eira_kemble": "Eira Kemble",
+   "mon.heron_shallows": "Heron A",
+   "mon.shingle_crawlers": "Segmented Shingle-Crawler A"
+  },
+  "attackTargetHere": [
+   "npc.eira_kemble",
+   "mon.heron_shallows",
+   "mon.shingle_crawlers"
+  ],
+  "tacticalHere": [
+   "mon.heron_shallows",
+   "mon.shingle_crawlers"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t12.bronze_seal_strip": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [
+  "npc.eira_kemble",
+  "mon.heron_shallows"
+ ],
+ "left": [
+  "mon.slate_crow"
+ ],
+ "actors": [
+  {
+   "id": "mon.shingle_crawlers",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "segmented shingle-crawlers",
+   "descriptors": [
+    "low segmented bodies dragging themselves",
+    "five or six scattered along a hundred pa",
+    "shingle_crawlers"
+   ],
+   "traits": "low segmented bodies dragging themselves through the gravel shoals with dry clicking, five or six scattered along a hundred paces of bank, each busy with its own patch",
+   "left": {
+    "at": "loc.slatefold.writers_bank.the_broken_slab",
+    "minute": 687,
+    "turn": 16,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  },
+  {
+   "id": "mon.slate_crow",
+   "new": false,
+   "present": false,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "slate crow",
+   "descriptors": [
+    "a slate-coloured crow hammering at somet",
+    "slate_crow"
+   ],
+   "traits": "a slate-coloured crow hammering at something wedged in a split tablet on a flat rock near the shore",
+   "left": {
+    "at": "loc.slatefold.writers_bank.the_broken_slab",
+    "minute": 687,
+    "turn": 16,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  },
+  {
+   "id": "npc.eira_kemble",
+   "new": false,
+   "present": true,
+   "name": "Eira Kemble",
+   "kind": "npc",
+   "status": "alive",
+   "template": "hedge_mage",
+   "descriptors": [
+    "scholar",
+    "of the third college",
+    "chalk box and rubbing paper",
+    "sleeves tied back, grey to the elbows",
+    "eira_kemble"
+   ],
+   "traits": "of the Third College, chalk box and rubbing paper, sleeves tied back, grey to the elbows",
+   "sheet": {}
+  },
+  {
+   "id": "mon.heron_shallows",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "heron",
+   "descriptors": [
+    "stands in the shallows behind the willow",
+    "heron_shallows"
+   ],
+   "traits": "stands in the shallows behind the willow, patient",
+   "left": {
+    "at": "loc.slatefold.writers_bank.slate_slab_row_upriver",
+    "minute": 660,
+    "turn": 13,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  }
+ ],
+ "rejected": [],
+ "corrections": [],
+ "end": {
+  "at": "loc.slatefold.writers_bank.slate_slab_row_upriver",
+  "atName": "Slate slab row upriver",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-6.6-life",
+  "ms": 51696,
+  "repaired": false,
+  "partial": true,
+  "dropped": 0,
+  "emergency": true,
+  "recovery": "empty",
+  "deltas": 3,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": [
+      {
+       "who": "npc.eira_kemble",
+       "evidence": "If you've come to tell me a crow story, it wants a better ending than the last one."
+      }
+     ]
+    }
+   },
+   "deltas": [
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.heron_shallows",
+     "id": "mon.heron_shallows",
+     "species": "heron",
+     "desc": [],
+     "count": 1,
+     "present": true,
+     "threat": null,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 2
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.shingle_crawlers",
+     "id": "mon.shingle_crawlers",
+     "species": "segmented shingle-crawler",
+     "desc": [
+      "grey segmented body basking flat on a shoal, clicking faintly"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": null,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 3
+    },
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.eira_kemble",
+     "name": null,
+     "role": "scholar",
+     "trade": null,
+     "desc": [
+      "on her knees at the third row, slate in one hand and chalk in the other, sleeves pinned back, canvas roll of paper under one arm"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": true,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 4
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 41093,
+    "finish": "length",
+    "prompt": 11234,
+    "cached": 11200,
+    "completion": 4000,
+    "reasoning": 4000
+   },
+   {
+    "purpose": "extract_emergency",
+    "ms": 10603,
+    "finish": "stop",
+    "prompt": 4766,
+    "cached": 0,
+    "completion": 998,
+    "reasoning": 808
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.shingle_crawlers",
+    "set": {
+     "left": {
+      "at": "loc.slatefold.writers_bank.the_broken_slab",
+      "minute": 687,
+      "turn": 16,
+      "leg": false,
+      "standing": true
+     }
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.slate_crow",
+    "set": {
+     "left": {
+      "at": "loc.slatefold.writers_bank.the_broken_slab",
+      "minute": 687,
+      "turn": 16,
+      "leg": false,
+      "standing": true
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.slatefold.writers_bank.slate_slab_row_upriver",
+    "location": "realm.caelreth",
+    "place": "Slate slab row upriver",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.eira_kemble",
+    "band": null
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 15,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ]
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.heron_shallows",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.shingle_crawlers",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t16.m32.ep",
+     "turn": 16,
+     "minute": 702,
+     "text": "Slate slab row upriver: {pc}: \"I head for Slate slab row upriver.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.eira_kemble",
+      "mon.heron_shallows",
+      "mon.shingle_crawlers"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.caelreth",
+     "place": "Slate slab row upriver",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 32
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 16,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 1,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-6.6-life",
+    "source": "extractor",
+    "ms": 51696,
+    "repaired": false,
+    "deltas": 3,
+    "rejected": 0
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 687,
+   "after": 702
+  },
+  {
+   "path": [
+    "entities",
+    "mon.shingle_crawlers",
+    "left",
+    "at"
+   ],
+   "before": "loc.slatefold.writers_bank",
+   "after": "loc.slatefold.writers_bank.the_broken_slab"
+  },
+  {
+   "path": [
+    "entities",
+    "mon.shingle_crawlers",
+    "left",
+    "minute"
+   ],
+   "before": 640,
+   "after": 687
+  },
+  {
+   "path": [
+    "entities",
+    "mon.shingle_crawlers",
+    "left",
+    "turn"
+   ],
+   "before": 9,
+   "after": 16
+  },
+  {
+   "path": [
+    "entities",
+    "mon.slate_crow",
+    "left",
+    "at"
+   ],
+   "before": "loc.slatefold.writers_bank",
+   "after": "loc.slatefold.writers_bank.the_broken_slab"
+  },
+  {
+   "path": [
+    "entities",
+    "mon.slate_crow",
+    "left",
+    "minute"
+   ],
+   "before": 640,
+   "after": 687
+  },
+  {
+   "path": [
+    "entities",
+    "mon.slate_crow",
+    "left",
+    "turn"
+   ],
+   "before": 9,
+   "after": 16
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "the broken slab",
+   "after": "Slate slab row upriver"
+  },
+  {
+   "path": [
+    "scene",
+    "at"
+   ],
+   "before": "loc.slatefold.writers_bank.the_broken_slab",
+   "after": "loc.slatefold.writers_bank.slate_slab_row_upriver"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "1"
+   ],
+   "before": "mon.shingle_crawlers",
+   "after": "npc.eira_kemble"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "2"
+   ],
+   "before": "mon.slate_crow",
+   "after": "mon.heron_shallows"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "3"
+   ],
+   "after": "mon.shingle_crawlers"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.slate_crow"
+   ],
+   "before": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.heron_shallows"
+   ],
+   "after": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "3"
+   ],
+   "after": "loc.slatefold.writers_bank.the_broken_slab"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.shingle_crawlers"
+   ],
+   "before": 13,
+   "after": 16
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.slate_crow"
+   ],
+   "before": 15
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.eira_kemble"
+   ],
+   "after": 16
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.heron_shallows"
+   ],
+   "after": 16
+  },
+  {
+   "path": [
+    "memories",
+    "15"
+   ],
+   "after": {
+    "id": "m.t16.m32.ep",
+    "turn": 16,
+    "minute": 702,
+    "text": "Slate slab row upriver: {pc}: \"I head for Slate slab row upriver.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.eira_kemble",
+     "mon.heron_shallows",
+     "mon.shingle_crawlers"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.caelreth",
+    "place": "Slate slab row upriver",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 32
+   }
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "npc.eira_kemble"
+   ],
+   "before": {
+    "minute": 660
+   }
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "mon.heron_shallows"
+   ],
+   "before": {
+    "minute": 660
+   }
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "mon.slate_crow"
+   ],
+   "after": {
+    "minute": 687
+   }
+  }
+ ]
+}

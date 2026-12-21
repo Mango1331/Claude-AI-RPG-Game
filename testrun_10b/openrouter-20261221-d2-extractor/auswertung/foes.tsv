@@ -1,0 +1,23 @@
+run	M	S	fight	foe	name	rank	level	type	maxHp	dungeonRole	initial	defeated	deathEvent	helperOnly	escaped	bornM	bornS	source	why	bornPulse	bornTurnPulse	firstLivingPresentM	site	population
+Iris	13	25	enc.t7	mon.boar_yearling	Boar A	F	1	normal	41		True	True	True	False	False	12	21	narration		closed	closed	12		
+Iris	17	36	enc.t9	mon.old_boar	Old Boar A	F	1	normal	49		True	True	True	False	False	16	27	narration		closed	closed	16		
+Iris	41	74	enc.t20	npc.robber_shaft	Robber	F	2	normal	90		True	False	False	False	False	40	70	narration		open.danger	open.danger	40		
+Pike	7	23	enc.t4	mon.husk_slimes_3	Husk Slime C	F	1	normal	36		True	True	True	False	False	6	16	narration		closed	closed	6		
+Pike	7	23	enc.t4	mon.husk_slimes_1	Husk Slime A	F	1	normal	36		True	True	True	False	False	6	16	narration		closed	closed	6		
+Pike	7	23	enc.t4	mon.husk_slimes_2	Husk Slime B	F	1	normal	36		True	True	True	False	False	6	16	narration		closed	closed	6		
+Pike	27	48	enc.t13	mon.boar_big	River Boar A	F	7	normal	108		True	False	False	False	False	24	43	narration		closed	closed	24		
+Wren	13	33	enc.t7	mon.slate_crow_diver	Slate Crow A	F	1	normal	18		True	True	True	False	False	12	29	narration		open.danger	open.danger	12		
+Wren	13	33	enc.t7	mon.slate_crow_pair_1	Slate Crow B	F	1	normal	18		True	True	True	False	False	12	29	narration		open.danger	open.danger	12		
+Wren	13	33	enc.t7	mon.slate_crow_pair_2	Slate Crow C	F	1	normal	18		True	True	True	False	False	12	29	narration		open.danger	open.danger	12		
+Wren	23	51	enc.t11	mon.wounded_sow	Boar A	F	1	normal	49		True	True	True	False	False	22	45	narration		closed	closed	22		
+Wren	31	66	enc.t15	mon.foray.14_2	Slate Crow B	F	3	normal	25		True	True	True	False	False	29	59	engine	wild hunt	absent	not rolled	29		loc.slatefold#slate crow
+Wren	31	66	enc.t15	mon.foray.14	Slate Crow A	F	1	normal	18		True	True	True	False	False	29	59	engine	wild hunt	absent	not rolled	29		loc.slatefold#slate crow
+Wren	43	99	enc.t20	mon.foray.19	Thorn Runner A	F	7	normal	40		True	True	True	False	False	41	90	engine	wild hunt	absent	not rolled	41		loc.star_basin.meridian_fields#thorn runner
+Wren	55	125	enc.t24	mon.camp.cael_09c_3	Goblin Shaman A	F	6	normal	72		True	False	False	False	False	51	115	engine	encampment	closed	closed	54	loc.camp.cael_09c	
+Wren	55	125	enc.t24	mon.camp.cael_09c	Boss Plumb	F	7	elite	173		True	False	False	False	False	51	115	engine	encampment	closed	closed	54	loc.camp.cael_09c	
+Wren	55	125	enc.t24	mon.camp.cael_09c_2	Goblin Raider A	F	6	normal	90		True	False	False	False	False	51	115	engine	encampment	closed	closed	54	loc.camp.cael_09c	
+Wren	71	159	enc.t32	mon.foray.31	Pond Beaver A	F	6	normal	32		True	True	True	False	False	69	153	engine	wild hunt	absent	not rolled	69		loc.star_basin.meridian_fields#pond beaver
+Wren	71	159	enc.t32	mon.foray.31_2	Pond Beaver B	F	5	normal	29		True	True	True	False	False	69	153	engine	wild hunt	absent	not rolled	69		loc.star_basin.meridian_fields#pond beaver
+Cairn	13	24	enc.t7	mon.ruin_6589bb8c_c1_l1_e1_2	Mortar Crab B	F	5	normal	43	minion	True	True	True	False	False	12	20	narration		not rolled	not rolled	12		
+Cairn	13	24	enc.t7	mon.ruin_6589bb8c_c1_l1_e1_1	Mortar Crab A	F	4	normal	38	minion	True	True	True	False	False	12	20	narration		not rolled	not rolled	12		
+Cairn	29	58	enc.t14	mon.ruin_6589bb8c_c1_l1_e2	Nine Keys	F	5	boss	135	boss	True	True	True	False	False	28	53	narration		absent	absent	28		

@@ -1,0 +1,240 @@
+{
+ "campaign": "d5602012-023c-44ba-8ca1-64a7dca4be9b",
+ "complete": false,
+ "steps": 44,
+ "local": 38,
+ "inputs": 13,
+ "elapsedMs": 757587,
+ "text": 5,
+ "ui": 39,
+ "issues": [
+  {
+   "step": 40,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 42,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 43,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 44,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 44,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 277736
+  },
+  "narrator": {
+   "calls": 6,
+   "tokens": 37561,
+   "usd": 0.0022923899999999996,
+   "ms": 114223
+  },
+  "extract": {
+   "calls": 6,
+   "tokens": 51397,
+   "usd": 0.0038841679999999995,
+   "ms": 174393
+  },
+  "plan": {
+   "calls": 5,
+   "tokens": 70584,
+   "usd": 0.003059936,
+   "ms": 25099
+  }
+ },
+ "totals": {
+  "calls": 61,
+  "tokens": 159542,
+  "usd": 0.009236494
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 12,
+  "creation.class_selected": 1,
+  "outcome.recorded": 12,
+  "creation.completed": 1,
+  "cmd.interpreted": 6,
+  "place.created": 4,
+  "intent.set": 6,
+  "cmd.resolved": 4,
+  "pulse.rolled": 6,
+  "scene.moved": 3,
+  "place.updated": 6,
+  "time.advanced": 7,
+  "entity.created": 12,
+  "fact.asserted": 26,
+  "entity.updated": 29,
+  "scene.entered": 9,
+  "scene.tactical": 3,
+  "scene.awareness": 13,
+  "thread.set": 7,
+  "knowledge.gained": 18,
+  "memory.recorded": 13,
+  "pulse.outcome": 6,
+  "extract.applied": 6,
+  "encounter.started": 1,
+  "resource.changed": 7,
+  "ammo.loaded": 1,
+  "encounter.updated": 3,
+  "entity.status": 3,
+  "xp.changed": 1,
+  "level.up": 1,
+  "skill.progress": 3,
+  "growth.noted": 1,
+  "career.recorded": 1,
+  "encounter.ended": 1,
+  "object.created": 1,
+  "stat.assigned": 3,
+  "delta.rejected": 7,
+  "claim.created": 4,
+  "offer.created": 1,
+  "scene.position": 4
+ },
+ "revision": "002320d6c0c0b41532ca492a7f6c0c3facc131bed8f7459052f4c86f586ad406",
+ "state": "4bc70888578945156042ac74f875f7ee063cff7609e0d6ee1a343806646b8584",
+ "raw": true,
+ "messages": 28,
+ "eventsMessages": 20,
+ "eventTotal": 254,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 655
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 2,
+   "class": "warrior",
+   "stats": {
+    "STR": 8,
+    "VIT": 8,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 5,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 18
+    },
+    "warrior.cleave": {
+     "prof": 1,
+     "pp": 18
+    },
+    "warrior.stormstep": {
+     "prof": 1,
+     "pp": 18
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 4
+   },
+   "gold": 50,
+   "xp": 80,
+   "free_points": 0,
+   "hp": 81,
+   "mp": 60,
+   "sta": 72,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "invested": {
+    "STR": 2,
+    "VIT": 2,
+    "AGI": 1
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "Theobald's Tannery",
+  "at": "loc.ashbridge_march.plover_reach.theobalds_tannery",
+  "present": [
+   "pc",
+   "mon.boar_big",
+   "mon.boar_small",
+   "npc.tannery_master",
+   "npc.orvald"
+  ],
+  "positions": {
+   "mon.boar_big": {
+    "band": "SHORT",
+    "cover": "none"
+   },
+   "mon.boar_small": {
+    "band": "SHORT",
+    "cover": "none"
+   },
+   "npc.tannery_master": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "mon.boar_big": "aware",
+   "mon.boar_small": "suspicious",
+   "npc.tannery_master": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.verge",
+   "loc.ashbridge_march.plover_reach",
+   "loc.ashbridge_march.plover_reach.the_weir_upstream"
+  ],
+  "since": {
+   "mon.boar_big": 11,
+   "mon.boar_small": 11,
+   "npc.tannery_master": 11,
+   "npc.orvald": 12
+  },
+  "relevant": [
+   "npc.tannery_master"
+  ],
+  "threats": []
+ }
+}

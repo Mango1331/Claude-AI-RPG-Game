@@ -1,0 +1,6 @@
+Pike/tape false 44 13 {
+  inputs: 13,
+  replies: 6,
+  state: '4bc70888578945156042ac74f875f7ee063cff7609e0d6ee1a343806646b8584'
+}
+Pike/auswertung false 28 messages 0 invalid prefixes { calls: 61, tokens: 159542, usd: 0.009236494 }

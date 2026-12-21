@@ -1,0 +1,1244 @@
+{
+ "case": "Sedge16",
+ "mode": "old",
+ "run": "Sedge",
+ "M": 16,
+ "S": 24,
+ "lines": [
+  42,
+  43
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "partial",
+ "checks": {
+  "reload": true,
+  "exactOriginal": true,
+  "duplicateBlocked": true,
+  "rereadReplaces": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797835990-s1ViW8j6cslk40sBIMqn",
+   "engine": "74330aeb2d65ccbd964c4729871a6532199d5f86a0458e5e51395fa2c9aec60d",
+   "sent": "74330aeb2d65ccbd964c4729871a6532199d5f86a0458e5e51395fa2c9aec60d",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 30811,
+   "providerMs": 30294,
+   "finish": "length"
+  },
+  {
+   "purpose": "extract_emergency",
+   "id": "gen-1797836021-WZfrgXqudTW6kIeEWInd",
+   "engine": "515654aa95de5dd02a2450c03e57b5a73a82ad74a33db60263f0251fc01e814b",
+   "sent": "515654aa95de5dd02a2450c03e57b5a73a82ad74a33db60263f0251fc01e814b",
+   "sameRetryRequest": true,
+   "maxTokens": 6000,
+   "sentMaxTokens": 6000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 22929,
+   "providerMs": 22711,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "3f75db2bbc4dd48afde347902bcec072e941bb9f55f6ef47b8071557cd8142e6",
+ "player": "I cross the two logs with my staff for balance and walk uphill toward the smoke, calling a friendly hello when I get within earshot.",
+ "actions": "1. GOES — to the far bank of the stream, a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\n2. MOVES — to Deep in the woods the smoke's source gives further signs: a faint smell of char on the wind and, just once, the ring of , within the woods at the Alder Vale edge: he stays in the woods at the Alder Vale edge: where the story has him step into a place of it there (a shop, a landmark), he is there; no place beyond the woods at the Alder Vale edge is reached by this step.",
+ "reply": "The trunks took his weight with a green give, and the far bank was a bee-man's ground before anything else — the rag-marked pole, then a row of broken straw hives stacked under a lean-to, their entrances stopped with grass. The path uphill passed cordwood stacked in rings, each ring roofed with bark, and the smell of char thickened until the wood opened on a clearing.\n\nA charcoal mound sat at its centre, earthed over and smoking faintly at the flue, and beside it worked a woman in a leather apron, sleeves rolled, a small hatchet in her fist. She had a watcher's stillness. The axe stopped mid-swing at his voice, and she turned with her whole body, keeping the mound between them.\n\n\"Emeline Hindle,\" she said, in the tone of a woman answering the question she supposed he'd come to ask. \"This is my burn, and the hives below are my late father's. If you're for the chapel, you'll find nothing finished there.\"\n\nShe nodded west, toward the path he'd come by. \"The grave Gavin's digging is for my mother. Come Sunday she lies beside my father, and I'll set the cross myself — I cut it last evening.\" The hatchet came up again, and she nodded once at the flue. \"Sit if you like. A burn wants watching, and a second pair of eyes is no burden.\"",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "ee0e2686baf2ae245268c1a9aa1cb88843b232fd59de1ef64c3ba3f9ca013afd",
+  "turn": 8,
+  "clock": {
+   "minute": 650
+  },
+  "scene": {
+   "at": "loc.the_woods_at_the_alder_vale_edge",
+   "place": "the woods at the Alder Vale edge",
+   "present": [
+    "pc"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": []
+  },
+  "handles": {},
+  "attackTargetHere": [],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arcane_staff_r2",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 19,
+   "roll": 97.24,
+   "misses": 4,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.cider_vole_1": {
+    "label": "Cider Vole A",
+    "status": "alive"
+   }
+  },
+  "objects": {
+   "obj.t8.handcart_with_a_missing_wheel": {
+    "name": "handcart with a missing wheel",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 1
+   },
+   "obj.t10.spade_and_mattock": {
+    "name": "spade and mattock",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 2
+   },
+   "obj.t10.fresh_cut_alder_cross": {
+    "name": "fresh-cut alder cross",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "3f75db2bbc4dd48afde347902bcec072e941bb9f55f6ef47b8071557cd8142e6",
+  "turn": 8,
+  "clock": {
+   "minute": 725
+  },
+  "scene": {
+   "at": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing",
+   "place": "the charcoal burner's clearing",
+   "present": [
+    "pc",
+    "npc.emeline_hindle"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.emeline_hindle"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.emeline_hindle": "Emeline Hindle"
+  },
+  "attackTargetHere": [
+   "npc.emeline_hindle"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arcane_staff_r2",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "npc.emeline_hindle",
+  "npc.gavin"
+ ],
+ "joined": [
+  "npc.emeline_hindle"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.emeline_hindle",
+   "new": true,
+   "present": true,
+   "name": "Emeline Hindle",
+   "kind": "npc",
+   "status": "alive",
+   "template": "laborer",
+   "descriptors": [
+    "charcoal burner",
+    "leather apron",
+    "sleeves rolled",
+    "watcher's stillness"
+   ],
+   "traits": "leather apron, sleeves rolled, watcher's stillness",
+   "sheet": {}
+  },
+  {
+   "id": "npc.gavin",
+   "new": true,
+   "present": false,
+   "name": "Gavin",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "grave-digger",
+    "npc.gavin_gravedigger"
+   ],
+   "traits": "",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 4,
+   "type": "answer",
+   "rule": "schema",
+   "why": "line 4: answer for step \"2\" that was not asked"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing",
+  "atName": "the charcoal burner's clearing",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-6.6-life",
+  "ms": 53740,
+  "repaired": false,
+  "partial": true,
+  "dropped": 0,
+  "emergency": true,
+  "recovery": "empty",
+  "deltas": 8,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": null
+    }
+   },
+   "deltas": [
+    {
+     "type": "place.reported",
+     "place": {
+      "new": {
+       "name": "the far bank of the stream",
+       "kind": "wilderness",
+       "parent": null
+      }
+     },
+     "by": null,
+     "how": "seen",
+     "where": null,
+     "false": null,
+     "alaric_here": true,
+     "seq": 2
+    },
+    {
+     "type": "object.new",
+     "name": "rag-marked pole",
+     "kind": "item",
+     "qty": 1,
+     "unit": null,
+     "holder": "here",
+     "for_quest": null,
+     "in": null,
+     "equipment": null,
+     "teaches": null,
+     "anchor": null,
+     "effect": null,
+     "ref": "obj.rag_marked_pole",
+     "seq": 3
+    },
+    {
+     "type": "place.reported",
+     "place": {
+      "new": {
+       "name": "the charcoal burner's clearing",
+       "kind": "site",
+       "parent": null
+      }
+     },
+     "by": null,
+     "how": "seen",
+     "where": null,
+     "false": null,
+     "alaric_here": true,
+     "seq": 5
+    },
+    {
+     "type": "object.new",
+     "name": "broken straw hives",
+     "kind": "item",
+     "qty": 1,
+     "unit": null,
+     "holder": "here",
+     "for_quest": null,
+     "in": null,
+     "equipment": null,
+     "teaches": null,
+     "anchor": null,
+     "effect": null,
+     "ref": "obj.broken_straw_hives",
+     "seq": 6
+    },
+    {
+     "type": "object.new",
+     "name": "charcoal mound",
+     "kind": "resource",
+     "qty": 1,
+     "unit": null,
+     "holder": "here",
+     "for_quest": null,
+     "in": null,
+     "equipment": null,
+     "teaches": null,
+     "anchor": null,
+     "effect": null,
+     "ref": "obj.charcoal_mound",
+     "seq": 7
+    },
+    {
+     "type": "person",
+     "ref": "npc.emeline_hindle",
+     "id": null,
+     "name": "Emeline Hindle",
+     "role": "charcoal burner",
+     "trade": null,
+     "desc": [
+      "leather apron",
+      "sleeves rolled",
+      "watcher's stillness"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": "small hatchet",
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": true,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 8
+    },
+    {
+     "type": "person",
+     "ref": "npc.gavin_gravedigger",
+     "id": null,
+     "name": "Gavin",
+     "role": "grave-digger",
+     "trade": null,
+     "desc": null,
+     "here": false,
+     "away": {
+      "where": null
+     },
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 9
+    },
+    {
+     "type": "place.reported",
+     "place": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel",
+     "by": "Emeline Hindle",
+     "how": "told",
+     "where": "you'll find nothing finished there",
+     "false": null,
+     "alaric_here": false,
+     "seq": 10
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 30811,
+    "finish": "length",
+    "prompt": 10951,
+    "completion": 4000
+   },
+   {
+    "purpose": "extract_emergency",
+    "ms": 22929,
+    "finish": "stop",
+    "prompt": 4483,
+    "completion": 2819
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "type": "answer",
+     "step": "2",
+     "with": null,
+     "met": [
+      {
+       "who": "npc.emeline_hindle",
+       "evidence": "\"Emeline Hindle,\" she said"
+      }
+     ],
+     "seq": 4
+    },
+    "rule": "schema",
+    "reason": "line 4: answer for step \"2\" that was not asked"
+   }
+  },
+  {
+   "t": "place.created",
+   "d": {
+    "place": {
+     "id": "loc.the_far_bank_of_the_stream",
+     "name": "the far bank of the stream",
+     "kind": "wilderness",
+     "parent": "realm.valedorn_crown",
+     "realm": "realm.valedorn_crown",
+     "tags": [],
+     "by": "reply",
+     "created": {
+      "turn": 8,
+      "minute": 650
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.the_far_bank_of_the_stream",
+    "location": "realm.valedorn_crown",
+    "place": "the far bank of the stream",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 60,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ]
+   }
+  },
+  {
+   "t": "object.created",
+   "d": {
+    "object": {
+     "id": "obj.t16.rag_marked_pole",
+     "name": "rag-marked pole",
+     "kind": "item",
+     "stack": false,
+     "qty": 1,
+     "unit": null,
+     "use": "tool",
+     "holder": {
+      "loc": "loc.the_far_bank_of_the_stream"
+     },
+     "marks": [],
+     "for_quests": [],
+     "source": {
+      "turn": 8,
+      "how": "story"
+     }
+    }
+   }
+  },
+  {
+   "t": "place.created",
+   "d": {
+    "place": {
+     "id": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing",
+     "name": "the charcoal burner's clearing",
+     "kind": "site",
+     "parent": "loc.the_far_bank_of_the_stream",
+     "realm": "realm.valedorn_crown",
+     "tags": [],
+     "by": "reply",
+     "created": {
+      "turn": 8,
+      "minute": 710
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing",
+    "location": "realm.valedorn_crown",
+    "place": "the charcoal burner's clearing",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 15,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ]
+   }
+  },
+  {
+   "t": "object.created",
+   "d": {
+    "object": {
+     "id": "obj.t16.broken_straw_hives",
+     "name": "broken straw hives",
+     "kind": "item",
+     "stack": false,
+     "qty": 1,
+     "unit": null,
+     "use": "tool",
+     "holder": {
+      "loc": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+     },
+     "marks": [],
+     "for_quests": [],
+     "source": {
+      "turn": 8,
+      "how": "story"
+     }
+    }
+   }
+  },
+  {
+   "t": "object.created",
+   "d": {
+    "object": {
+     "id": "obj.t16.charcoal_mound",
+     "name": "charcoal mound",
+     "kind": "resource",
+     "stack": true,
+     "qty": 1,
+     "unit": null,
+     "use": "consumable",
+     "holder": {
+      "loc": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+     },
+     "marks": [],
+     "for_quests": [],
+     "source": {
+      "turn": 8,
+      "how": "story"
+     }
+    }
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.emeline_hindle",
+     "kind": "npc",
+     "name": "Emeline Hindle",
+     "source_ref": "npc.emeline_hindle",
+     "descriptors": [
+      "charcoal burner",
+      "leather apron",
+      "sleeves rolled",
+      "watcher's stillness"
+     ],
+     "traits": "leather apron, sleeves rolled, watcher's stillness",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "created": {
+      "turn": 8,
+      "minute": 725
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 16
+     },
+     "card": {},
+     "template": "laborer"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.emeline_hindle",
+    "band": null
+   }
+  },
+  {
+   "t": "scene.tactical",
+   "d": {
+    "id": "npc.emeline_hindle",
+    "relevant": true,
+    "threat": false
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_emeline_hindle.occupation.151b9071.t8",
+     "s": "npc.emeline_hindle",
+     "p": "occupation",
+     "o": "charcoal burner",
+     "since": {
+      "turn": 8,
+      "minute": 725
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 16
+     }
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_emeline_hindle.armed.96edf7b3.t8",
+     "s": "npc.emeline_hindle",
+     "p": "armed",
+     "o": "small hatchet",
+     "since": {
+      "turn": 8,
+      "minute": 725
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 16
+     }
+    }
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.gavin",
+     "kind": "npc",
+     "name": "Gavin",
+     "descriptors": [
+      "grave-digger",
+      "npc.gavin_gravedigger"
+     ],
+     "traits": "",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "template": "commoner",
+     "met": false
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_gavin.occupation.7585d492.t8",
+     "s": "npc.gavin",
+     "p": "occupation",
+     "o": "grave-digger",
+     "since": {
+      "turn": 8,
+      "minute": 725
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 16
+     }
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.emeline_hindle",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 8,
+    "minute": 725
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t8.seen.npc.emeline_hindle",
+     "turn": 8,
+     "minute": 725,
+     "text": "first saw {pc} at the charcoal burner's clearing",
+     "who": [
+      "npc.emeline_hindle",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.emeline_hindle"
+     ],
+     "seen": [
+      "npc.emeline_hindle"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "the charcoal burner's clearing",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t8.m16.ep",
+     "turn": 8,
+     "minute": 725,
+     "text": "the charcoal burner's clearing: {pc}: \"I cross the two logs with my staff for balance and walk uphill toward the smoke, calling a friendly hello when I get within earshot.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.emeline_hindle"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "the charcoal burner's clearing",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 16
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 8,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 0,
+     "persons": 2,
+     "creatures": 0,
+     "features": 0,
+     "objects": 3,
+     "places": 2,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-6.6-life",
+    "source": "extractor",
+    "ms": 53740,
+    "repaired": false,
+    "deltas": 8,
+    "rejected": 1,
+    "moves": {
+     "alaric_here": 2
+    }
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 650,
+   "after": 725
+  },
+  {
+   "path": [
+    "entities",
+    "npc.emeline_hindle"
+   ],
+   "after": {
+    "id": "npc.emeline_hindle",
+    "kind": "npc",
+    "name": "Emeline Hindle",
+    "source_ref": "npc.emeline_hindle",
+    "descriptors": [
+     "charcoal burner",
+     "leather apron",
+     "sleeves rolled",
+     "watcher's stillness"
+    ],
+    "traits": "leather apron, sleeves rolled, watcher's stillness",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "created": {
+     "turn": 8,
+     "minute": 725
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 16
+    },
+    "card": {},
+    "template": "laborer"
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.gavin"
+   ],
+   "after": {
+    "id": "npc.gavin",
+    "kind": "npc",
+    "name": "Gavin",
+    "descriptors": [
+     "grave-digger",
+     "npc.gavin_gravedigger"
+    ],
+    "traits": "",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "template": "commoner",
+    "met": false
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "the woods at the Alder Vale edge",
+   "after": "the charcoal burner's clearing"
+  },
+  {
+   "path": [
+    "scene",
+    "at"
+   ],
+   "before": "loc.the_woods_at_the_alder_vale_edge",
+   "after": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "1"
+   ],
+   "after": "npc.emeline_hindle"
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "3"
+   ],
+   "after": "loc.the_woods_at_the_alder_vale_edge"
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "4"
+   ],
+   "after": "loc.the_far_bank_of_the_stream"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.emeline_hindle"
+   ],
+   "after": 8
+  },
+  {
+   "path": [
+    "scene",
+    "relevant"
+   ],
+   "after": [
+    "npc.emeline_hindle"
+   ]
+  },
+  {
+   "path": [
+    "scene",
+    "threats"
+   ],
+   "after": []
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_emeline_hindle.occupation.151b9071.t8"
+   ],
+   "after": {
+    "id": "f.npc_emeline_hindle.occupation.151b9071.t8",
+    "s": "npc.emeline_hindle",
+    "p": "occupation",
+    "o": "charcoal burner",
+    "since": {
+     "turn": 8,
+     "minute": 725
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 16
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_emeline_hindle.armed.96edf7b3.t8"
+   ],
+   "after": {
+    "id": "f.npc_emeline_hindle.armed.96edf7b3.t8",
+    "s": "npc.emeline_hindle",
+    "p": "armed",
+    "o": "small hatchet",
+    "since": {
+     "turn": 8,
+     "minute": 725
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 16
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_gavin.occupation.7585d492.t8"
+   ],
+   "after": {
+    "id": "f.npc_gavin.occupation.7585d492.t8",
+    "s": "npc.gavin",
+    "p": "occupation",
+    "o": "grave-digger",
+    "since": {
+     "turn": 8,
+     "minute": 725
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 16
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.emeline_hindle"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.emeline_hindle",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 8,
+     "minute": 725,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "5"
+   ],
+   "after": {
+    "id": "m.t8.seen.npc.emeline_hindle",
+    "turn": 8,
+    "minute": 725,
+    "text": "first saw {pc} at the charcoal burner's clearing",
+    "who": [
+     "npc.emeline_hindle",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.emeline_hindle"
+    ],
+    "seen": [
+     "npc.emeline_hindle"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "the charcoal burner's clearing",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "6"
+   ],
+   "after": {
+    "id": "m.t8.m16.ep",
+    "turn": 8,
+    "minute": 725,
+    "text": "the charcoal burner's clearing: {pc}: \"I cross the two logs with my staff for balance and walk uphill toward the smoke, calling a friendly hello when I get within earshot.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.emeline_hindle"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "the charcoal burner's clearing",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 16
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "type": "answer",
+     "step": "2",
+     "with": null,
+     "met": [
+      {
+       "who": "npc.emeline_hindle",
+       "evidence": "\"Emeline Hindle,\" she said"
+      }
+     ],
+     "seq": 4
+    },
+    "rule": "schema",
+    "reason": "line 4: answer for step \"2\" that was not asked"
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.the_far_bank_of_the_stream"
+   ],
+   "after": {
+    "id": "loc.the_far_bank_of_the_stream",
+    "name": "the far bank of the stream",
+    "kind": "wilderness",
+    "parent": "realm.valedorn_crown",
+    "realm": "realm.valedorn_crown",
+    "tags": [],
+    "by": "reply",
+    "created": {
+     "turn": 8,
+     "minute": 650
+    }
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+   ],
+   "after": {
+    "id": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing",
+    "name": "the charcoal burner's clearing",
+    "kind": "site",
+    "parent": "loc.the_far_bank_of_the_stream",
+    "realm": "realm.valedorn_crown",
+    "tags": [],
+    "by": "reply",
+    "created": {
+     "turn": 8,
+     "minute": 710
+    }
+   }
+  },
+  {
+   "path": [
+    "objects",
+    "obj.t16.rag_marked_pole"
+   ],
+   "after": {
+    "marks": [],
+    "for_quests": [],
+    "id": "obj.t16.rag_marked_pole",
+    "name": "rag-marked pole",
+    "kind": "item",
+    "stack": false,
+    "qty": 1,
+    "unit": null,
+    "use": "tool",
+    "holder": {
+     "loc": "loc.the_far_bank_of_the_stream"
+    },
+    "source": {
+     "turn": 8,
+     "how": "story"
+    }
+   }
+  },
+  {
+   "path": [
+    "objects",
+    "obj.t16.broken_straw_hives"
+   ],
+   "after": {
+    "marks": [],
+    "for_quests": [],
+    "id": "obj.t16.broken_straw_hives",
+    "name": "broken straw hives",
+    "kind": "item",
+    "stack": false,
+    "qty": 1,
+    "unit": null,
+    "use": "tool",
+    "holder": {
+     "loc": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+    },
+    "source": {
+     "turn": 8,
+     "how": "story"
+    }
+   }
+  },
+  {
+   "path": [
+    "objects",
+    "obj.t16.charcoal_mound"
+   ],
+   "after": {
+    "marks": [],
+    "for_quests": [],
+    "id": "obj.t16.charcoal_mound",
+    "name": "charcoal mound",
+    "kind": "resource",
+    "stack": true,
+    "qty": 1,
+    "unit": null,
+    "use": "consumable",
+    "holder": {
+     "loc": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+    },
+    "source": {
+     "turn": 8,
+     "how": "story"
+    }
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "npc.emeline_hindle"
+   ],
+   "after": 8
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "npc.emeline_hindle"
+   ],
+   "after": 725
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	start
+6	16	545	realm.caelreth	loc.glassmere	Glassmere	start
+8	19	570	realm.caelreth	loc.glassmere.mirabel_farrows_apothecary	Mirabel Farrow's apothecary	reply
+12	29	578	realm.caelreth	realm.caelreth	Caelreth	start

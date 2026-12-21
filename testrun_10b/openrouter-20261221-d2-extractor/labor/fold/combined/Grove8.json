@@ -1,0 +1,886 @@
+{
+ "case": "Grove8",
+ "mode": "Z",
+ "run": "Grove",
+ "M": 8,
+ "S": 13,
+ "lines": [
+  18
+ ],
+ "version": "extract-Z",
+ "engineSha256": "815a0a197f7a2a433990676ed97a05ad69f9551be3c5cd4c67e0101e62ac2beb",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841149-BwK26XCnyb6UpWJNzpUJ",
+   "engine": "b321f93f6540c8467b31bb9118226388f003e4e88a23daf8d1f71a479c3d34d2",
+   "sent": "b321f93f6540c8467b31bb9118226388f003e4e88a23daf8d1f71a479c3d34d2",
+   "maxTokens": 6400,
+   "sentMaxTokens": 6400,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 37697,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "4882f74a69df61e76636056e4ff365b3d0e5bcbf06b9e54f927da9d14bc3b8b7",
+ "player": "\"Morning. I can hold that post upright while you fix the wire, if you like.\" I tuck my book away and roll up my sleeves.",
+ "actions": "1. UNEQUIPS — Starter Runebook.\nPULSE (the engine's; day, out in the land) — ONE concrete thing happens around him that he notices: DANGER: ONE group of this land's people or creatures turns on him or bars his way with hostile intent; its strength is the land's (AREA LEVELS, populations), never his; nobody else joins it. It takes nothing of his, moves him nowhere and binds him to nothing; what he does about it is his decision. If nothing of this kind can fit the scene, nothing happens.",
+ "reply": "\"Morning to you.\" The farmer spat out the straw and sized him up in a glance — sleeves rolled, hands offered, no weapon showing. \"Aye, do that, then. She'll stand truer with a wizard's shoulder than with mine and a rope.\"\n\nHe said it easily, the way a man repeats a joke he has made before. Alaric took the post in both hands and leaned it plumb; the farmer got a knee to the wire, a twist-splice going quick and practiced, his fingers finding the break by feel. His mallet hung from his belt, unused.\n\n\"Third time since the flood,\" he said, working. \"River pushes the deer up out of the meadows and they walk the flat like it's a road. Through here again and I'll have no pears come picking.\"\n\nThe words were still in the air when the cry came.\n\n\"Help! Ho — someone!\" A man's voice, cracked with effort, from the alder clump down by the stream — a hundred paces off, no more.\n\nThe farmer's hands stopped on the wire. He did not call back. He went very still, eyes on the trees.\n\nThe voice came again, closer, moving — no longer out in the meadow but along the orchard rows, where a man could walk unseen between the trunks. The cry had drifted, smooth as a boat coming about.\n\nOnly the side toward the river stood open.",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "d2826fe6884665ce2745f48769aed9560455ca1e37a7b8dabc71f2d0b9251e2c",
+  "turn": 4,
+  "clock": {
+   "minute": 570
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland",
+   "place": "Alderwatch countryside",
+   "present": [
+    "pc",
+    "npc.farmer_orchard"
+   ],
+   "positions": {},
+   "awareness": {
+    "npc.farmer_orchard": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.farmer_orchard"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.farmer_orchard": "Farmer"
+  },
+  "attackTargetHere": [
+   "npc.farmer_orchard"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "starter_runebook": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 16,
+   "roll": 4.33,
+   "misses": 1,
+   "open": true,
+   "kind": "danger",
+   "encounter": {
+    "land": "vale",
+    "family": "decoy",
+    "variant": 0,
+    "tone": "hostile",
+    "group": {
+     "npc": "bandit",
+     "count": 1
+    }
+   },
+   "anchor": {
+    "type": "atmosphere",
+    "of": 1
+   }
+  },
+  "known": {
+   "npc.farmer_orchard": {
+    "label": "Farmer",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {}
+ },
+ "after": {
+  "sha256": "a379c53692948b31265a9d9e3ff27199bf0af338ca83fedf869d13e8b217f137",
+  "turn": 4,
+  "clock": {
+   "minute": 580
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland",
+   "place": "Alderwatch countryside",
+   "present": [
+    "pc",
+    "npc.farmer_orchard"
+   ],
+   "positions": {
+    "npc.farmer_orchard": {
+     "band": "ENGAGED",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "npc.farmer_orchard": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.farmer_orchard"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.farmer_orchard": "Farmer"
+  },
+  "attackTargetHere": [
+   "npc.farmer_orchard"
+  ],
+  "tacticalHere": [
+   "npc.farmer_orchard"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "starter_runebook": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.farmer_orchard",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "farmer",
+    "hat pushed back",
+    "chewing a straw",
+    "studying a leaning fence post at the orc",
+    "farmer_orchard"
+   ],
+   "traits": "hat pushed back, chewing a straw, studying a leaning fence post at the orchard edge",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 8,
+   "type": "thread",
+   "rule": "world_rule",
+   "why": "unknown thread thread.t4.1"
+  }
+ ],
+ "corrections": [
+  "Your last reply put Alaric at Orchard farmstead, which the engine did not book (no step of his went into it). He is still at Alderwatch countryside: continue from there, unless he goes on by a step of his own."
+ ],
+ "system": [
+  "PLACE NOT BOOKED — the reply put Alaric at Orchard farmstead; he is still at Alderwatch countryside."
+ ],
+ "end": {
+  "at": "loc.alderwatch.umland",
+  "atName": "Alderwatch countryside",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-Z",
+  "ms": 37697,
+  "repaired": false,
+  "deltas": 9,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "during": "scene",
+     "evidence": "holding the fence post while the farmer splices the wire",
+     "minutes": 10,
+     "type": "time",
+     "seq": 1
+    },
+    {
+     "type": "place.reported",
+     "place": {
+      "new": {
+       "name": "Orchard farmstead",
+       "kind": "site",
+       "parent": "loc.alderwatch.umland"
+      }
+     },
+     "by": "Farmer",
+     "how": "seen",
+     "where": null,
+     "false": null,
+     "alaric_here": true,
+     "seq": 2
+    },
+    {
+     "text": "Put the offered shoulder straight to work at the post and paid the stranger in talk of deer and pears",
+     "who": [
+      "npc.farmer_orchard"
+     ],
+     "imp": 6,
+     "regard": {
+      "holder": "npc.farmer_orchard",
+      "facet": "trust",
+      "note": "Takes the wizard's help at the fence without hesitation",
+      "evidence": "\"Aye, do that, then. She'll stand truer with a wizard's shoulder than with mine and a rope.\""
+     },
+     "type": "memory",
+     "seq": 3
+    },
+    {
+     "s": "Farmer",
+     "p": "blamed",
+     "o": "flood-driven deer from the river meadows for the broken fence — third time since the flood",
+     "type": "fact",
+     "seq": 4
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t3.1",
+     "text": "Flattened grass swath through the orchard explained: deer pushed up out of the river meadows by the flood walk the flat like a road",
+     "kind": "sign",
+     "status": "resolved",
+     "resolution": "Farmer: third time since the flood; the river pushes the deer up out of the meadows and they cross the orchard",
+     "who": null,
+     "type": "thread",
+     "seq": 5
+    },
+    {
+     "s": "A man's cry for help",
+     "p": "drifted",
+     "o": "from the alder clump by the stream along the orchard rows, closer with each call",
+     "type": "fact",
+     "seq": 6
+    },
+    {
+     "s": "Farmer",
+     "p": "went still",
+     "o": "eyes on the trees, hands stopped on the wire, making no move to answer the cry",
+     "type": "fact",
+     "seq": 7
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t4.1",
+     "text": "A cry for help that drifts — from the stream side into the orchard rows, only the river side standing open — reads like a lure toward the water",
+     "kind": "sign",
+     "status": "open",
+     "resolution": null,
+     "who": [
+      "npc.farmer_orchard"
+     ],
+     "type": "thread",
+     "seq": 8
+    },
+    {
+     "who": "npc.farmer_orchard",
+     "band": "ENGAGED",
+     "cover": null,
+     "type": "position",
+     "seq": 9
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 37697,
+    "finish": "stop",
+    "prompt": 4423,
+    "cached": 3328,
+    "completion": 3686,
+    "reasoning": 3216
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 10,
+    "why": "narration"
+   }
+  },
+  {
+   "t": "place.created",
+   "d": {
+    "place": {
+     "id": "loc.alderwatch.umland.orchard_farmstead",
+     "name": "Orchard farmstead",
+     "kind": "site",
+     "parent": "loc.alderwatch.umland",
+     "realm": "realm.valedorn_crown",
+     "tags": [],
+     "by": "reply",
+     "created": {
+      "turn": 4,
+      "minute": 580
+     },
+     "known": "reported",
+     "reports": []
+    }
+   }
+  },
+  {
+   "t": "place.updated",
+   "d": {
+    "id": "loc.alderwatch.umland.orchard_farmstead",
+    "set": {},
+    "report": {
+     "by": "npc.farmer_orchard",
+     "how": "seen",
+     "where": null,
+     "turn": 4,
+     "minute": 580
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t4.m8.d3.1",
+     "turn": 4,
+     "minute": 580,
+     "text": "Put the offered shoulder straight to work at the post and paid the stranger in talk of deer and pears",
+     "who": [
+      "npc.farmer_orchard"
+     ],
+     "witnesses": [
+      "pc",
+      "npc.farmer_orchard"
+     ],
+     "seen": [
+      "pc",
+      "npc.farmer_orchard"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "Alderwatch countryside",
+     "importance": 6,
+     "kind": "narrated",
+     "msg": 8,
+     "regard": {
+      "holder": "npc.farmer_orchard",
+      "toward": "pc",
+      "facet": "trust",
+      "note": "Takes the wizard's help at the fence without hesitation",
+      "evidence": "\"Aye, do that, then. She'll stand truer with a wizard's shoulder than with mine and a rope.\""
+     }
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t4.m8.d4_2.1",
+     "s": "npc.farmer_orchard",
+     "p": "blamed",
+     "o": "flood-driven deer from the river meadows for the broken fence — third time since the flood",
+     "since": {
+      "turn": 4,
+      "minute": 580
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 8,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t3.1",
+     "text": "A broad swath of flattened grass crosses from the river meadows into the orchard past a leaning fence post with slack wire — something heavy passed there.",
+     "kind": "sign",
+     "status": "resolved",
+     "since": {
+      "turn": 3,
+      "minute": 570
+     },
+     "updated": {
+      "turn": 4,
+      "minute": 580
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 6
+     },
+     "at": "loc.alderwatch.umland",
+     "resolution": "Farmer: third time since the flood; the river pushes the deer up out of the meadows and they cross the orchard"
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t4.m8.d6_4.1",
+     "s": "A man's cry for help",
+     "p": "drifted",
+     "o": "from the alder clump by the stream along the orchard rows, closer with each call",
+     "since": {
+      "turn": 4,
+      "minute": 580
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 8,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t4.m8.d7_5.1",
+     "s": "npc.farmer_orchard",
+     "p": "went_still",
+     "o": "eyes on the trees, hands stopped on the wire, making no move to answer the cry",
+     "since": {
+      "turn": 4,
+      "minute": 580
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 8,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t4.1",
+     "text": "A cry for help that drifts — from the stream side into the orchard rows, only the river side standing open — reads like a lure toward the water",
+     "kind": "sign",
+     "status": "open",
+     "resolution": null,
+     "who": [
+      "npc.farmer_orchard"
+     ],
+     "type": "thread",
+     "seq": 8
+    },
+    "rule": "world_rule",
+    "reason": "unknown thread thread.t4.1"
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "npc.farmer_orchard",
+    "band": "ENGAGED",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t4.m8.ep",
+     "turn": 4,
+     "minute": 580,
+     "text": "Alderwatch countryside: {pc}: \"\"Morning. I can hold that post upright while you fix the wire, if you like.\" I tuck my book away and roll up my sleeves.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.farmer_orchard"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "Alderwatch countryside",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 8
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 4,
+    "rolled": true,
+    "open": true,
+    "kind": "danger",
+    "narrated": "likely",
+    "heuristic": true,
+    "persisted": {
+     "threads": 1,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 1,
+     "fight": false,
+     "rejected_pulse": 0
+    },
+    "motif": "Orchard farmstead",
+    "motif_ref": "place:loc.alderwatch.umland.orchard_farmstead"
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-Z",
+    "source": "extractor",
+    "ms": 37697,
+    "repaired": false,
+    "deltas": 9,
+    "rejected": 1,
+    "snaps": [
+     {
+      "seq": 2,
+      "type": "place.reported",
+      "rule": "place",
+      "why": "no way or search of his this turn goes to Orchard farmstead: he stays at Alderwatch countryside"
+     }
+    ]
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 570,
+   "after": 580
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.farmer_orchard"
+   ],
+   "after": {
+    "band": "ENGAGED",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.t4.m8.d4_2.1"
+   ],
+   "after": {
+    "id": "f.t4.m8.d4_2.1",
+    "s": "npc.farmer_orchard",
+    "p": "blamed",
+    "o": "flood-driven deer from the river meadows for the broken fence — third time since the flood",
+    "since": {
+     "turn": 4,
+     "minute": 580
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 8,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.t4.m8.d6_4.1"
+   ],
+   "after": {
+    "id": "f.t4.m8.d6_4.1",
+    "s": "A man's cry for help",
+    "p": "drifted",
+    "o": "from the alder clump by the stream along the orchard rows, closer with each call",
+    "since": {
+     "turn": 4,
+     "minute": 580
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 8,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.t4.m8.d7_5.1"
+   ],
+   "after": {
+    "id": "f.t4.m8.d7_5.1",
+    "s": "npc.farmer_orchard",
+    "p": "went_still",
+    "o": "eyes on the trees, hands stopped on the wire, making no move to answer the cry",
+    "since": {
+     "turn": 4,
+     "minute": 580
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 8,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "2"
+   ],
+   "after": {
+    "id": "m.t4.m8.d3.1",
+    "turn": 4,
+    "minute": 580,
+    "text": "Put the offered shoulder straight to work at the post and paid the stranger in talk of deer and pears",
+    "who": [
+     "npc.farmer_orchard"
+    ],
+    "witnesses": [
+     "pc",
+     "npc.farmer_orchard"
+    ],
+    "seen": [
+     "pc",
+     "npc.farmer_orchard"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "Alderwatch countryside",
+    "importance": 6,
+    "kind": "narrated",
+    "msg": 8,
+    "regard": {
+     "holder": "npc.farmer_orchard",
+     "toward": "pc",
+     "facet": "trust",
+     "note": "Takes the wizard's help at the fence without hesitation",
+     "evidence": "\"Aye, do that, then. She'll stand truer with a wizard's shoulder than with mine and a rope.\""
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "3"
+   ],
+   "after": {
+    "id": "m.t4.m8.ep",
+    "turn": 4,
+    "minute": 580,
+    "text": "Alderwatch countryside: {pc}: \"\"Morning. I can hold that post upright while you fix the wire, if you like.\" I tuck my book away and roll up my sleeves.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.farmer_orchard"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "Alderwatch countryside",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 8
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t3.1",
+    "status"
+   ],
+   "before": "open",
+   "after": "resolved"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t3.1",
+    "updated",
+    "turn"
+   ],
+   "before": 3,
+   "after": 4
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t3.1",
+    "updated",
+    "minute"
+   ],
+   "before": 570,
+   "after": 580
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t3.1",
+    "resolution"
+   ],
+   "after": "Farmer: third time since the flood; the river pushes the deer up out of the meadows and they cross the orchard"
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t4.1",
+     "text": "A cry for help that drifts — from the stream side into the orchard rows, only the river side standing open — reads like a lure toward the water",
+     "kind": "sign",
+     "status": "open",
+     "resolution": null,
+     "who": [
+      "npc.farmer_orchard"
+     ],
+     "type": "thread",
+     "seq": 8
+    },
+    "rule": "world_rule",
+    "reason": "unknown thread thread.t4.1"
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.alderwatch.umland.orchard_farmstead"
+   ],
+   "after": {
+    "id": "loc.alderwatch.umland.orchard_farmstead",
+    "name": "Orchard farmstead",
+    "kind": "site",
+    "parent": "loc.alderwatch.umland",
+    "realm": "realm.valedorn_crown",
+    "tags": [],
+    "by": "reply",
+    "created": {
+     "turn": 4,
+     "minute": 580
+    },
+    "known": "reported",
+    "reports": [
+     {
+      "by": "npc.farmer_orchard",
+      "how": "seen",
+      "where": null,
+      "turn": 4,
+      "minute": 580
+     }
+    ]
+   }
+  },
+  {
+   "path": [
+    "pulse",
+    "recent",
+    "0",
+    "motif"
+   ],
+   "after": "Orchard farmstead"
+  },
+  {
+   "path": [
+    "pulse",
+    "recent",
+    "0",
+    "motif_ref"
+   ],
+   "after": "place:loc.alderwatch.umland.orchard_farmstead"
+  }
+ ]
+}

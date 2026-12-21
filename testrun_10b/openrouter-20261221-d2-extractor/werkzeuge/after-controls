@@ -1,0 +1,4 @@
+set -eu
+while [ "$(grep -cE '^L[48] ' logs/limits.log)" -lt 32 ];do if grep -q '^HTTP' logs/limits.log;then exit 2;fi; sleep 6;done
+#                                                                         
+BENCH_LIVE=AUTHORIZED python tools/bench.py "$1" >logs/"$1".log 2>&1

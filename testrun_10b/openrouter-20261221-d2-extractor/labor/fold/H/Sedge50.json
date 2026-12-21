@@ -1,0 +1,856 @@
+{
+ "case": "Sedge50",
+ "mode": "H",
+ "run": "Sedge",
+ "M": 50,
+ "S": 72,
+ "lines": [
+  130
+ ],
+ "version": "extract-H",
+ "engineSha256": "4bc651c04c3b711a677f7befda69aa54ef7b0cb56d186c253348d11ee9cecff1",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841447-6VSWRG5uLXzP7UtodfJ4",
+   "engine": "02c761c45b333563ae2052519c9d796ac2f75ab85004490450f84c904df82459",
+   "sent": "02c761c45b333563ae2052519c9d796ac2f75ab85004490450f84c904df82459",
+   "maxTokens": 6400,
+   "sentMaxTokens": 6400,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 17579,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "5fa5999fb135b281ce56c07ff1d5fa8ae492418c5e9b1f337b01655eceb79e53",
+ "player": "I follow the clash of weapons.",
+ "actions": "1. Follow the clash of weapons · 15 minutes elapsed, now Day 1, 15:56 (afternoon). In sight · 2 × bough spirit · medium range. Lester is holding off the bough spirit with a rune book. Intervene or keep your distance. Show this exact find from here. No extra arrivals, movement, rewards or attacks. Leave the decision to Alaric.\nSTILL HERE (PULSE) — Bough Spirit A, Bough Spirit B: the threat is still present; no new foe is brought into this scene while it is.\nHUD SELECTION (the engine's record of his choice, not his words): \"Follow the clash of weapons\"",
+ "reply": "The sound drew him along the wall's course, over the buried gate and up through the trees — steel on steel, except nothing here rang like a forge. It rang like a bell struck inside wood.\n\nHe came out at a mossy hollow and saw the fight.\n\nA man stood at bay against a fallen beech — grey-cloaked, boots planted, a heavy book held open at arm's length in one hand, a short blade low in the other. Ink crawled the page in lines that glowed dull copper, and each time the thing before him swung, the light flared and the blow stopped as if it had struck a door.\n\nThe thing was hard to look at squarely. A bough spirit, man-shaped the way a pollard is man-shaped: a torso of grey wood, arms of whole limbs with the bark on, no face but a knuckle of burl where a face should go. It pressed in, drew back a limb, and struck the air before the book again — the copper light caught, the hollow rang, splinters of moss jumped off the ground. Behind it, half-circled at the hollow's rim, a second one waited, rocking gently with each knock of its companion's blows, its own limbs hanging still.\n\nThe man's breath came ragged. \"Third seal holds, third seal holds,\" he said to the book, through his teeth, and turned a page with his wrist because his hand would not leave the line.",
+ "expectedKeys": {
+  "1": "activity"
+ },
+ "before": {
+  "sha256": "98469f83189e67b4cc6537d2ff3c89605e75d128fe752c784db52867c4089a81",
+  "turn": 25,
+  "clock": {
+   "minute": 956
+  },
+  "scene": {
+   "at": "loc.alder_vale.boar_mantle",
+   "place": "Boar Mantle",
+   "present": [
+    "pc",
+    "mon.foray.25",
+    "mon.foray.25_2",
+    "npc.foray.25"
+   ],
+   "positions": {
+    "mon.foray.25": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.foray.25_2": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "npc.foray.25": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.foray.25"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "mon.foray.25": "Bough Spirit A",
+   "mon.foray.25_2": "Bough Spirit B",
+   "npc.foray.25": "Lester"
+  },
+  "attackTargetHere": [
+   "mon.foray.25",
+   "mon.foray.25_2",
+   "npc.foray.25"
+  ],
+  "tacticalHere": [
+   "mon.foray.25",
+   "mon.foray.25_2",
+   "npc.foray.25"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.t44.iron_ring_and_rusted_chain": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arcane_staff_r2",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": false,
+   "exposure": "scene",
+   "eligible": false,
+   "reason": "held",
+   "held": [
+    "mon.foray.25",
+    "mon.foray.25_2"
+   ]
+  },
+  "known": {
+   "mon.cider_vole_1": {
+    "label": "Cider Vole A",
+    "status": "alive"
+   },
+   "npc.emeline_hindle": {
+    "label": "Emeline Hindle",
+    "status": "alive",
+    "template": "laborer"
+   },
+   "npc.gavin": {
+    "label": "Gavin",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.bees": {
+    "label": "Bee A",
+    "status": "alive"
+   },
+   "mon.foray.25": {
+    "label": "Bough Spirit A",
+    "status": "alive"
+   },
+   "mon.foray.25_2": {
+    "label": "Bough Spirit B",
+    "status": "alive"
+   },
+   "npc.foray.25": {
+    "label": "Lester",
+    "status": "alive",
+    "template": "adventurer"
+   }
+  },
+  "objects": {
+   "obj.t8.handcart_with_a_missing_wheel": {
+    "name": "handcart with a missing wheel",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 1
+   },
+   "obj.t10.spade_and_mattock": {
+    "name": "spade and mattock",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 2
+   },
+   "obj.t10.fresh_cut_alder_cross": {
+    "name": "fresh-cut alder cross",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 1
+   },
+   "obj.t16.rag_marked_pole": {
+    "name": "rag-marked pole",
+    "holder": {
+     "loc": "loc.the_far_bank_of_the_stream"
+    },
+    "qty": 1
+   },
+   "obj.t16.broken_straw_hives": {
+    "name": "broken straw hives",
+    "holder": {
+     "loc": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+    },
+    "qty": 1
+   },
+   "obj.t16.charcoal_mound": {
+    "name": "charcoal mound",
+    "holder": {
+     "loc": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+    },
+    "qty": 1
+   },
+   "obj.t32.horn_taper_case": {
+    "name": "horn taper-case",
+    "holder": {
+     "entity": "npc.emeline_hindle"
+    },
+    "qty": 1
+   },
+   "obj.t40.empty_spare_skep": {
+    "name": "empty spare skep",
+    "holder": {
+     "loc": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+    },
+    "qty": 1
+   },
+   "obj.t44.iron_ring_and_rusted_chain": {
+    "name": "iron ring and rusted chain",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "6ba79a8673d671bbeef2a7c7539d3d3d5797a757d5c8a4e3ce92c6dbfcd2c3d4",
+  "turn": 25,
+  "clock": {
+   "minute": 956
+  },
+  "scene": {
+   "at": "loc.alder_vale.boar_mantle",
+   "place": "Boar Mantle",
+   "present": [
+    "pc",
+    "mon.foray.25",
+    "mon.foray.25_2",
+    "npc.foray.25"
+   ],
+   "positions": {
+    "mon.foray.25": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.foray.25_2": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "npc.foray.25": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.foray.25": "unaware",
+    "mon.foray.25_2": "unaware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.foray.25"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "mon.foray.25": "Bough Spirit A",
+   "mon.foray.25_2": "Bough Spirit B",
+   "npc.foray.25": "Lester"
+  },
+  "attackTargetHere": [
+   "mon.foray.25",
+   "mon.foray.25_2",
+   "npc.foray.25"
+  ],
+  "tacticalHere": [
+   "mon.foray.25",
+   "mon.foray.25_2",
+   "npc.foray.25"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.t44.iron_ring_and_rusted_chain": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arcane_staff_r2",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "mon.foray.25",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "bough spirit",
+   "descriptors": [],
+   "traits": "",
+   "level": 11,
+   "sheet": {}
+  },
+  {
+   "id": "mon.foray.25_2",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "bough spirit",
+   "descriptors": [],
+   "traits": "",
+   "level": 8,
+   "sheet": {}
+  },
+  {
+   "id": "npc.foray.25",
+   "new": false,
+   "present": true,
+   "name": "Lester",
+   "kind": "npc",
+   "status": "alive",
+   "template": "adventurer",
+   "descriptors": [
+    "adventurer",
+    "mage"
+   ],
+   "traits": "mage",
+   "role": "adventurer",
+   "level": 11,
+   "sheet": {}
+  }
+ ],
+ "rejected": [],
+ "corrections": [],
+ "end": {
+  "at": "loc.alder_vale.boar_mantle",
+  "atName": "Boar Mantle",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-H",
+  "ms": 17579,
+  "repaired": false,
+  "deltas": 8,
+  "raw": {
+   "expected": {
+    "1": {
+     "minutes": 15,
+     "done": true
+    }
+   },
+   "deltas": [
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.foray.25",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": [
+      "grey-cloaked, boots planted at bay against a fallen beech, breath ragged"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": "runebook in one hand, short blade low in the other",
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": true,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 2
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.foray.25",
+     "id": "mon.foray.25",
+     "species": "bough spirit",
+     "desc": [
+      "torso of grey wood, bark-on limbs, a burl knuckle for a face; pressing its blows against the runebook's light"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": true,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 3
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.foray.25_2",
+     "id": "mon.foray.25_2",
+     "species": "bough spirit",
+     "desc": [
+      "half-circled at the hollow's rim behind the first, limbs hanging still, rocking with each knock"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": true,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 4
+    },
+    {
+     "who": "npc.foray.25",
+     "band": "MEDIUM",
+     "cover": "none",
+     "type": "position",
+     "seq": 5
+    },
+    {
+     "who": "mon.foray.25",
+     "level": "unaware",
+     "type": "aware",
+     "seq": 6
+    },
+    {
+     "who": "mon.foray.25_2",
+     "level": "unaware",
+     "type": "aware",
+     "seq": 7
+    },
+    {
+     "s": "Lester's runebook",
+     "p": "flares dull copper and stops",
+     "o": "each blow of the bough spirit like a door",
+     "type": "fact",
+     "seq": 8
+    },
+    {
+     "reporter": null,
+     "said": "Third seal holds, third seal holds",
+     "id": null,
+     "text": "Lester holds a bough spirit at bay with a runebook, muttering that the third seal holds; a second spirit waits half-circled at the hollow's rim",
+     "kind": "threat",
+     "status": "open",
+     "resolution": null,
+     "who": [
+      "npc.foray.25"
+     ],
+     "type": "thread",
+     "seq": 9
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 17579,
+    "finish": "stop",
+    "prompt": 6671,
+    "cached": 5056,
+    "completion": 1460,
+    "reasoning": 1097
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_foray_25.armed.ee82121d.t25",
+     "s": "npc.foray.25",
+     "p": "armed",
+     "o": "runebook in one hand, short blade low in the other",
+     "since": {
+      "turn": 25,
+      "minute": 956
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 50
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "npc.foray.25",
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.foray.25",
+    "level": "unaware"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.foray.25_2",
+    "level": "unaware"
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t25.m50.d8_4.1",
+     "s": "Lester's runebook",
+     "p": "flares_dull_copper_and_stops",
+     "o": "each blow of the bough spirit like a door",
+     "since": {
+      "turn": 25,
+      "minute": 956
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 50,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t25.1",
+     "text": "Lester holds a bough spirit at bay with a runebook, muttering that the third seal holds; a second spirit waits half-circled at the hollow's rim",
+     "kind": "threat",
+     "status": "open",
+     "since": {
+      "turn": 25,
+      "minute": 956
+     },
+     "updated": {
+      "turn": 25,
+      "minute": 956
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 50
+     },
+     "at": "loc.alder_vale.boar_mantle"
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.foray.25",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 25,
+    "minute": 956
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t25.seen.npc.foray.25",
+     "turn": 25,
+     "minute": 956,
+     "text": "first saw {pc} at Boar Mantle",
+     "who": [
+      "npc.foray.25",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.foray.25"
+     ],
+     "seen": [
+      "npc.foray.25"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "Boar Mantle",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t25.m50.ep",
+     "turn": 25,
+     "minute": 956,
+     "text": "Boar Mantle: {pc}: \"I follow the clash of weapons.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "mon.foray.25",
+      "mon.foray.25_2",
+      "npc.foray.25"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "Boar Mantle",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 50
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 25,
+    "rolled": false,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 1,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-H",
+    "source": "extractor",
+    "ms": 17579,
+    "repaired": false,
+    "deltas": 8,
+    "rejected": 0
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.foray.25",
+    "band"
+   ],
+   "before": "SHORT",
+   "after": "MEDIUM"
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "mon.foray.25"
+   ],
+   "after": "unaware"
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "mon.foray.25_2"
+   ],
+   "after": "unaware"
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_foray_25.armed.ee82121d.t25"
+   ],
+   "after": {
+    "id": "f.npc_foray_25.armed.ee82121d.t25",
+    "s": "npc.foray.25",
+    "p": "armed",
+    "o": "runebook in one hand, short blade low in the other",
+    "since": {
+     "turn": 25,
+     "minute": 956
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 50
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.t25.m50.d8_4.1"
+   ],
+   "after": {
+    "id": "f.t25.m50.d8_4.1",
+    "s": "Lester's runebook",
+    "p": "flares_dull_copper_and_stops",
+    "o": "each blow of the bough spirit like a door",
+    "since": {
+     "turn": 25,
+     "minute": 956
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 50,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.foray.25"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.foray.25",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 25,
+     "minute": 956,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "23"
+   ],
+   "after": {
+    "id": "m.t25.seen.npc.foray.25",
+    "turn": 25,
+    "minute": 956,
+    "text": "first saw {pc} at Boar Mantle",
+    "who": [
+     "npc.foray.25",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.foray.25"
+    ],
+    "seen": [
+     "npc.foray.25"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "Boar Mantle",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "24"
+   ],
+   "after": {
+    "id": "m.t25.m50.ep",
+    "turn": 25,
+    "minute": 956,
+    "text": "Boar Mantle: {pc}: \"I follow the clash of weapons.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "mon.foray.25",
+     "mon.foray.25_2",
+     "npc.foray.25"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "Boar Mantle",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 50
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t25.1"
+   ],
+   "after": {
+    "id": "thread.t25.1",
+    "text": "Lester holds a bough spirit at bay with a runebook, muttering that the third seal holds; a second spirit waits half-circled at the hollow's rim",
+    "kind": "threat",
+    "status": "open",
+    "since": {
+     "turn": 25,
+     "minute": 956
+    },
+    "updated": {
+     "turn": 25,
+     "minute": 956
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 50
+    },
+    "at": "loc.alder_vale.boar_mantle"
+   }
+  }
+ ]
+}

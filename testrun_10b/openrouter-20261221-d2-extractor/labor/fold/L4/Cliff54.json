@@ -1,0 +1,330 @@
+{
+ "case": "Cliff54",
+ "mode": "L4",
+ "run": "Cliff",
+ "M": 54,
+ "S": 79,
+ "lines": [
+  124
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "needs-retry",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "uncommitted": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840430-7RU0E84XgZwrT1qnZ5uh",
+   "engine": "29a480a31582d2ede73f17b3de276d27251798116fd0df3358b032d97d7d6486",
+   "sent": "29a480a31582d2ede73f17b3de276d27251798116fd0df3358b032d97d7d6486",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 53421,
+   "finish": "length"
+  }
+ ],
+ "recordedSha256": "80629b34ba7e911462d63cdb2498efb6c79f28f370a3185adbdd65eb716c39b9",
+ "retry": {
+  "file": "retry/Cliff54.json",
+  "purpose": "extract_emergency",
+  "reason": "not-supplied"
+ },
+ "player": "I head for Raft Shallows, keeping out of sight.",
+ "actions": "1. GOES — to Raft Shallows: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\nSNEAKING TRAVEL — movement and its approach are one action. Travel normally until the actual established destination is reached; no hiding or Detection roll at the source or an earlier interruption. Detection is PENDING: the engine checks against actual occupants after confirmed arrival and Dungeon population. A blocked way stays blocked. Do not invent discovery, guaranteed concealment, Ambush, further movement or an attack before the check.\nTHE ROAD — 160 min to Raft Shallows on this leg. No visits or discoveries en route. PULSE at +131 min (day, wild) — a MEETING: people or creatures of this place who do not attack him (travellers, locals, an animal, someone who wants something of him). In passing only. No turn aside, action or trade. Continue to Raft Shallows in this reply.\nGO 1: loc.raft_shallows.\nHUD SELECTION (the engine's record of his choice, not his words): \"Travel Raft Shallows · arrive quietly\"",
+ "reply": "They left in the grey before the sun, Wenna locking the chain behind them and setting the loaded basket on his shoulder without asking. The eels smelled of smoke and sweet sedge. She took the ridge path as far as it ran, then brought them down through the alders to the water path, and the ground turned to shingle underfoot exactly where she'd said it would.\n\nThe crawler was there. It lay along the gravel bar like a beached punt, plates the colour of wet slate, legs folded under it, the neighbour's pike half swallowed and a crust of mud dried on its back. Its mouth-parts worked once in its sleep with a click of gravel on gravel, and Wenna put a hand flat on the basket and slowed him to her pace without a word. They passed it a spear's length off the water's edge, on the wet stones where its legs couldn't reach, and she didn't breathe easy again until the bar bent away behind them.\n\nPast the ford country the path climbed a little, and that was where the runners came at them — two men, pack-laden, coming down the slope with the loose-kneed hurry of people who'd been walking fast for a long time. The nearer one dropped his pack to shout the warning before he'd properly seen them.\n\n\"Something killed up the valley — you hear that? The cry?\"\n\n\"That was a horn,\" said the other, catching up, wheezing. \"Somebody blowing a horn. There's a difference, Ewan, and you'd know it if you'd ever—\"\n\n\"Horn or cry, keep your eyes open.\" Ewan retrieved his pack without waiting for an answer, nodded once at Wenna, once at the basket on the stranger's shoulder, and took the path on down toward Two Dark Waters at the same hard pace. His companion gave Alaric a longer look — a fair look at the sword, then the bandaged arm — and hurried after him. In a minute the alders had them both.\n\nWenna spat into the shallows. \"Ewan Birtwhistle. Sells more news than he buys.\" She said nothing else about it, and the path went on.\n\nRaft Shallows opened out an hour later: the lake flat and bright under the risen sun, the landing of lashed logs sticking out into water clear as window glass, a fish-drying frame, a bark-roofed shed with its door on a rope. Along the near shore the reeds grew in islands, some of them pale and strangely neat, stripped a hand's breadth above the waterline, and a low hissing came off the water where the wind moved through them.\n\nWenna walked out onto the landing planks and stamped twice, testing. \"Dakin's not about.\" She looked at the sun, then at the pale reed islands, and set her back against the shed wall. \"Now then, Alaric. Quiet as it is, I've sold eel on this landing to worse listeners than none.\"",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "fbf64761b894e9b8efe8b0802c66b77712c2083fce6b8802928a9fe0e3209ec8",
+  "turn": 24,
+  "clock": {
+   "minute": 1800
+  },
+  "scene": {
+   "at": "loc.two_dark_waters.reed_thatched_turf_walled_hut",
+   "place": "Reed-thatched turf-walled hut",
+   "present": [
+    "pc",
+    "npc.personeel_woman"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.personeel_woman"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.personeel_woman": "Wenna"
+  },
+  "attackTargetHere": [
+   "npc.personeel_woman"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 3,
+   "xp": 240,
+   "gold": 50,
+   "hp": 105,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 1,
+    "obj.loot.scree_adder.venom.f": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2",
+   "mon.crscree_adder_1"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "travel",
+   "leg": 1,
+   "eligible": true,
+   "frame": "travel",
+   "phase": "day",
+   "p": 20,
+   "roll": 1.87,
+   "misses": 8,
+   "open": true,
+   "kind": "meeting",
+   "encounter": {
+    "land": "dusk",
+    "family": "flight",
+    "variant": 1,
+    "tone": "neutral"
+   },
+   "road": {
+    "minutes": 160,
+    "site": {
+     "after": 131,
+     "type": "wild",
+     "phase": "day",
+     "kind": "meeting"
+    },
+    "before": []
+   },
+   "halt": false,
+   "passing": true,
+   "cue": "mistake"
+  },
+  "known": {
+   "mon.husk_slimes_1": {
+    "label": "Husk Slime A",
+    "status": "dead"
+   },
+   "mon.husk_slimes_2": {
+    "label": "Husk Slime B",
+    "status": "dead"
+   },
+   "npc.woman_shed": {
+    "label": "Horsfall",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.annel": {
+    "label": "Annel",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.crscree_adder_1": {
+    "label": "Scree Adder A",
+    "status": "dead"
+   },
+   "npc.personeel_woman": {
+    "label": "Wenna",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.dakin_smallwood": {
+    "label": "Dakin Smallwood",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.loot.husk_slime.gel.f": {
+    "name": "F-Rank Husk Slime Gel",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 3
+   },
+   "obj.t22.pale_cast_adder_skin": {
+    "name": "pale cast adder skin",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.skin.f": {
+    "name": "F-Rank Scree Adder Skin",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.fang.f": {
+    "name": "F-Rank Scree Adder Fang",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.venom.f": {
+    "name": "F-Rank Scree Adder Venom Sac",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t44.two_split_eels_and_a_heel_of_dark_bread": {
+    "name": "two split eels and a heel of dark bread",
+    "holder": {
+     "loc": "loc.two_dark_waters.reed_thatched_turf_walled_hut"
+    },
+    "qty": 1
+   },
+   "obj.t44.stoppered_clay_pot_of_salve": {
+    "name": "stoppered clay pot of salve",
+    "holder": {
+     "entity": "npc.personeel_woman"
+    },
+    "qty": 1
+   },
+   "obj.t48.woven_basket_of_split_eel": {
+    "name": "woven basket of split eel",
+    "holder": {
+     "loc": "loc.two_dark_waters.reed_thatched_turf_walled_hut"
+    },
+    "qty": 1
+   },
+   "obj.npc.personeel_woman.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.personeel_woman"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "fbf64761b894e9b8efe8b0802c66b77712c2083fce6b8802928a9fe0e3209ec8",
+  "turn": 24,
+  "clock": {
+   "minute": 1800
+  },
+  "scene": {
+   "at": "loc.two_dark_waters.reed_thatched_turf_walled_hut",
+   "place": "Reed-thatched turf-walled hut",
+   "present": [
+    "pc",
+    "npc.personeel_woman"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.personeel_woman"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.personeel_woman": "Wenna"
+  },
+  "attackTargetHere": [
+   "npc.personeel_woman"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 3,
+   "xp": 240,
+   "gold": 50,
+   "hp": 105,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 1,
+    "obj.loot.scree_adder.venom.f": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2",
+   "mon.crscree_adder_1"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.personeel_woman",
+   "new": false,
+   "present": true,
+   "name": "Wenna",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "fisher",
+    "broad, grey-streaked woman",
+    "forearms glistening with fish-slime",
+    "gutting knife riding her apron string",
+    "person.eel_woman",
+    "wenna"
+   ],
+   "traits": "broad, grey-streaked woman, forearms glistening with fish-slime, gutting knife riding her apron string",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  }
+ ],
+ "rejected": [],
+ "corrections": [],
+ "extraction": {
+  "status": "pending",
+  "version": "extract-6.6-life"
+ },
+ "events": [],
+ "diff": []
+}

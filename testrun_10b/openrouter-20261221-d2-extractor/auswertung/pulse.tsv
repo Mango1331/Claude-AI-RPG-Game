@@ -1,0 +1,39 @@
+run	M	S	turn	open	rolled	event	persisted	motif
+Iris	6	15	3	False	True		"{""threads"":0,""npc_reentries"":0,""persons"":1,""creatures"":1,""features"":1,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Iris	8	17	4	True	True	meeting	"{""threads"":1,""npc_reentries"":0,""persons"":2,""creatures"":0,""features"":1,""objects"":0,""places"":1,""fight"":false,""rejected_pulse"":0}"	More boars are following the fresh trail of the dead sow by the river meadow; t…
+Iris	10	18	5	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Iris	12	21	6	False	True		"{""threads"":2,""npc_reentries"":0,""persons"":0,""creatures"":1,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Iris	16	27	8	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":0,""creatures"":1,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Iris	26	55	12	False	False		"{""threads"":0,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Iris	28	56	13	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Iris	30	60	14	False	True		"{""threads"":0,""npc_reentries"":0,""persons"":1,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Iris	32	61	15	False	True		"{""threads"":2,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":2,""fight"":false,""rejected_pulse"":0}"	
+Iris	34	64	16	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":1,""creatures"":0,""features"":1,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Iris	36	65	17	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":1,""creatures"":0,""features"":0,""objects"":0,""places"":1,""fight"":false,""rejected_pulse"":0}"	
+Iris	38	68	18	False	True		"{""threads"":2,""npc_reentries"":1,""persons"":0,""creatures"":0,""features"":1,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Iris	40	70	19	True	True	danger	"{""threads"":1,""npc_reentries"":0,""persons"":1,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	The cold past the black arch is no cellar air — it burned Alaric's knee and han…
+Pike	6	16	3	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":3,""creatures"":4,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Pike	18	40	8	False	True		"{""threads"":2,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":2,""fight"":false,""rejected_pulse"":0}"	
+Pike	20	41	9	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":1,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Pike	22	42	10	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Pike	24	43	11	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":1,""creatures"":2,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Pike	26	44	12	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":1,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Wren	6	16	3	False	True		"{""threads"":0,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":21,""fight"":false,""rejected_pulse"":0}"	
+Wren	8	19	4	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":1,""creatures"":0,""features"":0,""objects"":0,""places"":3,""fight"":false,""rejected_pulse"":0}"	
+Wren	12	29	6	True	True	danger	"{""threads"":0,""npc_reentries"":0,""persons"":0,""creatures"":3,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	slate crow
+Wren	20	44	9	True	True	meeting	"{""threads"":1,""npc_reentries"":0,""persons"":2,""creatures"":0,""features"":0,""objects"":4,""places"":0,""fight"":false,""rejected_pulse"":0}"	Hunters on the road below the crag ask Alaric to help hold the snapped pole wit…
+Wren	22	45	10	False	True		"{""threads"":2,""npc_reentries"":0,""persons"":1,""creatures"":1,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Wren	28	56	13	False	True		"{""threads"":0,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":2,""fight"":false,""rejected_pulse"":0}"	
+Wren	30	59	14	False	False		"{""threads"":0,""npc_reentries"":0,""persons"":2,""creatures"":0,""features"":0,""objects"":0,""places"":1,""fight"":false,""rejected_pulse"":0}"	
+Wren	36	74	16	False	True		"{""threads"":0,""npc_reentries"":1,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Wren	40	87	18	True	True	trace	"{""threads"":2,""npc_reentries"":1,""persons"":0,""creatures"":0,""features"":1,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	Roadside hollow about an hour south of Slatefold: a rainproof bed still dry und…
+Wren	42	90	19	False	False		"{""threads"":0,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Wren	50	112	21	True	True	obstacle	"{""threads"":0,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":1,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	fresh willow-mud plug across the slow channel
+Wren	52	115	22	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":1,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Wren	54	118	23	False	True		"{""threads"":0,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Wren	66	147	29	False	True		"{""threads"":2,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Wren	70	153	31	False	False		"{""threads"":1,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Cairn	6	13	3	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":1,""creatures"":3,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Cairn	8	16	4	False	True		"{""threads"":0,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Cairn	10	18	5	False	True		"{""threads"":1,""npc_reentries"":0,""persons"":0,""creatures"":0,""features"":0,""objects"":0,""places"":0,""fight"":false,""rejected_pulse"":0}"	
+Cairn	12	20	6	False	False		"{""threads"":0,""npc_reentries"":0,""persons"":0,""creatures"":2,""features"":0,""objects"":0,""places"":1,""fight"":false,""rejected_pulse"":0}"	

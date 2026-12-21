@@ -1,0 +1,7 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.alderwatch.umland	Alderwatch countryside	region	realm.valedorn_crown	content	start	vale-09c	Bell Vale	6		false
+0	0	loc.alderwatch.verge	public roadside verge outside Alderwatch	site	loc.alderwatch	content	start	vale-09c	Bell Vale	0		false
+8	17	loc.alderwatch.umland.the_ford	the ford	site	loc.alderwatch.umland	reply	reply			30	visited	false
+32	61	loc.walmsley_orchards	Walmsley orchards	wilderness	realm.valedorn_crown	reply	reply			34	visited	false
+32	61	loc.alderwatch.the_mitre	the Mitre	site	loc.alderwatch	reply	reply				reported	false
+36	65	loc.walmsley_orchards.the_vault_under_the_walmsley_orchards	the vault under the Walmsley orchards	interior	loc.walmsley_orchards	reply	reply			38	visited	false

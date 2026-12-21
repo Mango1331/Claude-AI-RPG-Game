@@ -1,0 +1,40 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Move				9671	7273	0.000000000	
+2		click	Sprint away (full turn, two bands)				2875	203	0.000000000	
+3	59	click	Send action				19785	3139	0.000000000	
+4		click	Retreat & negotiation				6474	3938	0.000000000	
+5		click	Flee (full turn)				2873	201	0.000000000	
+6		click	Retreat together				5707	3424	0.000000000	
+7		click	Narrate round				3052	101	0.000000000	
+8	61	click	Send action				54221	101	0.001061816	narrator,extract
+9		click	Inventory				5983	3032	0.000000000	
+10		click	Details & actions				6273	3600	0.000000000	
+11	63	click	Use now				6463	2918	0.000000000	
+12		click	Meridian Fields · 15 Min. · arrive ≈ Day 2, 05:25 (early morning)				7366	3625	0.000000000	
+13		click	Arrive quietly				5732	3729	0.000000000	
+14	65	click	Send action				41588	201	0.000823596	narrator,extract
+15		click	Rest				5604	3215	0.000000000	
+16		choose	Rest duration	5			5629	3354	0.000000000	
+17	67	click	Start rest				3652	202	0.000000000	
+18		click	Hunt & scout				5720	3453	0.000000000	
+19		click	Track a group of pond beaver 90 min · Lv 4–7 · 2–3 together · wait for crossing trails				6603	3715	0.000000000	
+20	69	click	Send action				33290	3367	0.000837648	narrator,extract
+21		click	Pond Beaver A Unaware				4938	2609	0.000000000	
+22		click	Mark target				2333	101	0.000000000	
+23		click	Fan of Blades				2550	201	0.000000000	
+24		choose	Secondary action	1			6758	4625	0.000000000	
+25		click	Pond Beaver A Unaware Bystander MEDIUM Anchor				2609	101	0.000000000	
+26	71	click	Send action				36183	2717	0.000931204	forge,narrator,extract
+27		click	Assign 5 points				5851	3521	0.000000000	
+28		click	Agility increase				2456	101	0.000000000	
+29		click	Agility increase				2361	101	0.000000000	
+30		click	Agility increase				2343	201	0.000000000	
+31		click	Agility increase				2016	101	0.000000000	
+32		click	Agility increase				2100	102	0.000000000	
+33	73	click	Assign points				3682	101	0.000000000	
+34		click	1 Offer				5248	2768	0.000000000	
+35		click	Accept…				5102	2781	0.000000000	
+36	75	click	Yes, select				8058	3894	0.000000000	
+37		click	Dismiss				15400	12883	0.000000000	
+38		click	The Bent Survey · 15 Min. · arrive ≈ Day 2, 13:46 (midday)				2578	202	0.000000000	
+39		click	Arrive quietly				5728	3314	0.000000000	

@@ -1,0 +1,1113 @@
+{
+ "case": "Grove30",
+ "mode": "MIN",
+ "retryMode": "MINR",
+ "run": "Grove",
+ "M": 30,
+ "S": 52,
+ "lines": [
+  88,
+  89
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "partial",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true,
+  "rereadReplaces": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840852-Q18TeHdAU2iAWsuyHYDM",
+   "engine": "1e31af503be52da8e07f227a1dcb011faa6a8cdcb5cdd5883f1638e072bf2d4f",
+   "sent": "1e31af503be52da8e07f227a1dcb011faa6a8cdcb5cdd5883f1638e072bf2d4f",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "minimal",
+   "ms": 45205,
+   "finish": "length"
+  },
+  {
+   "purpose": "extract_emergency",
+   "id": "gen-1797841119-q0A86hOct7NDBStJfjfe",
+   "engine": "a292f2dbbdbc6408823b1493d1404e1ec985bb1f9d0420c28b34992932a428db",
+   "sent": "a292f2dbbdbc6408823b1493d1404e1ec985bb1f9d0420c28b34992932a428db",
+   "sameRetryRequest": true,
+   "maxTokens": 6000,
+   "sentMaxTokens": 6000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "minimal",
+   "ms": 48241,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "c98e1e513e84474a180e8e9b114506f9b20879360ce39d79e92fbc29eeb213dc",
+ "player": "\"With you, Edric. Let us get you to your children.\" I lead him back to the mill on the sunny road and listen to his story as we walk.",
+ "actions": "1. GOES — to mill bridge: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\nPEOPLE OF mill bridge (known there; when the story shows people of that place, these are they, by these ids, not new persons; presence only as the story shows it):\n- npc.miller — miller, broad woman in leathers; shared: \"The miller watched the gander lead the flock off the planks to the meal shed and her…\"; away; last seen at mill bridge; may or may not be here now\n- npc.goose_girl — child, girl minding the geese at the mill bridge; away; last seen at mill bridge; may or may not be here now\nTHE ROAD — 45 min to mill bridge on this leg. No visits or discoveries en route. Quiet journey. Carry him through without interruption.\nGO 1: loc.alderwatch.umland.mill_bridge.",
+ "reply": "Edric walked like a man who knew every plank and puddle of the road, and he talked the way he worked — in steady pulls.\n\n\"Geese are ours. Girl minds them, boy minds the girl. Morning path, noon bell, four years.\" He spat, not at anything. \"Two evenings back I heard her call from the trees past the orchard — 'Papa's Tallow,' clear as church. I went in with a lantern and found deer tracks and cold air. She'd been in her cot the whole while. I told myself the river echo'd moved it.\" His jaw worked. \"It learned her off my own yard, likely. She calls it across the casks.\"\n\nTheir mother he did not offer, and Alaric did not ask.\n\nThe mill came up at the quarter past, wheel knocking, and the meal shed stood open to the sun with the geese ranked outside it. The miller leaned on her hooked pole in the doorway, and Ada Tallow saw her father first and hit him at a dead run, the boy a stride behind. He took them both around the middle and went down half a knee under it.\n\n\"Right,\" the miller said, over the noise. \"There's your noon wherry paid for.\"\n\nAcross the wide meadow, at the orchard's shaded edge, something pale stood where the sun stopped — two fingers folding, thumb up, patient as a man memorizing.",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "43e22fa44411c161a0aaf96045fcc349fca4a30c1d750d4e0bc94ae8d5dea805",
+  "turn": 14,
+  "clock": {
+   "minute": 638
+  },
+  "scene": {
+   "at": "loc.alderwatch.marns_yard",
+   "place": "Marn's yard",
+   "present": [
+    "pc",
+    "npc.edric_tallow",
+    "npc.colby"
+   ],
+   "positions": {
+    "npc.edric_tallow": {
+     "band": "ENGAGED",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "npc.edric_tallow": "aware"
+   },
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.edric_tallow": "Edric Tallow",
+   "npc.colby": "Colby"
+  },
+  "attackTargetHere": [
+   "npc.edric_tallow",
+   "npc.colby"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "armor": "starter_light_robes",
+    "weapon": "starter_runebook"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {
+   "npc.voice_lure": "hold"
+  },
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "travel",
+   "leg": 1,
+   "eligible": true,
+   "frame": "travel",
+   "phase": "day",
+   "p": 14,
+   "roll": 54.46,
+   "misses": 2,
+   "open": false,
+   "kind": null,
+   "road": {
+    "minutes": 45,
+    "site": {
+     "after": 3,
+     "type": "wild",
+     "phase": "day",
+     "kind": null
+    },
+    "before": []
+   },
+   "halt": false,
+   "passing": false,
+   "hint": {
+    "src": "C",
+    "type": "agenda",
+    "key": "agenda:npc.edric_tallow@c8ac20e5"
+   }
+  },
+  "known": {
+   "npc.farmer_orchard": {
+    "label": "Farmer",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.voice_lure": {
+    "label": "Cracked Man's Voice Crying For Help, Dri",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.creaturelure_shape": {
+    "label": "Low-Meadow Lure A",
+    "status": "alive"
+   },
+   "npc.goose_kids_1": {
+    "label": "Goose Herders A",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.goose_kids_2": {
+    "label": "Goose Herders B",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.credeer_meadow_1": {
+    "label": "Red Deer A",
+    "status": "alive"
+   },
+   "mon.credeer_meadow_2": {
+    "label": "Red Deer B",
+    "status": "alive"
+   },
+   "mon.credeer_meadow_3": {
+    "label": "Red Deer C",
+    "status": "alive"
+   },
+   "mon.credeer_meadow_4": {
+    "label": "Red Deer D",
+    "status": "alive"
+   },
+   "npc.miller": {
+    "label": "Miller",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.goose_girl": {
+    "label": "Child",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.old_kest": {
+    "label": "Old Kest",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.edric_tallow": {
+    "label": "Edric Tallow",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.crecider_vole_road": {
+    "label": "Cider Vole A",
+    "status": "alive"
+   },
+   "npc.colby": {
+    "label": "Colby",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {}
+ },
+ "after": {
+  "sha256": "1b6f47f46904d03645e99a5ea00d504bd7553a0eafad6a87fe559996f9792d37",
+  "turn": 14,
+  "clock": {
+   "minute": 683
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland.mill_bridge",
+   "place": "mill bridge",
+   "present": [
+    "pc",
+    "npc.miller",
+    "npc.edric_tallow",
+    "npc.goose_girl",
+    "npc.colby"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.miller": "Miller",
+   "npc.edric_tallow": "Edric Tallow",
+   "npc.goose_girl": "Ada Tallow",
+   "npc.colby": "Colby"
+  },
+  "attackTargetHere": [
+   "npc.miller",
+   "npc.edric_tallow",
+   "npc.goose_girl",
+   "npc.colby"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "armor": "starter_light_robes",
+    "weapon": "starter_runebook"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {
+   "npc.voice_lure": "hold"
+  },
+  "encounter": null
+ },
+ "added": [],
+ "joined": [
+  "npc.miller",
+  "npc.goose_girl"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.edric_tallow",
+   "new": false,
+   "present": true,
+   "name": "Edric Tallow",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "cooper",
+    "the children's father, called papa's tal",
+    "walks them out in the morning and comes ",
+    "npc.edric_tallow"
+   ],
+   "traits": "the children's father, called Papa's Tallow, walks them out in the morning and comes back for them at the noon bell",
+   "sheet": {}
+  },
+  {
+   "id": "npc.colby",
+   "new": false,
+   "present": true,
+   "name": "Colby",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "cooper's boy",
+    "boy at the hoop bench in marn's yard, se"
+   ],
+   "traits": "boy at the hoop bench in Marn's yard, sent to tell Marn the noon casks wait",
+   "sheet": {}
+  },
+  {
+   "id": "npc.miller",
+   "new": false,
+   "present": true,
+   "name": "miller",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "miller",
+    "broad woman in leathers, clears flood-st"
+   ],
+   "traits": "broad woman in leathers, clears flood-straw from the sluice grate with a hooked pole",
+   "sheet": {}
+  },
+  {
+   "id": "npc.goose_girl",
+   "new": false,
+   "present": true,
+   "name": "Ada Tallow",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "child",
+    "girl minding the geese at the mill bridg",
+    "ada tallow"
+   ],
+   "traits": "girl minding the geese at the mill bridge",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 7,
+   "type": "offer_line",
+   "rule": "schema",
+   "why": "line 7: unknown line type \"offer_line\""
+  },
+  {
+   "seq": 8,
+   "type": "creature.new",
+   "rule": "world_rule",
+   "why": "creature needs a species that maps to an F1 body-plan anchor (or kind \"npc\")"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.alderwatch.umland.mill_bridge",
+  "atName": "mill bridge",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-6.6-life",
+  "ms": 93446,
+  "repaired": false,
+  "partial": true,
+  "dropped": 1,
+  "emergency": true,
+  "recovery": "empty",
+  "deltas": 6,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": [
+      {
+       "who": "npc.miller",
+       "evidence": "the miller leaned on her hooked pole in the doorway"
+      }
+     ]
+    }
+   },
+   "deltas": [
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.edric_tallow",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 2
+    },
+    {
+     "type": "place.reported",
+     "place": "loc.alderwatch.umland.mill_bridge",
+     "by": null,
+     "how": "seen",
+     "where": null,
+     "false": null,
+     "alaric_here": true,
+     "seq": 3
+    },
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.miller",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": true,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 4
+    },
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.goose_girl",
+     "name": "Ada Tallow",
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 5
+    },
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.colby",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 6
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "cr_pale_lure",
+     "species": "pale figure",
+     "desc": [
+      "stands at the orchard's shaded edge across the meadow, two fingers folding, thumb up"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": true,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 8
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 45205,
+    "finish": "length",
+    "prompt": 11297,
+    "cached": 11264,
+    "completion": 4000,
+    "reasoning": 4000
+   },
+   {
+    "purpose": "extract_emergency",
+    "ms": 48241,
+    "finish": "stop",
+    "prompt": 4829,
+    "cached": 4800,
+    "completion": 4591,
+    "reasoning": 4318
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "npc.colby",
+    "set": {
+     "at": "loc.alderwatch.marns_yard"
+    }
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.alderwatch.umland.mill_bridge",
+    "location": "realm.valedorn_crown",
+    "place": "mill bridge",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.miller",
+    "band": null
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 45,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ]
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "type": "offer_line",
+     "what": "noon wherry passage",
+     "kind": "service",
+     "service": "other",
+     "qty": 1,
+     "price_gold": 0,
+     "said": "There's your noon wherry paid for",
+     "effect": null,
+     "teaches": null,
+     "equipment": null,
+     "base": null,
+     "quality": null,
+     "phase": "firm",
+     "condition": null,
+     "pricing": {
+      "basis": "unknown"
+     },
+     "seq": 7
+    },
+    "rule": "schema",
+    "reason": "line 7: unknown line type \"offer_line\""
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.edric_tallow",
+    "band": null
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "npc.edric_tallow",
+    "set": {
+     "at": "loc.alderwatch.umland.mill_bridge"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "npc.goose_girl",
+    "set": {
+     "name": "Ada Tallow",
+     "known_name": null,
+     "descriptors": [
+      "ada tallow",
+      "child",
+      "girl minding the geese at the mill bridg"
+     ]
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.goose_girl",
+    "band": null
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.colby",
+    "band": null
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "npc.colby",
+    "set": {
+     "at": "loc.alderwatch.umland.mill_bridge"
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "cr_pale_lure",
+     "species": "pale figure",
+     "desc": [
+      "stands at the orchard's shaded edge across the meadow, two fingers folding, thumb up"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": true,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 8
+    },
+    "rule": "world_rule",
+    "reason": "creature needs a species that maps to an F1 body-plan anchor (or kind \"npc\")"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t14.m30.ep",
+     "turn": 14,
+     "minute": 683,
+     "text": "mill bridge: {pc}: \"\"With you, Edric. Let us get you to your children.\" I lead him back to the mill on the sunny road and listen to his story as we walk.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.miller",
+      "npc.edric_tallow",
+      "npc.goose_girl",
+      "npc.colby"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "mill bridge",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 30
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 14,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 2,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    },
+    "halt": false,
+    "hint": "agenda:npc.edric_tallow@c8ac20e5",
+    "hint_used": null
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-6.6-life",
+    "source": "extractor",
+    "ms": 93446,
+    "repaired": false,
+    "deltas": 6,
+    "rejected": 2
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 638,
+   "after": 683
+  },
+  {
+   "path": [
+    "entities",
+    "pc",
+    "location"
+   ],
+   "before": "loc.alderwatch",
+   "after": "realm.valedorn_crown"
+  },
+  {
+   "path": [
+    "entities",
+    "npc.miller",
+    "away"
+   ],
+   "before": {
+    "where": null,
+    "since": 638
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.goose_girl",
+    "name"
+   ],
+   "before": null,
+   "after": "Ada Tallow"
+  },
+  {
+   "path": [
+    "entities",
+    "npc.goose_girl",
+    "descriptors",
+    "2"
+   ],
+   "after": "ada tallow"
+  },
+  {
+   "path": [
+    "entities",
+    "npc.goose_girl",
+    "away"
+   ],
+   "before": {
+    "where": null,
+    "since": 638
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.goose_girl",
+    "known_name"
+   ],
+   "after": null
+  },
+  {
+   "path": [
+    "entities",
+    "npc.edric_tallow",
+    "location"
+   ],
+   "before": "loc.alderwatch",
+   "after": "realm.valedorn_crown"
+  },
+  {
+   "path": [
+    "entities",
+    "npc.edric_tallow",
+    "at"
+   ],
+   "before": "loc.alderwatch.marns_yard",
+   "after": "loc.alderwatch.umland.mill_bridge"
+  },
+  {
+   "path": [
+    "entities",
+    "npc.colby",
+    "location"
+   ],
+   "before": "loc.alderwatch",
+   "after": "realm.valedorn_crown"
+  },
+  {
+   "path": [
+    "entities",
+    "npc.colby",
+    "at"
+   ],
+   "after": "loc.alderwatch.umland.mill_bridge"
+  },
+  {
+   "path": [
+    "scene",
+    "location"
+   ],
+   "before": "loc.alderwatch",
+   "after": "realm.valedorn_crown"
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "Marn's yard",
+   "after": "mill bridge"
+  },
+  {
+   "path": [
+    "scene",
+    "at"
+   ],
+   "before": "loc.alderwatch.marns_yard",
+   "after": "loc.alderwatch.umland.mill_bridge"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "1"
+   ],
+   "before": "npc.edric_tallow",
+   "after": "npc.miller"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "2"
+   ],
+   "before": "npc.colby",
+   "after": "npc.edric_tallow"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "3"
+   ],
+   "after": "npc.goose_girl"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "4"
+   ],
+   "after": "npc.colby"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.edric_tallow"
+   ],
+   "before": {
+    "band": "ENGAGED",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "npc.edric_tallow"
+   ],
+   "before": "aware"
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "3"
+   ],
+   "after": "loc.alderwatch.marns_yard"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.edric_tallow"
+   ],
+   "before": 12,
+   "after": 14
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.colby"
+   ],
+   "before": 13,
+   "after": 14
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.miller"
+   ],
+   "after": 14
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.goose_girl"
+   ],
+   "after": 14
+  },
+  {
+   "path": [
+    "memories",
+    "20"
+   ],
+   "after": {
+    "id": "m.t14.m30.ep",
+    "turn": 14,
+    "minute": 683,
+    "text": "mill bridge: {pc}: \"\"With you, Edric. Let us get you to your children.\" I lead him back to the mill on the sunny road and listen to his story as we walk.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.miller",
+     "npc.edric_tallow",
+     "npc.goose_girl",
+     "npc.colby"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "mill bridge",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 30
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "type": "offer_line",
+     "what": "noon wherry passage",
+     "kind": "service",
+     "service": "other",
+     "qty": 1,
+     "price_gold": 0,
+     "said": "There's your noon wherry paid for",
+     "effect": null,
+     "teaches": null,
+     "equipment": null,
+     "base": null,
+     "quality": null,
+     "phase": "firm",
+     "condition": null,
+     "pricing": {
+      "basis": "unknown"
+     },
+     "seq": 7
+    },
+    "rule": "schema",
+    "reason": "line 7: unknown line type \"offer_line\""
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "1"
+   ],
+   "after": {
+    "item": {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "cr_pale_lure",
+     "species": "pale figure",
+     "desc": [
+      "stands at the orchard's shaded edge across the meadow, two fingers folding, thumb up"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": true,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 8
+    },
+    "rule": "world_rule",
+    "reason": "creature needs a species that maps to an F1 body-plan anchor (or kind \"npc\")"
+   }
+  },
+  {
+   "path": [
+    "pulse",
+    "misses"
+   ],
+   "before": 3,
+   "after": 4
+  },
+  {
+   "path": [
+    "pulse",
+    "counts",
+    "outdoor"
+   ],
+   "before": 2,
+   "after": 3
+  },
+  {
+   "path": [
+    "pulse",
+    "road"
+   ],
+   "before": {
+    "turn": 14,
+    "checks": [
+     [
+      3,
+      null
+     ]
+    ],
+    "encounters": {},
+    "halt": false
+   }
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "npc.miller"
+   ],
+   "before": {
+    "minute": 593
+   }
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "npc.goose_girl"
+   ],
+   "before": {
+    "minute": 593
+   }
+  }
+ ]
+}

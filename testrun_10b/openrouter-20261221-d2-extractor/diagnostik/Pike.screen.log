@@ -1,0 +1,25 @@
+{
+  m: 6,
+  br: '156.0.8078.79',
+  state: 'b79df0abf023fa4e08c45114db223ef987b220938f82f959e7910eff12027d1f',
+  viewport: { width: 1400, height: 1000 }
+}
+{
+  m: 12,
+  br: '156.0.8078.79',
+  state: 'b29760d215f75e393d1d1f137d6d1cf8deac0ddc4db8a0e0ebbea99309f7fa01',
+  viewport: { width: 1400, height: 1000 }
+}
+{
+  m: 20,
+  br: '156.0.8078.79',
+  state: '097b0dc61f81b33142bb663bd95f6ca245c1b3913b36f710020ec0b1314b3567',
+  viewport: { width: 1400, height: 1000 }
+}
+{
+  m: 26,
+  br: '156.0.8078.79',
+  state: '4bc70888578945156042ac74f875f7ee063cff7609e0d6ee1a343806646b8584',
+  viewport: { width: 1400, height: 1000 }
+}
+{ calls: 0 }

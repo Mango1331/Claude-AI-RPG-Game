@@ -1,0 +1,6 @@
+PikeR/tape true 11 3 {
+  inputs: 3,
+  replies: 1,
+  state: '7615d4a7c3e31322e79cef1b6f59d7543383666f0b23b0c67afa5e0a775c2316'
+}
+PikeR/auswertung true 33 messages 0 invalid prefixes { calls: 14, tokens: 15270, usd: 0.000867488 }

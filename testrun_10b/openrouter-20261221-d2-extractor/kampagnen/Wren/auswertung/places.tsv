@@ -1,0 +1,29 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	realm.caelreth	Caelreth	realm		content	start	cael	Caelreth	12		false
+0	0	loc.glassmere	Glassmere	settlement	realm.caelreth	content	start	town.glassmere	Glassmere	6		false
+0	0	loc.glassmere.verge	public roadside verge outside Glassmere	site	loc.glassmere	content	start	cael-06c	Lantern Edge	0		false
+6	16	loc.town.glassmere.0	Noble District · North Lens	district	loc.glassmere	content	atlas	town.glassmere.0	Noble District · North Lens		reported	false
+6	16	loc.town.glassmere.public.civic	Glassmere Town Hall	site	loc.town.glassmere.0	content	atlas	town.glassmere.public.civic	Glassmere Town Hall		reported	false
+6	16	loc.town.glassmere.1	Guild District · High Blue	district	loc.glassmere	content	atlas	town.glassmere.1	Guild District · High Blue		reported	false
+6	16	loc.town.glassmere.public.guard	Glassmere City Watch	site	loc.town.glassmere.1	content	atlas	town.glassmere.public.guard	Glassmere City Watch		reported	false
+6	16	loc.town.glassmere.2	Market District · Prism Row	district	loc.glassmere	content	atlas	town.glassmere.2	Market District · Prism Row		visited	false
+6	16	loc.town.glassmere.at6	Seven Colours	site	loc.town.glassmere.2	content	atlas	town.glassmere.at6	Seven Colours		reported	false
+6	16	loc.town.glassmere.at7	Tin Star	site	loc.town.glassmere.2	content	atlas	town.glassmere.at7	Tin Star		reported	false
+6	16	loc.town.glassmere.at8	Clear Jar	site	loc.town.glassmere.2	content	atlas	town.glassmere.at8	Clear Jar		reported	false
+6	16	loc.town.glassmere.at3.even-edge	Even Edge	site	loc.town.glassmere.2	content	atlas	town.glassmere.at3.even-edge	Even Edge		reported	false
+6	16	loc.town.glassmere.at6.the-felt-strap	The Felt Strap	site	loc.town.glassmere.2	content	atlas	town.glassmere.at6.the-felt-strap	The Felt Strap		reported	false
+6	16	loc.town.glassmere.at10.three-rings	Three Rings	site	loc.town.glassmere.2	content	atlas	town.glassmere.at10.three-rings	Three Rings		reported	false
+6	16	loc.town.glassmere.public.goods	Glassmere General Store	site	loc.town.glassmere.2	content	atlas	town.glassmere.public.goods	Glassmere General Store		reported	false
+6	16	loc.town.glassmere.3	Residential District · Cutters’ Bank	district	loc.glassmere	content	atlas	town.glassmere.3	Residential District · Cutters’ Bank		reported	false
+6	16	loc.town.glassmere.at3	East Light	site	loc.town.glassmere.3	content	atlas	town.glassmere.at3	East Light		reported	false
+6	16	loc.town.glassmere.at11	North Window	site	loc.town.glassmere.3	content	atlas	town.glassmere.at11	North Window		reported	false
+6	16	loc.town.glassmere.4	Academy & Temple District · Low Wick	district	loc.glassmere	content	atlas	town.glassmere.4	Academy & Temple District · Low Wick		reported	false
+6	16	loc.town.glassmere.at2	Blue Academy	site	loc.town.glassmere.4	content	atlas	town.glassmere.at2	Blue Academy		reported	false
+6	16	loc.town.glassmere.at4	Lantern Steps	site	loc.town.glassmere.4	content	atlas	town.glassmere.at4	Lantern Steps		reported	false
+6	16	loc.town.glassmere.public.temple	Glassmere Temple	site	loc.town.glassmere.4	content	atlas	town.glassmere.public.temple	Glassmere Temple		reported	false
+6	16	loc.town.glassmere.public.healer	Glassmere Healer	site	loc.town.glassmere.4	content	atlas	town.glassmere.public.healer	Glassmere Healer		reported	false
+6	16	loc.town.glassmere.public.library	Glassmere Library	site	loc.town.glassmere.4	content	atlas	town.glassmere.public.library	Glassmere Library		reported	false
+8	19	loc.glassmere.mirabel_farrows_apothecary	Mirabel Farrow's apothecary	site	loc.glassmere	reply	reply			8		false
+8	19	loc.glassmere.the_glassworks_on_the_shore	the glassworks on the shore	site	loc.glassmere	reply	reply				reported	false
+8	19	loc.glassmere.the_hunters_exchange_at_the_fishmarket	the hunter's exchange at the fishmarket	site	loc.glassmere	reply	reply				reported	false
+11	29	loc.slatefold	Slatefold	region	realm.caelreth	engine	atlas	cael-07	Slatefold		reported	false

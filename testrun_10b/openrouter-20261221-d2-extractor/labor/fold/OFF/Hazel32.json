@@ -1,0 +1,14 @@
+{
+ "case": "Hazel32",
+ "mode": "OFF",
+ "run": "Hazel",
+ "M": 32,
+ "S": 40,
+ "lines": [
+  79,
+  80
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "missing"
+}

@@ -1,0 +1,3956 @@
+{
+  "total": 392,
+  "byRisk": [
+    38,
+    129,
+    158,
+    67
+  ],
+  "camps": [
+    [
+      "bandit",
+      14
+    ],
+    [
+      "goblin",
+      14
+    ],
+    [
+      "orc",
+      14
+    ]
+  ],
+  "ruins": [
+    [
+      "F",
+      47
+    ],
+    [
+      "E",
+      20
+    ]
+  ],
+  "maxHintEstimate": 79,
+  "results": [
+    {
+      "atlas": "vale-01a",
+      "area": "Crownless Horns",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a stair exposed by a rockfall",
+      "estimate": 71
+    },
+    {
+      "atlas": "vale-01b",
+      "area": "Flint Scree",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "vale-01c",
+      "area": "White Antlers",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "an iron ring under the roots",
+      "estimate": 69
+    },
+    {
+      "atlas": "vale-01d",
+      "area": "Bellwether Run",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-01e",
+      "area": "Thawfold",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a buried flagstone path",
+      "estimate": 67
+    },
+    {
+      "atlas": "vale-02a",
+      "area": "Ringer Pines",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-02b",
+      "area": "White Toll",
+      "risk": 3,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "a line of tiny bells spans the ford",
+      "estimate": 73
+    },
+    {
+      "atlas": "vale-02c",
+      "area": "Morning Fold",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-02d",
+      "area": "Needle Choir",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "vale-03a",
+      "area": "Kingless Heights",
+      "risk": 4,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "hide banners snap above the snow line",
+      "estimate": 74
+    },
+    {
+      "atlas": "vale-03b",
+      "area": "Icefeather",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a boarded shaft",
+      "estimate": 68
+    },
+    {
+      "atlas": "vale-03c",
+      "area": "Snow Tables",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-03d",
+      "area": "Falcon’s Elbow",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-03e",
+      "area": "Copper Wind",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-04a",
+      "area": "Abbots’ Shade",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-04b",
+      "area": "Candle Lea",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-04c",
+      "area": "Tithe Bends",
+      "risk": 2,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "two different tariffs hang on one nail",
+      "estimate": 71
+    },
+    {
+      "atlas": "vale-04d",
+      "area": "Wickwood",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "vale-04e",
+      "area": "Quiet Chase",
+      "risk": 2,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "briar loops hang at ankle height",
+      "estimate": 70
+    },
+    {
+      "atlas": "vale-05a",
+      "area": "Clovermeet",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-05b",
+      "area": "Wandering Hives",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-05c",
+      "area": "Queensbank",
+      "risk": 2,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "sealed jars bob on a rope across the shallows",
+      "estimate": 73
+    },
+    {
+      "atlas": "vale-05d",
+      "area": "Sweet Briars",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-06a",
+      "area": "Split Gold",
+      "risk": 3,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "bright slag trickles down the scree",
+      "estimate": 73
+    },
+    {
+      "atlas": "vale-06b",
+      "area": "Yellowgrass",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "vale-06c",
+      "area": "Serpent’s Brow",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-06d",
+      "area": "Washer’s Flats",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-06e",
+      "area": "Garnet Rise",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-06f",
+      "area": "Hollow Vein",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "vale-07a",
+      "area": "Stamp Reach",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-07b",
+      "area": "Timber Mile",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "mortar in an uprooted stump",
+      "estimate": 68
+    },
+    {
+      "atlas": "vale-07c",
+      "area": "Ploughwake",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-07d",
+      "area": "Golden Mouth",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-08a",
+      "area": "Pale Wicks",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "vale-08b",
+      "area": "Birch Rush",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "vale-08c",
+      "area": "Sunken Veils",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-08d",
+      "area": "Plank Meadows",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-08e",
+      "area": "Sisters’ Brake",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-09a",
+      "area": "Copper Leaves",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-09b",
+      "area": "Pippin Banks",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-09c",
+      "area": "Bell Vale",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-09d",
+      "area": "Boar Mantle",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "an iron ring under the roots",
+      "estimate": 71
+    },
+    {
+      "atlas": "vale-10a",
+      "area": "Petitioner’s Bank",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-10b",
+      "area": "Three Banners",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-10c",
+      "area": "Silt Tongue",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "vale-10d",
+      "area": "Wax Shade",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "vale-11a",
+      "area": "Roan Fairlands",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-11b",
+      "area": "Mare’s Leap",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-11c",
+      "area": "Feather Brake",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a grassed-over staircase",
+      "estimate": 68
+    },
+    {
+      "atlas": "vale-11d",
+      "area": "Wingwater",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a broken arch above the flood mark",
+      "estimate": 70
+    },
+    {
+      "atlas": "vale-11e",
+      "area": "The High Gallop",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a grassed-over staircase",
+      "estimate": 70
+    },
+    {
+      "atlas": "vale-12a",
+      "area": "Sunless Downs",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-12b",
+      "area": "Badger Banks",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-12c",
+      "area": "White Cuts",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-12d",
+      "area": "Sleeping Lords",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a headless stone lord guards a flight of chalk steps",
+      "estimate": 74
+    },
+    {
+      "atlas": "vale-12e",
+      "area": "Grave Briar",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a line of sunken pillars",
+      "estimate": 70
+    },
+    {
+      "atlas": "vale-13a",
+      "area": "Golden Wake",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-13b",
+      "area": "Hopshade",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "an iron ring under the roots",
+      "estimate": 69
+    },
+    {
+      "atlas": "vale-13c",
+      "area": "Swan Elbow",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "carved slabs in the silt",
+      "estimate": 68
+    },
+    {
+      "atlas": "vale-13d",
+      "area": "Malt Beds",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-13e",
+      "area": "Brewers’ Flood",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "vale-14a",
+      "area": "Raft Mirror",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-14b",
+      "area": "Whisper Canes",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-14c",
+      "area": "Matwater",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-14d",
+      "area": "Blue Veil",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "vale-14e",
+      "area": "Heron Flags",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-15a",
+      "area": "Tithe End",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-15b",
+      "area": "Gauge Fields",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "vale-15c",
+      "area": "Colt Brake",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "vale-15d",
+      "area": "Crown’s Tail",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 70
+    },
+    {
+      "atlas": "vale-15e",
+      "area": "Piergrass",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a broken arch above the flood mark",
+      "estimate": 70
+    },
+    {
+      "atlas": "cael-01a",
+      "area": "Inkblack Ridge",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "cael-01b",
+      "area": "Feather Current",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-01c",
+      "area": "Argent Needles",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "cael-02a",
+      "area": "Blind Facets",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a cut lintel in the scree",
+      "estimate": 70
+    },
+    {
+      "atlas": "cael-02b",
+      "area": "Sandlight",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-02c",
+      "area": "Shard Shelf",
+      "risk": 3,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "mirror flashes trade across the ridge",
+      "estimate": 74
+    },
+    {
+      "atlas": "cael-02d",
+      "area": "Twin Gleam",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "cael-03a",
+      "area": "Bleak Halo",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a stair exposed by a rockfall",
+      "estimate": 71
+    },
+    {
+      "atlas": "cael-03b",
+      "area": "Coldcell Banks",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-03c",
+      "area": "Broken Dial",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-03d",
+      "area": "Snowmelt Cut",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a broken arch above the flood mark",
+      "estimate": 73
+    },
+    {
+      "atlas": "cael-03e",
+      "area": "Thirteenth Shadow",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a cut lintel in the scree",
+      "estimate": 70
+    },
+    {
+      "atlas": "cael-04a",
+      "area": "Still Reflection",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-04b",
+      "area": "Cloudfall",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a door frame swallowed by ivy",
+      "estimate": 71
+    },
+    {
+      "atlas": "cael-04c",
+      "area": "Shining Run",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 70
+    },
+    {
+      "atlas": "cael-04d",
+      "area": "Mastward",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-05a",
+      "area": "Spill Meadows",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-05b",
+      "area": "High Prism",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "cael-05c",
+      "area": "The Waterglass",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "cael-05d",
+      "area": "Singing Banks",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-06a",
+      "area": "Ferryman’s Blue",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-06b",
+      "area": "The Deep Lens",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-06c",
+      "area": "Lantern Edge",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "cael-06d",
+      "area": "Last Glimmer",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 70
+    },
+    {
+      "atlas": "cael-07a",
+      "area": "Broken Leaves",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-07b",
+      "area": "Writer’s Bank",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-07c",
+      "area": "Crow Tables",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a crow drops a tiny glass key down a vent in the slabs",
+      "estimate": 77
+    },
+    {
+      "atlas": "cael-07d",
+      "area": "Grey Margin",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a grassed-over staircase",
+      "estimate": 68
+    },
+    {
+      "atlas": "cael-08a",
+      "area": "Silken Arch",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-08b",
+      "area": "Dyers’ Stretch",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "cael-08c",
+      "area": "Spindle Wood",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "mortar in an uprooted stump",
+      "estimate": 68
+    },
+    {
+      "atlas": "cael-08d",
+      "area": "Indigo Crown",
+      "risk": 3,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "blue smoke stains the undersides of leaves",
+      "estimate": 75
+    },
+    {
+      "atlas": "cael-09a",
+      "area": "Evening Pens",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-09b",
+      "area": "Readers’ Bend",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "cael-09c",
+      "area": "Meridian Fields",
+      "risk": 2,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "measuring stakes have been sharpened into spears",
+      "estimate": 74
+    },
+    {
+      "atlas": "cael-09d",
+      "area": "Silver Balance",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "cael-10a",
+      "area": "Message Hill",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-10b",
+      "area": "Glass Fox Rise",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-10c",
+      "area": "Empty Seal",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-10d",
+      "area": "Twilight Downs",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-11a",
+      "area": "Loom Bends",
+      "risk": 2,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "cut dye cords catch on a submerged cart",
+      "estimate": 72
+    },
+    {
+      "atlas": "cael-11b",
+      "area": "Bobbin Rise",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "cael-11c",
+      "area": "Thimble Down",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-11d",
+      "area": "Swift Threads",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-12a",
+      "area": "Red Claws",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-12b",
+      "area": "Warm Greens",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "cael-12c",
+      "area": "Steam Rushes",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-12d",
+      "area": "Twin Gardens",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a broken arch above the flood mark",
+      "estimate": 70
+    },
+    {
+      "atlas": "cael-12e",
+      "area": "The Outer Shell",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-13a",
+      "area": "Bleachers’ Edge",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "cael-13b",
+      "area": "Flaxsea",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "cael-13c",
+      "area": "Partridge Row",
+      "risk": 2,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "oilskins hang on the wrong side of the fence",
+      "estimate": 73
+    },
+    {
+      "atlas": "cael-13d",
+      "area": "Linen Downs",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "cael-14a",
+      "area": "Yew Faces",
+      "risk": 3,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "stripped staves dry on a cliff rack",
+      "estimate": 73
+    },
+    {
+      "atlas": "cael-14b",
+      "area": "White Fold",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "cael-14c",
+      "area": "Stormspines",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "cael-14d",
+      "area": "Pilots’ Chalk",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "cael-14e",
+      "area": "Sunken Horizon",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "cael-15a",
+      "area": "Midnight Stand",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-15b",
+      "area": "Black Current",
+      "risk": 2,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 70
+    },
+    {
+      "atlas": "cael-15c",
+      "area": "The Snake Quills",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "cael-15d",
+      "area": "Ink Boil",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-01a",
+      "area": "Kiln Banks",
+      "risk": 3,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "axe cuts mark the only easy climb",
+      "estimate": 73
+    },
+    {
+      "atlas": "dusk-01b",
+      "area": "Wheelgrass",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "dusk-01c",
+      "area": "The Stag Roads",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-02a",
+      "area": "Gorse Crown",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-02b",
+      "area": "The Quiet Teeth",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-02c",
+      "area": "Tumbled Grey",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "carved slabs in the silt",
+      "estimate": 70
+    },
+    {
+      "atlas": "dusk-02d",
+      "area": "Wolf Steam",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "dusk-03a",
+      "area": "Beacon Stand",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-03b",
+      "area": "The Cold Cuts",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 73
+    },
+    {
+      "atlas": "dusk-03c",
+      "area": "Boar Brow",
+      "risk": 3,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "a wall of hides cuts across the ridge",
+      "estimate": 74
+    },
+    {
+      "atlas": "dusk-03d",
+      "area": "Pitchshadow",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-04a",
+      "area": "Miller’s Run",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-04b",
+      "area": "Scarp Steps",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "dusk-04c",
+      "area": "Plover Reach",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "dusk-04d",
+      "area": "Mossback Rise",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-05a",
+      "area": "Rust Reeds",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-05b",
+      "area": "Sickle Pools",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-05c",
+      "area": "Blind Bells",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 73
+    },
+    {
+      "atlas": "dusk-05d",
+      "area": "Red Hurdles",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-06a",
+      "area": "Black Teeth",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a stair exposed by a rockfall",
+      "estimate": 71
+    },
+    {
+      "atlas": "dusk-06b",
+      "area": "Empty Signal",
+      "risk": 3,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "a hooded flame gives the wrong signal",
+      "estimate": 74
+    },
+    {
+      "atlas": "dusk-06c",
+      "area": "The Divides",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "dusk-06d",
+      "area": "Hewn Hills",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-07a",
+      "area": "Salt Fleece",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-07b",
+      "area": "Crofters’ Run",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-07c",
+      "area": "Shearwind",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "dusk-07d",
+      "area": "Horn Bluff",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "dusk-08a",
+      "area": "The Long Musters",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "dusk-08b",
+      "area": "Spearwater",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-08c",
+      "area": "East Watch Flats",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 73
+    },
+    {
+      "atlas": "dusk-09a",
+      "area": "Red Rind",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a door frame swallowed by ivy",
+      "estimate": 71
+    },
+    {
+      "atlas": "dusk-09b",
+      "area": "Dyer Shade",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-09c",
+      "area": "Two Dark Waters",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-10a",
+      "area": "Turf Beds",
+      "risk": 3,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "tiny shields are stacked between the peat bricks",
+      "estimate": 76
+    },
+    {
+      "atlas": "dusk-10b",
+      "area": "Cold Hearth",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 73
+    },
+    {
+      "atlas": "dusk-10c",
+      "area": "Shelter Fringe",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "dusk-10d",
+      "area": "Candle Slough",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-11a",
+      "area": "Peatbank",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-11b",
+      "area": "Last Pitch",
+      "risk": 4,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "blazing pine knots mark a double watch",
+      "estimate": 74
+    },
+    {
+      "atlas": "dusk-11c",
+      "area": "Empty Coats",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-11d",
+      "area": "Moth Fringe",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a cloud of moths streams out of a sunken arch",
+      "estimate": 75
+    },
+    {
+      "atlas": "dusk-12a",
+      "area": "Raft Shallows",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-12b",
+      "area": "Jawgrass",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-12c",
+      "area": "Eel Tongue",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-12d",
+      "area": "Crossed Reeds",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "dusk-12e",
+      "area": "White Eggs",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "dusk-13a",
+      "area": "Millwake",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-13b",
+      "area": "The Outer Heel",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "dusk-13c",
+      "area": "Sinking Stars",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "dusk-13d",
+      "area": "The Eel Runs",
+      "risk": 3,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "stolen coats hang on the eel poles",
+      "estimate": 73
+    },
+    {
+      "atlas": "dusk-13e",
+      "area": "Net Sands",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-01a",
+      "area": "Frozen Smoke",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-01b",
+      "area": "Fox Vapours",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-01c",
+      "area": "Early Greens",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-01d",
+      "area": "Warm Blanket",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-01e",
+      "area": "Frostbristles",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a boarded shaft",
+      "estimate": 68
+    },
+    {
+      "atlas": "ash-02a",
+      "area": "Bowl Shelves",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-02b",
+      "area": "Vulture Walk",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-02c",
+      "area": "Pale Talons",
+      "risk": 3,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "a pulley lifts saddlebags over the lip",
+      "estimate": 74
+    },
+    {
+      "atlas": "ash-02d",
+      "area": "Pilgrim Rise",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "ash-02e",
+      "area": "White Back",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-02f",
+      "area": "The Last Climb",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a line of sunken pillars",
+      "estimate": 70
+    },
+    {
+      "atlas": "ash-03a",
+      "area": "Long Exhale",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "ash-03b",
+      "area": "Tarnish Run",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a boarded shaft",
+      "estimate": 68
+    },
+    {
+      "atlas": "ash-03c",
+      "area": "Golden Breath",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "ash-03d",
+      "area": "Black Needles",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-03e",
+      "area": "Quiet Springs",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-04a",
+      "area": "Spinners’ Goats",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-04b",
+      "area": "Stripped Crown",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-04c",
+      "area": "Moth Lamps",
+      "risk": 3,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "spades so small they look like spoons scrape the ash",
+      "estimate": 77
+    },
+    {
+      "atlas": "ash-04d",
+      "area": "White Filaments",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-04e",
+      "area": "Sharp Current",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "the steam cuts out at regular intervals above a brass grating",
+      "estimate": 79
+    },
+    {
+      "atlas": "ash-05a",
+      "area": "Ochre Veins",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a stair exposed by a rockfall",
+      "estimate": 71
+    },
+    {
+      "atlas": "ash-05b",
+      "area": "Ray Cliffs",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 73
+    },
+    {
+      "atlas": "ash-05c",
+      "area": "Red Sails",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-05d",
+      "area": "Painted Banks",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-05e",
+      "area": "The Drowned Paint",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "ash-06a",
+      "area": "Elder Boards",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a boarded shaft",
+      "estimate": 68
+    },
+    {
+      "atlas": "ash-06b",
+      "area": "Tusk Heath",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a line of sunken pillars",
+      "estimate": 70
+    },
+    {
+      "atlas": "ash-06c",
+      "area": "Barefoot Tables",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "ash-06d",
+      "area": "The Open Fold",
+      "risk": 2,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "the hurdle posts are forged from salvaged blades",
+      "estimate": 74
+    },
+    {
+      "atlas": "ash-06e",
+      "area": "Witness Edge",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-07a",
+      "area": "Silver Coals",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a stair exposed by a rockfall",
+      "estimate": 71
+    },
+    {
+      "atlas": "ash-07b",
+      "area": "Black Knuckles",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a stair exposed by a rockfall",
+      "estimate": 71
+    },
+    {
+      "atlas": "ash-07c",
+      "area": "Ghost Runnels",
+      "risk": 3,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "hammer blows ring between columns of steam",
+      "estimate": 75
+    },
+    {
+      "atlas": "ash-07d",
+      "area": "Oath Banks",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a channel lined with dressed stone",
+      "estimate": 73
+    },
+    {
+      "atlas": "ash-07e",
+      "area": "Furnace Roots",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-08a",
+      "area": "Dark Polish",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-08b",
+      "area": "The Council Bend",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-08c",
+      "area": "The Guest Lip",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "ash-08d",
+      "area": "Swifts’ Passage",
+      "risk": 2,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "pilgrims’ bowls lie strung on a wire",
+      "estimate": 71
+    },
+    {
+      "atlas": "ash-09a",
+      "area": "Scratch Plains",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-09b",
+      "area": "Obsidian Break",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "ash-09c",
+      "area": "Molten Skin",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-09d",
+      "area": "Gate Shallows",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-09e",
+      "area": "Needle Pool",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "ash-10a",
+      "area": "Shard Chutes",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "ash-10b",
+      "area": "Armour Surf",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-10c",
+      "area": "Basalt Bights",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-10d",
+      "area": "The Wheel Faces",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-11a",
+      "area": "Guest Smoke",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-11b",
+      "area": "Grey Spring",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-11c",
+      "area": "The Goat Runs",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-11d",
+      "area": "Cold Kilns",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-11e",
+      "area": "Soot Boughs",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "ash-12a",
+      "area": "Green Char",
+      "risk": 2,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "a ditch bristles with broken pottery",
+      "estimate": 71
+    },
+    {
+      "atlas": "ash-12b",
+      "area": "Written Earth",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-12c",
+      "area": "Croaking Hill",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-12d",
+      "area": "Lime Shade",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-12e",
+      "area": "Choir Shelf",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "ash-12f",
+      "area": "Potter’s Breath",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "ash-13a",
+      "area": "Smoke Landing",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-13b",
+      "area": "Red Hiss",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-13c",
+      "area": "Thorn Underfoot",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-13d",
+      "area": "Burnished Hide",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-13e",
+      "area": "Singing Treads",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a cut lintel in the scree",
+      "estimate": 70
+    },
+    {
+      "atlas": "ash-14a",
+      "area": "Cloth Dunes",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-14b",
+      "area": "The Drying Fold",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "ash-14c",
+      "area": "Rust Spray",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-14d",
+      "area": "Fleeting Salt",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-15a",
+      "area": "Net Elbow",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "ash-15b",
+      "area": "Echo Steps",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "ash-15c",
+      "area": "Jackal Crest",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-15d",
+      "area": "Windhook",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "ash-15e",
+      "area": "Ashen Cut",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "fang-01a",
+      "area": "Velvet Stand",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "fang-01b",
+      "area": "Hart Fordlands",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "fang-01c",
+      "area": "The Long Tufts",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "fang-01d",
+      "area": "Shed Crown",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-02a",
+      "area": "Stag Faces",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-02b",
+      "area": "The Running Backs",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-02c",
+      "area": "First Sip",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-02d",
+      "area": "The Thirsting Herd",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "mortar in an uprooted stump",
+      "estimate": 71
+    },
+    {
+      "atlas": "fang-03a",
+      "area": "Rook Yews",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-03b",
+      "area": "The High Eaves",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-03c",
+      "area": "Featherstone",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-03d",
+      "area": "Raven Rill",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-04a",
+      "area": "Cloud Fur",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-04b",
+      "area": "High Canopies",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-04c",
+      "area": "Fog Runnels",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a broken arch above the flood mark",
+      "estimate": 73
+    },
+    {
+      "atlas": "fang-04d",
+      "area": "The Woven Rains",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-05a",
+      "area": "Wolf Stairs",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-05b",
+      "area": "The Hanging Bends",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "fang-05c",
+      "area": "Climbing Shade",
+      "risk": 3,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "a basket rises into the branches on a hidden cord",
+      "estimate": 77
+    },
+    {
+      "atlas": "fang-05d",
+      "area": "Weightless Boughs",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-06a",
+      "area": "Wind Broods",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-06b",
+      "area": "Black Flight",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "fang-06c",
+      "area": "Upturned Spires",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "fang-06d",
+      "area": "The Seal Ledges",
+      "risk": 4,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "a pulley hauls full barrels up the face",
+      "estimate": 74
+    },
+    {
+      "atlas": "fang-07a",
+      "area": "Quiet Fingers",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-07b",
+      "area": "Night Root",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-07c",
+      "area": "The Silent Sow",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a door frame swallowed by ivy",
+      "estimate": 71
+    },
+    {
+      "atlas": "fang-08a",
+      "area": "The Listening Wood",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-08b",
+      "area": "Rootbound",
+      "risk": 3,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "a purse dangles as bait above a root snare",
+      "estimate": 75
+    },
+    {
+      "atlas": "fang-08c",
+      "area": "Shade of Guests",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "fang-09a",
+      "area": "The Bean Rains",
+      "risk": 2,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "a ladder retracts under the hedge",
+      "estimate": 70
+    },
+    {
+      "atlas": "fang-09b",
+      "area": "Bright Current",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "fang-09c",
+      "area": "White Tracks",
+      "risk": 2,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "a stolen brand smoulders in a furrow",
+      "estimate": 71
+    },
+    {
+      "atlas": "fang-09d",
+      "area": "Sunward Clearings",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "fang-10a",
+      "area": "Skinwash",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-10b",
+      "area": "Salt Needles",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a door frame swallowed by ivy",
+      "estimate": 71
+    },
+    {
+      "atlas": "fang-10c",
+      "area": "The Dry Wind",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-10d",
+      "area": "Bear Sound",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a broken arch above the flood mark",
+      "estimate": 73
+    },
+    {
+      "atlas": "fang-11a",
+      "area": "The Silver Nursery",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-11b",
+      "area": "Chiming Reeds",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-11c",
+      "area": "Floating Fur",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-11d",
+      "area": "Hazel Foot",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-12a",
+      "area": "Winter Apples",
+      "risk": 3,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "tree stumps carry an axe mark and a painted cup",
+      "estimate": 76
+    },
+    {
+      "atlas": "fang-12b",
+      "area": "Elder Shoots",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-12c",
+      "area": "Falling Names",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "fang-12d",
+      "area": "Silver Flight",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a line of sunken pillars",
+      "estimate": 70
+    },
+    {
+      "atlas": "fang-13a",
+      "area": "Shingle Runs",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "fang-13b",
+      "area": "Long Sleep",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "roots have prised a row of paving stones loose",
+      "estimate": 75
+    },
+    {
+      "atlas": "fang-13c",
+      "area": "Honey Tongue",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-14a",
+      "area": "Cradle Shelf",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "fang-14b",
+      "area": "The Otter Bluffs",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "nord-01a",
+      "area": "The Last Needles",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-01b",
+      "area": "Northern Pads",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "nord-01c",
+      "area": "Salt Licks",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "nord-02a",
+      "area": "Bent Nails",
+      "risk": 3,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "a nail trap lies buried under shingle",
+      "estimate": 74
+    },
+    {
+      "atlas": "nord-02b",
+      "area": "Timber Tides",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "nord-02c",
+      "area": "Petrel Heights",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a line of sunken pillars",
+      "estimate": 70
+    },
+    {
+      "atlas": "nord-03a",
+      "area": "Bear Tracks",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-03b",
+      "area": "Warm Sound",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "nord-03c",
+      "area": "Bone Cliffs",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "nord-04a",
+      "area": "Wool Clouds",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a bell rope hangs frozen into a split in the ice",
+      "estimate": 76
+    },
+    {
+      "atlas": "nord-04b",
+      "area": "String Ridges",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a cut lintel in the scree",
+      "estimate": 70
+    },
+    {
+      "atlas": "nord-04c",
+      "area": "High Fleece",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "nord-04d",
+      "area": "Snow Posts",
+      "risk": 4,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "horn calls echo between the ridge posts",
+      "estimate": 74
+    },
+    {
+      "atlas": "nord-05a",
+      "area": "Diver’s End",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-05b",
+      "area": "Bright Waters",
+      "risk": 3,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "small saws cut a chain of narrow channels",
+      "estimate": 75
+    },
+    {
+      "atlas": "nord-05c",
+      "area": "Black Fins",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "nord-05d",
+      "area": "Kinshore",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "nord-06a",
+      "area": "Ashen Thaw",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "nord-06b",
+      "area": "Frost Burrows",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "nord-06c",
+      "area": "Cinder Firn",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-06d",
+      "area": "The Cold Ribs",
+      "risk": 4,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "ice blocks form a double breastwork",
+      "estimate": 73
+    },
+    {
+      "atlas": "nord-07a",
+      "area": "Tusk Pools",
+      "risk": 3,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "sled tracks turn back without the draft team",
+      "estimate": 75
+    },
+    {
+      "atlas": "nord-07b",
+      "area": "Bowstrings",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "nord-07c",
+      "area": "The Silent Harp",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "carved slabs in the silt",
+      "estimate": 70
+    },
+    {
+      "atlas": "nord-07d",
+      "area": "Blue Resonance",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a broken arch above the flood mark",
+      "estimate": 73
+    },
+    {
+      "atlas": "nord-08a",
+      "area": "Branching Ice",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a stair exposed by a rockfall",
+      "estimate": 71
+    },
+    {
+      "atlas": "nord-08b",
+      "area": "The Deep Chord",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "nord-08c",
+      "area": "White Wing",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a boarded shaft",
+      "estimate": 68
+    },
+    {
+      "atlas": "nord-08d",
+      "area": "Fallen Snowline",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-09a",
+      "area": "Sunlit Horns",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-09b",
+      "area": "Starwater",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-09c",
+      "area": "Milkflow",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "nord-10a",
+      "area": "Foxfire Stand",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "a door frame swallowed by ivy",
+      "estimate": 71
+    },
+    {
+      "atlas": "nord-10b",
+      "area": "Summer Needles",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "nord-10c",
+      "area": "Candle Melt",
+      "risk": 3,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "lamp flames wink in the hollow pines",
+      "estimate": 74
+    },
+    {
+      "atlas": "nord-11a",
+      "area": "The Fence Posts",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-11b",
+      "area": "Pale Meadows",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-11c",
+      "area": "Wormglass",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-11d",
+      "area": "Milk Teeth",
+      "risk": 4,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a boarded shaft",
+      "estimate": 68
+    },
+    {
+      "atlas": "nord-12a",
+      "area": "Hanging Masts",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-12b",
+      "area": "The Gale Teeth",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "nord-12c",
+      "area": "Woolly Cradle",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "a cut lintel in the scree",
+      "estimate": 70
+    },
+    {
+      "atlas": "nord-13a",
+      "area": "Warm Moss",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "nord-13b",
+      "area": "Shaggy Back",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "sued-01a",
+      "area": "Old Folds",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "sued-01b",
+      "area": "Fox Pastures",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-01c",
+      "area": "Fleece Fields",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "sued-02a",
+      "area": "Grey Gallop",
+      "risk": 2,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "heavy horse tack clanks behind a screen of hides",
+      "estimate": 74
+    },
+    {
+      "atlas": "sued-02b",
+      "area": "Shade Pastures",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "sued-02c",
+      "area": "The Brine Runs",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "sued-03a",
+      "area": "High Banners",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "sued-03b",
+      "area": "Harrier Bank",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-03c",
+      "area": "Wind Shadow",
+      "risk": 2,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "a low kite carries a sentry whistle",
+      "estimate": 71
+    },
+    {
+      "atlas": "sued-04a",
+      "area": "Long Chalk",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "E",
+      "sign": "waves boom below a chalk stair worn down by salt carts",
+      "estimate": 77
+    },
+    {
+      "atlas": "sued-04b",
+      "area": "White Draft",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "sued-04c",
+      "area": "Kiln Grass",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-05a",
+      "area": "Salt Oaks",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-05b",
+      "area": "Green Brine",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-05c",
+      "area": "Skin of Salt",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "carved slabs in the silt",
+      "estimate": 70
+    },
+    {
+      "atlas": "sued-05d",
+      "area": "Pale Hoppers",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "sued-06a",
+      "area": "Two Tails",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 62
+    },
+    {
+      "atlas": "sued-06b",
+      "area": "Windward Hay",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "sued-06c",
+      "area": "The Velvet Chase",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "sued-07a",
+      "area": "Silty Spans",
+      "risk": 2,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "an extra chain crosses the shallows",
+      "estimate": 71
+    },
+    {
+      "atlas": "sued-07b",
+      "area": "Seed Mile",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "sued-07c",
+      "area": "The Weighfields",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "sued-08a",
+      "area": "Split Flood",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "sued-08b",
+      "area": "Shell Shade",
+      "risk": 3,
+      "field": "ruin",
+      "kind": null,
+      "rank": "F",
+      "sign": "carved slabs in the silt",
+      "estimate": 70
+    },
+    {
+      "atlas": "sued-08c",
+      "area": "Sill Pools",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-08d",
+      "area": "Dancing Mud",
+      "risk": 3,
+      "field": "camp",
+      "kind": "goblin",
+      "rank": null,
+      "sign": "webbed footprints end at a reed screen",
+      "estimate": 74
+    },
+    {
+      "atlas": "sued-09a",
+      "area": "White Fans",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-09b",
+      "area": "The Buried Mouth",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "sued-09c",
+      "area": "Pincer Coast",
+      "risk": 3,
+      "field": "camp",
+      "kind": "orc",
+      "rank": null,
+      "sign": "a barricade of carapaces overlooks the tide line",
+      "estimate": 76
+    },
+    {
+      "atlas": "sued-10a",
+      "area": "Rinsewater",
+      "risk": 2,
+      "field": "camp",
+      "kind": "bandit",
+      "rank": null,
+      "sign": "dyed fleeces conceal a flat-bottomed skiff",
+      "estimate": 72
+    },
+    {
+      "atlas": "sued-10b",
+      "area": "Bale Sands",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-11a",
+      "area": "Bitter Run",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "sued-11b",
+      "area": "Glowing Wash",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    },
+    {
+      "atlas": "sued-11c",
+      "area": "Sun Pans",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-12a",
+      "area": "The Lost Calls",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-12b",
+      "area": "Letter Banks",
+      "risk": 1,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 43
+    },
+    {
+      "atlas": "sued-12c",
+      "area": "Bent Crowns",
+      "risk": 2,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 39
+    },
+    {
+      "atlas": "sued-13a",
+      "area": "The Singing Reef",
+      "risk": 4,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 64
+    },
+    {
+      "atlas": "sued-13b",
+      "area": "Seed Flats",
+      "risk": 3,
+      "field": null,
+      "kind": null,
+      "rank": null,
+      "sign": null,
+      "estimate": 42
+    }
+  ]
+}

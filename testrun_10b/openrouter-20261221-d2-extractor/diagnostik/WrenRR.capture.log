@@ -1,0 +1,6 @@
+WrenRR/tape false 33 6 {
+  inputs: 6,
+  replies: 4,
+  state: 'fb86c24955ef65308028b1352878a0b9f3bd548213ff67335f93a303b0f78ac1'
+}
+WrenRR/auswertung false 59 messages 0 invalid prefixes { calls: 42, tokens: 62465, usd: 0.0039007139999999996 }

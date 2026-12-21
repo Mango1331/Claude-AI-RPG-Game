@@ -1,0 +1,1005 @@
+{
+ "case": "Ford26",
+ "mode": "old",
+ "run": "Ford",
+ "M": 26,
+ "S": 47,
+ "lines": [
+  68,
+  69
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "partial",
+ "checks": {
+  "reload": true,
+  "exactOriginal": true,
+  "duplicateBlocked": true,
+  "rereadReplaces": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797834677-lIEnazFIrCLuIOtzACEo",
+   "engine": "2eb8a30eb6cccf114de4982e73bf1be6f06f31c9f7d8210f8e6a59c18f37491a",
+   "sent": "2eb8a30eb6cccf114de4982e73bf1be6f06f31c9f7d8210f8e6a59c18f37491a",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 25325,
+   "providerMs": 24680,
+   "finish": "length"
+  },
+  {
+   "purpose": "extract_emergency",
+   "id": "gen-1797834702-Ky4XPvBhltM3fbySlC4O",
+   "engine": "79428860be46575410b218ed0f7e7cd203b70debfd94bc532dbbaeb671781aaa",
+   "sent": "79428860be46575410b218ed0f7e7cd203b70debfd94bc532dbbaeb671781aaa",
+   "sameRetryRequest": true,
+   "maxTokens": 6000,
+   "sentMaxTokens": 6000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 8485,
+   "providerMs": 8366,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "7dced3706a90ccd1c3bd9dbe335c72637961651997922ea2c0064ac7df7d2e08",
+ "player": "“The knife is in my pack, Beal. I’ll turn it over to the watch.” I look up from the fire to see who is at the gate.",
+ "actions": "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response.",
+ "reply": "Beal took the news of the knife with a small nod, as if that too were only proper, and said nothing more about it.\n\nThe gate was the gate before it was anyone: a shadow across the yard cobbles, then Gethin coming through it at a walk, and behind him two figures in the watch's grey-and-rust — one a broad young man with a bill-hook slung on his back, the other a short, square woman with grey shot through her braid and a serjeant's knot of cord at her shoulder. Her boots found the yard like she had walked it before.\n\n\"Salter,\" she said, by way of nothing. She looked at Beal. \"Yours?\"\n\n\"Not my people. His.\" Beal tipped his head. \"Came in and said it himself, Serjeant. Killed a man on the orchard track, knifepoint on him first, he says. Body's where he left it.\"\n\nSalter's eyes went over Alaric once — the road dust, the scorch-mark, the hands — the same pass Beal had made, and quicker. \"Knife,\" she said.\n\nHe fetched it from his pack. She took it with a folded cloth, never touching the steel, turned it to the light, and looked at the edge and the grip for a long moment. Then she wrapped it, tied the cloth, and chalked a mark on it from a stick she kept in her cuff.\n\n\"Your mark's on this, and the yard's seen you hand it. That's worth more than you'd think.\" She put the bundle under her arm and turned toward the gate. \"Walk me up the track. Show me where he stood, and where you stood. You'll say it again where he's lying, and I'll write down what you don't change.\"\n\nShe was already moving.",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "f33985cb248438672459a4e885269bcefa67f0ef8e6c13f40e85263cd1bacb66",
+  "turn": 12,
+  "clock": {
+   "minute": 616
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland.coopers_yard",
+   "place": "cooper's yard",
+   "present": [
+    "pc",
+    "npc.beal"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.beal": "Beal"
+  },
+  "attackTargetHere": [
+   "npc.beal"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 2,
+   "xp": 20,
+   "gold": 50,
+   "hp": 84,
+   "mp": 31,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.enc_t6.npc_bandit_road_1.1": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [
+   "npc.bandit_road_1"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 18,
+   "roll": 70.78,
+   "misses": 3,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "npc.bandit_road_1": {
+    "label": "Bandit",
+    "status": "dead",
+    "template": "laborer"
+   },
+   "npc.beal": {
+    "label": "Beal",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.gethin": {
+    "label": "Cooper's Hand",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.serjeant_salter": {
+    "label": "Serjeant Salter",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.loot.enc_t6.npc_bandit_road_1.1": {
+    "name": "Long knife",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "7dced3706a90ccd1c3bd9dbe335c72637961651997922ea2c0064ac7df7d2e08",
+  "turn": 12,
+  "clock": {
+   "minute": 616
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland.coopers_yard",
+   "place": "cooper's yard",
+   "present": [
+    "pc",
+    "npc.beal",
+    "npc.gethin",
+    "npc.serjeant_salter"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.serjeant_salter"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.beal": "Beal",
+   "npc.gethin": "Cooper's Hand",
+   "npc.serjeant_salter": "Serjeant Salter"
+  },
+  "attackTargetHere": [
+   "npc.beal",
+   "npc.gethin",
+   "npc.serjeant_salter"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 2,
+   "xp": 20,
+   "gold": 50,
+   "hp": 84,
+   "mp": 31,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.enc_t6.npc_bandit_road_1.1": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [
+   "npc.bandit_road_1",
+   "npc.npcorchard_dead"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "npc.npcorchard_dead"
+ ],
+ "joined": [
+  "npc.gethin",
+  "npc.serjeant_salter"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.beal",
+   "new": false,
+   "present": true,
+   "name": "Beal",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "cooper",
+    "aproned",
+    "chalk in hand",
+    "keeps the yard",
+    "careful, not unfriendly"
+   ],
+   "traits": "aproned, chalk in hand, keeps the yard, careful, not unfriendly",
+   "sheet": {}
+  },
+  {
+   "id": "npc.gethin",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "cooper's hand",
+    "younger man",
+    "works in beal's yard"
+   ],
+   "traits": "younger man, works in Beal's yard",
+   "sheet": {}
+  },
+  {
+   "id": "npc.serjeant_salter",
+   "new": false,
+   "present": true,
+   "name": "Serjeant Salter",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "watch serjeant",
+    "npc.salter"
+   ],
+   "traits": "short, square woman, grey shot through her braid, serjeant's knot of cord at her shoulder",
+   "sheet": {}
+  },
+  {
+   "id": "npc.npcorchard_dead",
+   "new": true,
+   "present": false,
+   "name": null,
+   "kind": "npc",
+   "status": "dead",
+   "template": "commoner",
+   "descriptors": [
+    "the man alaric killed on the orchard tra",
+    "npc.orchard_dead"
+   ],
+   "traits": "the man Alaric killed on the orchard track",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 2,
+   "type": "person.new",
+   "rule": "ambient",
+   "why": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.alderwatch.umland.coopers_yard",
+  "atName": "cooper's yard",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-6.6-life",
+  "ms": 33810,
+  "repaired": false,
+  "partial": true,
+  "dropped": 0,
+  "emergency": true,
+  "recovery": "empty",
+  "deltas": 6,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "type": "person",
+     "ref": "npc.gethin",
+     "id": null,
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": [
+      "comes through the yard gate at a walk"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 1
+    },
+    {
+     "type": "person",
+     "ref": "npc.watchman_billhook",
+     "id": null,
+     "name": null,
+     "role": "watchman",
+     "trade": null,
+     "desc": [
+      "broad young man in the watch's grey-and-rust, bill-hook slung on his back"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 2
+    },
+    {
+     "type": "person",
+     "ref": "npc.salter",
+     "id": null,
+     "name": "Salter",
+     "role": "watch serjeant",
+     "trade": null,
+     "desc": [
+      "short, square woman, grey shot through her braid, serjeant's knot of cord at her shoulder"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": true,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 3
+    },
+    {
+     "type": "object.mark",
+     "object": "obj.loot.enc_t6.npc_bandit_road_1.1",
+     "mark": "wrapped in cloth and chalked with her mark",
+     "by": "npc.salter",
+     "seq": 4
+    },
+    {
+     "type": "person",
+     "ref": "npc.orchard_dead",
+     "id": null,
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": [
+      "the man Alaric killed on the orchard track"
+     ],
+     "here": false,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": true,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 5
+    },
+    {
+     "type": "dead",
+     "who": "npc.orchard_dead",
+     "how": "killed by Alaric on the orchard track, knifepoint on him first; body left where it fell",
+     "seq": 6
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 25325,
+    "finish": "length",
+    "prompt": 10772,
+    "completion": 4000
+   },
+   {
+    "purpose": "extract_emergency",
+    "ms": 8485,
+    "finish": "stop",
+    "prompt": 4304,
+    "completion": 1430
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.gethin",
+    "band": null
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 2,
+     "type": "person.new",
+     "ref": "npc.watchman_billhook",
+     "aliases": [],
+     "name": null,
+     "role": "watchman",
+     "desc": [
+      "broad young man in the watch's grey-and-rust, bill-hook slung on his back"
+     ],
+     "present": true,
+     "at": null,
+     "home": null,
+     "armed": null,
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "npc.serjeant_salter",
+    "set": {
+     "traits": "short, square woman, grey shot through her braid, serjeant's knot of cord at her shoulder"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.serjeant_salter",
+    "band": null
+   }
+  },
+  {
+   "t": "scene.tactical",
+   "d": {
+    "id": "npc.serjeant_salter",
+    "relevant": true,
+    "threat": false
+   }
+  },
+  {
+   "t": "object.marked",
+   "d": {
+    "id": "obj.loot.enc_t6.npc_bandit_road_1.1",
+    "mark": "wrapped in cloth and chalked with her mark",
+    "by": "npc.serjeant_salter",
+    "turn": 12
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.npcorchard_dead",
+     "kind": "npc",
+     "name": null,
+     "descriptors": [
+      "the man alaric killed on the orchard tra",
+      "npc.orchard_dead"
+     ],
+     "traits": "the man Alaric killed on the orchard track",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "template": "commoner",
+     "met": false
+    }
+   }
+  },
+  {
+   "t": "entity.status",
+   "d": {
+    "id": "npc.npcorchard_dead",
+    "status": "dead"
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_npcorchard_dead.status.cdb61ae3.t12",
+     "s": "npc.npcorchard_dead",
+     "p": "status",
+     "o": "dead",
+     "since": {
+      "turn": 12,
+      "minute": 616
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.7,
+     "hard": true,
+     "source": {
+      "kind": "narration",
+      "msg": 26,
+      "how": "killed by Alaric on the orchard track, knifepoint on him first; body left where it fell"
+     }
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.gethin",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 12,
+    "minute": 616
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.seen.npc.gethin",
+     "turn": 12,
+     "minute": 616,
+     "text": "first saw {pc} at cooper's yard",
+     "who": [
+      "npc.gethin",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.gethin"
+     ],
+     "seen": [
+      "npc.gethin"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "cooper's yard",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.serjeant_salter",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 12,
+    "minute": 616
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.seen.npc.serjeant_salter",
+     "turn": 12,
+     "minute": 616,
+     "text": "first saw {pc} at cooper's yard",
+     "who": [
+      "npc.serjeant_salter",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.serjeant_salter"
+     ],
+     "seen": [
+      "npc.serjeant_salter"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "cooper's yard",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.m26.ep",
+     "turn": 12,
+     "minute": 616,
+     "text": "cooper's yard: {pc}: \"“The knife is in my pack, Beal. I’ll turn it over to the watch.” I look up from the fire to see who is at the gate.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.beal",
+      "npc.gethin",
+      "npc.serjeant_salter"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "cooper's yard",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 26
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 12,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 2,
+     "persons": 1,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-6.6-life",
+    "source": "extractor",
+    "ms": 33810,
+    "repaired": false,
+    "deltas": 6,
+    "rejected": 1
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "entities",
+    "npc.gethin",
+    "away"
+   ],
+   "before": {
+    "where": null,
+    "since": 586
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.serjeant_salter",
+    "traits"
+   ],
+   "before": "",
+   "after": "short, square woman, grey shot through her braid, serjeant's knot of cord at her shoulder"
+  },
+  {
+   "path": [
+    "entities",
+    "npc.npcorchard_dead"
+   ],
+   "after": {
+    "id": "npc.npcorchard_dead",
+    "kind": "npc",
+    "name": null,
+    "descriptors": [
+     "the man alaric killed on the orchard tra",
+     "npc.orchard_dead"
+    ],
+    "traits": "the man Alaric killed on the orchard track",
+    "status": "dead",
+    "location": "realm.valedorn_crown",
+    "template": "commoner",
+    "met": false
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "2"
+   ],
+   "after": "npc.gethin"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "3"
+   ],
+   "after": "npc.serjeant_salter"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.gethin"
+   ],
+   "after": 12
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.serjeant_salter"
+   ],
+   "after": 12
+  },
+  {
+   "path": [
+    "scene",
+    "relevant",
+    "0"
+   ],
+   "after": "npc.serjeant_salter"
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_npcorchard_dead.status.cdb61ae3.t12"
+   ],
+   "after": {
+    "id": "f.npc_npcorchard_dead.status.cdb61ae3.t12",
+    "s": "npc.npcorchard_dead",
+    "p": "status",
+    "o": "dead",
+    "since": {
+     "turn": 12,
+     "minute": 616
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.7,
+    "hard": true,
+    "source": {
+     "kind": "narration",
+     "msg": 26,
+     "how": "killed by Alaric on the orchard track, knifepoint on him first; body left where it fell"
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.gethin"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.gethin",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 12,
+     "minute": 616,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.serjeant_salter"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.serjeant_salter",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 12,
+     "minute": 616,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "10"
+   ],
+   "after": {
+    "id": "m.t12.seen.npc.gethin",
+    "turn": 12,
+    "minute": 616,
+    "text": "first saw {pc} at cooper's yard",
+    "who": [
+     "npc.gethin",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.gethin"
+    ],
+    "seen": [
+     "npc.gethin"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "cooper's yard",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "11"
+   ],
+   "after": {
+    "id": "m.t12.seen.npc.serjeant_salter",
+    "turn": 12,
+    "minute": 616,
+    "text": "first saw {pc} at cooper's yard",
+    "who": [
+     "npc.serjeant_salter",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.serjeant_salter"
+    ],
+    "seen": [
+     "npc.serjeant_salter"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "cooper's yard",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "12"
+   ],
+   "after": {
+    "id": "m.t12.m26.ep",
+    "turn": 12,
+    "minute": 616,
+    "text": "cooper's yard: {pc}: \"“The knife is in my pack, Beal. I’ll turn it over to the watch.” I look up from the fire to see who is at the gate.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.beal",
+     "npc.gethin",
+     "npc.serjeant_salter"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "cooper's yard",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 26
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "seq": 2,
+     "type": "person.new",
+     "ref": "npc.watchman_billhook",
+     "aliases": [],
+     "name": null,
+     "role": "watchman",
+     "desc": [
+      "broad young man in the watch's grey-and-rust, bill-hook slung on his back"
+     ],
+     "present": true,
+     "at": null,
+     "home": null,
+     "armed": null,
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  },
+  {
+   "path": [
+    "objects",
+    "obj.loot.enc_t6.npc_bandit_road_1.1",
+    "marks",
+    "0"
+   ],
+   "after": {
+    "text": "wrapped in cloth and chalked with her mark",
+    "by": "npc.serjeant_salter",
+    "turn": 12
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "npc.serjeant_salter"
+   ],
+   "after": 12
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "npc.serjeant_salter"
+   ],
+   "after": 616
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "npc.gethin"
+   ],
+   "before": {
+    "minute": 586
+   }
+  },
+  {
+   "path": [
+    "end_marks",
+    "npc.npcorchard_dead"
+   ],
+   "after": 2
+  },
+  {
+   "path": [
+    "marks"
+   ],
+   "before": 1,
+   "after": 2
+  }
+ ]
+}

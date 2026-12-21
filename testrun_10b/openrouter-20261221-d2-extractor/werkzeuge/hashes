@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd /workspace/explorer/testrun_10b/openrouter-20261221-d2-extractor
+python - <<'PY'
+from pathlib import Path
+import hashlib
+p=Path('SHA256SUMS')
+p.write_text(''.join(f'{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.as_posix()}\n'for f in sorted(Path('.').rglob('*'))if f.is_file()and f!=p))
+PY
+python werkzeuge/check.py
+sha256sum --quiet -c SHA256SUMS
+python werkzeuge/scan.py

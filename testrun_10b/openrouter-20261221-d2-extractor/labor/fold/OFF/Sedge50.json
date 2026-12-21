@@ -1,0 +1,13 @@
+{
+ "case": "Sedge50",
+ "mode": "OFF",
+ "run": "Sedge",
+ "M": 50,
+ "S": 72,
+ "lines": [
+  130
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "missing"
+}

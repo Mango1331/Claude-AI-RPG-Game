@@ -1,0 +1,14 @@
+run	M	fight	trigger	ambush	order	first	side	kind	target
+Iris	13	enc.t7	player	True	Alaric > Boar A	pc	pc	attack	mon.boar_yearling
+Iris	17	enc.t9	player	False	Old Boar A > Alaric	mon.old_boar	hostile	attack	pc
+Iris	41	enc.t20	player	False	Robber > Alaric	npc.robber_shaft	hostile	attack	pc
+Pike	7	enc.t4	player	True	Alaric > Husk Slime A > Husk Slime B > Husk Slime C	pc	pc	attack	mon.husk_slimes_3
+Pike	27	enc.t13	player	False	River Boar A > Alaric	mon.boar_big	hostile	attack	pc
+Wren	13	enc.t7	player	False	Slate Crow C > Slate Crow B > Slate Crow A > Alaric	mon.slate_crow_pair_2	hostile	attack	pc
+Wren	23	enc.t11	player	True	Alaric > Boar A	pc	pc	attack	mon.wounded_sow
+Wren	31	enc.t15	player	True	Slate Crow B > Slate Crow A > Alaric	pc	pc	attack	mon.foray.14_2
+Wren	43	enc.t20	player	False	Thorn Runner A > Alaric > Wynne	mon.foray.19	hostile	sprint	
+Wren	55	enc.t24	player	False	Alaric > Wynne > Boss Plumb > Goblin Shaman A > Goblin Raider A	pc	pc	move	
+Wren	71	enc.t32	player	True	Alaric > Pond Beaver A > Wynne > Pond Beaver B	pc	pc	attack	mon.foray.31
+Cairn	13	enc.t7	player	False	Mortar Crab B > Mortar Crab A > Alaric	mon.ruin_6589bb8c_c1_l1_e1_2	hostile	attack	pc
+Cairn	29	enc.t14	player	True	Nine Keys > Alaric	pc	pc	attack	mon.ruin_6589bb8c_c1_l1_e2

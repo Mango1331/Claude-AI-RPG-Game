@@ -1,0 +1,1542 @@
+{
+ "case": "Cliff54",
+ "mode": "L4",
+ "retryMode": "L4R",
+ "run": "Cliff",
+ "M": 54,
+ "S": 79,
+ "lines": [
+  124
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "partial",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true,
+  "rereadReplaces": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840430-7RU0E84XgZwrT1qnZ5uh",
+   "engine": "29a480a31582d2ede73f17b3de276d27251798116fd0df3358b032d97d7d6486",
+   "sent": "29a480a31582d2ede73f17b3de276d27251798116fd0df3358b032d97d7d6486",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 53421,
+   "finish": "length"
+  },
+  {
+   "purpose": "extract_emergency",
+   "id": "gen-1797840869-V8b14s9SotTX2X7BMHPj",
+   "engine": "773d46e3c4d997811966ea175b31256f52c68135971a99f378d35941cdc690b2",
+   "sent": "773d46e3c4d997811966ea175b31256f52c68135971a99f378d35941cdc690b2",
+   "sameRetryRequest": true,
+   "maxTokens": 6000,
+   "sentMaxTokens": 6000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 40958,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "80629b34ba7e911462d63cdb2498efb6c79f28f370a3185adbdd65eb716c39b9",
+ "player": "I head for Raft Shallows, keeping out of sight.",
+ "actions": "1. GOES — to Raft Shallows: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\nSNEAKING TRAVEL — movement and its approach are one action. Travel normally until the actual established destination is reached; no hiding or Detection roll at the source or an earlier interruption. Detection is PENDING: the engine checks against actual occupants after confirmed arrival and Dungeon population. A blocked way stays blocked. Do not invent discovery, guaranteed concealment, Ambush, further movement or an attack before the check.\nTHE ROAD — 160 min to Raft Shallows on this leg. No visits or discoveries en route. PULSE at +131 min (day, wild) — a MEETING: people or creatures of this place who do not attack him (travellers, locals, an animal, someone who wants something of him). In passing only. No turn aside, action or trade. Continue to Raft Shallows in this reply.\nGO 1: loc.raft_shallows.\nHUD SELECTION (the engine's record of his choice, not his words): \"Travel Raft Shallows · arrive quietly\"",
+ "reply": "They left in the grey before the sun, Wenna locking the chain behind them and setting the loaded basket on his shoulder without asking. The eels smelled of smoke and sweet sedge. She took the ridge path as far as it ran, then brought them down through the alders to the water path, and the ground turned to shingle underfoot exactly where she'd said it would.\n\nThe crawler was there. It lay along the gravel bar like a beached punt, plates the colour of wet slate, legs folded under it, the neighbour's pike half swallowed and a crust of mud dried on its back. Its mouth-parts worked once in its sleep with a click of gravel on gravel, and Wenna put a hand flat on the basket and slowed him to her pace without a word. They passed it a spear's length off the water's edge, on the wet stones where its legs couldn't reach, and she didn't breathe easy again until the bar bent away behind them.\n\nPast the ford country the path climbed a little, and that was where the runners came at them — two men, pack-laden, coming down the slope with the loose-kneed hurry of people who'd been walking fast for a long time. The nearer one dropped his pack to shout the warning before he'd properly seen them.\n\n\"Something killed up the valley — you hear that? The cry?\"\n\n\"That was a horn,\" said the other, catching up, wheezing. \"Somebody blowing a horn. There's a difference, Ewan, and you'd know it if you'd ever—\"\n\n\"Horn or cry, keep your eyes open.\" Ewan retrieved his pack without waiting for an answer, nodded once at Wenna, once at the basket on the stranger's shoulder, and took the path on down toward Two Dark Waters at the same hard pace. His companion gave Alaric a longer look — a fair look at the sword, then the bandaged arm — and hurried after him. In a minute the alders had them both.\n\nWenna spat into the shallows. \"Ewan Birtwhistle. Sells more news than he buys.\" She said nothing else about it, and the path went on.\n\nRaft Shallows opened out an hour later: the lake flat and bright under the risen sun, the landing of lashed logs sticking out into water clear as window glass, a fish-drying frame, a bark-roofed shed with its door on a rope. Along the near shore the reeds grew in islands, some of them pale and strangely neat, stripped a hand's breadth above the waterline, and a low hissing came off the water where the wind moved through them.\n\nWenna walked out onto the landing planks and stamped twice, testing. \"Dakin's not about.\" She looked at the sun, then at the pale reed islands, and set her back against the shed wall. \"Now then, Alaric. Quiet as it is, I've sold eel on this landing to worse listeners than none.\"",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "fbf64761b894e9b8efe8b0802c66b77712c2083fce6b8802928a9fe0e3209ec8",
+  "turn": 24,
+  "clock": {
+   "minute": 1800
+  },
+  "scene": {
+   "at": "loc.two_dark_waters.reed_thatched_turf_walled_hut",
+   "place": "Reed-thatched turf-walled hut",
+   "present": [
+    "pc",
+    "npc.personeel_woman"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.personeel_woman"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.personeel_woman": "Wenna"
+  },
+  "attackTargetHere": [
+   "npc.personeel_woman"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 3,
+   "xp": 240,
+   "gold": 50,
+   "hp": 105,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 1,
+    "obj.loot.scree_adder.venom.f": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2",
+   "mon.crscree_adder_1"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "travel",
+   "leg": 1,
+   "eligible": true,
+   "frame": "travel",
+   "phase": "day",
+   "p": 20,
+   "roll": 1.87,
+   "misses": 8,
+   "open": true,
+   "kind": "meeting",
+   "encounter": {
+    "land": "dusk",
+    "family": "flight",
+    "variant": 1,
+    "tone": "neutral"
+   },
+   "road": {
+    "minutes": 160,
+    "site": {
+     "after": 131,
+     "type": "wild",
+     "phase": "day",
+     "kind": "meeting"
+    },
+    "before": []
+   },
+   "halt": false,
+   "passing": true,
+   "cue": "mistake"
+  },
+  "known": {
+   "mon.husk_slimes_1": {
+    "label": "Husk Slime A",
+    "status": "dead"
+   },
+   "mon.husk_slimes_2": {
+    "label": "Husk Slime B",
+    "status": "dead"
+   },
+   "npc.woman_shed": {
+    "label": "Horsfall",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.annel": {
+    "label": "Annel",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.crscree_adder_1": {
+    "label": "Scree Adder A",
+    "status": "dead"
+   },
+   "npc.personeel_woman": {
+    "label": "Wenna",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.dakin_smallwood": {
+    "label": "Dakin Smallwood",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.loot.husk_slime.gel.f": {
+    "name": "F-Rank Husk Slime Gel",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 3
+   },
+   "obj.t22.pale_cast_adder_skin": {
+    "name": "pale cast adder skin",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.skin.f": {
+    "name": "F-Rank Scree Adder Skin",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.fang.f": {
+    "name": "F-Rank Scree Adder Fang",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.venom.f": {
+    "name": "F-Rank Scree Adder Venom Sac",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t44.two_split_eels_and_a_heel_of_dark_bread": {
+    "name": "two split eels and a heel of dark bread",
+    "holder": {
+     "loc": "loc.two_dark_waters.reed_thatched_turf_walled_hut"
+    },
+    "qty": 1
+   },
+   "obj.t44.stoppered_clay_pot_of_salve": {
+    "name": "stoppered clay pot of salve",
+    "holder": {
+     "entity": "npc.personeel_woman"
+    },
+    "qty": 1
+   },
+   "obj.t48.woven_basket_of_split_eel": {
+    "name": "woven basket of split eel",
+    "holder": {
+     "loc": "loc.two_dark_waters.reed_thatched_turf_walled_hut"
+    },
+    "qty": 1
+   },
+   "obj.npc.personeel_woman.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.personeel_woman"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "d0f6f6b075a5f6efcd5f7ce5c5a8c22596b4b133a469286cd746db6887492a5b",
+  "turn": 24,
+  "clock": {
+   "minute": 1960
+  },
+  "scene": {
+   "at": "loc.raft_shallows",
+   "place": "Raft Shallows",
+   "present": [
+    "pc",
+    "npc.personeel_woman",
+    "mon.crawler"
+   ],
+   "positions": {
+    "npc.personeel_woman": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.crawler": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.crawler": "aware"
+   },
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.personeel_woman": "Wenna",
+   "mon.crawler": "Shingle Crawler A"
+  },
+  "attackTargetHere": [
+   "npc.personeel_woman",
+   "mon.crawler"
+  ],
+  "tacticalHere": [
+   "mon.crawler"
+  ],
+  "pc": {
+   "level": 3,
+   "xp": 240,
+   "gold": 50,
+   "hp": 105,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 1,
+    "obj.loot.scree_adder.venom.f": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2",
+   "mon.crscree_adder_1"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "mon.crawler",
+  "npc.ewan_birtwhistle",
+  "npc.dakin"
+ ],
+ "joined": [
+  "mon.crawler"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.personeel_woman",
+   "new": false,
+   "present": true,
+   "name": "Wenna",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "fisher",
+    "broad, grey-streaked woman",
+    "forearms glistening with fish-slime",
+    "gutting knife riding her apron string",
+    "person.eel_woman",
+    "wenna"
+   ],
+   "traits": "broad, grey-streaked woman, forearms glistening with fish-slime, gutting knife riding her apron string",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "mon.crawler",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "shingle crawler",
+   "descriptors": [
+    "asleep along the gravel bar, plates the ",
+    "crawler"
+   ],
+   "traits": "asleep along the gravel bar, plates the colour of wet slate, legs folded, the neighbour's pike half swallowed, mud dried on its back",
+   "sheet": {}
+  },
+  {
+   "id": "npc.ewan_birtwhistle",
+   "new": true,
+   "present": false,
+   "name": "Ewan Birtwhistle",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "runner",
+    "pack-laden",
+    "hurrying down the slope toward two dark ",
+    "ewan"
+   ],
+   "traits": "pack-laden, hurrying down the slope toward Two Dark Waters",
+   "sheet": {}
+  },
+  {
+   "id": "npc.dakin",
+   "new": true,
+   "present": false,
+   "name": "Dakin",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "dakin"
+   ],
+   "traits": "",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 2,
+   "type": "object.new",
+   "rule": "pc_inventory",
+   "why": "a newly introduced object enters Alaric's inventory only from his TAKE/GATHER; an NPC gift is created on the NPC and then object.move to pc"
+  },
+  {
+   "seq": 5,
+   "type": "person.new",
+   "rule": "ambient",
+   "why": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+  }
+ ],
+ "corrections": [
+  "ARRIVAL STEALTH — Raft Shallows: FAILURE; use the engine observer awareness. Detection alone is not an attack. No further movement or attack was chosen."
+ ],
+ "end": {
+  "at": "loc.raft_shallows",
+  "atName": "Raft Shallows",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-6.6-life",
+  "ms": 94379,
+  "repaired": false,
+  "partial": true,
+  "dropped": 0,
+  "emergency": true,
+  "recovery": "empty",
+  "deltas": 7,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": [
+      {
+       "who": "ewan",
+       "evidence": "\"Something killed up the valley — you hear that? The cry?\""
+      },
+      {
+       "who": "ewan_mate",
+       "evidence": "\"That was a horn... Somebody blowing a horn.\""
+      }
+     ]
+    }
+   },
+   "deltas": [
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.personeel_woman",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 1
+    },
+    {
+     "type": "object.new",
+     "name": "woven basket of split eel",
+     "kind": "item",
+     "qty": 1,
+     "unit": null,
+     "holder": "pc",
+     "for_quest": null,
+     "in": null,
+     "equipment": null,
+     "teaches": null,
+     "anchor": null,
+     "effect": null,
+     "ref": "obj.t48.woven_basket_of_split_eel",
+     "seq": 2
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "crawler",
+     "species": "shingle crawler",
+     "anchor": "arthropod",
+     "desc": [
+      "asleep along the gravel bar, plates the colour of wet slate, legs folded, the neighbour's pike half swallowed, mud dried on its back"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": false,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 3
+    },
+    {
+     "type": "person",
+     "ref": "ewan",
+     "id": null,
+     "name": "Ewan Birtwhistle",
+     "role": "runner",
+     "trade": null,
+     "desc": [
+      "pack-laden",
+      "hurrying down the slope toward Two Dark Waters"
+     ],
+     "here": false,
+     "away": {
+      "where": null
+     },
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 4
+    },
+    {
+     "type": "person",
+     "ref": "ewan_mate",
+     "id": null,
+     "name": null,
+     "role": "runner",
+     "trade": null,
+     "desc": [
+      "pack-laden",
+      "wheezing",
+      "gave Alaric a long look at the sword and bandaged arm"
+     ],
+     "here": false,
+     "away": {
+      "where": null
+     },
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 5
+    },
+    {
+     "type": "place.reported",
+     "place": "loc.raft_shallows",
+     "by": null,
+     "how": "seen",
+     "where": null,
+     "false": null,
+     "alaric_here": true,
+     "seq": 6
+    },
+    {
+     "type": "person",
+     "ref": "dakin",
+     "id": null,
+     "name": "Dakin",
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": false,
+     "away": {
+      "where": null
+     },
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 7
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 53421,
+    "finish": "length",
+    "prompt": 12009,
+    "cached": 11968,
+    "completion": 4000,
+    "reasoning": 4000
+   },
+   {
+    "purpose": "extract_emergency",
+    "ms": 40958,
+    "finish": "stop",
+    "prompt": 5541,
+    "cached": 0,
+    "completion": 3842,
+    "reasoning": 3484
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "type": "object.new",
+     "name": "woven basket of split eel",
+     "kind": "item",
+     "qty": 1,
+     "unit": null,
+     "holder": "pc",
+     "for_quest": null,
+     "in": null,
+     "equipment": null,
+     "teaches": null,
+     "anchor": null,
+     "effect": null,
+     "ref": "obj.t48.woven_basket_of_split_eel",
+     "seq": 2
+    },
+    "rule": "pc_inventory",
+    "reason": "a newly introduced object enters Alaric's inventory only from his TAKE/GATHER; an NPC gift is created on the NPC and then object.move to pc"
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.raft_shallows",
+    "location": "realm.duskreach",
+    "place": "Raft Shallows",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.personeel_woman",
+    "band": "SHORT"
+   }
+  },
+  {
+   "t": "place.updated",
+   "d": {
+    "id": "loc.raft_shallows",
+    "set": {
+     "known": "visited",
+     "visited": {
+      "turn": 24,
+      "minute": 1800
+     }
+    }
+   }
+  },
+  {
+   "t": "intent.set",
+   "d": {
+    "intent": {
+     "id": "intent.5",
+     "goal": "reach Raft Shallows",
+     "place": "loc.raft_shallows",
+     "status": "done",
+     "since": {
+      "turn": 24,
+      "minute": 1800
+     },
+     "updated": {
+      "turn": 24,
+      "minute": 1800
+     },
+     "quote": "I go to Raft Shallows",
+     "why": "he arrived at Raft Shallows"
+    }
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 160,
+    "why": "travel",
+    "travellers": [
+     "pc",
+     "npc.personeel_woman"
+    ]
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "mon.crawler",
+     "kind": "creature",
+     "name": null,
+     "descriptors": [
+      "asleep along the gravel bar, plates the ",
+      "crawler"
+     ],
+     "traits": "asleep along the gravel bar, plates the colour of wet slate, legs folded, the neighbour's pike half swallowed, mud dried on its back",
+     "status": "alive",
+     "location": "realm.duskreach",
+     "created": {
+      "turn": 24,
+      "minute": 1960
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 54
+     },
+     "card": {},
+     "species": "shingle crawler",
+     "anchor": "arthropod"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.crawler",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.crawler",
+    "set": {
+     "habitat": "loc.raft_shallows",
+     "life_stage": "adult"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.crawler",
+    "set": {
+     "threat": false
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.crawler",
+    "set": {
+     "profile": {
+      "model": "creature",
+      "anchor": "arthropod",
+      "body_plan": "Arthropod / insectoid",
+      "level": 2,
+      "rank": "F",
+      "type": "normal",
+      "max_hp": 29,
+      "atk": 10,
+      "def": 3,
+      "mdef": 0,
+      "init": 8,
+      "attack": {
+       "name": "Bite/Sting",
+       "damage_type": "physical",
+       "range": "ENGAGED"
+      },
+      "temperament": "aggressive"
+     }
+    }
+   },
+   "rng_to": 17
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.ewan_birtwhistle",
+     "kind": "npc",
+     "name": "Ewan Birtwhistle",
+     "descriptors": [
+      "runner",
+      "pack-laden",
+      "hurrying down the slope toward two dark ",
+      "ewan"
+     ],
+     "traits": "pack-laden, hurrying down the slope toward Two Dark Waters",
+     "status": "alive",
+     "location": "realm.duskreach",
+     "template": "commoner",
+     "met": false
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_ewan_birtwhistle.occupation.34e3043e.t24",
+     "s": "npc.ewan_birtwhistle",
+     "p": "occupation",
+     "o": "runner",
+     "since": {
+      "turn": 24,
+      "minute": 1960
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 54
+     }
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 5,
+     "type": "person.new",
+     "ref": "ewan_mate",
+     "aliases": [],
+     "name": null,
+     "role": "runner",
+     "desc": [
+      "pack-laden",
+      "wheezing",
+      "gave Alaric a long look at the sword and bandaged arm"
+     ],
+     "present": false,
+     "at": null,
+     "home": null,
+     "armed": null,
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.dakin",
+     "kind": "npc",
+     "name": "Dakin",
+     "descriptors": [
+      "dakin"
+     ],
+     "traits": "",
+     "status": "alive",
+     "location": "realm.duskreach",
+     "template": "commoner",
+     "met": false
+    }
+   }
+  },
+  {
+   "t": "scene.concealed",
+   "d": {
+    "ids": []
+   },
+   "rng_to": 18
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.crawler",
+    "level": "aware"
+   }
+  },
+  {
+   "t": "check.recorded",
+   "d": {
+    "label": "Stealth (AGI 9) vs Detection of asleep along the gravel bar, plates the  (PER 5)",
+    "actor_score": 9,
+    "opposition": 5,
+    "chance": 64.29,
+    "roll": 80,
+    "success": false,
+    "note": null,
+    "by": "engine",
+    "what": "arrival stealth",
+    "at": "loc.raft_shallows",
+    "turn": 24,
+    "seq": 1
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t24.m54.ep",
+     "turn": 24,
+     "minute": 1960,
+     "text": "Raft Shallows: {pc}: \"I head for Raft Shallows, keeping out of sight.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.personeel_woman",
+      "mon.crawler"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.duskreach",
+     "place": "Raft Shallows",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 54
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 24,
+    "rolled": true,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 0,
+     "persons": 2,
+     "creatures": 1,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    },
+    "halt": false,
+    "passing_point": null,
+    "arrived_after_passing": true,
+    "motif": "shingle crawler",
+    "motif_ref": "creature:mon.crawler"
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-6.6-life",
+    "source": "extractor",
+    "ms": 94379,
+    "repaired": false,
+    "deltas": 7,
+    "rejected": 2,
+    "snaps": [
+     {
+      "seq": 1,
+      "type": "expected",
+      "rule": "presence",
+      "why": "the recorded state keeps ewan where they are"
+     },
+     {
+      "seq": 1,
+      "type": "expected",
+      "rule": "presence",
+      "why": "the recorded state keeps ewan_mate where they are"
+     }
+    ]
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "rng",
+    "n"
+   ],
+   "before": 16,
+   "after": 18
+  },
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 1800,
+   "after": 1960
+  },
+  {
+   "path": [
+    "entities",
+    "mon.crawler"
+   ],
+   "after": {
+    "id": "mon.crawler",
+    "kind": "creature",
+    "name": null,
+    "descriptors": [
+     "asleep along the gravel bar, plates the ",
+     "crawler"
+    ],
+    "traits": "asleep along the gravel bar, plates the colour of wet slate, legs folded, the neighbour's pike half swallowed, mud dried on its back",
+    "status": "alive",
+    "location": "realm.duskreach",
+    "created": {
+     "turn": 24,
+     "minute": 1960
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 54
+    },
+    "card": {},
+    "species": "shingle crawler",
+    "anchor": "arthropod",
+    "habitat": "loc.raft_shallows",
+    "life_stage": "adult",
+    "threat": false,
+    "profile": {
+     "model": "creature",
+     "anchor": "arthropod",
+     "body_plan": "Arthropod / insectoid",
+     "level": 2,
+     "rank": "F",
+     "type": "normal",
+     "max_hp": 29,
+     "atk": 10,
+     "def": 3,
+     "mdef": 0,
+     "init": 8,
+     "attack": {
+      "name": "Bite/Sting",
+      "damage_type": "physical",
+      "range": "ENGAGED"
+     },
+     "temperament": "aggressive"
+    }
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.ewan_birtwhistle"
+   ],
+   "after": {
+    "id": "npc.ewan_birtwhistle",
+    "kind": "npc",
+    "name": "Ewan Birtwhistle",
+    "descriptors": [
+     "runner",
+     "pack-laden",
+     "hurrying down the slope toward two dark ",
+     "ewan"
+    ],
+    "traits": "pack-laden, hurrying down the slope toward Two Dark Waters",
+    "status": "alive",
+    "location": "realm.duskreach",
+    "template": "commoner",
+    "met": false
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.dakin"
+   ],
+   "after": {
+    "id": "npc.dakin",
+    "kind": "npc",
+    "name": "Dakin",
+    "descriptors": [
+     "dakin"
+    ],
+    "traits": "",
+    "status": "alive",
+    "location": "realm.duskreach",
+    "template": "commoner",
+    "met": false
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "Reed-thatched turf-walled hut",
+   "after": "Raft Shallows"
+  },
+  {
+   "path": [
+    "scene",
+    "at"
+   ],
+   "before": "loc.two_dark_waters.reed_thatched_turf_walled_hut",
+   "after": "loc.raft_shallows"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "2"
+   ],
+   "after": "mon.crawler"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.personeel_woman"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.crawler"
+   ],
+   "after": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "mon.crawler"
+   ],
+   "after": "aware"
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "5"
+   ],
+   "after": "loc.two_dark_waters.reed_thatched_turf_walled_hut"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.personeel_woman"
+   ],
+   "before": 18,
+   "after": 24
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.crawler"
+   ],
+   "after": 24
+  },
+  {
+   "path": [
+    "scene",
+    "relevant",
+    "0"
+   ],
+   "before": "npc.personeel_woman"
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_ewan_birtwhistle.occupation.34e3043e.t24"
+   ],
+   "after": {
+    "id": "f.npc_ewan_birtwhistle.occupation.34e3043e.t24",
+    "s": "npc.ewan_birtwhistle",
+    "p": "occupation",
+    "o": "runner",
+    "since": {
+     "turn": 24,
+     "minute": 1960
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 54
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "22"
+   ],
+   "after": {
+    "id": "m.t24.m54.ep",
+    "turn": 24,
+    "minute": 1960,
+    "text": "Raft Shallows: {pc}: \"I head for Raft Shallows, keeping out of sight.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.personeel_woman",
+     "mon.crawler"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.duskreach",
+    "place": "Raft Shallows",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 54
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "type": "object.new",
+     "name": "woven basket of split eel",
+     "kind": "item",
+     "qty": 1,
+     "unit": null,
+     "holder": "pc",
+     "for_quest": null,
+     "in": null,
+     "equipment": null,
+     "teaches": null,
+     "anchor": null,
+     "effect": null,
+     "ref": "obj.t48.woven_basket_of_split_eel",
+     "seq": 2
+    },
+    "rule": "pc_inventory",
+    "reason": "a newly introduced object enters Alaric's inventory only from his TAKE/GATHER; an NPC gift is created on the NPC and then object.move to pc"
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "1"
+   ],
+   "after": {
+    "item": {
+     "seq": 5,
+     "type": "person.new",
+     "ref": "ewan_mate",
+     "aliases": [],
+     "name": null,
+     "role": "runner",
+     "desc": [
+      "pack-laden",
+      "wheezing",
+      "gave Alaric a long look at the sword and bandaged arm"
+     ],
+     "present": false,
+     "at": null,
+     "home": null,
+     "armed": null,
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  },
+  {
+   "path": [
+    "last",
+    "check"
+   ],
+   "before": null,
+   "after": {
+    "label": "Stealth (AGI 9) vs Detection of asleep along the gravel bar, plates the  (PER 5)",
+    "actor_score": 9,
+    "opposition": 5,
+    "chance": 64.29,
+    "roll": 80,
+    "success": false,
+    "note": null,
+    "by": "engine",
+    "what": "arrival stealth",
+    "at": "loc.raft_shallows",
+    "turn": 24,
+    "seq": 1
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.raft_shallows",
+    "known"
+   ],
+   "before": "reported",
+   "after": "visited"
+  },
+  {
+   "path": [
+    "places",
+    "loc.raft_shallows",
+    "visited"
+   ],
+   "after": {
+    "turn": 24,
+    "minute": 1800
+   }
+  },
+  {
+   "path": [
+    "intents",
+    "intent.5",
+    "status"
+   ],
+   "before": "active",
+   "after": "done"
+  },
+  {
+   "path": [
+    "intents",
+    "intent.5",
+    "why"
+   ],
+   "before": "he set off for it",
+   "after": "he arrived at Raft Shallows"
+  },
+  {
+   "path": [
+    "pulse",
+    "misses"
+   ],
+   "before": 6,
+   "after": 1
+  },
+  {
+   "path": [
+    "pulse",
+    "recent",
+    "3"
+   ],
+   "after": {
+    "turn": 24,
+    "frame": "travel",
+    "kind": "meeting",
+    "family": "flight",
+    "halt": false,
+    "motif": "shingle crawler",
+    "motif_ref": "creature:mon.crawler"
+   }
+  },
+  {
+   "path": [
+    "pulse",
+    "pause"
+   ],
+   "before": {
+    "at": "loc.two_dark_waters.reed_thatched_turf_walled_hut",
+    "turn": 23,
+    "start": 1159,
+    "end": 1800,
+    "night": 1320,
+    "safety": "safe",
+    "continued": false
+   },
+   "after": null
+  },
+  {
+   "path": [
+    "pulse",
+    "counts",
+    "outdoor"
+   ],
+   "before": 6,
+   "after": 1
+  },
+  {
+   "path": [
+    "pulse",
+    "road"
+   ],
+   "before": {
+    "turn": 24,
+    "checks": [
+     [
+      20,
+      null
+     ],
+     [
+      81,
+      null
+     ],
+     [
+      131,
+      "meeting"
+     ],
+     [
+      151,
+      null
+     ]
+    ],
+    "encounters": {
+     "131": {
+      "land": "dusk",
+      "family": "flight",
+      "variant": 1,
+      "tone": "neutral"
+     }
+    },
+    "halt": false
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "mon.crawler"
+   ],
+   "after": 24
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "mon.crawler"
+   ],
+   "after": 1960
+  },
+  {
+   "path": [
+    "party",
+    "members",
+    "npc.personeel_woman",
+    "lastSeen"
+   ],
+   "after": {
+    "turn": 24,
+    "minute": 1800,
+    "at": "loc.two_dark_waters.reed_thatched_turf_walled_hut",
+    "sheet": {
+     "level": 1,
+     "class": null,
+     "training": "untrained",
+     "stats": {
+      "STR": 6,
+      "VIT": 6,
+      "AGI": 5,
+      "INT": 5,
+      "PER": 5,
+      "WIL": 5
+     },
+     "skills": {},
+     "equipment": {
+      "weapon": {
+       "id": "npc_weapon",
+       "object": "obj.npc.personeel_woman.weapon",
+       "name": "Improvised tool",
+       "rank": "F",
+       "slot": "weapon",
+       "family": "unarmed",
+       "atk": 0,
+       "matk": 0,
+       "def": 0,
+       "mdef": 0,
+       "profile": {
+        "kind": "gear",
+        "base": null,
+        "title": null,
+        "rank": "F",
+        "quality": "common",
+        "slot": "weapon",
+        "family": "unarmed",
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "mdef": 0,
+        "value_gold": 1
+       }
+      }
+     },
+     "inventory": {},
+     "gold": 0,
+     "xp": 0,
+     "free_points": 0,
+     "hp": 85,
+     "mp": 60,
+     "sta": 100,
+     "template": "commoner",
+     "generated": {
+      "from": "npc_templates.json ruleset_2",
+      "status": "proposed",
+      "ruleset": 2,
+      "training": "untrained",
+      "starters": [],
+      "class_basis": "none",
+      "stat_basis": [
+       "VIT",
+       "STR"
+      ],
+      "weapon_family": "unarmed",
+      "rank": "F",
+      "temperament": "skittish"
+     }
+    },
+    "status": "alive"
+   }
+  }
+ ]
+}

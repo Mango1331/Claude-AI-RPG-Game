@@ -1,0 +1,416 @@
+run	S	M	segment	segmentS	kind	choice	value	roles	ms	decision_ms	wait_ms	fromRawOnly
+Iris	1	[]	Iris	1	click	Mage Basic Attack · INT · WIL		[]	7996	5882	2114	False
+Iris	2	[]	Iris	2	click	Hairstyle · Braid		[]	2093	201	1892	False
+Iris	3	[]	Iris	3	click	Hair color · Copper		[]	2083	202	1881	False
+Iris	4	[]	Iris	4	click	Eye color · Smaragd		[]	1923	201	1722	False
+Iris	5	[]	Iris	5	click	Clothing · Petrol		[]	1972	101	1871	False
+Iris	6	[1]	Iris	6	click	Choose Mage		[]	2888	201	2687	False
+Iris	7	[]	Iris	7	click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area		[]	5641	4022	1619	False
+Iris	8	[]	Iris	8	click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire		[]	1695	101	1594	False
+Iris	9	[3]	Iris	9	click	Send selection		[]	2463	101	2362	False
+Iris	10	[]	Iris	10	click	Show all travel options on the map		[]	4873	3133	1740	False
+Iris	11	[]	Iris	11	click	Copper Leaves		[]	5389	3717	1672	False
+Iris	12	[]	Iris	12	click	Pippin Banks		[]	4833	3223	1610	False
+Iris	13	[]	Iris	13	click	Alderwatch countryside		[]	4339	2624	1715	False
+Iris	14	[]	Iris	14	click	Plan journey 30 Min.		[]	4517	2813	1704	False
+Iris	15	[5]	Iris	15	click	Send action		"[""narrator"",""extract""]"	27363	3037	24326	False
+Iris	16	[]	Iris	16	click	Hunt & scout		[]	5141	3411	1730	False
+Iris	17	[7]	Iris	17	text	"""Morning! Is that vole a pet, or is your press in trouble?"" I point toward the willows. ""Anything up that way worth risking wet feet for?"""		"[""plan"",""narrator"",""extract""]"	61029	4950	56079	False
+Iris	18	[9]	Iris	18	text	"I hurry along the bank to the Settle brothers. ""I can cover you with my runebook. Show me where to watch."" I scan the trail for movement."		"[""plan"",""narrator"",""extract""]"	60835	4226	56609	False
+Iris	19	[]	Iris	19	click	Stealth		[]	5207	3393	1814	False
+Iris	20	[]	Iris	20	click	Hunt & scout		[]	4729	2936	1793	False
+Iris	21	[11]	Iris	21	text	"""Upstream!"" From the high side of the bank I take aim at the bend in the trail while the brothers haul."		"[""plan"",""narrator"",""extract""]"	43201	4028	39173	False
+Iris	22	[]	Iris	22	click	Boar A Unaware		[]	6446	3781	2665	False
+Iris	23	[]	Iris	23	click	Mark target		[]	5284	3330	1954	False
+Iris	24	[]	Iris	24	click	Flame Lance		[]	5005	2940	2065	False
+Iris	25	[13]	Iris	25	click	Send action		[]	16160	3621	12539	False
+Iris	26	[]	Iris	26	click	Stealth		[]	6756	4929	1827	False
+Iris	27	[15]	Iris	27	text	"""More in the shade. Get her ashore."" I creep along the high bank, using the alders as cover to flank the bend."		"[""plan"",""narrator"",""extract""]"	90682	201	90481	False
+Iris	28	[]	Iris	28	click	Old Boar A Suspicious		[]	6363	4200	2163	False
+Iris	29	[]	Iris	29	click	Mark target		[]	2315	101	2214	False
+Iris	30	[]	Iris	30	click	Flame Lance		[]	2231	105	2126	False
+Iris	31	[]	Iris	31	choose	Secondary action	3	[]	4490	2539	1951	False
+Iris	32	[]	Iris	32	click	Remove		[]	2302	201	2101	False
+Iris	33	[]	Iris	33	click	Old Boar A Suspicious Enemy · Partial cover SHORT		[]	4393	2416	1977	False
+Iris	34	[]	Iris	34	click	Flame Lance		[]	2163	201	1962	False
+Iris	35	[]	Iris	35	choose	Secondary action	3	[]	2024	201	1823	False
+Iris	36	[17]	Iris	36	click	Send action		[]	21607	2626	18981	False
+Iris	37	[]	Iris	37	click	Old Boar A Spotted Alaric Enemy HP 13/49		[]	5922	3919	2003	False
+Iris	38	[]	Iris	38	click	Basic Attack		[]	2200	102	2098	False
+Iris	39	[]	Iris	39	click	Narrate round		[]	6022	4129	1893	False
+Iris	40	[19]	Iris	40	click	Send action		"[""narrator"",""extract""]"	32155	201	31954	False
+Iris	41	[]	Iris	41	click	Assign 5 points		[]	18220	15770	2450	False
+Iris	42	[]	Iris	42	click	Intelligence increase		[]	6131	4257	1874	False
+Iris	43	[]	Iris	43	click	Intelligence increase		[]	2442	202	2240	False
+Iris	44	[]	Iris	44	click	Agility increase		[]	2432	206	2226	False
+Iris	45	[]	Iris	45	click	Agility increase		[]	2565	201	2364	False
+Iris	46	[]	Iris	46	click	Agility increase		[]	2450	201	2249	False
+Iris	47	[21]	Iris	47	click	Assign points		[]	7519	4249	3270	False
+Iris	48	[]	Iris	48	click	Rest		[]	6069	3157	2912	False
+Iris	49	[]	Iris	49	choose	Rest duration	5	[]	6800	3713	3087	False
+Iris	50	[23]	Iris	50	click	Start rest		[]	6797	510	6287	False
+Iris	51	[]	Iris	51	click	⚖Trade3		[]	6504	3242	3262	False
+Iris	52	[]	Iris	52	choose	Other party	2	[]	7217	4997	2220	False
+Iris	53	[]	Iris	53	click	All F-Rank Boar Tusk · Stock 2 (2)		[]	2666	207	2459	False
+Iris	54	[]	Iris	54	click	Add F-Rank Boar Hide · Stock 1		[]	3582	201	3381	False
+Iris	55	[25]	Iris	55	click	Request a bid		"[""narrator"",""extract""]"	42968	3153	39815	False
+Iris	56	[27]	Iris	56	text	"I nod to Hunter B. ""Thirteen gold total for the yearling hide and two tusks, then? Name the firm price and we can shake."""		"[""plan"",""narrator"",""extract""]"	72720	4906	67814	False
+Iris	57	[]	Iris	57	click	⚖Trade3		[]	6869	3081	3788	False
+Iris	58	[]	Iris	58	click	Show all travel options on the map		[]	13625	10423	3202	False
+Iris	59	[]	Iris	59	click	the ford 15 Min.		[]	6763	3617	3146	False
+Iris	60	[29]	Iris	60	click	Send action		"[""narrator"",""extract""]"	52162	4074	48088	False
+Iris	61	[31]	Iris	61	text	"""My own, though the Settles will vouch for me. I brought down the old boar this morning. Where do folk here go to look for lost treasure?"""		"[""plan"",""narrator"",""extract""]"	75455	5787	69668	False
+Iris	62	[]	Iris	62	click	Show all travel options on the map		[]	5820	2775	3045	False
+Iris	63	[]	Iris	63	click	Walmsley orchards 60 Min.		[]	6492	3344	3148	False
+Iris	64	[33]	Iris	64	click	Send action		"[""narrator"",""extract""]"	71269	2908	68361	False
+Iris	65	[35]	Iris	65	text	"""The hole, if I may. Alaric, mage. I can make the descent, deal with anything dangerous and report back for a share of the finds. Who else is down there?"""		"[""plan"",""narrator"",""extract""]"	63698	3833	59865	False
+Iris	66	[]	Iris	66	click	Show all travel options on the map		[]	5954	3741	2213	False
+Iris	67	[]	Iris	67	click	the vault under the Walmsley orchards 15 Min.		[]	6784	4184	2600	False
+Iris	68	[37]	Iris	68	text	"""Agreed. Hold the line, Hilliard!"" I take the rope down into the vault, looking for Gervase."		"[""narrator"",""extract""]"	97999	12783	85216	False
+Iris	69	[]	Iris	69	click	Stealth		[]	5795	3393	2402	False
+Iris	70	[39]	Iris	70	text	"""Gervase, up you go while you still have fingers to grip the rope."" I slip past the arch and listen from the edge of the old floor."		"[""plan"",""narrator"",""extract""]"	78486	6031	72455	False
+Iris	71	[]	Iris	71	click	Robber Spotted Alaric		[]	6981	4160	2821	False
+Iris	72	[]	Iris	72	click	Mark target		[]	12811	9711	3100	False
+Iris	73	[]	Iris	73	click	Flame Lance		[]	2615	202	2413	False
+Iris	74	[41]	Iris	74	click	Send action		"[""narrator"",""extract""]"	102288	2758	99530	False
+Iris	75	[]	Iris	75	click	Retreat & negotiation		[]	6688	4379	2309	False
+Iris	76	[]	Iris	76	click	Flee (full turn)		[]	5624	2922	2702	False
+Iris	77	[]	Iris	77	click	Surrender		[]	7609	4852	2757	False
+Iris	78	[]	Iris	78	choose	Negotiator	1	[]	8079	5471	2608	False
+Iris	79	[]	IrisR	1	click	Retreat & negotiation		[]	5982	3344	2638	False
+Iris	80	[]	IrisR	2	click	Surrender		[]	2552	102	2450	False
+Iris	81	[]	IrisR	3	choose	Negotiator	1	[]	5463	2940	2523	False
+Iris	82	[]	IrisR	4	fill	Coin (gold) · available 50	50	[]	3087	201	2886	False
+Iris	83	[]	IrisR	5	fill	F-Rank Old Boar Tusk · available 2	2	[]	2040	101	1939	False
+Iris	84	[43]	IrisR	6	click	Send action		"[""narrator"",""extract"",""extract""]"	44673	4199	40474	False
+Iris	85	[]	IrisR	7	click	Tools		[]	5414	2780	2634	False
+Iris	86	[45]	IrisR	8	text	"""Take the fifty and both tusks, then let me go."" I hold out the agreed payment, watching his knife."		"[""plan"",""plan""]"	44338	7836	36502	False
+Iris	87	[]	IrisR	9	click	Regenerate last reply in SillyTavern		[]	11569	7901	3668	False
+Iris	88	[]	IrisR	10	click	Read ＋		[]	15481	12274	3207	False
+Iris	89	[]	IrisR	11	click	Toggle classic combat, character and board displays		[]	7490	4787	2703	False
+Iris	90	[]	IrisR	12	click	End negotiations		[]	41912	39052	2860	False
+Iris	91	[47]	IrisR	13	click	Send action		"[""narrator"",""extract""]"	46613	3240	43373	False
+Iris	92	[]	IrisR	14	stop			[]	9147	7246	1901	False
+Pike	1	[]	Pike	1	click	Hairstyle · Windswept		[]	10785	8751	2034	False
+Pike	2	[]	Pike	2	click	Hair color · Copper		[]	2054	101	1953	False
+Pike	3	[]	Pike	3	click	Clothing · Pine green		[]	1988	202	1786	False
+Pike	4	[]	Pike	4	click	Armor · Bronze		[]	2188	201	1987	False
+Pike	5	[1]	Pike	5	click	Choose Warrior		[]	2643	202	2441	False
+Pike	6	[]	Pike	6	click	Bell Ward Sword, shield and ring mail. Brace against spells and choose when to hit back.		[]	28610	26797	1813	False
+Pike	7	[]	Pike	7	click	Cleave 10 STA · ENGAGED · Physical / Area · Area		[]	1996	204	1792	False
+Pike	8	[]	Pike	8	click	Storm Step 13 STA · ENGAGED · Physical / Melee		[]	1813	201	1612	False
+Pike	9	[3]	Pike	9	click	Send selection		[]	9509	7169	2340	False
+Pike	10	[]	Pike	10	click	Show all travel options on the map		[]	12114	9873	2241	False
+Pike	11	[]	Pike	11	click	Tumbled Grey		[]	5796	3827	1969	False
+Pike	12	[]	Pike	12	click	Mossback Rise		[]	6886	5224	1662	False
+Pike	13	[]	Pike	13	click	Plover Reach		[]	4473	2825	1648	False
+Pike	14	[]	Pike	14	click	Plan journey · Plover Reach · 70 min		[]	5734	3680	2054	False
+Pike	15	[]	Pike	15	click	Narrate journey		[]	7450	5323	2127	False
+Pike	16	[5]	Pike	16	click	Send action		"[""narrator"",""extract""]"	59081	101	58980	False
+Pike	17	[]	Pike	17	click	Husk Slime A Unaware		[]	19224	16520	2704	False
+Pike	18	[]	Pike	18	click	More…		[]	6940	4370	2570	False
+Pike	19	[]	Pike	19	click	Husk Slime C Hostile		[]	5126	3245	1881	False
+Pike	20	[]	Pike	20	click	Mark as target		[]	11500	9436	2064	False
+Pike	21	[]	Pike	21	click	Storm Step		[]	5530	3758	1772	False
+Pike	22	[]	Pike	22	choose	Secondary action	2	[]	12653	10843	1810	False
+Pike	23	[7]	Pike	23	click	Send action		[]	15791	4265	11526	False
+Pike	24	[]	Pike	24	click	Husk Slime C Spotted Alaric Enemy HP 2/36		[]	8087	5858	2229	False
+Pike	25	[]	Pike	25	click	Basic Attack		[]	2508	203	2305	False
+Pike	26	[9]	Pike	26	click	Send action		[]	12579	307	12272	False
+Pike	27	[]	Pike	27	click	Cleave		[]	15263	13392	1871	False
+Pike	28	[]	Pike	28	click	Husk Slime A Spotted Alaric Enemy HP 36/36		[]	12205	10365	1840	False
+Pike	29	[11]	Pike	29	click	Send action		[]	11257	101	11156	False
+Pike	30	[]	Pike	30	click	Husk Slime B Spotted Alaric Enemy HP 17/36		[]	14440	12513	1927	False
+Pike	31	[]	Pike	31	click	Cleave		[]	2313	201	2112	False
+Pike	32	[13]	Pike	32	click	Send action		[]	10184	202	9982	False
+Pike	33	[]	Pike	33	click	Assign 5 points		[]	12023	9361	2662	False
+Pike	34	[]	Pike	34	click	Strength increase		[]	7164	5153	2011	False
+Pike	35	[]	Pike	35	click	Strength increase		[]	2302	102	2200	False
+Pike	36	[]	Pike	36	click	Endurance increase		[]	2074	201	1873	False
+Pike	37	[]	Pike	37	click	Endurance increase		[]	2035	101	1934	False
+Pike	38	[]	Pike	38	click	Agility increase		[]	1990	103	1887	False
+Pike	39	[15]	Pike	39	click	Assign points		[]	2890	103	2787	False
+Pike	40	[17]	Pike	40	text	"I wave to the miller. ""Ford is clear. Is it always like this, or has something been fouling your water?"" I show her a blob of the gel."		"[""plan"",""narrator"",""extract""]"	81429	10477	70952	False
+Pike	41	[19]	Pike	41	text	"""Thank you, Damaris. Let me check that weir before lunch."" I follow the bank upstream to the weir, keeping my boots out of the wash."		"[""plan"",""narrator"",""extract""]"	53706	11813	41893	False
+Pike	42	[21]	Pike	42	text	"""Help. Damaris has slimes in the leat. Tell me when."" I brace the windlass so he can drive that pin home, then check the exposed pond bed."		"[""plan"",""narrator"",""extract""]"	99860	31635	68225	False
+Pike	43	[23]	Pike	43	text	I head along the leat to Theobald’s tannery, my shield ready. I want a look at the source of that steaming wash before I speak to him.		"[""plan"",""narrator"",""extract""]"	85132	13725	71407	False
+Pike	44	[25]	Pike	44	text	"""Your wash is killing the river. Shut it off. What changed last week?"" I keep the shield between me and the big boar as I call over to the tanner."		"[""plan"",""narrator"",""extract""]"	78262	24702	53560	False
+Pike	45	[]	PikeR	1	click	River Boar A Spotted Alaric		[]	15568	12693	2875	False
+Pike	46	[]	PikeR	2	click	Mark target		[]	3269	441	2828	False
+Pike	47	[]	PikeR	3	click	Storm Step		[]	2806	203	2603	False
+Pike	48	[27]	PikeR	4	click	Send action		[]	24239	8041	16198	False
+Pike	49	[]	PikeR	5	click	Retreat & negotiation		[]	10347	7667	2680	False
+Pike	50	[]	PikeR	6	click	Flee (full turn)		[]	6489	3494	2995	False
+Pike	51	[29]	PikeR	7	click	Send action		"[""comment""]"	13000	202	12798	False
+Pike	52	[]	PikeR	8	click	Retreat & negotiation		[]	5997	3435	2562	False
+Pike	53	[]	PikeR	9	click	Flee (full turn)		[]	3207	304	2903	False
+Pike	54	[31]	PikeR	10	click	Send action		"[""narrator"",""extract""]"	40325	209	40116	False
+Pike	55	[]	PikeR	11	stop			[]	19090	17116	1974	False
+Wren	1	[]	Wren	1	click	Rogue Basic Attack · AGI · PER		[]	8016	5973	2043	False
+Wren	2	[]	Wren	2	click	Hairstyle · Windswept		[]	1863	101	1762	False
+Wren	3	[]	Wren	3	click	Hair color · Raven black		[]	1903	201	1702	False
+Wren	4	[]	Wren	4	click	Eye color · Hazel		[]	1877	201	1676	False
+Wren	5	[]	Wren	5	click	Clothing · Pine green		[]	2190	201	1989	False
+Wren	6	[]	Wren	6	click	Armor · Obsidian		[]	2035	204	1831	False
+Wren	7	[1]	Wren	7	click	Choose Rogue		[]	2409	101	2308	False
+Wren	8	[]	Wren	8	click	Guarded Cut 8 STA · ENGAGED · Physical / Melee		[]	10758	9050	1708	False
+Wren	9	[]	Wren	9	click	Fan of Blades 10 STA · SHORT · Physical / Area · Area		[]	1828	201	1627	False
+Wren	10	[3]	Wren	10	click	Send selection		[]	2388	201	2187	False
+Wren	11	[]	Wren	11	click	Show all travel options on the map		[]	6407	4625	1782	False
+Wren	12	[]	Wren	12	click	Close book		[]	4755	2930	1825	False
+Wren	13	[]	Wren	13	click	Glassmere · public roadside verge outside Glassmere		[]	1802	101	1701	False
+Wren	14	[]	Wren	14	click	Routes		[]	5265	3618	1647	False
+Wren	15	[]	Wren	15	click	Glassmere 5 Min.		[]	1971	201	1770	False
+Wren	16	[5]	Wren	16	click	Send action		"[""narrator"",""extract""]"	23946	2832	21114	False
+Wren	17	[]	Wren	17	click	Trade		[]	4941	3216	1725	False
+Wren	18	[]	Wren	18	click	Close book		[]	5968	4243	1725	False
+Wren	19	[7]	Wren	19	text	I follow the market lane to buy healing potions and ask which road a knife hand could earn her keep on.		"[""plan"",""narrator"",""extract""]"	85511	202	85309	False
+Wren	20	[]	Wren	20	click	Trade		[]	6993	3888	3105	False
+Wren	21	[]	Wren	21	click	More Healing Potion		[]	6714	4576	2138	False
+Wren	22	[]	Wren	22	click	More Stamina Tonic		[]	2296	312	1984	False
+Wren	23	[9]	Wren	23	click	Buy · 39 Gold		[]	6345	3142	3203	False
+Wren	24	[]	Wren	24	click	Close book		[]	7258	3431	3827	False
+Wren	25	[]	Wren	25	click	Glassmere · Mirabel Farrow's apothecary		[]	2001	101	1900	False
+Wren	26	[]	Wren	26	click	Hunting grounds		[]	4221	2314	1907	False
+Wren	27	[]	Wren	27	click	F Slatefold Lv 1–3 · high danger · 145 min pack trails		[]	5238	3284	1954	False
+Wren	28	[]	Wren	28	click	Plan journey · Slatefold · 145 min		[]	4927	3017	1910	False
+Wren	29	[11]	Wren	29	click	Send action		"[""narrator"",""extract""]"	31245	2975	28270	False
+Wren	30	[]	WrenR	1	click	Slate Crow A Spotted Alaric		[]	4778	2588	2190	False
+Wren	31	[]	WrenR	2	click	Mark target		[]	5291	2519	2772	False
+Wren	32	[]	WrenR	3	click	Guarded Cut		[]	7508	5178	2330	False
+Wren	33	[13]	WrenR	4	click	Send action		[]	28249	3562	24687	False
+Wren	34	[]	WrenR	5	click	Slate Crow B Spotted Alaric Enemy HP 18/18		[]	4802	2846	1956	False
+Wren	35	[]	WrenR	6	click	Fan of Blades		[]	2274	201	2073	False
+Wren	36	[15]	WrenR	7	click	Send action		[]	12154	3020	9134	False
+Wren	37	[]	WrenR	8	click	Assign 5 points		[]	4575	2528	2047	False
+Wren	38	[]	WrenR	9	click	Agility increase		[]	5322	3037	2285	False
+Wren	39	[]	WrenR	10	click	Agility increase		[]	2299	203	2096	False
+Wren	40	[]	WrenR	11	click	Agility increase		[]	2120	206	1914	False
+Wren	41	[]	WrenR	12	click	Agility increase		[]	1867	101	1766	False
+Wren	42	[]	WrenR	13	click	Agility increase		[]	2067	317	1750	False
+Wren	43	[17]	WrenR	14	click	Assign points		[]	5034	2729	2305	False
+Wren	44	[19]	WrenR	15	text	That crow knew where I keep my coin. I climb up to inspect its nest, taking any stolen valuables or gear I can use.		"[""plan"",""narrator"",""extract""]"	98777	5240	93537	False
+Wren	45	[21]	WrenR	16	text	"I toss the waxed leather strip to the younger hunter. ""For the pole. I have the trail."" I stalk the blood drops downhill with my dagger drawn."		"[""plan"",""narrator"",""extract""]"	105349	17029	88320	False
+Wren	46	[]	WrenR	17	click	Boar A Unaware		[]	10676	7717	2959	False
+Wren	47	[]	WrenR	18	click	Mark target		[]	7283	3749	3534	False
+Wren	48	[]	WrenR	19	click	Guarded Cut		[]	10193	6115	4078	False
+Wren	49	[]	WrenR	20	click	Move closer + attack		[]	6441	2956	3485	False
+Wren	50	[]	WrenR	21	click	Narrate round		[]	6130	3569	2561	False
+Wren	51	[23]	WrenR	22	click	Send action		"[""narrator"",""extract""]"	40877	569	40308	False
+Wren	52	[]	WrenR	23	click	Boar A Spotted Alaric Enemy HP 6/49		[]	6030	2993	3037	False
+Wren	53	[]	WrenR	24	click	Basic Attack		[]	4140	406	3734	False
+Wren	54	[25]	WrenR	25	click	Send action		[]	16529	2925	13604	False
+Wren	55	[]	WrenR	26	click	Continue to Slatefold · reported only · remaining 137 Min. · arrive ≈ Day 1, 12:13 (midday)		[]	8458	4484	3974	False
+Wren	56	[27]	WrenR	27	click	Send action		"[""narrator"",""extract""]"	60811	3775	57036	False
+Wren	57	[]	WrenR	28	click	Hunt & scout		[]	8020	4932	3088	False
+Wren	58	[]	WrenR	29	click	Track a group of slate crow 90 min · Lv 1–3 · 2–4 together · wait for crossing trails		[]	6181	3457	2724	False
+Wren	59	[29]	WrenR	30	click	Send action		"[""narrator"",""extract""]"	55762	2848	52914	False
+Wren	60	[]	WrenR	31	click	Slate Crow B Unaware		[]	12714	10392	2322	False
+Wren	61	[]	WrenR	32	click	Mark target		[]	2998	219	2779	False
+Wren	62	[]	WrenR	33	click	Fan of Blades		[]	5665	3233	2432	False
+Wren	63	[]	WrenR	34	choose	Secondary action	2	[]	5294	2925	2369	False
+Wren	64	[]	WrenR	35	choose	Movement target	2	[]	7901	5463	2438	False
+Wren	65	[]	WrenR	36	click	Fixed range SHORT · Reference Slate Crow B		[]	5295	2460	2835	False
+Wren	66	[31]	WrenR	37	click	Send action		[]	17628	3052	14576	False
+Wren	67	[]	WrenR	38	click	Assign 5 points		[]	6059	3530	2529	False
+Wren	68	[]	WrenR	39	click	Agility increase		[]	2402	106	2296	False
+Wren	69	[]	WrenR	40	click	Agility increase		[]	2573	203	2370	False
+Wren	70	[]	WrenR	41	click	Agility increase		[]	2586	201	2385	False
+Wren	71	[]	WrenR	42	click	Perception increase		[]	2271	104	2167	False
+Wren	72	[]	WrenR	43	click	Perception increase		[]	2661	201	2460	False
+Wren	73	[33]	WrenR	44	click	Assign points		[]	3840	101	3739	False
+Wren	74	[35]	WrenR	45	text	"I head back to the exchange. ""What would you pay for all seven slate crow talons, twenty-three feathers, one boar hide and one tusk together?"""		"[""plan"",""narrator"",""extract""]"	127241	4756	122485	False
+Wren	75	[]	WrenR	46	click	Trade		[]	6539	3688	2851	False
+Wren	76	[]	WrenR	47	click	All F-Rank Slate Crow Feather		[]	5784	3026	2758	False
+Wren	77	[]	WrenR	48	click	All F-Rank Slate Crow Talon		[]	2595	103	2492	False
+Wren	78	[]	WrenR	49	click	Add F-Rank Boar Hide		[]	3218	565	2653	False
+Wren	79	[]	WrenR	50	click	Add F-Rank Boar Tusk		[]	2735	103	2632	False
+Wren	80	[37]	WrenR	51	click	Sell · 45 Gold		[]	8843	2838	6005	False
+Wren	81	[]	WrenR	52	click	Close book		[]	8105	3680	4425	False
+Wren	82	[]	WrenR	53	click	Caelreth · hunter's exchange at the Slatefold fishmarket		[]	2235	203	2032	False
+Wren	83	[]	WrenR	54	click	Hunting grounds		[]	5406	3123	2283	False
+Wren	84	[]	WrenR	55	click	Smoke		[]	2351	302	2049	False
+Wren	85	[]	WrenR	56	click	F Meridian Fields Lv 4–7 · elevated danger · 265 min pack trails · smoke beyond the road · other hunters		[]	5844	3625	2219	False
+Wren	86	[]	WrenR	57	click	Plan journey · Meridian Fields · 265 min		[]	5580	2917	2663	False
+Wren	87	[39]	WrenR	58	click	Send action		"[""narrator"",""extract""]"	69878	3656	66222	False
+Wren	88	[]	WrenR	59	click	Hunt & scout		[]	15921	13274	2647	False
+Wren	89	[]	WrenR	60	click	Follow the clash of weapons 15 min · Cries for help carry through the wind		[]	5871	3322	2549	False
+Wren	90	[41]	WrenR	61	click	Send action		"[""narrator"",""extract""]"	42102	3118	38984	False
+Wren	91	[]	WrenR	62	click	Thorn Runner A Spotted Alaric		[]	7205	4731	2474	False
+Wren	92	[]	WrenR	63	click	Mark target		[]	2405	101	2304	False
+Wren	93	[]	WrenR	64	click	Fan of Blades		[]	2372	202	2170	False
+Wren	94	[]	WrenR	65	choose	Secondary action	2	[]	5384	3053	2331	False
+Wren	95	[]	WrenR	66	click	Fixed range SHORT · Reference Thorn Runner A		[]	3185	203	2982	False
+Wren	96	[]	WrenR	67	click	Anchor		[]	7477	5070	2407	False
+Wren	97	[]	WrenR	68	click	Thorn Runner A Spotted Alaric Enemy MEDIUM Reference · Effect		[]	4831	2487	2344	False
+Wren	98	[]	WrenR	69	click	Narrate round		[]	7765	4887	2878	False
+Wren	99	[43]	WrenR	70	click	Send action		"[""narrator"",""extract""]"	23315	101	23214	False
+Wren	100	[]	WrenRR	1	click	5 Points		[]	6349	3735	2614	False
+Wren	101	[]	WrenRR	2	click	Agility increase		[]	2566	202	2364	False
+Wren	102	[]	WrenRR	3	click	Agility increase		[]	2422	201	2221	False
+Wren	103	[]	WrenRR	4	click	Agility increase		[]	2450	101	2349	False
+Wren	104	[]	WrenRR	5	click	Endurance increase		[]	2823	241	2582	False
+Wren	105	[]	WrenRR	6	click	Endurance increase		[]	2984	306	2678	False
+Wren	106	[45]	WrenRR	7	click	Assign points		[]	4609	209	4400	False
+Wren	107	[]	WrenRR	8	click	Party		[]	6055	3852	2203	False
+Wren	108	[]	WrenRR	9	click	Wynne		[]	6123	4132	1991	False
+Wren	109	[47]	WrenRR	10	click	Invite selection		"[""party_decision""]"	8243	104	8139	False
+Wren	110	[]	WrenRR	11	click	Rest		[]	7980	4777	3203	False
+Wren	111	[]	WrenRR	12	choose	Rest duration	3	[]	5899	3503	2396	False
+Wren	112	[49]	WrenRR	13	click	Start rest		"[""narrator"",""extract""]"	39842	205	39637	False
+Wren	113	[]	WrenRR	14	click	Hunt & scout		[]	9198	6073	3125	False
+Wren	114	[]	WrenRR	15	click	Scout the watchfires 30 min · measuring stakes have been sharpened into spears · Lv 4–7 · 2–4 possible		[]	4878	2668	2210	False
+Wren	115	[51]	WrenRR	16	click	Send action		"[""narrator"",""extract""]"	67669	3319	64350	False
+Wren	116	[]	WrenRR	17	click	The Bent Survey · reported only · 15 Min. · arrive ≈ Day 2, 05:09 (early morning)		[]	7841	4530	3311	False
+Wren	117	[]	WrenRR	18	click	Arrive quietly		[]	6922	4448	2474	False
+Wren	118	[53]	WrenRR	19	click	Send action		"[""narrator"",""extract""]"	50176	202	49974	False
+Wren	119	[]	WrenRR	20	click	Goblin Shaman A Suspicious		[]	7107	4452	2655	False
+Wren	120	[]	WrenRR	21	click	Mark target		[]	2742	101	2641	False
+Wren	121	[]	WrenRR	22	click	Fan of Blades		[]	6350	3032	3318	False
+Wren	122	[]	WrenRR	23	choose	Secondary action	2	[]	6428	3013	3415	False
+Wren	123	[]	WrenRR	24	click	Goblin Shaman A Suspicious Enemy MEDIUM Anchor		[]	4696	311	4385	False
+Wren	124	[]	WrenRR	25	click	Narrate round		[]	6680	4390	2290	False
+Wren	125	[55]	WrenRR	26	click	Send action		"[""narrator"",""extract""]"	34452	203	34249	False
+Wren	126	[]	WrenRR	27	click	Retreat & negotiation		[]	6692	4028	2664	False
+Wren	127	[]	WrenRR	28	click	Retreat together		[]	7379	3016	4363	False
+Wren	128	[]	WrenRR	29	click	Tactics for Wynne …		[]	6411	3749	2662	False
+Wren	129	[]	WrenRR	30	click	Tactics for Wynne …		[]	7384	4792	2592	False
+Wren	130	[]	WrenRR	31	click	Remove		[]	2924	101	2823	False
+Wren	131	[]	WrenRR	32	click	Move		[]	3754	202	3552	False
+Wren	132	[]	WrenRR	33	click	Sprint away (full turn, two bands)		[]	7054	4276	2778	False
+Wren	133	[57]	WrenRR	34	click	Send action		"[""comment""]"		2884		True
+Wren	134	[]	WrenRRR	1	click	Move		[]	9671	7273	2398	False
+Wren	135	[]	WrenRRR	2	click	Sprint away (full turn, two bands)		[]	2875	203	2672	False
+Wren	136	[59]	WrenRRR	3	click	Send action		[]	19785	3139	16646	False
+Wren	137	[]	WrenRRR	4	click	Retreat & negotiation		[]	6474	3938	2536	False
+Wren	138	[]	WrenRRR	5	click	Flee (full turn)		[]	2873	201	2672	False
+Wren	139	[]	WrenRRR	6	click	Retreat together		[]	5707	3424	2283	False
+Wren	140	[]	WrenRRR	7	click	Narrate round		[]	3052	101	2951	False
+Wren	141	[61]	WrenRRR	8	click	Send action		"[""narrator"",""extract""]"	54221	101	54120	False
+Wren	142	[]	WrenRRR	9	click	Inventory		[]	5983	3032	2951	False
+Wren	143	[]	WrenRRR	10	click	Details & actions		[]	6273	3600	2673	False
+Wren	144	[63]	WrenRRR	11	click	Use now		[]	6463	2918	3545	False
+Wren	145	[]	WrenRRR	12	click	Meridian Fields · 15 Min. · arrive ≈ Day 2, 05:25 (early morning)		[]	7366	3625	3741	False
+Wren	146	[]	WrenRRR	13	click	Arrive quietly		[]	5732	3729	2003	False
+Wren	147	[65]	WrenRRR	14	click	Send action		"[""narrator"",""extract""]"	41588	201	41387	False
+Wren	148	[]	WrenRRR	15	click	Rest		[]	5604	3215	2389	False
+Wren	149	[]	WrenRRR	16	choose	Rest duration	5	[]	5629	3354	2275	False
+Wren	150	[67]	WrenRRR	17	click	Start rest		[]	3652	202	3450	False
+Wren	151	[]	WrenRRR	18	click	Hunt & scout		[]	5720	3453	2267	False
+Wren	152	[]	WrenRRR	19	click	Track a group of pond beaver 90 min · Lv 4–7 · 2–3 together · wait for crossing trails		[]	6603	3715	2888	False
+Wren	153	[69]	WrenRRR	20	click	Send action		"[""narrator"",""extract""]"	33290	3367	29923	False
+Wren	154	[]	WrenRRR	21	click	Pond Beaver A Unaware		[]	4938	2609	2329	False
+Wren	155	[]	WrenRRR	22	click	Mark target		[]	2333	101	2232	False
+Wren	156	[]	WrenRRR	23	click	Fan of Blades		[]	2550	201	2349	False
+Wren	157	[]	WrenRRR	24	choose	Secondary action	1	[]	6758	4625	2133	False
+Wren	158	[]	WrenRRR	25	click	Pond Beaver A Unaware Bystander MEDIUM Anchor		[]	2609	101	2508	False
+Wren	159	[71]	WrenRRR	26	click	Send action		"[""forge"",""narrator"",""extract""]"	36183	2717	33466	False
+Wren	160	[]	WrenRRR	27	click	Assign 5 points		[]	5851	3521	2330	False
+Wren	161	[]	WrenRRR	28	click	Agility increase		[]	2456	101	2355	False
+Wren	162	[]	WrenRRR	29	click	Agility increase		[]	2361	101	2260	False
+Wren	163	[]	WrenRRR	30	click	Agility increase		[]	2343	201	2142	False
+Wren	164	[]	WrenRRR	31	click	Agility increase		[]	2016	101	1915	False
+Wren	165	[]	WrenRRR	32	click	Agility increase		[]	2100	102	1998	False
+Wren	166	[73]	WrenRRR	33	click	Assign points		[]	3682	101	3581	False
+Wren	167	[]	WrenRRR	34	click	1 Offer		[]	5248	2768	2480	False
+Wren	168	[]	WrenRRR	35	click	Accept…		[]	5102	2781	2321	False
+Wren	169	[75]	WrenRRR	36	click	Yes, select		[]	8058	3894	4164	False
+Wren	170	[]	WrenRRR	37	click	Dismiss		[]	15400	12883	2517	False
+Wren	171	[]	WrenRRR	38	click	The Bent Survey · 15 Min. · arrive ≈ Day 2, 13:46 (midday)		[]	2578	202	2376	False
+Wren	172	[]	WrenRRR	39	click	Arrive quietly		[]	5728	3314	2414	False
+Wren	173	[77]	WrenRRR	40	click	Send action		[]		101		True
+Cairn	1	[1]	Cairn	1	click	Choose Warrior		[]	11687	8390	3297	False
+Cairn	2	[]	Cairn	2	click	Long Measure Longsword, empty offhand and light armor. Cut at short range or close in behind a spell guard.		[]	1907	202	1705	False
+Cairn	3	[]	Cairn	3	click	Wake Cut 8 STA · SHORT · Physical / Ranged		[]	15700	13870	1830	False
+Cairn	4	[]	Cairn	4	click	Cleave 10 STA · ENGAGED · Physical / Area · Area		[]	2377	203	2174	False
+Cairn	5	[3]	Cairn	5	click	Send selection		[]	2667	101	2566	False
+Cairn	6	[]	Cairn	6	click	Show all travel options on the map		[]	2377	102	2275	False
+Cairn	7	[]	Cairn	7	click	Last Glimmer		[]	12340	10366	1974	False
+Cairn	8	[]	Cairn	8	click	Lantern Edge		[]	6007	3871	2136	False
+Cairn	9	[]	Cairn	9	click	Hunting grounds		[]	7012	5096	1916	False
+Cairn	10	[]	Cairn	10	click	Old stone		[]	6223	4441	1782	False
+Cairn	11	[]	Cairn	11	click	F Shining Run Lv 1–7 · elevated danger · 195 min pack trails · old stonework · other hunters		[]	6373	4732	1641	False
+Cairn	12	[]	Cairn	12	click	Plan journey · Shining Run · 195 min		[]	6829	4742	2087	False
+Cairn	13	[5]	Cairn	13	click	Send action		"[""narrator"",""extract""]"	58283	306	57977	False
+Cairn	14	[]	Cairn	14	click	Hunt & scout		[]	25000	22773	2227	False
+Cairn	15	[]	Cairn	15	click	Trace the old masonry 45 min · a channel lined with dressed stone · look for an entrance		[]	7495	5209	2286	False
+Cairn	16	[7]	Cairn	16	click	Send action		"[""narrator"",""extract""]"	33887	308	33579	False
+Cairn	17	[]	Cairn	17	click	To gate Weeping Arcade of Shining Run · Dungeon · Rank F · reported only		[]	19025	16438	2587	False
+Cairn	18	[9]	Cairn	18	click	Send action		"[""narrator"",""extract""]"	45842	202	45640	False
+Cairn	19	[]	Cairn	19	click	Enter Weeping Arcade of Shining Run · free entry		[]	12760	10658	2102	False
+Cairn	20	[11]	Cairn	20	click	Send action		"[""narrator"",""extract""]"	23110	201	22909	False
+Cairn	21	[]	Cairn	21	click	Mortar Crab B Spotted Alaric		[]	27121	24526	2595	False
+Cairn	22	[]	Cairn	22	click	Mark target		[]	2671	205	2466	False
+Cairn	23	[]	Cairn	23	click	Wake Cut		[]	2699	307	2392	False
+Cairn	24	[13]	Cairn	24	click	Send action		[]	23596	303	23293	False
+Cairn	25	[]	Cairn	25	click	Mortar Crab B Spotted Alaric Enemy HP 22/43		[]	10895	8639	2256	False
+Cairn	26	[]	Cairn	26	click	Cleave		[]	2666	204	2462	False
+Cairn	27	[15]	Cairn	27	click	Send action		"[""comment""]"	18535	270	18265	False
+Cairn	28	[]	Cairn	28	click	Mortar Crab A Spotted Alaric Enemy HP 17/38		[]	7545	4894	2651	False
+Cairn	29	[]	Cairn	29	click	Cleave		[]	2516	208	2308	False
+Cairn	30	[17]	Cairn	30	click	Send action		[]	11231	104	11127	False
+Cairn	31	[]	Cairn	31	click	Assign 10 points		[]	19886	17980	1906	False
+Cairn	32	[]	Cairn	32	click	Strength increase		[]	8448	6066	2382	False
+Cairn	33	[]	Cairn	33	click	Strength increase		[]	2739	429	2310	False
+Cairn	34	[]	Cairn	34	click	Strength increase		[]	2410	102	2308	False
+Cairn	35	[]	Cairn	35	click	Endurance increase		[]	2151	203	1948	False
+Cairn	36	[]	Cairn	36	click	Endurance increase		[]	2831	206	2625	False
+Cairn	37	[]	Cairn	37	click	Endurance increase		[]	1937	105	1832	False
+Cairn	38	[]	Cairn	38	click	Endurance increase		[]	2697	327	2370	False
+Cairn	39	[]	Cairn	39	click	Agility increase		[]	2200	201	1999	False
+Cairn	40	[]	Cairn	40	click	Agility increase		[]	2349	101	2248	False
+Cairn	41	[]	Cairn	41	click	Agility increase		[]	2323	302	2021	False
+Cairn	42	[19]	Cairn	42	click	Assign points		[]	2703	203	2500	False
+Cairn	43	[]	Cairn	43	click	Rest		[]	2045	102	1943	False
+Cairn	44	[]	Cairn	44	choose	Rest duration	3	[]	12628	10848	1780	False
+Cairn	45	[21]	Cairn	45	click	Start rest		[]	2638	106	2532	False
+Cairn	46	[]	Cairn	46	click	Stealth		[]	29583	27767	1816	False
+Cairn	47	[]	Cairn	47	click	Continue (unexplored): part 2 of level 1 · dungeon rules apply		[]	2201	206	1995	False
+Cairn	48	[23]	Cairn	48	click	Send action		"[""narrator"",""extract""]"	50607	102	50505	False
+Cairn	49	[]	Cairn	49	click	Read inscription		[]	15328	13320	2008	False
+Cairn	50	[25]	Cairn	50	click	Echo		[]	6901	3624	3277	False
+Cairn	51	[]	Cairn	51	click	Stealth		[]	20983	19054	1929	False
+Cairn	52	[]	Cairn	52	click	Continue (unexplored): part 3 of level 1 · dungeon rules apply		[]	2219	201	2018	False
+Cairn	53	[27]	Cairn	53	click	Send action		"[""narrator"",""extract""]"	45837	201	45636	False
+Cairn	54	[]	Cairn	54	click	Nine Keys Unaware		[]	18985	16862	2123	False
+Cairn	55	[]	Cairn	55	click	Mark target		[]	2874	202	2672	False
+Cairn	56	[]	Cairn	56	click	Wake Cut		[]	2960	211	2749	False
+Cairn	57	[]	Cairn	57	click	Move closer + attack		[]	14720	12264	2456	False
+Cairn	58	[29]	Cairn	58	click	Send action		[]	13742	205	13537	False
+Cairn	59	[]	Cairn	59	click	Nine Keys Spotted Alaric Enemy HP 96/135		[]	6111	4143	1968	False
+Cairn	60	[]	Cairn	60	click	Wake Cut		[]	2151	201	1950	False
+Cairn	61	[31]	Cairn	61	click	Send action		[]	8892	201	8691	False
+Cairn	62	[]	Cairn	62	click	Nine Keys Spotted Alaric Enemy HP 72/135		[]	7831	5749	2082	False
+Cairn	63	[]	Cairn	63	click	Wake Cut		[]	2129	101	2028	False
+Cairn	64	[]	Cairn	64	choose	Secondary action	3	[]	5193	3115	2078	False
+Cairn	65	[33]	Cairn	65	click	Send action		"[""comment""]"	17906	5515	12391	False
+Cairn	66	[]	Cairn	66	click	Nine Keys Spotted Alaric Enemy HP 48/135		[]	10755	8761	1994	False
+Cairn	67	[]	Cairn	67	click	Wake Cut		[]	2107	101	2006	False
+Cairn	68	[35]	Cairn	68	click	Send action		[]	8852	201	8651	False
+Cairn	69	[]	Cairn	69	click	Nine Keys Spotted Alaric Enemy HP 24/135		[]	8433	6432	2001	False
+Cairn	70	[]	Cairn	70	click	Wake Cut		[]	2119	101	2018	False
+Cairn	71	[]	Cairn	71	click	Narrate round		[]	2057	103	1954	False
+Cairn	72	[37]	Cairn	72	click	Send action		"[""forge"",""narrator"",""extract""]"	46871	201	46670	False
+Cairn	73	[]	Cairn	73	click	Review growth		[]	9974	7751	2223	False
+Cairn	74	[]	Cairn	74	click	Accept…		[]	7121	5002	2119	False
+Cairn	75	[39]	Cairn	75	click	Yes, select		[]	6938	3592	3346	False
+Cairn	76	[]	Cairn	76	click	10 Points		[]	6541	4511	2030	False
+Cairn	77	[]	Cairn	77	click	Strength increase		[]	2069	201	1868	False
+Cairn	78	[]	Cairn	78	click	Strength increase		[]	2003	101	1902	False
+Cairn	79	[]	Cairn	79	click	Strength increase		[]	2170	202	1968	False
+Cairn	80	[]	Cairn	80	click	Strength increase		[]	2174	201	1973	False
+Cairn	81	[]	Cairn	81	click	Strength increase		[]	1943	104	1839	False
+Cairn	82	[]	Cairn	82	click	Strength increase		[]	2135	201	1934	False
+Cairn	83	[]	Cairn	83	click	Endurance increase		[]	2104	201	1903	False
+Cairn	84	[]	Cairn	84	click	Endurance increase		[]	2088	103	1985	False
+Cairn	85	[]	Cairn	85	click	Agility increase		[]	2140	202	1938	False
+Cairn	86	[]	Cairn	86	click	Agility increase		[]	2226	201	2025	False
+Cairn	87	[41]	Cairn	87	click	Assign points		[]	2869	103	2766	False
+Cairn	88	[]	Cairn	88	click	Inventory		[]	2272	101	2171	False
+Cairn	89	[]	Cairn	89	click	Try on		[]	7430	5502	1928	False
+Cairn	90	[43]	Cairn	90	click	Apply changes		[]	6863	4124	2739	False
+Cairn	91	[]	Cairn	91	click	Inventory		[]	10482	8144	2338	False
+Cairn	92	[]	Cairn	92	click	Return Stone · Consumables · 1		[]	25011	23059	1952	False
+Cairn	93	[]	Cairn	93	click	Details & actions		[]	7353	5263	2090	False
+Cairn	94	[]	Cairn	94	click	Prepare turn		[]	6850	4141	2709	False
+Cairn	95	[45]	Cairn	95	click	Send action		[]		8887		True

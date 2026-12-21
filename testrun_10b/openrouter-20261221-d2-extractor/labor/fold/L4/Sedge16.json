@@ -1,0 +1,182 @@
+{
+ "case": "Sedge16",
+ "mode": "L4",
+ "run": "Sedge",
+ "M": 16,
+ "S": 24,
+ "lines": [
+  42,
+  43
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "needs-retry",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "uncommitted": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840518-lIluEaxpZH3jjbDX6saX",
+   "engine": "74330aeb2d65ccbd964c4729871a6532199d5f86a0458e5e51395fa2c9aec60d",
+   "sent": "74330aeb2d65ccbd964c4729871a6532199d5f86a0458e5e51395fa2c9aec60d",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 41314,
+   "finish": "length"
+  }
+ ],
+ "recordedSha256": "3f75db2bbc4dd48afde347902bcec072e941bb9f55f6ef47b8071557cd8142e6",
+ "retry": {
+  "file": "retry/Sedge16.json",
+  "purpose": "extract_emergency",
+  "reason": "not-supplied"
+ },
+ "player": "I cross the two logs with my staff for balance and walk uphill toward the smoke, calling a friendly hello when I get within earshot.",
+ "actions": "1. GOES — to the far bank of the stream, a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\n2. MOVES — to Deep in the woods the smoke's source gives further signs: a faint smell of char on the wind and, just once, the ring of , within the woods at the Alder Vale edge: he stays in the woods at the Alder Vale edge: where the story has him step into a place of it there (a shop, a landmark), he is there; no place beyond the woods at the Alder Vale edge is reached by this step.",
+ "reply": "The trunks took his weight with a green give, and the far bank was a bee-man's ground before anything else — the rag-marked pole, then a row of broken straw hives stacked under a lean-to, their entrances stopped with grass. The path uphill passed cordwood stacked in rings, each ring roofed with bark, and the smell of char thickened until the wood opened on a clearing.\n\nA charcoal mound sat at its centre, earthed over and smoking faintly at the flue, and beside it worked a woman in a leather apron, sleeves rolled, a small hatchet in her fist. She had a watcher's stillness. The axe stopped mid-swing at his voice, and she turned with her whole body, keeping the mound between them.\n\n\"Emeline Hindle,\" she said, in the tone of a woman answering the question she supposed he'd come to ask. \"This is my burn, and the hives below are my late father's. If you're for the chapel, you'll find nothing finished there.\"\n\nShe nodded west, toward the path he'd come by. \"The grave Gavin's digging is for my mother. Come Sunday she lies beside my father, and I'll set the cross myself — I cut it last evening.\" The hatchet came up again, and she nodded once at the flue. \"Sit if you like. A burn wants watching, and a second pair of eyes is no burden.\"",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "ee0e2686baf2ae245268c1a9aa1cb88843b232fd59de1ef64c3ba3f9ca013afd",
+  "turn": 8,
+  "clock": {
+   "minute": 650
+  },
+  "scene": {
+   "at": "loc.the_woods_at_the_alder_vale_edge",
+   "place": "the woods at the Alder Vale edge",
+   "present": [
+    "pc"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": []
+  },
+  "handles": {},
+  "attackTargetHere": [],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arcane_staff_r2",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 19,
+   "roll": 97.24,
+   "misses": 4,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.cider_vole_1": {
+    "label": "Cider Vole A",
+    "status": "alive"
+   }
+  },
+  "objects": {
+   "obj.t8.handcart_with_a_missing_wheel": {
+    "name": "handcart with a missing wheel",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 1
+   },
+   "obj.t10.spade_and_mattock": {
+    "name": "spade and mattock",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 2
+   },
+   "obj.t10.fresh_cut_alder_cross": {
+    "name": "fresh-cut alder cross",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "ee0e2686baf2ae245268c1a9aa1cb88843b232fd59de1ef64c3ba3f9ca013afd",
+  "turn": 8,
+  "clock": {
+   "minute": 650
+  },
+  "scene": {
+   "at": "loc.the_woods_at_the_alder_vale_edge",
+   "place": "the woods at the Alder Vale edge",
+   "present": [
+    "pc"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": []
+  },
+  "handles": {},
+  "attackTargetHere": [],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arcane_staff_r2",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [],
+ "rejected": [],
+ "corrections": [],
+ "extraction": {
+  "status": "pending",
+  "version": "extract-6.6-life"
+ },
+ "events": [],
+ "diff": []
+}

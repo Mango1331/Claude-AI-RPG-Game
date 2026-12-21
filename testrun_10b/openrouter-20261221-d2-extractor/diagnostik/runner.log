@@ -1,0 +1,24 @@
+✔ Recorded calls are scoped by campaign, revision step, ordinal, request and role. No fallback. (3.53096ms)
+✔ Budget includes auxiliary roles, retries, and costs carried over from a prefix (1.269438ms)
+✔ A revision replaces a suffix and preserves typed inputs without personal ST fields (1.330108ms)
+✔ Desktop player respects shadow sheets, disabled and stale choices and rejects host commands (769.56023ms)
+✔ Mock transport reserves before dispatch, never repeats an uncertain bill and accepts no private headers (1.615813ms)
+✔ Only identical large message contents share a segment. A dangling reference fails closed. (0.662375ms)
+✔ Only direct editor UUIDs replay, even across nested callers and aborted actions (409.976215ms)
+✔ Book switch only follows an explicit close and a unique public navigation target (524.042802ms)
+✔ Rehearsals use the current save protocol and preserve the exact action prefix on tape (774.51414ms)
+✔ The first text refusal is retained and the next decision can use the quest controls (499.458352ms)
+✔ Campaign preflight covers helper roles and rejects guessed roles, unapproved models and incomplete usage (1.597655ms)
+✔ Offline audit recomputes costs, input limits, latency and diagnostics independently of end totals (514.784109ms)
+✔ three opt-in explorers have the requested prompt; old profiles remain selectable (2.056698ms)
+✔ local budget cannot authorize a provider player; legacy budget still works (1.065204ms)
+✔ local Codex player goes through a mailbox, never fetch/reserve, and replays its zero-cost response (109.200776ms)
+✔ missing mailbox, stale choice or timeout fails closed (205.778217ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4100.675901

@@ -1,0 +1,211 @@
+{
+ "campaign": "b97facd9-af9e-41ef-be2e-1b36be08745f",
+ "complete": false,
+ "steps": 29,
+ "local": 26,
+ "inputs": 6,
+ "elapsedMs": 253071,
+ "text": 1,
+ "ui": 28,
+ "issues": [
+  {
+   "step": 19,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 29,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 29,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 65442
+  },
+  "narrator": {
+   "calls": 3,
+   "tokens": 16485,
+   "usd": 0.001003918,
+   "ms": 52827
+  },
+  "extract": {
+   "calls": 3,
+   "tokens": 23163,
+   "usd": 0.0015000920000000002,
+   "ms": 55488
+  },
+  "plan": {
+   "calls": 1,
+   "tokens": 14223,
+   "usd": 0.00065729,
+   "ms": 10084
+  }
+ },
+ "totals": {
+  "calls": 36,
+  "tokens": 53871,
+  "usd": 0.0031613
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 6,
+  "creation.class_selected": 1,
+  "outcome.recorded": 6,
+  "creation.completed": 1,
+  "cmd.interpreted": 4,
+  "cmd.resolved": 4,
+  "pulse.rolled": 4,
+  "scene.moved": 5,
+  "place.created": 25,
+  "place.updated": 5,
+  "time.advanced": 4,
+  "memory.recorded": 5,
+  "pulse.outcome": 3,
+  "extract.applied": 3,
+  "intent.set": 3,
+  "entity.created": 4,
+  "scene.entered": 5,
+  "entity.updated": 13,
+  "scene.tactical": 1,
+  "fact.asserted": 4,
+  "delta.rejected": 2,
+  "offer.created": 2,
+  "thread.set": 1,
+  "knowledge.gained": 1,
+  "transaction.completed": 1,
+  "coin.changed": 1,
+  "object.created": 2,
+  "scene.position": 3,
+  "scene.awareness": 3
+ },
+ "revision": "d3557cdb87624ab52f9acdc192da9310c382f58884e88d87768fa5b997f3bb18",
+ "state": "05e071feccdaf96881eca78ac73d36353861e9b9da59d7f06de086b001f6a47c",
+ "raw": true,
+ "messages": 13,
+ "eventsMessages": 10,
+ "eventTotal": 123,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 578
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.caelreth",
+  "sheet": {
+   "level": 1,
+   "class": "rogue",
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "skills": {
+    "rogue.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "rogue.guarded_cut": {
+     "prof": 1,
+     "pp": 0
+    },
+    "rogue.fan_of_blades": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_dagger_r2",
+    "armor": "starter_light_armor"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.t9.healing_potion": 1,
+    "obj.t9.stamina_tonic": 1
+   },
+   "gold": 11,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100
+  }
+ },
+ "scene": {
+  "location": "realm.caelreth",
+  "place": "On the way to Slatefold",
+  "at": "realm.caelreth",
+  "present": [
+   "pc",
+   "mon.slate_crow_pair_1",
+   "mon.slate_crow_pair_2",
+   "mon.slate_crow_diver"
+  ],
+  "positions": {
+   "mon.slate_crow_pair_1": {
+    "band": "SHORT",
+    "cover": "partial"
+   },
+   "mon.slate_crow_pair_2": {
+    "band": "SHORT",
+    "cover": "partial"
+   },
+   "mon.slate_crow_diver": {
+    "band": "ENGAGED",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "mon.slate_crow_diver": "aware",
+   "mon.slate_crow_pair_1": "aware",
+   "mon.slate_crow_pair_2": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.glassmere.verge",
+   "loc.glassmere",
+   "loc.town.glassmere.2",
+   "loc.glassmere.mirabel_farrows_apothecary"
+  ],
+  "since": {
+   "mon.slate_crow_pair_1": 6,
+   "mon.slate_crow_pair_2": 6,
+   "mon.slate_crow_diver": 6
+  },
+  "relevant": [],
+  "threats": [],
+  "passage": {
+   "at": "realm.caelreth",
+   "from": "loc.glassmere.mirabel_farrows_apothecary",
+   "to": "loc.slatefold",
+   "total": 145,
+   "path": "wild",
+   "paid": 8
+  }
+ }
+}

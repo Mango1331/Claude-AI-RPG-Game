@@ -1,0 +1,24 @@
+run	realm	place	origin	source	atlas	id	arrivalM	returns
+Iris	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+Iris	realm.valedorn_crown	Alderwatch countryside	base	content		loc.alderwatch.umland	6	0
+Iris	realm.valedorn_crown	the ford	story	reply		loc.alderwatch.umland.the_ford	30	0
+Iris	realm.valedorn_crown	Walmsley orchards	story	reply		loc.walmsley_orchards	34	0
+Iris	realm.valedorn_crown	the vault under the Walmsley orchards	story	reply		loc.walmsley_orchards.the_vault_under_the_walmsley_orchards	38	0
+Pike	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0	0
+Pike	realm.duskreach	Plover Reach	atlas	engine	dusk-04c	loc.ashbridge_march.plover_reach	6	0
+Pike	realm.duskreach	the weir upstream	story	reply		loc.ashbridge_march.plover_reach.the_weir_upstream	20	0
+Pike	realm.duskreach	Theobald's Tannery	story	reply		loc.ashbridge_march.plover_reach.theobalds_tannery	24	0
+Wren	realm.caelreth	public roadside verge outside Glassmere	base	content		loc.glassmere.verge	0	0
+Wren	realm.caelreth	Glassmere	base	content		loc.glassmere	6	0
+Wren	realm.caelreth	Mirabel Farrow's apothecary	story	reply		loc.glassmere.mirabel_farrows_apothecary	8	0
+Wren	realm.caelreth	Caelreth	base	content		realm.caelreth	12	0
+Wren	realm.caelreth	Slatefold	atlas	engine	cael-07	loc.slatefold	28	0
+Wren	realm.caelreth	hunter's exchange at the Slatefold fishmarket	story	reply		loc.slatefold.hunters_exchange_at_the_slatefold_fishmarket	36	0
+Wren	realm.caelreth	Meridian Fields	atlas	engine	cael-09c	loc.star_basin.meridian_fields	40,66	1
+Wren	realm.caelreth	The Bent Survey	camp	engine		loc.camp.cael_09c	54	0
+Cairn	realm.caelreth	public roadside verge outside Glassmere	base	content		loc.glassmere.verge	0	0
+Cairn	realm.caelreth	Shining Run	atlas	engine	cael-04c	loc.mirror_weald.shining_run	6	0
+Cairn	realm.caelreth	Weeping Arcade of Shining Run	ruin	engine		loc.ruin_6589bb8c	10,45	1
+Cairn	realm.caelreth	part 1 of level 1	room	dungeon		loc.ruin_6589bb8c.l1_s1	12	0
+Cairn	realm.caelreth	part 2 of level 1	room	dungeon		loc.ruin_6589bb8c.l1_s2	24	0
+Cairn	realm.caelreth	part 3 of level 1	room	dungeon		loc.ruin_6589bb8c.l1_s3	28	0

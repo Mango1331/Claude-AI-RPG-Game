@@ -1,0 +1,6 @@
+IrisR/tape true 14 3 {
+  inputs: 3,
+  replies: 2,
+  state: 'e6122af77453b1cc15e28e9b48b4ba43dc431fc65a1b968ee861a497a9a7952f'
+}
+IrisR/auswertung true 49 messages 0 invalid prefixes { calls: 21, tokens: 39156, usd: 0.002506564 }

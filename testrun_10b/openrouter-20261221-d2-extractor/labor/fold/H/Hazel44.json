@@ -1,0 +1,379 @@
+{
+ "case": "Hazel44",
+ "mode": "H",
+ "run": "Hazel",
+ "M": 44,
+ "S": 48,
+ "lines": [
+  108,
+  109
+ ],
+ "version": "extract-H",
+ "engineSha256": "4bc651c04c3b711a677f7befda69aa54ef7b0cb56d186c253348d11ee9cecff1",
+ "status": "needs-retry",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "uncommitted": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841292-odbupCCfg4aNlUYgCvZF",
+   "engine": "83ff9673e411b49c36cb52046a5931feafa23344fb37b5e39589339551c2ffbb",
+   "sent": "83ff9673e411b49c36cb52046a5931feafa23344fb37b5e39589339551c2ffbb",
+   "maxTokens": 6400,
+   "sentMaxTokens": 6400,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 82155,
+   "finish": "length"
+  }
+ ],
+ "recordedSha256": "e3ac5203a1f8878df9393eb311cbbab2bb23a70fe680845232ce39d918e7852c",
+ "retry": {
+  "file": "retry/Hazel44.json",
+  "purpose": "extract_emergency",
+  "reason": "not-supplied"
+ },
+ "player": "I steady the stretcher by the loose end, knot the cloak tighter round the shaft and lean close to the scout. “I’m listening. What happened?”",
+ "actions": "1. DOES — \"I steady the stretcher by the loose end, knot the cloak tighter round the shaft\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it.",
+ "reply": "The knot held. The scout got her face around to him, cheek in the gravel, and talked low and fast.\n\n\"Silke. Slatefold scout, twenty years on this river. Two days ago that woman — Letia, the bleeding one — walks into the Lens and Ladle with a purse and a paper and asks who knows the Writer's Bank. Me. I walked her up the meadows yesterday. This morning she made me bring her to the slab row, and when I said there was nothing here but graves she showed me the paper.\" Her eyes flicked to the open dark. \"A copy of the inscription. The whole line, Hildthelm, and written under it in another hand: *here the line fails. The stair lies below.* She knew before she came, understand? She wasn't looking for it. She was looking for the door.\"\n\nTudor, the rear man, grunted at Letia: \"He's opened it.\"\n\nLetia came over the gravel without favouring the knee. She looked at the dressed steps, at the crawler lying quiet beside the gap, at Eira's chalk box.\n\n\"Down and watch the bottom,\" she told her men. \"You two—\" this at Alaric, level, not friendly, \"—that animal answers to you or I'm blind. It stays by the hole or you answer for it.\"\n\nThe men went down the steps with spears first.",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "469f5406f4dfbbd82b69abb96befbf0870edd9e79a8d8292e25e15bb53a6b7aa",
+  "turn": 22,
+  "clock": {
+   "minute": 719
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.second_slab_down_the_row",
+   "place": "Second slab down the row",
+   "present": [
+    "pc",
+    "npc.eira_kemble",
+    "mon.shingle_crawlers",
+    "mon.heron_shallows"
+   ],
+   "positions": {
+    "mon.shingle_crawlers": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.heron_shallows": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.eira_kemble": "Eira Kemble",
+   "mon.shingle_crawlers": "Segmented Shingle-Crawler A",
+   "mon.heron_shallows": "Heron A"
+  },
+  "attackTargetHere": [
+   "npc.eira_kemble",
+   "mon.shingle_crawlers",
+   "mon.heron_shallows"
+  ],
+  "tacticalHere": [
+   "mon.shingle_crawlers",
+   "mon.heron_shallows"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 15,
+   "roll": 95.24,
+   "misses": 0,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "npc.surveyor": {
+    "label": "Surveyor",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.shingle_crawlers": {
+    "label": "Segmented Shingle-Crawler A",
+    "status": "alive"
+   },
+   "mon.slate_crow": {
+    "label": "Slate Crow A",
+    "status": "alive"
+   },
+   "mon.snail_tablet": {
+    "label": "Banded River Snail A",
+    "status": "alive"
+   },
+   "mon.freshwater_mussel": {
+    "label": "Freshwater Mussel A",
+    "status": "alive"
+   },
+   "npc.eira_kemble": {
+    "label": "Eira Kemble",
+    "status": "alive",
+    "template": "hedge_mage"
+   },
+   "mon.heron_shallows": {
+    "label": "Heron A",
+    "status": "alive"
+   }
+  },
+  "objects": {
+   "obj.t8.split_river_slate_tablet": {
+    "name": "split river slate tablet",
+    "holder": {
+     "entity": "mon.slate_crow"
+    },
+    "qty": 1
+   },
+   "obj.t10.wedge_shaped_pebble": {
+    "name": "wedge-shaped pebble",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t12.bronze_seal_strip": {
+    "name": "bronze seal strip",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.slate_slab_row_upriver"
+    },
+    "qty": 1
+   },
+   "obj.t18.half_finished_rubbing": {
+    "name": "half-finished rubbing",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t24.chalk_stick": {
+    "name": "chalk stick",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t32.slate": {
+    "name": "slate",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t32.chalk": {
+    "name": "chalk",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t32.canvas_roll_of_paper": {
+    "name": "canvas roll of paper",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t34.rubbing_with_hil_letters": {
+    "name": "rubbing with HIL letters",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t40.bronze_seal_strip": {
+    "name": "bronze seal strip",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.second_slab_down_the_row"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "469f5406f4dfbbd82b69abb96befbf0870edd9e79a8d8292e25e15bb53a6b7aa",
+  "turn": 22,
+  "clock": {
+   "minute": 719
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.second_slab_down_the_row",
+   "place": "Second slab down the row",
+   "present": [
+    "pc",
+    "npc.eira_kemble",
+    "mon.shingle_crawlers",
+    "mon.heron_shallows"
+   ],
+   "positions": {
+    "mon.shingle_crawlers": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.heron_shallows": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.eira_kemble": "Eira Kemble",
+   "mon.shingle_crawlers": "Segmented Shingle-Crawler A",
+   "mon.heron_shallows": "Heron A"
+  },
+  "attackTargetHere": [
+   "npc.eira_kemble",
+   "mon.shingle_crawlers",
+   "mon.heron_shallows"
+  ],
+  "tacticalHere": [
+   "mon.shingle_crawlers",
+   "mon.heron_shallows"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.eira_kemble",
+   "new": false,
+   "present": true,
+   "name": "Eira Kemble",
+   "kind": "npc",
+   "status": "alive",
+   "template": "hedge_mage",
+   "descriptors": [
+    "scholar",
+    "of the third college",
+    "chalk box and rubbing paper",
+    "sleeves tied back, grey to the elbows",
+    "eira_kemble"
+   ],
+   "traits": "of the Third College, chalk box and rubbing paper, sleeves tied back, grey to the elbows",
+   "sheet": {}
+  },
+  {
+   "id": "mon.shingle_crawlers",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "segmented shingle-crawlers",
+   "descriptors": [
+    "low segmented bodies dragging themselves",
+    "five or six scattered along a hundred pa",
+    "shingle_crawlers"
+   ],
+   "traits": "low segmented bodies dragging themselves through the gravel shoals with dry clicking, five or six scattered along a hundred paces of bank, each busy with its own patch",
+   "left": {
+    "at": "loc.slatefold.writers_bank.slate_slab_row_upriver",
+    "minute": 704,
+    "turn": 20,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  },
+  {
+   "id": "mon.heron_shallows",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "heron",
+   "descriptors": [
+    "stands in the shallows behind the willow",
+    "heron_shallows"
+   ],
+   "traits": "stands in the shallows behind the willow, patient",
+   "left": {
+    "at": "loc.slatefold.writers_bank.slate_slab_row_upriver",
+    "minute": 704,
+    "turn": 20,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  }
+ ],
+ "rejected": [],
+ "corrections": [],
+ "extraction": {
+  "status": "pending",
+  "version": "extract-H"
+ },
+ "events": [],
+ "diff": []
+}

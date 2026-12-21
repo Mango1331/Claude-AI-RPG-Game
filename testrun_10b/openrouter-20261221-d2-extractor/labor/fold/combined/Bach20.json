@@ -1,0 +1,590 @@
+{
+ "case": "Bach20",
+ "mode": "Z",
+ "run": "Bach",
+ "M": 20,
+ "S": 29,
+ "lines": [
+  49,
+  50
+ ],
+ "version": "extract-Z",
+ "engineSha256": "815a0a197f7a2a433990676ed97a05ad69f9551be3c5cd4c67e0101e62ac2beb",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841101-bEGhOvvrkvRDNK8JqLky",
+   "engine": "5a2baaa396c324e21ff76c893301cd7011a2309dd0b6625fb8d04a9a3455a6ef",
+   "sent": "5a2baaa396c324e21ff76c893301cd7011a2309dd0b6625fb8d04a9a3455a6ef",
+   "maxTokens": 6400,
+   "sentMaxTokens": 6400,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 3558,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "e6127852c9c3ec4dcad8bfdf04209cac0e541a54dbb4096c20d89071a654714d",
+ "player": "I wave to the pickers and call, \"Robber on the high track. Keep the boy with you!\" I carry on down to the gravel bars to rest my ribs by the water.",
+ "actions": "1. GOES — to the gravel bars: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
+ "reply": "Heads came up along the rows at his shout. A man on a ladder straightened, hand shielding his eyes toward the hill, and someone farther down called the boy by name — the lad came off his apple-scuttling at a run and was gathered in under a picker's arm before Alaric had gone ten paces. A woman's voice carried after him across the trees: \"High track, aye! We see him!\" And then the rows closed behind and the orchard noise sank to birdsong and the far knock of fruit into pails.\n\nThe track bent down through the last of the trees and let out onto the river flat. Gravel bars ran along the shallows in pale ridges, the water sliding over them thin and quick, and the sun lay warm on the stones. Alaric found a dry patch above the waterline and lowered himself onto it with a grunt, one arm pressed to his side where the cudgel had caught him. Breathing deep hurt; breathing shallow was all he could manage for a while.\n\nUpstream, an alder leaned over the water dropping its small cones onto the current. A heron stood hip-deep at the far bar, gray and patient as a fence post. The orchard hill sat behind him now with its tiny figures still among the leaves, and the blackened bough was only a dark fleck on the crest.\n\nThe runebook lay warm in his lap where he'd set it. His hands were still shaking, a little — the tail end of the fire, he supposed, or the running, or both.\n\nOut in the grass behind him, the orange-flanked vole had apparently followed the path's edge down: it sat up not twenty paces off, fat and unconcerned, gnawing on something it had found.",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "f5e2d40a2da30aabb8761ae6b0bfd7eae9cf2b66b8876830e5868fe8b8158263",
+  "turn": 10,
+  "clock": {
+   "minute": 574
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland",
+   "place": "Alderwatch countryside",
+   "present": [
+    "pc",
+    "mon.cider_vole"
+   ],
+   "positions": {
+    "mon.cider_vole": {
+     "band": "LONG",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "mon.cider_vole": "Cider Vole A"
+  },
+  "attackTargetHere": [
+   "mon.cider_vole"
+  ],
+  "tacticalHere": [
+   "mon.cider_vole"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 47,
+   "mp": 40,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 15,
+   "roll": 18.96,
+   "misses": 0,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.cider_vole": {
+    "label": "Cider Vole A",
+    "status": "alive"
+   },
+   "npc.mancudgel": {
+    "label": "Bandit",
+    "status": "alive",
+    "template": "bandit"
+   }
+  },
+  "objects": {}
+ },
+ "after": {
+  "sha256": "fe046eee81d2e4295d947baafa7992c26dad52772b7a4699d6f17ccaa886e7df",
+  "turn": 10,
+  "clock": {
+   "minute": 589
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland.the_gravel_bars",
+   "place": "the gravel bars",
+   "present": [
+    "pc",
+    "mon.cider_vole"
+   ],
+   "positions": {
+    "mon.cider_vole": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "mon.cider_vole": "Cider Vole A"
+  },
+  "attackTargetHere": [
+   "mon.cider_vole"
+  ],
+  "tacticalHere": [
+   "mon.cider_vole"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 47,
+   "mp": 40,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "mon.cider_vole",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "cider vole",
+   "descriptors": [
+    "fat, orange-flanked, stubborn local vole",
+    "cider_vole"
+   ],
+   "traits": "fat, orange-flanked, stubborn local vole the boy is coaxing from the grass",
+   "left": {
+    "at": "loc.alderwatch.umland",
+    "minute": 574,
+    "turn": 10,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  }
+ ],
+ "rejected": [],
+ "corrections": [],
+ "end": {
+  "at": "loc.alderwatch.umland.the_gravel_bars",
+  "atName": "the gravel bars",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-Z",
+  "ms": 3558,
+  "repaired": false,
+  "deltas": 3,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": null
+    }
+   },
+   "deltas": [
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.cider_vole",
+     "id": "mon.cider_vole",
+     "species": "cider vole",
+     "desc": [],
+     "count": 1,
+     "present": true,
+     "threat": null,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 2
+    },
+    {
+     "who": "mon.cider_vole",
+     "band": "SHORT",
+     "cover": null,
+     "type": "position",
+     "seq": 3
+    },
+    {
+     "s": "Alaric",
+     "p": "rests",
+     "o": "on the gravel bars by the river, ribs bruised from the cudgel",
+     "type": "fact",
+     "seq": 4
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 3558,
+    "finish": "stop",
+    "prompt": 4586,
+    "cached": 3328,
+    "completion": 203,
+    "reasoning": 106
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "place.created",
+   "d": {
+    "place": {
+     "id": "loc.alderwatch.umland.the_gravel_bars",
+     "name": "the gravel bars",
+     "kind": "site",
+     "parent": "loc.alderwatch.umland",
+     "realm": "realm.valedorn_crown",
+     "tags": [],
+     "by": "reply",
+     "created": {
+      "turn": 10,
+      "minute": 574
+     }
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.cider_vole",
+    "set": {
+     "left": {
+      "at": "loc.alderwatch.umland",
+      "minute": 574,
+      "turn": 10,
+      "leg": false,
+      "standing": true
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.alderwatch.umland.the_gravel_bars",
+    "location": "realm.valedorn_crown",
+    "place": "the gravel bars",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 15,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ]
+   }
+  },
+  {
+   "t": "resource.changed",
+   "d": {
+    "id": "pc",
+    "resource": "mp",
+    "value": 40,
+    "why": "travel",
+    "fraction": 5400
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.cider_vole",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "mon.cider_vole",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t10.m20.d4_2.1",
+     "s": "pc",
+     "p": "rests",
+     "o": "on the gravel bars by the river, ribs bruised from the cudgel",
+     "since": {
+      "turn": 10,
+      "minute": 589
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 20,
+      "because": null
+     },
+     "scope": {
+      "hurt": 80
+     }
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t10.m20.ep",
+     "turn": 10,
+     "minute": 589,
+     "text": "the gravel bars: {pc}: \"I wave to the pickers and call, \"Robber on the high track. Keep the boy with you!\" I carry on down to the gravel bars to rest my ribs by the water.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "mon.cider_vole"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "the gravel bars",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 20
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 10,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 1,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-Z",
+    "source": "extractor",
+    "ms": 3558,
+    "repaired": false,
+    "deltas": 3,
+    "rejected": 0
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 574,
+   "after": 589
+  },
+  {
+   "path": [
+    "entities",
+    "pc",
+    "sheet",
+    "travel_mp_fraction"
+   ],
+   "after": 5400
+  },
+  {
+   "path": [
+    "entities",
+    "mon.cider_vole",
+    "left"
+   ],
+   "after": {
+    "at": "loc.alderwatch.umland",
+    "minute": 574,
+    "turn": 10,
+    "leg": false,
+    "standing": true
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "Alderwatch countryside",
+   "after": "the gravel bars"
+  },
+  {
+   "path": [
+    "scene",
+    "at"
+   ],
+   "before": "loc.alderwatch.umland",
+   "after": "loc.alderwatch.umland.the_gravel_bars"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.cider_vole",
+    "band"
+   ],
+   "before": "LONG",
+   "after": "SHORT"
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "1"
+   ],
+   "after": "loc.alderwatch.umland"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.cider_vole"
+   ],
+   "before": 3,
+   "after": 10
+  },
+  {
+   "path": [
+    "facts",
+    "f.t10.m20.d4_2.1"
+   ],
+   "after": {
+    "id": "f.t10.m20.d4_2.1",
+    "s": "pc",
+    "p": "rests",
+    "o": "on the gravel bars by the river, ribs bruised from the cudgel",
+    "since": {
+     "turn": 10,
+     "minute": 589
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 20,
+     "because": null
+    },
+    "scope": {
+     "hurt": 80
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "7"
+   ],
+   "after": {
+    "id": "m.t10.m20.ep",
+    "turn": 10,
+    "minute": 589,
+    "text": "the gravel bars: {pc}: \"I wave to the pickers and call, \"Robber on the high track. Keep the boy with you!\" I carry on down to the gravel bars to rest my ribs by the water.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "mon.cider_vole"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "the gravel bars",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 20
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.alderwatch.umland.the_gravel_bars"
+   ],
+   "after": {
+    "id": "loc.alderwatch.umland.the_gravel_bars",
+    "name": "the gravel bars",
+    "kind": "site",
+    "parent": "loc.alderwatch.umland",
+    "realm": "realm.valedorn_crown",
+    "tags": [],
+    "by": "reply",
+    "created": {
+     "turn": 10,
+     "minute": 574
+    }
+   }
+  }
+ ]
+}

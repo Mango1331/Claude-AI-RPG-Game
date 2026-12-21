@@ -1,0 +1,6 @@
+run	M	S	input	activity	actualMinutes	location	hpBefore	hpAfter	mpBefore	mpAfter	staBefore	staAfter	pulse
+Iris	23	50	#rest until noon	rest	130	Alderwatch countryside	60	78	40	68	100	100	closed
+Wren	49	112	#rest until dawn	rest	584	Meridian Fields	66	105	60	60	90	100	open.obstacle
+Wren	67	150	#rest until noon	rest	395	Meridian Fields	27	96	60	60	92	100	closed
+Cairn	21	45	#rest until dawn	rest	944	part 1 of level 1	16	115	60	60	72	100	closed
+Cairn	25	50	#field rune Echo at Weeping Arcade of Shining Run (cycle 1)	rune coffer	5	part 2 of level 1	115	115	60	60	100	100	absent

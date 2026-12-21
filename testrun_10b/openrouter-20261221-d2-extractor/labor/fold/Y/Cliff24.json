@@ -1,0 +1,985 @@
+{
+ "case": "Cliff24",
+ "mode": "Y",
+ "run": "Cliff",
+ "M": 24,
+ "S": 42,
+ "lines": [
+  59
+ ],
+ "version": "extract-Y",
+ "engineSha256": "5f22ae4662a2e2335402284c418a85b625e3aa951fdc6efff3cd3712b54c6b18",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840913-Lw1JtlryJPh68o5313L0",
+   "engine": "e7fdf1d1520b6680d93a0534d4269ddb93cca889b2faaf88c8000e3dc13a0134",
+   "sent": "e7fdf1d1520b6680d93a0534d4269ddb93cca889b2faaf88c8000e3dc13a0134",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 32106,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "f82896f897291710af10b2c0afc69ffbf9b0e56aa4df8f7b67350c60eb99a9eb",
+ "player": "I give the shedding snake a wide berth. Keeping low, I lean out over the eastern ledge and see what might have drawn that smell of old meat.",
+ "actions": "1. MOVES — to the eastern ledge, wide of the shedding adder, within Mossback Rise: he stays in Mossback Rise: where the story has him step into a place of it there (a shop, a landmark), he is there; no place beyond Mossback Rise is reached by this step.\n2. SEARCHES what might have drawn the smell of old meat beyond the eastern ledge for a while. SEARCH — an ordinary search, no roll → OPEN — tell concretely what he finds that is there to be found (what lies in plain view, signs or tracks and where they lead, a lead, a creature the place holds); hidden caches and treasure, traps and secret ways are the engine's alone: never invent one; a teaser-only answer is not a resolved search.",
+ "reply": "The eastern ledge gave onto a drop of crevices, grey stone stacked on grey stone, and the smell thickened as he leaned out, low, one hand flat on the rock.\n\nTwelve feet below, a shelf jutted where two cracks met, and the shelf held a midden: split small bones, a bleached sheep's skull with the horns still on, tufts of wool gone grey, all wedged and worry-smooth against the stone. The rock beneath was scuffed in a wide drag-line running up from the scree — something hauling its meals home the long way, around the west side, up the open slope.\n\nAnd on a lower shelf still, in the sun, the resident lay out of its den. A scree adder grown past any watch out of size — thick through as a man's thigh, scales the colour of the ledges themselves, a pale stripe running its whole length. It was torpid with warmth, jaw slack, and beside its coils lay the fresh part: a duckling, shapeless now, dark against the pale stone.\n\nThe wind held steady up the face, from the thing toward him. It had not stirred. Below on the ford road, faint and far, a shepherd's whistle crossed the valley and died.",
+ "expectedKeys": {
+  "2": "activity"
+ },
+ "before": {
+  "sha256": "9cce689365c350aa0869643f8cf5146b560ae1893117adfc6956d82b6cef629e",
+  "turn": 11,
+  "clock": {
+   "minute": 718
+  },
+  "scene": {
+   "at": "loc.ashbridge_march.mossback_rise",
+   "place": "Mossback Rise",
+   "present": [
+    "pc",
+    "mon.crscree_adder_1"
+   ],
+   "positions": {
+    "mon.crscree_adder_1": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.crscree_adder_1": "unaware"
+   },
+   "concealed": [
+    "pc"
+   ],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "mon.crscree_adder_1": "Scree Adder A"
+  },
+  "attackTargetHere": [
+   "mon.crscree_adder_1"
+  ],
+  "tacticalHere": [
+   "mon.crscree_adder_1"
+  ],
+  "pc": {
+   "level": 2,
+   "xp": 20,
+   "gold": 50,
+   "hp": 74,
+   "mp": 60,
+   "sta": 97,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 20,
+   "roll": 84.49,
+   "misses": 5,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.husk_slimes_1": {
+    "label": "Husk Slime A",
+    "status": "dead"
+   },
+   "mon.husk_slimes_2": {
+    "label": "Husk Slime B",
+    "status": "dead"
+   },
+   "npc.woman_shed": {
+    "label": "Horsfall",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.annel": {
+    "label": "Annel",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.crscree_adder_1": {
+    "label": "Scree Adder A",
+    "status": "alive"
+   }
+  },
+  "objects": {
+   "obj.loot.husk_slime.gel.f": {
+    "name": "F-Rank Husk Slime Gel",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 3
+   },
+   "obj.t22.pale_cast_adder_skin": {
+    "name": "pale cast adder skin",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "6a20ccd3d5e48d741f5e8383930a986c7789a4edd6a4a69dd76de98ce68bc217",
+  "turn": 11,
+  "clock": {
+   "minute": 728
+  },
+  "scene": {
+   "at": "loc.ashbridge_march.mossback_rise",
+   "place": "Mossback Rise",
+   "present": [
+    "pc",
+    "mon.crscree_adder_1",
+    "mon.moncrscree_adder_2"
+   ],
+   "positions": {
+    "mon.crscree_adder_1": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.moncrscree_adder_2": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.crscree_adder_1": "unaware",
+    "mon.moncrscree_adder_2": "unaware"
+   },
+   "concealed": [
+    "pc"
+   ],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "mon.crscree_adder_1": "Scree Adder A",
+   "mon.moncrscree_adder_2": "Scree Adder B"
+  },
+  "attackTargetHere": [
+   "mon.crscree_adder_1",
+   "mon.moncrscree_adder_2"
+  ],
+  "tacticalHere": [
+   "mon.crscree_adder_1",
+   "mon.moncrscree_adder_2"
+  ],
+  "pc": {
+   "level": 2,
+   "xp": 20,
+   "gold": 50,
+   "hp": 74,
+   "mp": 60,
+   "sta": 97,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "mon.moncrscree_adder_2"
+ ],
+ "joined": [
+  "mon.moncrscree_adder_2"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "mon.crscree_adder_1",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "scree adder",
+   "descriptors": [
+    "thick as a wrist, pale-bellied, coiled o",
+    "cr.scree_adder_1"
+   ],
+   "traits": "thick as a wrist, pale-bellied, coiled on the flat rock, busy shedding and slow, blind-eyed",
+   "sheet": {}
+  },
+  {
+   "id": "mon.moncrscree_adder_2",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "scree adder",
+   "descriptors": [
+    "grown past any watch out of size, thick ",
+    "scales the colour of the ledges, a pale ",
+    "torpid with warmth, jaw slack, lying out",
+    "a fresh duckling kill, shapeless, dark a",
+    "mon.crscree_adder_2"
+   ],
+   "traits": "grown past any watch out of size, thick through as a man's thigh, scales the colour of the ledges, a pale stripe running its whole length, torpid with warmth, jaw slack, lying out of its den on a lower shelf in the sun, a fresh duckling kil",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 6,
+   "type": "thread.change",
+   "rule": "thread_change",
+   "why": "only a listed open request or plan changes (by its id)"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.ashbridge_march.mossback_rise",
+  "atName": "Mossback Rise",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-Y",
+  "ms": 32106,
+  "repaired": false,
+  "deltas": 8,
+  "raw": {
+   "expected": {
+    "2": {
+     "minutes": 10,
+     "done": true
+    }
+   },
+   "deltas": [
+    {
+     "feature": "a sheer drop of stacked grey crevices below the eastern ledge of Mossback Rise",
+     "name": "eastern ledge drop",
+     "kind": "hazard",
+     "hidden": null,
+     "status": "active",
+     "trigger": null,
+     "on": null,
+     "stat": null,
+     "difficulty": null,
+     "harm": null,
+     "type": "feature",
+     "seq": 1
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.crscree_adder_2",
+     "species": "scree adder",
+     "anchor": "serpent",
+     "desc": [
+      "grown past any watch out of size, thick through as a man's thigh",
+      "scales the colour of the ledges, a pale stripe running its whole length",
+      "torpid with warmth, jaw slack, lying out of its den on a lower shelf in the sun",
+      "a fresh duckling kill, shapeless, dark against the pale stone beside its coils"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": true,
+     "armed": null,
+     "stronger": null,
+     "more": true,
+     "unseen": null,
+     "seq": 2
+    },
+    {
+     "who": "mon.crscree_adder_2",
+     "level": "unaware",
+     "type": "aware",
+     "seq": 2
+    },
+    {
+     "who": "mon.crscree_adder_2",
+     "band": "SHORT",
+     "cover": "none",
+     "type": "position",
+     "seq": 3
+    },
+    {
+     "who": "mon.crscree_adder_2",
+     "level": "unaware",
+     "type": "aware",
+     "seq": 4
+    },
+    {
+     "s": "a shelf twelve feet below the eastern ledge where two cracks meet",
+     "p": "holds",
+     "o": "a midden of split small bones, a bleached horned sheep skull and grey wool tufts wedged worry-smooth against the stone",
+     "type": "fact",
+     "seq": 5
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t8.1",
+     "text": "The smell of old meat on the east face is the big scree adder's midden and its fresh duckling kill on the shelf below the eastern ledge",
+     "kind": "threat",
+     "status": "resolved",
+     "changed": true,
+     "resolution": "found the midden and the resident adder out of its den, torpid in the sun",
+     "who": null,
+     "type": "thread",
+     "seq": 6
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": null,
+     "text": "A wide drag-line scuffed into the rock runs up from the scree around the west side and up the open slope — something hauling its meals home the long way to the ledge shelf",
+     "kind": "sign",
+     "status": "open",
+     "resolution": null,
+     "who": [
+      "mon.crscree_adder_2"
+     ],
+     "type": "thread",
+     "seq": 7
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 32106,
+    "finish": "stop",
+    "prompt": 4258,
+    "cached": 0,
+    "completion": 2201,
+    "reasoning": 1769
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "feature.set",
+   "d": {
+    "feature": {
+     "id": "feat.1",
+     "at": "loc.ashbridge_march.mossback_rise",
+     "name": "eastern ledge drop",
+     "kind": "hazard",
+     "hidden": false,
+     "status": "active",
+     "trigger": "touch",
+     "stat": null,
+     "difficulty": "moderate",
+     "harm": "hp",
+     "on": null,
+     "since": {
+      "turn": 11,
+      "minute": 718
+     },
+     "found": {
+      "turn": 11,
+      "minute": 718,
+      "how": "seen"
+     },
+     "history": [
+      {
+       "turn": 11,
+       "minute": 718,
+       "what": "established"
+      }
+     ],
+     "by": "reply"
+    }
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "mon.moncrscree_adder_2",
+     "kind": "creature",
+     "name": null,
+     "descriptors": [
+      "grown past any watch out of size, thick ",
+      "scales the colour of the ledges, a pale ",
+      "torpid with warmth, jaw slack, lying out",
+      "a fresh duckling kill, shapeless, dark a",
+      "mon.crscree_adder_2"
+     ],
+     "traits": "grown past any watch out of size, thick through as a man's thigh, scales the colour of the ledges, a pale stripe running its whole length, torpid with warmth, jaw slack, lying out of its den on a lower shelf in the sun, a fresh duckling kil",
+     "status": "alive",
+     "location": "realm.duskreach",
+     "created": {
+      "turn": 11,
+      "minute": 718
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 24
+     },
+     "card": {},
+     "species": "scree adder",
+     "anchor": "serpent"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.moncrscree_adder_2",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.moncrscree_adder_2",
+    "set": {
+     "habitat": "loc.ashbridge_march.mossback_rise",
+     "life_stage": "adult"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.moncrscree_adder_2",
+    "set": {
+     "anchor": "serpent",
+     "profile": {
+      "model": "creature",
+      "anchor": "serpent",
+      "body_plan": "Serpent / snake-like",
+      "level": 4,
+      "rank": "F",
+      "type": "normal",
+      "max_hp": 32,
+      "atk": 13,
+      "def": 1,
+      "mdef": 2,
+      "init": 13,
+      "attack": {
+       "name": "Bite",
+       "damage_type": "physical",
+       "range": "ENGAGED"
+      },
+      "temperament": "defensive"
+     }
+    }
+   },
+   "rng_to": 13
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.moncrscree_adder_2",
+    "level": "unaware"
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "mon.moncrscree_adder_2",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.moncrscree_adder_2",
+    "level": "unaware"
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t11.m24.d5_5.1",
+     "s": "a shelf twelve feet below the eastern ledge where two cracks meet",
+     "p": "holds",
+     "o": "a midden of split small bones, a bleached horned sheep skull and grey wool tufts wedged worry-smooth against the stone",
+     "since": {
+      "turn": 11,
+      "minute": 718
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 24,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 6,
+     "type": "thread.change",
+     "id": "thread.t8.1"
+    },
+    "rule": "thread_change",
+    "reason": "only a listed open request or plan changes (by its id)"
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t8.1",
+     "text": "From the ledges near the top of Mossback Rise the wind off the east face carries a smell the scree side has none of — old meat — where something is denned up in the crevices.",
+     "kind": "threat",
+     "status": "resolved",
+     "since": {
+      "turn": 8,
+      "minute": 611
+     },
+     "updated": {
+      "turn": 11,
+      "minute": 718
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 18
+     },
+     "at": "loc.ashbridge_march.plover_reach",
+     "resolution": "found the midden and the resident adder out of its den, torpid in the sun",
+     "report": {
+      "text": "Something dens on the east face of Mossback Rise; the shepherds drive their flocks along the ford road and never look up",
+      "by": "npc.annel",
+      "at": {
+       "turn": 9,
+       "minute": 613
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 20
+      }
+     }
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t11.1",
+     "text": "A wide drag-line scuffed into the rock runs up from the scree around the west side and up the open slope — something hauling its meals home the long way to the ledge shelf",
+     "kind": "sign",
+     "status": "open",
+     "since": {
+      "turn": 11,
+      "minute": 718
+     },
+     "updated": {
+      "turn": 11,
+      "minute": 718
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 24
+     },
+     "at": "loc.ashbridge_march.mossback_rise"
+    }
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 10,
+    "why": "activity"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t11.m24.ep",
+     "turn": 11,
+     "minute": 728,
+     "text": "Mossback Rise: {pc}: \"I give the shedding snake a wide berth. Keeping low, I lean out over the eastern ledge and see what might have drawn that smell of old meat.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "mon.crscree_adder_1",
+      "mon.moncrscree_adder_2"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.duskreach",
+     "place": "Mossback Rise",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 24
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 11,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 2,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 1,
+     "features": 1,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-Y",
+    "source": "extractor",
+    "ms": 32106,
+    "repaired": false,
+    "deltas": 8,
+    "rejected": 1
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "rng",
+    "n"
+   ],
+   "before": 12,
+   "after": 13
+  },
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 718,
+   "after": 728
+  },
+  {
+   "path": [
+    "entities",
+    "mon.moncrscree_adder_2"
+   ],
+   "after": {
+    "id": "mon.moncrscree_adder_2",
+    "kind": "creature",
+    "name": null,
+    "descriptors": [
+     "grown past any watch out of size, thick ",
+     "scales the colour of the ledges, a pale ",
+     "torpid with warmth, jaw slack, lying out",
+     "a fresh duckling kill, shapeless, dark a",
+     "mon.crscree_adder_2"
+    ],
+    "traits": "grown past any watch out of size, thick through as a man's thigh, scales the colour of the ledges, a pale stripe running its whole length, torpid with warmth, jaw slack, lying out of its den on a lower shelf in the sun, a fresh duckling kil",
+    "status": "alive",
+    "location": "realm.duskreach",
+    "created": {
+     "turn": 11,
+     "minute": 718
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 24
+    },
+    "card": {},
+    "species": "scree adder",
+    "anchor": "serpent",
+    "habitat": "loc.ashbridge_march.mossback_rise",
+    "life_stage": "adult",
+    "profile": {
+     "model": "creature",
+     "anchor": "serpent",
+     "body_plan": "Serpent / snake-like",
+     "level": 4,
+     "rank": "F",
+     "type": "normal",
+     "max_hp": 32,
+     "atk": 13,
+     "def": 1,
+     "mdef": 2,
+     "init": 13,
+     "attack": {
+      "name": "Bite",
+      "damage_type": "physical",
+      "range": "ENGAGED"
+     },
+     "temperament": "defensive"
+    }
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "2"
+   ],
+   "after": "mon.moncrscree_adder_2"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.moncrscree_adder_2"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "mon.moncrscree_adder_2"
+   ],
+   "after": "unaware"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.moncrscree_adder_2"
+   ],
+   "after": 11
+  },
+  {
+   "path": [
+    "facts",
+    "f.t11.m24.d5_5.1"
+   ],
+   "after": {
+    "id": "f.t11.m24.d5_5.1",
+    "s": "a shelf twelve feet below the eastern ledge where two cracks meet",
+    "p": "holds",
+    "o": "a midden of split small bones, a bleached horned sheep skull and grey wool tufts wedged worry-smooth against the stone",
+    "since": {
+     "turn": 11,
+     "minute": 718
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 24,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "9"
+   ],
+   "after": {
+    "id": "m.t11.m24.ep",
+    "turn": 11,
+    "minute": 728,
+    "text": "Mossback Rise: {pc}: \"I give the shedding snake a wide berth. Keeping low, I lean out over the eastern ledge and see what might have drawn that smell of old meat.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "mon.crscree_adder_1",
+     "mon.moncrscree_adder_2"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.duskreach",
+    "place": "Mossback Rise",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 24
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t8.1",
+    "status"
+   ],
+   "before": "open",
+   "after": "resolved"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t8.1",
+    "updated",
+    "turn"
+   ],
+   "before": 10,
+   "after": 11
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t8.1",
+    "resolution"
+   ],
+   "after": "found the midden and the resident adder out of its den, torpid in the sun"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t11.1"
+   ],
+   "after": {
+    "id": "thread.t11.1",
+    "text": "A wide drag-line scuffed into the rock runs up from the scree around the west side and up the open slope — something hauling its meals home the long way to the ledge shelf",
+    "kind": "sign",
+    "status": "open",
+    "since": {
+     "turn": 11,
+     "minute": 718
+    },
+    "updated": {
+     "turn": 11,
+     "minute": 718
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 24
+    },
+    "at": "loc.ashbridge_march.mossback_rise"
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "seq": 6,
+     "type": "thread.change",
+     "id": "thread.t8.1"
+    },
+    "rule": "thread_change",
+    "reason": "only a listed open request or plan changes (by its id)"
+   }
+  },
+  {
+   "path": [
+    "features",
+    "feat.1"
+   ],
+   "after": {
+    "id": "feat.1",
+    "at": "loc.ashbridge_march.mossback_rise",
+    "name": "eastern ledge drop",
+    "kind": "hazard",
+    "hidden": false,
+    "status": "active",
+    "trigger": "touch",
+    "stat": null,
+    "difficulty": "moderate",
+    "harm": "hp",
+    "on": null,
+    "since": {
+     "turn": 11,
+     "minute": 718
+    },
+    "found": {
+     "turn": 11,
+     "minute": 718,
+     "how": "seen"
+    },
+    "history": [
+     {
+      "turn": 11,
+      "minute": 718,
+      "what": "established"
+     }
+    ],
+    "by": "reply"
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "mon.moncrscree_adder_2"
+   ],
+   "after": 11
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "mon.moncrscree_adder_2"
+   ],
+   "after": 718
+  }
+ ]
+}

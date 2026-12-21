@@ -1,0 +1,17 @@
+#!/bin/bash
+set -eu
+cd /workspace/dx
+python guard.py "$1" "$2"
+d=$PWD/$1; runner=/workspace/$2/avereth-engine
+export AVERETH_ST_DIR=$(cat "$d/sandbox") AVERETH_EXPLORER_MAILBOX=$d/box AVERETH_VERBOSE=1 AVERETH_ST_PORT=$(cat "$d/port") NODE_USE_ENV_PROXY=1
+cd "$runner"
+f=$d/tape.jsonl.gz
+test ! -f "$d/start"
+mkdir "$d/live-once"
+env -u OPENROUTER_API_KEY npm run --silent campaign -- preflight "$d/config.json" > "$d/preflight.json"
+sed 's/"approved": false/"approved": true/' "$d/config.json" > "$d/tape.json"
+date -u +%FT%TZ > "$d/start"
+code=0
+npm run --silent campaign -- live "$f" "$d/tape.json" > "$d/log" 2>&1 || code=$?
+echo "$code $(date -u +%FT%TZ)" >"$d/done"
+tail -3 "$d/log" |cut -c1-280

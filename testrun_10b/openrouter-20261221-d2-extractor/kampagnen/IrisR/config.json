@@ -1,0 +1,58 @@
+{
+  "person": "Ivo-world-explorer",
+  "city": "Alderwatch",
+  "seed": 62843,
+  "class": "Mage",
+  "maxInputs": 61,
+  "steps": 1022,
+  "localPlayer": true,
+  "maxUsd": 0.429,
+  "maxTokens": 14000000,
+  "maxCalls": 3600,
+  "approved": false,
+  "models": {
+    "narrator": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "plan": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "extract": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "interpret": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "forge": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "forge_repair": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "party_decision": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "comment": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    }
+  },
+  "rawFile": "/workspace/dx/Iris/tape.jsonl.gz.raw.jsonl",
+  "rawHash": "15bb2b3516f3b665b6617f925d210a679da501f6522d20f3bc32ef3888137f85",
+  "rawFold": "4575baf8d79347ea3b19358d13f074766f51ab7e81031641f8add02e3d499d53"
+}

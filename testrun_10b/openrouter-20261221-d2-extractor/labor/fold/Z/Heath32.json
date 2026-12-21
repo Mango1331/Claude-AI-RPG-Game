@@ -1,0 +1,953 @@
+{
+ "case": "Heath32",
+ "mode": "Z",
+ "run": "Heath",
+ "M": 32,
+ "S": 32,
+ "lines": [
+  65
+ ],
+ "version": "extract-Z",
+ "engineSha256": "79784f8f2dc49b17f5924741fb80d1c6cad2ab52ed54aea46016a7c6871d3af6",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841130-iSZuDXfreLrP5ytpZLfl",
+   "engine": "3a5a9fad4e91994b65e80e91938b05f9c86ebfb8d1a8e380c07039dc08699117",
+   "sent": "3a5a9fad4e91994b65e80e91938b05f9c86ebfb8d1a8e380c07039dc08699117",
+   "maxTokens": 6400,
+   "sentMaxTokens": 6400,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 18740,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "1c88ba09105293e995dfb1c530a1715d28790caa52b1058b3e7c02a9d3addb57",
+ "player": "\"Alaric. I came to see the Beacon and walked these two over the ford.\" I turn to Hobart. \"Shall we settle up for the crossing?\"",
+ "actions": "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response.",
+ "reply": "Hobart unloaded his pack-frame onto a flat stone, worked a hand into a chest pocket inside his shirt, and counted three gold coins into Alaric's palm one at a time, pressing each as if to make it stick. \"Three gold. As agreed at the toll post — a little gold, and my wife said I was tight, so there's a rich man's share in it.\" He shrugged the frame back up. \"Cheap, if it keeps us off whatever's been at the sheep.\"\n\nBertilde touched her staff to the ground in something like a salute and said nothing.\n\nThe sergeant had watched the whole transaction with the flat patience of a man paid to watch things. \"Paid escort,\" he said. \"That's the toll post's doing — Wenna still dealing from her doorway, is she.\" It was not a question. He turned to Alaric. \"Alaric, and bound for the Beacon to see it. Any man can see it burn from three marches off, so you'll be wanting it closer. That's the keeper's ground, not mine, but the ladder's a ladder.\" He scratched the scar on his cheek. \"One thing, since you crossed the ford. The ferryman's boy has been telling folk something's killing sheep up the water. We've had no report come to us, which means either it's nothing or it's something that hasn't been found. If you see anything on your road back — a dead beast, a track, a smell — you come or send here first. The beacon chain runs through us. That's the whole reason we're on this hill.\"\n\nHe stepped back through the wicket and held the door. \"Come in, then. Leave the dogs outside.\"",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "6d27dcd4edeeb4dd36ecf9c8add1c4469f6f86039caee56c17549bc6d83fcde8",
+  "turn": 12,
+  "clock": {
+   "minute": 700
+  },
+  "scene": {
+   "at": "loc.the_marches.harrow_beacon",
+   "place": "Harrow Beacon",
+   "present": [
+    "pc",
+    "npc.hobart_eckley",
+    "npc.bertilde",
+    "npc.harrow_sergeant"
+   ],
+   "positions": {
+    "npc.hobart_eckley": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.bertilde": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.harrow_sergeant"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.hobart_eckley": "Hobart Eckley",
+   "npc.bertilde": "Bertilde",
+   "npc.harrow_sergeant": "Sergeant"
+  },
+  "attackTargetHere": [
+   "npc.hobart_eckley",
+   "npc.bertilde",
+   "npc.harrow_sergeant"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 23,
+   "roll": 93.83,
+   "misses": 8,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.boarsmossback_shallows_1": {
+    "label": "River Boar A",
+    "status": "alive"
+   },
+   "mon.boarsmossback_shallows_2": {
+    "label": "River Boar B",
+    "status": "alive"
+   },
+   "mon.boarsmossback_shallows_3": {
+    "label": "River Boar C",
+    "status": "alive"
+   },
+   "npc.pertollpost_huntress": {
+    "label": "Wenna",
+    "status": "alive",
+    "template": "hunter"
+   },
+   "mon.montollpost_hounds_1": {
+    "label": "Hound A",
+    "status": "alive"
+   },
+   "mon.montollpost_hounds_2": {
+    "label": "Hound B",
+    "status": "alive"
+   },
+   "npc.hobart_eckley": {
+    "label": "Hobart Eckley",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.bertilde": {
+    "label": "Bertilde",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.ford_boy": {
+    "label": "Net-Mender",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.harrow_sergeant": {
+    "label": "Sergeant",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.t8.drowned_water_rat_carcass": {
+    "name": "drowned water-rat carcass",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.t10.snakes_cast_skin": {
+    "name": "snake's cast skin",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.npc.hobart_eckley.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.hobart_eckley"
+    },
+    "qty": 1
+   },
+   "obj.npc.bertilde.weapon": {
+    "name": "Walking staff",
+    "holder": {
+     "entity": "npc.bertilde"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "e30b1009f155b13aae0484bd2e287b3b88acfe8d5bb0e2aa59b6bdb7c2fc9168",
+  "turn": 12,
+  "clock": {
+   "minute": 700
+  },
+  "scene": {
+   "at": "loc.the_marches.harrow_beacon",
+   "place": "Harrow Beacon",
+   "present": [
+    "pc",
+    "npc.hobart_eckley",
+    "npc.bertilde",
+    "npc.harrow_sergeant",
+    "mon.montollpost_hounds_1",
+    "mon.montollpost_hounds_2"
+   ],
+   "positions": {
+    "npc.hobart_eckley": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.bertilde": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.montollpost_hounds_1": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.montollpost_hounds_2": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "npc.harrow_sergeant": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.harrow_sergeant"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.hobart_eckley": "Hobart Eckley",
+   "npc.bertilde": "Bertilde",
+   "npc.harrow_sergeant": "Sergeant",
+   "mon.montollpost_hounds_1": "Hound A",
+   "mon.montollpost_hounds_2": "Hound B"
+  },
+  "attackTargetHere": [
+   "npc.hobart_eckley",
+   "npc.bertilde",
+   "npc.harrow_sergeant",
+   "mon.montollpost_hounds_1",
+   "mon.montollpost_hounds_2"
+  ],
+  "tacticalHere": [
+   "mon.montollpost_hounds_1",
+   "mon.montollpost_hounds_2"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [
+  "mon.montollpost_hounds_1",
+  "mon.montollpost_hounds_2"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.hobart_eckley",
+   "new": false,
+   "present": true,
+   "name": "Hobart Eckley",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "tinker",
+    "broad and bow-legged",
+    "carries a wicker pack-frame of pots, ket"
+   ],
+   "traits": "broad and bow-legged, carries a wicker pack-frame of pots, kettles and wire",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.bertilde",
+   "new": false,
+   "present": true,
+   "name": "Bertilde",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "tinker",
+    "walks with a staff and canvas satchel",
+    "openly appraising stare"
+   ],
+   "traits": "walks with a staff and canvas satchel, openly appraising stare",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.harrow_sergeant",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "sergeant",
+    "heavy-set, grey at the temples, a scar l"
+   ],
+   "traits": "heavy-set, grey at the temples, a scar like a stitch down one cheek",
+   "sheet": {}
+  },
+  {
+   "id": "mon.montollpost_hounds_1",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "hound",
+   "descriptors": [
+    "lean",
+    "lying outside in the sun",
+    "lifted their heads at his footfalls",
+    "mon.tollpost_hounds 1"
+   ],
+   "traits": "lean, lying outside in the sun, lifted their heads at his footfalls",
+   "left": {
+    "at": "loc.the_marches.abandoned_toll_post",
+    "minute": 685,
+    "turn": 11,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  },
+  {
+   "id": "mon.montollpost_hounds_2",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "hound",
+   "descriptors": [
+    "lean",
+    "lying outside in the sun",
+    "lifted their heads at his footfalls",
+    "mon.tollpost_hounds 2"
+   ],
+   "traits": "lean, lying outside in the sun, lifted their heads at his footfalls",
+   "left": {
+    "at": "loc.the_marches.abandoned_toll_post",
+    "minute": 685,
+    "turn": 11,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 1,
+   "type": "coin.gift",
+   "rule": "party_custody",
+   "why": "Member money must be transferred from their own balance."
+  },
+  {
+   "seq": 7,
+   "type": "thread",
+   "rule": "world_rule",
+   "why": "unknown thread thread.t11.1"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.the_marches.harrow_beacon",
+  "atName": "Harrow Beacon",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-Z",
+  "ms": 18740,
+  "repaired": false,
+  "deltas": 8,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "from": "npc.hobart_eckley",
+     "gold": 3,
+     "why": "payment for walking him and Bertilde over the ford, as agreed at the toll post",
+     "said": "Three gold. As agreed at the toll post",
+     "phase": "transferred",
+     "relation": "independent",
+     "money": {
+      "quote": "counted three gold coins into Alaric's palm one at a time"
+     },
+     "repeat_of": null,
+     "type": "coin.gift",
+     "seq": 1
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.montollpost_hounds_1",
+     "id": "mon.montollpost_hounds_1",
+     "species": "hound",
+     "desc": [],
+     "count": 1,
+     "present": true,
+     "threat": null,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 2
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.montollpost_hounds_2",
+     "id": "mon.montollpost_hounds_2",
+     "species": "hound",
+     "desc": [],
+     "count": 1,
+     "present": true,
+     "threat": null,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 3
+    },
+    {
+     "who": "mon.montollpost_hounds_1",
+     "band": "SHORT",
+     "cover": "none",
+     "type": "position",
+     "seq": 4
+    },
+    {
+     "who": "mon.montollpost_hounds_2",
+     "band": "SHORT",
+     "cover": "none",
+     "type": "position",
+     "seq": 5
+    },
+    {
+     "from": "pc",
+     "who": "npc.harrow_sergeant",
+     "s": "Alaric",
+     "p": "is called",
+     "o": "Alaric",
+     "how": "told",
+     "type": "learn",
+     "seq": 6
+    },
+    {
+     "reporter": null,
+     "said": "If you see anything on your road back — a dead beast, a track, a smell — you come or send here first.",
+     "id": "thread.t11.1",
+     "text": "The Harrow Beacon sergeant asks Alaric to report any sign of the sheep-killer — dead beast, track or smell — to the garrison first on his road back, since the beacon chain runs through them.",
+     "kind": "request",
+     "status": "open",
+     "mode": "concrete",
+     "resolution": null,
+     "who": [
+      "npc.harrow_sergeant"
+     ],
+     "type": "thread",
+     "seq": 7
+    },
+    {
+     "s": "the beacon's hill",
+     "p": "is",
+     "o": "the keeper's ground, not the garrison's, though the ladder is open to any climber",
+     "type": "fact",
+     "seq": 8
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 18740,
+    "finish": "stop",
+    "prompt": 4974,
+    "cached": 3328,
+    "completion": 2221,
+    "reasoning": 1841
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "from": "npc.hobart_eckley",
+     "gold": 3,
+     "why": "payment for walking him and Bertilde over the ford, as agreed at the toll post",
+     "said": "Three gold. As agreed at the toll post",
+     "phase": "transferred",
+     "relation": "independent",
+     "money": {
+      "quote": "counted three gold coins into Alaric's palm one at a time"
+     },
+     "repeat_of": null,
+     "type": "coin.gift",
+     "seq": 1
+    },
+    "rule": "party_custody",
+    "reason": "Member money must be transferred from their own balance."
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.montollpost_hounds_1",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.montollpost_hounds_2",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "mon.montollpost_hounds_1",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "mon.montollpost_hounds_2",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "claim.created",
+   "d": {
+    "claim": {
+     "id": "c.t12.m32.d6_3.1",
+     "s": "pc",
+     "p": "is_called",
+     "o": "Alaric",
+     "truth": "unknown",
+     "source": {
+      "kind": "narration",
+      "msg": 32
+     }
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.harrow_sergeant",
+    "about": "c.t12.m32.d6_3.1",
+    "stance": "believes",
+    "source": "told:pc",
+    "turn": 12,
+    "minute": 700
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "npc.harrow_sergeant",
+    "level": "aware"
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "reporter": null,
+     "said": "If you see anything on your road back — a dead beast, a track, a smell — you come or send here first.",
+     "id": "thread.t11.1",
+     "text": "The Harrow Beacon sergeant asks Alaric to report any sign of the sheep-killer — dead beast, track or smell — to the garrison first on his road back, since the beacon chain runs through them.",
+     "kind": "request",
+     "status": "open",
+     "mode": "concrete",
+     "resolution": null,
+     "who": [
+      "npc.harrow_sergeant"
+     ],
+     "type": "thread",
+     "seq": 7
+    },
+    "rule": "world_rule",
+    "reason": "unknown thread thread.t11.1"
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t12.m32.d8_5.1",
+     "s": "the beacon's hill",
+     "p": "is",
+     "o": "the keeper's ground, not the garrison's, though the ladder is open to any climber",
+     "since": {
+      "turn": 12,
+      "minute": 700
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 32,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.m32.ep",
+     "turn": 12,
+     "minute": 700,
+     "text": "Harrow Beacon: {pc}: \"\"Alaric. I came to see the Beacon and walked these two over the ford.\" I turn to Hobart. \"Shall we settle up for the crossing?\"\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.hobart_eckley",
+      "npc.bertilde",
+      "npc.harrow_sergeant",
+      "mon.montollpost_hounds_1",
+      "mon.montollpost_hounds_2"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.duskreach",
+     "place": "Harrow Beacon",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 32
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 12,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-Z",
+    "source": "extractor",
+    "ms": 18740,
+    "repaired": false,
+    "deltas": 8,
+    "rejected": 2
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "scene",
+    "present",
+    "4"
+   ],
+   "after": "mon.montollpost_hounds_1"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "5"
+   ],
+   "after": "mon.montollpost_hounds_2"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.montollpost_hounds_1"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.montollpost_hounds_2"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "npc.harrow_sergeant"
+   ],
+   "after": "aware"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.montollpost_hounds_1"
+   ],
+   "after": 12
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.montollpost_hounds_2"
+   ],
+   "after": 12
+  },
+  {
+   "path": [
+    "facts",
+    "f.t12.m32.d8_5.1"
+   ],
+   "after": {
+    "id": "f.t12.m32.d8_5.1",
+    "s": "the beacon's hill",
+    "p": "is",
+    "o": "the keeper's ground, not the garrison's, though the ladder is open to any climber",
+    "since": {
+     "turn": 12,
+     "minute": 700
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 32,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "claims",
+    "c.t12.m32.d6_3.1"
+   ],
+   "after": {
+    "id": "c.t12.m32.d6_3.1",
+    "s": "pc",
+    "p": "is_called",
+    "o": "Alaric",
+    "truth": "unknown",
+    "source": {
+     "kind": "narration",
+     "msg": 32
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.harrow_sergeant",
+    "c.t12.m32.d6_3.1"
+   ],
+   "after": {
+    "who": "npc.harrow_sergeant",
+    "about": "c.t12.m32.d6_3.1",
+    "stance": "believes",
+    "source": "told:pc",
+    "turn": 12,
+    "minute": 700,
+    "previous": null
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "14"
+   ],
+   "after": {
+    "id": "m.t12.m32.ep",
+    "turn": 12,
+    "minute": 700,
+    "text": "Harrow Beacon: {pc}: \"\"Alaric. I came to see the Beacon and walked these two over the ford.\" I turn to Hobart. \"Shall we settle up for the crossing?\"\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.hobart_eckley",
+     "npc.bertilde",
+     "npc.harrow_sergeant",
+     "mon.montollpost_hounds_1",
+     "mon.montollpost_hounds_2"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.duskreach",
+    "place": "Harrow Beacon",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 32
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "from": "npc.hobart_eckley",
+     "gold": 3,
+     "why": "payment for walking him and Bertilde over the ford, as agreed at the toll post",
+     "said": "Three gold. As agreed at the toll post",
+     "phase": "transferred",
+     "relation": "independent",
+     "money": {
+      "quote": "counted three gold coins into Alaric's palm one at a time"
+     },
+     "repeat_of": null,
+     "type": "coin.gift",
+     "seq": 1
+    },
+    "rule": "party_custody",
+    "reason": "Member money must be transferred from their own balance."
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "1"
+   ],
+   "after": {
+    "item": {
+     "reporter": null,
+     "said": "If you see anything on your road back — a dead beast, a track, a smell — you come or send here first.",
+     "id": "thread.t11.1",
+     "text": "The Harrow Beacon sergeant asks Alaric to report any sign of the sheep-killer — dead beast, track or smell — to the garrison first on his road back, since the beacon chain runs through them.",
+     "kind": "request",
+     "status": "open",
+     "mode": "concrete",
+     "resolution": null,
+     "who": [
+      "npc.harrow_sergeant"
+     ],
+     "type": "thread",
+     "seq": 7
+    },
+    "rule": "world_rule",
+    "reason": "unknown thread thread.t11.1"
+   }
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "mon.montollpost_hounds_1"
+   ],
+   "before": {
+    "minute": 685
+   }
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "mon.montollpost_hounds_2"
+   ],
+   "before": {
+    "minute": 685
+   }
+  }
+ ]
+}

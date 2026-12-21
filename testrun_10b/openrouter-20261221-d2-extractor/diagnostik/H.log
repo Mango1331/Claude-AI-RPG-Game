@@ -1,0 +1,45 @@
+✔ Current product contracts match the reviewed revisions (48.935207ms)
+✔ the extractor prompt provides the validated wire grammar and active authority rules, and no <avereth> block (2.688547ms)
+✔ the answer shapes stay strict internally while the reader fills harmless soft omissions of a line (4.075279ms)
+✔ a missing answer line makes an answer incomplete, not invalid; a wrong id drops only its own line, naming it (1.057763ms)
+✔ the one repair carries the invalid answer and the errors (0.327777ms)
+✔ delta-0.10 keeps hard money/agency domains but treats ordinary world causality as persistence (0.302109ms)
+✔ soft-world extractor protects PC commitments while recording NPC/world agency and diegetic knowledge (0.949842ms)
+✔ an object line has the authority and the field checks of its type; an engine-booked grant is not booked twice (1.749341ms)
+✔ reading order reflects actual groups and travel, recent references have no power of transfer (1.070381ms)
+✔ Arch-P4: an answer with one good and one broken line applies the good line; the broken one is dropped and the takeover is marked incomplete (155.780226ms)
+✔ Arch-P4: no usable line gets exactly one emergency retry; failing that, the standard results are booked as for a clean empty report and the turn goes on (88.005898ms)
+✔ Arch-P4: a transport error gets the one emergency retry as well; a refused (non-retryable) request gets none (39.380142ms)
+✔ Arch-P4: an empty first answer that ran out of room (finish length) gets its one emergency retry with the nudge and more room; one that stopped keeps the plain retry (48.897691ms)
+✔ Arch-P4 guard: a swipe between the failed call and the emergency retry discards the result; no retry is sent (22.379123ms)
+✔ Arch-P4 guard: an edit between the failed call and the emergency retry discards the result; no retry is sent (14.76948ms)
+✔ Arch-P4 guard: a later turn between the failed call and the emergency retry discards the result; no retry is sent (15.241811ms)
+✔ Arch-P4 guard: a later turn during the emergency retry discards its answer; the reply stays waiting (14.251981ms)
+✔ Arch-P5 guard: a swipe during the emergency retry discards its answer; nothing is booked on the changed reply (17.114425ms)
+✔ Arch-P5 guard: a edit during the emergency retry discards its answer; nothing is booked on the changed reply (12.769345ms)
+✔ Arch-P4: "Erneut übernehmen" after a total failure books the turn once: the same world as a direct success (time, arrival, people), no re-roll (61.228064ms)
+✔ Arch-P4: "Erneut übernehmen" after a partial takeover books its good lines once (the time is not added twice) (54.031385ms)
+✔ Arch-P4: "Erneut übernehmen" of a purchase reply stores the same offer as a direct success does, nothing paid (234.129998ms)
+✔ Arch-P4: an integrity error still blocks: no extractor call, no emergency retry, no reread, no next turn (24.934292ms)
+✔ Arch-P4: the D/V/S refusal reasons equal the classification of Paket 1; every other reason is P (0.199797ms)
+✔ Arch-P4: the next narrator's correction block keeps only P corrections (a D/V/S refusal's correction is dropped) (22.817826ms)
+✔ Online run 19.12.2026: a failed world reading names the step it left unbooked as the reader's failure, with its action line; the next told turn hears it (31.103355ms)
+✔ Online run 19.12.2026: the line on a step left not done expires once a later input booked that kind of step; every other correction of the reply stays (149.172892ms)
+✔ Arch-P4 hint (a): an overreach (a P change Alaric had not decided) is not applied and is shown with the swipe hint (85.566421ms)
+✔ Arch-P4 hints (b)–(d): coupled journey, incomplete takeover and an open P booking are each shown in the panel and on the card (17.510245ms)
+✔ Arch-P4 lines: the contract version and line types (no envelope, no arrive, no person.new/enter/leave) (1.593689ms)
+✔ Arch-P4 lines: a partial answer – the broken middle line is dropped with its line number, the others stand (3.025338ms)
+✔ Arch-P4 lines: unknown types and invalid lines are dropped one by one; only broken lines is no valid answer (0.737697ms)
+✔ Arch-P4 lines: an offer line is atomic – a broken offer line books nothing of it, a whole one is one step (0.532892ms)
+✔ Arch-P4 lines: per-action answers are answer lines of the asked steps; an unasked step is dropped (0.853009ms)
+✔ Arch-P4 lines: a line naming a broken person line snaps onto a nameless person; a P line naming it stays open (0.536899ms)
+✔ Arch-P4 lines: the mapping onto the world handlers (one reader): gone, creature, dead, object_moved, place with function (0.922943ms)
+✔ Arch-P4 lines: the emergency contract keeps the same parser with person, creature, object, place, halt, dead only (0.300627ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1651.616042

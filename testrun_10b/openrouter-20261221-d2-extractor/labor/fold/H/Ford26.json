@@ -1,0 +1,1150 @@
+{
+ "case": "Ford26",
+ "mode": "H",
+ "run": "Ford",
+ "M": 26,
+ "S": 47,
+ "lines": [
+  68,
+  69
+ ],
+ "version": "extract-H",
+ "engineSha256": "4bc651c04c3b711a677f7befda69aa54ef7b0cb56d186c253348d11ee9cecff1",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841374-ZI2X2ie2ZUukuMTUEBRm",
+   "engine": "d597d777e71aed3ecaec84d2dbf28eab5c576acb1fe6700ae0d1079f65504d75",
+   "sent": "d597d777e71aed3ecaec84d2dbf28eab5c576acb1fe6700ae0d1079f65504d75",
+   "maxTokens": 6400,
+   "sentMaxTokens": 6400,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 38158,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "7dced3706a90ccd1c3bd9dbe335c72637961651997922ea2c0064ac7df7d2e08",
+ "player": "“The knife is in my pack, Beal. I’ll turn it over to the watch.” I look up from the fire to see who is at the gate.",
+ "actions": "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response.",
+ "reply": "Beal took the news of the knife with a small nod, as if that too were only proper, and said nothing more about it.\n\nThe gate was the gate before it was anyone: a shadow across the yard cobbles, then Gethin coming through it at a walk, and behind him two figures in the watch's grey-and-rust — one a broad young man with a bill-hook slung on his back, the other a short, square woman with grey shot through her braid and a serjeant's knot of cord at her shoulder. Her boots found the yard like she had walked it before.\n\n\"Salter,\" she said, by way of nothing. She looked at Beal. \"Yours?\"\n\n\"Not my people. His.\" Beal tipped his head. \"Came in and said it himself, Serjeant. Killed a man on the orchard track, knifepoint on him first, he says. Body's where he left it.\"\n\nSalter's eyes went over Alaric once — the road dust, the scorch-mark, the hands — the same pass Beal had made, and quicker. \"Knife,\" she said.\n\nHe fetched it from his pack. She took it with a folded cloth, never touching the steel, turned it to the light, and looked at the edge and the grip for a long moment. Then she wrapped it, tied the cloth, and chalked a mark on it from a stick she kept in her cuff.\n\n\"Your mark's on this, and the yard's seen you hand it. That's worth more than you'd think.\" She put the bundle under her arm and turned toward the gate. \"Walk me up the track. Show me where he stood, and where you stood. You'll say it again where he's lying, and I'll write down what you don't change.\"\n\nShe was already moving.",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "f33985cb248438672459a4e885269bcefa67f0ef8e6c13f40e85263cd1bacb66",
+  "turn": 12,
+  "clock": {
+   "minute": 616
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland.coopers_yard",
+   "place": "cooper's yard",
+   "present": [
+    "pc",
+    "npc.beal"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.beal": "Beal"
+  },
+  "attackTargetHere": [
+   "npc.beal"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 2,
+   "xp": 20,
+   "gold": 50,
+   "hp": 84,
+   "mp": 31,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.enc_t6.npc_bandit_road_1.1": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [
+   "npc.bandit_road_1"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 18,
+   "roll": 70.78,
+   "misses": 3,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "npc.bandit_road_1": {
+    "label": "Bandit",
+    "status": "dead",
+    "template": "laborer"
+   },
+   "npc.beal": {
+    "label": "Beal",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.gethin": {
+    "label": "Cooper's Hand",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.serjeant_salter": {
+    "label": "Serjeant Salter",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.loot.enc_t6.npc_bandit_road_1.1": {
+    "name": "Long knife",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "d008aff0571a93988627669256459dc8fb1537dc9470c5a579ffc85646d2295a",
+  "turn": 12,
+  "clock": {
+   "minute": 621
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland.coopers_yard",
+   "place": "cooper's yard",
+   "present": [
+    "pc",
+    "npc.beal",
+    "npc.gethin",
+    "npc.serjeant_salter"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.beal": "Beal",
+   "npc.gethin": "Cooper's Hand",
+   "npc.serjeant_salter": "Serjeant Salter"
+  },
+  "attackTargetHere": [
+   "npc.beal",
+   "npc.gethin",
+   "npc.serjeant_salter"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 2,
+   "xp": 20,
+   "gold": 50,
+   "hp": 84,
+   "mp": 31,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.enc_t6.npc_bandit_road_1.1": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [
+   "npc.bandit_road_1"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [
+  "npc.gethin",
+  "npc.serjeant_salter"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.beal",
+   "new": false,
+   "present": true,
+   "name": "Beal",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "cooper",
+    "aproned",
+    "chalk in hand",
+    "keeps the yard",
+    "careful, not unfriendly"
+   ],
+   "traits": "aproned, chalk in hand, keeps the yard, careful, not unfriendly",
+   "sheet": {}
+  },
+  {
+   "id": "npc.gethin",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "cooper's hand",
+    "younger man",
+    "works in beal's yard"
+   ],
+   "traits": "younger man, works in Beal's yard",
+   "sheet": {}
+  },
+  {
+   "id": "npc.serjeant_salter",
+   "new": false,
+   "present": true,
+   "name": "Serjeant Salter",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "watch serjeant",
+    "npc.salter"
+   ],
+   "traits": "",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 4,
+   "type": "object.move",
+   "rule": "pc_inventory",
+   "why": "what Alaric holds leaves him only through his own command (give, drop, sell, use) or a coercion"
+  },
+  {
+   "seq": 3,
+   "type": "person.new",
+   "rule": "ambient",
+   "why": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+  },
+  {
+   "seq": 7,
+   "type": "memory.regard",
+   "rule": "regard_evidence",
+   "why": "Serjeant Salter: the evidence does not show their own words or conduct (nobody the reply names says it)"
+  }
+ ],
+ "corrections": [
+  "What Alaric holds stays his unless he gives, drops, sells or uses it himself; nothing of his changed hands in the last reply.",
+  "The engine's fights have killed none of the man: the deaths the last reply told of beyond that did not happen, and nothing remembers them."
+ ],
+ "end": {
+  "at": "loc.alderwatch.umland.coopers_yard",
+  "atName": "cooper's yard",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-H",
+  "ms": 38158,
+  "repaired": false,
+  "deltas": 9,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.gethin",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": "Gethin coming through it at a walk",
+     "seq": 1
+    },
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.serjeant_salter",
+     "name": null,
+     "role": "watch serjeant",
+     "trade": null,
+     "desc": [
+      "grey shot through her braid",
+      "serjeant's knot of cord at her shoulder"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": "\"Salter,\" she said",
+     "seq": 2
+    },
+    {
+     "type": "person",
+     "ref": "watchman_billhook",
+     "id": null,
+     "name": null,
+     "role": "watchman",
+     "trade": null,
+     "desc": [
+      "broad young man"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": "bill-hook",
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 3
+    },
+    {
+     "type": "object.move",
+     "object": "obj.loot.enc_t6.npc_bandit_road_1.1",
+     "to": "npc.serjeant_salter",
+     "qty": null,
+     "said": "\"Knife,\" she said",
+     "seq": 4
+    },
+    {
+     "s": "npc.serjeant_salter",
+     "p": "wrapped in cloth and chalk-marked",
+     "o": "obj.loot.enc_t6.npc_bandit_road_1.1",
+     "type": "fact",
+     "seq": 5
+    },
+    {
+     "from": "npc.beal",
+     "who": "npc.serjeant_salter",
+     "s": "Alaric",
+     "p": "says he killed a man on the orchard track, knifepoint on him first, body left where it fell",
+     "o": "npc.beal",
+     "how": "told",
+     "type": "learn",
+     "seq": 6
+    },
+    {
+     "text": "Your mark's on this, and the yard's seen you hand it. That's worth more than you'd think.",
+     "who": [
+      "npc.serjeant_salter"
+     ],
+     "imp": 7,
+     "regard": {
+      "holder": "npc.serjeant_salter",
+      "facet": "warmth",
+      "note": "values that he surrendered the knife before witnesses",
+      "evidence": "Your mark's on this, and the yard's seen you hand it"
+     },
+     "type": "memory",
+     "seq": 7
+    },
+    {
+     "reporter": null,
+     "said": "Walk me up the track. Show me where he stood, and where you stood. You'll say it again where he's lying, and I'll write down what you don't change.",
+     "id": null,
+     "text": "Serjeant Salter asks Alaric to walk with her up the orchard track, show where the dead man stood and where he stood, and repeat his account at the body; she will write down what he does not change.",
+     "kind": "request",
+     "status": "open",
+     "recall_at": "loc.alderwatch.umland",
+     "resolution": null,
+     "who": [
+      "pc",
+      "npc.serjeant_salter"
+     ],
+     "type": "thread",
+     "seq": 8
+    },
+    {
+     "during": "scene",
+     "evidence": "gate arrival, knife handover and Salter's instructions",
+     "minutes": 5,
+     "type": "time",
+     "seq": 9
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 38158,
+    "finish": "stop",
+    "prompt": 6230,
+    "cached": 5056,
+    "completion": 2473,
+    "reasoning": 1960
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "type": "object.move",
+     "object": "obj.loot.enc_t6.npc_bandit_road_1.1",
+     "to": "npc.serjeant_salter",
+     "qty": null,
+     "said": "\"Knife,\" she said",
+     "seq": 4
+    },
+    "rule": "pc_inventory",
+    "reason": "what Alaric holds leaves him only through his own command (give, drop, sell, use) or a coercion"
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.gethin",
+    "band": null
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.serjeant_salter",
+    "band": null
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "npc.serjeant_salter",
+    "set": {
+     "at": "loc.alderwatch.umland.coopers_yard"
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 3,
+     "type": "person.new",
+     "ref": "watchman_billhook",
+     "aliases": [],
+     "name": null,
+     "role": "watchman",
+     "desc": [
+      "broad young man"
+     ],
+     "present": true,
+     "at": null,
+     "home": null,
+     "armed": "bill-hook",
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t12.m26.d5_3.1",
+     "s": "npc.serjeant_salter",
+     "p": "wrapped_in_cloth_and_chalk_marked",
+     "o": "obj.loot.enc_t6.npc_bandit_road_1.1",
+     "since": {
+      "turn": 12,
+      "minute": 616
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 26,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "claim.created",
+   "d": {
+    "claim": {
+     "id": "c.t12.m26.d6_4.1",
+     "s": "pc",
+     "p": "says_he_killed_a_man_on_the_orchard_trac",
+     "o": "npc.beal",
+     "truth": "unknown",
+     "source": {
+      "kind": "narration",
+      "msg": 26
+     }
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.serjeant_salter",
+    "about": "c.t12.m26.d6_4.1",
+    "stance": "believes",
+    "source": "told:npc.beal",
+    "turn": 12,
+    "minute": 616
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 7,
+     "type": "memory.regard",
+     "holder": "npc.serjeant_salter",
+     "facet": "warmth",
+     "note": "values that he surrendered the knife before witnesses",
+     "evidence": "Your mark's on this, and the yard's seen you hand it"
+    },
+    "rule": "regard_evidence",
+    "reason": "Serjeant Salter: the evidence does not show their own words or conduct (nobody the reply names says it)"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.m26.d7_5.1",
+     "turn": 12,
+     "minute": 616,
+     "text": "Your mark's on this, and the yard's seen you hand it. That's worth more than you'd think.",
+     "who": [
+      "npc.serjeant_salter"
+     ],
+     "witnesses": [
+      "pc",
+      "npc.serjeant_salter"
+     ],
+     "seen": [
+      "pc",
+      "npc.serjeant_salter"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "cooper's yard",
+     "importance": 7,
+     "kind": "narrated",
+     "msg": 26
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t12.1",
+     "text": "she will write down what he does not change.",
+     "kind": "request",
+     "status": "open",
+     "since": {
+      "turn": 12,
+      "minute": 616
+     },
+     "updated": {
+      "turn": 12,
+      "minute": 616
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 26
+     },
+     "at": "loc.alderwatch.umland.coopers_yard",
+     "recall_at": "loc.alderwatch.umland",
+     "who": [
+      "pc",
+      "npc.serjeant_salter"
+     ]
+    }
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 5,
+    "why": "narration"
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.gethin",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 12,
+    "minute": 621
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.seen.npc.gethin",
+     "turn": 12,
+     "minute": 621,
+     "text": "first saw {pc} at cooper's yard",
+     "who": [
+      "npc.gethin",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.gethin"
+     ],
+     "seen": [
+      "npc.gethin"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "cooper's yard",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.serjeant_salter",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 12,
+    "minute": 621
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.seen.npc.serjeant_salter",
+     "turn": 12,
+     "minute": 621,
+     "text": "first saw {pc} at cooper's yard",
+     "who": [
+      "npc.serjeant_salter",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.serjeant_salter"
+     ],
+     "seen": [
+      "npc.serjeant_salter"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "cooper's yard",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.m26.ep",
+     "turn": 12,
+     "minute": 621,
+     "text": "cooper's yard: {pc}: \"“The knife is in my pack, Beal. I’ll turn it over to the watch.” I look up from the fire to see who is at the gate.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.beal",
+      "npc.gethin",
+      "npc.serjeant_salter"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "cooper's yard",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 26
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 12,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 1,
+     "npc_reentries": 2,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-H",
+    "source": "extractor",
+    "ms": 38158,
+    "repaired": false,
+    "deltas": 9,
+    "rejected": 3
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 616,
+   "after": 621
+  },
+  {
+   "path": [
+    "entities",
+    "npc.gethin",
+    "away"
+   ],
+   "before": {
+    "where": null,
+    "since": 586
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.serjeant_salter",
+    "at"
+   ],
+   "after": "loc.alderwatch.umland.coopers_yard"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "2"
+   ],
+   "after": "npc.gethin"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "3"
+   ],
+   "after": "npc.serjeant_salter"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.gethin"
+   ],
+   "after": 12
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.serjeant_salter"
+   ],
+   "after": 12
+  },
+  {
+   "path": [
+    "facts",
+    "f.t12.m26.d5_3.1"
+   ],
+   "after": {
+    "id": "f.t12.m26.d5_3.1",
+    "s": "npc.serjeant_salter",
+    "p": "wrapped_in_cloth_and_chalk_marked",
+    "o": "obj.loot.enc_t6.npc_bandit_road_1.1",
+    "since": {
+     "turn": 12,
+     "minute": 616
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 26,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "claims",
+    "c.t12.m26.d6_4.1"
+   ],
+   "after": {
+    "id": "c.t12.m26.d6_4.1",
+    "s": "pc",
+    "p": "says_he_killed_a_man_on_the_orchard_trac",
+    "o": "npc.beal",
+    "truth": "unknown",
+    "source": {
+     "kind": "narration",
+     "msg": 26
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.serjeant_salter"
+   ],
+   "after": {
+    "c.t12.m26.d6_4.1": {
+     "who": "npc.serjeant_salter",
+     "about": "c.t12.m26.d6_4.1",
+     "stance": "believes",
+     "source": "told:npc.beal",
+     "turn": 12,
+     "minute": 616,
+     "previous": null
+    },
+    "f.pc.appearance": {
+     "who": "npc.serjeant_salter",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 12,
+     "minute": 621,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.gethin"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.gethin",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 12,
+     "minute": 621,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "10"
+   ],
+   "after": {
+    "id": "m.t12.m26.d7_5.1",
+    "turn": 12,
+    "minute": 616,
+    "text": "Your mark's on this, and the yard's seen you hand it. That's worth more than you'd think.",
+    "who": [
+     "npc.serjeant_salter"
+    ],
+    "witnesses": [
+     "pc",
+     "npc.serjeant_salter"
+    ],
+    "seen": [
+     "pc",
+     "npc.serjeant_salter"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "cooper's yard",
+    "importance": 7,
+    "kind": "narrated",
+    "msg": 26
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "11"
+   ],
+   "after": {
+    "id": "m.t12.seen.npc.gethin",
+    "turn": 12,
+    "minute": 621,
+    "text": "first saw {pc} at cooper's yard",
+    "who": [
+     "npc.gethin",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.gethin"
+    ],
+    "seen": [
+     "npc.gethin"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "cooper's yard",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "12"
+   ],
+   "after": {
+    "id": "m.t12.seen.npc.serjeant_salter",
+    "turn": 12,
+    "minute": 621,
+    "text": "first saw {pc} at cooper's yard",
+    "who": [
+     "npc.serjeant_salter",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.serjeant_salter"
+    ],
+    "seen": [
+     "npc.serjeant_salter"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "cooper's yard",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "13"
+   ],
+   "after": {
+    "id": "m.t12.m26.ep",
+    "turn": 12,
+    "minute": 621,
+    "text": "cooper's yard: {pc}: \"“The knife is in my pack, Beal. I’ll turn it over to the watch.” I look up from the fire to see who is at the gate.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.beal",
+     "npc.gethin",
+     "npc.serjeant_salter"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "cooper's yard",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 26
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t12.1"
+   ],
+   "after": {
+    "id": "thread.t12.1",
+    "text": "she will write down what he does not change.",
+    "kind": "request",
+    "status": "open",
+    "since": {
+     "turn": 12,
+     "minute": 616
+    },
+    "updated": {
+     "turn": 12,
+     "minute": 616
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 26
+    },
+    "at": "loc.alderwatch.umland.coopers_yard",
+    "recall_at": "loc.alderwatch.umland",
+    "who": [
+     "pc",
+     "npc.serjeant_salter"
+    ]
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "type": "object.move",
+     "object": "obj.loot.enc_t6.npc_bandit_road_1.1",
+     "to": "npc.serjeant_salter",
+     "qty": null,
+     "said": "\"Knife,\" she said",
+     "seq": 4
+    },
+    "rule": "pc_inventory",
+    "reason": "what Alaric holds leaves him only through his own command (give, drop, sell, use) or a coercion"
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "1"
+   ],
+   "after": {
+    "item": {
+     "seq": 3,
+     "type": "person.new",
+     "ref": "watchman_billhook",
+     "aliases": [],
+     "name": null,
+     "role": "watchman",
+     "desc": [
+      "broad young man"
+     ],
+     "present": true,
+     "at": null,
+     "home": null,
+     "armed": "bill-hook",
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "2"
+   ],
+   "after": {
+    "item": {
+     "seq": 7,
+     "type": "memory.regard",
+     "holder": "npc.serjeant_salter",
+     "facet": "warmth",
+     "note": "values that he surrendered the knife before witnesses",
+     "evidence": "Your mark's on this, and the yard's seen you hand it"
+    },
+    "rule": "regard_evidence",
+    "reason": "Serjeant Salter: the evidence does not show their own words or conduct (nobody the reply names says it)"
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "npc.serjeant_salter"
+   ],
+   "after": 12
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "npc.serjeant_salter"
+   ],
+   "after": 616
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "npc.gethin"
+   ],
+   "before": {
+    "minute": 586
+   }
+  }
+ ]
+}

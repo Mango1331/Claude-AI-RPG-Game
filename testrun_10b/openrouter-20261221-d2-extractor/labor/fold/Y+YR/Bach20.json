@@ -1,0 +1,1249 @@
+{
+ "case": "Bach20",
+ "mode": "Y",
+ "retryMode": "YR",
+ "run": "Bach",
+ "M": 20,
+ "S": 29,
+ "lines": [
+  49,
+  50
+ ],
+ "version": "extract-Y",
+ "engineSha256": "5f22ae4662a2e2335402284c418a85b625e3aa951fdc6efff3cd3712b54c6b18",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840858-AehXBIsE3SXlfqQzaqln",
+   "engine": "9e9dfac8368e093d79e2a8115506f1db9d0010c037bf30b43c4477b612862cc3",
+   "sent": "9e9dfac8368e093d79e2a8115506f1db9d0010c037bf30b43c4477b612862cc3",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 42019,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "e6127852c9c3ec4dcad8bfdf04209cac0e541a54dbb4096c20d89071a654714d",
+ "player": "I wave to the pickers and call, \"Robber on the high track. Keep the boy with you!\" I carry on down to the gravel bars to rest my ribs by the water.",
+ "actions": "1. GOES — to the gravel bars: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
+ "reply": "Heads came up along the rows at his shout. A man on a ladder straightened, hand shielding his eyes toward the hill, and someone farther down called the boy by name — the lad came off his apple-scuttling at a run and was gathered in under a picker's arm before Alaric had gone ten paces. A woman's voice carried after him across the trees: \"High track, aye! We see him!\" And then the rows closed behind and the orchard noise sank to birdsong and the far knock of fruit into pails.\n\nThe track bent down through the last of the trees and let out onto the river flat. Gravel bars ran along the shallows in pale ridges, the water sliding over them thin and quick, and the sun lay warm on the stones. Alaric found a dry patch above the waterline and lowered himself onto it with a grunt, one arm pressed to his side where the cudgel had caught him. Breathing deep hurt; breathing shallow was all he could manage for a while.\n\nUpstream, an alder leaned over the water dropping its small cones onto the current. A heron stood hip-deep at the far bar, gray and patient as a fence post. The orchard hill sat behind him now with its tiny figures still among the leaves, and the blackened bough was only a dark fleck on the crest.\n\nThe runebook lay warm in his lap where he'd set it. His hands were still shaking, a little — the tail end of the fire, he supposed, or the running, or both.\n\nOut in the grass behind him, the orange-flanked vole had apparently followed the path's edge down: it sat up not twenty paces off, fat and unconcerned, gnawing on something it had found.",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "f5e2d40a2da30aabb8761ae6b0bfd7eae9cf2b66b8876830e5868fe8b8158263",
+  "turn": 10,
+  "clock": {
+   "minute": 574
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland",
+   "place": "Alderwatch countryside",
+   "present": [
+    "pc",
+    "mon.cider_vole"
+   ],
+   "positions": {
+    "mon.cider_vole": {
+     "band": "LONG",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "mon.cider_vole": "Cider Vole A"
+  },
+  "attackTargetHere": [
+   "mon.cider_vole"
+  ],
+  "tacticalHere": [
+   "mon.cider_vole"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 47,
+   "mp": 40,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 15,
+   "roll": 18.96,
+   "misses": 0,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.cider_vole": {
+    "label": "Cider Vole A",
+    "status": "alive"
+   },
+   "npc.mancudgel": {
+    "label": "Bandit",
+    "status": "alive",
+    "template": "bandit"
+   }
+  },
+  "objects": {}
+ },
+ "after": {
+  "sha256": "85feaba2179c64dcee016d87e7b58502fc6e0f8e4f640c64607e6be44f34830a",
+  "turn": 10,
+  "clock": {
+   "minute": 589
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland.the_gravel_bars",
+   "place": "the gravel bars",
+   "present": [
+    "pc",
+    "npc.boy",
+    "mon.heron"
+   ],
+   "positions": {
+    "npc.boy": {
+     "band": "LONG",
+     "cover": "none"
+    },
+    "mon.heron": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "npc.boy": "aware",
+    "mon.heron": "unaware"
+   },
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.boy": "Apple-Scattering Lad",
+   "mon.heron": "Heron A"
+  },
+  "attackTargetHere": [
+   "npc.boy",
+   "mon.heron"
+  ],
+  "tacticalHere": [
+   "mon.heron"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 47,
+   "mp": 40,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "npc.boy",
+  "mon.heron"
+ ],
+ "joined": [
+  "npc.boy",
+  "mon.heron"
+ ],
+ "left": [
+  "mon.cider_vole"
+ ],
+ "actors": [
+  {
+   "id": "mon.cider_vole",
+   "new": false,
+   "present": false,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "cider vole",
+   "descriptors": [
+    "fat, orange-flanked, stubborn local vole",
+    "cider_vole"
+   ],
+   "traits": "fat, orange-flanked, stubborn local vole the boy is coaxing from the grass",
+   "left": {
+    "at": "loc.alderwatch.umland",
+    "minute": 574,
+    "turn": 10,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  },
+  {
+   "id": "npc.boy",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "apple-scattering lad",
+    "young lad called by name, came off his a",
+    "boy"
+   ],
+   "traits": "young lad called by name, came off his apple-scuttling at a run and was gathered in under a picker's arm",
+   "sheet": {}
+  },
+  {
+   "id": "mon.heron",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "heron",
+   "descriptors": [
+    "gray and patient, standing hip-deep at t",
+    "heron"
+   ],
+   "traits": "gray and patient, standing hip-deep at the far bar upstream",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 1,
+   "type": "person.new",
+   "rule": "ambient",
+   "why": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.alderwatch.umland.the_gravel_bars",
+  "atName": "the gravel bars",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-Y",
+  "ms": 42019,
+  "repaired": false,
+  "deltas": 11,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": null
+    }
+   },
+   "deltas": [
+    {
+     "type": "person",
+     "ref": "pickers",
+     "id": null,
+     "name": null,
+     "role": "orchard picker",
+     "trade": null,
+     "desc": [
+      "heads along the rows, a man on a ladder shading his eyes toward the hill, a woman's voice carrying that they see the robber on the high track",
+      "gathered the boy in under a picker's arm before Alaric had gone ten paces"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 1
+    },
+    {
+     "who": "pickers",
+     "band": "LONG",
+     "cover": null,
+     "type": "position",
+     "seq": 1
+    },
+    {
+     "who": "pickers",
+     "level": "aware",
+     "type": "aware",
+     "seq": 1
+    },
+    {
+     "type": "person",
+     "ref": "boy",
+     "id": null,
+     "name": null,
+     "role": "apple-scattering lad",
+     "trade": null,
+     "desc": [
+      "young lad called by name, came off his apple-scuttling at a run and was gathered in under a picker's arm"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 2
+    },
+    {
+     "who": "boy",
+     "band": "LONG",
+     "cover": null,
+     "type": "position",
+     "seq": 2
+    },
+    {
+     "who": "boy",
+     "level": "aware",
+     "type": "aware",
+     "seq": 2
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "heron",
+     "species": "heron",
+     "anchor": "aquatic",
+     "desc": [
+      "gray and patient, standing hip-deep at the far bar upstream"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": null,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 3
+    },
+    {
+     "who": "heron",
+     "level": "unaware",
+     "type": "aware",
+     "seq": 3
+    },
+    {
+     "who": "mon.cider_vole",
+     "band": "MEDIUM",
+     "cover": "none",
+     "type": "position",
+     "seq": 4
+    },
+    {
+     "who": "mon.cider_vole",
+     "level": "unaware",
+     "type": "aware",
+     "seq": 5
+    },
+    {
+     "text": "Alaric's hands were still shaking a little afterward — the tail end of the fire, or the running, or both",
+     "who": [
+      "alaric"
+     ],
+     "imp": 6,
+     "regard": null,
+     "type": "memory",
+     "seq": 6
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 42019,
+    "finish": "stop",
+    "prompt": 4141,
+    "cached": 3008,
+    "completion": 2953,
+    "reasoning": 2670
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "place.created",
+   "d": {
+    "place": {
+     "id": "loc.alderwatch.umland.the_gravel_bars",
+     "name": "the gravel bars",
+     "kind": "site",
+     "parent": "loc.alderwatch.umland",
+     "realm": "realm.valedorn_crown",
+     "tags": [],
+     "by": "reply",
+     "created": {
+      "turn": 10,
+      "minute": 574
+     }
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.cider_vole",
+    "set": {
+     "left": {
+      "at": "loc.alderwatch.umland",
+      "minute": 574,
+      "turn": 10,
+      "leg": false,
+      "standing": true
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.alderwatch.umland.the_gravel_bars",
+    "location": "realm.valedorn_crown",
+    "place": "the gravel bars",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 15,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ]
+   }
+  },
+  {
+   "t": "resource.changed",
+   "d": {
+    "id": "pc",
+    "resource": "mp",
+    "value": 40,
+    "why": "travel",
+    "fraction": 5400
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 1,
+     "type": "person.new",
+     "ref": "pickers",
+     "aliases": [],
+     "name": null,
+     "role": "orchard picker",
+     "desc": [
+      "heads along the rows, a man on a ladder shading his eyes toward the hill, a woman's voice carrying that they see the robber on the high track",
+      "gathered the boy in under a picker's arm before Alaric had gone ten paces"
+     ],
+     "present": true,
+     "at": null,
+     "home": null,
+     "armed": null,
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.boy",
+     "kind": "npc",
+     "name": null,
+     "descriptors": [
+      "apple-scattering lad",
+      "young lad called by name, came off his a",
+      "boy"
+     ],
+     "traits": "young lad called by name, came off his apple-scuttling at a run and was gathered in under a picker's arm",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "created": {
+      "turn": 10,
+      "minute": 589
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 20
+     },
+     "card": {},
+     "template": "commoner"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.boy",
+    "band": null
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_boy.occupation.4cd42abb.t10",
+     "s": "npc.boy",
+     "p": "occupation",
+     "o": "apple-scattering lad",
+     "since": {
+      "turn": 10,
+      "minute": 589
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 20
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "npc.boy",
+    "band": "LONG",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "npc.boy",
+    "level": "aware"
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "mon.heron",
+     "kind": "creature",
+     "name": null,
+     "descriptors": [
+      "gray and patient, standing hip-deep at t",
+      "heron"
+     ],
+     "traits": "gray and patient, standing hip-deep at the far bar upstream",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "created": {
+      "turn": 10,
+      "minute": 589
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 20
+     },
+     "card": {},
+     "species": "heron",
+     "anchor": "aquatic"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.heron",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.heron",
+    "set": {
+     "habitat": "loc.alderwatch.umland",
+     "life_stage": "adult"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.heron",
+    "set": {
+     "profile": {
+      "model": "creature",
+      "anchor": "aquatic",
+      "body_plan": "Aquatic predator",
+      "level": 1,
+      "rank": "F",
+      "type": "normal",
+      "max_hp": 36,
+      "atk": 11,
+      "def": 1,
+      "mdef": 0,
+      "init": 10,
+      "attack": {
+       "name": "Bite",
+       "damage_type": "physical",
+       "range": "ENGAGED"
+      },
+      "temperament": "aggressive"
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.heron",
+    "level": "unaware"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t10.m20.d6_6.1",
+     "turn": 10,
+     "minute": 589,
+     "text": "{pc}'s hands were still shaking a little afterward — the tail end of the fire, or the running, or both",
+     "who": [
+      "pc"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "the gravel bars",
+     "importance": 6,
+     "kind": "narrated",
+     "msg": 20
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.boy",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 10,
+    "minute": 589
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t10.seen.npc.boy",
+     "turn": 10,
+     "minute": 589,
+     "text": "first saw {pc} at the gravel bars",
+     "who": [
+      "npc.boy",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.boy"
+     ],
+     "seen": [
+      "npc.boy"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "the gravel bars",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t10.m20.ep",
+     "turn": 10,
+     "minute": 589,
+     "text": "the gravel bars: {pc}: \"I wave to the pickers and call, \"Robber on the high track. Keep the boy with you!\" I carry on down to the gravel bars to rest my ribs by the water.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.boy",
+      "mon.heron"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "the gravel bars",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 20
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 10,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 0,
+     "persons": 1,
+     "creatures": 1,
+     "features": 0,
+     "objects": 0,
+     "places": 1,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-Y",
+    "source": "extractor",
+    "ms": 42019,
+    "repaired": false,
+    "deltas": 11,
+    "rejected": 1,
+    "snaps": [
+     {
+      "seq": 1,
+      "type": "position",
+      "rule": "presence",
+      "why": "pickers not here: a position is only of those present"
+     },
+     {
+      "seq": 4,
+      "type": "position",
+      "rule": "presence",
+      "why": "the fat, orange-flanked not here: a position is only of those present"
+     },
+     {
+      "seq": 5,
+      "type": "aware",
+      "rule": "presence",
+      "why": "the fat, orange-flanked not here: awareness is only of those present"
+     }
+    ]
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 574,
+   "after": 589
+  },
+  {
+   "path": [
+    "entities",
+    "pc",
+    "sheet",
+    "travel_mp_fraction"
+   ],
+   "after": 5400
+  },
+  {
+   "path": [
+    "entities",
+    "mon.cider_vole",
+    "left"
+   ],
+   "after": {
+    "at": "loc.alderwatch.umland",
+    "minute": 574,
+    "turn": 10,
+    "leg": false,
+    "standing": true
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.boy"
+   ],
+   "after": {
+    "id": "npc.boy",
+    "kind": "npc",
+    "name": null,
+    "descriptors": [
+     "apple-scattering lad",
+     "young lad called by name, came off his a",
+     "boy"
+    ],
+    "traits": "young lad called by name, came off his apple-scuttling at a run and was gathered in under a picker's arm",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "created": {
+     "turn": 10,
+     "minute": 589
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 20
+    },
+    "card": {},
+    "template": "commoner"
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "mon.heron"
+   ],
+   "after": {
+    "id": "mon.heron",
+    "kind": "creature",
+    "name": null,
+    "descriptors": [
+     "gray and patient, standing hip-deep at t",
+     "heron"
+    ],
+    "traits": "gray and patient, standing hip-deep at the far bar upstream",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "created": {
+     "turn": 10,
+     "minute": 589
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 20
+    },
+    "card": {},
+    "species": "heron",
+    "anchor": "aquatic",
+    "habitat": "loc.alderwatch.umland",
+    "life_stage": "adult",
+    "profile": {
+     "model": "creature",
+     "anchor": "aquatic",
+     "body_plan": "Aquatic predator",
+     "level": 1,
+     "rank": "F",
+     "type": "normal",
+     "max_hp": 36,
+     "atk": 11,
+     "def": 1,
+     "mdef": 0,
+     "init": 10,
+     "attack": {
+      "name": "Bite",
+      "damage_type": "physical",
+      "range": "ENGAGED"
+     },
+     "temperament": "aggressive"
+    }
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "Alderwatch countryside",
+   "after": "the gravel bars"
+  },
+  {
+   "path": [
+    "scene",
+    "at"
+   ],
+   "before": "loc.alderwatch.umland",
+   "after": "loc.alderwatch.umland.the_gravel_bars"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "1"
+   ],
+   "before": "mon.cider_vole",
+   "after": "npc.boy"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "2"
+   ],
+   "after": "mon.heron"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.cider_vole"
+   ],
+   "before": {
+    "band": "LONG",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.boy"
+   ],
+   "after": {
+    "band": "LONG",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.heron"
+   ],
+   "after": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "npc.boy"
+   ],
+   "after": "aware"
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "mon.heron"
+   ],
+   "after": "unaware"
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "1"
+   ],
+   "after": "loc.alderwatch.umland"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.cider_vole"
+   ],
+   "before": 3
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.boy"
+   ],
+   "after": 10
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.heron"
+   ],
+   "after": 10
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_boy.occupation.4cd42abb.t10"
+   ],
+   "after": {
+    "id": "f.npc_boy.occupation.4cd42abb.t10",
+    "s": "npc.boy",
+    "p": "occupation",
+    "o": "apple-scattering lad",
+    "since": {
+     "turn": 10,
+     "minute": 589
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 20
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.boy"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.boy",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 10,
+     "minute": 589,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "7"
+   ],
+   "after": {
+    "id": "m.t10.m20.d6_6.1",
+    "turn": 10,
+    "minute": 589,
+    "text": "{pc}'s hands were still shaking a little afterward — the tail end of the fire, or the running, or both",
+    "who": [
+     "pc"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "the gravel bars",
+    "importance": 6,
+    "kind": "narrated",
+    "msg": 20
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "8"
+   ],
+   "after": {
+    "id": "m.t10.seen.npc.boy",
+    "turn": 10,
+    "minute": 589,
+    "text": "first saw {pc} at the gravel bars",
+    "who": [
+     "npc.boy",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.boy"
+    ],
+    "seen": [
+     "npc.boy"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "the gravel bars",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "9"
+   ],
+   "after": {
+    "id": "m.t10.m20.ep",
+    "turn": 10,
+    "minute": 589,
+    "text": "the gravel bars: {pc}: \"I wave to the pickers and call, \"Robber on the high track. Keep the boy with you!\" I carry on down to the gravel bars to rest my ribs by the water.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.boy",
+     "mon.heron"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "the gravel bars",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 20
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "seq": 1,
+     "type": "person.new",
+     "ref": "pickers",
+     "aliases": [],
+     "name": null,
+     "role": "orchard picker",
+     "desc": [
+      "heads along the rows, a man on a ladder shading his eyes toward the hill, a woman's voice carrying that they see the robber on the high track",
+      "gathered the boy in under a picker's arm before Alaric had gone ten paces"
+     ],
+     "present": true,
+     "at": null,
+     "home": null,
+     "armed": null,
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.alderwatch.umland.the_gravel_bars"
+   ],
+   "after": {
+    "id": "loc.alderwatch.umland.the_gravel_bars",
+    "name": "the gravel bars",
+    "kind": "site",
+    "parent": "loc.alderwatch.umland",
+    "realm": "realm.valedorn_crown",
+    "tags": [],
+    "by": "reply",
+    "created": {
+     "turn": 10,
+     "minute": 574
+    }
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "npc.boy"
+   ],
+   "after": 10
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "mon.heron"
+   ],
+   "after": 10
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "npc.boy"
+   ],
+   "after": 589
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "mon.heron"
+   ],
+   "after": 589
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "mon.cider_vole"
+   ],
+   "after": {
+    "minute": 574
+   }
+  }
+ ]
+}

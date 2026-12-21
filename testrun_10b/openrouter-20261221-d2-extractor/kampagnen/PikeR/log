@@ -1,0 +1,12 @@
+step 1 2026-12-21T08:52:50.450Z
+step 2 2026-12-21T08:53:06.115Z
+step 3 2026-12-21T08:53:09.394Z
+step 4 2026-12-21T08:53:12.213Z
+step 5 2026-12-21T08:53:36.461Z
+step 6 2026-12-21T08:53:46.817Z
+step 7 2026-12-21T08:53:53.342Z
+step 8 2026-12-21T08:54:06.350Z
+step 9 2026-12-21T08:54:12.366Z
+step 10 2026-12-21T08:54:15.585Z
+step 11 2026-12-21T08:54:55.922Z
+{"campaign":"eafa1d79-61c4-4826-87e9-4f9bc47d6d0f","complete":true,"steps":11,"local":9,"inputs":3,"elapsedMs":144337,"text":0,"ui":10,"issues":[{"step":10,"action":"click","reasons":["delta.rejected"]}],"quests":[],"byRole":{"player":{"calls":11,"tokens":0,"usd":0,"ms":53805},"comment":{"calls":1,"tokens":471,"usd":0.00003597,"ms":4931},"narrator":{"calls":1,"tokens":7225,"usd":0.000358716,"ms":9873},"extract":{"calls":1,"tokens":7574,"usd":0.000472802,"ms":23327}},"totals":{"calls":14,"tokens":15270,"usd":0.000867488},"events":{"campaign.started":1,"turn.begun":15,"creation.class_selected":1,"outcome.recorded":15,"creation.completed":1,"cmd.interpreted":6,"place.created":4,"intent.set":6,"cmd.resolved":4,"pulse.rolled":6,"scene.moved":3,"place.updated":6,"time.advanced":8,"entity.created":13,"fact.asserted":28,"entity.updated":34,"scene.entered":9,"scene.tactical":3,"scene.awareness":13,"thread.set":7,"knowledge.gained":22,"memory.recorded":14,"pulse.outcome":6,"extract.applied":7,"encounter.started":2,"resource.changed":11,"ammo.loaded":1,"encounter.updated":5,"entity.status":4,"xp.changed":1,"level.up":1,"skill.progress":3,"growth.noted":1,"career.recorded":2,"encounter.ended":2,"object.created":1,"stat.assigned":3,"delta.rejected":8,"claim.created":4,"offer.created":1,"scene.position":5},"revision":"2393c899bcc040fd575e889da498ece738ddeef75c050ddc8b3b0c22131fe5f7","state":"7615d4a7c3e31322e79cef1b6f59d7543383666f0b23b0c67afa5e0a775c2316"}

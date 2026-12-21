@@ -1,0 +1,15 @@
+✔ Shared retreat · missed roll stays binding across the reply, planner and party UI (126.697575ms)
+✔ Shared retreat · false shared memory before a denied entry (19.130843ms)
+✔ Shared retreat · false shared memory without an entry (16.688902ms)
+✔ Shared retreat · Alaric can remember losing sight of Dole and the fight record stays intact (23.383055ms)
+✔ Party rescue · returning to the living boss is risky, clearing the room allows an explicit Follow (33.397654ms)
+✔ Party rescue · every blocker matters, including non-dungeon opponents, with no free returns for the dead (9.232276ms)
+✔ Shared retreat · two successful rolls keep the team together (14.552586ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1267.329043

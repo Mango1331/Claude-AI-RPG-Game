@@ -1,0 +1,79 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				7996	5882	0.000000000	
+2		click	Hairstyle · Braid				2093	201	0.000000000	
+3		click	Hair color · Copper				2083	202	0.000000000	
+4		click	Eye color · Smaragd				1923	201	0.000000000	
+5		click	Clothing · Petrol				1972	101	0.000000000	
+6	1	click	Choose Mage				2888	201	0.000000000	
+7		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				5641	4022	0.000000000	
+8		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire				1695	101	0.000000000	
+9	3	click	Send selection				2463	101	0.000000000	
+10		click	Show all travel options on the map				4873	3133	0.000000000	
+11		click	Copper Leaves				5389	3717	0.000000000	
+12		click	Pippin Banks				4833	3223	0.000000000	
+13		click	Alderwatch countryside				4339	2624	0.000000000	
+14		click	Plan journey 30 Min.				4517	2813	0.000000000	
+15	5	click	Send action				27363	3037	0.000628004	narrator,extract
+16		click	Hunt & scout				5141	3411	0.000000000	
+17	7	text	"Morning! Is that vole a pet, or is your press in trouble?" I point toward the willows. "Anything up that way worth risking wet feet for?"				61029	4950	0.001606574	plan,narrator,extract
+18	9	text	I hurry along the bank to the Settle brothers. "I can cover you with my runebook. Show me where to watch." I scan the trail for movement.				60835	4226	0.001712586	plan,narrator,extract
+19		click	Stealth				5207	3393	0.000000000	
+20		click	Hunt & scout				4729	2936	0.000000000	
+21	11	text	"Upstream!" From the high side of the bank I take aim at the bend in the trail while the brothers haul.				43201	4028	0.001566336	plan,narrator,extract
+22		click	Boar A Unaware				6446	3781	0.000000000	
+23		click	Mark target				5284	3330	0.000000000	
+24		click	Flame Lance				5005	2940	0.000000000	
+25	13	click	Send action				16160	3621	0.000000000	
+26		click	Stealth				6756	4929	0.000000000	
+27	15	text	"More in the shade. Get her ashore." I creep along the high bank, using the alders as cover to flank the bend.				90682	201	0.002242482	plan,narrator,extract
+28		click	Old Boar A Suspicious				6363	4200	0.000000000	
+29		click	Mark target				2315	101	0.000000000	
+30		click	Flame Lance				2231	105	0.000000000	
+31		choose	Secondary action	3			4490	2539	0.000000000	
+32		click	Remove				2302	201	0.000000000	
+33		click	Old Boar A Suspicious Enemy · Partial cover SHORT				4393	2416	0.000000000	
+34		click	Flame Lance				2163	201	0.000000000	
+35		choose	Secondary action	3			2024	201	0.000000000	
+36	17	click	Send action				21607	2626	0.000000000	
+37		click	Old Boar A Spotted Alaric Enemy HP 13/49				5922	3919	0.000000000	
+38		click	Basic Attack				2200	102	0.000000000	
+39		click	Narrate round				6022	4129	0.000000000	
+40	19	click	Send action				32155	201	0.000949666	narrator,extract
+41		click	Assign 5 points				18220	15770	0.000000000	
+42		click	Intelligence increase				6131	4257	0.000000000	
+43		click	Intelligence increase				2442	202	0.000000000	
+44		click	Agility increase				2432	206	0.000000000	
+45		click	Agility increase				2565	201	0.000000000	
+46		click	Agility increase				2450	201	0.000000000	
+47	21	click	Assign points				7519	4249	0.000000000	
+48		click	Rest				6069	3157	0.000000000	
+49		choose	Rest duration	5			6800	3713	0.000000000	
+50	23	click	Start rest				6797	510	0.000000000	
+51		click	⚖Trade3				6504	3242	0.000000000	
+52		choose	Other party	2			7217	4997	0.000000000	
+53		click	All F-Rank Boar Tusk · Stock 2 (2)				2666	207	0.000000000	
+54		click	Add F-Rank Boar Hide · Stock 1				3582	201	0.000000000	
+55	25	click	Request a bid				42968	3153	0.000982964	narrator,extract
+56	27	text	I nod to Hunter B. "Thirteen gold total for the yearling hide and two tusks, then? Name the firm price and we can shake."				72720	4906	0.001727862	plan,narrator,extract
+57		click	⚖Trade3				6869	3081	0.000000000	
+58		click	Show all travel options on the map				13625	10423	0.000000000	
+59		click	the ford 15 Min.				6763	3617	0.000000000	
+60	29	click	Send action				52162	4074	0.001107942	narrator,extract
+61	31	text	"My own, though the Settles will vouch for me. I brought down the old boar this morning. Where do folk here go to look for lost treasure?"				75455	5787	0.001640388	plan,narrator,extract
+62		click	Show all travel options on the map				5820	2775	0.000000000	
+63		click	Walmsley orchards 60 Min.				6492	3344	0.000000000	
+64	33	click	Send action				71269	2908	0.000989968	narrator,extract
+65	35	text	"The hole, if I may. Alaric, mage. I can make the descent, deal with anything dangerous and report back for a share of the finds. Who else is down there?"				63698	3833	0.001661492	plan,narrator,extract
+66		click	Show all travel options on the map				5954	3741	0.000000000	
+67		click	the vault under the Walmsley orchards 15 Min.				6784	4184	0.000000000	
+68	37	text	"Agreed. Hold the line, Hilliard!" I take the rope down into the vault, looking for Gervase.				97999	12783	0.001486910	narrator,extract
+69		click	Stealth				5795	3393	0.000000000	
+70	39	text	"Gervase, up you go while you still have fingers to grip the rope." I slip past the arch and listen from the edge of the old floor.				78486	6031	0.001926092	plan,narrator,extract
+71		click	Robber Spotted Alaric				6981	4160	0.000000000	
+72		click	Mark target				12811	9711	0.000000000	
+73		click	Flame Lance				2615	202	0.000000000	
+74	41	click	Send action				102288	2758	0.000628158	narrator,extract
+75		click	Retreat & negotiation				6688	4379	0.000000000	
+76		click	Flee (full turn)				5624	2922	0.000000000	
+77		click	Surrender				7609	4852	0.000000000	
+78		choose	Negotiator	1			8079	5471	0.000000000	

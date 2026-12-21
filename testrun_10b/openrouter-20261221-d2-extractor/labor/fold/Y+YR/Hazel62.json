@@ -1,0 +1,1275 @@
+{
+ "case": "Hazel62",
+ "mode": "Y",
+ "retryMode": "YR",
+ "run": "Hazel",
+ "M": 62,
+ "S": 63,
+ "lines": [
+  149
+ ],
+ "version": "extract-Y",
+ "engineSha256": "5f22ae4662a2e2335402284c418a85b625e3aa951fdc6efff3cd3712b54c6b18",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840950-lYIJDdokotioQ5rkuNiD",
+   "engine": "396a3f0acf89c8a78351ca8218eb761be02ac665e6a6a391562f0cd9753ac584",
+   "sent": "396a3f0acf89c8a78351ca8218eb761be02ac665e6a6a391562f0cd9753ac584",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 56213,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "09614a22e1c28774a8a51762b04190911e382cb9f0ee5a5866bba2bfdf6a5066",
+ "player": "“Tudor, back through the door!” I cover his retreat with my bow trained on the broad shape and call out “Hildthelm!”",
+ "actions": "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response.",
+ "reply": "Tudor backed through the doorway without taking his eyes off the treads, and Silke pressed into the frame to let him pass. The bowstring held at Alaric's cheek, arrow on the broad shape — and the broad shape stopped.\n\nThe name did it. Not the spear, not the lamp: the name. The shape had been settling itself to climb, weight coming forward onto the treads, and at Hildthelm it took the weight back. Slate ground on slate, once, and went quiet. Along its foremost edge, where the lamplight reached down the stair, a strip of bronze ran the width of it — wide as a wain side, lettered deep, the same hand as the little crawler's seal but old, worn, a marking an old as a riverbed.\n\n\"The strip on the small one was a badge,\" Eira said from behind the slab, low, as if the stair might overhear. \"That one is labelled.\"\n\nThen the draft changed. The cold air that had been rising from the open slab turned and poured back down, steady, drawn — and from far below came a sound through the stone, not stone on stone but something patient answering: a slow triple knock, like a stylus laid down on a table.\n\nThe big shape on the treads folded lower, flat, the way the crawlers lay on the shingle when the sun found them. Waiting for the name to be said again.",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "7ea301225ef63b036bc6a7a1c031f2a1673507697fdd3388ce8b050d7c052974",
+  "turn": 28,
+  "clock": {
+   "minute": 752
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door",
+   "place": "the low room behind the west door",
+   "present": [
+    "pc",
+    "npc.eira_kemble",
+    "npc.silke"
+   ],
+   "positions": {
+    "npc.eira_kemble": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.silke": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.eira_kemble": "Eira Kemble",
+   "npc.silke": "Silke"
+  },
+  "attackTargetHere": [
+   "npc.eira_kemble",
+   "npc.silke"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 18,
+   "roll": 67.62,
+   "misses": 3,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "npc.surveyor": {
+    "label": "Surveyor",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.shingle_crawlers": {
+    "label": "Segmented Shingle-Crawler A",
+    "status": "alive"
+   },
+   "mon.slate_crow": {
+    "label": "Slate Crow A",
+    "status": "alive"
+   },
+   "mon.snail_tablet": {
+    "label": "Banded River Snail A",
+    "status": "alive"
+   },
+   "mon.freshwater_mussel": {
+    "label": "Freshwater Mussel A",
+    "status": "alive"
+   },
+   "npc.eira_kemble": {
+    "label": "Eira Kemble",
+    "status": "alive",
+    "template": "hedge_mage"
+   },
+   "mon.heron_shallows": {
+    "label": "Heron A",
+    "status": "alive"
+   },
+   "npc.silke": {
+    "label": "Silke",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.tudor": {
+    "label": "Tudor",
+    "status": "alive",
+    "template": "guard"
+   },
+   "npc.letia": {
+    "label": "Letia",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.cuthmar_varley": {
+    "label": "Cuthmar Varley",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.t8.split_river_slate_tablet": {
+    "name": "split river slate tablet",
+    "holder": {
+     "entity": "mon.slate_crow"
+    },
+    "qty": 1
+   },
+   "obj.t10.wedge_shaped_pebble": {
+    "name": "wedge-shaped pebble",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t12.bronze_seal_strip": {
+    "name": "bronze seal strip",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.slate_slab_row_upriver"
+    },
+    "qty": 1
+   },
+   "obj.t18.half_finished_rubbing": {
+    "name": "half-finished rubbing",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t24.chalk_stick": {
+    "name": "chalk stick",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t32.slate": {
+    "name": "slate",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t32.chalk": {
+    "name": "chalk",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t32.canvas_roll_of_paper": {
+    "name": "canvas roll of paper",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t34.rubbing_with_hil_letters": {
+    "name": "rubbing with HIL letters",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t40.bronze_seal_strip": {
+    "name": "bronze seal strip",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.second_slab_down_the_row"
+    },
+    "qty": 1
+   },
+   "obj.npc.eira_kemble.weapon": {
+    "name": "Wooden staff",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.npc.eira_kemble.armor": {
+    "name": "Robes",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.npc.silke.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.silke"
+    },
+    "qty": 1
+   },
+   "obj.t56.iron_ring_set_in_the_floor_slab": {
+    "name": "iron ring set in the floor slab",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.the_landing_below_the_steps"
+    },
+    "qty": 1
+   },
+   "obj.t58.wax_seal_plates": {
+    "name": "wax seal plates",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 12
+   }
+  }
+ },
+ "after": {
+  "sha256": "44bc1a3bca4b52d8b9b8583558da2b3d6384c1724be9b821a717aa99a9ff1ff3",
+  "turn": 28,
+  "clock": {
+   "minute": 754
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door",
+   "place": "the low room behind the west door",
+   "present": [
+    "pc",
+    "npc.eira_kemble",
+    "npc.silke",
+    "npc.tudor",
+    "mon.mongreat_crawler"
+   ],
+   "positions": {
+    "npc.eira_kemble": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.silke": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.tudor": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.mongreat_crawler": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.mongreat_crawler": "aware"
+   },
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.eira_kemble": "Eira Kemble",
+   "npc.silke": "Silke",
+   "npc.tudor": "Tudor",
+   "mon.mongreat_crawler": "Shingle Crawler A"
+  },
+  "attackTargetHere": [
+   "npc.eira_kemble",
+   "npc.silke",
+   "npc.tudor",
+   "mon.mongreat_crawler"
+  ],
+  "tacticalHere": [
+   "mon.mongreat_crawler"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {
+   "mon.mongreat_crawler": "hold"
+  },
+  "encounter": null
+ },
+ "added": [
+  "mon.mongreat_crawler"
+ ],
+ "joined": [
+  "npc.tudor",
+  "mon.mongreat_crawler"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.eira_kemble",
+   "new": false,
+   "present": true,
+   "name": "Eira Kemble",
+   "kind": "npc",
+   "status": "alive",
+   "template": "hedge_mage",
+   "descriptors": [
+    "scholar",
+    "of the third college",
+    "chalk box and rubbing paper",
+    "sleeves tied back, grey to the elbows",
+    "eira_kemble"
+   ],
+   "traits": "of the Third College, chalk box and rubbing paper, sleeves tied back, grey to the elbows",
+   "sheet": {
+    "level": 2,
+    "hp": 85,
+    "class": "mage"
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.silke",
+   "new": false,
+   "present": true,
+   "name": "Silke",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "scout",
+    "slatefold scout, twenty years on this ri",
+    "wounded, lying on the stretcher with her",
+    "silke_scout"
+   ],
+   "traits": "Slatefold scout, twenty years on this river, wounded, lying on the stretcher with her cheek in the gravel",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.tudor",
+   "new": false,
+   "present": true,
+   "name": "Tudor",
+   "kind": "npc",
+   "status": "alive",
+   "template": "guard",
+   "descriptors": [
+    "guard",
+    "the rear man",
+    "one of letia's men",
+    "tudor_rear_man"
+   ],
+   "traits": "the rear man, one of Letia's men",
+   "sheet": {}
+  },
+  {
+   "id": "mon.mongreat_crawler",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "shingle crawler",
+   "descriptors": [
+    "broad shape wide as a wain side on the t",
+    "a strip of bronze running the width of i",
+    "folded lower, flat, the way the crawlers",
+    "mon.great_crawler"
+   ],
+   "traits": "broad shape wide as a wain side on the treads, a strip of bronze running the width of its foremost edge, lettered deep, same hand as the little crawler's seal but old and worn, folded lower, flat, the way the crawlers lie on the shingle",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 8,
+   "type": "thread.change",
+   "rule": "thread_change",
+   "why": "only a listed open request or plan changes (by its id)"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door",
+  "atName": "the low room behind the west door",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-Y",
+  "ms": 56213,
+  "repaired": false,
+  "deltas": 11,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.tudor",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 1
+    },
+    {
+     "who": "npc.tudor",
+     "band": "SHORT",
+     "cover": "none",
+     "type": "position",
+     "seq": 2
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.great_crawler",
+     "species": "crawler",
+     "anchor": "arthropod",
+     "desc": [
+      "broad shape wide as a wain side on the treads",
+      "a strip of bronze running the width of its foremost edge, lettered deep, same hand as the little crawler's seal but old and worn",
+      "folded lower, flat, the way the crawlers lie on the shingle"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": true,
+     "armed": null,
+     "stronger": true,
+     "more": true,
+     "unseen": null,
+     "seq": 3
+    },
+    {
+     "who": "mon.great_crawler",
+     "band": "SHORT",
+     "cover": "none",
+     "type": "position",
+     "seq": 4
+    },
+    {
+     "who": "mon.great_crawler",
+     "level": "aware",
+     "type": "aware",
+     "seq": 5
+    },
+    {
+     "who": "mon.great_crawler",
+     "intent": "hold",
+     "type": "intent",
+     "seq": 6
+    },
+    {
+     "type": "object.new",
+     "name": "bronze name-strip",
+     "kind": "item",
+     "qty": 1,
+     "unit": null,
+     "holder": "here",
+     "for_quest": null,
+     "in": null,
+     "equipment": null,
+     "teaches": null,
+     "anchor": null,
+     "effect": null,
+     "ref": "obj.great_crawler.bronze_strip",
+     "seq": 7
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t19.1",
+     "text": "The crawler turned its head-end toward the slab with HIL on it — and the spoken name Hildthelm took the great crawler's weight back off the treads",
+     "kind": "sign",
+     "status": "open",
+     "changed": true,
+     "resolution": null,
+     "who": null,
+     "type": "thread",
+     "seq": 8
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": null,
+     "text": "The draft turned and poured back down the open slab, drawn, and something far below answered through the stone with a slow triple knock, like a stylus laid down on a table",
+     "kind": "mystery",
+     "status": "open",
+     "resolution": null,
+     "who": null,
+     "type": "thread",
+     "seq": 9
+    },
+    {
+     "text": "The name Hildthelm, not the spear or the lamp, stopped the great crawler on the treads; it folded flat and waits for the name to be said again",
+     "who": [
+      "npc.eira_kemble",
+      "npc.silke",
+      "npc.tudor"
+     ],
+     "imp": 9,
+     "regard": null,
+     "type": "memory",
+     "seq": 10
+    },
+    {
+     "during": "scene",
+     "evidence": "the name, the crawler's pause, the knock from below",
+     "minutes": 2,
+     "type": "time",
+     "seq": 11
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 56213,
+    "finish": "stop",
+    "prompt": 4955,
+    "cached": 3008,
+    "completion": 3778,
+    "reasoning": 3312
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.tudor",
+    "band": null
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "npc.tudor",
+    "set": {
+     "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door"
+    }
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "npc.tudor",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "mon.mongreat_crawler",
+     "kind": "creature",
+     "name": null,
+     "descriptors": [
+      "broad shape wide as a wain side on the t",
+      "a strip of bronze running the width of i",
+      "folded lower, flat, the way the crawlers",
+      "mon.great_crawler"
+     ],
+     "traits": "broad shape wide as a wain side on the treads, a strip of bronze running the width of its foremost edge, lettered deep, same hand as the little crawler's seal but old and worn, folded lower, flat, the way the crawlers lie on the shingle",
+     "status": "alive",
+     "location": "realm.caelreth",
+     "created": {
+      "turn": 28,
+      "minute": 752
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 62
+     },
+     "card": {},
+     "species": "shingle crawler",
+     "anchor": "arthropod"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.mongreat_crawler",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.mongreat_crawler",
+    "set": {
+     "habitat": "loc.slatefold.writers_bank",
+     "life_stage": "adult"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.mongreat_crawler",
+    "set": {
+     "variation": "strong"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.mongreat_crawler",
+    "set": {
+     "anchor": "arthropod",
+     "profile": {
+      "model": "creature",
+      "anchor": "arthropod",
+      "body_plan": "Arthropod / insectoid",
+      "level": 7,
+      "rank": "F",
+      "type": "normal",
+      "variation": "strong",
+      "max_hp": 64,
+      "atk": 23,
+      "def": 7,
+      "mdef": 2,
+      "init": 12,
+      "attack": {
+       "name": "Bite/Sting",
+       "damage_type": "physical",
+       "range": "ENGAGED"
+      },
+      "temperament": "aggressive"
+     }
+    }
+   },
+   "rng_to": 7
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "mon.mongreat_crawler",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.mongreat_crawler",
+    "level": "aware"
+   }
+  },
+  {
+   "t": "combat.intent",
+   "d": {
+    "who": "mon.mongreat_crawler",
+    "intent": "hold"
+   }
+  },
+  {
+   "t": "object.created",
+   "d": {
+    "object": {
+     "id": "obj.t62.bronze_name_strip",
+     "name": "bronze name-strip",
+     "kind": "item",
+     "stack": false,
+     "qty": 1,
+     "unit": null,
+     "use": "tool",
+     "holder": {
+      "loc": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door"
+     },
+     "marks": [],
+     "for_quests": [],
+     "source": {
+      "turn": 28,
+      "how": "story"
+     }
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 8,
+     "type": "thread.change",
+     "id": "thread.t19.1"
+    },
+    "rule": "thread_change",
+    "reason": "only a listed open request or plan changes (by its id)"
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t19.1",
+     "text": "The crawler turned its head-end toward the slab with HIL on it — and the spoken name Hildthelm took the great crawler's weight back off the treads",
+     "kind": "sign",
+     "status": "open",
+     "since": {
+      "turn": 19,
+      "minute": 704
+     },
+     "updated": {
+      "turn": 28,
+      "minute": 752
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 38
+     },
+     "at": "loc.slatefold.writers_bank.slate_slab_row_upriver"
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t28.1",
+     "text": "The draft turned and poured back down the open slab, drawn, and something far below answered through the stone with a slow triple knock, like a stylus laid down on a table",
+     "kind": "mystery",
+     "status": "open",
+     "since": {
+      "turn": 28,
+      "minute": 752
+     },
+     "updated": {
+      "turn": 28,
+      "minute": 752
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 62
+     },
+     "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t28.m62.d10_9.1",
+     "turn": 28,
+     "minute": 752,
+     "text": "The name Hildthelm, not the spear or the lamp, stopped the great crawler on the treads; it folded flat and waits for the name to be said again",
+     "who": [
+      "npc.eira_kemble",
+      "npc.silke",
+      "npc.tudor"
+     ],
+     "witnesses": [
+      "pc",
+      "npc.eira_kemble",
+      "npc.silke",
+      "npc.tudor"
+     ],
+     "seen": [
+      "pc",
+      "npc.eira_kemble",
+      "npc.silke",
+      "npc.tudor"
+     ],
+     "location": "realm.caelreth",
+     "place": "the low room behind the west door",
+     "importance": 9,
+     "kind": "narrated",
+     "msg": 62
+    }
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 2,
+    "why": "narration"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t28.m62.ep",
+     "turn": 28,
+     "minute": 754,
+     "text": "the low room behind the west door: {pc}: \"“Tudor, back through the door!” I cover his retreat with my bow trained on the broad shape and call out “Hildthelm!”\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.eira_kemble",
+      "npc.silke",
+      "npc.tudor",
+      "mon.mongreat_crawler"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.caelreth",
+     "place": "the low room behind the west door",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 62
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 28,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 2,
+     "npc_reentries": 1,
+     "persons": 0,
+     "creatures": 1,
+     "features": 0,
+     "objects": 1,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-Y",
+    "source": "extractor",
+    "ms": 56213,
+    "repaired": false,
+    "deltas": 11,
+    "rejected": 1
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "rng",
+    "n"
+   ],
+   "before": 6,
+   "after": 7
+  },
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 752,
+   "after": 754
+  },
+  {
+   "path": [
+    "entities",
+    "npc.tudor",
+    "at"
+   ],
+   "before": "loc.slatefold.writers_bank.the_landing_below_the_steps",
+   "after": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door"
+  },
+  {
+   "path": [
+    "entities",
+    "mon.mongreat_crawler"
+   ],
+   "after": {
+    "id": "mon.mongreat_crawler",
+    "kind": "creature",
+    "name": null,
+    "descriptors": [
+     "broad shape wide as a wain side on the t",
+     "a strip of bronze running the width of i",
+     "folded lower, flat, the way the crawlers",
+     "mon.great_crawler"
+    ],
+    "traits": "broad shape wide as a wain side on the treads, a strip of bronze running the width of its foremost edge, lettered deep, same hand as the little crawler's seal but old and worn, folded lower, flat, the way the crawlers lie on the shingle",
+    "status": "alive",
+    "location": "realm.caelreth",
+    "created": {
+     "turn": 28,
+     "minute": 752
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 62
+    },
+    "card": {},
+    "species": "shingle crawler",
+    "anchor": "arthropod",
+    "habitat": "loc.slatefold.writers_bank",
+    "life_stage": "adult",
+    "variation": "strong",
+    "profile": {
+     "model": "creature",
+     "anchor": "arthropod",
+     "body_plan": "Arthropod / insectoid",
+     "level": 7,
+     "rank": "F",
+     "type": "normal",
+     "variation": "strong",
+     "max_hp": 64,
+     "atk": 23,
+     "def": 7,
+     "mdef": 2,
+     "init": 12,
+     "attack": {
+      "name": "Bite/Sting",
+      "damage_type": "physical",
+      "range": "ENGAGED"
+     },
+     "temperament": "aggressive"
+    }
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "3"
+   ],
+   "after": "npc.tudor"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "4"
+   ],
+   "after": "mon.mongreat_crawler"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.tudor"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.mongreat_crawler"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "mon.mongreat_crawler"
+   ],
+   "after": "aware"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.tudor"
+   ],
+   "after": 28
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.mongreat_crawler"
+   ],
+   "after": 28
+  },
+  {
+   "path": [
+    "memories",
+    "31"
+   ],
+   "after": {
+    "id": "m.t28.m62.d10_9.1",
+    "turn": 28,
+    "minute": 752,
+    "text": "The name Hildthelm, not the spear or the lamp, stopped the great crawler on the treads; it folded flat and waits for the name to be said again",
+    "who": [
+     "npc.eira_kemble",
+     "npc.silke",
+     "npc.tudor"
+    ],
+    "witnesses": [
+     "pc",
+     "npc.eira_kemble",
+     "npc.silke",
+     "npc.tudor"
+    ],
+    "seen": [
+     "pc",
+     "npc.eira_kemble",
+     "npc.silke",
+     "npc.tudor"
+    ],
+    "location": "realm.caelreth",
+    "place": "the low room behind the west door",
+    "importance": 9,
+    "kind": "narrated",
+    "msg": 62
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "32"
+   ],
+   "after": {
+    "id": "m.t28.m62.ep",
+    "turn": 28,
+    "minute": 754,
+    "text": "the low room behind the west door: {pc}: \"“Tudor, back through the door!” I cover his retreat with my bow trained on the broad shape and call out “Hildthelm!”\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.eira_kemble",
+     "npc.silke",
+     "npc.tudor",
+     "mon.mongreat_crawler"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.caelreth",
+    "place": "the low room behind the west door",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 62
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t19.1",
+    "text"
+   ],
+   "before": "The crawler turned its head-end toward the third row, toward the slab with HIL on it, and waits as if the bank expected to be followed",
+   "after": "The crawler turned its head-end toward the slab with HIL on it — and the spoken name Hildthelm took the great crawler's weight back off the treads"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t19.1",
+    "updated",
+    "turn"
+   ],
+   "before": 19,
+   "after": 28
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t19.1",
+    "updated",
+    "minute"
+   ],
+   "before": 704,
+   "after": 752
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t28.1"
+   ],
+   "after": {
+    "id": "thread.t28.1",
+    "text": "The draft turned and poured back down the open slab, drawn, and something far below answered through the stone with a slow triple knock, like a stylus laid down on a table",
+    "kind": "mystery",
+    "status": "open",
+    "since": {
+     "turn": 28,
+     "minute": 752
+    },
+    "updated": {
+     "turn": 28,
+     "minute": 752
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 62
+    },
+    "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door"
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "seq": 8,
+     "type": "thread.change",
+     "id": "thread.t19.1"
+    },
+    "rule": "thread_change",
+    "reason": "only a listed open request or plan changes (by its id)"
+   }
+  },
+  {
+   "path": [
+    "pending_intents",
+    "mon.mongreat_crawler"
+   ],
+   "after": "hold"
+  },
+  {
+   "path": [
+    "objects",
+    "obj.t62.bronze_name_strip"
+   ],
+   "after": {
+    "marks": [],
+    "for_quests": [],
+    "id": "obj.t62.bronze_name_strip",
+    "name": "bronze name-strip",
+    "kind": "item",
+    "stack": false,
+    "qty": 1,
+    "unit": null,
+    "use": "tool",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door"
+    },
+    "source": {
+     "turn": 28,
+     "how": "story"
+    }
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "mon.mongreat_crawler"
+   ],
+   "after": 28
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "mon.mongreat_crawler"
+   ],
+   "after": 752
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "npc.tudor"
+   ],
+   "before": {
+    "minute": 737
+   }
+  }
+ ]
+}

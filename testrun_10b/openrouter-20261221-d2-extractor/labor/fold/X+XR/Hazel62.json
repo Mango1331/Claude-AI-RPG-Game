@@ -1,0 +1,889 @@
+{
+ "case": "Hazel62",
+ "mode": "X",
+ "retryMode": "XR",
+ "run": "Hazel",
+ "M": 62,
+ "S": 63,
+ "lines": [
+  149
+ ],
+ "version": "extract-X",
+ "engineSha256": "5ee6ae39dc3e585d112fa83e6172d5506a25dd24286618732d612f572be959c4",
+ "status": "partial",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true,
+  "rereadReplaces": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840865-TuJxX0kCTv9r6CuG4Bmg",
+   "engine": "ca7b5916a06cddb354ca0de65c197b27a7327f860a0a04b62ccde7a59488b6c1",
+   "sent": "ca7b5916a06cddb354ca0de65c197b27a7327f860a0a04b62ccde7a59488b6c1",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 63231,
+   "finish": "length"
+  },
+  {
+   "purpose": "extract_emergency",
+   "id": "gen-1797840931-wPFreAkTYn0QH0dtVGmu",
+   "engine": "fec4f510fdcf30b9f689ef333a936184fd4341bc7297c1b7b8f2b8ddfad60e81",
+   "sent": "fec4f510fdcf30b9f689ef333a936184fd4341bc7297c1b7b8f2b8ddfad60e81",
+   "sameRetryRequest": true,
+   "maxTokens": 6000,
+   "sentMaxTokens": 6000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 15020,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "09614a22e1c28774a8a51762b04190911e382cb9f0ee5a5866bba2bfdf6a5066",
+ "player": "“Tudor, back through the door!” I cover his retreat with my bow trained on the broad shape and call out “Hildthelm!”",
+ "actions": "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response.",
+ "reply": "Tudor backed through the doorway without taking his eyes off the treads, and Silke pressed into the frame to let him pass. The bowstring held at Alaric's cheek, arrow on the broad shape — and the broad shape stopped.\n\nThe name did it. Not the spear, not the lamp: the name. The shape had been settling itself to climb, weight coming forward onto the treads, and at Hildthelm it took the weight back. Slate ground on slate, once, and went quiet. Along its foremost edge, where the lamplight reached down the stair, a strip of bronze ran the width of it — wide as a wain side, lettered deep, the same hand as the little crawler's seal but old, worn, a marking an old as a riverbed.\n\n\"The strip on the small one was a badge,\" Eira said from behind the slab, low, as if the stair might overhear. \"That one is labelled.\"\n\nThen the draft changed. The cold air that had been rising from the open slab turned and poured back down, steady, drawn — and from far below came a sound through the stone, not stone on stone but something patient answering: a slow triple knock, like a stylus laid down on a table.\n\nThe big shape on the treads folded lower, flat, the way the crawlers lay on the shingle when the sun found them. Waiting for the name to be said again.",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "7ea301225ef63b036bc6a7a1c031f2a1673507697fdd3388ce8b050d7c052974",
+  "turn": 28,
+  "clock": {
+   "minute": 752
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door",
+   "place": "the low room behind the west door",
+   "present": [
+    "pc",
+    "npc.eira_kemble",
+    "npc.silke"
+   ],
+   "positions": {
+    "npc.eira_kemble": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.silke": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.eira_kemble": "Eira Kemble",
+   "npc.silke": "Silke"
+  },
+  "attackTargetHere": [
+   "npc.eira_kemble",
+   "npc.silke"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 18,
+   "roll": 67.62,
+   "misses": 3,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "npc.surveyor": {
+    "label": "Surveyor",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.shingle_crawlers": {
+    "label": "Segmented Shingle-Crawler A",
+    "status": "alive"
+   },
+   "mon.slate_crow": {
+    "label": "Slate Crow A",
+    "status": "alive"
+   },
+   "mon.snail_tablet": {
+    "label": "Banded River Snail A",
+    "status": "alive"
+   },
+   "mon.freshwater_mussel": {
+    "label": "Freshwater Mussel A",
+    "status": "alive"
+   },
+   "npc.eira_kemble": {
+    "label": "Eira Kemble",
+    "status": "alive",
+    "template": "hedge_mage"
+   },
+   "mon.heron_shallows": {
+    "label": "Heron A",
+    "status": "alive"
+   },
+   "npc.silke": {
+    "label": "Silke",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.tudor": {
+    "label": "Tudor",
+    "status": "alive",
+    "template": "guard"
+   },
+   "npc.letia": {
+    "label": "Letia",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.cuthmar_varley": {
+    "label": "Cuthmar Varley",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.t8.split_river_slate_tablet": {
+    "name": "split river slate tablet",
+    "holder": {
+     "entity": "mon.slate_crow"
+    },
+    "qty": 1
+   },
+   "obj.t10.wedge_shaped_pebble": {
+    "name": "wedge-shaped pebble",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t12.bronze_seal_strip": {
+    "name": "bronze seal strip",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.slate_slab_row_upriver"
+    },
+    "qty": 1
+   },
+   "obj.t18.half_finished_rubbing": {
+    "name": "half-finished rubbing",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t24.chalk_stick": {
+    "name": "chalk stick",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t32.slate": {
+    "name": "slate",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t32.chalk": {
+    "name": "chalk",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t32.canvas_roll_of_paper": {
+    "name": "canvas roll of paper",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t34.rubbing_with_hil_letters": {
+    "name": "rubbing with HIL letters",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t40.bronze_seal_strip": {
+    "name": "bronze seal strip",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.second_slab_down_the_row"
+    },
+    "qty": 1
+   },
+   "obj.npc.eira_kemble.weapon": {
+    "name": "Wooden staff",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.npc.eira_kemble.armor": {
+    "name": "Robes",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.npc.silke.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.silke"
+    },
+    "qty": 1
+   },
+   "obj.t56.iron_ring_set_in_the_floor_slab": {
+    "name": "iron ring set in the floor slab",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.the_landing_below_the_steps"
+    },
+    "qty": 1
+   },
+   "obj.t58.wax_seal_plates": {
+    "name": "wax seal plates",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 12
+   }
+  }
+ },
+ "after": {
+  "sha256": "43ac44d31e520fac439918d8b17082931519fc74dcfc8632e6e8a65561b0b9f0",
+  "turn": 28,
+  "clock": {
+   "minute": 752
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door",
+   "place": "the low room behind the west door",
+   "present": [
+    "pc",
+    "npc.eira_kemble",
+    "npc.silke",
+    "npc.tudor",
+    "mon.monhildthelm_shape"
+   ],
+   "positions": {
+    "npc.eira_kemble": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.silke": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.monhildthelm_shape": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.eira_kemble": "Eira Kemble",
+   "npc.silke": "Silke",
+   "npc.tudor": "Tudor",
+   "mon.monhildthelm_shape": "Segmented Shingle-Crawler B"
+  },
+  "attackTargetHere": [
+   "npc.eira_kemble",
+   "npc.silke",
+   "npc.tudor",
+   "mon.monhildthelm_shape"
+  ],
+  "tacticalHere": [
+   "mon.monhildthelm_shape"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "mon.monhildthelm_shape"
+ ],
+ "joined": [
+  "npc.tudor",
+  "mon.monhildthelm_shape"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.eira_kemble",
+   "new": false,
+   "present": true,
+   "name": "Eira Kemble",
+   "kind": "npc",
+   "status": "alive",
+   "template": "hedge_mage",
+   "descriptors": [
+    "scholar",
+    "of the third college",
+    "chalk box and rubbing paper",
+    "sleeves tied back, grey to the elbows",
+    "eira_kemble"
+   ],
+   "traits": "of the Third College, chalk box and rubbing paper, sleeves tied back, grey to the elbows",
+   "sheet": {
+    "level": 2,
+    "hp": 85,
+    "class": "mage"
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.silke",
+   "new": false,
+   "present": true,
+   "name": "Silke",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "scout",
+    "slatefold scout, twenty years on this ri",
+    "wounded, lying on the stretcher with her",
+    "silke_scout"
+   ],
+   "traits": "Slatefold scout, twenty years on this river, wounded, lying on the stretcher with her cheek in the gravel",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.tudor",
+   "new": false,
+   "present": true,
+   "name": "Tudor",
+   "kind": "npc",
+   "status": "alive",
+   "template": "guard",
+   "descriptors": [
+    "guard",
+    "the rear man",
+    "one of letia's men",
+    "tudor_rear_man"
+   ],
+   "traits": "the rear man, one of Letia's men",
+   "sheet": {}
+  },
+  {
+   "id": "mon.monhildthelm_shape",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "segmented shingle-crawler",
+   "descriptors": [
+    "broad shape wide as a wain side settled ",
+    "bronze strip lettered deep along its for",
+    "stopped climbing at the name hildthelm; ",
+    "mon.hildthelm_shape"
+   ],
+   "traits": "broad shape wide as a wain side settled on the stair treads, bronze strip lettered deep along its foremost edge, same hand as the small crawler's seal but ancient, stopped climbing at the name Hildthelm; folds flat, waiting for the name aga",
+   "sheet": {}
+  }
+ ],
+ "rejected": [],
+ "corrections": [],
+ "end": {
+  "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door",
+  "atName": "the low room behind the west door",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-X",
+  "ms": 78251,
+  "repaired": false,
+  "partial": true,
+  "dropped": 0,
+  "emergency": true,
+  "recovery": "empty",
+  "deltas": 2,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.tudor",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": "the landing below the steps",
+     "seq": 1
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.hildthelm_shape",
+     "species": "segmented shingle-crawler",
+     "anchor": "arthropod",
+     "desc": [
+      "broad shape wide as a wain side settled on the stair treads",
+      "bronze strip lettered deep along its foremost edge, same hand as the small crawler's seal but ancient",
+      "stopped climbing at the name Hildthelm; folds flat, waiting for the name again"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": true,
+     "armed": null,
+     "stronger": true,
+     "more": null,
+     "unseen": null,
+     "seq": 2
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 63231,
+    "finish": "length",
+    "prompt": 5127,
+    "cached": 3328,
+    "completion": 4000,
+    "reasoning": 4000
+   },
+   {
+    "purpose": "extract_emergency",
+    "ms": 15020,
+    "finish": "stop",
+    "prompt": 3708,
+    "cached": 0,
+    "completion": 874,
+    "reasoning": 739
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.tudor",
+    "band": null
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "npc.tudor",
+    "set": {
+     "at": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door"
+    }
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "mon.monhildthelm_shape",
+     "kind": "creature",
+     "name": null,
+     "descriptors": [
+      "broad shape wide as a wain side settled ",
+      "bronze strip lettered deep along its for",
+      "stopped climbing at the name hildthelm; ",
+      "mon.hildthelm_shape"
+     ],
+     "traits": "broad shape wide as a wain side settled on the stair treads, bronze strip lettered deep along its foremost edge, same hand as the small crawler's seal but ancient, stopped climbing at the name Hildthelm; folds flat, waiting for the name aga",
+     "status": "alive",
+     "location": "realm.caelreth",
+     "created": {
+      "turn": 28,
+      "minute": 752
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 62
+     },
+     "card": {},
+     "species": "segmented shingle-crawler",
+     "anchor": "arthropod"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.monhildthelm_shape",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.monhildthelm_shape",
+    "set": {
+     "habitat": "loc.slatefold.writers_bank",
+     "life_stage": "adult",
+     "population": "loc.slatefold.writers_bank#shingle crawler"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.monhildthelm_shape",
+    "set": {
+     "variation": "strong"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.monhildthelm_shape",
+    "set": {
+     "anchor": "arthropod",
+     "profile": {
+      "model": "creature",
+      "anchor": "arthropod",
+      "body_plan": "Arthropod / insectoid",
+      "level": 7,
+      "rank": "F",
+      "type": "normal",
+      "variation": "strong",
+      "max_hp": 64,
+      "atk": 23,
+      "def": 7,
+      "mdef": 2,
+      "init": 12,
+      "attack": {
+       "name": "Bite/Sting",
+       "damage_type": "physical",
+       "range": "ENGAGED"
+      },
+      "temperament": "aggressive"
+     }
+    }
+   },
+   "rng_to": 7
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t28.m62.ep",
+     "turn": 28,
+     "minute": 752,
+     "text": "the low room behind the west door: {pc}: \"“Tudor, back through the door!” I cover his retreat with my bow trained on the broad shape and call out “Hildthelm!”\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.eira_kemble",
+      "npc.silke",
+      "npc.tudor",
+      "mon.monhildthelm_shape"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.caelreth",
+     "place": "the low room behind the west door",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 62
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 28,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 1,
+     "persons": 0,
+     "creatures": 1,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-X",
+    "source": "extractor",
+    "ms": 78251,
+    "repaired": false,
+    "deltas": 2,
+    "rejected": 0
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "rng",
+    "n"
+   ],
+   "before": 6,
+   "after": 7
+  },
+  {
+   "path": [
+    "entities",
+    "npc.tudor",
+    "at"
+   ],
+   "before": "loc.slatefold.writers_bank.the_landing_below_the_steps",
+   "after": "loc.slatefold.writers_bank.the_low_room_behind_the_west_door"
+  },
+  {
+   "path": [
+    "entities",
+    "mon.monhildthelm_shape"
+   ],
+   "after": {
+    "id": "mon.monhildthelm_shape",
+    "kind": "creature",
+    "name": null,
+    "descriptors": [
+     "broad shape wide as a wain side settled ",
+     "bronze strip lettered deep along its for",
+     "stopped climbing at the name hildthelm; ",
+     "mon.hildthelm_shape"
+    ],
+    "traits": "broad shape wide as a wain side settled on the stair treads, bronze strip lettered deep along its foremost edge, same hand as the small crawler's seal but ancient, stopped climbing at the name Hildthelm; folds flat, waiting for the name aga",
+    "status": "alive",
+    "location": "realm.caelreth",
+    "created": {
+     "turn": 28,
+     "minute": 752
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 62
+    },
+    "card": {},
+    "species": "segmented shingle-crawler",
+    "anchor": "arthropod",
+    "habitat": "loc.slatefold.writers_bank",
+    "life_stage": "adult",
+    "population": "loc.slatefold.writers_bank#shingle crawler",
+    "variation": "strong",
+    "profile": {
+     "model": "creature",
+     "anchor": "arthropod",
+     "body_plan": "Arthropod / insectoid",
+     "level": 7,
+     "rank": "F",
+     "type": "normal",
+     "variation": "strong",
+     "max_hp": 64,
+     "atk": 23,
+     "def": 7,
+     "mdef": 2,
+     "init": 12,
+     "attack": {
+      "name": "Bite/Sting",
+      "damage_type": "physical",
+      "range": "ENGAGED"
+     },
+     "temperament": "aggressive"
+    }
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "3"
+   ],
+   "after": "npc.tudor"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "4"
+   ],
+   "after": "mon.monhildthelm_shape"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.monhildthelm_shape"
+   ],
+   "after": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.tudor"
+   ],
+   "after": 28
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.monhildthelm_shape"
+   ],
+   "after": 28
+  },
+  {
+   "path": [
+    "memories",
+    "31"
+   ],
+   "after": {
+    "id": "m.t28.m62.ep",
+    "turn": 28,
+    "minute": 752,
+    "text": "the low room behind the west door: {pc}: \"“Tudor, back through the door!” I cover his retreat with my bow trained on the broad shape and call out “Hildthelm!”\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.eira_kemble",
+     "npc.silke",
+     "npc.tudor",
+     "mon.monhildthelm_shape"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.caelreth",
+    "place": "the low room behind the west door",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 62
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "mon.monhildthelm_shape"
+   ],
+   "after": 28
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "mon.monhildthelm_shape"
+   ],
+   "after": 752
+  },
+  {
+   "path": [
+    "social",
+    "apart",
+    "npc.tudor"
+   ],
+   "before": {
+    "minute": 737
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+✖ Hunting grounds · one population must support the requested rank and pack size (3.3531ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 809.456708
+
+✖ failing tests:
+
+test at tests/ui/wild_stage.test.js:58:1
+✖ Hunting grounds · one population must support the requested rank and pack size (3.3531ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'cael-02a',
+      'cael-10d'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/dx/links/avereth-engine/tests/ui/wild_stage.test.js:66:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'cael-02a', 'cael-10d' ],
+    expected: [ 'cael-10d' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,1602 @@
+{
+ "case": "Hazel44",
+ "mode": "X",
+ "retryMode": "XR",
+ "run": "Hazel",
+ "M": 44,
+ "S": 48,
+ "lines": [
+  108,
+  109
+ ],
+ "version": "extract-X",
+ "engineSha256": "5ee6ae39dc3e585d112fa83e6172d5506a25dd24286618732d612f572be959c4",
+ "status": "partial",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true,
+  "rereadReplaces": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840775-PsOCRpVLD2eSgFPQwjqo",
+   "engine": "f7168f6b3cfb0c891d15bbb11aa77068ac9e7e476e3fef555fdaadf24629ada8",
+   "sent": "f7168f6b3cfb0c891d15bbb11aa77068ac9e7e476e3fef555fdaadf24629ada8",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 49431,
+   "finish": "length"
+  },
+  {
+   "purpose": "extract_emergency",
+   "id": "gen-1797840931-LXICkm5xaTeN4l90SUMB",
+   "engine": "e4a2079df53b169fc66306a198617841a18d3464d0846baf4418e283b69a5bbe",
+   "sent": "e4a2079df53b169fc66306a198617841a18d3464d0846baf4418e283b69a5bbe",
+   "sameRetryRequest": true,
+   "maxTokens": 6000,
+   "sentMaxTokens": 6000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 27012,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "e3ac5203a1f8878df9393eb311cbbab2bb23a70fe680845232ce39d918e7852c",
+ "player": "I steady the stretcher by the loose end, knot the cloak tighter round the shaft and lean close to the scout. “I’m listening. What happened?”",
+ "actions": "1. DOES — \"I steady the stretcher by the loose end, knot the cloak tighter round the shaft\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it.",
+ "reply": "The knot held. The scout got her face around to him, cheek in the gravel, and talked low and fast.\n\n\"Silke. Slatefold scout, twenty years on this river. Two days ago that woman — Letia, the bleeding one — walks into the Lens and Ladle with a purse and a paper and asks who knows the Writer's Bank. Me. I walked her up the meadows yesterday. This morning she made me bring her to the slab row, and when I said there was nothing here but graves she showed me the paper.\" Her eyes flicked to the open dark. \"A copy of the inscription. The whole line, Hildthelm, and written under it in another hand: *here the line fails. The stair lies below.* She knew before she came, understand? She wasn't looking for it. She was looking for the door.\"\n\nTudor, the rear man, grunted at Letia: \"He's opened it.\"\n\nLetia came over the gravel without favouring the knee. She looked at the dressed steps, at the crawler lying quiet beside the gap, at Eira's chalk box.\n\n\"Down and watch the bottom,\" she told her men. \"You two—\" this at Alaric, level, not friendly, \"—that animal answers to you or I'm blind. It stays by the hole or you answer for it.\"\n\nThe men went down the steps with spears first.",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "469f5406f4dfbbd82b69abb96befbf0870edd9e79a8d8292e25e15bb53a6b7aa",
+  "turn": 22,
+  "clock": {
+   "minute": 719
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.second_slab_down_the_row",
+   "place": "Second slab down the row",
+   "present": [
+    "pc",
+    "npc.eira_kemble",
+    "mon.shingle_crawlers",
+    "mon.heron_shallows"
+   ],
+   "positions": {
+    "mon.shingle_crawlers": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.heron_shallows": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.eira_kemble": "Eira Kemble",
+   "mon.shingle_crawlers": "Segmented Shingle-Crawler A",
+   "mon.heron_shallows": "Heron A"
+  },
+  "attackTargetHere": [
+   "npc.eira_kemble",
+   "mon.shingle_crawlers",
+   "mon.heron_shallows"
+  ],
+  "tacticalHere": [
+   "mon.shingle_crawlers",
+   "mon.heron_shallows"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 15,
+   "roll": 95.24,
+   "misses": 0,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "npc.surveyor": {
+    "label": "Surveyor",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.shingle_crawlers": {
+    "label": "Segmented Shingle-Crawler A",
+    "status": "alive"
+   },
+   "mon.slate_crow": {
+    "label": "Slate Crow A",
+    "status": "alive"
+   },
+   "mon.snail_tablet": {
+    "label": "Banded River Snail A",
+    "status": "alive"
+   },
+   "mon.freshwater_mussel": {
+    "label": "Freshwater Mussel A",
+    "status": "alive"
+   },
+   "npc.eira_kemble": {
+    "label": "Eira Kemble",
+    "status": "alive",
+    "template": "hedge_mage"
+   },
+   "mon.heron_shallows": {
+    "label": "Heron A",
+    "status": "alive"
+   }
+  },
+  "objects": {
+   "obj.t8.split_river_slate_tablet": {
+    "name": "split river slate tablet",
+    "holder": {
+     "entity": "mon.slate_crow"
+    },
+    "qty": 1
+   },
+   "obj.t10.wedge_shaped_pebble": {
+    "name": "wedge-shaped pebble",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t12.bronze_seal_strip": {
+    "name": "bronze seal strip",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.slate_slab_row_upriver"
+    },
+    "qty": 1
+   },
+   "obj.t18.half_finished_rubbing": {
+    "name": "half-finished rubbing",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t24.chalk_stick": {
+    "name": "chalk stick",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t32.slate": {
+    "name": "slate",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t32.chalk": {
+    "name": "chalk",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t32.canvas_roll_of_paper": {
+    "name": "canvas roll of paper",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t34.rubbing_with_hil_letters": {
+    "name": "rubbing with HIL letters",
+    "holder": {
+     "entity": "npc.eira_kemble"
+    },
+    "qty": 1
+   },
+   "obj.t40.bronze_seal_strip": {
+    "name": "bronze seal strip",
+    "holder": {
+     "loc": "loc.slatefold.writers_bank.second_slab_down_the_row"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "0a0c21eaa8f4ca0fcb7c990a2369cf8f800951b98516f8bda099ec985b66ba13",
+  "turn": 22,
+  "clock": {
+   "minute": 719
+  },
+  "scene": {
+   "at": "loc.slatefold.writers_bank.second_slab_down_the_row",
+   "place": "Second slab down the row",
+   "present": [
+    "pc",
+    "npc.eira_kemble",
+    "mon.shingle_crawlers",
+    "mon.heron_shallows",
+    "npc.silke",
+    "npc.letia",
+    "npc.tudor"
+   ],
+   "positions": {
+    "mon.shingle_crawlers": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.heron_shallows": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.letia"
+   ],
+   "threats": [
+    "npc.letia"
+   ]
+  },
+  "handles": {
+   "npc.eira_kemble": "Eira Kemble",
+   "mon.shingle_crawlers": "Segmented Shingle-Crawler A",
+   "mon.heron_shallows": "Heron A",
+   "npc.silke": "Silke",
+   "npc.letia": "Letia",
+   "npc.tudor": "Tudor"
+  },
+  "attackTargetHere": [
+   "npc.eira_kemble",
+   "mon.shingle_crawlers",
+   "mon.heron_shallows",
+   "npc.silke",
+   "npc.letia",
+   "npc.tudor"
+  ],
+  "tacticalHere": [
+   "mon.shingle_crawlers",
+   "mon.heron_shallows"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1,
+    "obj.t24.chalk_stick": 1,
+    "obj.t18.half_finished_rubbing": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "npc.silke",
+  "npc.letia",
+  "npc.tudor"
+ ],
+ "joined": [
+  "npc.silke",
+  "npc.letia",
+  "npc.tudor"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.eira_kemble",
+   "new": false,
+   "present": true,
+   "name": "Eira Kemble",
+   "kind": "npc",
+   "status": "alive",
+   "template": "hedge_mage",
+   "descriptors": [
+    "scholar",
+    "of the third college",
+    "chalk box and rubbing paper",
+    "sleeves tied back, grey to the elbows",
+    "eira_kemble"
+   ],
+   "traits": "of the Third College, chalk box and rubbing paper, sleeves tied back, grey to the elbows",
+   "sheet": {}
+  },
+  {
+   "id": "mon.shingle_crawlers",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "segmented shingle-crawlers",
+   "descriptors": [
+    "low segmented bodies dragging themselves",
+    "five or six scattered along a hundred pa",
+    "shingle_crawlers"
+   ],
+   "traits": "low segmented bodies dragging themselves through the gravel shoals with dry clicking, five or six scattered along a hundred paces of bank, each busy with its own patch",
+   "left": {
+    "at": "loc.slatefold.writers_bank.slate_slab_row_upriver",
+    "minute": 704,
+    "turn": 20,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  },
+  {
+   "id": "mon.heron_shallows",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "heron",
+   "descriptors": [
+    "stands in the shallows behind the willow",
+    "heron_shallows"
+   ],
+   "traits": "stands in the shallows behind the willow, patient",
+   "left": {
+    "at": "loc.slatefold.writers_bank.slate_slab_row_upriver",
+    "minute": 704,
+    "turn": 20,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  },
+  {
+   "id": "npc.silke",
+   "new": true,
+   "present": true,
+   "name": "Silke",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "slatefold scout",
+    "twenty years on this river",
+    "wounded, on a stretcher",
+    "talked low and fast, cheek in the gravel",
+    "p.silke"
+   ],
+   "traits": "twenty years on this river, wounded, on a stretcher, talked low and fast, cheek in the gravel",
+   "sheet": {}
+  },
+  {
+   "id": "npc.letia",
+   "new": true,
+   "present": true,
+   "name": "Letia",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "leader of the band",
+    "bleeding knee",
+    "came over the gravel without favouring i",
+    "level, not friendly toward alaric",
+    "p.letia"
+   ],
+   "traits": "bleeding knee, came over the gravel without favouring it, level, not friendly toward Alaric",
+   "sheet": {}
+  },
+  {
+   "id": "npc.tudor",
+   "new": true,
+   "present": true,
+   "name": "Tudor",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "rear man of letia's band",
+    "p.tudor"
+   ],
+   "traits": "",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 4,
+   "type": "person.new",
+   "rule": "collective_person",
+   "why": "a group of people is scene colour, not one person; when one of them acts, that one is a person line of their own"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.slatefold.writers_bank.second_slab_down_the_row",
+  "atName": "Second slab down the row",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-X",
+  "ms": 76443,
+  "repaired": false,
+  "partial": true,
+  "dropped": 0,
+  "emergency": true,
+  "recovery": "empty",
+  "deltas": 6,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "type": "person",
+     "ref": "p.silke",
+     "id": "p.silke",
+     "name": "Silke",
+     "role": "Slatefold scout",
+     "trade": null,
+     "desc": [
+      "twenty years on this river",
+      "wounded, on a stretcher",
+      "talked low and fast, cheek in the gravel"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 1
+    },
+    {
+     "type": "person",
+     "ref": "p.letia",
+     "id": "p.letia",
+     "name": "Letia",
+     "role": "leader of the band",
+     "trade": null,
+     "desc": [
+      "bleeding knee",
+      "came over the gravel without favouring it",
+      "level, not friendly toward Alaric"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": true,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 2
+    },
+    {
+     "type": "person",
+     "ref": "p.tudor",
+     "id": "p.tudor",
+     "name": "Tudor",
+     "role": "rear man of Letia's band",
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 3
+    },
+    {
+     "type": "person",
+     "ref": "p.letia_men",
+     "id": "p.letia_men",
+     "name": null,
+     "role": "Letia's men",
+     "trade": null,
+     "desc": [
+      "went down the steps with spears first"
+     ],
+     "here": false,
+     "away": {
+      "where": null
+     },
+     "home": null,
+     "home_change": null,
+     "armed": "spears",
+     "individual_rank": null,
+     "count": 2,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 4
+    },
+    {
+     "type": "object.new",
+     "name": "copy of the inscription",
+     "kind": "document",
+     "qty": 1,
+     "unit": null,
+     "holder": "Letia",
+     "for_quest": null,
+     "in": null,
+     "equipment": null,
+     "teaches": null,
+     "anchor": null,
+     "effect": null,
+     "ref": "obj.letia_paper",
+     "seq": 5
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t9.1",
+     "text": "Letia arrived knowing the door: her paper names the stair below the slab row, and her men have gone down the steps",
+     "kind": "mystery",
+     "status": "open",
+     "resolution": null,
+     "who": null,
+     "type": "thread",
+     "seq": 6
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 49431,
+    "finish": "length",
+    "prompt": 4864,
+    "cached": 0,
+    "completion": 4000,
+    "reasoning": 4000
+   },
+   {
+    "purpose": "extract_emergency",
+    "ms": 27012,
+    "finish": "stop",
+    "prompt": 3445,
+    "cached": 0,
+    "completion": 1195,
+    "reasoning": 853
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.silke",
+     "kind": "npc",
+     "name": "Silke",
+     "descriptors": [
+      "slatefold scout",
+      "twenty years on this river",
+      "wounded, on a stretcher",
+      "talked low and fast, cheek in the gravel",
+      "p.silke"
+     ],
+     "traits": "twenty years on this river, wounded, on a stretcher, talked low and fast, cheek in the gravel",
+     "status": "alive",
+     "location": "realm.caelreth",
+     "created": {
+      "turn": 22,
+      "minute": 719
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 44
+     },
+     "card": {},
+     "template": "commoner"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.silke",
+    "band": null
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_silke.occupation.3223901d.t22",
+     "s": "npc.silke",
+     "p": "occupation",
+     "o": "Slatefold scout",
+     "since": {
+      "turn": 22,
+      "minute": 719
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 44
+     }
+    }
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.letia",
+     "kind": "npc",
+     "name": "Letia",
+     "descriptors": [
+      "leader of the band",
+      "bleeding knee",
+      "came over the gravel without favouring i",
+      "level, not friendly toward alaric",
+      "p.letia"
+     ],
+     "traits": "bleeding knee, came over the gravel without favouring it, level, not friendly toward Alaric",
+     "status": "alive",
+     "location": "realm.caelreth",
+     "created": {
+      "turn": 22,
+      "minute": 719
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 44
+     },
+     "card": {},
+     "template": "commoner"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.letia",
+    "band": null
+   }
+  },
+  {
+   "t": "scene.tactical",
+   "d": {
+    "id": "npc.letia",
+    "relevant": true,
+    "threat": true
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_letia.occupation.d6533378.t22",
+     "s": "npc.letia",
+     "p": "occupation",
+     "o": "leader of the band",
+     "since": {
+      "turn": 22,
+      "minute": 719
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 44
+     }
+    }
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.tudor",
+     "kind": "npc",
+     "name": "Tudor",
+     "descriptors": [
+      "rear man of letia's band",
+      "p.tudor"
+     ],
+     "traits": "",
+     "status": "alive",
+     "location": "realm.caelreth",
+     "created": {
+      "turn": 22,
+      "minute": 719
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 44
+     },
+     "card": {},
+     "template": "commoner"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.tudor",
+    "band": null
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_tudor.occupation.f349bd31.t22",
+     "s": "npc.tudor",
+     "p": "occupation",
+     "o": "rear man of Letia's band",
+     "since": {
+      "turn": 22,
+      "minute": 719
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 44
+     }
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 4,
+     "type": "person.new",
+     "ref": "p.letia_men",
+     "aliases": [
+      "p.letia_men"
+     ],
+     "name": null,
+     "role": "Letia's men",
+     "desc": [
+      "went down the steps with spears first"
+     ],
+     "present": false,
+     "at": null,
+     "home": null,
+     "armed": "spears",
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "count": 2
+    },
+    "rule": "collective_person",
+    "reason": "a group of people is scene colour, not one person; when one of them acts, that one is a person line of their own"
+   }
+  },
+  {
+   "t": "object.created",
+   "d": {
+    "object": {
+     "id": "obj.t44.copy_of_the_inscription",
+     "name": "copy of the inscription",
+     "kind": "document",
+     "stack": false,
+     "qty": 1,
+     "unit": null,
+     "use": "tool",
+     "holder": {
+      "entity": "npc.letia"
+     },
+     "marks": [],
+     "for_quests": [],
+     "source": {
+      "turn": 22,
+      "how": "story"
+     }
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t9.1",
+     "text": "Letia arrived knowing the door: her paper names the stair below the slab row, and her men have gone down the steps",
+     "kind": "mystery",
+     "status": "open",
+     "since": {
+      "turn": 9,
+      "minute": 655
+     },
+     "updated": {
+      "turn": 22,
+      "minute": 719
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 18
+     },
+     "at": "loc.slatefold.writers_bank.slate_slab_row_upriver",
+     "report": {
+      "text": "identified as Eira Kemble's rubbing work when she came round the willow",
+      "by": "npc.eira_kemble",
+      "at": {
+       "turn": 10,
+       "minute": 655
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 20
+      }
+     }
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.silke",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 22,
+    "minute": 719
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t22.seen.npc.silke",
+     "turn": 22,
+     "minute": 719,
+     "text": "first saw {pc} at Second slab down the row",
+     "who": [
+      "npc.silke",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.silke"
+     ],
+     "seen": [
+      "npc.silke"
+     ],
+     "location": "realm.caelreth",
+     "place": "Second slab down the row",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.letia",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 22,
+    "minute": 719
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t22.seen.npc.letia",
+     "turn": 22,
+     "minute": 719,
+     "text": "first saw {pc} at Second slab down the row",
+     "who": [
+      "npc.letia",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.letia"
+     ],
+     "seen": [
+      "npc.letia"
+     ],
+     "location": "realm.caelreth",
+     "place": "Second slab down the row",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.tudor",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 22,
+    "minute": 719
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t22.seen.npc.tudor",
+     "turn": 22,
+     "minute": 719,
+     "text": "first saw {pc} at Second slab down the row",
+     "who": [
+      "npc.tudor",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.tudor"
+     ],
+     "seen": [
+      "npc.tudor"
+     ],
+     "location": "realm.caelreth",
+     "place": "Second slab down the row",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t22.m44.ep",
+     "turn": 22,
+     "minute": 719,
+     "text": "Second slab down the row: {pc}: \"I steady the stretcher by the loose end, knot the cloak tighter round the shaft and lean close to the scout. “I’m listening. What happened?”\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.eira_kemble",
+      "mon.shingle_crawlers",
+      "mon.heron_shallows",
+      "npc.silke",
+      "npc.letia",
+      "npc.tudor"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.caelreth",
+     "place": "Second slab down the row",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 44
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 22,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 1,
+     "npc_reentries": 0,
+     "persons": 3,
+     "creatures": 0,
+     "features": 0,
+     "objects": 1,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-X",
+    "source": "extractor",
+    "ms": 76443,
+    "repaired": false,
+    "deltas": 6,
+    "rejected": 1
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "entities",
+    "npc.silke"
+   ],
+   "after": {
+    "id": "npc.silke",
+    "kind": "npc",
+    "name": "Silke",
+    "descriptors": [
+     "slatefold scout",
+     "twenty years on this river",
+     "wounded, on a stretcher",
+     "talked low and fast, cheek in the gravel",
+     "p.silke"
+    ],
+    "traits": "twenty years on this river, wounded, on a stretcher, talked low and fast, cheek in the gravel",
+    "status": "alive",
+    "location": "realm.caelreth",
+    "created": {
+     "turn": 22,
+     "minute": 719
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 44
+    },
+    "card": {},
+    "template": "commoner"
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.letia"
+   ],
+   "after": {
+    "id": "npc.letia",
+    "kind": "npc",
+    "name": "Letia",
+    "descriptors": [
+     "leader of the band",
+     "bleeding knee",
+     "came over the gravel without favouring i",
+     "level, not friendly toward alaric",
+     "p.letia"
+    ],
+    "traits": "bleeding knee, came over the gravel without favouring it, level, not friendly toward Alaric",
+    "status": "alive",
+    "location": "realm.caelreth",
+    "created": {
+     "turn": 22,
+     "minute": 719
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 44
+    },
+    "card": {},
+    "template": "commoner"
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.tudor"
+   ],
+   "after": {
+    "id": "npc.tudor",
+    "kind": "npc",
+    "name": "Tudor",
+    "descriptors": [
+     "rear man of letia's band",
+     "p.tudor"
+    ],
+    "traits": "",
+    "status": "alive",
+    "location": "realm.caelreth",
+    "created": {
+     "turn": 22,
+     "minute": 719
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 44
+    },
+    "card": {},
+    "template": "commoner"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "4"
+   ],
+   "after": "npc.silke"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "5"
+   ],
+   "after": "npc.letia"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "6"
+   ],
+   "after": "npc.tudor"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.silke"
+   ],
+   "after": 22
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.letia"
+   ],
+   "after": 22
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.tudor"
+   ],
+   "after": 22
+  },
+  {
+   "path": [
+    "scene",
+    "relevant",
+    "0"
+   ],
+   "after": "npc.letia"
+  },
+  {
+   "path": [
+    "scene",
+    "threats",
+    "0"
+   ],
+   "after": "npc.letia"
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_silke.occupation.3223901d.t22"
+   ],
+   "after": {
+    "id": "f.npc_silke.occupation.3223901d.t22",
+    "s": "npc.silke",
+    "p": "occupation",
+    "o": "Slatefold scout",
+    "since": {
+     "turn": 22,
+     "minute": 719
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 44
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_letia.occupation.d6533378.t22"
+   ],
+   "after": {
+    "id": "f.npc_letia.occupation.d6533378.t22",
+    "s": "npc.letia",
+    "p": "occupation",
+    "o": "leader of the band",
+    "since": {
+     "turn": 22,
+     "minute": 719
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 44
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_tudor.occupation.f349bd31.t22"
+   ],
+   "after": {
+    "id": "f.npc_tudor.occupation.f349bd31.t22",
+    "s": "npc.tudor",
+    "p": "occupation",
+    "o": "rear man of Letia's band",
+    "since": {
+     "turn": 22,
+     "minute": 719
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 44
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.silke"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.silke",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 22,
+     "minute": 719,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.letia"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.letia",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 22,
+     "minute": 719,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.tudor"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.tudor",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 22,
+     "minute": 719,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "22"
+   ],
+   "after": {
+    "id": "m.t22.seen.npc.silke",
+    "turn": 22,
+    "minute": 719,
+    "text": "first saw {pc} at Second slab down the row",
+    "who": [
+     "npc.silke",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.silke"
+    ],
+    "seen": [
+     "npc.silke"
+    ],
+    "location": "realm.caelreth",
+    "place": "Second slab down the row",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "23"
+   ],
+   "after": {
+    "id": "m.t22.seen.npc.letia",
+    "turn": 22,
+    "minute": 719,
+    "text": "first saw {pc} at Second slab down the row",
+    "who": [
+     "npc.letia",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.letia"
+    ],
+    "seen": [
+     "npc.letia"
+    ],
+    "location": "realm.caelreth",
+    "place": "Second slab down the row",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "24"
+   ],
+   "after": {
+    "id": "m.t22.seen.npc.tudor",
+    "turn": 22,
+    "minute": 719,
+    "text": "first saw {pc} at Second slab down the row",
+    "who": [
+     "npc.tudor",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.tudor"
+    ],
+    "seen": [
+     "npc.tudor"
+    ],
+    "location": "realm.caelreth",
+    "place": "Second slab down the row",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "25"
+   ],
+   "after": {
+    "id": "m.t22.m44.ep",
+    "turn": 22,
+    "minute": 719,
+    "text": "Second slab down the row: {pc}: \"I steady the stretcher by the loose end, knot the cloak tighter round the shaft and lean close to the scout. “I’m listening. What happened?”\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.eira_kemble",
+     "mon.shingle_crawlers",
+     "mon.heron_shallows",
+     "npc.silke",
+     "npc.letia",
+     "npc.tudor"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.caelreth",
+    "place": "Second slab down the row",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 44
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t9.1",
+    "text"
+   ],
+   "before": "Eira reads the dressed scar: the slab, the crawler and now the hidden steps cut by the same hand",
+   "after": "Letia arrived knowing the door: her paper names the stair below the slab row, and her men have gone down the steps"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t9.1",
+    "updated",
+    "turn"
+   ],
+   "before": 21,
+   "after": 22
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "seq": 4,
+     "type": "person.new",
+     "ref": "p.letia_men",
+     "aliases": [
+      "p.letia_men"
+     ],
+     "name": null,
+     "role": "Letia's men",
+     "desc": [
+      "went down the steps with spears first"
+     ],
+     "present": false,
+     "at": null,
+     "home": null,
+     "armed": "spears",
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "count": 2
+    },
+    "rule": "collective_person",
+    "reason": "a group of people is scene colour, not one person; when one of them acts, that one is a person line of their own"
+   }
+  },
+  {
+   "path": [
+    "objects",
+    "obj.t44.copy_of_the_inscription"
+   ],
+   "after": {
+    "marks": [],
+    "for_quests": [],
+    "id": "obj.t44.copy_of_the_inscription",
+    "name": "copy of the inscription",
+    "kind": "document",
+    "stack": false,
+    "qty": 1,
+    "unit": null,
+    "use": "tool",
+    "holder": {
+     "entity": "npc.letia"
+    },
+    "source": {
+     "turn": 22,
+     "how": "story"
+    }
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "npc.silke"
+   ],
+   "after": 22
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "npc.letia"
+   ],
+   "after": 22
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "npc.tudor"
+   ],
+   "after": 22
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "npc.silke"
+   ],
+   "after": 719
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "npc.letia"
+   ],
+   "after": 719
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "npc.tudor"
+   ],
+   "after": 719
+  }
+ ]
+}

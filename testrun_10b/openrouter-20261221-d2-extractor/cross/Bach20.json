@@ -1,0 +1,888 @@
+{
+ "case": "Bach20",
+ "mode": "L8",
+ "retryMode": "L8R",
+ "run": "Bach",
+ "M": 20,
+ "S": 29,
+ "lines": [
+  49,
+  50
+ ],
+ "version": "extract-H",
+ "engineSha256": "cf0b30b4ee6ab95cbf5029b691441a2be2ccd703ec0244b7a30143224c9466d8",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840588-95N3fEP3lUvhymfJoD1R",
+   "engine": "6b8045878aee24db776e5fc5e528a511dbbcab8c23dc99f7a04973651a34902e",
+   "sent": "386eadec5742b3bd24b09f54b03157a25514308070435aa172ddc4d9719edc57",
+   "maxTokens": 6400,
+   "sentMaxTokens": 8000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 59161,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "e6127852c9c3ec4dcad8bfdf04209cac0e541a54dbb4096c20d89071a654714d",
+ "player": "I wave to the pickers and call, \"Robber on the high track. Keep the boy with you!\" I carry on down to the gravel bars to rest my ribs by the water.",
+ "actions": "1. GOES — to the gravel bars: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.",
+ "reply": "Heads came up along the rows at his shout. A man on a ladder straightened, hand shielding his eyes toward the hill, and someone farther down called the boy by name — the lad came off his apple-scuttling at a run and was gathered in under a picker's arm before Alaric had gone ten paces. A woman's voice carried after him across the trees: \"High track, aye! We see him!\" And then the rows closed behind and the orchard noise sank to birdsong and the far knock of fruit into pails.\n\nThe track bent down through the last of the trees and let out onto the river flat. Gravel bars ran along the shallows in pale ridges, the water sliding over them thin and quick, and the sun lay warm on the stones. Alaric found a dry patch above the waterline and lowered himself onto it with a grunt, one arm pressed to his side where the cudgel had caught him. Breathing deep hurt; breathing shallow was all he could manage for a while.\n\nUpstream, an alder leaned over the water dropping its small cones onto the current. A heron stood hip-deep at the far bar, gray and patient as a fence post. The orchard hill sat behind him now with its tiny figures still among the leaves, and the blackened bough was only a dark fleck on the crest.\n\nThe runebook lay warm in his lap where he'd set it. His hands were still shaking, a little — the tail end of the fire, he supposed, or the running, or both.\n\nOut in the grass behind him, the orange-flanked vole had apparently followed the path's edge down: it sat up not twenty paces off, fat and unconcerned, gnawing on something it had found.",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "f5e2d40a2da30aabb8761ae6b0bfd7eae9cf2b66b8876830e5868fe8b8158263",
+  "turn": 10,
+  "clock": {
+   "minute": 574
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland",
+   "place": "Alderwatch countryside",
+   "present": [
+    "pc",
+    "mon.cider_vole"
+   ],
+   "positions": {
+    "mon.cider_vole": {
+     "band": "LONG",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "mon.cider_vole": "Cider Vole A"
+  },
+  "attackTargetHere": [
+   "mon.cider_vole"
+  ],
+  "tacticalHere": [
+   "mon.cider_vole"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 47,
+   "mp": 40,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 15,
+   "roll": 18.96,
+   "misses": 0,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.cider_vole": {
+    "label": "Cider Vole A",
+    "status": "alive"
+   },
+   "npc.mancudgel": {
+    "label": "Bandit",
+    "status": "alive",
+    "template": "bandit"
+   }
+  },
+  "objects": {}
+ },
+ "after": {
+  "sha256": "990be44f3060d5c60c76eb2c1f448989b372f819966f53627ee27faa3c31415d",
+  "turn": 10,
+  "clock": {
+   "minute": 634
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland.the_gravel_bars",
+   "place": "the gravel bars",
+   "present": [
+    "pc",
+    "mon.cider_vole"
+   ],
+   "positions": {
+    "mon.cider_vole": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "mon.cider_vole": "Cider Vole A"
+  },
+  "attackTargetHere": [
+   "mon.cider_vole"
+  ],
+  "tacticalHere": [
+   "mon.cider_vole"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 47,
+   "mp": 43,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "npc.pickers",
+  "npc.orchard_boy"
+ ],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "mon.cider_vole",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "cider vole",
+   "descriptors": [
+    "fat, orange-flanked, stubborn local vole",
+    "cider_vole"
+   ],
+   "traits": "fat, orange-flanked, stubborn local vole the boy is coaxing from the grass",
+   "left": {
+    "at": "loc.alderwatch.umland",
+    "minute": 574,
+    "turn": 10,
+    "leg": false,
+    "standing": true
+   },
+   "sheet": {}
+  },
+  {
+   "id": "npc.pickers",
+   "new": true,
+   "present": false,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "pickers",
+    "orchard pickers",
+    "answered his warning, woman calling 'hig",
+    "pers.pickers"
+   ],
+   "traits": "orchard pickers, answered his warning, woman calling 'High track, aye! We see him!'",
+   "sheet": {}
+  },
+  {
+   "id": "npc.orchard_boy",
+   "new": true,
+   "present": false,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "orchard boy",
+    "young lad called off his apple-scuttling",
+    "gathered in under a picker's arm",
+    "pers.orchard_boy"
+   ],
+   "traits": "young lad called off his apple-scuttling at a run, gathered in under a picker's arm",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 6,
+   "type": "recover",
+   "rule": "recover",
+   "why": "Alaric recovers only while resting or sleeping, or with lodging he paid for; a paid treatment is booked by the engine"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.alderwatch.umland.the_gravel_bars",
+  "atName": "the gravel bars",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-H",
+  "ms": 59161,
+  "repaired": false,
+  "deltas": 5,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": null
+    }
+   },
+   "deltas": [
+    {
+     "type": "place.reported",
+     "place": {
+      "new": {
+       "name": "the gravel bars",
+       "kind": "wilderness",
+       "parent": "loc.alderwatch.umland"
+      }
+     },
+     "by": null,
+     "how": "seen",
+     "where": null,
+     "false": null,
+     "alaric_here": true,
+     "seq": 2
+    },
+    {
+     "type": "person",
+     "ref": "pers.pickers",
+     "id": null,
+     "name": null,
+     "role": "pickers",
+     "trade": null,
+     "desc": [
+      "orchard pickers",
+      "answered his warning, woman calling 'High track, aye! We see him!'"
+     ],
+     "here": false,
+     "away": {
+      "where": null
+     },
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": true,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 3
+    },
+    {
+     "type": "person",
+     "ref": "pers.orchard_boy",
+     "id": null,
+     "name": null,
+     "role": "orchard boy",
+     "trade": null,
+     "desc": [
+      "young lad called off his apple-scuttling at a run",
+      "gathered in under a picker's arm"
+     ],
+     "here": false,
+     "away": {
+      "where": null
+     },
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": true,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 4
+    },
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "mon.cider_vole",
+     "id": "mon.cider_vole",
+     "species": "cider vole",
+     "desc": [
+      "fat, orange-flanked, unconcerned",
+      "followed the path's edge down",
+      "gnawing on something it had found"
+     ],
+     "count": 1,
+     "present": true,
+     "threat": false,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 5
+    },
+    {
+     "who": "pc",
+     "hp": null,
+     "sta": null,
+     "type": "recover",
+     "seq": 6
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 59161,
+    "finish": "stop",
+    "prompt": 10798,
+    "cached": 9664,
+    "completion": 5700,
+    "reasoning": 5441
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.cider_vole",
+    "set": {
+     "left": {
+      "at": "loc.alderwatch.umland",
+      "minute": 574,
+      "turn": 10,
+      "leg": false,
+      "standing": true
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "realm.valedorn_crown",
+    "location": "realm.valedorn_crown",
+    "place": "Valedorn Crown",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "place": "On the way to the gravel bars"
+   }
+  },
+  {
+   "t": "place.created",
+   "d": {
+    "place": {
+     "id": "loc.alderwatch.umland.the_gravel_bars",
+     "name": "the gravel bars",
+     "kind": "site",
+     "parent": "loc.alderwatch.umland",
+     "realm": "realm.valedorn_crown",
+     "tags": [],
+     "by": "reply",
+     "created": {
+      "turn": 10,
+      "minute": 574
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.alderwatch.umland.the_gravel_bars",
+    "location": "realm.valedorn_crown",
+    "place": "the gravel bars",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 60,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ]
+   }
+  },
+  {
+   "t": "resource.changed",
+   "d": {
+    "id": "pc",
+    "resource": "mp",
+    "value": 43,
+    "why": "travel",
+    "fraction": 3600
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.pickers",
+     "kind": "npc",
+     "name": null,
+     "descriptors": [
+      "pickers",
+      "orchard pickers",
+      "answered his warning, woman calling 'hig",
+      "pers.pickers"
+     ],
+     "traits": "orchard pickers, answered his warning, woman calling 'High track, aye! We see him!'",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "template": "commoner",
+     "met": false
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_pickers.occupation.6e0b778c.t10",
+     "s": "npc.pickers",
+     "p": "occupation",
+     "o": "pickers",
+     "since": {
+      "turn": 10,
+      "minute": 634
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 20
+     }
+    }
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.orchard_boy",
+     "kind": "npc",
+     "name": null,
+     "descriptors": [
+      "orchard boy",
+      "young lad called off his apple-scuttling",
+      "gathered in under a picker's arm",
+      "pers.orchard_boy"
+     ],
+     "traits": "young lad called off his apple-scuttling at a run, gathered in under a picker's arm",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "template": "commoner",
+     "met": false
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_orchard_boy.occupation.847c05c3.t10",
+     "s": "npc.orchard_boy",
+     "p": "occupation",
+     "o": "orchard boy",
+     "since": {
+      "turn": 10,
+      "minute": 634
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 20
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.cider_vole",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "who": "pc",
+     "hp": null,
+     "sta": null,
+     "type": "recover",
+     "seq": 6
+    },
+    "rule": "recover",
+    "reason": "Alaric recovers only while resting or sleeping, or with lodging he paid for; a paid treatment is booked by the engine"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t10.m20.ep",
+     "turn": 10,
+     "minute": 634,
+     "text": "the gravel bars: {pc}: \"I wave to the pickers and call, \"Robber on the high track. Keep the boy with you!\" I carry on down to the gravel bars to rest my ribs by the water.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "mon.cider_vole"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "the gravel bars",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 20
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 10,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 0,
+     "persons": 2,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 1,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-H",
+    "source": "extractor",
+    "ms": 59161,
+    "repaired": false,
+    "deltas": 5,
+    "rejected": 1,
+    "moves": {
+     "alaric_here": 1
+    }
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 574,
+   "after": 634
+  },
+  {
+   "path": [
+    "entities",
+    "pc",
+    "sheet",
+    "mp"
+   ],
+   "before": 40,
+   "after": 43
+  },
+  {
+   "path": [
+    "entities",
+    "pc",
+    "sheet",
+    "travel_mp_fraction"
+   ],
+   "after": 3600
+  },
+  {
+   "path": [
+    "entities",
+    "mon.cider_vole",
+    "left"
+   ],
+   "after": {
+    "at": "loc.alderwatch.umland",
+    "minute": 574,
+    "turn": 10,
+    "leg": false,
+    "standing": true
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.pickers"
+   ],
+   "after": {
+    "id": "npc.pickers",
+    "kind": "npc",
+    "name": null,
+    "descriptors": [
+     "pickers",
+     "orchard pickers",
+     "answered his warning, woman calling 'hig",
+     "pers.pickers"
+    ],
+    "traits": "orchard pickers, answered his warning, woman calling 'High track, aye! We see him!'",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "template": "commoner",
+    "met": false
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.orchard_boy"
+   ],
+   "after": {
+    "id": "npc.orchard_boy",
+    "kind": "npc",
+    "name": null,
+    "descriptors": [
+     "orchard boy",
+     "young lad called off his apple-scuttling",
+     "gathered in under a picker's arm",
+     "pers.orchard_boy"
+    ],
+    "traits": "young lad called off his apple-scuttling at a run, gathered in under a picker's arm",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "template": "commoner",
+    "met": false
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "Alderwatch countryside",
+   "after": "the gravel bars"
+  },
+  {
+   "path": [
+    "scene",
+    "at"
+   ],
+   "before": "loc.alderwatch.umland",
+   "after": "loc.alderwatch.umland.the_gravel_bars"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.cider_vole",
+    "band"
+   ],
+   "before": "LONG",
+   "after": "MEDIUM"
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "1"
+   ],
+   "after": "loc.alderwatch.umland"
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "2"
+   ],
+   "after": "realm.valedorn_crown"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "mon.cider_vole"
+   ],
+   "before": 3,
+   "after": 10
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_pickers.occupation.6e0b778c.t10"
+   ],
+   "after": {
+    "id": "f.npc_pickers.occupation.6e0b778c.t10",
+    "s": "npc.pickers",
+    "p": "occupation",
+    "o": "pickers",
+    "since": {
+     "turn": 10,
+     "minute": 634
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 20
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_orchard_boy.occupation.847c05c3.t10"
+   ],
+   "after": {
+    "id": "f.npc_orchard_boy.occupation.847c05c3.t10",
+    "s": "npc.orchard_boy",
+    "p": "occupation",
+    "o": "orchard boy",
+    "since": {
+     "turn": 10,
+     "minute": 634
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 20
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "7"
+   ],
+   "after": {
+    "id": "m.t10.m20.ep",
+    "turn": 10,
+    "minute": 634,
+    "text": "the gravel bars: {pc}: \"I wave to the pickers and call, \"Robber on the high track. Keep the boy with you!\" I carry on down to the gravel bars to rest my ribs by the water.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "mon.cider_vole"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "the gravel bars",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 20
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "who": "pc",
+     "hp": null,
+     "sta": null,
+     "type": "recover",
+     "seq": 6
+    },
+    "rule": "recover",
+    "reason": "Alaric recovers only while resting or sleeping, or with lodging he paid for; a paid treatment is booked by the engine"
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.alderwatch.umland.the_gravel_bars"
+   ],
+   "after": {
+    "id": "loc.alderwatch.umland.the_gravel_bars",
+    "name": "the gravel bars",
+    "kind": "site",
+    "parent": "loc.alderwatch.umland",
+    "realm": "realm.valedorn_crown",
+    "tags": [],
+    "by": "reply",
+    "created": {
+     "turn": 10,
+     "minute": 574
+    }
+   }
+  }
+ ]
+}

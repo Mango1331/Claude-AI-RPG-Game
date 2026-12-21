@@ -1,0 +1,113 @@
+mode	case	status	attempts	ms	usd	events	dropped	rejected
+L4+L4R	Bach20	applied	1	44690	0.001107372	15	0	ambient
+L4+L4R	Cliff24	applied	1	25695	0.001040138	8	0	group_unclear
+L4+L4R	Cliff54	partial	2	94379	0.00216806	21	0	pc_inventory,ambient
+L4+L4R	Cliff56	applied	1	42714	0.001046936	9	0	
+L4+L4R	Cliff86	partial	2	54953	0.001866472	5	0	
+L4+L4R	Ford26	applied	1	40046	0.001044992	19	0	pc_inventory,ambient
+L4+L4R	Ford8	partial	1	11095	0.000672248	20	1	schema,met_without_arrival
+L4+L4R	Grove30	partial	2	88282	0.002257388	22	1	schema,world_rule
+L4+L4R	Grove8	applied	1	24428	0.001035342	15	0	anchor_first_contact
+L4+L4R	Hazel32	partial	2	51696	0.001580432	10	0	
+L4+L4R	Hazel44	partial	2	119619	0.002302296	27	1	schema,object
+L4+L4R	Hazel62	partial	1	34692	0.001209454	11	1	schema
+L4+L4R	Heath32	applied	1	17546	0.000812566	6	0	party_custody
+L4+L4R	Heath6	applied	1	9574	0.000600916	27	0	
+L4+L4R	Sedge16	partial	2	58195	0.001724716	19	0	schema
+L4+L4R	Sedge50	applied	1	14797	0.000776484	7	0	
+L8+L8R	Bach20	applied	1	59161	0.001492652	16	0	recover
+L8+L8R	Cliff24	applied	1	31460	0.001157234	6	0	group_unclear
+L8+L8R	Cliff54	applied	1	81745	0.001775906	22	0	object_source,ambient,thread_source
+L8+L8R	Cliff56	applied	1	42619	0.001057792	11	0	
+L8+L8R	Cliff86	applied	1	43765	0.001471996	12	0	attack_commitment,attack_commitment,attack_commitment,plan_evidence
+L8+L8R	Ford26	applied	1	56358	0.001468192	19	0	pc_inventory,ambient,engine_owned_combat
+L8+L8R	Ford8	applied	1	11889	0.000696552	17	0	met_without_arrival
+L8+L8R	Grove30	partial	2	121588	0.00261470	18	2	schema,schema,world_rule
+L8+L8R	Grove8	applied	1	26879	0.00111215	11	0	
+L8+L8R	Hazel32	applied	1	45680	0.001322732	12	0	knowledge_source
+L8+L8R	Hazel44	applied	1	87522	0.001460624	32	0	collective_person
+L8+L8R	Hazel62	applied	1	47286	0.001606358	15	0	
+L8+L8R	Heath32	applied	1	18251	0.000824342	6	0	party_custody
+L8+L8R	Heath6	applied	1	12387	0.000678364	26	0	
+L8+L8R	Sedge16	applied	1	70252	0.00177011	27	0	schema
+L8+L8R	Sedge50	applied	1	16629	0.000821196	7	0	
+MIN+MINR	Bach20	applied	1	34568	0.000747732	16	0	
+MIN+MINR	Cliff24	applied	1	56775	0.00090361	8	0	group_unclear
+MIN+MINR	Cliff54	partial	2	86357	0.002093556	21	0	pc_inventory,ambient
+MIN+MINR	Cliff56	applied	1	32904	0.001068368	9	0	
+MIN+MINR	Cliff86	partial	2	78437	0.002041120	5	0	
+MIN+MINR	Ford26	applied	1	61376	0.00108244	23	0	pc_inventory,engine_owned_fact
+MIN+MINR	Ford8	applied	1	29035	0.000695432	17	0	met_without_arrival
+MIN+MINR	Grove30	partial	2	93446	0.002241972	15	1	schema,world_rule
+MIN+MINR	Grove8	applied	1	22176	0.000715182	11	0	
+MIN+MINR	Hazel32	applied	1	56067	0.000991164	13	0	anchor_first_contact
+MIN+MINR	Hazel44	partial	2	77812	0.002277880	33	1	schema,object
+MIN+MINR	Hazel62	partial	2	65622	0.001655852	10	0	
+MIN+MINR	Heath32	partial	2	85337	0.001595284	4	1	schema
+MIN+MINR	Heath6	applied	1	30156	0.00071498	26	0	
+MIN+MINR	Sedge16	applied	1	71242	0.001145158	22	0	schema
+MIN+MINR	Sedge50	applied	1	30092	0.000811444	8	0	
+X+XR	Bach20	applied	1	13902	0.000548428	23	0	
+X+XR	Cliff24	applied	1	7757	0.000353514	8	0	group_unclear
+X+XR	Cliff54	partial	1	39589	0.000970738	27	1	schema,object_source
+X+XR	Cliff56	applied	1	37275	0.00088144	14	0	ambient,world_rule,world_rule,world_rule,world_rule
+X+XR	Cliff86	partial	1	43102	0.000971212	5	1	schema
+X+XR	Ford26	partial	1	22057	0.000812112	26	1	pc_inventory,schema,ambient,world_rule
+X+XR	Ford8	applied	1	7571	0.000333568	18	0	met_without_arrival
+X+XR	Grove30	applied	1	25104	0.000721874	15	0	thread_change
+X+XR	Grove8	applied	1	16590	0.000517014	16	0	thread_change
+X+XR	Hazel32	applied	1	29257	0.00068114	17	0	world_rule,world_rule,world_rule
+X+XR	Hazel44	partial	2	76443	0.001304858	22	0	collective_person
+X+XR	Hazel62	partial	2	78251	0.001264558	10	0	
+X+XR	Heath32	applied	1	11175	0.000473334	8	0	party_decision,world_rule,world_rule
+X+XR	Heath6	applied	1	7138	0.000323124	35	0	
+X+XR	Sedge16	applied	1	12704	0.000525782	21	0	schema
+X+XR	Sedge50	applied	1	6951	0.000366412	10	0	
+Y+YR	Bach20	applied	1	42019	0.000714266	22	0	ambient
+Y+YR	Cliff24	applied	1	32106	0.00058382	16	0	thread_change
+Y+YR	Cliff54	partial	2	126133	0.001907838	20	1	pc_inventory,schema,ambient
+Y+YR	Cliff56	applied	1	22297	0.000551362	13	0	world_rule,world_rule,world_rule,world_rule
+Y+YR	Cliff86	applied	1	54499	0.000882796	14	0	thread_change,plan_place
+Y+YR	Ford26	applied	1	10096	0.000401546	21	0	pc_inventory,ambient
+Y+YR	Ford8	applied	1	9778	0.00026656	19	0	world_rule,road,road
+Y+YR	Grove30	partial	1	44682	0.000930308	20	1	schema,world_rule
+Y+YR	Grove8	applied	1	41116	0.00062039	19	0	party_decision,pulse,pulse
+Y+YR	Hazel32	applied	1	4797	0.000308556	11	0	
+Y+YR	Hazel44	partial	1	44621	0.000928528	29	2	schema,schema,ambient,collective_person,regard_evidence
+Y+YR	Hazel62	applied	1	56213	0.000900254	20	0	thread_change
+Y+YR	Heath32	applied	1	36954	0.000546216	10	0	party_custody,world_rule,thread_change
+Y+YR	Heath6	partial	1	11570	0.000301564	34	1	schema
+Y+YR	Sedge16	partial	1	55063	0.000916658	28	1	schema,thread_change,thread_change,thread_change,world_rule
+Y+YR	Sedge50	applied	1	34364	0.000591784	15	0	
+Z	Bach20	applied	1	3558	0.000226636	11	0	
+Z	Cliff24	applied	1	12174	0.000439036	8	0	group_unclear
+Z	Cliff54	applied	1	59399	0.000908682	25	0	object_source,thread_source,world_rule
+Z	Cliff56	applied	1	30970	0.000597586	11	0	world_rule,world_rule,world_rule,world_rule
+Z	Cliff86	applied	1	18352	0.000589078	18	0	party_decision,thread_change,world_rule
+Z	Ford26	applied	1	19229	0.00046295	16	0	pc_inventory,ambient,world_rule
+Z	Ford8	applied	1	12473	0.00043489	18	0	met_without_arrival
+Z	Grove30	applied	1	81254	0.001167394	25	0	thread_change
+Z	Grove8	applied	1	37697	0.000860662	13	0	world_rule
+Z	Hazel32	applied	1	24075	0.000551384	12	0	
+Z	Hazel44	applied	1	75385	0.001137818	42	0	collective_person,knowledge_source,thread_change,thread_change,world_rule
+Z	Hazel62	applied	1	26462	0.00075233	19	0	thread_change,world_rule
+Z	Heath32	applied	1	18740	0.000614244	13	0	party_custody,world_rule
+Z	Heath6	applied	1	7217	0.000325356	31	0	
+Z	Sedge16	applied	1	28959	0.000615528	24	0	schema,thread_change,thread_change
+Z	Sedge50	applied	1	27210	0.00073576	15	0	
+H+HR	Bach20	applied	1	31269	0.000569714	17	0	ambient,world_rule
+H+HR	Cliff24	applied	1	21998	0.000608418	9	0	group_unclear
+H+HR	Cliff54	applied	1	31594	0.000856784	20	0	ambient,object_source,thread_source
+H+HR	Cliff56	applied	1	32711	0.000859592	14	0	ambient
+H+HR	Cliff86	applied	1	47945	0.001124988	23	0	thread_change,party_decision
+H+HR	Ford26	applied	1	38158	0.000711636	19	0	pc_inventory,ambient,regard_evidence
+H+HR	Ford8	applied	1	13002	0.000432416	19	0	met_without_arrival
+H+HR	Grove30	applied	1	69845	0.001435104	31	0	world_rule
+H+HR	Grove8	applied	1	22322	0.000602612	12	0	regard_evidence
+H+HR	Hazel32	applied	1	13978	0.000419742	11	0	world_rule
+H+HR	Hazel44	partial	2	102146	0.001910522	24	1	schema,collective_person
+H+HR	Hazel62	applied	1	23878	0.000709192	21	0	
+H+HR	Heath32	applied	1	28527	0.000791354	13	0	party_custody,world_rule
+H+HR	Heath6	applied	1	4036	0.000304298	33	0	
+H+HR	Sedge16	applied	1	45162	0.000799262	26	0	schema,plan_evidence
+H+HR	Sedge50	applied	1	17579	0.000543766	11	0	

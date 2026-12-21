@@ -1,0 +1,29 @@
+warning: Loader element not found, skipping animation
+warning: Stream stats: 5 tokens, 0.01 seconds, rate: 454.55 TPS
+warning: Stream stats: 6 tokens, 0.00 seconds, rate: 3000.00 TPS
+warning: Stream stats: 3 tokens, 0.02 seconds, rate: 142.86 TPS
+warning: Stream stats: 4 tokens, 0.01 seconds, rate: 800.00 TPS
+warning: Stream stats: 4 tokens, 0.02 seconds, rate: 210.53 TPS
+warning: Stream stats: 6 tokens, 0.00 seconds, rate: 1500.00 TPS
+warning: Stream stats: 13 tokens, 0.06 seconds, rate: 232.14 TPS
+warning: Stream stats: 5 tokens, 0.01 seconds, rate: 1000.00 TPS
+warning: Stream stats: 5 tokens, 0.00 seconds, rate: 1666.67 TPS
+warning: Stream stats: 6 tokens, 0.01 seconds, rate: 857.14 TPS
+warning: Stream stats: 3 tokens, 0.01 seconds, rate: 500.00 TPS
+warning: Stream stats: 3 tokens, 0.00 seconds, rate: 750.00 TPS
+warning: The message had a swipe that is not a string. It has has been set to ''. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T08:27:07.169Z, mes: ...}
+warning: The message had missing or invalid swipe_info for a swipe. It has been backfilled. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T08:27:07.169Z, mes: ...}
+warning: Stream stats: 3 tokens, 0.01 seconds, rate: 500.00 TPS
+warning: Stream stats: 4 tokens, 0.00 seconds, rate: 1000.00 TPS
+warning: The message had a swipe that is not a string. It has has been set to ''. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T08:27:22.010Z, mes: ...}
+warning: The message had missing or invalid swipe_info for a swipe. It has been backfilled. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T08:27:22.010Z, mes: ...}
+warning: Stream stats: 4 tokens, 0.00 seconds, rate: 1000.00 TPS
+warning: Stream stats: 4 tokens, 0.02 seconds, rate: 250.00 TPS
+warning: Stream stats: 8 tokens, 0.02 seconds, rate: 444.44 TPS
+warning: Stream stats: 6 tokens, 0.01 seconds, rate: 461.54 TPS
+warning: Stream stats: 6 tokens, 0.02 seconds, rate: 260.87 TPS
+warning: The message had a swipe that is not a string. It has has been set to ''. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T08:28:31.687Z, mes: ...}
+warning: The message had missing or invalid swipe_info for a swipe. It has been backfilled. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T08:28:31.687Z, mes: ...}
+warning: Stream stats: 5 tokens, 0.00 seconds, rate: 1250.00 TPS
+warning: Stream stats: 4 tokens, 0.02 seconds, rate: 250.00 TPS
+warning: Stream stats: 4 tokens, 0.01 seconds, rate: 500.00 TPS

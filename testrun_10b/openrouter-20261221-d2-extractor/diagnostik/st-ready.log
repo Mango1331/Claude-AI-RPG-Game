@@ -1,0 +1,10 @@
+[st-isolated] ok   node: Node 24.22.1 (SillyTavern 1.19.1 asks >= 20)
+[st-isolated] ok   git: git version 2.52.0
+[st-isolated] ok   npm: npm 11.9.0
+[st-isolated] ok   port 8123: free (SillyTavern)
+[st-isolated] ok   port 5001: free (mock provider)
+[st-isolated] ok   playwright: found
+[st-isolated] ok   chromium: /usr/bin/chromium
+[st-isolated] ok   sandbox: /workspace/we/pilot/st (marked; SillyTavern installed)
+[st-isolated] ok   network: https://github.com/SillyTavern/SillyTavern.git 1.19.1 reachable
+[st-isolated] ready to set up and run: npm run smoke:st:isolated

@@ -1,0 +1,8 @@
+set -eu
+for m in "$@";do
+ mkdir -p "labor/requests/${m}R"
+ cp labor/fold/"$m"/retry/*.json "labor/requests/${m}R/"
+ cases=$(find labor/requests/"${m}R" -name '*.json' -printf '%f\n'|sed 's/\.json//')
+ test -n "$cases"
+ BENCH_LIVE=AUTHORIZED python tools/bench.py "${m}R" $cases >"logs/retry-$m.log" 2>&1
+done

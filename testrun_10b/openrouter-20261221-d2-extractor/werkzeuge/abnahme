@@ -1,0 +1,12 @@
+set -eu
+d=/workspace/dx
+cd /workspace/ow/avereth-engine
+test "$(git rev-parse HEAD)" = "$(cat "$d/logs/candidate.sha")"
+unset OPENROUTER_API_KEY
+node --test tests/v4/{u38_chains,handel_stufe1_ankauf,party_return,wild_brief,pulse_ii,arch4_unlisted,arch4_failsoft,arch4_lines}.test.js tests/unit/{v4_extract,contracts}.test.js tests/ui/wild_stage.test.js >"$d/logs/candidate-chains.log" 2>&1
+rc=0
+npm run test:release >"$d/logs/release.log" 2>&1 || rc=$?
+echo "$rc" >"$d/logs/release.status"
+export AVERETH_ST_SANDBOX=/workspace/we/pilot/st
+npm run --silent smoke:st:isolated >"$d/logs/smoke.log" 2>&1
+tail -6 "$d/logs/release.log"|cut -c1-172;tail -3 "$d/logs/smoke.log"

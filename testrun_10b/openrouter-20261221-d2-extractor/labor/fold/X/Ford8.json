@@ -1,0 +1,905 @@
+{
+ "case": "Ford8",
+ "mode": "X",
+ "run": "Ford",
+ "M": 8,
+ "S": 13,
+ "lines": [
+  17
+ ],
+ "version": "extract-X",
+ "engineSha256": "5ee6ae39dc3e585d112fa83e6172d5506a25dd24286618732d612f572be959c4",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840854-Cgc2Xe7WUNFjHhZy4uKV",
+   "engine": "a558e6ac52f5da764d5de4a07c3775a3e9c6b5ce8503d172dd9f424a975a83e9",
+   "sent": "a558e6ac52f5da764d5de4a07c3775a3e9c6b5ce8503d172dd9f424a975a83e9",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 7571,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "40dd47f538d035fc856baf852ec0a25aa6490fa308ee820a7199fb53f8b2f6b8",
+ "player": "I head for the cooper's yard.",
+ "actions": "1. GOES — toward cooper's yard: on the way something stops him (THE ROAD below); cooper's yard is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.\nTHE ROAD — PULSE (the engine's; day): on this leg toward cooper's yard ONE concrete thing happens: DANGER: ONE group of this land's people or creatures turns on him or bars his way with hostile intent; its strength is the land's (AREA LEVELS, populations), never his; nobody else joins it. It is a real stop short of cooper's yard (the one exception to carrying the way forward): he does not reach cooper's yard in this reply, and nothing of his later steps happens; what he does about it is his decision.\nGO 1: loc.alderwatch.umland.coopers_yard.\nHUD SELECTION (the engine's record of his choice, not his words): \"Travel cooper's yard\"",
+ "reply": "The track down to the river meadows narrowed between a hedgerow and the last orchard row. Halfway along it, a cry came from ahead — a woman's voice, cracked and short: \"Help! Oh — help!\"\n\nThen again, identical, the same crack in the same place. A recording, repeated.\n\nThe hedge on the left was older than it looked, and it moved. A man came out of it below the level of the road, uphill of the track, ten strides off — not from the direction of the cry at all. Tall, lean, a woodsman's coat with the pockets sewn flat, and a long knife already out of its sheath. He did not run. He walked down onto the track behind Alaric's line of travel, unhurried, and stopped where the hedge thinned to a gap — the one gap — filling it.\n\n\"Purse on the stone there,\" he said. His voice carried no strain; the call had done its work. \"Two fingers, no sudden anything.\"\n\nBehind, the road back lay open, orchard grass the whole way, thirty strides of nothing between the walker and the hedge. The vole traps hung quiet on their ladders. Somewhere below, the adzes of the cooper's yard still knocked, too far to have heard anything over their own work.\n\nThe man shifted his grip, thumb along the spine of the knife, and watched the purse hand.",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "4ebef4e2a47e9d002eda3df802c1f91c373515b39b229b5b58fbb74efe1c35de",
+  "turn": 4,
+  "clock": {
+   "minute": 570
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland",
+   "place": "Alderwatch countryside",
+   "present": [
+    "pc"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": []
+  },
+  "handles": {},
+  "attackTargetHere": [],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "travel",
+   "leg": 1,
+   "eligible": true,
+   "frame": "travel",
+   "phase": "day",
+   "p": 11,
+   "roll": 4.33,
+   "misses": 1,
+   "open": true,
+   "kind": "danger",
+   "encounter": {
+    "land": "vale",
+    "family": "decoy",
+    "variant": 0,
+    "tone": "hostile",
+    "group": {
+     "npc": "bandit",
+     "count": 1
+    }
+   },
+   "halt": true,
+   "passing": false
+  },
+  "known": {},
+  "objects": {}
+ },
+ "after": {
+  "sha256": "8a6af16c8279414d22707980af5718b239b00b6f2d05a85ebc29ba3d94930560",
+  "turn": 4,
+  "clock": {
+   "minute": 577
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland",
+   "place": "On the way to cooper's yard",
+   "present": [
+    "pc",
+    "npc.robber1"
+   ],
+   "positions": {
+    "npc.robber1": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "npc.robber1": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.robber1"
+   ],
+   "threats": [
+    "npc.robber1"
+   ]
+  },
+  "handles": {
+   "npc.robber1": "Footpad"
+  },
+  "attackTargetHere": [
+   "npc.robber1"
+  ],
+  "tacticalHere": [
+   "npc.robber1"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {
+   "npc.robber1": "hold"
+  },
+  "encounter": null
+ },
+ "added": [
+  "npc.robber1"
+ ],
+ "joined": [
+  "npc.robber1"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.robber1",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "laborer",
+   "descriptors": [
+    "footpad",
+    "tall, lean, woodsman's coat with pockets",
+    "long knife already drawn",
+    "walked out of the hedgerow uphill of the",
+    "robber1"
+   ],
+   "traits": "tall, lean, woodsman's coat with pockets sewn flat, long knife already drawn, walked out of the hedgerow uphill of the track, blocking the one gap",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 1,
+   "type": "expected",
+   "rule": "met_without_arrival",
+   "why": "GO step 1 did not bring him to its place in this reply"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.alderwatch.umland",
+  "atName": "Alderwatch countryside",
+  "focus": null,
+  "missed": [
+   {
+    "to": "loc.alderwatch.umland.coopers_yard",
+    "name": "cooper's yard",
+    "cls": "halt",
+    "told": false,
+    "partial": "loc.alderwatch.umland"
+   }
+  ]
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-X",
+  "ms": 7571,
+  "repaired": false,
+  "deltas": 6,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": [
+      {
+       "who": "robber1",
+       "evidence": "\"Purse on the stone there,\" he said. \"Two fingers, no sudden anything.\""
+      }
+     ]
+    }
+   },
+   "deltas": [
+    {
+     "type": "person",
+     "ref": "robber1",
+     "id": null,
+     "name": null,
+     "role": "footpad",
+     "trade": null,
+     "desc": [
+      "tall, lean, woodsman's coat with pockets sewn flat",
+      "long knife already drawn",
+      "walked out of the hedgerow uphill of the track, blocking the one gap"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": "long knife",
+     "individual_rank": null,
+     "count": 1,
+     "more": null,
+     "threat": true,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 2
+    },
+    {
+     "who": "robber1",
+     "band": "SHORT",
+     "cover": "none",
+     "type": "position",
+     "seq": 3
+    },
+    {
+     "who": "robber1",
+     "level": "aware",
+     "type": "aware",
+     "seq": 4
+    },
+    {
+     "who": "robber1",
+     "intent": "hold",
+     "type": "intent",
+     "seq": 5
+    },
+    {
+     "s": "the woman's cry ahead",
+     "p": "is",
+     "o": "a repeated recording, the same crack in the same place — a decoy",
+     "type": "fact",
+     "seq": 6
+    },
+    {
+     "during": "travel",
+     "evidence": null,
+     "minutes": 10,
+     "type": "time",
+     "seq": 7
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 7571,
+    "finish": "stop",
+    "prompt": 4388,
+    "cached": 3264,
+    "completion": 829,
+    "reasoning": 613
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.alderwatch.umland",
+    "location": "realm.valedorn_crown",
+    "place": "Alderwatch countryside",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "place": "On the way to cooper's yard"
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 7,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ],
+    "passage": {
+     "at": "loc.alderwatch.umland",
+     "from": "loc.alderwatch.umland",
+     "to": "loc.alderwatch.umland.coopers_yard",
+     "total": 15,
+     "path": "estimate",
+     "paid": 7
+    }
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.robber1",
+     "kind": "npc",
+     "name": null,
+     "descriptors": [
+      "footpad",
+      "tall, lean, woodsman's coat with pockets",
+      "long knife already drawn",
+      "walked out of the hedgerow uphill of the",
+      "robber1"
+     ],
+     "traits": "tall, lean, woodsman's coat with pockets sewn flat, long knife already drawn, walked out of the hedgerow uphill of the track, blocking the one gap",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "created": {
+      "turn": 4,
+      "minute": 577
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 8
+     },
+     "card": {},
+     "template": "laborer"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.robber1",
+    "band": null
+   }
+  },
+  {
+   "t": "scene.tactical",
+   "d": {
+    "id": "npc.robber1",
+    "relevant": true,
+    "threat": true
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_robber1.occupation.ab0dafa8.t4",
+     "s": "npc.robber1",
+     "p": "occupation",
+     "o": "footpad",
+     "since": {
+      "turn": 4,
+      "minute": 577
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 8
+     }
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_robber1.armed.0e4d3e78.t4",
+     "s": "npc.robber1",
+     "p": "armed",
+     "o": "long knife",
+     "since": {
+      "turn": 4,
+      "minute": 577
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 8
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "npc.robber1",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "npc.robber1",
+    "level": "aware"
+   }
+  },
+  {
+   "t": "combat.intent",
+   "d": {
+    "who": "npc.robber1",
+    "intent": "hold"
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t4.m8.d6_5.1",
+     "s": "the woman's cry ahead",
+     "p": "is",
+     "o": "a repeated recording, the same crack in the same place — a decoy",
+     "since": {
+      "turn": 4,
+      "minute": 577
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 8,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 1,
+     "type": "expected",
+     "met": {
+      "who": "robber1",
+      "evidence": "\"Purse on the stone there,\" he said. \"Two fingers, no sudden anything.\""
+     }
+    },
+    "rule": "met_without_arrival",
+    "reason": "GO step 1 did not bring him to its place in this reply"
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.robber1",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 4,
+    "minute": 577
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t4.seen.npc.robber1",
+     "turn": 4,
+     "minute": 577,
+     "text": "first saw {pc} at On the way to cooper's yard",
+     "who": [
+      "npc.robber1",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.robber1"
+     ],
+     "seen": [
+      "npc.robber1"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "On the way to cooper's yard",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t4.m8.ep",
+     "turn": 4,
+     "minute": 577,
+     "text": "On the way to cooper's yard: {pc}: \"I head for the cooper's yard.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.robber1"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "On the way to cooper's yard",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 8
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 4,
+    "rolled": true,
+    "open": true,
+    "kind": "danger",
+    "narrated": "likely",
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 0,
+     "persons": 1,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    },
+    "halt": true,
+    "stop": "loc.alderwatch.umland"
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-X",
+    "source": "extractor",
+    "ms": 7571,
+    "repaired": false,
+    "deltas": 6,
+    "rejected": 1
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 570,
+   "after": 577
+  },
+  {
+   "path": [
+    "entities",
+    "npc.robber1"
+   ],
+   "after": {
+    "id": "npc.robber1",
+    "kind": "npc",
+    "name": null,
+    "descriptors": [
+     "footpad",
+     "tall, lean, woodsman's coat with pockets",
+     "long knife already drawn",
+     "walked out of the hedgerow uphill of the",
+     "robber1"
+    ],
+    "traits": "tall, lean, woodsman's coat with pockets sewn flat, long knife already drawn, walked out of the hedgerow uphill of the track, blocking the one gap",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "created": {
+     "turn": 4,
+     "minute": 577
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 8
+    },
+    "card": {},
+    "template": "laborer"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "Alderwatch countryside",
+   "after": "On the way to cooper's yard"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "1"
+   ],
+   "after": "npc.robber1"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.robber1"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "npc.robber1"
+   ],
+   "after": "aware"
+  },
+  {
+   "path": [
+    "scene",
+    "passage"
+   ],
+   "after": {
+    "at": "loc.alderwatch.umland",
+    "from": "loc.alderwatch.umland",
+    "to": "loc.alderwatch.umland.coopers_yard",
+    "total": 15,
+    "path": "estimate",
+    "paid": 7
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "since"
+   ],
+   "after": {
+    "npc.robber1": 4
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "relevant"
+   ],
+   "after": [
+    "npc.robber1"
+   ]
+  },
+  {
+   "path": [
+    "scene",
+    "threats"
+   ],
+   "after": [
+    "npc.robber1"
+   ]
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_robber1.occupation.ab0dafa8.t4"
+   ],
+   "after": {
+    "id": "f.npc_robber1.occupation.ab0dafa8.t4",
+    "s": "npc.robber1",
+    "p": "occupation",
+    "o": "footpad",
+    "since": {
+     "turn": 4,
+     "minute": 577
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 8
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_robber1.armed.0e4d3e78.t4"
+   ],
+   "after": {
+    "id": "f.npc_robber1.armed.0e4d3e78.t4",
+    "s": "npc.robber1",
+    "p": "armed",
+    "o": "long knife",
+    "since": {
+     "turn": 4,
+     "minute": 577
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 8
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.t4.m8.d6_5.1"
+   ],
+   "after": {
+    "id": "f.t4.m8.d6_5.1",
+    "s": "the woman's cry ahead",
+    "p": "is",
+    "o": "a repeated recording, the same crack in the same place — a decoy",
+    "since": {
+     "turn": 4,
+     "minute": 577
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 8,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.robber1"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.robber1",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 4,
+     "minute": 577,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "1"
+   ],
+   "after": {
+    "id": "m.t4.seen.npc.robber1",
+    "turn": 4,
+    "minute": 577,
+    "text": "first saw {pc} at On the way to cooper's yard",
+    "who": [
+     "npc.robber1",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.robber1"
+    ],
+    "seen": [
+     "npc.robber1"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "On the way to cooper's yard",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "2"
+   ],
+   "after": {
+    "id": "m.t4.m8.ep",
+    "turn": 4,
+    "minute": 577,
+    "text": "On the way to cooper's yard: {pc}: \"I head for the cooper's yard.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.robber1"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "On the way to cooper's yard",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 8
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "seq": 1,
+     "type": "expected",
+     "met": {
+      "who": "robber1",
+      "evidence": "\"Purse on the stone there,\" he said. \"Two fingers, no sudden anything.\""
+     }
+    },
+    "rule": "met_without_arrival",
+    "reason": "GO step 1 did not bring him to its place in this reply"
+   }
+  },
+  {
+   "path": [
+    "pending_intents",
+    "npc.robber1"
+   ],
+   "after": "hold"
+  },
+  {
+   "path": [
+    "social"
+   ],
+   "after": {
+    "since": {
+     "npc.robber1": 4
+    },
+    "from": {
+     "npc.robber1": 577
+    },
+    "apart": {}
+   }
+  }
+ ]
+}

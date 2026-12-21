@@ -1,0 +1,26 @@
+run	M	S	minute	realm	id	place	return	atlas	source
+Iris	0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	False		content
+Iris	6	15	570	realm.valedorn_crown	loc.alderwatch.umland	Alderwatch countryside	False		content
+Iris	30	60	740	realm.valedorn_crown	loc.alderwatch.umland.the_ford	the ford	False		reply
+Iris	34	64	804	realm.valedorn_crown	loc.walmsley_orchards	Walmsley orchards	False		reply
+Iris	38	68	822	realm.valedorn_crown	loc.walmsley_orchards.the_vault_under_the_walmsley_orchards	the vault under the Walmsley orchards	False		reply
+Pike	0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	False		content
+Pike	6	16	610	realm.duskreach	loc.ashbridge_march.plover_reach	Plover Reach	False	dusk-04c	engine
+Pike	20	41	630	realm.duskreach	loc.ashbridge_march.plover_reach.the_weir_upstream	the weir upstream	False		reply
+Pike	24	43	650	realm.duskreach	loc.ashbridge_march.plover_reach.theobalds_tannery	Theobald's Tannery	False		reply
+Wren	0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	False		content
+Wren	6	16	545	realm.caelreth	loc.glassmere	Glassmere	False		content
+Wren	8	19	570	realm.caelreth	loc.glassmere.mirabel_farrows_apothecary	Mirabel Farrow's apothecary	False		reply
+Wren	12	29	578	realm.caelreth	realm.caelreth	Caelreth	False		content
+Wren	28	56	733	realm.caelreth	loc.slatefold	Slatefold	False	cael-07	engine
+Wren	36	74	839	realm.caelreth	loc.slatefold.hunters_exchange_at_the_slatefold_fishmarket	hunter's exchange at the Slatefold fishmarket	False		reply
+Wren	40	87	1104	realm.caelreth	loc.star_basin.meridian_fields	Meridian Fields	False	cael-09c	engine
+Wren	54	118	1749	realm.caelreth	loc.camp.cael_09c	The Bent Survey	False		engine
+Wren	66	147	1765	realm.caelreth	loc.star_basin.meridian_fields	Meridian Fields	True	cael-09c	engine
+Cairn	0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	False		content
+Cairn	6	13	735	realm.caelreth	loc.mirror_weald.shining_run	Shining Run	False	cael-04c	engine
+Cairn	10	18	840	realm.caelreth	loc.ruin_6589bb8c	Weeping Arcade of Shining Run	False		engine
+Cairn	12	20	855	realm.caelreth	loc.ruin_6589bb8c.l1_s1	part 1 of level 1	False		dungeon
+Cairn	24	48	1815	realm.caelreth	loc.ruin_6589bb8c.l1_s2	part 2 of level 1	False		dungeon
+Cairn	28	53	1835	realm.caelreth	loc.ruin_6589bb8c.l1_s3	part 3 of level 1	False		dungeon
+Cairn	45	95	1836	realm.caelreth	loc.ruin_6589bb8c	Weeping Arcade of Shining Run	True		engine

@@ -1,0 +1,6 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	start
+6	0	570	realm.valedorn_crown	loc.alderwatch.umland	Alderwatch countryside	start
+30	0	740	realm.valedorn_crown	loc.alderwatch.umland.the_ford	the ford	reply
+34	0	804	realm.valedorn_crown	loc.walmsley_orchards	Walmsley orchards	reply
+38	0	822	realm.valedorn_crown	loc.walmsley_orchards.the_vault_under_the_walmsley_orchards	the vault under the Walmsley orchards	reply

@@ -1,0 +1,14 @@
+{
+ "case": "Bach20",
+ "mode": "OFF",
+ "run": "Bach",
+ "M": 20,
+ "S": 29,
+ "lines": [
+  49,
+  50
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "missing"
+}

@@ -1,0 +1,8 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	start
+6	13	735	realm.caelreth	loc.mirror_weald.shining_run	Shining Run	atlas
+10	18	840	realm.caelreth	loc.ruin_6589bb8c	Weeping Arcade of Shining Run	engine
+12	20	855	realm.caelreth	loc.ruin_6589bb8c.l1_s1	part 1 of level 1	section
+24	48	1815	realm.caelreth	loc.ruin_6589bb8c.l1_s2	part 2 of level 1	section
+28	53	1835	realm.caelreth	loc.ruin_6589bb8c.l1_s3	part 3 of level 1	section
+45	95	1836	realm.caelreth	loc.ruin_6589bb8c	Weeping Arcade of Shining Run	engine

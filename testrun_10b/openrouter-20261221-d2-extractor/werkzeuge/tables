@@ -1,0 +1,7 @@
+set -eu
+dest=${1:-metrics}
+python analyze.py --out "$dest"
+python extraction.py --root . --out "$dest/extraction.tsv" $(for n in Pike PikeR Wren WrenR WrenRR WrenRRR Iris IrisR Cairn;do if test -f "$n/done";then echo "$n";fi;done)
+python szenen.py "$dest" .
+python orte.py "$dest" >"$dest/orte.tsv"
+python initiative.py "$dest" .

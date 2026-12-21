@@ -1,0 +1,16 @@
+set -eu
+d=/workspace/explorer/testrun_10b/openrouter-20261221-d2-extractor
+mkdir -p "$d"/{werkzeuge,diagnostik}
+cp -R bericht-* "$d/"
+cp Gegenprobe.md "$d/"
+cp -R logs/. "$d/diagnostik/"
+cp -R tools/*.py tools/*.mjs "$d/werkzeuge/"
+cp capture run guard.py plan.py choose.mjs play.py compact.py s.py key.py partial.mjs export.mjs runner.patch archive.py scan.py analyze.py settle.py stage.mjs screens szenen.py next.py initiative.py summary.py last-trip.mjs stone.mjs booked.py bridge.mjs bilder tables recover.py show.py observe abnahme final-probes check.py count.py restart.mjs rerun.mjs extraction.py orte.py hashes evidence retry after-controls recheck "$d/werkzeuge/"
+cp before.json "$d/kosten/"
+for key in first-smoke game-smoke smoke;do
+ f=logs/$key.log; test -s "$f" || continue
+ src=$(sed -n 's,.*report: \(.*\)/report.json.*,\1,p' "$f"|tail -1)
+ test -f "$src/report.json" || continue
+ mkdir -p "$d/diagnostik/$key"
+ cp "$src"/report.{md,json} "$src"/campaign_current/{browser.log,run.log,world_timings.json,campaign_current_notes.json,result.json} "$d/diagnostik/$key/"
+done

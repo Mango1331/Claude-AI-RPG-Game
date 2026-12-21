@@ -1,0 +1,12 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	River Boar A Spotted Alaric				15568	12693	0.000000000	
+2		click	Mark target				3269	441	0.000000000	
+3		click	Storm Step				2806	203	0.000000000	
+4	27	click	Send action				24239	8041	0.000000000	
+5		click	Retreat & negotiation				10347	7667	0.000000000	
+6		click	Flee (full turn)				6489	3494	0.000000000	
+7	29	click	Send action				13000	202	0.000035970	comment
+8		click	Retreat & negotiation				5997	3435	0.000000000	
+9		click	Flee (full turn)				3207	304	0.000000000	
+10	31	click	Send action				40325	209	0.000831518	narrator,extract
+11		stop					19090	17116	0.000000000	

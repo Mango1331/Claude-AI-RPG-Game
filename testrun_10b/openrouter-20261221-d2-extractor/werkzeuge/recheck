@@ -1,0 +1,12 @@
+set -eu
+m=$1
+e=${2:-$1}/avereth-engine
+log=logs/bench-$m.log
+test "$m" != X || log=logs/X.log
+while ! grep -q '^spent or reserved' "$log";do if grep -q -E '^HTTP|^Traceback' "$log";then tail -3 "$log";exit 2;fi; sleep 6;done
+node tools/fold.mjs "$m" "$e" > logs/fold-$m.log
+if compgen -G "labor/fold/$m/retry/*.json" >/dev/null;then
+ bash retry "$m"
+ node tools/fold.mjs "$m" "$e" --retry "${m}R" > logs/fold-$m-R.log
+fi
+tail -4 logs/fold-$m.log

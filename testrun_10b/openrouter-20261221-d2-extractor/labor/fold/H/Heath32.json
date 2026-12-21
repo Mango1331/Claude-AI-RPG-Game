@@ -1,0 +1,948 @@
+{
+ "case": "Heath32",
+ "mode": "H",
+ "run": "Heath",
+ "M": 32,
+ "S": 32,
+ "lines": [
+  65
+ ],
+ "version": "extract-H",
+ "engineSha256": "4bc651c04c3b711a677f7befda69aa54ef7b0cb56d186c253348d11ee9cecff1",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841419-htddWqbIoRB7ENYcHRMe",
+   "engine": "d6a2c2b5df5885f4db088275ce9e335a30fed175f19352207a96fcf0cf94311d",
+   "sent": "d6a2c2b5df5885f4db088275ce9e335a30fed175f19352207a96fcf0cf94311d",
+   "maxTokens": 6400,
+   "sentMaxTokens": 6400,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 28527,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "1c88ba09105293e995dfb1c530a1715d28790caa52b1058b3e7c02a9d3addb57",
+ "player": "\"Alaric. I came to see the Beacon and walked these two over the ford.\" I turn to Hobart. \"Shall we settle up for the crossing?\"",
+ "actions": "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response.",
+ "reply": "Hobart unloaded his pack-frame onto a flat stone, worked a hand into a chest pocket inside his shirt, and counted three gold coins into Alaric's palm one at a time, pressing each as if to make it stick. \"Three gold. As agreed at the toll post — a little gold, and my wife said I was tight, so there's a rich man's share in it.\" He shrugged the frame back up. \"Cheap, if it keeps us off whatever's been at the sheep.\"\n\nBertilde touched her staff to the ground in something like a salute and said nothing.\n\nThe sergeant had watched the whole transaction with the flat patience of a man paid to watch things. \"Paid escort,\" he said. \"That's the toll post's doing — Wenna still dealing from her doorway, is she.\" It was not a question. He turned to Alaric. \"Alaric, and bound for the Beacon to see it. Any man can see it burn from three marches off, so you'll be wanting it closer. That's the keeper's ground, not mine, but the ladder's a ladder.\" He scratched the scar on his cheek. \"One thing, since you crossed the ford. The ferryman's boy has been telling folk something's killing sheep up the water. We've had no report come to us, which means either it's nothing or it's something that hasn't been found. If you see anything on your road back — a dead beast, a track, a smell — you come or send here first. The beacon chain runs through us. That's the whole reason we're on this hill.\"\n\nHe stepped back through the wicket and held the door. \"Come in, then. Leave the dogs outside.\"",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "6d27dcd4edeeb4dd36ecf9c8add1c4469f6f86039caee56c17549bc6d83fcde8",
+  "turn": 12,
+  "clock": {
+   "minute": 700
+  },
+  "scene": {
+   "at": "loc.the_marches.harrow_beacon",
+   "place": "Harrow Beacon",
+   "present": [
+    "pc",
+    "npc.hobart_eckley",
+    "npc.bertilde",
+    "npc.harrow_sergeant"
+   ],
+   "positions": {
+    "npc.hobart_eckley": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.bertilde": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.harrow_sergeant"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.hobart_eckley": "Hobart Eckley",
+   "npc.bertilde": "Bertilde",
+   "npc.harrow_sergeant": "Sergeant"
+  },
+  "attackTargetHere": [
+   "npc.hobart_eckley",
+   "npc.bertilde",
+   "npc.harrow_sergeant"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 23,
+   "roll": 93.83,
+   "misses": 8,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.boarsmossback_shallows_1": {
+    "label": "River Boar A",
+    "status": "alive"
+   },
+   "mon.boarsmossback_shallows_2": {
+    "label": "River Boar B",
+    "status": "alive"
+   },
+   "mon.boarsmossback_shallows_3": {
+    "label": "River Boar C",
+    "status": "alive"
+   },
+   "npc.pertollpost_huntress": {
+    "label": "Wenna",
+    "status": "alive",
+    "template": "hunter"
+   },
+   "mon.montollpost_hounds_1": {
+    "label": "Hound A",
+    "status": "alive"
+   },
+   "mon.montollpost_hounds_2": {
+    "label": "Hound B",
+    "status": "alive"
+   },
+   "npc.hobart_eckley": {
+    "label": "Hobart Eckley",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.bertilde": {
+    "label": "Bertilde",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.ford_boy": {
+    "label": "Net-Mender",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.harrow_sergeant": {
+    "label": "Sergeant",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.t8.drowned_water_rat_carcass": {
+    "name": "drowned water-rat carcass",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.t10.snakes_cast_skin": {
+    "name": "snake's cast skin",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.npc.hobart_eckley.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.hobart_eckley"
+    },
+    "qty": 1
+   },
+   "obj.npc.bertilde.weapon": {
+    "name": "Walking staff",
+    "holder": {
+     "entity": "npc.bertilde"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "9b0433468ca368de388d79935a5f5e56f74b1a688433e7f576644aa0e65f9368",
+  "turn": 12,
+  "clock": {
+   "minute": 705
+  },
+  "scene": {
+   "at": "loc.the_marches.harrow_beacon",
+   "place": "Harrow Beacon",
+   "present": [
+    "pc",
+    "npc.hobart_eckley",
+    "npc.bertilde",
+    "npc.harrow_sergeant"
+   ],
+   "positions": {
+    "npc.hobart_eckley": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.bertilde": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "npc.harrow_sergeant": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.harrow_sergeant"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.hobart_eckley": "Hobart Eckley",
+   "npc.bertilde": "Bertilde",
+   "npc.harrow_sergeant": "Sergeant"
+  },
+  "attackTargetHere": [
+   "npc.hobart_eckley",
+   "npc.bertilde",
+   "npc.harrow_sergeant"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.hobart_eckley",
+   "new": false,
+   "present": true,
+   "name": "Hobart Eckley",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "tinker",
+    "broad and bow-legged",
+    "carries a wicker pack-frame of pots, ket"
+   ],
+   "traits": "broad and bow-legged, carries a wicker pack-frame of pots, kettles and wire",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.bertilde",
+   "new": false,
+   "present": true,
+   "name": "Bertilde",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "tinker",
+    "walks with a staff and canvas satchel",
+    "openly appraising stare"
+   ],
+   "traits": "walks with a staff and canvas satchel, openly appraising stare",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.harrow_sergeant",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "sergeant",
+    "heavy-set, grey at the temples, a scar l"
+   ],
+   "traits": "heavy-set, grey at the temples, a scar like a stitch down one cheek",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 1,
+   "type": "coin.gift",
+   "rule": "party_custody",
+   "why": "Member money must be transferred from their own balance."
+  },
+  {
+   "seq": 3,
+   "type": "learn",
+   "rule": "world_rule",
+   "why": "nobody here gave npc.harrow_sergeant the name \"Alaric\": his own message does not introduce him by this name to this person (a whisper is for the one he names, his writing for its reader)"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.the_marches.harrow_beacon",
+  "atName": "Harrow Beacon",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-H",
+  "ms": 28527,
+  "repaired": false,
+  "deltas": 7,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "from": "npc.hobart_eckley",
+     "gold": 3,
+     "why": "payment for the ford crossing, as agreed at the toll post",
+     "said": "Three gold. As agreed at the toll post",
+     "phase": "transferred",
+     "relation": "trade_settlement",
+     "money": {
+      "quote": "Three gold. As agreed at the toll post"
+     },
+     "repeat_of": null,
+     "type": "coin.gift",
+     "seq": 1
+    },
+    {
+     "during": "scene",
+     "evidence": "Hobart counts out the coins and the sergeant talks at the beacon door",
+     "minutes": 5,
+     "type": "time",
+     "seq": 2
+    },
+    {
+     "from": "pc",
+     "who": "npc.harrow_sergeant",
+     "s": "Alaric",
+     "p": "name",
+     "o": "Alaric",
+     "how": "told",
+     "type": "learn",
+     "seq": 3
+    },
+    {
+     "from": "npc.harrow_sergeant",
+     "who": "pc",
+     "s": "Wenna",
+     "p": "still deals from",
+     "o": "her doorway at the toll post",
+     "how": "told",
+     "type": "learn",
+     "seq": 4
+    },
+    {
+     "from": "npc.harrow_sergeant",
+     "who": "pc",
+     "s": "Harrow Beacon",
+     "p": "is",
+     "o": "the keeper's ground, climbed by a ladder, with the beacon chain running through the sergeant's post",
+     "how": "told",
+     "type": "learn",
+     "seq": 5
+    },
+    {
+     "reporter": "npc.harrow_sergeant",
+     "said": "The ferryman's boy has been telling folk something's killing sheep up the water. We've had no report come to us, which means either it's nothing or it's something that hasn't been found.",
+     "id": "thread.t10.1",
+     "text": "The Harrow Beacon sergeant corroborates the boy's report: something killing sheep up the water, no official report come in yet",
+     "kind": "threat",
+     "status": "open",
+     "resolution": null,
+     "who": null,
+     "type": "thread",
+     "seq": 6
+    },
+    {
+     "reporter": null,
+     "said": "If you see anything on your road back — a dead beast, a track, a smell — you come or send here first. The beacon chain runs through us.",
+     "id": null,
+     "text": "The sergeant asks Alaric to report any sign of the sheep-killer — dead beast, track, smell — to Harrow Beacon first, since the beacon chain runs through them",
+     "kind": "request",
+     "status": "open",
+     "recall_at": "loc.the_marches.harrow_beacon",
+     "resolution": null,
+     "who": [
+      "npc.harrow_sergeant",
+      "pc"
+     ],
+     "type": "thread",
+     "seq": 7
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 28527,
+    "finish": "stop",
+    "prompt": 6713,
+    "cached": 5056,
+    "completion": 2796,
+    "reasoning": 2333
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "from": "npc.hobart_eckley",
+     "gold": 3,
+     "why": "payment for the ford crossing, as agreed at the toll post",
+     "said": "Three gold. As agreed at the toll post",
+     "phase": "transferred",
+     "relation": "trade_settlement",
+     "money": {
+      "quote": "Three gold. As agreed at the toll post"
+     },
+     "repeat_of": null,
+     "type": "coin.gift",
+     "seq": 1
+    },
+    "rule": "party_custody",
+    "reason": "Member money must be transferred from their own balance."
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 5,
+    "why": "narration"
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "from": "pc",
+     "who": "npc.harrow_sergeant",
+     "s": "Alaric",
+     "p": "name",
+     "o": "Alaric",
+     "how": "told",
+     "type": "learn",
+     "seq": 3
+    },
+    "rule": "world_rule",
+    "reason": "nobody here gave npc.harrow_sergeant the name \"Alaric\": his own message does not introduce him by this name to this person (a whisper is for the one he names, his writing for its reader)"
+   }
+  },
+  {
+   "t": "claim.created",
+   "d": {
+    "claim": {
+     "id": "c.t12.m32.d4_2.1",
+     "s": "npc.pertollpost_huntress",
+     "p": "still_deals_from",
+     "o": "her doorway at the toll post",
+     "truth": "unknown",
+     "source": {
+      "kind": "narration",
+      "msg": 32
+     }
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "pc",
+    "about": "c.t12.m32.d4_2.1",
+    "stance": "believes",
+    "source": "told:npc.harrow_sergeant",
+    "turn": 12,
+    "minute": 705
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "npc.harrow_sergeant",
+    "level": "aware"
+   }
+  },
+  {
+   "t": "claim.created",
+   "d": {
+    "claim": {
+     "id": "c.t12.m32.d5_3.1",
+     "s": "Harrow Beacon",
+     "p": "is",
+     "o": "the keeper's ground, climbed by a ladder, with the beacon chain running through the sergeant's post",
+     "truth": "unknown",
+     "source": {
+      "kind": "narration",
+      "msg": 32
+     }
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "pc",
+    "about": "c.t12.m32.d5_3.1",
+    "stance": "believes",
+    "source": "told:npc.harrow_sergeant",
+    "turn": 12,
+    "minute": 705
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t10.1",
+     "text": "The ferryman's boy reports something killing sheep up the water past the ford; he would not say what",
+     "kind": "threat",
+     "status": "open",
+     "since": {
+      "turn": 10,
+      "minute": 685
+     },
+     "updated": {
+      "turn": 12,
+      "minute": 705
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 20
+     },
+     "at": "loc.the_marches.abandoned_toll_post",
+     "report": {
+      "text": "The Harrow Beacon sergeant corroborates the boy's report: something killing sheep up the water, no official report come in yet",
+      "by": "npc.harrow_sergeant",
+      "at": {
+       "turn": 12,
+       "minute": 705
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 32
+      }
+     }
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t12.1",
+     "text": "The sergeant asks Alaric to report any sign of the sheep-killer — dead beast, track, smell — to Harrow Beacon first, since the beacon chain runs through them",
+     "kind": "request",
+     "status": "open",
+     "since": {
+      "turn": 12,
+      "minute": 705
+     },
+     "updated": {
+      "turn": 12,
+      "minute": 705
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 32
+     },
+     "at": "loc.the_marches.harrow_beacon",
+     "recall_at": "loc.the_marches.harrow_beacon",
+     "who": [
+      "npc.harrow_sergeant",
+      "pc"
+     ]
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.m32.ep",
+     "turn": 12,
+     "minute": 705,
+     "text": "Harrow Beacon: {pc}: \"\"Alaric. I came to see the Beacon and walked these two over the ford.\" I turn to Hobart. \"Shall we settle up for the crossing?\"\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.hobart_eckley",
+      "npc.bertilde",
+      "npc.harrow_sergeant"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.duskreach",
+     "place": "Harrow Beacon",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 32
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 12,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 2,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-H",
+    "source": "extractor",
+    "ms": 28527,
+    "repaired": false,
+    "deltas": 7,
+    "rejected": 2
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 700,
+   "after": 705
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "npc.harrow_sergeant"
+   ],
+   "after": "aware"
+  },
+  {
+   "path": [
+    "claims",
+    "c.t12.m32.d4_2.1"
+   ],
+   "after": {
+    "id": "c.t12.m32.d4_2.1",
+    "s": "npc.pertollpost_huntress",
+    "p": "still_deals_from",
+    "o": "her doorway at the toll post",
+    "truth": "unknown",
+    "source": {
+     "kind": "narration",
+     "msg": 32
+    }
+   }
+  },
+  {
+   "path": [
+    "claims",
+    "c.t12.m32.d5_3.1"
+   ],
+   "after": {
+    "id": "c.t12.m32.d5_3.1",
+    "s": "Harrow Beacon",
+    "p": "is",
+    "o": "the keeper's ground, climbed by a ladder, with the beacon chain running through the sergeant's post",
+    "truth": "unknown",
+    "source": {
+     "kind": "narration",
+     "msg": 32
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "pc",
+    "c.t12.m32.d4_2.1"
+   ],
+   "after": {
+    "who": "pc",
+    "about": "c.t12.m32.d4_2.1",
+    "stance": "believes",
+    "source": "told:npc.harrow_sergeant",
+    "turn": 12,
+    "minute": 705,
+    "previous": null
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "pc",
+    "c.t12.m32.d5_3.1"
+   ],
+   "after": {
+    "who": "pc",
+    "about": "c.t12.m32.d5_3.1",
+    "stance": "believes",
+    "source": "told:npc.harrow_sergeant",
+    "turn": 12,
+    "minute": 705,
+    "previous": null
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "14"
+   ],
+   "after": {
+    "id": "m.t12.m32.ep",
+    "turn": 12,
+    "minute": 705,
+    "text": "Harrow Beacon: {pc}: \"\"Alaric. I came to see the Beacon and walked these two over the ford.\" I turn to Hobart. \"Shall we settle up for the crossing?\"\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.hobart_eckley",
+     "npc.bertilde",
+     "npc.harrow_sergeant"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.duskreach",
+    "place": "Harrow Beacon",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 32
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t10.1",
+    "updated",
+    "turn"
+   ],
+   "before": 10,
+   "after": 12
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t10.1",
+    "updated",
+    "minute"
+   ],
+   "before": 685,
+   "after": 705
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t10.1",
+    "report",
+    "text"
+   ],
+   "before": "The ferryman's boy reports something killing sheep up the water past the ford; he would not say what",
+   "after": "The Harrow Beacon sergeant corroborates the boy's report: something killing sheep up the water, no official report come in yet"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t10.1",
+    "report",
+    "by"
+   ],
+   "before": "npc.bertilde",
+   "after": "npc.harrow_sergeant"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t10.1",
+    "report",
+    "at",
+    "turn"
+   ],
+   "before": 10,
+   "after": 12
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t10.1",
+    "report",
+    "at",
+    "minute"
+   ],
+   "before": 685,
+   "after": 705
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t10.1",
+    "report",
+    "source",
+    "msg"
+   ],
+   "before": 20,
+   "after": 32
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t12.1"
+   ],
+   "after": {
+    "id": "thread.t12.1",
+    "text": "The sergeant asks Alaric to report any sign of the sheep-killer — dead beast, track, smell — to Harrow Beacon first, since the beacon chain runs through them",
+    "kind": "request",
+    "status": "open",
+    "since": {
+     "turn": 12,
+     "minute": 705
+    },
+    "updated": {
+     "turn": 12,
+     "minute": 705
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 32
+    },
+    "at": "loc.the_marches.harrow_beacon",
+    "recall_at": "loc.the_marches.harrow_beacon",
+    "who": [
+     "npc.harrow_sergeant",
+     "pc"
+    ]
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "from": "npc.hobart_eckley",
+     "gold": 3,
+     "why": "payment for the ford crossing, as agreed at the toll post",
+     "said": "Three gold. As agreed at the toll post",
+     "phase": "transferred",
+     "relation": "trade_settlement",
+     "money": {
+      "quote": "Three gold. As agreed at the toll post"
+     },
+     "repeat_of": null,
+     "type": "coin.gift",
+     "seq": 1
+    },
+    "rule": "party_custody",
+    "reason": "Member money must be transferred from their own balance."
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "1"
+   ],
+   "after": {
+    "item": {
+     "from": "pc",
+     "who": "npc.harrow_sergeant",
+     "s": "Alaric",
+     "p": "name",
+     "o": "Alaric",
+     "how": "told",
+     "type": "learn",
+     "seq": 3
+    },
+    "rule": "world_rule",
+    "reason": "nobody here gave npc.harrow_sergeant the name \"Alaric\": his own message does not introduce him by this name to this person (a whisper is for the one he names, his writing for its reader)"
+   }
+  }
+ ]
+}

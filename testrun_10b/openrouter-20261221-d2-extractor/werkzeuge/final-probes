@@ -1,0 +1,5 @@
+set -eu
+e=/workspace/ow/avereth-engine
+git -C "$e" rev-parse HEAD >logs/final-probes.sha
+node bericht-gefahr/fixture.mjs "$e" D2 >logs/integrated-danger.jsonl 2>logs/integrated-details.jsonl
+node tools/target-current.mjs --engine "$e" --root /workspace/explorer/testrun_10b/openrouter-20261221-narrator-lore >logs/integrated-target.jsonl

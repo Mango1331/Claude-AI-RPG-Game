@@ -1,0 +1,1312 @@
+{
+ "case": "Heath6",
+ "mode": "H",
+ "run": "Heath",
+ "M": 6,
+ "S": 8,
+ "lines": [
+  10
+ ],
+ "version": "extract-H",
+ "engineSha256": "4bc651c04c3b711a677f7befda69aa54ef7b0cb56d186c253348d11ee9cecff1",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841419-HsVlPPhMSP87CDXV5vf2",
+   "engine": "a1d961121510085170102abfa046469534393b650326097d2966e9fbadd61444",
+   "sent": "a1d961121510085170102abfa046469534393b650326097d2966e9fbadd61444",
+   "maxTokens": 6400,
+   "sentMaxTokens": 6400,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 4036,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "294483a698c68088af7970c14da7f439e69101789e772c6c368b7ec4d8ce981c",
+ "player": "I head for Mossback Rise.",
+ "actions": "1. GOES — to Mossback Rise: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\nTHE ROAD — 65 min to Mossback Rise on this leg. No visits or discoveries en route. Quiet journey. Carry him through without interruption.\nGO 1: loc.ashbridge_march.mossback_rise.\nHUD SELECTION (the engine's record of his choice, not his words): \"Travel to Mossback Rise\"",
+ "reply": "The bridge toll took its last coin of noise behind him, and the verge carried the road north through tanner country — smoke, wet hides, the glue-houses' sweet reek — and then the land lifted, and none of it followed.\n\nMossback Rise stood up ahead in an hour's walking: a long shoulder of grey rock shrugged out of the moor, its flanks patched with scree that slid and tickled whenever the wind picked at it. The morning sun lay flat across the ledges. Somewhere up there, loose stone clattered and stopped.\n\nThe sound below explained itself. Where the tanners' run-off found its way out under the rise, the water ran white over stones, and in the churned mud along it three boars were at work. Big-shouldered, mud-crusted to the ears, they rooted the shallows in turn — snout under, heave, a spray of muck, a snap at whatever came up. One had found something worth the trouble; it plantedin its feet and shook its prize while the others crowded, squealing at each other's flanks. Their tracks stitched the whole bank. The white stream was their table, and they were not done eating.\n\nA goat track climbed the rise from the left, well above the mud and out of their line of interest. The scree under the ledges lay open to the right.",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "a9b732397f1716ad402f4f18e67336ffc499fa171b0fadaafc5dfeba18767200",
+  "turn": 3,
+  "clock": {
+   "minute": 540
+  },
+  "scene": {
+   "at": "loc.ashbridge.verge",
+   "place": "public roadside verge outside Ashbridge",
+   "present": [
+    "pc"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": []
+  },
+  "handles": {},
+  "attackTargetHere": [],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "travel",
+   "leg": 1,
+   "eligible": true,
+   "frame": "travel",
+   "phase": "day",
+   "p": 12,
+   "roll": 41.51,
+   "misses": 0,
+   "open": false,
+   "kind": null,
+   "road": {
+    "minutes": 65,
+    "site": {
+     "after": 24,
+     "type": "wild",
+     "phase": "day",
+     "kind": null
+    },
+    "before": []
+   },
+   "halt": false,
+   "passing": false
+  },
+  "known": {},
+  "objects": {}
+ },
+ "after": {
+  "sha256": "c0b94cab0b9ea05ac152b4fb137a01e349f25d72878f53e9c003393a37f10c77",
+  "turn": 3,
+  "clock": {
+   "minute": 605
+  },
+  "scene": {
+   "at": "loc.ashbridge_march.mossback_rise",
+   "place": "Mossback Rise",
+   "present": [
+    "pc",
+    "mon.boarsmossback_1",
+    "mon.boarsmossback_2",
+    "mon.boarsmossback_3"
+   ],
+   "positions": {
+    "mon.boarsmossback_1": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.boarsmossback_2": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.boarsmossback_3": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.boarsmossback_1": "unaware",
+    "mon.boarsmossback_2": "unaware",
+    "mon.boarsmossback_3": "unaware"
+   },
+   "concealed": []
+  },
+  "handles": {
+   "mon.boarsmossback_1": "River Boar A",
+   "mon.boarsmossback_2": "River Boar B",
+   "mon.boarsmossback_3": "River Boar C"
+  },
+  "attackTargetHere": [
+   "mon.boarsmossback_1",
+   "mon.boarsmossback_2",
+   "mon.boarsmossback_3"
+  ],
+  "tacticalHere": [
+   "mon.boarsmossback_1",
+   "mon.boarsmossback_2",
+   "mon.boarsmossback_3"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "mon.boarsmossback_1",
+  "mon.boarsmossback_2",
+  "mon.boarsmossback_3"
+ ],
+ "joined": [
+  "mon.boarsmossback_1",
+  "mon.boarsmossback_2",
+  "mon.boarsmossback_3"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "mon.boarsmossback_1",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "river boar",
+   "descriptors": [
+    "big-shouldered, mud-crusted to the ears,",
+    "boars.mossback 1"
+   ],
+   "traits": "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white",
+   "sheet": {}
+  },
+  {
+   "id": "mon.boarsmossback_2",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "river boar",
+   "descriptors": [
+    "big-shouldered, mud-crusted to the ears,",
+    "boars.mossback 2"
+   ],
+   "traits": "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white",
+   "sheet": {}
+  },
+  {
+   "id": "mon.boarsmossback_3",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "river boar",
+   "descriptors": [
+    "big-shouldered, mud-crusted to the ears,",
+    "boars.mossback 3"
+   ],
+   "traits": "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white",
+   "sheet": {}
+  }
+ ],
+ "rejected": [],
+ "corrections": [],
+ "end": {
+  "at": "loc.ashbridge_march.mossback_rise",
+  "atName": "Mossback Rise",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-H",
+  "ms": 4036,
+  "repaired": false,
+  "deltas": 5,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": null
+    }
+   },
+   "deltas": [
+    {
+     "type": "creature.new",
+     "life": "alive",
+     "ref": "boars.mossback",
+     "species": "boars",
+     "desc": [
+      "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white"
+     ],
+     "count": 3,
+     "present": true,
+     "threat": false,
+     "armed": null,
+     "stronger": null,
+     "more": null,
+     "unseen": null,
+     "seq": 2
+    },
+    {
+     "who": "boars.mossback",
+     "band": "SHORT",
+     "cover": "none",
+     "type": "position",
+     "seq": 3
+    },
+    {
+     "who": "boars.mossback",
+     "level": "unaware",
+     "type": "aware",
+     "seq": 4
+    },
+    {
+     "feature": "goat_track",
+     "name": "goat track up the rise",
+     "kind": "obstacle",
+     "hidden": null,
+     "status": null,
+     "trigger": null,
+     "on": "loc.ashbridge_march.mossback_rise",
+     "stat": "AGI",
+     "difficulty": "easy",
+     "harm": null,
+     "type": "feature",
+     "seq": 5
+    },
+    {
+     "during": "travel",
+     "evidence": "an hour's walking to Mossback Rise",
+     "minutes": 65,
+     "type": "time",
+     "seq": 6
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 4036,
+    "finish": "stop",
+    "prompt": 6209,
+    "cached": 5056,
+    "completion": 264,
+    "reasoning": 72
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.ashbridge_march.mossback_rise",
+    "location": "realm.duskreach",
+    "place": "Mossback Rise",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "place.updated",
+   "d": {
+    "id": "loc.ashbridge_march.mossback_rise",
+    "set": {
+     "known": "visited",
+     "visited": {
+      "turn": 3,
+      "minute": 540
+     }
+    }
+   }
+  },
+  {
+   "t": "place.updated",
+   "d": {
+    "id": "loc.ashbridge_march",
+    "set": {
+     "known": "visited",
+     "visited": {
+      "turn": 3,
+      "minute": 540
+     }
+    }
+   }
+  },
+  {
+   "t": "intent.set",
+   "d": {
+    "intent": {
+     "id": "intent.1",
+     "goal": "reach Mossback Rise",
+     "place": "loc.ashbridge_march.mossback_rise",
+     "status": "done",
+     "since": {
+      "turn": 3,
+      "minute": 540
+     },
+     "updated": {
+      "turn": 3,
+      "minute": 540
+     },
+     "quote": "I go on",
+     "why": "he arrived at Mossback Rise"
+    }
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 65,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ]
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "mon.boarsmossback_1",
+     "kind": "creature",
+     "name": null,
+     "descriptors": [
+      "big-shouldered, mud-crusted to the ears,",
+      "boars.mossback 1"
+     ],
+     "traits": "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white",
+     "status": "alive",
+     "location": "realm.duskreach",
+     "created": {
+      "turn": 3,
+      "minute": 605
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 6
+     },
+     "card": {},
+     "species": "river boar",
+     "anchor": "boar"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.boarsmossback_1",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "mon.boarsmossback_2",
+     "kind": "creature",
+     "name": null,
+     "descriptors": [
+      "big-shouldered, mud-crusted to the ears,",
+      "boars.mossback 2"
+     ],
+     "traits": "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white",
+     "status": "alive",
+     "location": "realm.duskreach",
+     "created": {
+      "turn": 3,
+      "minute": 605
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 6
+     },
+     "card": {},
+     "species": "river boar",
+     "anchor": "boar"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.boarsmossback_2",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "mon.boarsmossback_3",
+     "kind": "creature",
+     "name": null,
+     "descriptors": [
+      "big-shouldered, mud-crusted to the ears,",
+      "boars.mossback 3"
+     ],
+     "traits": "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white",
+     "status": "alive",
+     "location": "realm.duskreach",
+     "created": {
+      "turn": 3,
+      "minute": 605
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 6
+     },
+     "card": {},
+     "species": "river boar",
+     "anchor": "boar"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "mon.boarsmossback_3",
+    "band": "MEDIUM"
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_1",
+    "set": {
+     "habitat": "loc.ashbridge_march.mossback_rise",
+     "life_stage": "adult"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_2",
+    "set": {
+     "habitat": "loc.ashbridge_march.mossback_rise",
+     "life_stage": "adult"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_3",
+    "set": {
+     "habitat": "loc.ashbridge_march.mossback_rise",
+     "life_stage": "adult"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_1",
+    "set": {
+     "group": "boars.mossback",
+     "dangerBirth": "mon.boarsmossback_1"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_2",
+    "set": {
+     "group": "boars.mossback",
+     "dangerBirth": "mon.boarsmossback_1"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_3",
+    "set": {
+     "group": "boars.mossback",
+     "dangerBirth": "mon.boarsmossback_1"
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_1",
+    "set": {
+     "threat": false
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_2",
+    "set": {
+     "threat": false
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_3",
+    "set": {
+     "threat": false
+    }
+   }
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_1",
+    "set": {
+     "anchor": "boar",
+     "profile": {
+      "model": "creature",
+      "anchor": "boar",
+      "body_plan": "Boar / wild pig",
+      "level": 6,
+      "rank": "F",
+      "type": "normal",
+      "max_hp": 82,
+      "atk": 23,
+      "def": 5,
+      "mdef": 1,
+      "init": 9,
+      "attack": {
+       "name": "Gore",
+       "damage_type": "physical",
+       "range": "ENGAGED"
+      },
+      "temperament": "aggressive"
+     }
+    }
+   },
+   "rng_to": 1
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_2",
+    "set": {
+     "anchor": "boar",
+     "profile": {
+      "model": "creature",
+      "anchor": "boar",
+      "body_plan": "Boar / wild pig",
+      "level": 7,
+      "rank": "F",
+      "type": "normal",
+      "max_hp": 90,
+      "atk": 26,
+      "def": 6,
+      "mdef": 1,
+      "init": 9,
+      "attack": {
+       "name": "Gore",
+       "damage_type": "physical",
+       "range": "ENGAGED"
+      },
+      "temperament": "aggressive"
+     }
+    }
+   },
+   "rng_to": 2
+  },
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "mon.boarsmossback_3",
+    "set": {
+     "anchor": "boar",
+     "profile": {
+      "model": "creature",
+      "anchor": "boar",
+      "body_plan": "Boar / wild pig",
+      "level": 7,
+      "rank": "F",
+      "type": "normal",
+      "max_hp": 90,
+      "atk": 26,
+      "def": 6,
+      "mdef": 1,
+      "init": 9,
+      "attack": {
+       "name": "Gore",
+       "damage_type": "physical",
+       "range": "ENGAGED"
+      },
+      "temperament": "aggressive"
+     }
+    }
+   },
+   "rng_to": 3
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "mon.boarsmossback_1",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "mon.boarsmossback_2",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "mon.boarsmossback_3",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.boarsmossback_1",
+    "level": "unaware"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.boarsmossback_2",
+    "level": "unaware"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "mon.boarsmossback_3",
+    "level": "unaware"
+   }
+  },
+  {
+   "t": "feature.set",
+   "d": {
+    "feature": {
+     "id": "feat.1",
+     "at": "loc.ashbridge_march.mossback_rise",
+     "name": "goat track up the rise",
+     "kind": "obstacle",
+     "hidden": false,
+     "status": "active",
+     "trigger": null,
+     "stat": "AGI",
+     "difficulty": "easy",
+     "harm": null,
+     "on": null,
+     "since": {
+      "turn": 3,
+      "minute": 605
+     },
+     "found": {
+      "turn": 3,
+      "minute": 605,
+      "how": "seen"
+     },
+     "history": [
+      {
+       "turn": 3,
+       "minute": 605,
+       "what": "established"
+      }
+     ],
+     "by": "reply"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t3.m6.ep",
+     "turn": 3,
+     "minute": 605,
+     "text": "Mossback Rise: {pc}: \"I head for Mossback Rise.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "mon.boarsmossback_1",
+      "mon.boarsmossback_2",
+      "mon.boarsmossback_3"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.duskreach",
+     "place": "Mossback Rise",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 6
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 3,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 3,
+     "features": 1,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    },
+    "halt": false
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-H",
+    "source": "extractor",
+    "ms": 4036,
+    "repaired": false,
+    "deltas": 5,
+    "rejected": 0
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "rng",
+    "n"
+   ],
+   "before": 0,
+   "after": 3
+  },
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 540,
+   "after": 605
+  },
+  {
+   "path": [
+    "entities",
+    "pc",
+    "location"
+   ],
+   "before": "loc.ashbridge",
+   "after": "realm.duskreach"
+  },
+  {
+   "path": [
+    "entities",
+    "mon.boarsmossback_1"
+   ],
+   "after": {
+    "id": "mon.boarsmossback_1",
+    "kind": "creature",
+    "name": null,
+    "descriptors": [
+     "big-shouldered, mud-crusted to the ears,",
+     "boars.mossback 1"
+    ],
+    "traits": "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white",
+    "status": "alive",
+    "location": "realm.duskreach",
+    "created": {
+     "turn": 3,
+     "minute": 605
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 6
+    },
+    "card": {},
+    "species": "river boar",
+    "anchor": "boar",
+    "habitat": "loc.ashbridge_march.mossback_rise",
+    "life_stage": "adult",
+    "group": "boars.mossback",
+    "dangerBirth": "mon.boarsmossback_1",
+    "threat": false,
+    "profile": {
+     "model": "creature",
+     "anchor": "boar",
+     "body_plan": "Boar / wild pig",
+     "level": 6,
+     "rank": "F",
+     "type": "normal",
+     "max_hp": 82,
+     "atk": 23,
+     "def": 5,
+     "mdef": 1,
+     "init": 9,
+     "attack": {
+      "name": "Gore",
+      "damage_type": "physical",
+      "range": "ENGAGED"
+     },
+     "temperament": "aggressive"
+    }
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "mon.boarsmossback_2"
+   ],
+   "after": {
+    "id": "mon.boarsmossback_2",
+    "kind": "creature",
+    "name": null,
+    "descriptors": [
+     "big-shouldered, mud-crusted to the ears,",
+     "boars.mossback 2"
+    ],
+    "traits": "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white",
+    "status": "alive",
+    "location": "realm.duskreach",
+    "created": {
+     "turn": 3,
+     "minute": 605
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 6
+    },
+    "card": {},
+    "species": "river boar",
+    "anchor": "boar",
+    "habitat": "loc.ashbridge_march.mossback_rise",
+    "life_stage": "adult",
+    "group": "boars.mossback",
+    "dangerBirth": "mon.boarsmossback_1",
+    "threat": false,
+    "profile": {
+     "model": "creature",
+     "anchor": "boar",
+     "body_plan": "Boar / wild pig",
+     "level": 7,
+     "rank": "F",
+     "type": "normal",
+     "max_hp": 90,
+     "atk": 26,
+     "def": 6,
+     "mdef": 1,
+     "init": 9,
+     "attack": {
+      "name": "Gore",
+      "damage_type": "physical",
+      "range": "ENGAGED"
+     },
+     "temperament": "aggressive"
+    }
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "mon.boarsmossback_3"
+   ],
+   "after": {
+    "id": "mon.boarsmossback_3",
+    "kind": "creature",
+    "name": null,
+    "descriptors": [
+     "big-shouldered, mud-crusted to the ears,",
+     "boars.mossback 3"
+    ],
+    "traits": "big-shouldered, mud-crusted to the ears, rooting the shallows where the tanners' run-off runs white",
+    "status": "alive",
+    "location": "realm.duskreach",
+    "created": {
+     "turn": 3,
+     "minute": 605
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 6
+    },
+    "card": {},
+    "species": "river boar",
+    "anchor": "boar",
+    "habitat": "loc.ashbridge_march.mossback_rise",
+    "life_stage": "adult",
+    "group": "boars.mossback",
+    "dangerBirth": "mon.boarsmossback_1",
+    "threat": false,
+    "profile": {
+     "model": "creature",
+     "anchor": "boar",
+     "body_plan": "Boar / wild pig",
+     "level": 7,
+     "rank": "F",
+     "type": "normal",
+     "max_hp": 90,
+     "atk": 26,
+     "def": 6,
+     "mdef": 1,
+     "init": 9,
+     "attack": {
+      "name": "Gore",
+      "damage_type": "physical",
+      "range": "ENGAGED"
+     },
+     "temperament": "aggressive"
+    }
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "location"
+   ],
+   "before": "loc.ashbridge",
+   "after": "realm.duskreach"
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "public roadside verge outside Ashbridge",
+   "after": "Mossback Rise"
+  },
+  {
+   "path": [
+    "scene",
+    "at"
+   ],
+   "before": "loc.ashbridge.verge",
+   "after": "loc.ashbridge_march.mossback_rise"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "1"
+   ],
+   "after": "mon.boarsmossback_1"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "2"
+   ],
+   "after": "mon.boarsmossback_2"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "3"
+   ],
+   "after": "mon.boarsmossback_3"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.boarsmossback_1"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.boarsmossback_2"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "mon.boarsmossback_3"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "mon.boarsmossback_1"
+   ],
+   "after": "unaware"
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "mon.boarsmossback_2"
+   ],
+   "after": "unaware"
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "mon.boarsmossback_3"
+   ],
+   "after": "unaware"
+  },
+  {
+   "path": [
+    "scene",
+    "history"
+   ],
+   "after": [
+    "loc.ashbridge.verge"
+   ]
+  },
+  {
+   "path": [
+    "scene",
+    "since"
+   ],
+   "after": {
+    "mon.boarsmossback_1": 3,
+    "mon.boarsmossback_2": 3,
+    "mon.boarsmossback_3": 3
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "0"
+   ],
+   "after": {
+    "id": "m.t3.m6.ep",
+    "turn": 3,
+    "minute": 605,
+    "text": "Mossback Rise: {pc}: \"I head for Mossback Rise.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "mon.boarsmossback_1",
+     "mon.boarsmossback_2",
+     "mon.boarsmossback_3"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.duskreach",
+    "place": "Mossback Rise",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 6
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.ashbridge_march",
+    "known"
+   ],
+   "before": "reported",
+   "after": "visited"
+  },
+  {
+   "path": [
+    "places",
+    "loc.ashbridge_march",
+    "visited"
+   ],
+   "after": {
+    "turn": 3,
+    "minute": 540
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.ashbridge_march.mossback_rise",
+    "known"
+   ],
+   "before": "reported",
+   "after": "visited"
+  },
+  {
+   "path": [
+    "places",
+    "loc.ashbridge_march.mossback_rise",
+    "visited"
+   ],
+   "after": {
+    "turn": 3,
+    "minute": 540
+   }
+  },
+  {
+   "path": [
+    "intents",
+    "intent.1",
+    "status"
+   ],
+   "before": "active",
+   "after": "done"
+  },
+  {
+   "path": [
+    "intents",
+    "intent.1",
+    "why"
+   ],
+   "before": "he set off for it",
+   "after": "he arrived at Mossback Rise"
+  },
+  {
+   "path": [
+    "features",
+    "feat.1"
+   ],
+   "after": {
+    "id": "feat.1",
+    "at": "loc.ashbridge_march.mossback_rise",
+    "name": "goat track up the rise",
+    "kind": "obstacle",
+    "hidden": false,
+    "status": "active",
+    "trigger": null,
+    "stat": "AGI",
+    "difficulty": "easy",
+    "harm": null,
+    "on": null,
+    "since": {
+     "turn": 3,
+     "minute": 605
+    },
+    "found": {
+     "turn": 3,
+     "minute": 605,
+     "how": "seen"
+    },
+    "history": [
+     {
+      "turn": 3,
+      "minute": 605,
+      "what": "established"
+     }
+    ],
+    "by": "reply"
+   }
+  },
+  {
+   "path": [
+    "pulse",
+    "misses"
+   ],
+   "before": 0,
+   "after": 1
+  },
+  {
+   "path": [
+    "pulse",
+    "road"
+   ],
+   "before": {
+    "turn": 3,
+    "checks": [
+     [
+      24,
+      null
+     ]
+    ],
+    "encounters": {},
+    "halt": false
+   }
+  },
+  {
+   "path": [
+    "pulse",
+    "counts"
+   ],
+   "after": {
+    "outdoor": 1,
+    "settlement": 0,
+    "dungeon": 0
+   }
+  },
+  {
+   "path": [
+    "social"
+   ],
+   "after": {
+    "since": {
+     "mon.boarsmossback_1": 3,
+     "mon.boarsmossback_2": 3,
+     "mon.boarsmossback_3": 3
+    },
+    "from": {
+     "mon.boarsmossback_1": 605,
+     "mon.boarsmossback_2": 605,
+     "mon.boarsmossback_3": 605
+    },
+    "apart": {}
+   }
+  }
+ ]
+}

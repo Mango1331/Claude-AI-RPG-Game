@@ -1,0 +1,696 @@
+{
+ "case": "Grove8",
+ "mode": "MIN",
+ "run": "Grove",
+ "M": 8,
+ "S": 13,
+ "lines": [
+  18
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841041-nEhD4Ox0n1dBTHMAQNOk",
+   "engine": "9d59f3ae50a678f31a361e1803a9de5133bb17fdf99e54e53cd1a69b4505c883",
+   "sent": "9d59f3ae50a678f31a361e1803a9de5133bb17fdf99e54e53cd1a69b4505c883",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "minimal",
+   "ms": 22176,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "4882f74a69df61e76636056e4ff365b3d0e5bcbf06b9e54f927da9d14bc3b8b7",
+ "player": "\"Morning. I can hold that post upright while you fix the wire, if you like.\" I tuck my book away and roll up my sleeves.",
+ "actions": "1. UNEQUIPS — Starter Runebook.\nPULSE (the engine's; day, out in the land) — ONE concrete thing happens around him that he notices: DANGER: ONE group of this land's people or creatures turns on him or bars his way with hostile intent; its strength is the land's (AREA LEVELS, populations), never his; nobody else joins it. It takes nothing of his, moves him nowhere and binds him to nothing; what he does about it is his decision. If nothing of this kind can fit the scene, nothing happens.",
+ "reply": "\"Morning to you.\" The farmer spat out the straw and sized him up in a glance — sleeves rolled, hands offered, no weapon showing. \"Aye, do that, then. She'll stand truer with a wizard's shoulder than with mine and a rope.\"\n\nHe said it easily, the way a man repeats a joke he has made before. Alaric took the post in both hands and leaned it plumb; the farmer got a knee to the wire, a twist-splice going quick and practiced, his fingers finding the break by feel. His mallet hung from his belt, unused.\n\n\"Third time since the flood,\" he said, working. \"River pushes the deer up out of the meadows and they walk the flat like it's a road. Through here again and I'll have no pears come picking.\"\n\nThe words were still in the air when the cry came.\n\n\"Help! Ho — someone!\" A man's voice, cracked with effort, from the alder clump down by the stream — a hundred paces off, no more.\n\nThe farmer's hands stopped on the wire. He did not call back. He went very still, eyes on the trees.\n\nThe voice came again, closer, moving — no longer out in the meadow but along the orchard rows, where a man could walk unseen between the trunks. The cry had drifted, smooth as a boat coming about.\n\nOnly the side toward the river stood open.",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "d2826fe6884665ce2745f48769aed9560455ca1e37a7b8dabc71f2d0b9251e2c",
+  "turn": 4,
+  "clock": {
+   "minute": 570
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland",
+   "place": "Alderwatch countryside",
+   "present": [
+    "pc",
+    "npc.farmer_orchard"
+   ],
+   "positions": {},
+   "awareness": {
+    "npc.farmer_orchard": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.farmer_orchard"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.farmer_orchard": "Farmer"
+  },
+  "attackTargetHere": [
+   "npc.farmer_orchard"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "starter_runebook": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 16,
+   "roll": 4.33,
+   "misses": 1,
+   "open": true,
+   "kind": "danger",
+   "encounter": {
+    "land": "vale",
+    "family": "decoy",
+    "variant": 0,
+    "tone": "hostile",
+    "group": {
+     "npc": "bandit",
+     "count": 1
+    }
+   },
+   "anchor": {
+    "type": "atmosphere",
+    "of": 1
+   }
+  },
+  "known": {
+   "npc.farmer_orchard": {
+    "label": "Farmer",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {}
+ },
+ "after": {
+  "sha256": "5942cc9a6d989151816f24bb2fc55e1be95b38d29b7e25668ecba461848f0461",
+  "turn": 4,
+  "clock": {
+   "minute": 580
+  },
+  "scene": {
+   "at": "loc.alderwatch.umland",
+   "place": "Alderwatch countryside",
+   "present": [
+    "pc",
+    "npc.farmer_orchard",
+    "npc.cry_man"
+   ],
+   "positions": {
+    "npc.cry_man": {
+     "band": "LONG",
+     "cover": "partial"
+    }
+   },
+   "awareness": {
+    "npc.farmer_orchard": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.farmer_orchard",
+    "npc.cry_man"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.farmer_orchard": "Farmer",
+   "npc.cry_man": "Man's Voice Crying For Help, Drifting Cl"
+  },
+  "attackTargetHere": [
+   "npc.farmer_orchard",
+   "npc.cry_man"
+  ],
+  "tacticalHere": [
+   "npc.cry_man"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "starter_runebook": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "npc.cry_man"
+ ],
+ "joined": [
+  "npc.cry_man"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.farmer_orchard",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "farmer",
+    "hat pushed back",
+    "chewing a straw",
+    "studying a leaning fence post at the orc",
+    "farmer_orchard"
+   ],
+   "traits": "hat pushed back, chewing a straw, studying a leaning fence post at the orchard edge",
+   "sheet": {}
+  },
+  {
+   "id": "npc.cry_man",
+   "new": true,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "man's voice crying for help, drifting cl"
+   ],
+   "traits": "man's voice crying for help, drifting closer through the orchard rows",
+   "sheet": {}
+  }
+ ],
+ "rejected": [],
+ "corrections": [],
+ "end": {
+  "at": "loc.alderwatch.umland",
+  "atName": "Alderwatch countryside",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-6.6-life",
+  "ms": 22176,
+  "repaired": false,
+  "deltas": 4,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "type": "person",
+     "ref": "npc.cry_man",
+     "id": null,
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": [
+      "man's voice crying for help, drifting closer through the orchard rows"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": 1,
+     "more": null,
+     "threat": null,
+     "relevant": true,
+     "unseen": true,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 1
+    },
+    {
+     "who": "npc.cry_man",
+     "band": "LONG",
+     "cover": "partial",
+     "type": "position",
+     "seq": 2
+    },
+    {
+     "reporter": null,
+     "said": "River pushes the deer up out of the meadows and they walk the flat like a road",
+     "id": "thread.t3.1",
+     "text": "Flattened grass swath from the river meadows into the orchard; the farmer says flood-pushed deer walk the flat like a road — third fence break since the flood",
+     "kind": "sign",
+     "status": "open",
+     "resolution": null,
+     "who": [
+      "npc.farmer_orchard"
+     ],
+     "type": "thread",
+     "seq": 3
+    },
+    {
+     "during": "scene",
+     "evidence": "holding the post while the farmer spliced the wire, until the cry came",
+     "minutes": 10,
+     "type": "time",
+     "seq": 4
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 22176,
+    "finish": "stop",
+    "prompt": 10735,
+    "cached": 9664,
+    "completion": 1489,
+    "reasoning": 1300
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.cry_man",
+     "kind": "npc",
+     "name": null,
+     "source_ref": "npc.cry_man",
+     "descriptors": [
+      "man's voice crying for help, drifting cl"
+     ],
+     "traits": "man's voice crying for help, drifting closer through the orchard rows",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "created": {
+      "turn": 4,
+      "minute": 570
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 8
+     },
+     "card": {},
+     "template": "commoner"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.cry_man",
+    "band": null
+   }
+  },
+  {
+   "t": "scene.tactical",
+   "d": {
+    "id": "npc.cry_man",
+    "relevant": true,
+    "threat": false
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "npc.cry_man",
+    "band": "LONG",
+    "cover": "partial"
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t3.1",
+     "text": "Flattened grass swath from the river meadows into the orchard; the farmer says flood-pushed deer walk the flat like a road — third fence break since the flood",
+     "kind": "sign",
+     "status": "open",
+     "since": {
+      "turn": 3,
+      "minute": 570
+     },
+     "updated": {
+      "turn": 4,
+      "minute": 570
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 6
+     },
+     "at": "loc.alderwatch.umland"
+    }
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 10,
+    "why": "narration"
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.cry_man",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 4,
+    "minute": 580
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t4.seen.npc.cry_man",
+     "turn": 4,
+     "minute": 580,
+     "text": "first saw {pc} at Alderwatch countryside",
+     "who": [
+      "npc.cry_man",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.cry_man"
+     ],
+     "seen": [
+      "npc.cry_man"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "Alderwatch countryside",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t4.m8.ep",
+     "turn": 4,
+     "minute": 580,
+     "text": "Alderwatch countryside: {pc}: \"\"Morning. I can hold that post upright while you fix the wire, if you like.\" I tuck my book away and roll up my sleeves.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.farmer_orchard",
+      "npc.cry_man"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "Alderwatch countryside",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 8
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 4,
+    "rolled": true,
+    "open": true,
+    "kind": "danger",
+    "narrated": "likely",
+    "heuristic": true,
+    "persisted": {
+     "threads": 1,
+     "npc_reentries": 0,
+     "persons": 1,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    },
+    "motif": "Flattened grass swath from the river meadows into the orchard; the farmer says …",
+    "motif_ref": "thread:thread.t3.1"
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-6.6-life",
+    "source": "extractor",
+    "ms": 22176,
+    "repaired": false,
+    "deltas": 4,
+    "rejected": 0
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 570,
+   "after": 580
+  },
+  {
+   "path": [
+    "entities",
+    "npc.cry_man"
+   ],
+   "after": {
+    "id": "npc.cry_man",
+    "kind": "npc",
+    "name": null,
+    "source_ref": "npc.cry_man",
+    "descriptors": [
+     "man's voice crying for help, drifting cl"
+    ],
+    "traits": "man's voice crying for help, drifting closer through the orchard rows",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "created": {
+     "turn": 4,
+     "minute": 570
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 8
+    },
+    "card": {},
+    "template": "commoner"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "2"
+   ],
+   "after": "npc.cry_man"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.cry_man"
+   ],
+   "after": {
+    "band": "LONG",
+    "cover": "partial"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.cry_man"
+   ],
+   "after": 4
+  },
+  {
+   "path": [
+    "scene",
+    "relevant",
+    "1"
+   ],
+   "after": "npc.cry_man"
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.cry_man"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.cry_man",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 4,
+     "minute": 580,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "2"
+   ],
+   "after": {
+    "id": "m.t4.seen.npc.cry_man",
+    "turn": 4,
+    "minute": 580,
+    "text": "first saw {pc} at Alderwatch countryside",
+    "who": [
+     "npc.cry_man",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.cry_man"
+    ],
+    "seen": [
+     "npc.cry_man"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "Alderwatch countryside",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "3"
+   ],
+   "after": {
+    "id": "m.t4.m8.ep",
+    "turn": 4,
+    "minute": 580,
+    "text": "Alderwatch countryside: {pc}: \"\"Morning. I can hold that post upright while you fix the wire, if you like.\" I tuck my book away and roll up my sleeves.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.farmer_orchard",
+     "npc.cry_man"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "Alderwatch countryside",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 8
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t3.1",
+    "text"
+   ],
+   "before": "A broad swath of flattened grass crosses from the river meadows into the orchard past a leaning fence post with slack wire — something heavy passed there.",
+   "after": "Flattened grass swath from the river meadows into the orchard; the farmer says flood-pushed deer walk the flat like a road — third fence break since the flood"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t3.1",
+    "updated",
+    "turn"
+   ],
+   "before": 3,
+   "after": 4
+  },
+  {
+   "path": [
+    "pulse",
+    "recent",
+    "0",
+    "motif"
+   ],
+   "after": "Flattened grass swath from the river meadows into the orchard; the farmer says …"
+  },
+  {
+   "path": [
+    "pulse",
+    "recent",
+    "0",
+    "motif_ref"
+   ],
+   "after": "thread:thread.t3.1"
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "npc.cry_man"
+   ],
+   "after": 4
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "npc.cry_man"
+   ],
+   "after": 570
+  }
+ ]
+}

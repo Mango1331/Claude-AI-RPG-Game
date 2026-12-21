@@ -1,0 +1,103 @@
+{
+ "report": {
+  "campaign": "b97facd9-af9e-41ef-be2e-1b36be08745f",
+  "complete": false,
+  "steps": 29,
+  "local": 26,
+  "inputs": 6,
+  "elapsedMs": 253071,
+  "text": 1,
+  "ui": 28,
+  "issues": [
+   {
+    "step": 19,
+    "action": "text",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 29,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   }
+  ],
+  "quests": [],
+  "byRole": {
+   "player": {
+    "calls": 29,
+    "tokens": 0,
+    "usd": 0,
+    "ms": 65442
+   },
+   "narrator": {
+    "calls": 3,
+    "tokens": 16485,
+    "usd": 0.001003918,
+    "ms": 52827
+   },
+   "extract": {
+    "calls": 3,
+    "tokens": 23163,
+    "usd": 0.0015000920000000002,
+    "ms": 55488
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 14223,
+    "usd": 0.00065729,
+    "ms": 10084
+   }
+  },
+  "totals": {
+   "calls": 36,
+   "tokens": 53871,
+   "usd": 0.0031613
+  },
+  "events": {
+   "campaign.started": 1,
+   "turn.begun": 6,
+   "creation.class_selected": 1,
+   "outcome.recorded": 6,
+   "creation.completed": 1,
+   "cmd.interpreted": 4,
+   "cmd.resolved": 4,
+   "pulse.rolled": 4,
+   "scene.moved": 5,
+   "place.created": 25,
+   "place.updated": 5,
+   "time.advanced": 4,
+   "memory.recorded": 5,
+   "pulse.outcome": 3,
+   "extract.applied": 3,
+   "intent.set": 3,
+   "entity.created": 4,
+   "scene.entered": 5,
+   "entity.updated": 13,
+   "scene.tactical": 1,
+   "fact.asserted": 4,
+   "delta.rejected": 2,
+   "offer.created": 2,
+   "thread.set": 1,
+   "knowledge.gained": 1,
+   "transaction.completed": 1,
+   "coin.changed": 1,
+   "object.created": 2,
+   "scene.position": 3,
+   "scene.awareness": 3
+  },
+  "revision": "d3557cdb87624ab52f9acdc192da9310c382f58884e88d87768fa5b997f3bb18",
+  "state": "05e071feccdaf96881eca78ac73d36353861e9b9da59d7f06de086b001f6a47c"
+ },
+ "prefixMatches": true,
+ "prefixMessages": 13,
+ "rawLength": 13,
+ "rawState": "05e071feccdaf96881eca78ac73d36353861e9b9da59d7f06de086b001f6a47c",
+ "engine": {
+  "inputs": 6,
+  "replies": 3,
+  "state": "05e071feccdaf96881eca78ac73d36353861e9b9da59d7f06de086b001f6a47c"
+ }
+}

@@ -1,0 +1,12 @@
+✔ Shared retreat · missed roll stays binding across the reply, planner and party UI (89.070651ms)
+✔ Party rescue · returning to the living boss is risky, clearing the room allows an explicit Follow (34.65147ms)
+✔ Party rescue · every blocker matters, including non-dungeon opponents, with no free returns for the dead (12.632452ms)
+✔ Shared retreat · two successful rolls keep the team together (7.70766ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 491.708784

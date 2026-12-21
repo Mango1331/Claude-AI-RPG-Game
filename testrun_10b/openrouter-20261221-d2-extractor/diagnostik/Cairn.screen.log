@@ -1,0 +1,20 @@
+{
+  m: 12,
+  br: '156.0.8078.79',
+  state: '33ca37c126105d9bf209c4325065837fb5a7de3dfc9908a5fd76c8c292f25b9f',
+  viewport: { width: 1400, height: 1000 }
+}
+{
+  m: 24,
+  br: '156.0.8078.79',
+  state: '82f94ab5a4d41c1b9378ff13e50222fce7e7ef4c18bf9853cb246051d1e61144',
+  viewport: { width: 1400, height: 1000 }
+}
+49 Read inscription
+{
+  m: 38,
+  br: '156.0.8078.79',
+  state: 'c004a06f1a0e72240ed6430101f9a57c2e6a81aec3878dc7a26b74b133e9c3de',
+  viewport: { width: 1400, height: 1000 }
+}
+{ calls: 0 }

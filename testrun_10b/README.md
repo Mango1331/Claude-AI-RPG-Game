@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**D2 und Extractor H · Experiment ab D** · [Abschlussbericht](openrouter-20261221-d2-extractor/ABSCHLUSSBERICHT.md) · [Labor und Gegenargumente](openrouter-20261221-d2-extractor/EXTRACTOR.md) · [Kampagnen, Kosten und Prüfnachweise](openrouter-20261221-d2-extractor/README.md)
+
 **Narrator und Lore · Forschung ab W3** · [Ergebnis und offene Risiken](openrouter-20261221-narrator-lore/ABSCHLUSSBERICHT.md) · [Vier Varianten](openrouter-20261221-narrator-lore/VERSUCHE.md) · [Spielberichte, Originale, Kosten](openrouter-20261221-narrator-lore/README.md) · [Bühne](openrouter-20261221-narrator-lore/BUEHNE.md) · [Prüfungen](openrouter-20261221-narrator-lore/PRUEFUNGEN.md). Nur Experiment, Review und Nutzerentscheidung offen.
 
 **Open World Gameplay · Experiment ab A0 .334** · [Abschlussbericht](openrouter-20261221-open-world-gameplay/ABSCHLUSSBERICHT.md) · [Entwicklung bis W3](openrouter-20261221-open-world-gameplay/EXPERIMENTE.md) · [Befunde](openrouter-20261221-open-world-gameplay/BEFUNDE.md) · [Spielberichte, Originale, Kosten und Replay](openrouter-20261221-open-world-gameplay/README.md). Neun Partien auf fünf Ständen mit 380 Eingaben und 38 Kämpfen. Freie Gruppenjagd, Lager, Abenteurer und ein neu erzeugter Dungeon mit fünf erkundeten Räumen. 0,460899614 USD. Produktstand ausschließlich auf dem Experimentzweig. Gegenreview und Nutzerfreigabe offen.

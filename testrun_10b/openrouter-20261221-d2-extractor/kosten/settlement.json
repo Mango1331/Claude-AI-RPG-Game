@@ -1,0 +1,101 @@
+{
+  "limitUSD": 2,
+  "reassignedPikeToCairn": "0.3",
+  "originalCeilings": {
+    "Iris": "0.45",
+    "Pike": "0.45",
+    "Wren": "0.45"
+  },
+  "combinedCeilingUSD": "1.97",
+  "parts": {
+    "Cairn": {
+      "ceiling": "0.3",
+      "calls": 17,
+      "usd": "0.005961826",
+      "reserved": "0.034",
+      "local": 95
+    },
+    "Iris": {
+      "ceiling": "0.45",
+      "calls": 38,
+      "usd": "0.020857424",
+      "reserved": 0,
+      "local": 79
+    },
+    "IrisR": {
+      "ceiling": "0.429",
+      "calls": 7,
+      "usd": "0.002506564",
+      "reserved": 0,
+      "local": 14
+    },
+    "Pike": {
+      "ceiling": "0.45",
+      "calls": 19,
+      "usd": "0.011124786",
+      "reserved": "0.034",
+      "local": 45
+    },
+    "PikeR": {
+      "ceiling": "0.404",
+      "calls": 3,
+      "usd": "0.000867488",
+      "reserved": 0,
+      "local": 11
+    },
+    "Wren": {
+      "ceiling": "0.45",
+      "calls": 7,
+      "usd": "0.003161300",
+      "reserved": 0,
+      "local": 30
+    },
+    "WrenR": {
+      "ceiling": "0.446",
+      "calls": 21,
+      "usd": "0.011472960",
+      "reserved": 0,
+      "local": 71
+    },
+    "WrenRR": {
+      "ceiling": "0.434",
+      "calls": 10,
+      "usd": "0.003954068",
+      "reserved": 0,
+      "local": 34
+    },
+    "WrenRRR": {
+      "ceiling": "0.43",
+      "calls": 9,
+      "usd": "0.003654264",
+      "reserved": "0.034",
+      "local": 40
+    }
+  },
+  "lab": {
+    "generations": 129,
+    "usd": "0.108858174",
+    "heldUSD": "0.034",
+    "upperUSD": "0.142858174",
+    "http400": [
+      "labor/OFF/Hazel44.charge"
+    ],
+    "cap": "0.62"
+  },
+  "originalGenerations": 260,
+  "gameRoles": {
+    "narrator": 51,
+    "extract": 52,
+    "plan": 21,
+    "comment": 4,
+    "party_decision": 1,
+    "forge": 2
+  },
+  "gameUSD": "0.063560680",
+  "usd": "0.172418854",
+  "usageDeltaUSD": "0.173558602",
+  "discrepancyUSD": "0.001139748",
+  "reservedGameUSD": "0.102",
+  "maxWithPendingUSD": "0.308418854",
+  "localPlayerUSD": 0
+}

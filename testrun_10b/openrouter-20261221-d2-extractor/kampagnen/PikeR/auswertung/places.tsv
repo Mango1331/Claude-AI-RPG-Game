@@ -1,0 +1,6 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.ashbridge.verge	public roadside verge outside Ashbridge	site	loc.ashbridge	content	start	dusk-04a	Miller’s Run	0		false
+5	0	loc.ashbridge_march	Ashbridge March	region	realm.duskreach	engine	atlas	dusk-04	Ashbridge March		visited	false
+5	0	loc.ashbridge_march.plover_reach	Plover Reach	wilderness	loc.ashbridge_march	engine	atlas	dusk-04c	Plover Reach	6	visited	false
+18	0	loc.ashbridge_march.plover_reach.theobalds_tannery	Theobald's Tannery	site	loc.ashbridge_march.plover_reach	reply	reply			24	visited	false
+18	0	loc.ashbridge_march.plover_reach.the_weir_upstream	the weir upstream	site	loc.ashbridge_march.plover_reach	reply	reply			20	visited	false

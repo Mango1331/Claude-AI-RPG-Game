@@ -1,0 +1,95 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1	1	click	Choose Warrior				11687	8390	0.000000000	
+2		click	Long Measure Longsword, empty offhand and light armor. Cut at short range or close in behind a spell guard.				1907	202	0.000000000	
+3		click	Wake Cut 8 STA · SHORT · Physical / Ranged				15700	13870	0.000000000	
+4		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				2377	203	0.000000000	
+5	3	click	Send selection				2667	101	0.000000000	
+6		click	Show all travel options on the map				2377	102	0.000000000	
+7		click	Last Glimmer				12340	10366	0.000000000	
+8		click	Lantern Edge				6007	3871	0.000000000	
+9		click	Hunting grounds				7012	5096	0.000000000	
+10		click	Old stone				6223	4441	0.000000000	
+11		click	F Shining Run Lv 1–7 · elevated danger · 195 min pack trails · old stonework · other hunters				6373	4732	0.000000000	
+12		click	Plan journey · Shining Run · 195 min				6829	4742	0.000000000	
+13	5	click	Send action				58283	306	0.000952440	narrator,extract
+14		click	Hunt & scout				25000	22773	0.000000000	
+15		click	Trace the old masonry 45 min · a channel lined with dressed stone · look for an entrance				7495	5209	0.000000000	
+16	7	click	Send action				33887	308	0.000714432	narrator,extract
+17		click	To gate Weeping Arcade of Shining Run · Dungeon · Rank F · reported only				19025	16438	0.000000000	
+18	9	click	Send action				45842	202	0.000805102	narrator,extract
+19		click	Enter Weeping Arcade of Shining Run · free entry				12760	10658	0.000000000	
+20	11	click	Send action				23110	201	0.000694176	narrator,extract
+21		click	Mortar Crab B Spotted Alaric				27121	24526	0.000000000	
+22		click	Mark target				2671	205	0.000000000	
+23		click	Wake Cut				2699	307	0.000000000	
+24	13	click	Send action				23596	303	0.000000000	
+25		click	Mortar Crab B Spotted Alaric Enemy HP 22/43				10895	8639	0.000000000	
+26		click	Cleave				2666	204	0.000000000	
+27	15	click	Send action				18535	270	0.000045530	comment
+28		click	Mortar Crab A Spotted Alaric Enemy HP 17/38				7545	4894	0.000000000	
+29		click	Cleave				2516	208	0.000000000	
+30	17	click	Send action				11231	104	0.000000000	
+31		click	Assign 10 points				19886	17980	0.000000000	
+32		click	Strength increase				8448	6066	0.000000000	
+33		click	Strength increase				2739	429	0.000000000	
+34		click	Strength increase				2410	102	0.000000000	
+35		click	Endurance increase				2151	203	0.000000000	
+36		click	Endurance increase				2831	206	0.000000000	
+37		click	Endurance increase				1937	105	0.000000000	
+38		click	Endurance increase				2697	327	0.000000000	
+39		click	Agility increase				2200	201	0.000000000	
+40		click	Agility increase				2349	101	0.000000000	
+41		click	Agility increase				2323	302	0.000000000	
+42	19	click	Assign points				2703	203	0.000000000	
+43		click	Rest				2045	102	0.000000000	
+44		choose	Rest duration	3			12628	10848	0.000000000	
+45	21	click	Start rest				2638	106	0.000000000	
+46		click	Stealth				29583	27767	0.000000000	
+47		click	Continue (unexplored): part 2 of level 1 · dungeon rules apply				2201	206	0.000000000	
+48	23	click	Send action				50607	102	0.000877268	narrator,extract
+49		click	Read inscription				15328	13320	0.000000000	
+50	25	click	Echo				6901	3624	0.000000000	
+51		click	Stealth				20983	19054	0.000000000	
+52		click	Continue (unexplored): part 3 of level 1 · dungeon rules apply				2219	201	0.000000000	
+53	27	click	Send action				45837	201	0.000885864	narrator,extract
+54		click	Nine Keys Unaware				18985	16862	0.000000000	
+55		click	Mark target				2874	202	0.000000000	
+56		click	Wake Cut				2960	211	0.000000000	
+57		click	Move closer + attack				14720	12264	0.000000000	
+58	29	click	Send action				13742	205	0.000000000	
+59		click	Nine Keys Spotted Alaric Enemy HP 96/135				6111	4143	0.000000000	
+60		click	Wake Cut				2151	201	0.000000000	
+61	31	click	Send action				8892	201	0.000000000	
+62		click	Nine Keys Spotted Alaric Enemy HP 72/135				7831	5749	0.000000000	
+63		click	Wake Cut				2129	101	0.000000000	
+64		choose	Secondary action	3			5193	3115	0.000000000	
+65	33	click	Send action				17906	5515	0.000040482	comment
+66		click	Nine Keys Spotted Alaric Enemy HP 48/135				10755	8761	0.000000000	
+67		click	Wake Cut				2107	101	0.000000000	
+68	35	click	Send action				8852	201	0.000000000	
+69		click	Nine Keys Spotted Alaric Enemy HP 24/135				8433	6432	0.000000000	
+70		click	Wake Cut				2119	101	0.000000000	
+71		click	Narrate round				2057	103	0.000000000	
+72	37	click	Send action				46871	201	0.000946532	forge,narrator,extract
+73		click	Review growth				9974	7751	0.000000000	
+74		click	Accept…				7121	5002	0.000000000	
+75	39	click	Yes, select				6938	3592	0.000000000	
+76		click	10 Points				6541	4511	0.000000000	
+77		click	Strength increase				2069	201	0.000000000	
+78		click	Strength increase				2003	101	0.000000000	
+79		click	Strength increase				2170	202	0.000000000	
+80		click	Strength increase				2174	201	0.000000000	
+81		click	Strength increase				1943	104	0.000000000	
+82		click	Strength increase				2135	201	0.000000000	
+83		click	Endurance increase				2104	201	0.000000000	
+84		click	Endurance increase				2088	103	0.000000000	
+85		click	Agility increase				2140	202	0.000000000	
+86		click	Agility increase				2226	201	0.000000000	
+87	41	click	Assign points				2869	103	0.000000000	
+88		click	Inventory				2272	101	0.000000000	
+89		click	Try on				7430	5502	0.000000000	
+90	43	click	Apply changes				6863	4124	0.000000000	
+91		click	Inventory				10482	8144	0.000000000	
+92		click	Return Stone · Consumables · 1				25011	23059	0.000000000	
+93		click	Details & actions				7353	5263	0.000000000	
+94		click	Prepare turn				6850	4141	0.000000000	

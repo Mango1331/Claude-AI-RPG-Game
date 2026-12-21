@@ -1,0 +1,363 @@
+{
+  "quelle": {
+    "lauf": "82df5df709c000f157ce23e7cf9782e1744488b3",
+    "replay": "1e3309211466b9d48691230ccb8d039d1b879379",
+    "sha256": {
+      "src": "a860a96c149538dc700d12cdadf6e68cf0b2dab806511b892d3ea2c22f07353e",
+      "content": "644d1e6e9a5f7cc02eb094b4f894a294e1cc02b494f0bb8ec426c69f692de064",
+      "tape.jsonl.gz": "de8a0d4bdf4021017b6364f976f531effb77acc4d5d515a9d0d1d3d760c53be3",
+      "tape.jsonl.gz.raw.jsonl": "5c6a83a557b1de893939b3f56ffd136a0ff01af99edea5c37ca162037c901b3f",
+      "tape.jsonl.gz.raw.jsonl.receipts": "57207f6f25b8dcd7b6bd403aba5f20c4f869c92db09456c09fe6bfa462be0ab8"
+    }
+  },
+  "M44": {
+    "version": "extract-H",
+    "ms": 8575,
+    "offer": {
+      "id": "enc.t20.t21.c46569b7",
+      "stage": "offered",
+      "at": "loc.walmsley_orchards.the_vault_under_the_walmsley_orchards",
+      "target": "npc.robber_shaft",
+      "terms": [
+        {
+          "object": "coin",
+          "qty": 50,
+          "mode": "offer",
+          "name": "Coin (gold)"
+        },
+        {
+          "object": "obj.loot.old_boar.tusk.f",
+          "qty": 2,
+          "mode": "offer",
+          "name": "F-Rank Old Boar Tusk"
+        }
+      ],
+      "released": []
+    },
+    "original": {
+      "offer": "enc.t20.t21.c46569b7",
+      "choice": "accept",
+      "speaker": "npc.robber_shaft",
+      "members": [
+        {
+          "id": "npc.robber_shaft",
+          "evidence": "\"Tusks I can sell. Gold I can spend.\" He spat, thumbed the wet onto his palm, and held the hand out over the blades' width of stone between them. \"Done. Gold across the palm, then the tusks, and I'm up that rope before that arch wakes whatever's listening for us.\" ... The robber accepts the offer."
+        }
+      ],
+      "evidence": "\"Tusks I can sell. Gold I can spend.\" He spat, thumbed the wet onto his palm, and held the hand out over the blades' width of stone between them. \"Done. Gold across the palm, then the tusks, and I'm up that rope before that arch wakes whatever's listening for us.\" He said it plain, and he waited with the knife low and his grip steady for the pay. The robber accepts the offer.",
+      "terms": []
+    },
+    "max_tokens": 6400,
+    "temperature": 0.1,
+    "reasoning_effort": "low",
+    "responses": [
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "servedBy": "Wafer",
+        "ms": 4358,
+        "finish": "stop",
+        "input": 827,
+        "output": 302,
+        "usd": 0.000090302,
+        "sha256": "7e200a6c552117a9ca3c076a2f8689f7a60098f4c9807ffdd4ada6a276e8058c"
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "servedBy": "Wafer",
+        "ms": 3711,
+        "finish": "stop",
+        "input": 827,
+        "output": 318,
+        "usd": 0.000092478,
+        "sha256": "7e200a6c552117a9ca3c076a2f8689f7a60098f4c9807ffdd4ada6a276e8058c"
+      }
+    ],
+    "usd": "0.000182780",
+    "validation": {
+      "beideOriginale": [
+        "Identify the addressed speaker and their exact decision.",
+        "Identify the addressed speaker and their exact decision."
+      ],
+      "langerOriginalabschnittMitUmbruechenUndKurzerTeilnehmerbeleg": "Quote the identified speaker actually accepting or refusing this offer.",
+      "nurHauptbelegErsetzt": "Unknown participant or missing literal evidence.",
+      "beideBelegeErsetzt": null
+    },
+    "asSent": {
+      "result": {
+        "changed": true,
+        "applied": false,
+        "failed": "Identify the addressed speaker and their exact decision.",
+        "incomplete": true
+      },
+      "events": [
+        "extract.failed"
+      ],
+      "state": {
+        "turn": 21,
+        "minute": 822,
+        "rng": 15,
+        "hp": 17,
+        "gold": 50,
+        "xp": 35,
+        "mode": "combat",
+        "negotiation": "offered",
+        "end": null,
+        "dead": false,
+        "xpAwarded": null,
+        "oldTusks": [
+          "pc",
+          2
+        ],
+        "ordinaryTusks": 2,
+        "pouch": 1,
+        "transferredCoin": null
+      },
+      "stateSha256": "a3266e36159d68c14c9ca905703f7460c76a2d89b5f60b0c17697cb662edf20c"
+    }
+  },
+  "verlauf": {
+    "screens": [
+      {
+        "step": 7,
+        "visible": true,
+        "clickable": false,
+        "action": "Tools",
+        "roles": []
+      },
+      {
+        "step": 8,
+        "visible": true,
+        "clickable": false,
+        "action": "\"Take the fifty and both tusks, then let me go.\" I hold out the agreed payment, watching his knife.",
+        "roles": [
+          "plan",
+          "plan"
+        ]
+      },
+      {
+        "step": 9,
+        "visible": true,
+        "clickable": false,
+        "action": "Regenerate last reply in SillyTavern",
+        "roles": []
+      },
+      {
+        "step": 10,
+        "visible": true,
+        "clickable": false,
+        "action": "Read ＋",
+        "roles": []
+      },
+      {
+        "step": 11,
+        "visible": true,
+        "clickable": false,
+        "action": "Toggle classic combat, character and board displays",
+        "roles": []
+      },
+      {
+        "step": 12,
+        "visible": true,
+        "clickable": false,
+        "action": "End negotiations",
+        "roles": []
+      },
+      {
+        "step": 13,
+        "visible": true,
+        "clickable": false,
+        "action": "Send action",
+        "roles": [
+          "narrator",
+          "extract"
+        ]
+      }
+    ],
+    "S8": {
+      "firstLimit": 2000,
+      "command": {
+        "seq": 1,
+        "type": "surrender",
+        "target": "npc.robber_shaft",
+        "terms": [
+          {
+            "object": "coin",
+            "qty": 50,
+            "mode": "give",
+            "quote": "the fifty"
+          },
+          {
+            "object": "obj.loot.old_boar.tusk.f",
+            "qty": 2,
+            "mode": "give",
+            "quote": "both tusks"
+          }
+        ],
+        "quote": "Take the fifty and both tusks, then let me go."
+      }
+    },
+    "reread": [
+      [
+        44,
+        44,
+        true
+      ],
+      [
+        46,
+        44,
+        true
+      ],
+      [
+        47,
+        -1,
+        false
+      ],
+      [
+        48,
+        -1,
+        false
+      ]
+    ],
+    "M47": {
+      "kind": "negotiation_answer",
+      "accept": false,
+      "actor": "npc.robber_shaft",
+      "skill": "rogue.long_lunge",
+      "target": "pc",
+      "final": 26,
+      "hp_before": 17,
+      "hp_after": 0,
+      "state": {
+        "turn": 22,
+        "minute": 823,
+        "rng": 16,
+        "hp": 0,
+        "gold": 50,
+        "xp": 35,
+        "mode": "story",
+        "negotiation": null,
+        "end": null,
+        "dead": true,
+        "xpAwarded": 0,
+        "oldTusks": [
+          "pc",
+          2
+        ],
+        "ordinaryTusks": 2,
+        "pouch": 1,
+        "transferredCoin": null
+      }
+    }
+  },
+  "kontrafaktisch": {
+    "fixed": {
+      "offer": "enc.t20.t21.c46569b7",
+      "choice": "accept",
+      "speaker": "npc.robber_shaft",
+      "members": [
+        {
+          "id": "npc.robber_shaft",
+          "evidence": "The robber accepts the offer."
+        }
+      ],
+      "evidence": "The robber accepts the offer.",
+      "terms": []
+    },
+    "after44": {
+      "result": {
+        "changed": true,
+        "applied": true
+      },
+      "events": [
+        "combat.negotiation",
+        "coin.changed",
+        "object.created",
+        "transaction.completed",
+        "object.moved",
+        "scene.tactical",
+        "encounter.updated",
+        "career.recorded",
+        "encounter.ended",
+        "resource.changed",
+        "resource.changed",
+        "scene.position",
+        "entity.updated",
+        "memory.recorded",
+        "outcome.recorded",
+        "extract.applied"
+      ],
+      "state": {
+        "turn": 21,
+        "minute": 822,
+        "rng": 15,
+        "hp": 17,
+        "gold": 0,
+        "xp": 35,
+        "mode": "story",
+        "negotiation": null,
+        "end": "negotiated",
+        "dead": false,
+        "xpAwarded": 0,
+        "oldTusks": [
+          "npc.robber_shaft",
+          2
+        ],
+        "ordinaryTusks": 2,
+        "pouch": 1,
+        "transferredCoin": [
+          "npc.robber_shaft",
+          50
+        ]
+      },
+      "stateSha256": "ae2a1a66f98fa90d75af933fe601a18292c3a31be8be8563e103f4407b045a1c"
+    },
+    "after46": {
+      "result": {
+        "changed": true,
+        "applied": true
+      },
+      "events": [
+        "combat.negotiation",
+        "coin.changed",
+        "object.created",
+        "transaction.completed",
+        "object.moved",
+        "scene.tactical",
+        "encounter.updated",
+        "career.recorded",
+        "encounter.ended",
+        "resource.changed",
+        "resource.changed",
+        "scene.position",
+        "entity.updated",
+        "memory.recorded",
+        "outcome.recorded",
+        "extract.applied"
+      ],
+      "state": {
+        "turn": 21,
+        "minute": 822,
+        "rng": 15,
+        "hp": 17,
+        "gold": 0,
+        "xp": 35,
+        "mode": "story",
+        "negotiation": null,
+        "end": "negotiated",
+        "dead": false,
+        "xpAwarded": 0,
+        "oldTusks": [
+          "npc.robber_shaft",
+          2
+        ],
+        "ordinaryTusks": 2,
+        "pouch": 1,
+        "transferredCoin": [
+          "npc.robber_shaft",
+          50
+        ]
+      },
+      "stateSha256": "ae2a1a66f98fa90d75af933fe601a18292c3a31be8be8563e103f4407b045a1c"
+    }
+  }
+}

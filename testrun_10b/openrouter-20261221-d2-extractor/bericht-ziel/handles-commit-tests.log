@@ -1,0 +1,38 @@
+✔ P4-R contract: the planner field, its fields and the words it is checked by; the experimental contract names it (3.307827ms)
+✔ P4-R row 1/4: a person reported away whom the last reply shows again (here:true) is present now, the absence over; his action runs in the same turn (740.940998ms)
+✔ P4-R row 3: a person absent (reported away) and here:false is "not here (last: …)"; nothing is booked (153.474485ms)
+✔ P4-R row 1 by role: the one known mercenary of this place is the one he means; home alone never made him present (167.802077ms)
+✔ P4-R row 5: several known people of the role are a question with their names; nothing is chosen or booked (192.560072ms)
+✔ P4-R row 2: a known person who is dead is "X is dead"; no one new takes their place (225.2698ms)
+✔ P4-R row 6: no candidate, here:true and his words in the last reply: a person is created, of a place-bound role with its home, present at once (267.86743ms)
+✔ P4-R row 6 named: a person his words name gets that name; an ordinary role gets no home (113.328134ms)
+✔ P4-R row 7: here:false, or his words not in the last reply: "Not in the scene"; nothing is created (297.100904ms)
+✔ P4-R known id not present: without unlisted the handler's and the planner's checks stand unchanged (no presence, no repair by the engine) (335.486995ms)
+✔ P4-R/Arch-P5 party member waiting elsewhere: here:false and here:true are "not here (waits at …)"; the waiting member is not moved (112.972007ms)
+✔ P4-R creature (V3 route): no candidate, here:true, the wolf in the last reply: created with its area, fought in the same turn (82.676563ms)
+✔ P4-R creature negatives: not in the last reply, here:false, or no creature the engine knows: the System asks; nothing spent or created (69.550256ms)
+✔ Unresolved sighting reaches the planner and turn card. A valid quote and an existing ID do not authorize a substitute or its approach (61.184519ms)
+✔ Two actual IDs stay separate. A conflicting description asks, the matching target gets the attack (68.355511ms)
+✔ A single attack naming two peers asks before any step or roll. Only the action quote determines the choice (130.088444ms)
+✔ A numbered handle after Z also competes with a lettered one (85.370017ms)
+✔ A dead peer still here cannot turn a conflicting quote into an attack on the survivor (88.698336ms)
+✔ Repeating a handle and mentioning a different kind with its own letter do not add another wolf (75.100258ms)
+✔ Two peers can both be named in an explicit area attack (75.313005ms)
+✔ A combined request for help cannot book an agreement ahead of a target question (94.500632ms)
+✔ A deliberate HUD choice after clarification stays executable without another model decision (103.160198ms)
+✔ A refused group action or hidden sighting does not disclose an alternative. An unrelated target is still attackable (103.160328ms)
+✔ P4-R object: a thing the last reply shows here is made on the ground and taken in the same turn; here:false asks (71.565053ms)
+✔ P4-R object: one thing of that name on the ground is that thing; a contract's thing is never created (found: its reserved id; not found: nothing) (55.033263ms)
+✔ P4-R Dungeon: a known creature is set present only as one he left standing in this room; nothing is created there (123.209316ms)
+✔ P4-R swipe, edit and reload: the created person is an event of the player turn; a swipe keeps it, an edit planned without unlisted drops it, the fold gives the same state (475.532205ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5232.602437
+node passed (15747 ms) 142/142 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:quick] 4.3.0-c.6.6.334 1e330921 · 12 Dateien · 15.7 s · OK
+Entwicklungssatz, keine Abnahme. Themen: regeln, spielerhoheit, handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge

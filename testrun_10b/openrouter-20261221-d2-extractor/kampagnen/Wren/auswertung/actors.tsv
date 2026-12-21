@@ -1,0 +1,5 @@
+id	name	kind	M	S	at	last	status
+npc.mirabel_farrow	Mirabel Farrow	npc	8	19	loc.glassmere.mirabel_farrows_apothecary	11	alive
+mon.slate_crow_pair_1		creature	12	29	realm.caelreth	12	alive
+mon.slate_crow_pair_2		creature	12	29	realm.caelreth	12	alive
+mon.slate_crow_diver		creature	12	29	realm.caelreth	12	alive

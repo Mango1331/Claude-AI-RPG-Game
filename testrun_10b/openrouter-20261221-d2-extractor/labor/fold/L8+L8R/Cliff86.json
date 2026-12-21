@@ -1,0 +1,1281 @@
+{
+ "case": "Cliff86",
+ "mode": "L8",
+ "retryMode": "L8R",
+ "run": "Cliff",
+ "M": 86,
+ "S": 125,
+ "lines": [
+  210
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840696-3wfQzqi1k5WcEsv3EmcJ",
+   "engine": "09aee36fff8ef139492aed91378ac432c05f428214554057e29b0f9488bdeb35",
+   "sent": "09aee36fff8ef139492aed91378ac432c05f428214554057e29b0f9488bdeb35",
+   "maxTokens": 4000,
+   "sentMaxTokens": 8000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 43765,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "7678e9174a735bc41627302d1a65ad57edc021c46aac67850474544f710b4e19",
+ "player": "I press clean cloth from my sleeve to Ewan’s wound and ask Wenna to help Ilse. \"Morten, can we get everyone back to the shed over dry ground?\"",
+ "actions": "1. DOES — \"I press clean cloth from my sleeve to Ewan's wound\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it.",
+ "reply": "The cloth went down red inside a breath. Ewan's hand came over Alaric's and added its weight, and he hissed once through his teeth and said nothing else.\n\nWenna was already moving — she slung her knife home in her belt, knelt opposite Morten in the heather, and got her glistening forearms under Ilse's good knee. \"Bandage first, love,\" she said to the woman, not to him. \"You've bled into that rag twice through. Morten, your flask.\"\n\nIlse, grey-faced but awake, unwound her own fingers from the cloth on her shin and let Wenna retie it snug with strips off her torn hem.\n\nMorten stood, swaying with the size of him, and looked back down the path he'd come. \"Dry ground.\" He said it like a man testing the words. \"Aye. The ridge path runs dry to the fork and past — that's what this thing was climbing, following our trail. But.\" He turned and pointed his chin down the slope, toward the willow.\n\nThe three reed mats had stopped hissing. All three had left the fallen willow — one was already in the shallows' margin, spreading itself flat like spilled laundry, and the other two were coming down the bank after it in slow, rippling slides. Not toward the dead eel-thing. Toward the blood.\n\n\"That's why it followed us,\" Morten said, quieter. \"Or they did. Slime-mats run to a kill and strip it, and anything bleeding near it. My wife's shin won't last a carried mile with those things walking the low ground. We go up and over, the long way round by the ridge, and we go now.\"\n\nEwan, pressed to his own wound, laughed once without any humour in it. \"Up and over. I'll walk or I'll slow you. Say which.\"",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "c370d09a3e8ce1b25e07bfc3676d5a4faac656a54c8010edb7f94b99c9e8e5df",
+  "turn": 37,
+  "clock": {
+   "minute": 2154
+  },
+  "scene": {
+   "at": "loc.raft_shallows.shed_at_the_raft_shallows",
+   "place": "shed at the Raft Shallows",
+   "present": [
+    "pc",
+    "npc.personeel_woman",
+    "npc.ewan_birtwhistle",
+    "mon.crereed_slime_mats_1",
+    "mon.crereed_slime_mats_2",
+    "mon.crereed_slime_mats_3",
+    "npc.morten_lockwood",
+    "npc.ilse",
+    "mon.groove_serpent"
+   ],
+   "positions": {
+    "npc.personeel_woman": {
+     "band": "ENGAGED",
+     "cover": "none"
+    },
+    "npc.ewan_birtwhistle": {
+     "band": "ENGAGED",
+     "cover": "none"
+    },
+    "mon.crereed_slime_mats_1": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.crereed_slime_mats_2": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.crereed_slime_mats_3": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.groove_serpent": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.groove_serpent": "aware",
+    "npc.personeel_woman": "aware",
+    "npc.ewan_birtwhistle": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.morten_lockwood"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.personeel_woman": "Wenna",
+   "npc.ewan_birtwhistle": "Ewan Birtwhistle",
+   "mon.crereed_slime_mats_1": "Reed Slime Mat A",
+   "mon.crereed_slime_mats_2": "Reed Slime Mat B",
+   "mon.crereed_slime_mats_3": "Reed Slime Mat C",
+   "npc.morten_lockwood": "Morten Lockwood",
+   "npc.ilse": "Ilse",
+   "mon.groove_serpent": "Eel-Thing A"
+  },
+  "attackTargetHere": [
+   "npc.personeel_woman",
+   "npc.ewan_birtwhistle",
+   "mon.crereed_slime_mats_1",
+   "mon.crereed_slime_mats_2",
+   "mon.crereed_slime_mats_3",
+   "npc.morten_lockwood",
+   "npc.ilse"
+  ],
+  "tacticalHere": [
+   "mon.crereed_slime_mats_1",
+   "mon.crereed_slime_mats_2",
+   "mon.crereed_slime_mats_3"
+  ],
+  "pc": {
+   "level": 4,
+   "xp": 14,
+   "gold": 50,
+   "hp": 105,
+   "mp": 60,
+   "sta": 84,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 1,
+    "obj.loot.scree_adder.venom.f": 1,
+    "obj.loot.eel_thing.scale.f": 4,
+    "obj.loot.eel_thing.tooth.f": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2",
+   "mon.crscree_adder_1",
+   "mon.groove_serpent"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 18,
+   "roll": 92.29,
+   "misses": 3,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.husk_slimes_1": {
+    "label": "Husk Slime A",
+    "status": "dead"
+   },
+   "mon.husk_slimes_2": {
+    "label": "Husk Slime B",
+    "status": "dead"
+   },
+   "npc.woman_shed": {
+    "label": "Horsfall",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.annel": {
+    "label": "Annel",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.crscree_adder_1": {
+    "label": "Scree Adder A",
+    "status": "dead"
+   },
+   "npc.personeel_woman": {
+    "label": "Wenna",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.dakin_smallwood": {
+    "label": "Dakin Smallwood",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.creepshingle_crawler": {
+    "label": "Shingle Crawler A",
+    "status": "alive"
+   },
+   "npc.ewan_birtwhistle": {
+    "label": "Ewan Birtwhistle",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.dakin": {
+    "label": "Dakin",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.crereed_slime_mats_1": {
+    "label": "Reed Slime Mat A",
+    "status": "alive"
+   },
+   "mon.crereed_slime_mats_2": {
+    "label": "Reed Slime Mat B",
+    "status": "alive"
+   },
+   "mon.crereed_slime_mats_3": {
+    "label": "Reed Slime Mat C",
+    "status": "alive"
+   },
+   "npc.morten_lockwood": {
+    "label": "Morten Lockwood",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.ilse": {
+    "label": "Ilse",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.groove_serpent": {
+    "label": "Eel-Thing A",
+    "status": "dead"
+   }
+  },
+  "objects": {
+   "obj.loot.husk_slime.gel.f": {
+    "name": "F-Rank Husk Slime Gel",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 3
+   },
+   "obj.t22.pale_cast_adder_skin": {
+    "name": "pale cast adder skin",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.skin.f": {
+    "name": "F-Rank Scree Adder Skin",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.fang.f": {
+    "name": "F-Rank Scree Adder Fang",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.venom.f": {
+    "name": "F-Rank Scree Adder Venom Sac",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t44.two_split_eels_and_a_heel_of_dark_bread": {
+    "name": "two split eels and a heel of dark bread",
+    "holder": {
+     "loc": "loc.two_dark_waters.reed_thatched_turf_walled_hut"
+    },
+    "qty": 1
+   },
+   "obj.t44.stoppered_clay_pot_of_salve": {
+    "name": "stoppered clay pot of salve",
+    "holder": {
+     "entity": "npc.personeel_woman"
+    },
+    "qty": 1
+   },
+   "obj.t48.woven_basket_of_split_eel": {
+    "name": "woven basket of split eel",
+    "holder": {
+     "loc": "loc.two_dark_waters.reed_thatched_turf_walled_hut"
+    },
+    "qty": 1
+   },
+   "obj.npc.personeel_woman.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.personeel_woman"
+    },
+    "qty": 1
+   },
+   "obj.npc.ewan_birtwhistle.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.ewan_birtwhistle"
+    },
+    "qty": 1
+   },
+   "obj.t62.dakins_punt": {
+    "name": "Dakin's punt",
+    "holder": {
+     "loc": "loc.long_fen"
+    },
+    "qty": 1
+   },
+   "obj.t62.long_horn_of_pale_horn_material": {
+    "name": "long horn of pale horn-material",
+    "holder": {
+     "loc": "loc.long_fen"
+    },
+    "qty": 1
+   },
+   "obj.t64.twist_of_greenish_resin": {
+    "name": "twist of greenish resin",
+    "holder": {
+     "loc": "loc.long_fen"
+    },
+    "qty": 1
+   },
+   "obj.t64.raft": {
+    "name": "raft",
+    "holder": {
+     "loc": "loc.long_fen"
+    },
+    "qty": 1
+   },
+   "obj.npc.dakin.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.dakin"
+    },
+    "qty": 1
+   },
+   "obj.t72.basket": {
+    "name": "basket",
+    "holder": {
+     "entity": "npc.dakin"
+    },
+    "qty": 1
+   },
+   "obj.t76.horn": {
+    "name": "horn",
+    "holder": {
+     "entity": "npc.morten_lockwood"
+    },
+    "qty": 1
+   },
+   "obj.loot.eel_thing.scale.f": {
+    "name": "F-Rank Eel-thing Scale",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 4
+   },
+   "obj.loot.eel_thing.tooth.f": {
+    "name": "F-Rank Eel-thing Tooth",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "dca58799cd31ea3099c850d2b7049f40b7ba714204f6e09ea2e64c485799955b",
+  "turn": 37,
+  "clock": {
+   "minute": 2157
+  },
+  "scene": {
+   "at": "loc.raft_shallows.shed_at_the_raft_shallows",
+   "place": "shed at the Raft Shallows",
+   "present": [
+    "pc",
+    "npc.personeel_woman",
+    "npc.ewan_birtwhistle",
+    "mon.crereed_slime_mats_1",
+    "mon.crereed_slime_mats_2",
+    "mon.crereed_slime_mats_3",
+    "npc.morten_lockwood",
+    "npc.ilse",
+    "mon.groove_serpent"
+   ],
+   "positions": {
+    "npc.personeel_woman": {
+     "band": "ENGAGED",
+     "cover": "none"
+    },
+    "npc.ewan_birtwhistle": {
+     "band": "ENGAGED",
+     "cover": "none"
+    },
+    "mon.crereed_slime_mats_1": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.crereed_slime_mats_2": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.crereed_slime_mats_3": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "mon.groove_serpent": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.groove_serpent": "aware",
+    "npc.personeel_woman": "aware",
+    "npc.ewan_birtwhistle": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.morten_lockwood"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.personeel_woman": "Wenna",
+   "npc.ewan_birtwhistle": "Ewan Birtwhistle",
+   "mon.crereed_slime_mats_1": "Reed Slime Mat A",
+   "mon.crereed_slime_mats_2": "Reed Slime Mat B",
+   "mon.crereed_slime_mats_3": "Reed Slime Mat C",
+   "npc.morten_lockwood": "Morten Lockwood",
+   "npc.ilse": "Ilse",
+   "mon.groove_serpent": "Eel-Thing A"
+  },
+  "attackTargetHere": [
+   "npc.personeel_woman",
+   "npc.ewan_birtwhistle",
+   "mon.crereed_slime_mats_1",
+   "mon.crereed_slime_mats_2",
+   "mon.crereed_slime_mats_3",
+   "npc.morten_lockwood",
+   "npc.ilse"
+  ],
+  "tacticalHere": [
+   "mon.crereed_slime_mats_1",
+   "mon.crereed_slime_mats_2",
+   "mon.crereed_slime_mats_3"
+  ],
+  "pc": {
+   "level": 4,
+   "xp": 14,
+   "gold": 50,
+   "hp": 105,
+   "mp": 60,
+   "sta": 84,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 1,
+    "obj.loot.scree_adder.venom.f": 1,
+    "obj.loot.eel_thing.scale.f": 4,
+    "obj.loot.eel_thing.tooth.f": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2",
+   "mon.crscree_adder_1",
+   "mon.groove_serpent"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.personeel_woman",
+   "new": false,
+   "present": true,
+   "name": "Wenna",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "fisher",
+    "broad, grey-streaked woman",
+    "forearms glistening with fish-slime",
+    "gutting knife riding her apron string",
+    "person.eel_woman",
+    "wenna"
+   ],
+   "traits": "broad, grey-streaked woman, forearms glistening with fish-slime, gutting knife riding her apron string",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.ewan_birtwhistle",
+   "new": false,
+   "present": true,
+   "name": "Ewan Birtwhistle",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "traveller",
+    "pack-laden runner",
+    "loose-kneed hurry",
+    "shouts a warning down the valley"
+   ],
+   "traits": "pack-laden runner, loose-kneed hurry, shouts a warning down the valley",
+   "sheet": {
+    "level": 1,
+    "hp": 67,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "mon.crereed_slime_mats_1",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "reed slime mats",
+   "descriptors": [
+    "balled tight and trembling on a fallen w",
+    "cre.reed_slime_mats 1"
+   ],
+   "traits": "balled tight and trembling on a fallen willow, every one out of the water, none hissing",
+   "sheet": {}
+  },
+  {
+   "id": "mon.crereed_slime_mats_2",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "reed slime mats",
+   "descriptors": [
+    "balled tight and trembling on a fallen w",
+    "cre.reed_slime_mats 2"
+   ],
+   "traits": "balled tight and trembling on a fallen willow, every one out of the water, none hissing",
+   "sheet": {}
+  },
+  {
+   "id": "mon.crereed_slime_mats_3",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "reed slime mats",
+   "descriptors": [
+    "balled tight and trembling on a fallen w",
+    "cre.reed_slime_mats 3"
+   ],
+   "traits": "balled tight and trembling on a fallen willow, every one out of the water, none hissing",
+   "sheet": {}
+  },
+  {
+   "id": "npc.morten_lockwood",
+   "new": false,
+   "present": true,
+   "name": "Morten Lockwood",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "big",
+    "mud to the hip",
+    "carries his wife over one shoulder",
+    "horn on his belt",
+    "morten_lockwood"
+   ],
+   "traits": "big, mud to the hip, carries his wife over one shoulder, horn on his belt",
+   "sheet": {}
+  },
+  {
+   "id": "npc.ilse",
+   "new": false,
+   "present": true,
+   "name": "Ilse",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "morten's wife",
+    "skirt torn away above the knee",
+    "bandage dark down her shin",
+    "carried over morten's shoulder",
+    "ilse_lockwood"
+   ],
+   "traits": "Morten's wife, skirt torn away above the knee, bandage dark down her shin, carried over Morten's shoulder",
+   "sheet": {}
+  },
+  {
+   "id": "mon.groove_serpent",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "dead",
+   "species": "eel-thing",
+   "descriptors": [
+    "longer than the punt",
+    "pale glistening rings filling the groove",
+    "head like a snapped-off eel",
+    "hauls itself up its own slick track",
+    "its edges weep",
+    "groove_serpent"
+   ],
+   "traits": "longer than the punt, pale glistening rings filling the groove, head like a snapped-off eel, hauls itself up its own slick track, its edges weep",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 3,
+   "type": "hostile",
+   "rule": "attack_commitment",
+   "why": "mon.crereed_slime_mats_1: no immediate attack established in this reply"
+  },
+  {
+   "seq": 3,
+   "type": "hostile",
+   "rule": "attack_commitment",
+   "why": "mon.crereed_slime_mats_2: no immediate attack established in this reply"
+  },
+  {
+   "seq": 3,
+   "type": "hostile",
+   "rule": "attack_commitment",
+   "why": "mon.crereed_slime_mats_3: no immediate attack established in this reply"
+  },
+  {
+   "seq": 6,
+   "type": "thread",
+   "rule": "plan_evidence",
+   "why": "a plan rests on the words of one of its people here, or of the one passing it on (said, copied from the reply)"
+  }
+ ],
+ "corrections": [
+  "the balled tight and trembling on a fallen has not committed an attack. Threats, demands and raised weapons leave negotiation and Alaric's next choice open; no attack or damage was booked."
+ ],
+ "end": {
+  "at": "loc.raft_shallows.shed_at_the_raft_shallows",
+  "atName": "shed at the Raft Shallows",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-6.6-life",
+  "ms": 43765,
+  "repaired": false,
+  "deltas": 7,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "during": "scene",
+     "evidence": null,
+     "minutes": 3,
+     "type": "time",
+     "seq": 1
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t35.1",
+     "text": "The three reed slime mats by the willow have begun, very slowly, to hiss.",
+     "kind": "sign",
+     "status": "resolved",
+     "resolution": "the mats fell silent, left the fallen willow and slid down toward the blood",
+     "who": [
+      "mon.crereed_slime_mats_1",
+      "mon.crereed_slime_mats_2",
+      "mon.crereed_slime_mats_3"
+     ],
+     "type": "thread",
+     "seq": 2
+    },
+    {
+     "by": [
+      "mon.crereed_slime_mats_1",
+      "mon.crereed_slime_mats_2",
+      "mon.crereed_slime_mats_3"
+     ],
+     "type": "hostile",
+     "seq": 3
+    },
+    {
+     "s": "reed slime mats",
+     "p": "run to",
+     "o": "kills to strip them, and anything bleeding near",
+     "type": "fact",
+     "seq": 4
+    },
+    {
+     "s": "ridge path above the Raft Shallows",
+     "p": "runs dry",
+     "o": "to the fork and past",
+     "type": "fact",
+     "seq": 5
+    },
+    {
+     "reporter": null,
+     "said": "We go up and over, the long way round by the ridge, and we go now.",
+     "id": null,
+     "text": "Morten will lead everyone up and over by the ridge path, the long way round, to reach the shed over dry ground, and they go now",
+     "kind": "plan",
+     "status": "open",
+     "recall_at": "loc.raft_shallows.shed_at_the_raft_shallows",
+     "resolution": null,
+     "who": [
+      "pc",
+      "npc.personeel_woman",
+      "npc.ewan_birtwhistle",
+      "npc.morten_lockwood",
+      "npc.ilse"
+     ],
+     "type": "thread",
+     "seq": 6
+    },
+    {
+     "reporter": null,
+     "said": "Up and over. I'll walk or I'll slow you. Say which.",
+     "id": null,
+     "text": "Wounded Ewan asks Alaric to say which it will be: he walks, or he slows the group",
+     "kind": "request",
+     "status": "open",
+     "resolution": null,
+     "who": [
+      "npc.ewan_birtwhistle",
+      "pc"
+     ],
+     "type": "thread",
+     "seq": 7
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 43765,
+    "finish": "stop",
+    "prompt": 12098,
+    "cached": 9664,
+    "completion": 5291,
+    "reasoning": 4898
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 3,
+    "why": "narration"
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t35.1",
+     "text": "The three reed slime mats by the willow have begun, very slowly, to hiss.",
+     "kind": "sign",
+     "status": "resolved",
+     "since": {
+      "turn": 35,
+      "minute": 2154
+     },
+     "updated": {
+      "turn": 37,
+      "minute": 2157
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 80
+     },
+     "at": "loc.raft_shallows.shed_at_the_raft_shallows",
+     "resolution": "the mats fell silent, left the fallen willow and slid down toward the blood"
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "by": [
+      "mon.crereed_slime_mats_1",
+      "mon.crereed_slime_mats_2",
+      "mon.crereed_slime_mats_3"
+     ],
+     "type": "hostile",
+     "seq": 3
+    },
+    "rule": "attack_commitment",
+    "reason": "mon.crereed_slime_mats_1: no immediate attack established in this reply"
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "by": [
+      "mon.crereed_slime_mats_1",
+      "mon.crereed_slime_mats_2",
+      "mon.crereed_slime_mats_3"
+     ],
+     "type": "hostile",
+     "seq": 3
+    },
+    "rule": "attack_commitment",
+    "reason": "mon.crereed_slime_mats_2: no immediate attack established in this reply"
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "by": [
+      "mon.crereed_slime_mats_1",
+      "mon.crereed_slime_mats_2",
+      "mon.crereed_slime_mats_3"
+     ],
+     "type": "hostile",
+     "seq": 3
+    },
+    "rule": "attack_commitment",
+    "reason": "mon.crereed_slime_mats_3: no immediate attack established in this reply"
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t37.m86.d4_2.1",
+     "s": "reed slime mats",
+     "p": "run_to",
+     "o": "kills to strip them, and anything bleeding near",
+     "since": {
+      "turn": 37,
+      "minute": 2157
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 86,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.t37.m86.d5_3.1",
+     "s": "ridge path above the Raft Shallows",
+     "p": "runs_dry",
+     "o": "to the fork and past",
+     "since": {
+      "turn": 37,
+      "minute": 2157
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 86,
+      "because": null
+     }
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "reporter": null,
+     "said": "We go up and over, the long way round by the ridge, and we go now.",
+     "id": null,
+     "text": "Morten will lead everyone up and over by the ridge path, the long way round, to reach the shed over dry ground, and they go now",
+     "kind": "plan",
+     "status": "open",
+     "recall_at": "loc.raft_shallows.shed_at_the_raft_shallows",
+     "resolution": null,
+     "who": [
+      "pc",
+      "npc.personeel_woman",
+      "npc.ewan_birtwhistle",
+      "npc.morten_lockwood",
+      "npc.ilse"
+     ],
+     "type": "thread",
+     "seq": 6
+    },
+    "rule": "plan_evidence",
+    "reason": "a plan rests on the words of one of its people here, or of the one passing it on (said, copied from the reply)"
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t37.1",
+     "text": "Wounded Ewan asks Alaric to say which it will be: he walks, or he slows the group",
+     "kind": "request",
+     "status": "open",
+     "since": {
+      "turn": 37,
+      "minute": 2157
+     },
+     "updated": {
+      "turn": 37,
+      "minute": 2157
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 86
+     },
+     "at": "loc.raft_shallows.shed_at_the_raft_shallows",
+     "who": [
+      "npc.ewan_birtwhistle",
+      "pc"
+     ]
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t37.m86.ep",
+     "turn": 37,
+     "minute": 2157,
+     "text": "shed at the Raft Shallows: {pc}: \"I press clean cloth from my sleeve to Ewan’s wound and ask Wenna to help Ilse. \"Morten, can we get everyone back to the shed over dry ground?\"\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.personeel_woman",
+      "npc.ewan_birtwhistle",
+      "mon.crereed_slime_mats_1",
+      "mon.crereed_slime_mats_2",
+      "mon.crereed_slime_mats_3",
+      "npc.morten_lockwood",
+      "npc.ilse"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.duskreach",
+     "place": "shed at the Raft Shallows",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 86
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 37,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 2,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-6.6-life",
+    "source": "extractor",
+    "ms": 43765,
+    "repaired": false,
+    "deltas": 7,
+    "rejected": 4
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 2154,
+   "after": 2157
+  },
+  {
+   "path": [
+    "facts",
+    "f.t37.m86.d4_2.1"
+   ],
+   "after": {
+    "id": "f.t37.m86.d4_2.1",
+    "s": "reed slime mats",
+    "p": "run_to",
+    "o": "kills to strip them, and anything bleeding near",
+    "since": {
+     "turn": 37,
+     "minute": 2157
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 86,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.t37.m86.d5_3.1"
+   ],
+   "after": {
+    "id": "f.t37.m86.d5_3.1",
+    "s": "ridge path above the Raft Shallows",
+    "p": "runs_dry",
+    "o": "to the fork and past",
+    "since": {
+     "turn": 37,
+     "minute": 2157
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 86,
+     "because": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "37"
+   ],
+   "after": {
+    "id": "m.t37.m86.ep",
+    "turn": 37,
+    "minute": 2157,
+    "text": "shed at the Raft Shallows: {pc}: \"I press clean cloth from my sleeve to Ewan’s wound and ask Wenna to help Ilse. \"Morten, can we get everyone back to the shed over dry ground?\"\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.personeel_woman",
+     "npc.ewan_birtwhistle",
+     "mon.crereed_slime_mats_1",
+     "mon.crereed_slime_mats_2",
+     "mon.crereed_slime_mats_3",
+     "npc.morten_lockwood",
+     "npc.ilse"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.duskreach",
+    "place": "shed at the Raft Shallows",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 86
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t35.1",
+    "status"
+   ],
+   "before": "open",
+   "after": "resolved"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t35.1",
+    "updated",
+    "turn"
+   ],
+   "before": 35,
+   "after": 37
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t35.1",
+    "updated",
+    "minute"
+   ],
+   "before": 2154,
+   "after": 2157
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t35.1",
+    "resolution"
+   ],
+   "after": "the mats fell silent, left the fallen willow and slid down toward the blood"
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t37.1"
+   ],
+   "after": {
+    "id": "thread.t37.1",
+    "text": "Wounded Ewan asks Alaric to say which it will be: he walks, or he slows the group",
+    "kind": "request",
+    "status": "open",
+    "since": {
+     "turn": 37,
+     "minute": 2157
+    },
+    "updated": {
+     "turn": 37,
+     "minute": 2157
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 86
+    },
+    "at": "loc.raft_shallows.shed_at_the_raft_shallows",
+    "who": [
+     "npc.ewan_birtwhistle",
+     "pc"
+    ]
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "by": [
+      "mon.crereed_slime_mats_1",
+      "mon.crereed_slime_mats_2",
+      "mon.crereed_slime_mats_3"
+     ],
+     "type": "hostile",
+     "seq": 3
+    },
+    "rule": "attack_commitment",
+    "reason": "mon.crereed_slime_mats_1: no immediate attack established in this reply"
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "1"
+   ],
+   "after": {
+    "item": {
+     "by": [
+      "mon.crereed_slime_mats_1",
+      "mon.crereed_slime_mats_2",
+      "mon.crereed_slime_mats_3"
+     ],
+     "type": "hostile",
+     "seq": 3
+    },
+    "rule": "attack_commitment",
+    "reason": "mon.crereed_slime_mats_2: no immediate attack established in this reply"
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "2"
+   ],
+   "after": {
+    "item": {
+     "by": [
+      "mon.crereed_slime_mats_1",
+      "mon.crereed_slime_mats_2",
+      "mon.crereed_slime_mats_3"
+     ],
+     "type": "hostile",
+     "seq": 3
+    },
+    "rule": "attack_commitment",
+    "reason": "mon.crereed_slime_mats_3: no immediate attack established in this reply"
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "3"
+   ],
+   "after": {
+    "item": {
+     "reporter": null,
+     "said": "We go up and over, the long way round by the ridge, and we go now.",
+     "id": null,
+     "text": "Morten will lead everyone up and over by the ridge path, the long way round, to reach the shed over dry ground, and they go now",
+     "kind": "plan",
+     "status": "open",
+     "recall_at": "loc.raft_shallows.shed_at_the_raft_shallows",
+     "resolution": null,
+     "who": [
+      "pc",
+      "npc.personeel_woman",
+      "npc.ewan_birtwhistle",
+      "npc.morten_lockwood",
+      "npc.ilse"
+     ],
+     "type": "thread",
+     "seq": 6
+    },
+    "rule": "plan_evidence",
+    "reason": "a plan rests on the words of one of its people here, or of the one passing it on (said, copied from the reply)"
+   }
+  }
+ ]
+}

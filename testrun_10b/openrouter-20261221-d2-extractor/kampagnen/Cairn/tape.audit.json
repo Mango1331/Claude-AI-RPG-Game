@@ -1,0 +1,138 @@
+{
+ "report": {
+  "campaign": "4a158502-2868-47e5-83b7-c51ffad8aaf1",
+  "complete": false,
+  "steps": 94,
+  "local": 85,
+  "inputs": 22,
+  "elapsedMs": 965464,
+  "text": 0,
+  "ui": 94,
+  "issues": [
+   {
+    "step": 13,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 18,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   }
+  ],
+  "quests": [],
+  "byRole": {
+   "player": {
+    "calls": 94,
+    "tokens": 0,
+    "usd": 0,
+    "ms": 391306
+   },
+   "narrator": {
+    "calls": 7,
+    "tokens": 42946,
+    "usd": 0.0025492279999999997,
+    "ms": 124980
+   },
+   "extract": {
+    "calls": 7,
+    "tokens": 53826,
+    "usd": 0.0032742279999999997,
+    "ms": 135480
+   },
+   "comment": {
+    "calls": 2,
+    "tokens": 1037,
+    "usd": 0.000086012,
+    "ms": 17635
+   },
+   "forge": {
+    "calls": 1,
+    "tokens": 540,
+    "usd": 0.000052358,
+    "ms": 3789
+   }
+  },
+  "totals": {
+   "calls": 111,
+   "tokens": 98349,
+   "usd": 0.005961825999999999
+  },
+  "events": {
+   "campaign.started": 1,
+   "turn.begun": 19,
+   "creation.class_selected": 1,
+   "outcome.recorded": 18,
+   "creation.completed": 1,
+   "cmd.interpreted": 8,
+   "place.created": 6,
+   "intent.set": 4,
+   "cmd.resolved": 8,
+   "pulse.rolled": 4,
+   "scene.moved": 5,
+   "place.updated": 9,
+   "time.advanced": 10,
+   "entity.created": 7,
+   "fact.asserted": 12,
+   "entity.updated": 23,
+   "delta.rejected": 2,
+   "thread.set": 4,
+   "memory.recorded": 9,
+   "pulse.outcome": 4,
+   "extract.applied": 7,
+   "check.recorded": 3,
+   "dungeon.established": 1,
+   "dungeon.booked": 8,
+   "dungeon.ahead": 3,
+   "link.set": 3,
+   "dungeon.part": 3,
+   "scene.entered": 3,
+   "dungeon.slot": 2,
+   "scene.position": 3,
+   "scene.awareness": 6,
+   "encounter.started": 2,
+   "resource.changed": 16,
+   "ammo.loaded": 1,
+   "encounter.updated": 6,
+   "entity.status": 3,
+   "knowledge.gained": 4,
+   "xp.changed": 2,
+   "level.up": 4,
+   "skill.progress": 3,
+   "growth.noted": 2,
+   "career.recorded": 2,
+   "encounter.ended": 2,
+   "dungeon.gear_checked": 1,
+   "object.created": 8,
+   "stat.assigned": 6,
+   "scene.concealed": 2,
+   "dungeon.resource": 1,
+   "growth.evidence": 1,
+   "dungeon.cleared": 1,
+   "growth.offered": 1,
+   "decision.opened": 1,
+   "passive.defined": 1,
+   "passive.gained": 1,
+   "growth.decided": 1,
+   "decision.closed": 1,
+   "object.consumed": 1,
+   "item.changed": 1,
+   "item.equipped": 1
+  },
+  "revision": "085f3ff86932a96d716e48d7e1db1c9075780a9529c568a817e38b175292fe77",
+  "state": "f193fa8303a6467dd47e2a4c3faa2f585998dc32faecd78845835baeca887b75"
+ },
+ "prefixMatches": true,
+ "prefixMessages": 45,
+ "rawLength": 46,
+ "rawState": "257d373c9d56492ab8ecaf4744f70576a7f12ffa2d5b57b5a98f74a3dbe0aeab",
+ "engine": {
+  "inputs": 22,
+  "replies": 7,
+  "state": "f193fa8303a6467dd47e2a4c3faa2f585998dc32faecd78845835baeca887b75"
+ }
+}

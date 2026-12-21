@@ -1,0 +1,314 @@
+{
+ "case": "Grove30",
+ "mode": "L8",
+ "run": "Grove",
+ "M": 30,
+ "S": 52,
+ "lines": [
+  88,
+  89
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "needs-retry",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "uncommitted": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840430-HbSD8YhsEi71Y6WdeWYC",
+   "engine": "1e31af503be52da8e07f227a1dcb011faa6a8cdcb5cdd5883f1638e072bf2d4f",
+   "sent": "1e31af503be52da8e07f227a1dcb011faa6a8cdcb5cdd5883f1638e072bf2d4f",
+   "maxTokens": 4000,
+   "sentMaxTokens": 8000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 86990,
+   "finish": "length"
+  }
+ ],
+ "recordedSha256": "c98e1e513e84474a180e8e9b114506f9b20879360ce39d79e92fbc29eeb213dc",
+ "retry": {
+  "file": "retry/Grove30.json",
+  "purpose": "extract_emergency",
+  "reason": "not-supplied"
+ },
+ "player": "\"With you, Edric. Let us get you to your children.\" I lead him back to the mill on the sunny road and listen to his story as we walk.",
+ "actions": "1. GOES — to mill bridge: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\nPEOPLE OF mill bridge (known there; when the story shows people of that place, these are they, by these ids, not new persons; presence only as the story shows it):\n- npc.miller — miller, broad woman in leathers; shared: \"The miller watched the gander lead the flock off the planks to the meal shed and her…\"; away; last seen at mill bridge; may or may not be here now\n- npc.goose_girl — child, girl minding the geese at the mill bridge; away; last seen at mill bridge; may or may not be here now\nTHE ROAD — 45 min to mill bridge on this leg. No visits or discoveries en route. Quiet journey. Carry him through without interruption.\nGO 1: loc.alderwatch.umland.mill_bridge.",
+ "reply": "Edric walked like a man who knew every plank and puddle of the road, and he talked the way he worked — in steady pulls.\n\n\"Geese are ours. Girl minds them, boy minds the girl. Morning path, noon bell, four years.\" He spat, not at anything. \"Two evenings back I heard her call from the trees past the orchard — 'Papa's Tallow,' clear as church. I went in with a lantern and found deer tracks and cold air. She'd been in her cot the whole while. I told myself the river echo'd moved it.\" His jaw worked. \"It learned her off my own yard, likely. She calls it across the casks.\"\n\nTheir mother he did not offer, and Alaric did not ask.\n\nThe mill came up at the quarter past, wheel knocking, and the meal shed stood open to the sun with the geese ranked outside it. The miller leaned on her hooked pole in the doorway, and Ada Tallow saw her father first and hit him at a dead run, the boy a stride behind. He took them both around the middle and went down half a knee under it.\n\n\"Right,\" the miller said, over the noise. \"There's your noon wherry paid for.\"\n\nAcross the wide meadow, at the orchard's shaded edge, something pale stood where the sun stopped — two fingers folding, thumb up, patient as a man memorizing.",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "43e22fa44411c161a0aaf96045fcc349fca4a30c1d750d4e0bc94ae8d5dea805",
+  "turn": 14,
+  "clock": {
+   "minute": 638
+  },
+  "scene": {
+   "at": "loc.alderwatch.marns_yard",
+   "place": "Marn's yard",
+   "present": [
+    "pc",
+    "npc.edric_tallow",
+    "npc.colby"
+   ],
+   "positions": {
+    "npc.edric_tallow": {
+     "band": "ENGAGED",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "npc.edric_tallow": "aware"
+   },
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.edric_tallow": "Edric Tallow",
+   "npc.colby": "Colby"
+  },
+  "attackTargetHere": [
+   "npc.edric_tallow",
+   "npc.colby"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "armor": "starter_light_robes",
+    "weapon": "starter_runebook"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {
+   "npc.voice_lure": "hold"
+  },
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "travel",
+   "leg": 1,
+   "eligible": true,
+   "frame": "travel",
+   "phase": "day",
+   "p": 14,
+   "roll": 54.46,
+   "misses": 2,
+   "open": false,
+   "kind": null,
+   "road": {
+    "minutes": 45,
+    "site": {
+     "after": 3,
+     "type": "wild",
+     "phase": "day",
+     "kind": null
+    },
+    "before": []
+   },
+   "halt": false,
+   "passing": false,
+   "hint": {
+    "src": "C",
+    "type": "agenda",
+    "key": "agenda:npc.edric_tallow@c8ac20e5"
+   }
+  },
+  "known": {
+   "npc.farmer_orchard": {
+    "label": "Farmer",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.voice_lure": {
+    "label": "Cracked Man's Voice Crying For Help, Dri",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.creaturelure_shape": {
+    "label": "Low-Meadow Lure A",
+    "status": "alive"
+   },
+   "npc.goose_kids_1": {
+    "label": "Goose Herders A",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.goose_kids_2": {
+    "label": "Goose Herders B",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.credeer_meadow_1": {
+    "label": "Red Deer A",
+    "status": "alive"
+   },
+   "mon.credeer_meadow_2": {
+    "label": "Red Deer B",
+    "status": "alive"
+   },
+   "mon.credeer_meadow_3": {
+    "label": "Red Deer C",
+    "status": "alive"
+   },
+   "mon.credeer_meadow_4": {
+    "label": "Red Deer D",
+    "status": "alive"
+   },
+   "npc.miller": {
+    "label": "Miller",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.goose_girl": {
+    "label": "Child",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.old_kest": {
+    "label": "Old Kest",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.edric_tallow": {
+    "label": "Edric Tallow",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.crecider_vole_road": {
+    "label": "Cider Vole A",
+    "status": "alive"
+   },
+   "npc.colby": {
+    "label": "Colby",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {}
+ },
+ "after": {
+  "sha256": "43e22fa44411c161a0aaf96045fcc349fca4a30c1d750d4e0bc94ae8d5dea805",
+  "turn": 14,
+  "clock": {
+   "minute": 638
+  },
+  "scene": {
+   "at": "loc.alderwatch.marns_yard",
+   "place": "Marn's yard",
+   "present": [
+    "pc",
+    "npc.edric_tallow",
+    "npc.colby"
+   ],
+   "positions": {
+    "npc.edric_tallow": {
+     "band": "ENGAGED",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "npc.edric_tallow": "aware"
+   },
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.edric_tallow": "Edric Tallow",
+   "npc.colby": "Colby"
+  },
+  "attackTargetHere": [
+   "npc.edric_tallow",
+   "npc.colby"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "armor": "starter_light_robes",
+    "weapon": "starter_runebook"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {
+   "npc.voice_lure": "hold"
+  },
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.edric_tallow",
+   "new": false,
+   "present": true,
+   "name": "Edric Tallow",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "cooper",
+    "the children's father, called papa's tal",
+    "walks them out in the morning and comes ",
+    "npc.edric_tallow"
+   ],
+   "traits": "the children's father, called Papa's Tallow, walks them out in the morning and comes back for them at the noon bell",
+   "sheet": {}
+  },
+  {
+   "id": "npc.colby",
+   "new": false,
+   "present": true,
+   "name": "Colby",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "cooper's boy",
+    "boy at the hoop bench in marn's yard, se"
+   ],
+   "traits": "boy at the hoop bench in Marn's yard, sent to tell Marn the noon casks wait",
+   "sheet": {}
+  }
+ ],
+ "rejected": [],
+ "corrections": [],
+ "extraction": {
+  "status": "pending",
+  "version": "extract-6.6-life"
+ },
+ "events": [],
+ "diff": []
+}

@@ -1,0 +1,45 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Hairstyle · Windswept				10785	8751	0.000000000	
+2		click	Hair color · Copper				2054	101	0.000000000	
+3		click	Clothing · Pine green				1988	202	0.000000000	
+4		click	Armor · Bronze				2188	201	0.000000000	
+5	1	click	Choose Warrior				2643	202	0.000000000	
+6		click	Bell Ward Sword, shield and ring mail. Brace against spells and choose when to hit back.				28610	26797	0.000000000	
+7		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				1996	204	0.000000000	
+8		click	Storm Step 13 STA · ENGAGED · Physical / Melee				1813	201	0.000000000	
+9	3	click	Send selection				9509	7169	0.000000000	
+10		click	Show all travel options on the map				12114	9873	0.000000000	
+11		click	Tumbled Grey				5796	3827	0.000000000	
+12		click	Mossback Rise				6886	5224	0.000000000	
+13		click	Plover Reach				4473	2825	0.000000000	
+14		click	Plan journey · Plover Reach · 70 min				5734	3680	0.000000000	
+15		click	Narrate journey				7450	5323	0.000000000	
+16	5	click	Send action				59081	101	0.000917148	narrator,extract
+17		click	Husk Slime A Unaware				19224	16520	0.000000000	
+18		click	More…				6940	4370	0.000000000	
+19		click	Husk Slime C Hostile				5126	3245	0.000000000	
+20		click	Mark as target				11500	9436	0.000000000	
+21		click	Storm Step				5530	3758	0.000000000	
+22		choose	Secondary action	2			12653	10843	0.000000000	
+23	7	click	Send action				15791	4265	0.000000000	
+24		click	Husk Slime C Spotted Alaric Enemy HP 2/36				8087	5858	0.000000000	
+25		click	Basic Attack				2508	203	0.000000000	
+26	9	click	Send action				12579	307	0.000000000	
+27		click	Cleave				15263	13392	0.000000000	
+28		click	Husk Slime A Spotted Alaric Enemy HP 36/36				12205	10365	0.000000000	
+29	11	click	Send action				11257	101	0.000000000	
+30		click	Husk Slime B Spotted Alaric Enemy HP 17/36				14440	12513	0.000000000	
+31		click	Cleave				2313	201	0.000000000	
+32	13	click	Send action				10184	202	0.000000000	
+33		click	Assign 5 points				12023	9361	0.000000000	
+34		click	Strength increase				7164	5153	0.000000000	
+35		click	Strength increase				2302	102	0.000000000	
+36		click	Endurance increase				2074	201	0.000000000	
+37		click	Endurance increase				2035	101	0.000000000	
+38		click	Agility increase				1990	103	0.000000000	
+39	15	click	Assign points				2890	103	0.000000000	
+40	17	text	I wave to the miller. "Ford is clear. Is it always like this, or has something been fouling your water?" I show her a blob of the gel.				81429	10477	0.001826468	plan,narrator,extract
+41	19	text	"Thank you, Damaris. Let me check that weir before lunch." I follow the bank upstream to the weir, keeping my boots out of the wash.				53706	11813	0.001503624	plan,narrator,extract
+42	21	text	"Help. Damaris has slimes in the leat. Tell me when." I brace the windlass so he can drive that pin home, then check the exposed pond bed.				99860	31635	0.001582764	plan,narrator,extract
+43	23	text	I head along the leat to Theobald’s tannery, my shield ready. I want a look at the source of that steaming wash before I speak to him.				85132	13725	0.001762780	plan,narrator,extract
+44	25	text	"Your wash is killing the river. Shut it off. What changed last week?" I keep the shield between me and the big boar as I call over to the tanner.				78262	24702	0.001643710	plan,narrator,extract

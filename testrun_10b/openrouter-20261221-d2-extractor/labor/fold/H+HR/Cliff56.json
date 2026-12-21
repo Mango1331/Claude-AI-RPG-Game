@@ -1,0 +1,1162 @@
+{
+ "case": "Cliff56",
+ "mode": "H",
+ "retryMode": "HR",
+ "run": "Cliff",
+ "M": 56,
+ "S": 80,
+ "lines": [
+  128,
+  129
+ ],
+ "version": "extract-H",
+ "engineSha256": "4bc651c04c3b711a677f7befda69aa54ef7b0cb56d186c253348d11ee9cecff1",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797841292-skYY2TaiaSCDha0DA0ko",
+   "engine": "0fb1dd5eb13afd941e85cdd14438d32d63db0704348a8b20b065f62a2d185d77",
+   "sent": "0fb1dd5eb13afd941e85cdd14438d32d63db0704348a8b20b065f62a2d185d77",
+   "maxTokens": 6400,
+   "sentMaxTokens": 6400,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 32711,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "a2b8297f6a7b6facd2903ab3f6b323d1ba38b3141e235be53693ac973fb8eea4",
+ "player": "I set down the basket and cup my hands. \"Dakin Smallwood! Wenna has brought you the best eels on the Greywater!\" I listen for an answer.",
+ "actions": "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response.",
+ "reply": "No answer came back. The hiss of the reeds filled the pause, and a moorhen went crying off the far shore, and that was all of it.\n\nWenna pushed off the shed wall and looked at him the way a look can be thrown.\n\n\"Don't hail over that water.\" She nodded at the pale reed islands, neat as shaved. \"Something keeps them stripped, and it keeps them quiet. Folk who shout there get to meet it. Dakin's punt isn't at its mooring, so he's away somewhere with it, and him with ears like a poacher's dog will have heard you anyway.\"\n\nShe went up the planks to the shed. The door hung on its rope; she lifted the loop off the peg, looked inside at the empty salt barrels and the cold hearth, and let the rope fall. \"Gone since yesterday, by the dust. That's not like him, this close to a selling day.\"\n\n\"Nor like him to leave the door on a string, neither.\"\n\nEwan Birtwhistle came up the shore path from the south with his pack still on, not winded this time, walking like a man who had all morning. His companion was not with him. He stopped where the planks met the gravel and looked at the basket of smoked eel with the frank interest of a man pricing it.\n\n\"Heard you over the water, friend. Shouted like a man looking for someone.\" He set his pack down on the boards, settling in. \"I'm after Dakin Smallwood myself. There's a horn been blowing in the fen since first light, and I'll want a boat or a reason. Which of you means to tell me which it was?\"",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "75a4234383ec8df76d996b6c973c6d1c55a925149e6e7d343165c66de335896d",
+  "turn": 25,
+  "clock": {
+   "minute": 1960
+  },
+  "scene": {
+   "at": "loc.raft_shallows",
+   "place": "Raft Shallows",
+   "present": [
+    "pc",
+    "npc.personeel_woman",
+    "mon.creepshingle_crawler",
+    "npc.ewan_birtwhistle"
+   ],
+   "positions": {
+    "npc.personeel_woman": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.creepshingle_crawler": {
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.creepshingle_crawler": "aware",
+    "npc.ewan_birtwhistle": "suspicious"
+   },
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.personeel_woman": "Wenna",
+   "mon.creepshingle_crawler": "Shingle Crawler A",
+   "npc.ewan_birtwhistle": "Ewan Birtwhistle"
+  },
+  "attackTargetHere": [
+   "npc.personeel_woman",
+   "mon.creepshingle_crawler",
+   "npc.ewan_birtwhistle"
+  ],
+  "tacticalHere": [
+   "mon.creepshingle_crawler"
+  ],
+  "pc": {
+   "level": 3,
+   "xp": 240,
+   "gold": 50,
+   "hp": 105,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 1,
+    "obj.loot.scree_adder.venom.f": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2",
+   "mon.crscree_adder_1"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 16,
+   "roll": 42.06,
+   "misses": 1,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.husk_slimes_1": {
+    "label": "Husk Slime A",
+    "status": "dead"
+   },
+   "mon.husk_slimes_2": {
+    "label": "Husk Slime B",
+    "status": "dead"
+   },
+   "npc.woman_shed": {
+    "label": "Horsfall",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.annel": {
+    "label": "Annel",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.crscree_adder_1": {
+    "label": "Scree Adder A",
+    "status": "dead"
+   },
+   "npc.personeel_woman": {
+    "label": "Wenna",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.dakin_smallwood": {
+    "label": "Dakin Smallwood",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "mon.creepshingle_crawler": {
+    "label": "Shingle Crawler A",
+    "status": "alive"
+   },
+   "npc.ewan_birtwhistle": {
+    "label": "Ewan Birtwhistle",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.loot.husk_slime.gel.f": {
+    "name": "F-Rank Husk Slime Gel",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 3
+   },
+   "obj.t22.pale_cast_adder_skin": {
+    "name": "pale cast adder skin",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.skin.f": {
+    "name": "F-Rank Scree Adder Skin",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.fang.f": {
+    "name": "F-Rank Scree Adder Fang",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.loot.scree_adder.venom.f": {
+    "name": "F-Rank Scree Adder Venom Sac",
+    "holder": {
+     "entity": "pc"
+    },
+    "qty": 1
+   },
+   "obj.t44.two_split_eels_and_a_heel_of_dark_bread": {
+    "name": "two split eels and a heel of dark bread",
+    "holder": {
+     "loc": "loc.two_dark_waters.reed_thatched_turf_walled_hut"
+    },
+    "qty": 1
+   },
+   "obj.t44.stoppered_clay_pot_of_salve": {
+    "name": "stoppered clay pot of salve",
+    "holder": {
+     "entity": "npc.personeel_woman"
+    },
+    "qty": 1
+   },
+   "obj.t48.woven_basket_of_split_eel": {
+    "name": "woven basket of split eel",
+    "holder": {
+     "loc": "loc.two_dark_waters.reed_thatched_turf_walled_hut"
+    },
+    "qty": 1
+   },
+   "obj.npc.personeel_woman.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.personeel_woman"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "78a5ab79c7446c3ae848b0452996a21d9e2f216cb3c8cfdaefef1d51dbbd5e5b",
+  "turn": 25,
+  "clock": {
+   "minute": 1965
+  },
+  "scene": {
+   "at": "loc.raft_shallows",
+   "place": "Raft Shallows",
+   "present": [
+    "pc",
+    "npc.personeel_woman",
+    "mon.creepshingle_crawler",
+    "npc.ewan_birtwhistle"
+   ],
+   "positions": {
+    "npc.personeel_woman": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "mon.creepshingle_crawler": {
+     "band": "MEDIUM",
+     "cover": "none"
+    },
+    "npc.ewan_birtwhistle": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {
+    "mon.creepshingle_crawler": "aware",
+    "npc.ewan_birtwhistle": "aware"
+   },
+   "concealed": [],
+   "relevant": [],
+   "threats": []
+  },
+  "handles": {
+   "npc.personeel_woman": "Wenna",
+   "mon.creepshingle_crawler": "Shingle Crawler A",
+   "npc.ewan_birtwhistle": "Ewan Birtwhistle"
+  },
+  "attackTargetHere": [
+   "npc.personeel_woman",
+   "mon.creepshingle_crawler",
+   "npc.ewan_birtwhistle"
+  ],
+  "tacticalHere": [
+   "mon.creepshingle_crawler"
+  ],
+  "pc": {
+   "level": 3,
+   "xp": 240,
+   "gold": 50,
+   "hp": 105,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 1,
+    "obj.loot.scree_adder.venom.f": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   }
+  },
+  "dead": [
+   "mon.husk_slimes_1",
+   "mon.husk_slimes_2",
+   "mon.crscree_adder_1"
+  ],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.personeel_woman",
+   "new": false,
+   "present": true,
+   "name": "Wenna",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "fisher",
+    "broad, grey-streaked woman",
+    "forearms glistening with fish-slime",
+    "gutting knife riding her apron string",
+    "person.eel_woman",
+    "wenna"
+   ],
+   "traits": "broad, grey-streaked woman, forearms glistening with fish-slime, gutting knife riding her apron string",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "mon.creepshingle_crawler",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "creature",
+   "status": "alive",
+   "species": "shingle crawler",
+   "descriptors": [
+    "plates the colour of wet slate",
+    "legs folded",
+    "half-swallowed pike",
+    "mud-crusted",
+    "sleeping on the gravel bar",
+    "creep.shingle_crawler"
+   ],
+   "traits": "plates the colour of wet slate, legs folded, half-swallowed pike, mud-crusted, sleeping on the gravel bar",
+   "sheet": {}
+  },
+  {
+   "id": "npc.ewan_birtwhistle",
+   "new": false,
+   "present": true,
+   "name": "Ewan Birtwhistle",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "traveller",
+    "pack-laden runner",
+    "loose-kneed hurry",
+    "shouts a warning down the valley"
+   ],
+   "traits": "pack-laden runner, loose-kneed hurry, shouts a warning down the valley",
+   "sheet": {}
+  },
+  {
+   "id": "npc.dakin_smallwood",
+   "new": false,
+   "present": false,
+   "name": "Dakin Smallwood",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "trader",
+    "keeps the landing at raft shallows, buys",
+    "npc.dakin_smallwood"
+   ],
+   "traits": "keeps the landing at Raft Shallows, buys smoked eel to ferry downriver, honest about weight and mean about price",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 3,
+   "type": "person.new",
+   "rule": "ambient",
+   "why": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.raft_shallows",
+  "atName": "Raft Shallows",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-H",
+  "ms": 32711,
+  "repaired": false,
+  "deltas": 11,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.dakin_smallwood",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": false,
+     "away": {
+      "where": null
+     },
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 1
+    },
+    {
+     "type": "person",
+     "ref": null,
+     "id": "npc.ewan_birtwhistle",
+     "name": null,
+     "role": null,
+     "trade": null,
+     "desc": null,
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 2
+    },
+    {
+     "type": "person",
+     "ref": "ewan_companion",
+     "id": null,
+     "name": null,
+     "role": "companion",
+     "trade": null,
+     "desc": null,
+     "here": false,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 3
+    },
+    {
+     "who": "npc.ewan_birtwhistle",
+     "band": "SHORT",
+     "cover": "none",
+     "type": "position",
+     "seq": 4
+    },
+    {
+     "who": "npc.ewan_birtwhistle",
+     "level": "aware",
+     "type": "aware",
+     "seq": 5
+    },
+    {
+     "from": "npc.ewan_birtwhistle",
+     "who": "pc",
+     "s": "Ewan Birtwhistle",
+     "p": "seeks",
+     "o": "Dakin Smallwood",
+     "how": "told",
+     "type": "learn",
+     "seq": 6
+    },
+    {
+     "reporter": "npc.personeel_woman",
+     "said": "Gone since yesterday, by the dust. That's not like him, this close to a selling day.",
+     "id": null,
+     "text": "Dakin Smallwood missing since yesterday: punt gone from its mooring, shed cold with empty salt barrels, door left hanging on a string.",
+     "kind": "mystery",
+     "status": "open",
+     "recall_at": "loc.two_dark_waters",
+     "resolution": null,
+     "who": [
+      "npc.dakin_smallwood"
+     ],
+     "type": "thread",
+     "seq": 7
+    },
+    {
+     "reporter": "npc.personeel_woman",
+     "said": "Something keeps them stripped, and it keeps them quiet. Folk who shout there get to meet it.",
+     "id": null,
+     "text": "Something strips the pale reed islands across the water and keeps them quiet; folk who shout over that water get to meet it.",
+     "kind": "threat",
+     "status": "open",
+     "recall_at": "loc.two_dark_waters",
+     "resolution": null,
+     "who": [
+      "pc"
+     ],
+     "type": "thread",
+     "seq": 8
+    },
+    {
+     "reporter": "npc.ewan_birtwhistle",
+     "said": "There's a horn been blowing in the fen since first light",
+     "id": null,
+     "text": "A horn has been blowing in the fen since first light.",
+     "kind": "sign",
+     "status": "open",
+     "recall_at": "loc.two_dark_waters",
+     "resolution": null,
+     "who": [
+      "pc"
+     ],
+     "type": "thread",
+     "seq": 9
+    },
+    {
+     "text": "Wenna warned Alaric not to hail over the water: the reed islands are kept stripped and quiet, and those who shout there meet whatever does it.",
+     "who": [
+      "npc.personeel_woman"
+     ],
+     "imp": 8,
+     "regard": null,
+     "type": "memory",
+     "seq": 10
+    },
+    {
+     "during": "scene",
+     "evidence": "Wenna checks the shed, Ewan comes up the shore path and speaks",
+     "minutes": 5,
+     "type": "time",
+     "seq": 11
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 32711,
+    "finish": "stop",
+    "prompt": 6684,
+    "cached": 0,
+    "completion": 3146,
+    "reasoning": 2639
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "entity.updated",
+   "d": {
+    "id": "npc.dakin_smallwood",
+    "set": {
+     "away": {
+      "where": null,
+      "since": 1960
+     }
+    }
+   }
+  },
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "seq": 3,
+     "type": "person.new",
+     "ref": "ewan_companion",
+     "aliases": [],
+     "name": null,
+     "role": "companion",
+     "desc": [],
+     "present": false,
+     "at": null,
+     "home": null,
+     "armed": null,
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "npc.ewan_birtwhistle",
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "npc.ewan_birtwhistle",
+    "level": "aware"
+   }
+  },
+  {
+   "t": "claim.created",
+   "d": {
+    "claim": {
+     "id": "c.t25.m56.d6_3.1",
+     "s": "npc.ewan_birtwhistle",
+     "p": "seeks",
+     "o": "Dakin Smallwood",
+     "truth": "unknown",
+     "source": {
+      "kind": "narration",
+      "msg": 56
+     }
+    }
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "pc",
+    "about": "c.t25.m56.d6_3.1",
+    "stance": "believes",
+    "source": "told:npc.ewan_birtwhistle",
+    "turn": 25,
+    "minute": 1960
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t25.1",
+     "text": "Dakin Smallwood missing since yesterday: punt gone from its mooring, shed cold with empty salt barrels, door left hanging on a string.",
+     "kind": "mystery",
+     "status": "open",
+     "since": {
+      "turn": 25,
+      "minute": 1960
+     },
+     "updated": {
+      "turn": 25,
+      "minute": 1960
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 56
+     },
+     "at": "loc.raft_shallows",
+     "recall_at": "loc.two_dark_waters",
+     "who": [
+      "npc.dakin_smallwood"
+     ],
+     "report": {
+      "text": "Dakin Smallwood missing since yesterday: punt gone from its mooring, shed cold with empty salt barrels, door left hanging on a string.",
+      "by": "npc.personeel_woman",
+      "at": {
+       "turn": 25,
+       "minute": 1960
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 56
+      }
+     }
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t25.2",
+     "text": "Something strips the pale reed islands across the water and keeps them quiet; folk who shout over that water get to meet it.",
+     "kind": "threat",
+     "status": "open",
+     "since": {
+      "turn": 25,
+      "minute": 1960
+     },
+     "updated": {
+      "turn": 25,
+      "minute": 1960
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 56
+     },
+     "at": "loc.raft_shallows",
+     "recall_at": "loc.two_dark_waters",
+     "report": {
+      "text": "Something strips the pale reed islands across the water and keeps them quiet; folk who shout over that water get to meet it.",
+      "by": "npc.personeel_woman",
+      "at": {
+       "turn": 25,
+       "minute": 1960
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 56
+      }
+     }
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t25.3",
+     "text": "A horn has been blowing in the fen since first light.",
+     "kind": "sign",
+     "status": "open",
+     "since": {
+      "turn": 25,
+      "minute": 1960
+     },
+     "updated": {
+      "turn": 25,
+      "minute": 1960
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 56
+     },
+     "at": "loc.raft_shallows",
+     "recall_at": "loc.two_dark_waters",
+     "report": {
+      "text": "A horn has been blowing in the fen since first light.",
+      "by": "npc.ewan_birtwhistle",
+      "at": {
+       "turn": 25,
+       "minute": 1960
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 56
+      }
+     }
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t25.m56.d10_7.1",
+     "turn": 25,
+     "minute": 1960,
+     "text": "Wenna warned {pc} not to hail over the water: the reed islands are kept stripped and quiet, and those who shout there meet whatever does it.",
+     "who": [
+      "npc.personeel_woman"
+     ],
+     "witnesses": [
+      "pc",
+      "npc.personeel_woman"
+     ],
+     "seen": [
+      "pc",
+      "npc.personeel_woman"
+     ],
+     "location": "realm.duskreach",
+     "place": "Raft Shallows",
+     "importance": 8,
+     "kind": "narrated",
+     "msg": 56
+    }
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 5,
+    "why": "narration"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t25.m56.ep",
+     "turn": 25,
+     "minute": 1965,
+     "text": "Raft Shallows: {pc}: \"I set down the basket and cup my hands. \"Dakin Smallwood! Wenna has brought you the best eels on the Greywater!\" I listen for an answer.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.personeel_woman",
+      "mon.creepshingle_crawler",
+      "npc.ewan_birtwhistle"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.duskreach",
+     "place": "Raft Shallows",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 56
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 25,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 3,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-H",
+    "source": "extractor",
+    "ms": 32711,
+    "repaired": false,
+    "deltas": 11,
+    "rejected": 1
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 1960,
+   "after": 1965
+  },
+  {
+   "path": [
+    "entities",
+    "npc.dakin_smallwood",
+    "away"
+   ],
+   "after": {
+    "where": null,
+    "since": 1960
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.ewan_birtwhistle"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "npc.ewan_birtwhistle"
+   ],
+   "before": "suspicious",
+   "after": "aware"
+  },
+  {
+   "path": [
+    "claims",
+    "c.t25.m56.d6_3.1"
+   ],
+   "after": {
+    "id": "c.t25.m56.d6_3.1",
+    "s": "npc.ewan_birtwhistle",
+    "p": "seeks",
+    "o": "Dakin Smallwood",
+    "truth": "unknown",
+    "source": {
+     "kind": "narration",
+     "msg": 56
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "pc",
+    "c.t25.m56.d6_3.1"
+   ],
+   "after": {
+    "who": "pc",
+    "about": "c.t25.m56.d6_3.1",
+    "stance": "believes",
+    "source": "told:npc.ewan_birtwhistle",
+    "turn": 25,
+    "minute": 1960,
+    "previous": null
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "24"
+   ],
+   "after": {
+    "id": "m.t25.m56.d10_7.1",
+    "turn": 25,
+    "minute": 1960,
+    "text": "Wenna warned {pc} not to hail over the water: the reed islands are kept stripped and quiet, and those who shout there meet whatever does it.",
+    "who": [
+     "npc.personeel_woman"
+    ],
+    "witnesses": [
+     "pc",
+     "npc.personeel_woman"
+    ],
+    "seen": [
+     "pc",
+     "npc.personeel_woman"
+    ],
+    "location": "realm.duskreach",
+    "place": "Raft Shallows",
+    "importance": 8,
+    "kind": "narrated",
+    "msg": 56
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "25"
+   ],
+   "after": {
+    "id": "m.t25.m56.ep",
+    "turn": 25,
+    "minute": 1965,
+    "text": "Raft Shallows: {pc}: \"I set down the basket and cup my hands. \"Dakin Smallwood! Wenna has brought you the best eels on the Greywater!\" I listen for an answer.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.personeel_woman",
+     "mon.creepshingle_crawler",
+     "npc.ewan_birtwhistle"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.duskreach",
+    "place": "Raft Shallows",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 56
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t25.1"
+   ],
+   "after": {
+    "id": "thread.t25.1",
+    "text": "Dakin Smallwood missing since yesterday: punt gone from its mooring, shed cold with empty salt barrels, door left hanging on a string.",
+    "kind": "mystery",
+    "status": "open",
+    "since": {
+     "turn": 25,
+     "minute": 1960
+    },
+    "updated": {
+     "turn": 25,
+     "minute": 1960
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 56
+    },
+    "at": "loc.raft_shallows",
+    "recall_at": "loc.two_dark_waters",
+    "who": [
+     "npc.dakin_smallwood"
+    ],
+    "report": {
+     "text": "Dakin Smallwood missing since yesterday: punt gone from its mooring, shed cold with empty salt barrels, door left hanging on a string.",
+     "by": "npc.personeel_woman",
+     "at": {
+      "turn": 25,
+      "minute": 1960
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 56
+     }
+    }
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t25.2"
+   ],
+   "after": {
+    "id": "thread.t25.2",
+    "text": "Something strips the pale reed islands across the water and keeps them quiet; folk who shout over that water get to meet it.",
+    "kind": "threat",
+    "status": "open",
+    "since": {
+     "turn": 25,
+     "minute": 1960
+    },
+    "updated": {
+     "turn": 25,
+     "minute": 1960
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 56
+    },
+    "at": "loc.raft_shallows",
+    "recall_at": "loc.two_dark_waters",
+    "report": {
+     "text": "Something strips the pale reed islands across the water and keeps them quiet; folk who shout over that water get to meet it.",
+     "by": "npc.personeel_woman",
+     "at": {
+      "turn": 25,
+      "minute": 1960
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 56
+     }
+    }
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t25.3"
+   ],
+   "after": {
+    "id": "thread.t25.3",
+    "text": "A horn has been blowing in the fen since first light.",
+    "kind": "sign",
+    "status": "open",
+    "since": {
+     "turn": 25,
+     "minute": 1960
+    },
+    "updated": {
+     "turn": 25,
+     "minute": 1960
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 56
+    },
+    "at": "loc.raft_shallows",
+    "recall_at": "loc.two_dark_waters",
+    "report": {
+     "text": "A horn has been blowing in the fen since first light.",
+     "by": "npc.ewan_birtwhistle",
+     "at": {
+      "turn": 25,
+      "minute": 1960
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 56
+     }
+    }
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "seq": 3,
+     "type": "person.new",
+     "ref": "ewan_companion",
+     "aliases": [],
+     "name": null,
+     "role": "companion",
+     "desc": [],
+     "present": false,
+     "at": null,
+     "home": null,
+     "armed": null,
+     "individual_rank": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null
+    },
+    "rule": "ambient",
+    "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+Iris 1725.0 24 14 2 dead 135 50 50 3 0 2 0 2 0 0
+Pike 1417.0 16 11 2 dead 180 50 50 2 1 1 0 3 0 0
+Wren 2410.0 39 35 5 alive 1245 50 56 6 4 5 1 9 2 2
+Cairn 1030.0 23 23 5 alive 1290 50 50 2 1 2 0 3 0 1
+Fold Counter({('applied', 'False', 'False'): 47, ('applied', 'True', 'False'): 3, ('failed', 'False', 'True'): 1})
+Reject [(('memory.regard', 'regard_evidence'), 9), (('person.new', 'ambient'), 9), (('position', 'world_rule'), 6), (('answer', 'schema'), 5), (('object.move', 'pc_inventory'), 3), (('hostile', 'attack_commitment'), 3), (('thread.change', 'thread_change'), 3), (('regard', 'schema'), 2), (('offer', 'offer'), 2), (('party', 'party_decision'), 2)]
+comment 4 Counter({'stop': 4}) 0.000175336 381.0 149.5 8817.5
+extract 52 Counter({'stop': 52}) 0.029782426 6728.5 1669.5 24174.5
+forge 2 Counter({'stop': 2}) 0.000093788 317.0 182.5 4039.0
+narrator 51 Counter({'stop': 51}) 0.019800654 5833 657 14011
+party_decision 1 Counter({'stop': 1}) 0.000019322 241 50 4624
+plan 21 Counter({'stop': 18, 'length': 3}) 0.013689154 13951 422 8381
+Extract first 51 Counter({'stop': 51}) Counter({'1': 50, '2': 1}) 236 6757 1726 25022
+sites Counter({'base': 7, 'story': 7, 'atlas': 4, 'room': 3, 'camp': 1, 'ruin': 1}) 2
+Iris 13 Alderwatch countryside won ["Boar A"] [1] ["closed"] absent
+Iris 17 Alderwatch countryside won ["Old Boar A"] [1] ["closed"] absent
+Iris 41 the vault under the Walmsley orchards dead ["Robber"] [2] ["open.danger"] absent
+Pike 7 Plover Reach won ["Husk Slime C","Husk Slime A","Husk Slime B"] [1,1,1] ["closed"] absent
+Pike 27 Theobald's Tannery dead ["River Boar A"] [7] ["closed"] absent
+Wren 13 Caelreth won ["Slate Crow A","Slate Crow B","Slate Crow C"] [1,1,1] ["open.danger"] absent
+Wren 23 Caelreth won ["Boar A"] [1] ["closed"] absent
+Wren 31 Slatefold won ["Slate Crow B","Slate Crow A"] [3,1] ["not rolled"] absent
+Wren 43 Meridian Fields won ["Thorn Runner A"] [7] ["not rolled"] absent
+Wren 55 The Bent Survey escaped ["Goblin Shaman A","Boss Plumb","Goblin Raider A"] [6,7,6] ["closed"] absent
+Wren 71 Meridian Fields won ["Pond Beaver A","Pond Beaver B"] [6,5] ["not rolled"] absent
+Cairn 13 part 1 of level 1 won ["Mortar Crab B","Mortar Crab A"] [5,4] ["not rolled"] absent
+Cairn 29 part 3 of level 1 won ["Nine Keys"] [5] ["absent"] absent
+pulse Counter({('absent', False): 57, ('closed', False): 34, ('not rolled', False): 5, ('open.meeting', False): 2, ('open.danger', False): 2, ('open.trace', False): 1, ('open.obstacle', False): 1})
+Iris 13 [[13,"player input"]] I try Flame Lance on Boar A.
+Iris 17 [[17,"player input"]] I try Flame Lance on Old Boar A, then fall back.
+Iris 41 [[41,"player input"]] I try Flame Lance on Robber.
+Pike 7 [[7,"player input"]] I move closer to Husk Slime C, then try Storm St
+Pike 27 [[27,"player input"]] I try Storm Step on River Boar A.
+Wren 13 [[13,"player input"]] I try Guarded Cut on Slate Crow A.
+Wren 23 [[23,"player input"]] I move closer to Boar A, then try Guarded Cut on
+Wren 31 [[31,"player input"]] I move closer to Slate Crow B, then try Fan of B
+Wren 43 [[43,"player input"]] I move closer, then try Fan of Blades on Thorn R
+Wren 55 [[55,"player input"]] I move closer, then try Fan of Blades on Goblin 
+Wren 71 [[71,"player input"]] I move closer, then try Fan of Blades on Pond Be
+Cairn 13 [[13,"player input"]] I try Wake Cut on Mortar Crab B.
+Cairn 29 [[29,"player input"]] I move closer to Nine Keys, then try Wake Cut on

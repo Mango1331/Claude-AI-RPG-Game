@@ -1,0 +1,15 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Retreat & negotiation				5982	3344	0.000000000	
+2		click	Surrender				2552	102	0.000000000	
+3		choose	Negotiator	1			5463	2940	0.000000000	
+4		fill	Coin (gold) · available 50	50			3087	201	0.000000000	
+5		fill	F-Rank Old Boar Tusk · available 2	2			2040	101	0.000000000	
+6	43	click	Send action				44673	4199	0.000659944	narrator,extract,extract
+7		click	Tools				5414	2780	0.000000000	
+8	45	text	"Take the fifty and both tusks, then let me go." I hold out the agreed payment, watching his knife.				44338	7836	0.001016124	plan,plan
+9		click	Regenerate last reply in SillyTavern				11569	7901	0.000000000	
+10		click	Read ＋				15481	12274	0.000000000	
+11		click	Toggle classic combat, character and board displays				7490	4787	0.000000000	
+12		click	End negotiations				41912	39052	0.000000000	
+13	47	click	Send action				46613	3240	0.000830496	narrator,extract
+14		stop					9147	7246	0.000000000	

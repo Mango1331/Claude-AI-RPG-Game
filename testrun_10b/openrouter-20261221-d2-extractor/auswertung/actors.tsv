@@ -1,0 +1,50 @@
+run	M	S	id	entity	label	species	anchor	source	why	population	site	slot	birthPlace	messagePulse	turnPulse	firstLivingPresentM	firstLivingPulse	level	rank	type	finalStatus	fights
+Iris	6	15	npc.mancooper	npc	npc.mancooper			narration				{}	Alderwatch countryside	closed	closed	6	closed				alive	[]
+Iris	6	15	mon.volesmall	creature	cider vole	cider vole	rat	narration				{}	Alderwatch countryside	closed	closed	6	closed	3	F	normal	alive	[]
+Iris	8	17	npc.settle_a	npc	npc.settle_a			narration				{}	Alderwatch countryside	open.meeting	open.meeting	8	open.meeting				alive	[]
+Iris	8	17	npc.settle_b	npc	npc.settle_b			narration				{}	Alderwatch countryside	open.meeting	open.meeting	8	open.meeting				alive	[]
+Iris	12	21	mon.boar_yearling	creature	boar	boar	boar	narration				{}	Alderwatch countryside	closed	closed	12	closed	1	F	normal	dead	"[""enc.t7""]"
+Iris	16	27	mon.old_boar	creature	old boar	old boar	boar	narration				{}	Alderwatch countryside	closed	closed	16	closed	1	F	normal	dead	"[""enc.t9""]"
+Iris	30	60	npc.ferrywoman	npc	npc.ferrywoman			narration				{}	the ford	closed	closed	30	closed				alive	[]
+Iris	34	64	npc.walmsley_steward	npc	Hilliard			narration				{}	Walmsley orchards	closed	closed	34	closed				alive	[]
+Iris	36	65	npc.nephew	npc	Gervase							{}	Walmsley orchards	closed	closed	38	closed				alive	[]
+Iris	40	70	npc.robber_shaft	npc	npc.robber_shaft			narration				{}	the vault under the Walmsley orchards	open.danger	open.danger	40	open.danger	2			alive	"[""enc.t20""]"
+Pike	6	16	npc.toll_collector	npc	npc.toll_collector							{}	Plover Reach	closed	closed						alive	[]
+Pike	6	16	npc.woodcutter	npc	npc.woodcutter							{}	Plover Reach	closed	closed						alive	[]
+Pike	6	16	mon.pack_mule	creature	mule	mule	horse	narration				{}	Plover Reach	closed	closed						alive	[]
+Pike	6	16	npc.mill_woman	npc	Damaris Keeling			narration				{}	Plover Reach	closed	closed	6	closed				alive	[]
+Pike	6	16	mon.husk_slimes_1	creature	husk slime	husk slime	slime	narration				{}	Plover Reach	closed	closed	6	closed	1	F	normal	dead	"[""enc.t4""]"
+Pike	6	16	mon.husk_slimes_2	creature	husk slime	husk slime	slime	narration				{}	Plover Reach	closed	closed	6	closed	1	F	normal	dead	"[""enc.t4""]"
+Pike	6	16	mon.husk_slimes_3	creature	husk slime	husk slime	slime	narration				{}	Plover Reach	closed	closed	6	closed	1	F	normal	dead	"[""enc.t4""]"
+Pike	20	41	npc.fergal_sutter	npc	Fergal Sutter			narration				{}	the weir upstream	closed	closed	20	closed				alive	[]
+Pike	24	43	mon.boar_big	creature	river boar	river boar	boar	narration				{}	Theobald's Tannery	closed	closed	24	closed	7	F	normal	alive	"[""enc.t13""]"
+Pike	24	43	mon.boar_small	creature	river boar	river boar	boar	narration				{}	Theobald's Tannery	closed	closed	24	closed	5	F	normal	alive	[]
+Pike	24	43	npc.tannery_master	npc	Theobald Falkner			narration				{}	Theobald's Tannery	closed	closed	24	closed				alive	[]
+Pike	26	44	npc.orvald	npc	Orvald			narration				{}	Theobald's Tannery	closed	closed	26	closed				alive	[]
+Pike	32	54	npc.josse	npc	Josse							{}	Theobald's Tannery	absent	absent						alive	[]
+Wren	8	19	npc.mirabel_farrow	npc	Mirabel Farrow			narration				{}	Mirabel Farrow's apothecary	closed	closed	8	closed				alive	[]
+Wren	12	29	mon.slate_crow_pair_1	creature	slate crow	slate crow	raptor	narration				{}	Caelreth	open.danger	open.danger	12	open.danger	1	F	normal	dead	"[""enc.t7""]"
+Wren	12	29	mon.slate_crow_pair_2	creature	slate crow	slate crow	raptor	narration				{}	Caelreth	open.danger	open.danger	12	open.danger	1	F	normal	dead	"[""enc.t7""]"
+Wren	12	29	mon.slate_crow_diver	creature	slate crow	slate crow	raptor	narration				{}	Caelreth	open.danger	open.danger	12	open.danger	1	F	normal	dead	"[""enc.t7""]"
+Wren	20	44	npc.hunter_older	npc	npc.hunter_older			narration				{}	Caelreth	open.meeting	open.meeting	20	open.meeting				alive	[]
+Wren	20	44	npc.hunter_younger	npc	npc.hunter_younger			narration				{}	Caelreth	open.meeting	open.meeting	20	open.meeting				alive	[]
+Wren	22	45	mon.wounded_sow	creature	boar	boar	boar	narration				{}	Caelreth	closed	closed	22	closed	1	F	normal	dead	"[""enc.t11""]"
+Wren	22	45	npc.child_gap	npc	npc.child_gap			narration				{}	Caelreth	closed	closed	22	closed				alive	[]
+Wren	29	59	mon.foray.14	creature	slate crow	slate crow	raptor	engine	wild hunt	loc.slatefold#slate crow		{}	Slatefold	absent	not rolled	29	not rolled	1	F	normal	dead	"[""enc.t15""]"
+Wren	29	59	mon.foray.14_2	creature	slate crow	slate crow	raptor	engine	wild hunt	loc.slatefold#slate crow		{}	Slatefold	absent	not rolled	29	not rolled	3	F	normal	dead	"[""enc.t15""]"
+Wren	30	59	npc.exchange_woman	npc	Agatha Stockdale							{}	Slatefold	not rolled	not rolled	36	closed				alive	[]
+Wren	30	59	npc.m_farrow	npc	M. Farrow							{}	Slatefold	not rolled	not rolled						alive	[]
+Wren	41	90	mon.foray.19	creature	thorn runner	thorn runner	raptor	engine	wild hunt	loc.star_basin.meridian_fields#thorn runner		{}	Meridian Fields	absent	not rolled	41	not rolled	7	F	normal	dead	"[""enc.t20""]"
+Wren	41	90	npc.foray.19	npc	Wynne			engine	skirmish			{}	Meridian Fields	absent	not rolled	41	not rolled	7			alive	[]
+Wren	51	115	mon.camp.cael_09c	creature	Boss Plumb	goblin raider	goblin	engine	encampment		loc.camp.cael_09c	{}	Meridian Fields	closed	closed	54	closed	7	F	elite	alive	"[""enc.t24""]"
+Wren	51	115	mon.camp.cael_09c_2	creature	goblin raider	goblin raider	goblin	engine	encampment		loc.camp.cael_09c	{}	Meridian Fields	closed	closed	54	closed	6	F	normal	alive	"[""enc.t24""]"
+Wren	51	115	mon.camp.cael_09c_3	creature	goblin shaman	goblin shaman	goblin_shaman	engine	encampment		loc.camp.cael_09c	{}	Meridian Fields	closed	closed	54	closed	6	F	normal	alive	"[""enc.t24""]"
+Wren	69	153	mon.foray.31	creature	pond beaver	pond beaver	rat	engine	wild hunt	loc.star_basin.meridian_fields#pond beaver		{}	Meridian Fields	absent	not rolled	69	not rolled	6	F	normal	dead	"[""enc.t32""]"
+Wren	69	153	mon.foray.31_2	creature	pond beaver	pond beaver	rat	engine	wild hunt	loc.star_basin.meridian_fields#pond beaver		{}	Meridian Fields	absent	not rolled	69	not rolled	5	F	normal	dead	"[""enc.t32""]"
+Cairn	6	13	npc.drover	npc	npc.drover							{}	Shining Run	closed	closed						alive	[]
+Cairn	6	13	mon.drovercows_1	creature	cow	cow	horse	narration				{}	Shining Run	closed	closed						alive	[]
+Cairn	6	13	mon.drovercows_2	creature	cow	cow	horse	narration				{}	Shining Run	closed	closed						alive	[]
+Cairn	6	13	mon.drovercows_3	creature	cow	cow	horse	narration				{}	Shining Run	closed	closed						alive	[]
+Cairn	12	20	mon.ruin_6589bb8c_c1_l1_e1_1	creature	mortar crab	mortar crab	arthropod	narration				"{""dungeon"":""loc.ruin_6589bb8c"",""cycle"":1,""floor"":1,""id"":""scouts"",""role"":""minion"",""instance"":""l1c1""}"	part 1 of level 1	not rolled	not rolled	12	not rolled	4	F	normal	dead	"[""enc.t7""]"
+Cairn	12	20	mon.ruin_6589bb8c_c1_l1_e1_2	creature	mortar crab	mortar crab	arthropod	narration				"{""dungeon"":""loc.ruin_6589bb8c"",""cycle"":1,""floor"":1,""id"":""scouts"",""role"":""minion"",""instance"":""l1c1""}"	part 1 of level 1	not rolled	not rolled	12	not rolled	5	F	normal	dead	"[""enc.t7""]"
+Cairn	28	53	mon.ruin_6589bb8c_c1_l1_e2	creature	Nine Keys	sluice keeper	skeleton	narration				"{""dungeon"":""loc.ruin_6589bb8c"",""cycle"":1,""floor"":1,""id"":""master"",""role"":""boss"",""instance"":""l1c1""}"	part 3 of level 1	absent	absent	28	absent	5	F	boss	dead	"[""enc.t14""]"

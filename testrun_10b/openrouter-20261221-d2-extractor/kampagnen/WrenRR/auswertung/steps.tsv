@@ -1,0 +1,34 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	5 Points				6349	3735	0.000000000	
+2		click	Agility increase				2566	202	0.000000000	
+3		click	Agility increase				2422	201	0.000000000	
+4		click	Agility increase				2450	101	0.000000000	
+5		click	Endurance increase				2823	241	0.000000000	
+6		click	Endurance increase				2984	306	0.000000000	
+7	45	click	Assign points				4609	209	0.000000000	
+8		click	Party				6055	3852	0.000000000	
+9		click	Wynne				6123	4132	0.000000000	
+10	47	click	Invite selection				8243	104	0.000019322	party_decision
+11		click	Rest				7980	4777	0.000000000	
+12		choose	Rest duration	3			5899	3503	0.000000000	
+13	49	click	Start rest				39842	205	0.000863160	narrator,extract
+14		click	Hunt & scout				9198	6073	0.000000000	
+15		click	Scout the watchfires 30 min · measuring stakes have been sharpened into spears · Lv 4–7 · 2–4 possible				4878	2668	0.000000000	
+16	51	click	Send action				67669	3319	0.001371856	narrator,extract
+17		click	The Bent Survey · reported only · 15 Min. · arrive ≈ Day 2, 05:09 (early morning)				7841	4530	0.000000000	
+18		click	Arrive quietly				6922	4448	0.000000000	
+19	53	click	Send action				50176	202	0.000938636	narrator,extract
+20		click	Goblin Shaman A Suspicious				7107	4452	0.000000000	
+21		click	Mark target				2742	101	0.000000000	
+22		click	Fan of Blades				6350	3032	0.000000000	
+23		choose	Secondary action	2			6428	3013	0.000000000	
+24		click	Goblin Shaman A Suspicious Enemy MEDIUM Anchor				4696	311	0.000000000	
+25		click	Narrate round				6680	4390	0.000000000	
+26	55	click	Send action				34452	203	0.000707740	narrator,extract
+27		click	Retreat & negotiation				6692	4028	0.000000000	
+28		click	Retreat together				7379	3016	0.000000000	
+29		click	Tactics for Wynne …				6411	3749	0.000000000	
+30		click	Tactics for Wynne …				7384	4792	0.000000000	
+31		click	Remove				2924	101	0.000000000	
+32		click	Move				3754	202	0.000000000	
+33		click	Sprint away (full turn, two bands)				7054	4276	0.000000000	

@@ -1,0 +1,1142 @@
+{
+ "case": "Sedge16",
+ "mode": "X",
+ "retryMode": "XR",
+ "run": "Sedge",
+ "M": 16,
+ "S": 24,
+ "lines": [
+  42,
+  43
+ ],
+ "version": "extract-X",
+ "engineSha256": "5ee6ae39dc3e585d112fa83e6172d5506a25dd24286618732d612f572be959c4",
+ "status": "applied",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840824-tGIJ4Ny1Pn94LD9BKcHf",
+   "engine": "55a3bc6b7d34b04e46044afccc11ed53dc561c32c2f22608a646d14125402435",
+   "sent": "55a3bc6b7d34b04e46044afccc11ed53dc561c32c2f22608a646d14125402435",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "low",
+   "ms": 12704,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "3f75db2bbc4dd48afde347902bcec072e941bb9f55f6ef47b8071557cd8142e6",
+ "player": "I cross the two logs with my staff for balance and walk uphill toward the smoke, calling a friendly hello when I get within earshot.",
+ "actions": "1. GOES — to the far bank of the stream, a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.\n2. MOVES — to Deep in the woods the smoke's source gives further signs: a faint smell of char on the wind and, just once, the ring of , within the woods at the Alder Vale edge: he stays in the woods at the Alder Vale edge: where the story has him step into a place of it there (a shop, a landmark), he is there; no place beyond the woods at the Alder Vale edge is reached by this step.",
+ "reply": "The trunks took his weight with a green give, and the far bank was a bee-man's ground before anything else — the rag-marked pole, then a row of broken straw hives stacked under a lean-to, their entrances stopped with grass. The path uphill passed cordwood stacked in rings, each ring roofed with bark, and the smell of char thickened until the wood opened on a clearing.\n\nA charcoal mound sat at its centre, earthed over and smoking faintly at the flue, and beside it worked a woman in a leather apron, sleeves rolled, a small hatchet in her fist. She had a watcher's stillness. The axe stopped mid-swing at his voice, and she turned with her whole body, keeping the mound between them.\n\n\"Emeline Hindle,\" she said, in the tone of a woman answering the question she supposed he'd come to ask. \"This is my burn, and the hives below are my late father's. If you're for the chapel, you'll find nothing finished there.\"\n\nShe nodded west, toward the path he'd come by. \"The grave Gavin's digging is for my mother. Come Sunday she lies beside my father, and I'll set the cross myself — I cut it last evening.\" The hatchet came up again, and she nodded once at the flue. \"Sit if you like. A burn wants watching, and a second pair of eyes is no burden.\"",
+ "expectedKeys": {
+  "1": "go"
+ },
+ "before": {
+  "sha256": "ee0e2686baf2ae245268c1a9aa1cb88843b232fd59de1ef64c3ba3f9ca013afd",
+  "turn": 8,
+  "clock": {
+   "minute": 650
+  },
+  "scene": {
+   "at": "loc.the_woods_at_the_alder_vale_edge",
+   "place": "the woods at the Alder Vale edge",
+   "present": [
+    "pc"
+   ],
+   "positions": {},
+   "awareness": {},
+   "concealed": []
+  },
+  "handles": {},
+  "attackTargetHere": [],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arcane_staff_r2",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 19,
+   "roll": 97.24,
+   "misses": 4,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.cider_vole_1": {
+    "label": "Cider Vole A",
+    "status": "alive"
+   }
+  },
+  "objects": {
+   "obj.t8.handcart_with_a_missing_wheel": {
+    "name": "handcart with a missing wheel",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 1
+   },
+   "obj.t10.spade_and_mattock": {
+    "name": "spade and mattock",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 2
+   },
+   "obj.t10.fresh_cut_alder_cross": {
+    "name": "fresh-cut alder cross",
+    "holder": {
+     "loc": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "7de32f5f7abd53ca33d5c5fe75a5f7f2414f6bf6f9c155c4946098e0bf745bfd",
+  "turn": 8,
+  "clock": {
+   "minute": 670
+  },
+  "scene": {
+   "at": "loc.the_woods_at_the_alder_vale_edge.emeline_hindles_charcoal_camp",
+   "place": "Emeline Hindle's charcoal camp",
+   "present": [
+    "pc",
+    "npc.emeline_hindle"
+   ],
+   "positions": {
+    "npc.emeline_hindle": {
+     "band": "SHORT",
+     "cover": "partial"
+    }
+   },
+   "awareness": {
+    "npc.emeline_hindle": "aware"
+   },
+   "concealed": [],
+   "relevant": [
+    "npc.emeline_hindle"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.emeline_hindle": "Emeline Hindle"
+  },
+  "attackTargetHere": [
+   "npc.emeline_hindle"
+  ],
+  "tacticalHere": [
+   "npc.emeline_hindle"
+  ],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arcane_staff_r2",
+    "armor": "starter_light_robes"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [
+  "npc.emeline_hindle",
+  "npc.gavin"
+ ],
+ "joined": [
+  "npc.emeline_hindle"
+ ],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.emeline_hindle",
+   "new": true,
+   "present": true,
+   "name": "Emeline Hindle",
+   "kind": "npc",
+   "status": "alive",
+   "template": "laborer",
+   "descriptors": [
+    "charcoal burner",
+    "leather apron, sleeves rolled",
+    "small hatchet in her fist",
+    "watcher's stillness, keeps the mound bet",
+    "person.emeline_hindle"
+   ],
+   "traits": "leather apron, sleeves rolled, small hatchet in her fist, watcher's stillness, keeps the mound between them",
+   "sheet": {}
+  },
+  {
+   "id": "npc.gavin",
+   "new": true,
+   "present": false,
+   "name": "Gavin",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "grave-digger",
+    "person.gavin_gravedigger"
+   ],
+   "traits": "",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 10,
+   "type": "answer",
+   "rule": "schema",
+   "why": "line 10: answer for step \"2\" that was not asked"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.the_woods_at_the_alder_vale_edge.emeline_hindles_charcoal_camp",
+  "atName": "Emeline Hindle's charcoal camp",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-X",
+  "ms": 12704,
+  "repaired": false,
+  "deltas": 8,
+  "raw": {
+   "expected": {
+    "1": {
+     "with": null,
+     "met": null
+    }
+   },
+   "deltas": [
+    {
+     "type": "place.reported",
+     "place": {
+      "new": {
+       "name": "Emeline Hindle's charcoal camp",
+       "kind": "site",
+       "parent": "loc.the_woods_at_the_alder_vale_edge"
+      }
+     },
+     "by": null,
+     "how": "seen",
+     "where": null,
+     "false": null,
+     "alaric_here": true,
+     "seq": 2
+    },
+    {
+     "type": "person",
+     "ref": "person.emeline_hindle",
+     "id": null,
+     "name": "Emeline Hindle",
+     "role": "charcoal burner",
+     "trade": null,
+     "desc": [
+      "leather apron, sleeves rolled",
+      "small hatchet in her fist",
+      "watcher's stillness, keeps the mound between them"
+     ],
+     "here": true,
+     "away": null,
+     "home": null,
+     "home_change": null,
+     "armed": "small hatchet",
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": true,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 3
+    },
+    {
+     "who": "person.emeline_hindle",
+     "band": "SHORT",
+     "cover": "partial",
+     "type": "position",
+     "seq": 4
+    },
+    {
+     "who": "person.emeline_hindle",
+     "level": "aware",
+     "type": "aware",
+     "seq": 5
+    },
+    {
+     "type": "person",
+     "ref": "person.gavin_gravedigger",
+     "id": null,
+     "name": "Gavin",
+     "role": "grave-digger",
+     "trade": null,
+     "desc": null,
+     "here": false,
+     "away": {
+      "where": null
+     },
+     "home": null,
+     "home_change": null,
+     "armed": null,
+     "individual_rank": null,
+     "count": null,
+     "more": null,
+     "threat": null,
+     "relevant": null,
+     "unseen": null,
+     "distinct_from": null,
+     "returning": null,
+     "seq": 6
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t4.1",
+     "text": "The grave-digger Gavin's second open grave is for Emeline Hindle's mother; come Sunday she lies beside her father, and Emeline will set the cross she cut herself.",
+     "kind": "sign",
+     "status": "open",
+     "resolution": null,
+     "who": null,
+     "type": "thread",
+     "seq": 7
+    },
+    {
+     "reporter": null,
+     "said": null,
+     "id": "thread.t7.1",
+     "text": "The slender pole with the white rag stands on Emeline Hindle's bee-ground at the far bank, beside her late father's stacked hives.",
+     "kind": "sign",
+     "status": "open",
+     "resolution": null,
+     "who": null,
+     "type": "thread",
+     "seq": 8
+    },
+    {
+     "during": "travel",
+     "evidence": "crossing the stream and climbing uphill to the smoke",
+     "minutes": 20,
+     "type": "time",
+     "seq": 9
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 12704,
+    "finish": "stop",
+    "prompt": 4531,
+    "cached": 3264,
+    "completion": 1841,
+    "reasoning": 1386
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "type": "answer",
+     "step": "2",
+     "with": null,
+     "met": [
+      {
+       "who": "person.emeline_hindle",
+       "evidence": "\"Emeline Hindle,\" she said... \"This is my burn, and the hives below are my late father's.\""
+      }
+     ],
+     "seq": 10
+    },
+    "rule": "schema",
+    "reason": "line 10: answer for step \"2\" that was not asked"
+   }
+  },
+  {
+   "t": "place.created",
+   "d": {
+    "place": {
+     "id": "loc.the_woods_at_the_alder_vale_edge.emeline_hindles_charcoal_camp",
+     "name": "Emeline Hindle's charcoal camp",
+     "kind": "site",
+     "parent": "loc.the_woods_at_the_alder_vale_edge",
+     "realm": "realm.valedorn_crown",
+     "tags": [],
+     "by": "reply",
+     "created": {
+      "turn": 8,
+      "minute": 650
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.moved",
+   "d": {
+    "at": "loc.the_woods_at_the_alder_vale_edge.emeline_hindles_charcoal_camp",
+    "location": "realm.valedorn_crown",
+    "place": "Emeline Hindle's charcoal camp",
+    "reset_present": true,
+    "track_history": true
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 15,
+    "why": "travel",
+    "travellers": [
+     "pc"
+    ]
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.emeline_hindle",
+     "kind": "npc",
+     "name": "Emeline Hindle",
+     "descriptors": [
+      "charcoal burner",
+      "leather apron, sleeves rolled",
+      "small hatchet in her fist",
+      "watcher's stillness, keeps the mound bet",
+      "person.emeline_hindle"
+     ],
+     "traits": "leather apron, sleeves rolled, small hatchet in her fist, watcher's stillness, keeps the mound between them",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "created": {
+      "turn": 8,
+      "minute": 665
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 16
+     },
+     "card": {},
+     "template": "laborer"
+    }
+   }
+  },
+  {
+   "t": "scene.entered",
+   "d": {
+    "id": "npc.emeline_hindle",
+    "band": null
+   }
+  },
+  {
+   "t": "scene.tactical",
+   "d": {
+    "id": "npc.emeline_hindle",
+    "relevant": true,
+    "threat": false
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_emeline_hindle.occupation.151b9071.t8",
+     "s": "npc.emeline_hindle",
+     "p": "occupation",
+     "o": "charcoal burner",
+     "since": {
+      "turn": 8,
+      "minute": 665
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 16
+     }
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_emeline_hindle.armed.96edf7b3.t8",
+     "s": "npc.emeline_hindle",
+     "p": "armed",
+     "o": "small hatchet",
+     "since": {
+      "turn": 8,
+      "minute": 665
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 16
+     }
+    }
+   }
+  },
+  {
+   "t": "scene.position",
+   "d": {
+    "id": "npc.emeline_hindle",
+    "band": "SHORT",
+    "cover": "partial"
+   }
+  },
+  {
+   "t": "scene.awareness",
+   "d": {
+    "id": "npc.emeline_hindle",
+    "level": "aware"
+   }
+  },
+  {
+   "t": "entity.created",
+   "d": {
+    "entity": {
+     "id": "npc.gavin",
+     "kind": "npc",
+     "name": "Gavin",
+     "descriptors": [
+      "grave-digger",
+      "person.gavin_gravedigger"
+     ],
+     "traits": "",
+     "status": "alive",
+     "location": "realm.valedorn_crown",
+     "template": "commoner",
+     "met": false
+    }
+   }
+  },
+  {
+   "t": "fact.asserted",
+   "d": {
+    "fact": {
+     "id": "f.npc_gavin.occupation.7585d492.t8",
+     "s": "npc.gavin",
+     "p": "occupation",
+     "o": "grave-digger",
+     "since": {
+      "turn": 8,
+      "minute": 665
+     },
+     "until": null,
+     "visibility": "public",
+     "importance": 0.5,
+     "hard": false,
+     "source": {
+      "kind": "narration",
+      "msg": 16
+     }
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t4.1",
+     "text": "The grave-digger Gavin's second open grave is for Emeline Hindle's mother; come Sunday she lies beside her father, and Emeline will set the cross she cut herself.",
+     "kind": "sign",
+     "status": "open",
+     "since": {
+      "turn": 4,
+      "minute": 615
+     },
+     "updated": {
+      "turn": 8,
+      "minute": 665
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 8
+     },
+     "at": "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel"
+    }
+   }
+  },
+  {
+   "t": "thread.set",
+   "d": {
+    "thread": {
+     "id": "thread.t7.1",
+     "text": "The slender pole with the white rag stands on Emeline Hindle's bee-ground at the far bank, beside her late father's stacked hives.",
+     "kind": "sign",
+     "status": "open",
+     "since": {
+      "turn": 7,
+      "minute": 650
+     },
+     "updated": {
+      "turn": 8,
+      "minute": 665
+     },
+     "source": {
+      "kind": "narration",
+      "msg": 14
+     },
+     "at": "loc.the_woods_at_the_alder_vale_edge",
+     "recall_at": "loc.the_woods_at_the_alder_vale_edge"
+    }
+   }
+  },
+  {
+   "t": "time.advanced",
+   "d": {
+    "minutes": 5,
+    "why": "narration"
+   }
+  },
+  {
+   "t": "knowledge.gained",
+   "d": {
+    "who": "npc.emeline_hindle",
+    "about": "f.pc.appearance",
+    "stance": "knows",
+    "source": "witnessed",
+    "turn": 8,
+    "minute": 670
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t8.seen.npc.emeline_hindle",
+     "turn": 8,
+     "minute": 670,
+     "text": "first saw {pc} at Emeline Hindle's charcoal camp",
+     "who": [
+      "npc.emeline_hindle",
+      "pc"
+     ],
+     "witnesses": [
+      "npc.emeline_hindle"
+     ],
+     "seen": [
+      "npc.emeline_hindle"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "Emeline Hindle's charcoal camp",
+     "importance": 4,
+     "kind": "meeting"
+    }
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t8.m16.ep",
+     "turn": 8,
+     "minute": 670,
+     "text": "Emeline Hindle's charcoal camp: {pc}: \"I cross the two logs with my staff for balance and walk uphill toward the smoke, calling a friendly hello when I get within earshot.\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.emeline_hindle"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.valedorn_crown",
+     "place": "Emeline Hindle's charcoal camp",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 16
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 8,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 2,
+     "npc_reentries": 0,
+     "persons": 2,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 1,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-X",
+    "source": "extractor",
+    "ms": 12704,
+    "repaired": false,
+    "deltas": 8,
+    "rejected": 1,
+    "moves": {
+     "alaric_here": 1
+    }
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "clock",
+    "minute"
+   ],
+   "before": 650,
+   "after": 670
+  },
+  {
+   "path": [
+    "entities",
+    "npc.emeline_hindle"
+   ],
+   "after": {
+    "id": "npc.emeline_hindle",
+    "kind": "npc",
+    "name": "Emeline Hindle",
+    "descriptors": [
+     "charcoal burner",
+     "leather apron, sleeves rolled",
+     "small hatchet in her fist",
+     "watcher's stillness, keeps the mound bet",
+     "person.emeline_hindle"
+    ],
+    "traits": "leather apron, sleeves rolled, small hatchet in her fist, watcher's stillness, keeps the mound between them",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "created": {
+     "turn": 8,
+     "minute": 665
+    },
+    "source": {
+     "kind": "narration",
+     "msg": 16
+    },
+    "card": {},
+    "template": "laborer"
+   }
+  },
+  {
+   "path": [
+    "entities",
+    "npc.gavin"
+   ],
+   "after": {
+    "id": "npc.gavin",
+    "kind": "npc",
+    "name": "Gavin",
+    "descriptors": [
+     "grave-digger",
+     "person.gavin_gravedigger"
+    ],
+    "traits": "",
+    "status": "alive",
+    "location": "realm.valedorn_crown",
+    "template": "commoner",
+    "met": false
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "place"
+   ],
+   "before": "the woods at the Alder Vale edge",
+   "after": "Emeline Hindle's charcoal camp"
+  },
+  {
+   "path": [
+    "scene",
+    "at"
+   ],
+   "before": "loc.the_woods_at_the_alder_vale_edge",
+   "after": "loc.the_woods_at_the_alder_vale_edge.emeline_hindles_charcoal_camp"
+  },
+  {
+   "path": [
+    "scene",
+    "present",
+    "1"
+   ],
+   "after": "npc.emeline_hindle"
+  },
+  {
+   "path": [
+    "scene",
+    "positions",
+    "npc.emeline_hindle"
+   ],
+   "after": {
+    "band": "SHORT",
+    "cover": "partial"
+   }
+  },
+  {
+   "path": [
+    "scene",
+    "awareness",
+    "npc.emeline_hindle"
+   ],
+   "after": "aware"
+  },
+  {
+   "path": [
+    "scene",
+    "history",
+    "3"
+   ],
+   "after": "loc.the_woods_at_the_alder_vale_edge"
+  },
+  {
+   "path": [
+    "scene",
+    "since",
+    "npc.emeline_hindle"
+   ],
+   "after": 8
+  },
+  {
+   "path": [
+    "scene",
+    "relevant"
+   ],
+   "after": [
+    "npc.emeline_hindle"
+   ]
+  },
+  {
+   "path": [
+    "scene",
+    "threats"
+   ],
+   "after": []
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_emeline_hindle.occupation.151b9071.t8"
+   ],
+   "after": {
+    "id": "f.npc_emeline_hindle.occupation.151b9071.t8",
+    "s": "npc.emeline_hindle",
+    "p": "occupation",
+    "o": "charcoal burner",
+    "since": {
+     "turn": 8,
+     "minute": 665
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 16
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_emeline_hindle.armed.96edf7b3.t8"
+   ],
+   "after": {
+    "id": "f.npc_emeline_hindle.armed.96edf7b3.t8",
+    "s": "npc.emeline_hindle",
+    "p": "armed",
+    "o": "small hatchet",
+    "since": {
+     "turn": 8,
+     "minute": 665
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 16
+    }
+   }
+  },
+  {
+   "path": [
+    "facts",
+    "f.npc_gavin.occupation.7585d492.t8"
+   ],
+   "after": {
+    "id": "f.npc_gavin.occupation.7585d492.t8",
+    "s": "npc.gavin",
+    "p": "occupation",
+    "o": "grave-digger",
+    "since": {
+     "turn": 8,
+     "minute": 665
+    },
+    "until": null,
+    "visibility": "public",
+    "importance": 0.5,
+    "hard": false,
+    "source": {
+     "kind": "narration",
+     "msg": 16
+    }
+   }
+  },
+  {
+   "path": [
+    "knowledge",
+    "npc.emeline_hindle"
+   ],
+   "after": {
+    "f.pc.appearance": {
+     "who": "npc.emeline_hindle",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 8,
+     "minute": 670,
+     "previous": null
+    }
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "5"
+   ],
+   "after": {
+    "id": "m.t8.seen.npc.emeline_hindle",
+    "turn": 8,
+    "minute": 670,
+    "text": "first saw {pc} at Emeline Hindle's charcoal camp",
+    "who": [
+     "npc.emeline_hindle",
+     "pc"
+    ],
+    "witnesses": [
+     "npc.emeline_hindle"
+    ],
+    "seen": [
+     "npc.emeline_hindle"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "Emeline Hindle's charcoal camp",
+    "importance": 4,
+    "kind": "meeting"
+   }
+  },
+  {
+   "path": [
+    "memories",
+    "6"
+   ],
+   "after": {
+    "id": "m.t8.m16.ep",
+    "turn": 8,
+    "minute": 670,
+    "text": "Emeline Hindle's charcoal camp: {pc}: \"I cross the two logs with my staff for balance and walk uphill toward the smoke, calling a friendly hello when I get within earshot.\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.emeline_hindle"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.valedorn_crown",
+    "place": "Emeline Hindle's charcoal camp",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 16
+   }
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t4.1",
+    "text"
+   ],
+   "before": "The lone grave-digger, heavy on his right heel, has dug a second open grave beside the old mound and carted off toward Alderwatch along the road",
+   "after": "The grave-digger Gavin's second open grave is for Emeline Hindle's mother; come Sunday she lies beside her father, and Emeline will set the cross she cut herself."
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t4.1",
+    "updated",
+    "turn"
+   ],
+   "before": 5,
+   "after": 8
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t4.1",
+    "updated",
+    "minute"
+   ],
+   "before": 615,
+   "after": 665
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t7.1",
+    "text"
+   ],
+   "before": "On the far bank of the stream a slender pole stands in the brush with a strip of white rag tied to its top — the kind of mark a burner or a bee-man sets to say this way is mine.",
+   "after": "The slender pole with the white rag stands on Emeline Hindle's bee-ground at the far bank, beside her late father's stacked hives."
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t7.1",
+    "updated",
+    "turn"
+   ],
+   "before": 7,
+   "after": 8
+  },
+  {
+   "path": [
+    "threads",
+    "thread.t7.1",
+    "updated",
+    "minute"
+   ],
+   "before": 650,
+   "after": 665
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "type": "answer",
+     "step": "2",
+     "with": null,
+     "met": [
+      {
+       "who": "person.emeline_hindle",
+       "evidence": "\"Emeline Hindle,\" she said... \"This is my burn, and the hives below are my late father's.\""
+      }
+     ],
+     "seq": 10
+    },
+    "rule": "schema",
+    "reason": "line 10: answer for step \"2\" that was not asked"
+   }
+  },
+  {
+   "path": [
+    "places",
+    "loc.the_woods_at_the_alder_vale_edge.emeline_hindles_charcoal_camp"
+   ],
+   "after": {
+    "id": "loc.the_woods_at_the_alder_vale_edge.emeline_hindles_charcoal_camp",
+    "name": "Emeline Hindle's charcoal camp",
+    "kind": "site",
+    "parent": "loc.the_woods_at_the_alder_vale_edge",
+    "realm": "realm.valedorn_crown",
+    "tags": [],
+    "by": "reply",
+    "created": {
+     "turn": 8,
+     "minute": 650
+    }
+   }
+  },
+  {
+   "path": [
+    "social",
+    "since",
+    "npc.emeline_hindle"
+   ],
+   "after": 8
+  },
+  {
+   "path": [
+    "social",
+    "from",
+    "npc.emeline_hindle"
+   ],
+   "after": 665
+  }
+ ]
+}

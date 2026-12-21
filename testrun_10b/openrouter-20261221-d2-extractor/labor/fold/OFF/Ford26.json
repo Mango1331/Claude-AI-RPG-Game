@@ -1,0 +1,14 @@
+{
+ "case": "Ford26",
+ "mode": "OFF",
+ "run": "Ford",
+ "M": 26,
+ "S": 47,
+ "lines": [
+  68,
+  69
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "missing"
+}

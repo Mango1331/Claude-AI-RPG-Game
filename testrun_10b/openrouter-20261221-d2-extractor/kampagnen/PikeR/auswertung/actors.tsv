@@ -1,0 +1,10 @@
+id	name	kind	M	S	at	last	status
+npc.mill_woman		npc	6	0	loc.ashbridge_march.plover_reach	19	alive
+mon.husk_slimes_1		creature	6	0	loc.ashbridge_march.plover_reach	19	dead
+mon.husk_slimes_2		creature	6	0	loc.ashbridge_march.plover_reach	19	dead
+mon.husk_slimes_3		creature	6	0	loc.ashbridge_march.plover_reach	19	dead
+npc.fergal_sutter	Fergal Sutter	npc	20	0	loc.ashbridge_march.plover_reach.the_weir_upstream	23	alive
+mon.boar_big		creature	24	0	loc.ashbridge_march.plover_reach.theobalds_tannery	32	alive
+mon.boar_small		creature	24	0	loc.ashbridge_march.plover_reach.theobalds_tannery	32	alive
+npc.tannery_master		npc	24	0	loc.ashbridge_march.plover_reach.theobalds_tannery	32	alive
+npc.orvald	Orvald	npc	26	0	loc.ashbridge_march.plover_reach.theobalds_tannery	32	alive

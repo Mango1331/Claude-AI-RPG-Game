@@ -1,0 +1,19 @@
+A10 Gegnerzahl 0 → 1
+N6 Gegnerzahl 1 → 0
+N7 Gegnerzahl 1 → 0
+I1 Gegnerzahl 0 → 1
+I2 Gegnerzahl 0 → 1
+I9 Gegnerzahl 1 → 0
+I12 Gegnerzahl 1 → 0
+N10 Gegnerzahl 1 → 0
+N11 Gegnerzahl 1 → 0
+N12 Gegnerzahl 1 → 0
+N13 Gegnerzahl 1 → 0
+N17 Gegnerzahl 1 → 0
+G4 Gegnerzahl 2 → 0
+32 Zusatzpaare mit denselben Texten, Zeilen und Fenstern · Ziel- und Gruppenprüfungen erfolgreich.
+{"level":1,"allWild":392,"dangerous":225,"accepted":28,"places":["vale-02a","vale-02d","vale-14a","cael-04b","dusk-02b","dusk-03b","dusk-11a","dusk-12a","dusk-12c","dusk-13d","ash-03c","ash-03d","ash-07d","ash-09d","ash-10a","ash-11b","ash-11c","fang-01b","fang-01c","fang-04c","fang-05a","fang-05b","fang-10b","fang-11a","nord-07a","nord-07c","nord-09c","sued-08a"]}
+{"level":5,"allWild":392,"dangerous":225,"accepted":67}
+{"level":10,"allWild":392,"dangerous":225,"accepted":113}
+{"level":15,"allWild":392,"dangerous":225,"accepted":204}
+{"level":20,"allWild":392,"dangerous":225,"accepted":219}

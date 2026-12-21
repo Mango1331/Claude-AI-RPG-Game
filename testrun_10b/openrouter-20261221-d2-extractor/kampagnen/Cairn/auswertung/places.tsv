@@ -1,0 +1,8 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.glassmere.verge	public roadside verge outside Glassmere	site	loc.glassmere	content	start	cael-06c	Lantern Edge	0		false
+5	13	loc.mirror_weald	Mirror Weald	region	realm.caelreth	engine	atlas	cael-04	Mirror Weald		visited	false
+5	13	loc.mirror_weald.shining_run	Shining Run	wilderness	loc.mirror_weald	engine	atlas	cael-04c	Shining Run	6	visited	false
+7	16	loc.ruin_6589bb8c	Weeping Arcade of Shining Run	site	loc.mirror_weald.shining_run	engine	engine			10,45	visited	true
+12	20	loc.ruin_6589bb8c.l1_s1	part 1 of level 1	interior	loc.ruin_6589bb8c	dungeon	section			12		false
+24	48	loc.ruin_6589bb8c.l1_s2	part 2 of level 1	interior	loc.ruin_6589bb8c	dungeon	section			24		false
+28	53	loc.ruin_6589bb8c.l1_s3	part 3 of level 1	interior	loc.ruin_6589bb8c	dungeon	section			28		false

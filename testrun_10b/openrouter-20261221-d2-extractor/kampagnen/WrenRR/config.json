@@ -1,0 +1,58 @@
+{
+  "person": "Linn-world-explorer",
+  "city": "Glassmere",
+  "seed": 62842,
+  "class": "Rogue",
+  "maxInputs": 60,
+  "steps": 1001,
+  "localPlayer": true,
+  "maxUsd": 0.434,
+  "maxTokens": 14000000,
+  "maxCalls": 3600,
+  "approved": false,
+  "models": {
+    "narrator": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "plan": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "extract": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "interpret": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "forge": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "forge_repair": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "party_decision": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "comment": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    }
+  },
+  "rawFile": "/workspace/dx/WrenR/tape.jsonl.gz.raw.jsonl",
+  "rawHash": "f5124e8cb49c85d473d61be5896a6fe1277014893dacd403a44101b409466b24",
+  "rawFold": "5936bf6b09e7daddc95622bd77f6910daaf0190c519dce4ff4c120dbb7cad4a3"
+}

@@ -1,0 +1,14 @@
+✔ Hunting grounds · public, ranked, filtered, restricted to visited countries and read only (222.751478ms)
+✔ Hunting grounds · one population must support the requested rank and pack size (0.505712ms)
+✔ Field guide · no camp contents in public directions, no remote or busy drafts (4.607472ms)
+✔ Stage · a discovered camp is a normal travel draft with the established route key (3.310353ms)
+✔ Stage · a newfound Dungeon has a route to its gate, no shortcut to its interior (3.399565ms)
+✔ Hunt & scout · dismiss without sending, then choose the same draft from stage and atlas (1962.354181ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2958.369268

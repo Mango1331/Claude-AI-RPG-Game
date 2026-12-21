@@ -1,0 +1,534 @@
+{
+ "case": "Heath32",
+ "mode": "MIN",
+ "retryMode": "MINR",
+ "run": "Heath",
+ "M": 32,
+ "S": 32,
+ "lines": [
+  65
+ ],
+ "version": "extract-6.6-life",
+ "engineSha256": "1df72b3c255329f78aff3670f569bfaf889e239f464cc0128dd857272d6fc49f",
+ "status": "partial",
+ "checks": {
+  "reload": true,
+  "samePrefix": true,
+  "sameArchivedFold": true,
+  "duplicateBlocked": true,
+  "rereadReplaces": true
+ },
+ "calls": [
+  {
+   "purpose": "extract",
+   "id": "gen-1797840970-KeEYTM2ngXT3fJHQ0b2f",
+   "engine": "79907ee7118eb3c25f12133f5b1eb1a6d36d0d50816ecc27d13b3b0622be82e5",
+   "sent": "79907ee7118eb3c25f12133f5b1eb1a6d36d0d50816ecc27d13b3b0622be82e5",
+   "maxTokens": 4000,
+   "sentMaxTokens": 4000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "minimal",
+   "ms": 70497,
+   "finish": "length"
+  },
+  {
+   "purpose": "extract_emergency",
+   "id": "gen-1797841168-9hM3Ei24KeQP3LHv8xsY",
+   "engine": "e8f897c5e4a222a04fa917473ae7f1b9343fc5943128b60eee52bbef748cb7d6",
+   "sent": "e8f897c5e4a222a04fa917473ae7f1b9343fc5943128b60eee52bbef748cb7d6",
+   "sameRetryRequest": true,
+   "maxTokens": 6000,
+   "sentMaxTokens": 6000,
+   "temperature": 0.1,
+   "sentTemperature": 0.1,
+   "effort": "minimal",
+   "ms": 14840,
+   "finish": "stop"
+  }
+ ],
+ "recordedSha256": "1c88ba09105293e995dfb1c530a1715d28790caa52b1058b3e7c02a9d3addb57",
+ "player": "\"Alaric. I came to see the Beacon and walked these two over the ford.\" I turn to Hobart. \"Shall we settle up for the crossing?\"",
+ "actions": "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response.",
+ "reply": "Hobart unloaded his pack-frame onto a flat stone, worked a hand into a chest pocket inside his shirt, and counted three gold coins into Alaric's palm one at a time, pressing each as if to make it stick. \"Three gold. As agreed at the toll post — a little gold, and my wife said I was tight, so there's a rich man's share in it.\" He shrugged the frame back up. \"Cheap, if it keeps us off whatever's been at the sheep.\"\n\nBertilde touched her staff to the ground in something like a salute and said nothing.\n\nThe sergeant had watched the whole transaction with the flat patience of a man paid to watch things. \"Paid escort,\" he said. \"That's the toll post's doing — Wenna still dealing from her doorway, is she.\" It was not a question. He turned to Alaric. \"Alaric, and bound for the Beacon to see it. Any man can see it burn from three marches off, so you'll be wanting it closer. That's the keeper's ground, not mine, but the ladder's a ladder.\" He scratched the scar on his cheek. \"One thing, since you crossed the ford. The ferryman's boy has been telling folk something's killing sheep up the water. We've had no report come to us, which means either it's nothing or it's something that hasn't been found. If you see anything on your road back — a dead beast, a track, a smell — you come or send here first. The beacon chain runs through us. That's the whole reason we're on this hill.\"\n\nHe stepped back through the wicket and held the door. \"Come in, then. Leave the dogs outside.\"",
+ "expectedKeys": {},
+ "before": {
+  "sha256": "6d27dcd4edeeb4dd36ecf9c8add1c4469f6f86039caee56c17549bc6d83fcde8",
+  "turn": 12,
+  "clock": {
+   "minute": 700
+  },
+  "scene": {
+   "at": "loc.the_marches.harrow_beacon",
+   "place": "Harrow Beacon",
+   "present": [
+    "pc",
+    "npc.hobart_eckley",
+    "npc.bertilde",
+    "npc.harrow_sergeant"
+   ],
+   "positions": {
+    "npc.hobart_eckley": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.bertilde": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.harrow_sergeant"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.hobart_eckley": "Hobart Eckley",
+   "npc.bertilde": "Bertilde",
+   "npc.harrow_sergeant": "Sergeant"
+  },
+  "attackTargetHere": [
+   "npc.hobart_eckley",
+   "npc.bertilde",
+   "npc.harrow_sergeant"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null,
+  "pulse": {
+   "v": 2,
+   "governs": true,
+   "rolled": true,
+   "exposure": "scene",
+   "eligible": true,
+   "frame": "wild",
+   "phase": "day",
+   "p": 23,
+   "roll": 93.83,
+   "misses": 8,
+   "open": false,
+   "kind": null
+  },
+  "known": {
+   "mon.boarsmossback_shallows_1": {
+    "label": "River Boar A",
+    "status": "alive"
+   },
+   "mon.boarsmossback_shallows_2": {
+    "label": "River Boar B",
+    "status": "alive"
+   },
+   "mon.boarsmossback_shallows_3": {
+    "label": "River Boar C",
+    "status": "alive"
+   },
+   "npc.pertollpost_huntress": {
+    "label": "Wenna",
+    "status": "alive",
+    "template": "hunter"
+   },
+   "mon.montollpost_hounds_1": {
+    "label": "Hound A",
+    "status": "alive"
+   },
+   "mon.montollpost_hounds_2": {
+    "label": "Hound B",
+    "status": "alive"
+   },
+   "npc.hobart_eckley": {
+    "label": "Hobart Eckley",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.bertilde": {
+    "label": "Bertilde",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.ford_boy": {
+    "label": "Net-Mender",
+    "status": "alive",
+    "template": "commoner"
+   },
+   "npc.harrow_sergeant": {
+    "label": "Sergeant",
+    "status": "alive",
+    "template": "commoner"
+   }
+  },
+  "objects": {
+   "obj.t8.drowned_water_rat_carcass": {
+    "name": "drowned water-rat carcass",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.t10.snakes_cast_skin": {
+    "name": "snake's cast skin",
+    "holder": {
+     "loc": "loc.ashbridge_march.mossback_rise"
+    },
+    "qty": 1
+   },
+   "obj.npc.hobart_eckley.weapon": {
+    "name": "Improvised tool",
+    "holder": {
+     "entity": "npc.hobart_eckley"
+    },
+    "qty": 1
+   },
+   "obj.npc.bertilde.weapon": {
+    "name": "Walking staff",
+    "holder": {
+     "entity": "npc.bertilde"
+    },
+    "qty": 1
+   }
+  }
+ },
+ "after": {
+  "sha256": "80a407cc52555e3896c8c417fb6061b1ed7a9d5edf35d93945af6546897ca83d",
+  "turn": 12,
+  "clock": {
+   "minute": 700
+  },
+  "scene": {
+   "at": "loc.the_marches.harrow_beacon",
+   "place": "Harrow Beacon",
+   "present": [
+    "pc",
+    "npc.hobart_eckley",
+    "npc.bertilde",
+    "npc.harrow_sergeant"
+   ],
+   "positions": {
+    "npc.hobart_eckley": {
+     "band": "SHORT",
+     "cover": "none"
+    },
+    "npc.bertilde": {
+     "band": "SHORT",
+     "cover": "none"
+    }
+   },
+   "awareness": {},
+   "concealed": [],
+   "relevant": [
+    "npc.harrow_sergeant"
+   ],
+   "threats": []
+  },
+  "handles": {
+   "npc.hobart_eckley": "Hobart Eckley",
+   "npc.bertilde": "Bertilde",
+   "npc.harrow_sergeant": "Sergeant"
+  },
+  "attackTargetHere": [
+   "npc.hobart_eckley",
+   "npc.bertilde",
+   "npc.harrow_sergeant"
+  ],
+  "tacticalHere": [],
+  "pc": {
+   "level": 1,
+   "xp": 0,
+   "gold": 50,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100,
+   "inventory": {
+    "small_pouch": 1
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   }
+  },
+  "dead": [],
+  "pendingCombat": [],
+  "pendingIntents": {},
+  "encounter": null
+ },
+ "added": [],
+ "joined": [],
+ "left": [],
+ "actors": [
+  {
+   "id": "npc.hobart_eckley",
+   "new": false,
+   "present": true,
+   "name": "Hobart Eckley",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "tinker",
+    "broad and bow-legged",
+    "carries a wicker pack-frame of pots, ket"
+   ],
+   "traits": "broad and bow-legged, carries a wicker pack-frame of pots, kettles and wire",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.bertilde",
+   "new": false,
+   "present": true,
+   "name": "Bertilde",
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "tinker",
+    "walks with a staff and canvas satchel",
+    "openly appraising stare"
+   ],
+   "traits": "walks with a staff and canvas satchel, openly appraising stare",
+   "sheet": {
+    "level": 1,
+    "hp": 85,
+    "class": null
+   },
+   "rank": "F"
+  },
+  {
+   "id": "npc.harrow_sergeant",
+   "new": false,
+   "present": true,
+   "name": null,
+   "kind": "npc",
+   "status": "alive",
+   "template": "commoner",
+   "descriptors": [
+    "sergeant",
+    "heavy-set, grey at the temples, a scar l"
+   ],
+   "traits": "heavy-set, grey at the temples, a scar like a stitch down one cheek",
+   "sheet": {}
+  }
+ ],
+ "rejected": [
+  {
+   "seq": 1,
+   "type": "coin.gift",
+   "rule": "schema",
+   "why": "line 1: coin.gift: $.gold: expected integer, got undefined; $.why: expected string, got undefined"
+  }
+ ],
+ "corrections": [],
+ "end": {
+  "at": "loc.the_marches.harrow_beacon",
+  "atName": "Harrow Beacon",
+  "focus": null,
+  "missed": []
+ },
+ "extraction": {
+  "status": "applied",
+  "version": "extract-6.6-life",
+  "ms": 85337,
+  "repaired": false,
+  "partial": true,
+  "dropped": 1,
+  "emergency": true,
+  "recovery": "empty",
+  "deltas": 1,
+  "raw": {
+   "expected": {},
+   "deltas": [
+    {
+     "type": "place.reported",
+     "place": "loc.the_marches.harrow_beacon",
+     "by": null,
+     "how": "seen",
+     "where": null,
+     "false": null,
+     "alaric_here": false,
+     "seq": 2
+    }
+   ]
+  },
+  "llm": [
+   {
+    "purpose": "extract",
+    "ms": 70497,
+    "finish": "length",
+    "prompt": 11275,
+    "cached": 9664,
+    "completion": 4000,
+    "reasoning": 4000
+   },
+   {
+    "purpose": "extract_emergency",
+    "ms": 14840,
+    "finish": "stop",
+    "prompt": 4807,
+    "cached": 64,
+    "completion": 1052,
+    "reasoning": 986
+   }
+  ]
+ },
+ "events": [
+  {
+   "t": "delta.rejected",
+   "d": {
+    "item": {
+     "type": "coin.gift",
+     "from": "npc.hobart_eckley",
+     "amount": 3,
+     "money": {
+      "quote": "\"Three gold. As agreed at the toll post\""
+     },
+     "seq": 1
+    },
+    "rule": "schema",
+    "reason": "line 1: coin.gift: $.gold: expected integer, got undefined; $.why: expected string, got undefined"
+   }
+  },
+  {
+   "t": "memory.recorded",
+   "d": {
+    "memory": {
+     "id": "m.t12.m32.ep",
+     "turn": 12,
+     "minute": 700,
+     "text": "Harrow Beacon: {pc}: \"\"Alaric. I came to see the Beacon and walked these two over the ford.\" I turn to Hobart. \"Shall we settle up for the crossing?\"\"",
+     "who": [
+      "pc"
+     ],
+     "about": [
+      "npc.hobart_eckley",
+      "npc.bertilde",
+      "npc.harrow_sergeant"
+     ],
+     "witnesses": [
+      "pc"
+     ],
+     "seen": [
+      "pc"
+     ],
+     "location": "realm.duskreach",
+     "place": "Harrow Beacon",
+     "importance": 3,
+     "kind": "episode",
+     "msg": 32
+    }
+   }
+  },
+  {
+   "t": "pulse.outcome",
+   "d": {
+    "v": 2,
+    "turn": 12,
+    "rolled": true,
+    "open": false,
+    "kind": null,
+    "narrated": null,
+    "heuristic": true,
+    "persisted": {
+     "threads": 0,
+     "npc_reentries": 0,
+     "persons": 0,
+     "creatures": 0,
+     "features": 0,
+     "objects": 0,
+     "places": 0,
+     "fight": false,
+     "rejected_pulse": 0
+    }
+   }
+  },
+  {
+   "t": "extract.applied",
+   "d": {
+    "version": "extract-6.6-life",
+    "source": "extractor",
+    "ms": 85337,
+    "repaired": false,
+    "deltas": 1,
+    "rejected": 1
+   }
+  }
+ ],
+ "diff": [
+  {
+   "path": [
+    "memories",
+    "14"
+   ],
+   "after": {
+    "id": "m.t12.m32.ep",
+    "turn": 12,
+    "minute": 700,
+    "text": "Harrow Beacon: {pc}: \"\"Alaric. I came to see the Beacon and walked these two over the ford.\" I turn to Hobart. \"Shall we settle up for the crossing?\"\"",
+    "who": [
+     "pc"
+    ],
+    "about": [
+     "npc.hobart_eckley",
+     "npc.bertilde",
+     "npc.harrow_sergeant"
+    ],
+    "witnesses": [
+     "pc"
+    ],
+    "seen": [
+     "pc"
+    ],
+    "location": "realm.duskreach",
+    "place": "Harrow Beacon",
+    "importance": 3,
+    "kind": "episode",
+    "msg": 32
+   }
+  },
+  {
+   "path": [
+    "last",
+    "rejected",
+    "0"
+   ],
+   "after": {
+    "item": {
+     "type": "coin.gift",
+     "from": "npc.hobart_eckley",
+     "amount": 3,
+     "money": {
+      "quote": "\"Three gold. As agreed at the toll post\""
+     },
+     "seq": 1
+    },
+    "rule": "schema",
+    "reason": "line 1: coin.gift: $.gold: expected integer, got undefined; $.why: expected string, got undefined"
+   }
+  }
+ ]
+}

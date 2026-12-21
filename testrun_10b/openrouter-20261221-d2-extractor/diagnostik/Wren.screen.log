@@ -1,0 +1,16 @@
+{
+  m: 8,
+  br: '156.0.8078.79',
+  state: '6e3db8831c2a845e8d626fc17d053a7417ccec96a42dd1e29aea7dea8fdc4f67',
+  viewport: { width: 1400, height: 1000 }
+}
+20 Trade
+21 More Healing Potion
+22 More Stamina Tonic
+{
+  m: 12,
+  br: '156.0.8078.79',
+  state: '05e071feccdaf96881eca78ac73d36353861e9b9da59d7f06de086b001f6a47c',
+  viewport: { width: 1400, height: 1000 }
+}
+{ calls: 0 }

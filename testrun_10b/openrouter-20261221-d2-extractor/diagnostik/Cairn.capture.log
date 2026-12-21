@@ -1,0 +1,6 @@
+Cairn/tape false 94 22 {
+  inputs: 22,
+  replies: 7,
+  state: 'f193fa8303a6467dd47e2a4c3faa2f585998dc32faecd78845835baeca887b75'
+}
+Cairn/auswertung false 46 messages 0 invalid prefixes { calls: 111, tokens: 98349, usd: 0.005961825999999999 }

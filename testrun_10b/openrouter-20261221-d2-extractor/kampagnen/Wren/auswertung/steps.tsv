@@ -1,0 +1,30 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Rogue Basic Attack · AGI · PER				8016	5973	0.000000000	
+2		click	Hairstyle · Windswept				1863	101	0.000000000	
+3		click	Hair color · Raven black				1903	201	0.000000000	
+4		click	Eye color · Hazel				1877	201	0.000000000	
+5		click	Clothing · Pine green				2190	201	0.000000000	
+6		click	Armor · Obsidian				2035	204	0.000000000	
+7	1	click	Choose Rogue				2409	101	0.000000000	
+8		click	Guarded Cut 8 STA · ENGAGED · Physical / Melee				10758	9050	0.000000000	
+9		click	Fan of Blades 10 STA · SHORT · Physical / Area · Area				1828	201	0.000000000	
+10	3	click	Send selection				2388	201	0.000000000	
+11		click	Show all travel options on the map				6407	4625	0.000000000	
+12		click	Close book				4755	2930	0.000000000	
+13		click	Glassmere · public roadside verge outside Glassmere				1802	101	0.000000000	
+14		click	Routes				5265	3618	0.000000000	
+15		click	Glassmere 5 Min.				1971	201	0.000000000	
+16	5	click	Send action				23946	2832	0.000554358	narrator,extract
+17		click	Trade				4941	3216	0.000000000	
+18		click	Close book				5968	4243	0.000000000	
+19	7	text	I follow the market lane to buy healing potions and ask which road a knife hand could earn her keep on.				85511	202	0.001735982	plan,narrator,extract
+20		click	Trade				6993	3888	0.000000000	
+21		click	More Healing Potion				6714	4576	0.000000000	
+22		click	More Stamina Tonic				2296	312	0.000000000	
+23	9	click	Buy · 39 Gold				6345	3142	0.000000000	
+24		click	Close book				7258	3431	0.000000000	
+25		click	Glassmere · Mirabel Farrow's apothecary				2001	101	0.000000000	
+26		click	Hunting grounds				4221	2314	0.000000000	
+27		click	F Slatefold Lv 1–3 · high danger · 145 min pack trails				5238	3284	0.000000000	
+28		click	Plan journey · Slatefold · 145 min				4927	3017	0.000000000	
+29	11	click	Send action				31245	2975	0.000870960	narrator,extract

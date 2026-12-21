@@ -1,0 +1,5 @@
+set -eu
+export SHOT_DIR=/workspace/we/pilot/st/SillyTavern SHOT_PORT=8490
+bash screens PikeR 28,5,4 32,11,10
+bash screens WrenR 30,31,30 42,62,61 44,71,70
+bash screens Iris 20,41,40 36,66,65 42,75,74

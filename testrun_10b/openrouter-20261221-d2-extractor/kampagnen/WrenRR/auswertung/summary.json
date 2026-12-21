@@ -1,0 +1,256 @@
+{
+ "campaign": "e58797c4-c1ac-4031-8902-fdc6f0cd2dcd",
+ "complete": false,
+ "steps": 33,
+ "local": 28,
+ "inputs": 6,
+ "elapsedMs": 355082,
+ "text": 0,
+ "ui": 33,
+ "issues": [
+  {
+   "step": 13,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 26,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 33,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 78474
+  },
+  "party_decision": {
+   "calls": 1,
+   "tokens": 291,
+   "usd": 0.000019322,
+   "ms": 4624
+  },
+  "narrator": {
+   "calls": 4,
+   "tokens": 26796,
+   "usd": 0.0014973399999999998,
+   "ms": 48811
+  },
+  "extract": {
+   "calls": 4,
+   "tokens": 35378,
+   "usd": 0.0023840519999999994,
+   "ms": 95744
+  }
+ },
+ "totals": {
+  "calls": 42,
+  "tokens": 62465,
+  "usd": 0.0039007139999999996
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 24,
+  "creation.class_selected": 1,
+  "outcome.recorded": 24,
+  "creation.completed": 1,
+  "cmd.interpreted": 15,
+  "cmd.resolved": 17,
+  "pulse.rolled": 13,
+  "scene.moved": 9,
+  "place.created": 31,
+  "place.updated": 14,
+  "time.advanced": 18,
+  "memory.recorded": 25,
+  "pulse.outcome": 13,
+  "extract.applied": 16,
+  "intent.set": 10,
+  "entity.created": 17,
+  "scene.entered": 19,
+  "entity.updated": 45,
+  "scene.tactical": 4,
+  "fact.asserted": 21,
+  "delta.rejected": 17,
+  "offer.created": 4,
+  "thread.set": 8,
+  "knowledge.gained": 26,
+  "transaction.completed": 2,
+  "coin.changed": 2,
+  "object.created": 14,
+  "scene.position": 12,
+  "scene.awareness": 27,
+  "encounter.started": 5,
+  "resource.changed": 13,
+  "ammo.loaded": 1,
+  "entity.status": 7,
+  "encounter.updated": 2,
+  "xp.changed": 4,
+  "level.up": 3,
+  "skill.progress": 6,
+  "growth.noted": 3,
+  "career.recorded": 4,
+  "encounter.ended": 4,
+  "stat.assigned": 5,
+  "check.recorded": 6,
+  "claim.created": 5,
+  "object.moved": 5,
+  "overreach.noted": 1,
+  "object.added": 2,
+  "offer.closed": 1,
+  "scene.left": 1,
+  "feature.set": 3,
+  "helper.agreement": 1,
+  "skill.defined": 1,
+  "entity.sheet_set": 1,
+  "item.changed": 2,
+  "party.agreement": 1,
+  "party.member": 1,
+  "item.equipped": 2,
+  "scene.concealed": 1
+ },
+ "revision": "352665e0c7b4e5921812b21d4537c40f34cbbbf22381bcbd6820be11dba1d79d",
+ "state": "fb86c24955ef65308028b1352878a0b9f3bd548213ff67335f93a303b0f78ac1",
+ "raw": true,
+ "messages": 59,
+ "eventsMessages": 46,
+ "eventTotal": 547,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 1749
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.caelreth",
+  "sheet": {
+   "level": 4,
+   "class": "rogue",
+   "stats": {
+    "STR": 5,
+    "VIT": 7,
+    "AGI": 17,
+    "INT": 5,
+    "PER": 8,
+    "WIL": 5
+   },
+   "skills": {
+    "rogue.basic_attack": {
+     "prof": 1,
+     "pp": 18
+    },
+    "rogue.guarded_cut": {
+     "prof": 1,
+     "pp": 36
+    },
+    "rogue.fan_of_blades": {
+     "prof": 1,
+     "pp": 54
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_dagger_r2",
+    "armor": "starter_light_armor"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.t9.healing_potion": 1,
+    "obj.t9.stamina_tonic": 1,
+    "obj.t20.brass_coat_button": 1,
+    "obj.t20.worn_window_glass_shard": 1,
+    "obj.t20.three_fingered_silver_herb_sprig": 1,
+    "obj.loot.thorn_runner.feather.f": 3,
+    "obj.loot.thorn_runner.talon.f": 1
+   },
+   "gold": 56,
+   "xp": 315,
+   "free_points": 0,
+   "hp": 10,
+   "mp": 60,
+   "sta": 90,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "invested": {
+    "AGI": 11,
+    "PER": 2,
+    "VIT": 2
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.caelreth",
+  "place": "The Bent Survey",
+  "at": "loc.camp.cael_09c",
+  "present": [
+   "pc",
+   "npc.foray.19",
+   "mon.camp.cael_09c",
+   "mon.camp.cael_09c_2",
+   "mon.camp.cael_09c_3"
+  ],
+  "positions": {
+   "npc.foray.19": {
+    "band": "SHORT",
+    "cover": "none"
+   },
+   "mon.camp.cael_09c": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.camp.cael_09c_2": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.camp.cael_09c_3": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "mon.camp.cael_09c": "aware",
+   "mon.camp.cael_09c_2": "aware",
+   "mon.camp.cael_09c_3": "aware",
+   "npc.foray.19": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.glassmere.verge",
+   "loc.glassmere",
+   "loc.town.glassmere.2",
+   "loc.glassmere.mirabel_farrows_apothecary",
+   "realm.caelreth",
+   "loc.slatefold",
+   "loc.slatefold.hunters_exchange_at_the_slatefold_fishmarket",
+   "loc.star_basin.meridian_fields"
+  ],
+  "since": {
+   "npc.foray.19": 23,
+   "mon.camp.cael_09c": 23,
+   "mon.camp.cael_09c_2": 23,
+   "mon.camp.cael_09c_3": 23
+  },
+  "relevant": [],
+  "threats": []
+ }
+}

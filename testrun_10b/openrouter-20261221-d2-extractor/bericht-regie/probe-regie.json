@@ -1,0 +1,914 @@
+{
+  "version": "Contract revision: exploration-D2",
+  "characters": 8042,
+  "original": 8,
+  "optional": 17,
+  "delivered": 17,
+  "populations": 33,
+  "risks": 20,
+  "samples": [
+    {
+      "run": "Rain",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        9
+      ],
+      "originalHint": true,
+      "at": "loc.ashbridge.verge",
+      "to": "loc.ashbridge_march.mossback_rise",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Ashbridge countryside: mill rat, body-plan rat, individual levels 1-3 (Rank F), typically 1-1.",
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "Authorized destination · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Rain",
+      "M": 7,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        13
+      ],
+      "originalHint": false,
+      "at": "loc.ashbridge_march.mossback_rise",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go within the place"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · If exploring here, develop the current situation first. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Brook",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        11
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.verge",
+      "to": "loc.alderwatch.umland",
+      "known": null,
+      "kind": "region",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. Settled edge. Let traffic and one local livelihood show what the wild costs. A peaceful stop is welcome. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Brook",
+      "M": 27,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        64
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.umland.riverside_cider_sheds",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go place not known yet"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Brook",
+      "M": 29,
+      "pulse": "open.trace",
+      "exposure": "travel",
+      "receipt": [
+        70
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.umland.the_main_road",
+      "to": "loc.alderwatch",
+      "known": null,
+      "kind": "settlement",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": true,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Regen",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        9
+      ],
+      "originalHint": true,
+      "at": "loc.ashbridge.verge",
+      "to": "loc.ashbridge_march.mossback_rise",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Ashbridge countryside: mill rat, body-plan rat, individual levels 1-3 (Rank F), typically 1-1.",
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "Authorized destination · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Regen",
+      "M": 7,
+      "pulse": "not_rolled",
+      "exposure": "scene",
+      "receipt": [
+        13
+      ],
+      "originalHint": false,
+      "at": "loc.ashbridge_march.mossback_rise",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go within the place"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners.",
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Regen",
+      "M": 11,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        22
+      ],
+      "originalHint": false,
+      "at": "loc.first_shelf_of_mossback_rise",
+      "to": "loc.ashbridge_march",
+      "known": "visited",
+      "kind": "region",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. Give a local species or traveller a purpose within reach. Let distance and cover matter. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Ashbridge March: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Bach",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        11
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.verge",
+      "to": "loc.alderwatch.umland",
+      "known": null,
+      "kind": "region",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. Settled edge. Let traffic and one local livelihood show what the wild costs. A peaceful stop is welcome. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Bach",
+      "M": 19,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        48
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.umland",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Bach",
+      "M": 23,
+      "pulse": "open.trace",
+      "exposure": "travel",
+      "receipt": [
+        58
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.umland.the_gravel_bars",
+      "to": "loc.alder_vale.pippin_banks",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": true,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1.",
+        "Pippin Banks: hedge kobold, body-plan goblin, individual levels 4-7 (Rank F), typically 1-7, lookouts trade short whistles.",
+        "Pippin Banks: leaf wolf, body-plan wolf, individual levels 4-7 (Rank F), typically 1-5, follows fallen apples to deer beds."
+      ],
+      "risk": [
+        "Authorized destination · Alder Vale / Pippin Banks / Hedges, open groves and pastures / local risk guarded"
+      ]
+    },
+    {
+      "run": "Shower",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        9
+      ],
+      "originalHint": true,
+      "at": "loc.ashbridge.verge",
+      "to": "loc.ashbridge_march.mossback_rise",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Ashbridge countryside: mill rat, body-plan rat, individual levels 1-3 (Rank F), typically 1-1.",
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "Authorized destination · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Shower",
+      "M": 7,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        13
+      ],
+      "originalHint": false,
+      "at": "loc.ashbridge_march.mossback_rise",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go within the place",
+        "take authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners.",
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Shower",
+      "M": 25,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        53
+      ],
+      "originalHint": false,
+      "at": "loc.jorys_blackthorn_hedge",
+      "to": "loc.ashbridge",
+      "known": null,
+      "kind": "settlement",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Ashbridge countryside: mill rat, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Ford",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        11
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.verge",
+      "to": "loc.alderwatch.umland",
+      "known": null,
+      "kind": "region",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. Settled edge. Let traffic and one local livelihood show what the wild costs. A peaceful stop is welcome. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Ford",
+      "M": 33,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        91
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.umland.coopers_yard",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go place not known yet"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Moss",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        9
+      ],
+      "originalHint": true,
+      "at": "loc.ashbridge.verge",
+      "to": "loc.ashbridge_march.mossback_rise",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Ashbridge countryside: mill rat, body-plan rat, individual levels 1-3 (Rank F), typically 1-1.",
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "Authorized destination · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Moss",
+      "M": 7,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        13
+      ],
+      "originalHint": false,
+      "at": "loc.ashbridge_march.mossback_rise",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go within the place"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · If exploring here, develop the current situation first. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Moss",
+      "M": 11,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        23
+      ],
+      "originalHint": false,
+      "at": "loc.ashbridge_march.mossback_rise.shallow_combe",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go place not known yet"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "River",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        11
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.verge",
+      "to": "loc.alderwatch.umland",
+      "known": null,
+      "kind": "region",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. Settled edge. Let traffic and one local livelihood show what the wild costs. A peaceful stop is welcome. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "River",
+      "M": 27,
+      "pulse": "open.trace",
+      "exposure": "travel",
+      "receipt": [
+        72
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.umland.the_press_house",
+      "to": "loc.alderwatch",
+      "known": null,
+      "kind": "settlement",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": true,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Hazel",
+      "M": 5,
+      "pulse": "open.meeting",
+      "exposure": "travel",
+      "receipt": [
+        19
+      ],
+      "originalHint": false,
+      "at": "loc.glassmere.verge",
+      "to": "loc.slatefold.writers_bank",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Glassmere countryside: lantern mouse, body-plan rat, individual levels 1-3 (Rank F), typically 1-1.",
+        "Writer’s Bank: shingle crawler, body-plan arthropod, individual levels 4-7 (Rank F), typically 1-5, ridges of clean gravel.",
+        "Writer’s Bank: slate crow, body-plan raptor, individual levels 1-3 (Rank F), typically 1-4, wedges snails in split tablets."
+      ],
+      "risk": [
+        "Authorized destination · Slatefold / Writer’s Bank / River meadows and gravel bars / local risk guarded"
+      ]
+    },
+    {
+      "run": "Hazel",
+      "M": 17,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        46
+      ],
+      "originalHint": false,
+      "at": "loc.slatefold.writers_bank",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go place not known yet"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Writer’s Bank: shingle crawler, body-plan arthropod, individual levels 4-7 (Rank F), typically 1-5, ridges of clean gravel.",
+        "Writer’s Bank: slate crow, body-plan raptor, individual levels 1-3 (Rank F), typically 1-4, wedges snails in split tablets."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Slatefold / Writer’s Bank / River meadows and gravel bars / local risk guarded"
+      ]
+    },
+    {
+      "run": "Cliff",
+      "M": 5,
+      "pulse": "open.trace",
+      "exposure": "travel",
+      "receipt": [
+        17
+      ],
+      "originalHint": false,
+      "at": "loc.ashbridge.verge",
+      "to": "loc.ashbridge_march.plover_reach",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Ashbridge countryside: mill rat, body-plan rat, individual levels 1-3 (Rank F), typically 1-1.",
+        "Plover Reach: husk slime, body-plan slime, individual levels 1-1 (Rank F), typically 1-3, grain bleached in narrow strips.",
+        "Plover Reach: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "Authorized destination · Ashbridge March / Plover Reach / Fields and stubble / local risk low"
+      ]
+    },
+    {
+      "run": "Cliff",
+      "M": 21,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        54
+      ],
+      "originalHint": true,
+      "at": "loc.ashbridge_march.plover_reach",
+      "to": "loc.ashbridge_march.mossback_rise",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Plover Reach: husk slime, body-plan slime, individual levels 1-1 (Rank F), typically 1-3, grain bleached in narrow strips.",
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Plover Reach: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Ashbridge March / Plover Reach / Fields and stubble / local risk low",
+        "Authorized destination · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Cliff",
+      "M": 33,
+      "pulse": "open.obstacle",
+      "exposure": "travel",
+      "receipt": [
+        82
+      ],
+      "originalHint": false,
+      "at": "loc.ashbridge_march.mossback_rise",
+      "to": "loc.two_dark_waters",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Two Dark Waters: shingle crawler, body-plan arthropod, individual levels 4-7 (Rank F), typically 1-5, ridges of clean gravel.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners.",
+        "Two Dark Waters: madder boar, body-plan boar, individual levels 12-14 (Rank F), typically 1-3, red tusk scores mark a defended wallow."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous",
+        "Authorized destination · Madderwood / Two Dark Waters / River meadows and gravel bars / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Cliff",
+      "M": 53,
+      "pulse": "open.meeting",
+      "exposure": "travel",
+      "receipt": [
+        123
+      ],
+      "originalHint": false,
+      "at": "loc.two_dark_waters.reed_thatched_turf_walled_hut",
+      "to": "loc.raft_shallows",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": true,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Two Dark Waters: shingle crawler, body-plan arthropod, individual levels 4-7 (Rank F), typically 1-5, ridges of clean gravel.",
+        "Raft Shallows: reed slime, body-plan slime, individual levels 1-3 (Rank F), typically 1-4, hissing mats of stripped reeds.",
+        "Two Dark Waters: madder boar, body-plan boar, individual levels 12-14 (Rank F), typically 1-3, red tusk scores mark a defended wallow.",
+        "Raft Shallows: fen snapper, body-plan armored_beast, individual levels 12-14 (Rank F), typically 1-1, waits below pale reed islands."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Madderwood / Two Dark Waters / River meadows and gravel bars / local risk dangerous",
+        "Authorized destination · Long Fen / Raft Shallows / Inland lake and flat shores / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Sedge",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        13
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.verge",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go place not known yet"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": false,
+      "delivered": null,
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    },
+    {
+      "run": "Sedge",
+      "M": 43,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        114
+      ],
+      "originalHint": true,
+      "at": "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing",
+      "to": "loc.alder_vale.boar_mantle",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Possible masonry clue: an iron ring under the roots. Leave its source and occupants for scouting. Never replace a taken find. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Boar Mantle: bough spirit, body-plan spirit, individual levels 8-11 (Rank F), typically 1-2, knocks follow every footfall.",
+        "Boar Mantle: leaf wolf, body-plan wolf, individual levels 4-7 (Rank F), typically 1-5, follows fallen apples to deer beds."
+      ],
+      "risk": [
+        "Authorized destination · Alder Vale / Boar Mantle / Mixed forest with old undergrowth / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Heath",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        9
+      ],
+      "originalHint": true,
+      "at": "loc.ashbridge.verge",
+      "to": "loc.ashbridge_march.mossback_rise",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Ashbridge countryside: mill rat, body-plan rat, individual levels 1-3 (Rank F), typically 1-1.",
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "Authorized destination · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Heath",
+      "M": 9,
+      "pulse": "closed",
+      "exposure": "scene",
+      "receipt": [
+        17
+      ],
+      "originalHint": false,
+      "at": "loc.ashbridge_march.mossback_rise",
+      "to": null,
+      "known": null,
+      "kind": null,
+      "commands": [
+        "go within the place"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · If exploring here, develop the current situation first. High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Heath",
+      "M": 11,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        23
+      ],
+      "originalHint": true,
+      "at": "loc.ashbridge_march.mossback_rise",
+      "to": "loc.the_marches",
+      "known": "reported",
+      "kind": "wilderness",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. Give a local species or traveller a purpose within reach. Let distance and cover matter. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Mossback Rise: scree adder, body-plan serpent, individual levels 4-7 (Rank F), typically 1-2, a coil of pale cast skin.",
+        "Mossback Rise: river boar, body-plan boar, individual levels 4-7 (Rank F), typically 1-4, roots in the white run-off below tanners."
+      ],
+      "risk": [
+        "LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). Here · Ashbridge March / Mossback Rise / Rock ledges, scree and crevices / local risk dangerous"
+      ]
+    },
+    {
+      "run": "Grove",
+      "M": 5,
+      "pulse": "closed",
+      "exposure": "travel",
+      "receipt": [
+        11
+      ],
+      "originalHint": false,
+      "at": "loc.alderwatch.verge",
+      "to": "loc.alderwatch.umland",
+      "known": null,
+      "kind": "region",
+      "commands": [
+        "go authorized"
+      ],
+      "sneak": false,
+      "existingHint": false,
+      "eligible": true,
+      "delivered": "WILD COUNTRY · Only on actual arrival, never en route. Settled edge. Let traffic and one local livelihood show what the wild costs. A peaceful stop is welcome. Respect WORLD ENVELOPE.",
+      "pop": [
+        "Alderwatch countryside: cider vole, body-plan rat, individual levels 1-3 (Rank F), typically 1-1."
+      ],
+      "risk": []
+    }
+  ]
+}

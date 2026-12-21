@@ -1,0 +1,78 @@
+node tools/test_profile.mjs quick -- spielerhoheit vertraege welt tests/v4/arch4_failsoft.test.js tests/v4/action_persistence.test.js tests/v4/k_opening.test.js tests/v4/r281_combat_choice.test.js tests/v4/k4_rescue.test.js tests/v4/arch5_gegenproben.test.js tests/v4/n2_attack_rule.test.js tests/v4/runtime.test.js
+quick: 42 Dateien
+welt          tests/ui/living_world_context.test.js
+welt          tests/ui/stage_atlas.test.js
+welt          tests/ui/stage_atlas_round2.test.js
+welt          tests/ui/stage_atlas_round3.test.js
+welt          tests/ui/stage_iv_counter.test.js
+welt          tests/ui/stage_pocket.test.js
+welt          tests/ui/stage_road_pulse.test.js
+welt          tests/ui/stage_routes.test.js
+welt          tests/ui/stage_voyage.test.js
+welt          tests/ui/stage_world.test.js
+welt          tests/ui/wild_stage.test.js
+vertraege     tests/unit/contracts.test.js
+spielerhoheit tests/unit/v4_agency.test.js
+vertraege     tests/unit/v4_extract.test.js
+spielerhoheit tests/unit/v4_firewall.test.js
+spielerhoheit tests/v4/action_input.test.js
+save          tests/v4/action_persistence.test.js
+welt          tests/v4/ap01_place_integrity.test.js
+welt          tests/v4/ap07_lodging_identity.test.js
+welt          tests/v4/ap11_narrator_context.test.js
+save          tests/v4/arch4_failsoft.test.js
+vertraege     tests/v4/arch4_lines.test.js
+welt          tests/v4/arch4_names.test.js
+welt          tests/v4/arch4_people.test.js
+welt          tests/v4/arch4_scene_setup.test.js
+welt          tests/v4/arch4_snapping.test.js
+spielerhoheit tests/v4/arch4_unlisted.test.js
+save          tests/v4/arch5_gegenproben.test.js
+welt          tests/v4/gd5_pulse.test.js
+welt          tests/v4/gd5_stays.test.js
+welt          tests/v4/gd5_trails.test.js
+kampf         tests/v4/k4_rescue.test.js
+kampf         tests/v4/k_opening.test.js
+welt          tests/v4/living_world.test.js
+welt          tests/v4/memory_way_commands.test.js
+welt          tests/v4/mv317_world.test.js
+regeln        tests/v4/n2_attack_rule.test.js
+welt          tests/v4/narrator_stream.test.js
+welt          tests/v4/narrator_stream_presets.test.js
+welt          tests/v4/pulse_ii.test.js
+kampf         tests/v4/r281_combat_choice.test.js
+save          tests/v4/runtime.test.js
+node passed (15169 ms) 323/323 · Fehler 0 · Abbruch 0 · Skip 0 · TODO 0
+[test:quick] 4.3.0-c.6.6.334 69c1fdb4 · 42 Dateien · 15.2 s · OK
+Entwicklungssatz, keine Abnahme. Themen: regeln, spielerhoheit, handel, quests, kampf, welt, save, vertraege, buehne, host, werkzeuge
+node --test tests/v4/arch4_unlisted.test.js
+✔ P4-R contract: the planner field, its fields and the words it is checked by; the experimental contract names it (1.965513ms)
+✔ P4-R row 1/4: a person reported away whom the last reply shows again (here:true) is present now, the absence over; his action runs in the same turn (270.96151ms)
+✔ P4-R row 3: a person absent (reported away) and here:false is "not here (last: …)"; nothing is booked (106.424477ms)
+✔ P4-R row 1 by role: the one known mercenary of this place is the one he means; home alone never made him present (91.27845ms)
+✔ P4-R row 5: several known people of the role are a question with their names; nothing is chosen or booked (84.870379ms)
+✔ P4-R row 2: a known person who is dead is "X is dead"; no one new takes their place (89.04579ms)
+✔ P4-R row 6: no candidate, here:true and his words in the last reply: a person is created, of a place-bound role with its home, present at once (95.23858ms)
+✔ P4-R row 6 named: a person his words name gets that name; an ordinary role gets no home (82.233377ms)
+✔ P4-R row 7: here:false, or his words not in the last reply: "Not in the scene"; nothing is created (372.09982ms)
+✔ P4-R known id not present: without unlisted the handler's and the planner's checks stand unchanged (no presence, no repair by the engine) (83.66049ms)
+✔ P4-R/Arch-P5 party member waiting elsewhere: here:false and here:true are "not here (waits at …)"; the waiting member is not moved (75.540974ms)
+✔ P4-R creature (V3 route): no candidate, here:true, the wolf in the last reply: created with its area, fought in the same turn (42.370368ms)
+✔ P4-R creature negatives: not in the last reply, here:false, or no creature the engine knows: the System asks; nothing spent or created (43.357397ms)
+✔ Unresolved sighting reaches the planner and turn card. A valid quote and an existing ID do not authorize a substitute or its approach (39.920124ms)
+✔ Two actual IDs stay separate. A conflicting description asks, the matching target gets the attack (45.807741ms)
+✔ A combined request for help cannot book an agreement ahead of a target question (30.171935ms)
+✔ A deliberate HUD choice after clarification stays executable without another model decision (38.59289ms)
+✔ A refused group action or hidden sighting does not disclose an alternative. An unrelated target is still attackable (31.598556ms)
+✔ P4-R object: a thing the last reply shows here is made on the ground and taken in the same turn; here:false asks (35.750672ms)
+✔ P4-R object: one thing of that name on the ground is that thing; a contract's thing is never created (found: its reserved id; not found: nothing) (10.524113ms)
+✔ P4-R Dungeon: a known creature is set present only as one he left standing in this room; nothing is created there (44.227631ms)
+✔ P4-R swipe, edit and reload: the created person is an event of the player turn; a swipe keeps it, an edit planned without unlisted drops it, the fold gives the same state (107.223956ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2091.488538

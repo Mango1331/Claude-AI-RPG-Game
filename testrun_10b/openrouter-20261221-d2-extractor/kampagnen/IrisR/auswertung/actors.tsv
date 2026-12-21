@@ -1,0 +1,11 @@
+id	name	kind	M	S	at	last	status
+npc.mancooper		npc	6	0	loc.alderwatch.umland	29	alive
+mon.volesmall		creature	6	0	loc.alderwatch.umland	29	alive
+npc.settle_a		npc	8	0	loc.alderwatch.umland	29	alive
+npc.settle_b		npc	8	0	loc.alderwatch.umland	29	alive
+mon.boar_yearling		creature	12	0	loc.alderwatch.umland	29	dead
+mon.old_boar		creature	16	0	loc.alderwatch.umland	29	dead
+npc.ferrywoman		npc	30	0	loc.alderwatch.umland.the_ford	33	alive
+npc.walmsley_steward		npc	34	0	loc.walmsley_orchards	37	alive
+npc.nephew		npc	38	0	loc.walmsley_orchards.the_vault_under_the_walmsley_orchards	39	alive
+npc.robber_shaft		npc	40	0	loc.walmsley_orchards.the_vault_under_the_walmsley_orchards	48	alive

@@ -1,0 +1,3 @@
+run	M	S	name	id	kind	known	camp	gateVisits	sectionMessages	sectionIds	activeSiteFights	occupants	dead	clearedByPC
+Wren	51	115	The Bent Survey	loc.camp.cael_09c	camp	visited	"{""kind"":""goblin"",""leader"":""Boss Plumb"",""levels"":[4,7],""count"":3}"	[54]	[]	[]	"[""enc.t24""]"	3	[]	[]
+Cairn	7	16	Weeping Arcade of Shining Run	loc.ruin_6589bb8c	ruin	visited		[10,45]	[12,24,28]	"[""loc.ruin_6589bb8c.l1_s1"",""loc.ruin_6589bb8c.l1_s2"",""loc.ruin_6589bb8c.l1_s3""]"	"[""enc.t7"",""enc.t14""]"	3	"[""mon.ruin_6589bb8c_c1_l1_e1_1"",""mon.ruin_6589bb8c_c1_l1_e1_2"",""mon.ruin_6589bb8c_c1_l1_e2""]"	[1]

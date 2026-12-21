@@ -1,6 +1,6 @@
 # Avereth – aktuelle Testbasis
 
-**A0 .334 · World Explorer ohne Gilde** · [Abschlussbericht](openrouter-20261220-world-explorer-334/ABSCHLUSSBERICHT.md) · [Befunde](openrouter-20261220-world-explorer-334/BEFUNDE.md) · [Originale, Kosten und Replay](openrouter-20261220-world-explorer-334/README.md) · [Vorbereitung](vorbereitung-world-explorer/README.md). Drei freie ST-Kampagnen mit 441 Eingaben. 57 besuchte Antwortorte, 15 davon erneut besucht. Länderwechsel und strukturierte Dungeons offen. Keine Produktfreigabe.
+**A0 .334 · World Explorer ohne Gilde** · [Abschlussbericht](openrouter-20261220-world-explorer-334/ABSCHLUSSBERICHT.md) · [Befunde](openrouter-20261220-world-explorer-334/BEFUNDE.md) · [GPT-Gegenreview](openrouter-20261220-world-explorer-334/GPT_GEGENREVIEW.md) · [Originale, Kosten und Replay](openrouter-20261220-world-explorer-334/README.md) · [Vorbereitung](vorbereitung-world-explorer/README.md). Drei freie ST-Kampagnen mit 441 Eingaben. 57 besuchte Antwortorte, 15 davon erneut besucht. Länderwechsel und strukturierte Dungeons offen. Keine Produktfreigabe.
 
 **A0 .333 · Restkorrektur** · [GPT-332 und Host-Gegenproben](openrouter-20261220-a0-328/KORREKTUR_333.md)
 

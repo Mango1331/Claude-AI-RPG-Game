@@ -55,6 +55,17 @@ test('Hunting grounds · public, ranked, filtered, restricted to visited countri
     for(const hidden of [camp.leader,camp.name,camp.sign]) assert.ok(!JSON.stringify(reports).includes(hidden));
 });
 
+test('Hunting grounds · one population must support the requested rank and pack size',()=>{
+    // Blind Facets has a lone E and F packs. Twilight Downs supports both ranks in groups.
+    const db=Object.fromEntries(['cael-02a','cael-10d'].map(id=>[id,{id,n:rangePreview(id).name,guide:true}]));
+    const model={db,visited:new Set(['cael']),chain:()=>['world','cael']};
+    const list=filter=>huntingGrounds(model,content,'cael',filter).map(row=>row.id).sort();
+    assert.deepEqual(list({rank:'E'}),Object.keys(db));
+    assert.deepEqual(list({sign:'pack'}),Object.keys(db));
+    assert.deepEqual(list({rank:'F',sign:'pack'}),Object.keys(db));
+    assert.deepEqual(list({rank:'E',sign:'pack'}),['cael-10d']);
+});
+
 test('Field guide · no camp contents in public directions, no remote or busy drafts',()=>{
     const before=structuredClone(field), region=rangeAt(field,content);
     const rumour=rangeRumour(atlas);

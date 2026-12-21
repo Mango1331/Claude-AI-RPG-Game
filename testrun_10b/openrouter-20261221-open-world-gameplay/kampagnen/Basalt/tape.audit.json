@@ -1,0 +1,113 @@
+{
+ "report": {
+  "campaign": "1c2c628b-904e-4025-bea4-befb5764fc0e",
+  "complete": false,
+  "steps": 35,
+  "local": 28,
+  "inputs": 9,
+  "elapsedMs": 440604,
+  "text": 1,
+  "ui": 34,
+  "issues": [
+   {
+    "step": 12,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 27,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   },
+   {
+    "step": 31,
+    "action": "click",
+    "reasons": [
+     "delta.rejected"
+    ]
+   }
+  ],
+  "quests": [],
+  "byRole": {
+   "player": {
+    "calls": 35,
+    "tokens": 0,
+    "usd": 0,
+    "ms": 214267
+   },
+   "narrator": {
+    "calls": 7,
+    "tokens": 88543,
+    "usd": 0.004341617999999999,
+    "ms": 48913
+   },
+   "extract": {
+    "calls": 7,
+    "tokens": 83823,
+    "usd": 0.004559726,
+    "ms": 71543
+   },
+   "plan": {
+    "calls": 1,
+    "tokens": 14035,
+    "usd": 0.000653938,
+    "ms": 6030
+   }
+  },
+  "totals": {
+   "calls": 50,
+   "tokens": 186401,
+   "usd": 0.009555282
+  },
+  "events": {
+   "campaign.started": 1,
+   "turn.begun": 9,
+   "creation.class_selected": 1,
+   "outcome.recorded": 9,
+   "creation.completed": 1,
+   "cmd.interpreted": 5,
+   "place.created": 4,
+   "intent.set": 2,
+   "cmd.resolved": 5,
+   "pulse.rolled": 3,
+   "scene.moved": 2,
+   "place.updated": 4,
+   "time.advanced": 6,
+   "thread.set": 6,
+   "scene.concealed": 1,
+   "check.recorded": 4,
+   "memory.recorded": 8,
+   "pulse.outcome": 5,
+   "extract.applied": 7,
+   "fact.asserted": 7,
+   "delta.rejected": 4,
+   "entity.created": 7,
+   "scene.entered": 7,
+   "entity.updated": 28,
+   "scene.position": 6,
+   "scene.awareness": 6,
+   "scene.tactical": 2,
+   "combat.intent": 1,
+   "knowledge.gained": 1,
+   "entity.sheet_set": 1,
+   "encounter.started": 1,
+   "resource.changed": 4,
+   "ammo.loaded": 1,
+   "encounter.updated": 1,
+   "career.recorded": 1,
+   "encounter.ended": 1,
+   "scene.left": 2
+  },
+  "revision": "d0b8253c1bc141a8c4d3095bb99f59bdf766a30c3328490d4004bfedad38f012",
+  "state": "58e0032f9f2f312e3035bffaec2cbde991db6f89ac0fae8c0cf32e06bd9bbb10"
+ },
+ "prefixMatches": true,
+ "prefixMessages": 19,
+ "rawLength": 19,
+ "rawState": "58e0032f9f2f312e3035bffaec2cbde991db6f89ac0fae8c0cf32e06bd9bbb10",
+ "engineError": "divergent events 1c2c628b-904e-4025-bea4-befb5764fc0e/34 message 17 [40fbd630d8 / 4f53cda18c]"
+}

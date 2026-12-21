@@ -1,0 +1,233 @@
+{
+ "campaign": "146895bd-4b4c-4c1e-b584-aa7a6e8ea970",
+ "complete": true,
+ "steps": 73,
+ "local": 58,
+ "inputs": 20,
+ "elapsedMs": 1010502,
+ "text": 12,
+ "ui": 60,
+ "issues": [
+  {
+   "step": 10,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 43,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 47,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 64,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 71,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 73,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 253678
+  },
+  "narrator": {
+   "calls": 15,
+   "tokens": 203433,
+   "usd": 0.010878342000000001,
+   "ms": 205248
+  },
+  "extract": {
+   "calls": 17,
+   "tokens": 216201,
+   "usd": 0.01413681,
+   "ms": 264068
+  },
+  "plan": {
+   "calls": 9,
+   "tokens": 128730,
+   "usd": 0.005653571999999999,
+   "ms": 22457
+  }
+ },
+ "totals": {
+  "calls": 114,
+  "tokens": 548364,
+  "usd": 0.030668723999999998
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 19,
+  "creation.class_selected": 1,
+  "outcome.recorded": 19,
+  "creation.completed": 1,
+  "cmd.interpreted": 16,
+  "check.recorded": 6,
+  "cmd.resolved": 18,
+  "pulse.rolled": 13,
+  "place.created": 26,
+  "scene.moved": 6,
+  "place.updated": 5,
+  "time.advanced": 16,
+  "entity.created": 12,
+  "scene.entered": 15,
+  "entity.updated": 47,
+  "memory.recorded": 19,
+  "pulse.outcome": 15,
+  "extract.applied": 15,
+  "delta.rejected": 6,
+  "scene.left": 2,
+  "thread.set": 10,
+  "fact.asserted": 26,
+  "scene.position": 7,
+  "scene.awareness": 12,
+  "encounter.started": 1,
+  "resource.changed": 4,
+  "ammo.loaded": 1,
+  "entity.status": 5,
+  "knowledge.gained": 18,
+  "xp.changed": 1,
+  "level.up": 2,
+  "skill.progress": 1,
+  "growth.noted": 1,
+  "career.recorded": 1,
+  "encounter.ended": 1,
+  "object.created": 6,
+  "stat.assigned": 3,
+  "scene.tactical": 3,
+  "scene.concealed": 1,
+  "decision.opened": 2,
+  "decision.closed": 2,
+  "offer.created": 1,
+  "object.moved": 2,
+  "coin.changed": 1,
+  "transaction.completed": 1,
+  "offer.closed": 1
+ },
+ "revision": "02da615da3b10fcabe9de5fdf7ad5ad7aa41d5f69926577503f1333221fcce0f",
+ "state": "7d1e6ebd6a8a7ff18c46e5bd249dcfeff625dfd44e9f57715833f8cef3e0656d",
+ "raw": true,
+ "messages": 41,
+ "eventsMessages": 36,
+ "eventTotal": 392,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 834
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.valedorn_crown",
+  "sheet": {
+   "level": 3,
+   "class": "mage",
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 5,
+    "INT": 10,
+    "PER": 8,
+    "WIL": 9
+   },
+   "skills": {
+    "mage.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "mage.arcane_wave": {
+     "prof": 1,
+     "pp": 18
+    },
+    "mage.flame_lance": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.giant_rat.tail.f": 2
+   },
+   "gold": 52,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 80,
+   "mp": 62,
+   "sta": 100,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "invested": {
+    "INT": 4,
+    "PER": 3,
+    "WIL": 3
+   },
+   "travel_mp_fraction": 2100
+  }
+ },
+ "scene": {
+  "location": "realm.valedorn_crown",
+  "place": "Alderwatch countryside",
+  "at": "loc.alderwatch.umland",
+  "present": [
+   "pc",
+   "npc.personsnareman1",
+   "npc.personsnareman2"
+  ],
+  "positions": {},
+  "awareness": {},
+  "concealed": [],
+  "history": [
+   "loc.alderwatch.verge",
+   "loc.alderwatch.cider_orchard",
+   "loc.alderwatch.beyond_the_orchard",
+   "loc.alderwatch.umland.bell_vale_woods",
+   "loc.alderwatch.umland.my_branch_on_the_old_cart_road",
+   "loc.alderwatch.umland.rat_run_beneath_the_cart_road"
+  ],
+  "since": {
+   "npc.personsnareman1": 18,
+   "npc.personsnareman2": 18
+  },
+  "relevant": [],
+  "threats": []
+ }
+}

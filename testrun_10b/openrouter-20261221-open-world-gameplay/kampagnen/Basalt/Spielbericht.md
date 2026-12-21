@@ -1,0 +1,9 @@
+# Basalt · Krieger aus Ashbridge, .334
+
+Für die erste Jagd wollte ich eine Gruppe in Reichweite bringen. Deshalb wählte ich Cleave und Charge. Im Atlas gefielen mir die alten Bäume der Stag Roads, die hohe Warnung brachte mich dazu, mich anzuschleichen. Die Stimmung beim Ankommen (S10) war gut. Auf „Look for tracks“ (S10–12) verbrachte ich eine ganze Spielstunde mit Spurenlesen. Die feuchten Abdrücke, das tief zerkratzte Holz und der Wald ohne Vögel ließen mich vorsichtig werden.
+
+S13 schrieb ich „i stalk the wolves downwind keeping to cover“. Endlich waren da echte Ziele. Ich sah zuerst vier Wölfe, dann fünf bei der Angriffsvorbereitung. Der Wind war günstig, alle ahnungslos, aber für Charge musste ich erst noch zwei Entfernungsstufen überwinden. Die fünf auf Stufe eins auf einmal zu nehmen, war mir zu heikel. Die Tatsache, dass ich das überhaupt vor dem ersten Angriff entscheiden konnte, war gut. Ich hätte die Meute gern später wiedergefunden.
+
+Ich wollte am Fluss etwas Kleineres suchen. Der Atlas hatte in der Nähe viel zu gefährliches Gelände im Angebot. Als ich wieder bei Ashbridge ankam, versuchte ich „Explore area“. Der Mann mit Messer und Knüppel stellte mich. Charge traf, aber in der zweiten Runde hatte ich schon nur noch 53 von 85 HP und er 99 von 120. Ich floh erfolgreich. Das war spannend. Ich wollte anschließend bis zum Morgen rasten. Hier brach mein Bedienwerkzeug ab, weil ich den Optionsindex als Text geschickt hatte. Die Rast wurde nicht ausgeführt. Kein Tod, kein ausgegebener Goldbetrag.
+
+Die Wildnis war für mich in dieser kurzen Stichprobe ziemlich gefährlich. Die erste Suche lieferte Spuren, über Freitext wurde daraus tatsächlich ein großes Rudel. Die Schwierigkeit lag in der Auswahl. Welches Revier gibt mir eine Chance auf eine Jagd, von der ich auch leben kann? Warum sehe ich vor dem Aufbruch vom Fluss aus kaum etwas über das mögliche Wild? Nach dem Ausweichen und der Flucht hatte ich noch nichts in der Tasche.

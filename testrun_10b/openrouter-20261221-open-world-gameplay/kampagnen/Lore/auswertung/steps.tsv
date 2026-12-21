@@ -1,0 +1,74 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				4659	2756	0.000000000	
+2	1	click	Choose Mage				2672	212	0.000000000	
+3		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				7472	5774	0.000000000	
+4		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire				1749	101	0.000000000	
+5	3	click	Send selection				2422	201	0.000000000	
+6		click	Atlas				4606	2935	0.000000000	
+7		click	Look for tracks				4570	2827	0.000000000	
+8	5	click	Send action				18974	2612	0.001097056	narrator,extract
+9		click	Cider Vole A Awareness unclear				5137	3139	0.000000000	
+10	7	text	I leave the voles to their apples. Beyond the orchard I look for signs of a hunting pack, like large paw prints or fresh kills.				42466	4546	0.002004360	plan,narrator,extract
+11		click	Show all travel options on the map				8126	6457	0.000000000	
+12		click	Alderwatch countryside				5639	3977	0.000000000	
+13		click	Close book				5330	3496	0.000000000	
+14	9	text	I head north on foot into the Bell Vale woods to hunt monsters.				18406	101	0.001736124	plan,narrator,extract
+15		click	Stealth				4881	3099	0.000000000	
+16		click	Atlas				6220	4302	0.000000000	
+17		click	Look for tracks				1993	202	0.000000000	
+18	11	text	I creep north through the bracken, following the smell of carrion. I watch for predators from behind a tree.				26072	101	0.001455870	narrator,extract
+19		click	Giant Rat A Unaware				8016	6046	0.000000000	
+20		click	Mark target				2027	101	0.000000000	
+21		click	Arcane Wave				4581	2632	0.000000000	
+22		click	Fixed range MEDIUM · Reference Giant Rat A				5013	3027	0.000000000	
+23	13	click	Send action				18013	3438	0.000000000	
+24		click	Assign 10 points				5087	3222	0.000000000	
+25		click	Intelligence increase				5525	3556	0.000000000	
+26		click	Intelligence increase				2159	203	0.000000000	
+27		click	Intelligence increase				1939	101	0.000000000	
+28		click	Intelligence increase				2303	201	0.000000000	
+29		click	Perception increase				2158	201	0.000000000	
+30		click	Perception increase				2312	102	0.000000000	
+31		click	Perception increase				2768	102	0.000000000	
+32		click	Willpower increase				2564	308	0.000000000	
+33		click	Willpower increase				1819	101	0.000000000	
+34		click	Willpower increase				2232	202	0.000000000	
+35	15	click	Assign points				5236	2801	0.000000000	
+36		click	Atlas				4921	3141	0.000000000	
+37		click	Bell Vale woods Location · Bell Vale · Unmapped				11189	9366	0.000000000	
+38		click	Explore area				5815	3430	0.000000000	
+39	17	text	I follow the old cart track deeper into the trees, watching for campfire smoke, bootprints or a passage underground.				34513	202	0.001439826	narrator,extract
+40	19	text	I mark the spot by the dust arch with a fallen branch, then follow the smoke north. Who is at the fire? I stay in the trees for a look.				46047	7603	0.002329574	plan,narrator,extract
+41		click	Trapper				6634	3951	0.000000000	
+42		click	Talk				5421	3189	0.000000000	
+43	21	text	I wave to the trapper. "Alaric here! I killed five giant rats. Ever seen an arch of dust on the cart road? Any adventurers exploring there?"				54507	11096	0.002565570	plan,narrator,extract
+44		click	Enoch trapper				6035	3328	0.000000000	
+45		click	Trade				5919	2946	0.000000000	
+46		click	All 2 · F-Rank Giant Rat Pelt				5387	3129	0.000000000	
+47	23	click	Request a bid				34213	3222	0.001282442	narrator,extract
+48		click	Trade				6431	4108	0.000000000	
+49		click	Close book				5923	3681	0.000000000	
+50	25	text	"Deal, Enoch." I sell him both giant rat pelts for his offer of two gold total.				23733	209	0.001902536	plan,narrator,extract
+51		click	Offer · Enoch				4741	2814	0.000000000	
+52	27	click	Sell · 2 Gold				6519	2539	0.000000000	
+53		click	Close book				6778	3333	0.000000000	
+54	29	text	I thank Enoch and return to my branch on the old cart road. I brush away the moss beneath the vanished arch and search for a way underground.				50493	201	0.002470474	plan,narrator,extract
+55		click	Stealth				5503	2919	0.000000000	
+56		click	Atlas				2935	227	0.000000000	
+57		click	Look for tracks				7616	4916	0.000000000	
+58	31	text	I creep to the mouth of the rat run and peer down. I listen for the pack and look for another way into the tunnels.				44752	222	0.002029496	narrator,extract
+59		click	Cider Vole C Awareness unclear				6669	4359	0.000000000	
+60		click	More…				2453	101	0.000000000	
+61		click	Close book				6564	4652	0.000000000	
+62	33	text	I kneel by the stake and use my sleeve to shield the vole. I try to loosen the wire loop enough for it to slip free.				24065	101	0.001940452	plan,narrator,extract
+63	35	text	I crawl quietly into the rat run beneath the cart road. At the first bend I peek around, ready to back out if the pack turns my way.				76110	7941	0.003193812	plan,narrator,extract,extract
+64	37	text	I back out slowly, hands open. "Just a vole, lads. I freed it. No pelts taken. I hunt the big rats. Want some tails in trade for showing me their den?"				86465	11714	0.003351524	plan,narrator,extract,extract
+65		click	Snare-Line Man A snare-line man				51670	46881	0.000000000	
+66		click	Give item				3890	210	0.000000000	
+67		click	Details & actions				5776	2854	0.000000000	
+68		click	+				6771	3033	0.000000000	
+69		click	+				4397	204	0.000000000	
+70		click	Give…				4580	315	0.000000000	
+71	39	click	Give now				82060	6780	0.001869608	narrator,extract
+72		click	Inventory				9221	6011	0.000000000	
+73		stop					8640	5568	0.000000000	

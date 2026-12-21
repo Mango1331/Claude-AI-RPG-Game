@@ -1,0 +1,12 @@
+id	name	kind	M	S	at	last	status
+mon.crcider_vole_1		creature	6	8	loc.alderwatch.cider_orchard	7	alive
+mon.crcider_vole_2		creature	6	8	loc.alderwatch.cider_orchard	7	alive
+mon.carrion_rats_1		creature	12	18	loc.alderwatch.umland.bell_vale_woods	29	dead
+mon.carrion_rats_2		creature	12	18	loc.alderwatch.umland.bell_vale_woods	29	dead
+mon.carrion_rats_3		creature	12	18	loc.alderwatch.umland.bell_vale_woods	29	dead
+mon.carrion_rats_4		creature	12	18	loc.alderwatch.umland.bell_vale_woods	29	dead
+mon.carrion_rats_5		creature	12	18	loc.alderwatch.umland.bell_vale_woods	29	dead
+npc.ptrapper		npc	20	40	loc.alderwatch.umland.bell_vale_woods	29	alive
+mon.r_snared_vole		creature	32	58	loc.alderwatch.umland.my_branch_on_the_old_cart_road	35	alive
+npc.personsnareman1		npc	36	63	loc.alderwatch.umland.rat_run_beneath_the_cart_road	40	alive
+npc.personsnareman2		npc	36	63	loc.alderwatch.umland.rat_run_beneath_the_cart_road	40	alive

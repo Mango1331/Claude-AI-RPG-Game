@@ -1,0 +1,104 @@
+--- a/avereth-engine/tools/st_live/live/campaign_engine.mjs
++++ b/avereth-engine/tools/st_live/live/campaign_engine.mjs
+@@ -1,19 +1,23 @@
+ // Independent of Chromium. Replay the chat boundary once per engine input.
+ // The narrator's rendered ST message is input here. Exact provider requests
+ // (including narrator formatting) are checked separately by desktop replay.
++import {COMBAT_DEFAULT} from '../../../src/settings.js';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import {ENGINE} from './lib.mjs';
+ import {loadContentPack} from '../../../src/content.js';
+-import {prepareGenerationAsync,processReplyAny,runExtraction} from '../../../src/v4/runtime.js';
++import {prepareGenerationAsync,processReplyAny,runExtraction,commentRound} from '../../../src/v4/runtime.js';
+ import {compare,fold,project} from './campaign_trace.mjs';
+ 
+ export async function engine({head,steps}) {
+     const content=await loadContentPack(async f=>JSON.parse(fs.readFileSync(path.join(ENGINE,'content',f),'utf8')));
+-    const chat=structuredClone(head.opening);
++    // A resumed HUD selection references the complete prior actionPrefix.
++    // The projected rows omit e.g. plan/interp metadata required for that proof.
++    if (head.recovery) compare('projected recovery',head.opening,project(head.recovery));
++    const chat=structuredClone(head.recovery || head.opening);
+     let inputs=0,replies=0;
+     for (const step of steps) {
+-        const queue=step.calls.filter(c=>!['player','narrator','comment'].includes(c.role));
++        const queue=step.calls.filter(c=>!['player','narrator'].includes(c.role));
+         let mismatch;
+         const llm=async ({purpose})=>{
+             const entry=queue.shift();
+@@ -21,7 +25,8 @@
+                 mismatch=Error('wrong engine response '+step.id+' '+purpose);
+                 throw mismatch;
+             }
+-            return entry.response.text;
++            // finish_reason controls extraction.cut, which is part of actionPrefix.
++            return {content:entry.response.text,finish_reason:entry.response.finish};
+         };
+         chat.length=step.patch.from;
+         for (const row of step.patch.tail) {
+@@ -31,7 +36,13 @@
+             delete own.extra.avereth;
+             if (own.is_user) {
+                 own.is_system=false;
+-                await prepareGenerationAsync(chat,content,{settings:{runtime:'v4',planner:true,historyTurns:4},llm});
++                const settings={runtime:'v4',planner:true,historyTurns:4,combatNarration:COMBAT_DEFAULT.mode,travelNarration:'visited'};
++                const result=await prepareGenerationAsync(chat,content,{settings,llm});
++                if (result.comment) await commentRound(chat,i,content,llm);
++                // ST host bookkeeping after automatic regeneration of an empty reply.
++                const story=step.calls.filter(c=>c.role==='narrator');
++                if (story.length===2 && !story[0].response.text.trim() && own.extra.avereth)
++                    own.extra.avereth.narrator_recovery={attempts:1};
+                 own.is_system=row.is_system;
+                 inputs++;
+             } else {
+--- a/avereth-engine/tools/st_live/live/campaign.mjs
++++ b/avereth-engine/tools/st_live/live/campaign.mjs
+@@ -116,7 +116,8 @@
+     await settled(d,tape);
+     let chat=await saved(d);
+     const head=recording?.head || {type:'start',format:'avereth-stage-2',campaign,versions:versions(),commit:commit(),
+-        browser,planned:ctx.count,budget:tape.config||null,opening:chat,state:fold(chat)};
++        browser,planned:ctx.count,budget:tape.config||null,opening:chat,state:fold(chat),
++        ...(ctx.savedOpening?{recovery:ctx.savedOpening}:{})};
+     if (ctx.savedOpening) compare('ST saved continuation',project(ctx.savedOpening),chat);
+     if (recording) compare('campaign start',head.opening,chat);
+     // An interrupted reconstruction must never become a cheaper, shorter prefix.
+@@ -272,7 +273,7 @@
+     const recovered=cfg.rawFile ? fs.readFileSync(cfg.rawFile,'utf8').trim().split('\n').slice(1).map(l=>JSON.parse(l)) : null;
+     if (recovered && (!cfg.localPlayer || hash(project(recovered))!==cfg.rawHash || fold(recovered)!==cfg.rawFold)) throw Error('recovery mismatch');
+     if(recovered) campaign.continuation=cfg.rawHash;
+-    const opening=recovered || (campaign.continuation && recording ? recording.head.opening : null) || (campaign.path ? await fixture(campaign.path) : null);
++    const opening=recovered || (campaign.continuation && recording ? (recording.head.recovery || recording.head.opening) : null) || (campaign.path ? await fixture(campaign.path) : null);
+     if (campaign.path && opening && !recording) {
+         campaign.seed=opening[0].extra.avereth.events.find(e=>e.t==='campaign.started').d.seed;
+         campaign.city=['trade','study'].includes(campaign.path)?'Ashbridge':'Alderwatch';
+--- a/avereth-engine/tools/st_live/live/driver.mjs
++++ b/avereth-engine/tools/st_live/live/driver.mjs
+@@ -560,12 +560,13 @@
+     async verifySaved(chat, { complete = false } = {}) {
+         const identity=await this.identity();
+         this.requireTestChat(identity);
+-        const saved=await this.page.evaluate(async expected => {
++        const encoded=await this.page.evaluate(async expected => {
+             const c=SillyTavern.getContext();
+             const r=await fetch('/api/chats/get',{method:'POST',headers:c.getRequestHeaders(),body:JSON.stringify({ch_name:expected.card,file_name:expected.chatId,avatar_url:expected.avatar})});
+             if (!r.ok) throw new Error('saved chat readback failed');
+-            return (await r.json()).slice(1);
++            return JSON.stringify((await r.json()).slice(1));
+         },identity);
++        const saved=JSON.parse(encoded);
+         this.requireTestChat(await this.identity(),identity);
+         const {savedPrefixMatches}=await import('../../../src/v4/continuation.js');
+         if (!complete) return savedPrefixMatches(chat,saved,chat.length-1);
+@@ -679,7 +680,9 @@
+         this.setupNotes.push(`reload restored test chat "${actual.chatId}" and its campaign; API connected`);
+     }
+ 
+-    async chat() { return this.page.evaluate(() => JSON.parse(JSON.stringify(SillyTavern.getContext().chat))); }
++    // Transfer one JSON string rather than sending every nested chat property
++    // through Playwright's object serializer. Preserve the same JSON boundary.
++    async chat() { return JSON.parse(await this.page.evaluate(() => JSON.stringify(SillyTavern.getContext().chat))); }
+ 
+     async status() { return this.page.evaluate(() => document.getElementById('avereth_status')?.textContent || ''); }
+ 

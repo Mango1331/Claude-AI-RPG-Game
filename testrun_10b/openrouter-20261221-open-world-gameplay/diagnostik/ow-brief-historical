@@ -1,0 +1,41 @@
+Ivo 17 83
+Ivo 19 75
+Ivo 21 75
+Ivo 83 84
+Ivo 85 75
+Ivo 91 68
+Ivo 117 72
+Ivo 129 64
+Ivo 131 64
+Ivo 139 72
+Ivo 193 68
+Ivo 195 84
+Ivo 197 75
+Ivo 203 83
+Ivo 247 72
+Ivo 255 65
+Ivo 257 68
+Ivo 263 69
+Ivo { count: 41, with: 18, diff: 1316, chars: 5657, max: 84 }
+Mara 139 79
+Mara 159 83
+Mara 161 75
+Mara 165 84
+Mara 185 83
+Mara 203 75
+Mara 239 75
+Mara 247 67
+Mara { count: 23, with: 8, diff: 621, chars: 2679, max: 84 }
+Linn 15 84
+Linn 19 84
+Linn 23 83
+Linn 77 83
+Linn 163 68
+Linn 165 84
+Linn 177 84
+Linn 181 75
+Linn 209 75
+Linn 211 76
+Linn 215 75
+Linn 237 84
+Linn { count: 36, with: 12, diff: 955, chars: 4097, max: 84 }

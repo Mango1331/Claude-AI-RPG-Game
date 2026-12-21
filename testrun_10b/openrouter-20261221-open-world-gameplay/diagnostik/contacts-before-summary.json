@@ -1,0 +1,50 @@
+{
+  "seed": 31,
+  "areas": 227,
+  "unavailable": [],
+  "modes": {
+    "hunt": {
+      "cases": 417,
+      "valid": 417,
+      "foes": 705,
+      "elite": 20,
+      "helperOnly": 0,
+      "echoCreates": 0,
+      "echoLeaks": 0,
+      "scoutCreates": 0,
+      "scoutLeaks": 0,
+      "sightCreates": 0,
+      "sightLeaks": 0,
+      "echoInvalid": 0
+    },
+    "voices": {
+      "cases": 71,
+      "valid": 71,
+      "foes": 114,
+      "elite": 5,
+      "helperOnly": 4,
+      "echoCreates": 0,
+      "echoLeaks": 0,
+      "scoutCreates": 0,
+      "scoutLeaks": 0,
+      "sightCreates": 0,
+      "sightLeaks": 0,
+      "echoInvalid": 0
+    },
+    "camp": {
+      "cases": 18,
+      "valid": 18,
+      "foes": 48,
+      "elite": 12,
+      "helperOnly": 0,
+      "echoCreates": 0,
+      "echoLeaks": 0,
+      "scoutCreates": 18,
+      "scoutLeaks": 0,
+      "sightCreates": 18,
+      "sightLeaks": 18,
+      "echoInvalid": 12
+    }
+  },
+  "failures": 0
+}

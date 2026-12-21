@@ -1,0 +1,6 @@
+{"player":"Mara","key":"r1","complete":false,"messagesAfterTape":2,"strict":true,"inputs":20,"replies":15,"state":"43ea87d27f3e4b8f9ea9935fbc846c674cdcffae8cabf7b4ff8ff97b5b6ab9a2"}
+{"player":"Mara","key":"b","complete":true,"messagesAfterTape":0,"strict":false,"error":"Decision Ownership: place.reported wrote scene (scene.entered), which it does not own and has no gate for","inputs":118,"replies":113,"state":"4b7cfa4d7d060ee7c2ac6bb82a2797384cc1303f415c88e6e50ef9cd3aeda7d1"}
+{"player":"Ivo","key":"r2","complete":false,"messagesAfterTape":2,"strict":true,"inputs":132,"replies":110,"state":"2b52a0a4a74327338985e3d9df8be63d0a611b19e9822b7b305408588a8837d1"}
+{"player":"Ivo","key":"b","complete":true,"messagesAfterTape":0,"strict":true,"inputs":14,"replies":10,"state":"91d28407ceee498d2a67e73efb36b05b216b635360634fa6bbc3afc3041010e6"}
+{"player":"Linn","key":"tape","complete":false,"messagesAfterTape":2,"strict":true,"inputs":114,"replies":100,"state":"d2b45496a1bab53f7ea35ce68079868de63fcf19497fb2737c54f6cce70688c5"}
+{"player":"Linn","key":"b","complete":true,"messagesAfterTape":0,"strict":true,"inputs":40,"replies":30,"state":"9d3580f9cf4ce84fe18db57402b479aa94c806d7447dbbe522ce83af9db96eeb"}

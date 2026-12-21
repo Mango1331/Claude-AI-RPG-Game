@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+cd /workspace/owrun
+for n in "$@"; do
+ test -f "$n/done"
+ case "$n" in Basalt) e=continuation;; Lore) e=owlore;; Scout) e=oww1;; *) e=oww2;; esac
+ export ENGINE=/workspace/$e/avereth-engine
+ unset OPENROUTER_API_KEY
+ node partial.mjs "$n/tape"
+ if grep -q '^0 ' "$n/done";then
+   npm --prefix "$ENGINE" run --silent campaign -- verify "$PWD/$n/tape.jsonl.gz" >"$n/verify.json"
+ fi
+ node export.mjs "$n/tape.jsonl.gz" "$n/auswertung" "$n/tape.jsonl.gz.raw.jsonl"
+done

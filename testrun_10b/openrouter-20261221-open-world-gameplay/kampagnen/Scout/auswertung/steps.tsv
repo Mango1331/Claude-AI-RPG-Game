@@ -1,0 +1,47 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Rogue Basic Attack · AGI · PER				2535	204	0.000000000	
+2	1	click	Choose Rogue				4330	313	0.000000000	
+3		click	Reedwatch Shortbow, light armor and 20 arrows in a worn quiver. Shoot through gaps and keep a step in reserve.				6986	4740	0.000000000	
+4		click	Twin Shot 11 STA · MEDIUM · Offensive / Multi-Hit · 2 arrows				4990	3062	0.000000000	
+5		click	Power Shot 12 STA · LONG · Offensive · 1 arrow				2133	202	0.000000000	
+6	3	click	Send selection				4214	207	0.000000000	
+7		click	Atlas				2523	203	0.000000000	
+8		click	Singing Banks				7083	5149	0.000000000	
+9		click	Spill Meadows				5309	2949	0.000000000	
+10		click	Stealth				5003	2946	0.000000000	
+11		click	Plan journey · Spill Meadows · 125 min				2796	306	0.000000000	
+12	5	click	Send action				37574	110	0.001377288	narrator,extract
+13		click	Hunt & scout				5205	2934	0.000000000	
+14		click	Hunt river slime 45 min · Lv 1–3 · 1–4 possible · floating foam against the flow				5230	2632	0.000000000	
+15	7	click	Send action				26999	304	0.001104786	narrator,extract
+16		click	River Slime A Unaware				12485	10201	0.000000000	
+17		click	Mark target				2480	202	0.000000000	
+18		click	Twin Shot				2955	204	0.000000000	
+19	9	click	Send action				10749	308	0.000000000	
+20		click	River Slime A Spotted Alaric Enemy HP 24/50				15208	12128	0.000000000	
+21		click	Power Shot				2827	205	0.000000000	
+22	11	click	Send action				13662	102	0.000000000	
+23		click	Assign 5 points				6724	4496	0.000000000	
+24		click	Perception increase				7473	5088	0.000000000	
+25		click	Perception increase				2121	203	0.000000000	
+26		click	Perception increase				1908	101	0.000000000	
+27		click	Agility increase				1999	201	0.000000000	
+28		click	Agility increase				1934	201	0.000000000	
+29	13	click	Assign points				2682	201	0.000000000	
+30		click	Hunt & scout				17326	15411	0.000000000	
+31		click	Hunt river slime 45 min · Lv 1–3 · 1–4 possible · floating foam against the flow				2018	203	0.000000000	
+32	15	click	Send action				44554	203	0.001835072	narrator,extract
+33		click	River Slime B Unaware				9850	7704	0.000000000	
+34		click	Mark target				2557	204	0.000000000	
+35		click	Power Shot				3103	304	0.000000000	
+36	17	click	Send action				12296	104	0.000000000	
+37	19	click	1 Standard Arrow · quiver first, the rest into the pouch				33920	31423	0.000000000	
+38		click	Hunt & scout				2215	102	0.000000000	
+39		click	Hunt spring adder 45 min · Lv 4–7 · 1–2 possible · warms its eggs in discarded sieves				2440	103	0.000000000	
+40	21	click	Send action				35234	202	0.001531838	narrator,extract
+41		click	Spring Adder A Unaware				31486	27929	0.000000000	
+42		click	Mark target				3662	215	0.000000000	
+43		click	Power Shot				4698	309	0.000000000	
+44	23	click	Send action				15676	330	0.000000000	
+45	25	click	1 Standard Arrow · quiver first, the rest into the pouch				18380	12124	0.000000000	
+46		stop					3034	507	0.000000000	

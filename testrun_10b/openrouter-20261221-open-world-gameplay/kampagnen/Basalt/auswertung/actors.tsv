@@ -1,0 +1,7 @@
+id	name	kind	M	S	at	last	status
+mon.wain_wolves_clearing_1		creature	10	13	loc.wain_hills.the_stag_roads	11	alive
+mon.wain_wolves_clearing_2		creature	10	13	loc.wain_hills.the_stag_roads	11	alive
+mon.wain_wolves_clearing_3		creature	10	13	loc.wain_hills.the_stag_roads	11	alive
+mon.wain_wolves_clearing_4		creature	10	13	loc.wain_hills.the_stag_roads	11	alive
+mon.wain_wolves_clearing_5		creature	10	13	loc.wain_hills.the_stag_roads	11	alive
+npc.robber1		npc	14	27	loc.ashbridge.umland	16	alive

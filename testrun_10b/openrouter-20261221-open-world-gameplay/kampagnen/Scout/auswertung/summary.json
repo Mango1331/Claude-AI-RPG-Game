@@ -1,0 +1,205 @@
+{
+ "campaign": "1ca51308-02d1-45ac-96f8-501fa53ef091",
+ "complete": true,
+ "steps": 46,
+ "local": 42,
+ "inputs": 13,
+ "elapsedMs": 450566,
+ "text": 0,
+ "ui": 45,
+ "issues": [],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 46,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 157479
+  },
+  "narrator": {
+   "calls": 4,
+   "tokens": 51488,
+   "usd": 0.0028847079999999997,
+   "ms": 72516
+  },
+  "extract": {
+   "calls": 4,
+   "tokens": 49840,
+   "usd": 0.002964276,
+   "ms": 50914
+  }
+ },
+ "totals": {
+  "calls": 54,
+  "tokens": 101328,
+  "usd": 0.005848984
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 12,
+  "creation.class_selected": 1,
+  "outcome.recorded": 12,
+  "creation.completed": 1,
+  "cmd.interpreted": 6,
+  "place.created": 2,
+  "intent.set": 2,
+  "cmd.resolved": 6,
+  "pulse.rolled": 1,
+  "scene.moved": 1,
+  "place.updated": 2,
+  "time.advanced": 7,
+  "object.created": 4,
+  "thread.set": 2,
+  "scene.concealed": 1,
+  "check.recorded": 4,
+  "memory.recorded": 7,
+  "pulse.outcome": 4,
+  "extract.applied": 4,
+  "entity.created": 3,
+  "entity.updated": 6,
+  "scene.entered": 3,
+  "scene.awareness": 6,
+  "encounter.started": 3,
+  "resource.changed": 4,
+  "item.changed": 6,
+  "ammo.loaded": 6,
+  "encounter.updated": 1,
+  "entity.status": 3,
+  "fact.asserted": 3,
+  "knowledge.gained": 3,
+  "xp.changed": 3,
+  "level.up": 3,
+  "skill.progress": 4,
+  "growth.noted": 1,
+  "career.recorded": 3,
+  "encounter.ended": 3,
+  "ammo.recoverable": 3,
+  "stat.assigned": 2,
+  "object.added": 1,
+  "ammo.recovered": 2,
+  "overreach.noted": 2
+ },
+ "revision": "91402d2e9e920a032b345ededcdd8f53d3dc074b34c1849aad9bbec28319e090",
+ "state": "74045f597860eee7baa2c862a6dc48a8e897f09e052cee8b5b2b07ed1adf8198",
+ "raw": true,
+ "messages": 27,
+ "eventsMessages": 18,
+ "eventTotal": 154,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 803
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.caelreth",
+  "sheet": {
+   "level": 4,
+   "class": "rogue",
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 8,
+    "INT": 5,
+    "PER": 9,
+    "WIL": 5
+   },
+   "skills": {
+    "rogue.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "ranger.power_shot": {
+     "prof": 1,
+     "pp": 54
+    },
+    "ranger.twin_shot": {
+     "prof": 1,
+     "pp": 18
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 17,
+    "obj.loot.river_slime.gel.f": 4,
+    "obj.loot.spring_adder.skin.f": 1,
+    "obj.loot.spring_adder.fang.f": 2
+   },
+   "gold": 50,
+   "xp": 60,
+   "free_points": 10,
+   "hp": 80,
+   "mp": 60,
+   "sta": 53,
+   "quiver": {
+    "load": {
+     "standard_arrow": 17
+    },
+    "active": null
+   },
+   "invested": {
+    "AGI": 2,
+    "PER": 3
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.caelreth",
+  "place": "Spill Meadows",
+  "at": "loc.spring_hills.spill_meadows",
+  "present": [
+   "pc",
+   "mon.foray.4",
+   "mon.foray.7",
+   "mon.foray.10"
+  ],
+  "positions": {
+   "mon.foray.4": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.foray.7": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.foray.10": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "mon.foray.4": "aware",
+   "mon.foray.7": "aware",
+   "mon.foray.10": "aware"
+  },
+  "concealed": [
+   "pc"
+  ],
+  "history": [
+   "loc.glassmere.verge"
+  ],
+  "since": {
+   "mon.foray.4": 4,
+   "mon.foray.7": 7,
+   "mon.foray.10": 10
+  }
+ }
+}

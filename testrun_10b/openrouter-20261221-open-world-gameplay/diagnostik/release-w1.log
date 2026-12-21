@@ -1,0 +1,34 @@
+
+> avereth-engine@4.3.0-c.6.6.334 test:release
+> node tools/test_profile.mjs release
+
+node failed (240126 ms) 1460/1462 · Fehler 2 · Abbruch 0 · Skip 0 · TODO 0
+failed tests/v4/mv317_trade_quests.test.js:135 GV-06 · a gathered crystal carries its material: the arcane and the loot trade buy it at the material rate; an untyped shard stays as before
+TypeError: Cannot read properties of undefined (reading 'replace')
+    at gatherNode (file:///workspace/ow/avereth-engine/src/v4/living.js:1235:37)
+    at gatherEvents (file:///workspace/ow/avereth-engine/src/v4/living.js:1210:12)
+    at TestContext.<anonymous> (file:///workspace/ow/avereth-engine/tests/v4/mv317_trade_quests.test.js:141:19)
+    at Test.runInAsyncScope (node:async_hooks:227:14)
+    at Test.run (node:internal/test_runner/test:1402:25)
+    at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    at Test.postRun (node:internal/test_runner/test:1542:19)
+    at Test.run (node:internal/test_runner/test:1467:12)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+failed tests/v4/mv317_world.test.js:144 GV-05 · free gathering takes the vein it names, or the one vein for general words; never another named thing
+TypeError: Cannot read properties of undefined (reading 'replace')
+    at gatherNode (file:///workspace/ow/avereth-engine/src/v4/living.js:1235:37)
+    at gatherEvents (file:///workspace/ow/avereth-engine/src/v4/living.js:1210:12)
+    at TestContext.<anonymous> (file:///workspace/ow/avereth-engine/tests/v4/mv317_world.test.js:152:17)
+    at Test.runInAsyncScope (node:async_hooks:227:14)
+    at Test.run (node:internal/test_runner/test:1402:25)
+    at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    at Test.postRun (node:internal/test_runner/test:1542:19)
+    at Test.run (node:internal/test_runner/test:1467:12)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+[test:release] 4.3.0-c.6.6.334 b253cea9 · 209 Dateien · 240.1 s · FEHLER
+Hostintegration zusätzlich und gezielt: npm run smoke:st:isolated
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,0 +1,39 @@
+✔ Field guide · no camp contents in public directions, no remote or busy drafts (19.022581ms)
+✔ Stage · a discovered camp is a normal travel draft with the established route key (8.166816ms)
+✔ Stage · a newfound Dungeon has a route to its gate, no shortcut to its interior (3.77208ms)
+✔ Hunt & scout · dismiss without sending, then choose the same draft from stage and atlas (3577.243649ms)
+✔ suite: every test file on disk has exactly one topic, and every listed file exists (10.788835ms)
+✔ profiles: release is the whole active suite once; quick is a subset and its filters hit topics or files (35.017609ms)
+✔ profiles: the npm scripts call the profile runner; the archived corpus comparisons are gone (0.319405ms)
+✔ Aborted, missing and skipped work never yields a successful profile (131.478658ms)
+✔ known failures (TA2-01): only the exact documented failure is reported apart; another failure of the same test, a new failure or a listed one that does not occur fails the profile (1.035179ms)
+✔ reporter signature: error, code, assertion values and the line of the test file, no absolute path (2.417255ms)
+✔ Ranges | only public landscapes, local windows, distinct posts and no occupied towns or existing dungeon roofs (31.368101ms)
+✔ Ranges | a field is reached by travel, never by viewing the map, crossing a road or standing on an open town site (17.113762ms)
+✔ Ranges | older booked species keep their own level window and body-plan group rule (2.788226ms)
+✔ Ranges | pack draws respect habitat, individuals and rarity, independent of observer level or combat dice (20.676581ms)
+✔ P · narrator receives local hunting opportunities without a danger roll or a state change (45.531406ms)
+✔ P · only at the destination and never on top of a PULSE incident, a fight or an unknown route (0.532331ms)
+✔ Remote survey spends time and reveals a reachable gate, no teleport, clearance or duplicate (96.456201ms)
+✔ Local F and E ranks drive persistent mixed formations and named bosses, independently of player level (15.72749ms)
+✔ Native coffer accepts one explicit, local answer per cycle and charges five minutes on either outcome (11.193417ms)
+✔ Returning to a gate preserves its occupants, HP and generated section (9.059093ms)
+✔ Upper F combat fixture clears the guarded stair and boss through normal section commands. Both credits survive replay (286.959131ms)
+✔ Queensbank · discovery informs, arrival populates, attacking the rear involves the entire band (54.271293ms)
+✔ Quiet Chase · discovery informs, arrival populates, attacking the rear involves the entire band (94.178013ms)
+✔ Kingless Heights · discovery informs, arrival populates, attacking the rear involves the entire band (24.862065ms)
+✔ Return to a raided camp · no respawn, no fresh profile, no free supplies while defenders survive (23.657454ms)
+✔ Local pack · reload, break contact, track the same survivors and continue after clearing (55.82198ms)
+✔ The independent hunter fights this pack alone and never duplicates on a second search (60.153832ms)
+✔ No hunts in town, from stale maps, through invalid choices or in pending combat (6.947492ms)
+✔ Free expeditions · voices from a real Atlas destination (115.004416ms)
+✔ Free expeditions · hunt from a real Atlas destination (33.453463ms)
+✔ Free expeditions · camp from a real Atlas destination (17.396192ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6164.448361

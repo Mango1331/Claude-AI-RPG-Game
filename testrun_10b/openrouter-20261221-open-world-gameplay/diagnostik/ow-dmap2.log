@@ -1,0 +1,7 @@
+{
+  n: 67,
+  f: 47,
+  e: 20,
+  d: 21,
+  motifs: { belfry: 20, press: 20, kiln: 9, vault: 5, aqueduct: 13 }
+}

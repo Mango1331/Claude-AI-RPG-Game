@@ -1,0 +1,4 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.glassmere.verge	public roadside verge outside Glassmere	site	loc.glassmere	content	start	cael-06c	Lantern Edge	0		false
+5	12	loc.spring_hills	Spring Hills	region	realm.caelreth	engine	atlas	cael-05	Spring Hills		visited	false
+5	12	loc.spring_hills.spill_meadows	Spill Meadows	wilderness	loc.spring_hills	engine	atlas	cael-05a	Spill Meadows	6	visited	false

@@ -1,0 +1,29 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.alderwatch.umland	Alderwatch countryside	region	realm.valedorn_crown	content	start	vale-09c	Bell Vale	38		false
+0	0	loc.alderwatch.verge	public roadside verge outside Alderwatch	site	loc.alderwatch	content	start	vale-09c	Bell Vale	0		false
+6	8	loc.alderwatch.cider_orchard	cider orchard	site	loc.alderwatch	reply	reply			6		false
+6	8	loc.town.alderwatch.0	Market District · West Bell	district	loc.alderwatch	content	atlas	town.alderwatch.0	Market District · West Bell		reported	false
+6	8	loc.town.alderwatch.at4	Apple Ring	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at4	Apple Ring		reported	false
+6	8	loc.town.alderwatch.at10	Foxglove	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at10	Foxglove		reported	false
+6	8	loc.town.alderwatch.at11	Red Nails	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at11	Red Nails		reported	false
+6	8	loc.town.alderwatch.at4.pear-weight	Pear Weight	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at4.pear-weight	Pear Weight		reported	false
+6	8	loc.town.alderwatch.at7.bark-&-brass	Bark & Brass	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at7.bark-&-brass	Bark & Brass		reported	false
+6	8	loc.town.alderwatch.public.arcane	Alderwatch Magic Shop	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.public.arcane	Alderwatch Magic Shop		reported	false
+6	8	loc.town.alderwatch.public.goods	Alderwatch General Store	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.public.goods	Alderwatch General Store		reported	false
+6	8	loc.town.alderwatch.1	Guild District · Barrel End	district	loc.alderwatch	content	atlas	town.alderwatch.1	Guild District · Barrel End		reported	false
+6	8	loc.town.alderwatch.public.guard	Alderwatch City Watch	site	loc.town.alderwatch.1	content	atlas	town.alderwatch.public.guard	Alderwatch City Watch		reported	false
+6	8	loc.town.alderwatch.2	Temple & Residential District · High Press	district	loc.alderwatch	content	atlas	town.alderwatch.2	Temple & Residential District · High Press		reported	false
+6	8	loc.town.alderwatch.at3	Dusk Bell	site	loc.town.alderwatch.2	content	atlas	town.alderwatch.at3	Dusk Bell		reported	false
+6	8	loc.town.alderwatch.at12	Pip & Pint	site	loc.town.alderwatch.2	content	atlas	town.alderwatch.at12	Pip & Pint		reported	false
+6	8	loc.town.alderwatch.at3.evening-hand	Evening Hand	site	loc.town.alderwatch.2	content	atlas	town.alderwatch.at3.evening-hand	Evening Hand		reported	false
+6	8	loc.town.alderwatch.3	Noble District · Alder Rise	district	loc.alderwatch	content	atlas	town.alderwatch.3	Noble District · Alder Rise		reported	false
+6	8	loc.town.alderwatch.public.civic	Alderwatch Town Hall	site	loc.town.alderwatch.3	content	atlas	town.alderwatch.public.civic	Alderwatch Town Hall		reported	false
+6	8	loc.town.alderwatch.4	Academy District · Millrace	district	loc.alderwatch	content	atlas	town.alderwatch.4	Academy District · Millrace		reported	false
+6	8	loc.town.alderwatch.public.academy	Alderwatch Academy	site	loc.town.alderwatch.4	content	atlas	town.alderwatch.public.academy	Alderwatch Academy		reported	false
+6	8	loc.town.alderwatch.public.library	Alderwatch Library	site	loc.town.alderwatch.4	content	atlas	town.alderwatch.public.library	Alderwatch Library		reported	false
+8	10	loc.alderwatch.beyond_the_orchard	beyond the orchard	site	loc.alderwatch	reply	reply			8		false
+10	14	loc.alderwatch.umland.bell_vale_woods	Bell Vale woods	site	loc.alderwatch.umland	reply	reply			10		false
+20	40	loc.alderwatch.umland.trappers_camp_by_the_stream	Trapper's camp by the stream	site	loc.alderwatch.umland	reply	reply				reported	false
+22	43	loc.alderwatch.umland.the_burn_site_up_track	the burn site up-track	site	loc.alderwatch.umland	reply	reply				reported	false
+30	54	loc.alderwatch.umland.my_branch_on_the_old_cart_road	my branch on the old cart road	site	loc.alderwatch.umland	reply	reply			30		false
+36	63	loc.alderwatch.umland.rat_run_beneath_the_cart_road	rat run beneath the cart road	interior	loc.alderwatch.umland	reply	reply			36		false

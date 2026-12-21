@@ -1,0 +1,36 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1	1	click	Choose Warrior				10787	5143	0.000000000	
+2		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				5502	3350	0.000000000	
+3		click	Charge 8 STA · ENGAGED · Offensive / Utility				2338	201	0.000000000	
+4	3	click	Send selection				3741	211	0.000000000	
+5		click	Atlas				2323	203	0.000000000	
+6		click	The Stag Roads				6543	4844	0.000000000	
+7		click	Stealth				5238	3426	0.000000000	
+8		click	Plan journey · The Stag Roads · 140 min				2058	201	0.000000000	
+9	5	click	Send action				16965	100	0.001228098	narrator,extract
+10		click	Atlas				8862	6546	0.000000000	
+11		click	Look for tracks				2320	103	0.000000000	
+12	7	click	Send action				30191	203	0.001181684	narrator,extract
+13	9	text	i stalk the wolves downwind keeping to cover				49603	19724	0.001964370	plan,narrator,extract
+14		click	Wain Wolf A Unaware				5723	3414	0.000000000	
+15		click	Mark target				4876	2818	0.000000000	
+16		click	Charge				2337	201	0.000000000	
+17		click	Remove				6987	4836	0.000000000	
+18		click	Combat				2096	101	0.000000000	
+19		click	Atlas				2078	201	0.000000000	
+20		click	Rust Reeds				17824	16033	0.000000000	
+21		click	Sickle Pools				7293	5345	0.000000000	
+22		click	Miller’s Run				5161	3223	0.000000000	
+23		click	Plan journey 90 Min.				6374	3774	0.000000000	
+24	11	click	Send action				25208	203	0.001363680	narrator,extract
+25		click	Atlas				15863	13904	0.000000000	
+26		click	Explore area				2324	201	0.000000000	
+27	13	click	Send action				25534	201	0.001495420	narrator,extract
+28		click	Robber Spotted Alaric				27351	25287	0.000000000	
+29		click	Mark target				2608	201	0.000000000	
+30		click	Charge				2461	201	0.000000000	
+31	15	click	Send action				58010	43886	0.001084312	narrator,extract
+32		click	Retreat & negotiation				13662	11219	0.000000000	
+33		click	Flee (full turn)				7116	4147	0.000000000	
+34	17	click	Send action				19209	201	0.001237718	narrator,extract
+35		click	Rest				34038	30415	0.000000000	

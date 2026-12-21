@@ -1,0 +1,8 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	start
+6	8	585	realm.valedorn_crown	loc.alderwatch.cider_orchard	cider orchard	reply
+8	10	610	realm.valedorn_crown	loc.alderwatch.beyond_the_orchard	beyond the orchard	reply
+10	14	655	realm.valedorn_crown	loc.alderwatch.umland.bell_vale_woods	Bell Vale woods	reply
+30	54	771	realm.valedorn_crown	loc.alderwatch.umland.my_branch_on_the_old_cart_road	my branch on the old cart road	reply
+36	63	811	realm.valedorn_crown	loc.alderwatch.umland.rat_run_beneath_the_cart_road	rat run beneath the cart road	reply
+38	64	826	realm.valedorn_crown	loc.alderwatch.umland	Alderwatch countryside	start

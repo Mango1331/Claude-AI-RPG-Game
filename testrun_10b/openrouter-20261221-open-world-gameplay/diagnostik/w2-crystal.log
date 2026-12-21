@@ -1,0 +1,33 @@
+✔ CP316-02 · an older public trader (role only, no typed trade) closes with his shop at night; a private person and the day stay open (100.760854ms)
+✔ CP317-03 · a rare older trader known only by his words (no typed trade, no trade on the place) closes at night on every offer path (63.41897ms)
+✔ MV-16 · a general trader shelves travel rations, a weaponsmith a lot of arrows, both at the price table; no profit on resale (23.643282ms)
+✔ GV-06 · a gathered crystal carries its material: the arcane and the loot trade buy it at the material rate; an untyped shard stays as before (28.199376ms)
+✔ GV-07 · a manual an open learning goal needs says so in his pack (only source: bound); an equal copy lifts the warning (87.298533ms)
+✔ MV-06 · a contract leads where its pane says: the travel list tags a site, a bounty's Dungeon and a BRING waypoint, as the hunt's ground (65.599751ms)
+✔ MV-06 · a contract ready to settle tags the hall he turns it in at; an open one does not (11.987037ms)
+✔ MV-03 · a reached partial tier is his explicit claim at a desk: a typed field, never the default turn-in, the same handler (48.419028ms)
+✔ MV-02 · field work at its site is in the contract pane as in the stage sheet; elsewhere none (5.27367ms)
+✔ MV-18 · a clarification's options become draft buttons (fill the input, never send); any other panel gets none (0.483439ms)
+✔ MV-01 · a story place inside a charted area is priced from that area, both ways and nested (36.002278ms)
+✔ MV-05/MV-04 · atlas offers the journey under way where he stands; a goal can be given up without undoing the way (38.539379ms)
+✔ MV-12 · a quiet step of the scene rolls the existing stealth; an open step stays open and in a fight nothing changes (93.401427ms)
+✔ GV-04 · a lesson keeps a learning message quiet, never a journey or a rest in the same message (8.784221ms)
+✔ CP317-01 · a search beside a lesson (even a refused one) rolls its window as without it; a lesson alone stays quiet (46.065956ms)
+✔ GV-05 · free gathering takes the vein it names, or the one vein for general words; never another named thing (1.556374ms)
+✔ GV-12 · a pause too short for one whole point says so; full resources still say full (10.013908ms)
+✔ MV-13 · the way back through a room with foes left behind is chosen and halts in that room, never beyond (48.200303ms)
+✔ GV-11/MV-15 · the atlas remembers a pack he saw alive and its size, the level only after a fight (34.521597ms)
+✔ MV-17 · travel cards name the arrival, a rest its end and recovery; #rest knows the other ends of the day (20.548271ms)
+✔ Remote survey spends time and reveals a reachable gate, no teleport, clearance or duplicate (26.738675ms)
+✔ Local F and E ranks drive persistent mixed formations and named bosses, independently of player level (36.964928ms)
+✔ Native coffer accepts one explicit, local answer per cycle and charges five minutes on either outcome (9.581656ms)
+✔ Returning to a gate preserves its occupants, HP and generated section (10.890111ms)
+✔ Upper F combat fixture clears the guarded stair and boss through normal section commands. Both credits survive replay (180.5782ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1359.066416

@@ -1,0 +1,7 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.ashbridge.umland	Ashbridge countryside	region	realm.duskreach	content	start	dusk-04a	Miller’s Run	12		false
+0	0	loc.ashbridge.verge	public roadside verge outside Ashbridge	site	loc.ashbridge	content	start	dusk-04a	Miller’s Run	0		false
+5	9	loc.wain_hills	Wain Hills	region	realm.duskreach	engine	atlas	dusk-01	Wain Hills		visited	false
+5	9	loc.wain_hills.the_stag_roads	The Stag Roads	wilderness	loc.wain_hills	engine	atlas	dusk-01c	The Stag Roads	6	visited	false
+14	27	loc.ashbridge.riverbank_watchtower	Riverbank watchtower	site	loc.ashbridge	reply	reply				reported	false
+14	27	loc.ashbridge.umland.old_bank_and_ditch_earthwork	Old bank-and-ditch earthwork	site	loc.ashbridge.umland	reply	reply				reported	false

@@ -17,7 +17,7 @@ import { chronicleLine } from './v4/combat_truth.js';
 // ("smallest possible set of high-signal tokens", Anthropic context engineering). Sections are prioritised and
 // packed under a token budget; the most important section (RESOLVED) is placed last, closest to generation
 // (Lost-in-the-Middle). NPC cards contain ONLY that NPC's own knowledge -> knowledge boundaries by construction.
-import { skillRequirements, deriveCharacter, weaponAttackOf } from './derived.js';
+import { skillRequirements, deriveCharacter, weaponAttackOf, rankOf } from './derived.js';
 import { formatGold } from './economy.js';
 import { RULESET, rulesetOf, rulesTextFor, skillOf } from './content.js';
 import { passivesOf, passiveText, statsText } from './passives.js';
@@ -1360,10 +1360,18 @@ export function buildContext(state, content, opts = {}) {
         // Arch-Paket 3 (§13.4.5): the populations of the areas that matter now – where he is, where this turn's ways go, and
         // the areas of his active hunts
         const goals=(opts.outcome?.auth?.gos || []).filter(g=>!g.after && !g.guide && state.places[g.to] && !['unknown','false'].includes(state.places[g.to].known)).map(g=>g.to);
-        const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input,content);
+        const brief=state.mode!=='creation' && !opts.systemQuery && localBrief(state,goals,input,content,opts.outcome);
         if (brief) add('world_area',brief,0);
         const populations = localPops(state,goals,input);
-        if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — use local species and their group habits for credible sightings. No mandatory presence or attack. Keep identities and danger independent of Alaric and contracts.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}${p.regional ? `, typically ${p.group.join('-')}, ${p.sign}.` : '; count and risk follow the actual encounter/contract, not his level.'}`).join('\n')}`, 0);
+        if (populations.length) {
+            const rows=populations.map(p => {
+                const ranks=[...new Set(p.levels.map(l=>rankOf(l,content)))].join('–');
+                const group=p.group || content.monsters.hunt_groups?.[p.anchor] || [1,1];
+                const sign=p.regional && p.sign ? ', '+p.sign : '';
+                return `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')} (Rank ${ranks}), typically ${group.join('-')}${sign}.`;
+            });
+            add('world_populations', 'ESTABLISHED WORLD POPULATIONS — private possibilities by area. Show danger through behaviour. Booked groups take priority. No scaling to Alaric.\n'+rows.join('\n'), 0);
+        }
     }
 
     // K3 (pilot 01 B2, .176): the equipment rules (priority 0) come where equipment is traded THIS turn: a present

@@ -1,4 +1,7 @@
 import {rangePreview} from './ranges.js';
+import {wildArrival} from './wild_arrival.js';
+import {onTheWay} from './arrival.js';
+import {knownPlace} from './place_book.js';
 import {normText} from '../util.js';
 import {atlasPlaces,atlasChildren,surroundings,parentOf,riskWords,serviceWords} from './geography.js';
 import {habitatOf,populationsOf} from './population.js';
@@ -44,7 +47,7 @@ function suggestion(s,row,text) {
     if (hint && !Object.values(s.places).some(p=>p.atlas===hint.id || normText(p.name)===normText(hint.name)))
         return `Possible lead only if sourced or discovered: ${hint.name} (${hint.type==='D'?'Dungeon':hint.kind}, ${atlasPlaces.get(hint.up)?.name})${englishDescription(hint) ? ` ${englishDescription(hint)}` : ''}`;
 }
-export function localBrief(s,goals,input,content=null) {
+export function localBrief(s,goals,input,content=null,outcome=null) {
     const lines=[],seen=new Set();
     for (const id of [s.scene.at,...goals]) {
         const row=surroundings(s,id);
@@ -52,7 +55,9 @@ export function localBrief(s,goals,input,content=null) {
         seen.add(row.id);
         const {town,wild,scene}=land(row);
         const here=id===s.scene.at;
-        const showWild=here && !town && wild;
+        // Arrival may be the only scene in which he sees this risk. Keep it
+        // attached to the destination, never as evidence of danger en route.
+        const showWild=!town && !s.places[id]?.umland_of && wild?.risk;
         // AP-11 (K-01): the English text of the atlas description (geography_en.js), never the German one of the map; the
         // atlas's own animal names are no second source beside the ESTABLISHED WORLD POPULATIONS (Thornfell: lynxes beside
         // the cleft wolf), so they are not told here
@@ -69,6 +74,12 @@ export function localBrief(s,goals,input,content=null) {
         }
         if (!here) break;
     }
+    // The local fauna can occupy an entirely different level window from
+    // a garrison. Only use the latter when a scout actually spotted it.
+    const found=outcome?.search_checks?.find(x=>x.expedition?.kind==='camp' && x.at===s.scene.at)?.expedition;
+    const site=found && s.places[found.at];
+    if (Array.isArray(site?.wildCamp?.levels) && knownPlace(s,site.id))
+        lines.push(`Scouted camp · ${site.name} · levels ${site.wildCamp.levels.join('-')} for scale only. Show the leader's advantage and the band's reach from outside.`);
     return lines.length ? 'LOCAL SETTING (private guidance, no presence, personal knowledge, access or journey implied). '+lines.join('\n') : '';
 }
 // Prioritize named quarry inside each habitat, then interleave. A very full
@@ -85,76 +96,81 @@ export function localPops(s,goals,input) {
     return chosen;
 }
 
-// What the terrain can mean to those living off it. Examples for the
-// storyteller, never named locations, map leads or evidence for a quest.
-const openings = {
-    h: 'raiders guarding the only thawed spring',
-    r: 'a bandit lookout above an occupied quarry',
-    p: 'a goblin patrol changing watch at a logging camp',
-    b: 'adventurers holding a gravel bar against monsters',
-    u: 'a mounted patrol driving a pack off its kill',
-    w: 'a monster den in a ruined wayhouse',
-    a: 'vermin in the grain and competing trappers',
-    e: 'adventurers flushing a pack out of the hedges',
-    m: 'a bandit camp among old piles in the mire',
-    l: 'rival hunters pinning monsters against reed screens',
-    o: 'a sunken gate with living sentries',
-    c: 'a cliffside nest above a raider landing',
-    v: 'an orc patrol warming a wounded beast at a vent',
-    s: 'raiders stripping a wreck before the tide turns',
-    i: 'a pack splitting up to hunt under the ice',
-};
-
-// The existing optional occasion slot can point at one usable affordance.
-// No extra roll or discovery. Never name a concealed camp, leader, dungeon
-// or occupants. A visited site or an existing roster has priority.
-function firstView(s,at,place,terrain) {
-    if (place.known==='visited' || Object.values(s.entities).some(e=>e.at===at && e.kind==='creature'))
-        return 'Returning ground. Start with what has changed here. Preserve survivors and cleared ground. No replacement cast.';
-    if (place.umland_of || settlementOf(s,at) || terrain?.risk===1)
-        return 'Settled edge. Let traffic and one local livelihood show what the wild costs. A peaceful stop is welcome.';
+// The map supplies the same sign as the field menu. The site, its occupants
+// and the decision to approach are separate. A booked site replaces its sign.
+function fieldLead(s,at,place) {
     const range=rangePreview(place.atlas);
-    const sign=range?.camp?.sign || range?.ruin?.sign;
+    if (!range) return '';
+    const sign=range.camp?.sign || range.ruin?.sign;
     if (sign) {
-        const source=range.camp?'signs of occupation':'a trace of old work';
-        return 'A chance to notice '+source+': '+sign+'. Show the sign in its terrain. Leave the source, occupants and approach for actual scouting.';
+        const site=Object.values(s.places).find(p=>p.parent===at &&
+            (range.camp ? p.wildCamp : p.ruin?.range===range.atlas));
+        if (site) return knownPlace(s,site.id)
+            ? `Already mapped nearby: ${site.name}. Approach is a separate choice. No local presence implied.` : '';
+        return `Possible ${range.camp?'watchfire':'masonry'} clue: ${sign}. Leave its source and occupants for scouting. Never replace a taken find.`;
     }
-    if (range?.adventurers)
-        return 'There may be company here. Consider signs of other travellers at work. Give a clear direction if they are near. Leave the source for him to follow.';
-    if (terrain?.risk>=3)
-        return 'High risk. Favour a local group already busy here. Show its purpose, exact number within the local range and a way round. The terrain can complicate its task. No forced encounter.';
-    return 'Give this landscape one usable feature, an independent traveller or the visible work of a local species. Let distance and cover matter.';
+    if (range.adventurers && !Object.values(s.entities).some(e=>e.source?.why==='skirmish' && e.at===at))
+        return 'A clash involving other travellers may carry from a clear direction. Leave following it to him.';
+    return '';
 }
 
-// A hunt or an arrival can reveal what was living there all along. This is
-// narrator guidance in a free occasion slot, never a roll, roster or spawn.
-// The quiet road stays quiet. Accept only the actual authorized destination.
+// An area can be marked visited through a child, and even an unseen creature
+// can have an address there. Only actual scene history warrants a return cue.
+// Engine quarry and garrisons have their own ON ARRIVAL ONLY roster.
+function firstView(s,content,at,place,terrain,travel) {
+    if (travel && at!==s.scene.at && wildArrival(s,content,at))
+        return 'Use the arrival roster. Show what the survivors are doing and where their attention lies.';
+    const back=travel && s.scene.history?.includes(at) ? 'Returning ground. Preserve known individuals and cleared positions. ' : '';
+    if (place.umland_of || settlementOf(s,at) || terrain?.risk===1)
+        return back+'Settled edge. Let traffic and one local livelihood show what the wild costs. A peaceful stop is welcome.';
+    const focus=terrain?.risk>=3
+        ? 'High risk. Favour a local group in reach. Show numbers, strength and a way round before commitment.'
+        : 'Give a local species or traveller a purpose within reach. Let distance and cover matter.';
+    return back+[focus,fieldLead(s,at,place)].filter(Boolean).join(' ');
+}
+
+// Optional narrator colour only. Neither travel authority, an encounter roll
+// nor permission to attack. A free step can be an ordinary "other" action.
 export function wildBrief(s, content, outcome) {
-    const pulse = outcome.auth?.pulse;
-    if (!pulse?.governs || !pulse.rolled || pulse.open || pulse.halt || s.encounter ||
-        s.pending_combat?.length || s.scene.threats?.length || s.scene.passage ||
-        outcome.resolutions?.some(r => ['pending','refused'].includes(r.status))) return '';
-    const travel = pulse.exposure === 'travel';
-    const go = travel && outcome.auth.gos?.find(g => g.seq === pulse.leg);
-    const at = travel ? go?.to : s.scene.at;
-    const place = s.places[at];
-    if (!place || dungeonOf(s,at) || trueDungeonOf(s,at) || placeSide(s,content,at) !== 'outside') return '';
+    const auth=outcome.auth, pulse=auth?.pulse;
+    if (!pulse?.governs || pulse.open || pulse.halt || pulse.sought?.length || pulse.hunts?.length ||
+        s.encounter || s.pending_combat?.length || s.scene.threats?.length || s.scene.passage ||
+        outcome.interp_failed || outcome.resolutions?.some(r=>['pending','refused','clarify'].includes(r.status))) return '';
+    // A short, authorized GO to a known area can stay in a scene window.
+    const leg=pulse.exposure==='travel';
+    const go=leg ? auth.gos?.find(g=>g.seq===pulse.leg) : auth.gos?.[0];
+    const travel=leg || !!go;
+    const at=travel ? go?.to : s.scene.at;
+    const place=s.places[at];
+    if (!place || place.wildCamp || dungeonOf(s,at) || trueDungeonOf(s,at) || placeSide(s,content,at)!=='outside') return '';
+    const terrain=surroundings(s,at);
+    let scope;
     if (travel) {
-        if (outcome.auth.gos.length!==1 || pulse.sought?.length || pulse.hunts?.length || go.after || go.guide || go.halt || go.stop || go.nearby || go.mode !== 'travel' ||
-            !['wilderness','region'].includes(place.kind) || !['reported','visited','known'].includes(place.known)) return '';
+        if ((!pulse.rolled && !(leg && pulse.reason==='between_windows')) || (!leg && pulse.exposure!=='scene') ||
+            auth.gos.length!==1 || outcome.search_checks?.length || go.after || go.guide ||
+            go.halt || go.stop || go.nearby || go.mode!=='travel' || !['wilderness','region'].includes(place.kind) ||
+            !knownPlace(s,at)) return '';
+        scope='Only on actual arrival, never en route.';
     } else {
-        const [check] = outcome.search_checks || [];
-        if (pulse.exposure !== 'scene' || outcome.search_checks?.length !== 1 || !check.search ||
-            check.at !== at || !check.success || check.stat !== null || check.expedition || check.found || check.result || check.quarry) return '';
+        if (pulse.exposure!=='scene' || !pulse.rolled || auth.sneak || auth.rest ||
+            s.scene.approaching || onTheWay(s)) return '';
+        const checks=outcome.search_checks || [];
+        if (checks.length) {
+            const [check]=checks;
+            if (checks.length!==1 || !check.search || check.at!==at || !check.success || check.stat!==null ||
+                check.expedition || check.found || check.result || check.quarry) return '';
+            scope='Within his search and stopping point. For a hunt prefer living quarry in reach now, with a clear count.';
+        } else {
+            const step=outcome.resolutions?.[0];
+            const local=step?.type==='go' && step.reason==='within the place';
+            if (outcome.resolutions?.length!==1 || step.status!=='resolved' || (!local && step.type!=='other') ||
+                !['wilderness','region'].includes(place.kind)) return '';
+            scope='If exploring here, develop the current situation first.';
+        }
+        // The envelope supplies the exact local group and limit this turn.
+        // Do not counter it with another species, extra signs or an incident.
+        if (pulse.localInitiative?.at===at)
+            return 'WILD COUNTRY · '+scope+' If that group appears, ground its motive in this terrain. Show detection and the opening for action. Respect WORLD ENVELOPE.';
     }
-    const terrain = surroundings(s,at);
-    if (travel) return 'WILD COUNTRY · Only on actual arrival, never en route. '+firstView(s,at,place,terrain)+' Respect WORLD ENVELOPE.';
-    const safe = settlementOf(s,at) || place.umland_of || terrain?.risk === 1;
-    const scope = 'Within his search and stopping point';
-    const searched = s.searches?.some(x => x.at === at && x.turn < s.turn);
-    const example = openings[terrain?.biome] || 'an occupied ruin or the mouth of a living Dungeon';
-    const scene = safe ? 'Keep settled edges safe. Signs can point towards hunting grounds.'
-        : searched ? 'Develop this trail. Preserve survivors and cleared ground.'
-        : `For open exploration consider ${example}. Let him pass.`;
-    return `WILD COUNTRY · ${scope}, local life can be visible even without a random incident. For a hunt prefer living quarry in reach now. Show group animals together with clear count, distance and cover. ${scene} Respect WORLD ENVELOPE and his choices.`;
+    return 'WILD COUNTRY · '+scope+' '+firstView(s,content,at,place,terrain,travel)+' Respect WORLD ENVELOPE.';
 }

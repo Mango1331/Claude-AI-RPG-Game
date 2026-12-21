@@ -82,7 +82,7 @@ In W2/W3: 338 Spielereingaben, davon 42 bei bereits laufendem Encounter; 33 Kamp
 
 ### 6.4 Arbeitshypothese aus der Diskussion: historische Prompt-Altlasten
 
-Der Nutzer vermutet, dass viele frühe Regeln aus CIs und Beschwerden über Ourdream stammen: Bei einem vollständig KI-gesteuerten RPG erzeugte der Narrator nahezu in jeder Nachricht Neues, er übernahm zu viele Entscheidungen und schrieb zu viel Dramatik. Avereth sendet inzwischen verschiedene Rollen-/Kontextprompts mit situationsabhängigen Triggern, und die Engine setzt Schutzregeln wesentlich konsequenter durch. **Die Herkunft einzelner Regeln ist noch nicht historisch verifiziert.** Dennoch lohnt die Prüfung, ob frühe narrative Selbstbeschränkungen heute doppelt wirken (Prompt und mechanischer Schutz), sich widersprechen oder eine zunehmend mechanische UI-Spielweise ausbremsen.
+Der Nutzer vermutet, dass viele frühe Regeln aus CIs und Beschwerden über Ourdream stammen: Bei einem vollständig KI-gesteuerten RPG erzeugte der Narrator nach seiner Erinnerung nahezu in jeder Nachricht Neues. Ob und in welchem Umfang die damaligen Regeln auch Fremdsteuerung oder übermäßige Dramatik adressierten, ist anhand der historischen Quellen zu prüfen. Avereth sendet inzwischen verschiedene Rollen-/Kontextprompts mit situationsabhängigen Triggern, und die Engine setzt Schutzregeln wesentlich konsequenter durch. **Die Herkunft einzelner Regeln ist noch nicht historisch verifiziert.** Dennoch lohnt die Prüfung, ob frühe narrative Selbstbeschränkungen heute doppelt wirken (Prompt und mechanischer Schutz), sich widersprechen oder eine zunehmend mechanische UI-Spielweise ausbremsen.
 
 | Historisches Risiko | Heutige Absicherung / Prüfauftrag |
 |---|---|

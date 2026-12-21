@@ -462,11 +462,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // .286 (GPT-OPT-05, C2-s286 T132: "leave wrote memory"): the engine's perception – who sees him first, its knowledge and the
     // meeting memory (engine.js perceiveAll) – is the engine's own bookkeeping, never a write of the delta at whose step it runs
     // Arch-P4 (§13.4.6): once, at the end of the reply, for those present then; never across places (no perception set)
-    function engineStep(run) {
+    function withStep(next, run) {
         const owner = step;
-        step = { kind: 'engine' };
+        step = next;
         try { return run(); } finally { step = owner; }
     }
+    const engineStep = run => withStep({ kind: 'engine' }, run);
     const perceive = () => engineStep(() => perceiveAll(s, emit));
     const settledAt = []; // .282 K3: the contracts settled on arriving at a hall in this reply (their report, below)
     // .282 K4: who goes and who comes in this reply as a whole (the plan's hearing reads them, not the delta order)
@@ -1954,7 +1955,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!short) reachedGoals.set(String(g.seq), s.scene.at);
         for (const id of metAtArrival) admitPresence(id, { seq: g.seq, type: 'expected' });
         // NPC E2-A (R1): the known people the report shows at this way's place are there with him
-        if (!short) for (const m of expected[String(g.seq)]?.met || []) admitPresence(m.who, { seq: g.seq, type: 'expected', met: m });
+        if (!short) admitMeetings(g.seq);
         // The pre-move quote includes credit from a previous interruption.
         if (auth.c) bookRoadTime(s.scene.at===to?charge:arrivalFloor(s, content, from, s.scene.at), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)],null,g.seq);
         return !short;
@@ -2014,7 +2015,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // Arch-P3/4 fix (§13.4.2, §13.5): a coupled way booked at its command still has its report's met: the known people
             // the reply shows at its place are there with him (as at a default arrival)
             if (typeof g.to === 'string' && s.scene.at === g.to)
-                for (const m of expected[String(g.seq)]?.met || []) admitPresence(m.who, { seq: g.seq, type: 'expected', met: m });
+                admitMeetings(g.seq);
             continue;
         }
         if (g.halt === 'road') {
@@ -2096,7 +2097,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (!findReported && (expected[String(g.seq)]?.met || []).length) {
                     reachedGoals.set(String(g.seq), s.scene.at);
                     snap({ seq: g.seq, type: 'expected' }, 'place', 'no place of the find was reported: who he met there is where he is');
-                    for (const m of expected[String(g.seq)].met) admitPresence(m.who, { seq: g.seq, type: 'expected', met: m });
+                    admitMeetings(g.seq);
                 }
                 continue;
             }
@@ -2950,7 +2951,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         // that holds it): the find ends here, and the people its go answer has him meet are here
                         const found = placeRoute();
                         reachedGoals.set(String(found.seq), s.scene.at);
-                        for (const m of expected[String(found.seq)]?.met || []) admitPresence(m.who, { seq: found.seq, type: 'expected', met: m });
+                        admitMeetings(found.seq);
                         break;
                     }
                     if (r.id !== s.scene.at && s.places[r.id] && ((openFind() && !(local && !fresh && !inScope(local, r.id))) || inArea(r.id))) {
@@ -2999,7 +3000,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         if (found && s.scene.at === to) {
                             reachedGoals.set(String(found.seq), to);
                             for (const id of metAtArrival) admitPresence(id, { seq: found.seq, type: 'expected' });
-                            for (const m of expected[String(found.seq)]?.met || []) admitPresence(m.who, { seq: found.seq, type: 'expected', met: m });
+                            admitMeetings(found.seq);
                         }
                         // what he set off to find is found
                         const name = normText(s.places[r.id].name || '');
@@ -3934,6 +3935,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     function isGroupPerson(e) {
         return !!e && e.kind === 'npc' && collectivePerson(e.descriptors?.[0] || e.role || '', [e.traits, ...(e.descriptors || []).slice(1)].filter(Boolean), e.name || null);
+    }
+
+    // A reached GO owns its expected meetings, including when a place
+    // report resolves to the current room. Check them as ordinary entries,
+    // with no permissions inherited from or lent to the enclosing step.
+    function admitMeetings(seq) {
+        const met = expected[String(seq)]?.met;
+        if (!met?.length) return;
+        withStep({ kind: 'delta', type: 'enter', seq, granted: new Set() }, () => {
+            for (const m of met) admitPresence(m.who, { seq, type: 'expected', met: m });
+        });
     }
 
     function admitPresence(who, d) {

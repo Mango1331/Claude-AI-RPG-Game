@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, GO } from './patch8_lib.js';
 import { applyWorld } from '../../src/v4/world.js';
+import { ownershipViolation } from '../../src/v4/ownership.js';
 import { parseExtraction } from '../../src/v4/extract.js';
 import { defeatTally } from '../../src/v4/guild.js';
 import { truth } from '../../src/knowledge.js';
@@ -110,4 +111,32 @@ test('Arch-P4 dead line: a death the story shows is booked (source narration) an
     const r = lines(s, J({ type: 'dead', who: 'the old miller' }), 'They say the old miller died last winter.');
     assert.ok((r.snaps || []).some((x) => x.rule === 'dead'));
     assert.ok(!r.events.some((e) => e.t === 'entity.status'));
+});
+
+
+// T1, Mara M236: a find can end at an interior of the place where he
+// already stands. Its GO meeting is still a separate entry decision.
+test('A find in the same room admits only its expected visitor under the ordinary entry rules', async () => {
+    const g = await campaign(content);
+    await say(g, '*I walk to the Guild hall*', GO(HALL, 'I walk to the Guild hall'));
+    await g.reply('Orla worked the counter.', J({ type: 'person', ref: 'orla', name: 'Orla', role: 'clerk', here: true, relevant: true }));
+    const orla = byName(g.state(), 'Orla').id;
+    await say(g, '*I watch the counter*');
+    await g.reply('Orla left through the back door.', J({ type: 'gone', who: orla }));
+    await say(g, '*I look for the writing desk*', GO({ new: 'writing desk' }, 'I look for the writing desk'));
+    const s = g.state();
+    assert.equal(s.scene.at, HALL);
+    assert.ok(!s.scene.present.includes(orla));
+    const place = { type: 'place', ref: HALL, known: 'here', alaric_here: true };
+    const evidence = 'Orla sat by the writing desk in the Guild hall.';
+    const answer = { type: 'answer', step: '1', met: [{ who: orla, evidence }] };
+    const got = lines(s, J(answer, place), evidence);
+    assert.equal(got.state.scene.at, HALL);
+    assert.equal(got.events.filter(e => e.t === 'scene.entered' && e.d.id === orla).length, 1);
+    assert.ok(!lines(s, J(place), evidence).state.scene.present.includes(orla));
+    const dead = structuredClone(s);
+    dead.entities[orla].status = 'dead';
+    assert.ok(!lines(dead, J(answer, place), evidence).state.scene.present.includes(orla));
+    const event = { t: 'scene.entered', d: { id: orla } };
+    assert.match(ownershipViolation({ kind: 'delta', type: 'place.reported' }, event, s), /wrote scene/);
 });

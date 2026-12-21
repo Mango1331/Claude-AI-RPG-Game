@@ -1,0 +1,6 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	start
+6	8	605	realm.duskreach	loc.ashbridge_march.mossback_rise	Mossback Rise	atlas
+8	9	620	realm.duskreach	loc.ashbridge_march.mossback_rise.shallow_combe	Shallow Combe	reply
+12	13	635	realm.duskreach	loc.ashbridge_march.mossback_rise.drovers_cottage	Drover's cottage	reply
+30	29	659	realm.duskreach	loc.ashbridge_march.mossback_rise.tannery_down_the_run_off	Tannery down the run-off	reply

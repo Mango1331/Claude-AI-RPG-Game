@@ -1,0 +1,19 @@
+# Shower · Variante B · Mit einer Schlangenhaut nach Ashbridge
+
+Ich wollte die Aussicht vom Gipfel genießen und den Wildschweinen aus dem Weg gehen. Am Abend hielt ich in einer Kneipe das Licht, damit eine Kräuterhändlerin die Naht in einer vermeintlichen Schlangenhaut prüfen konnte. Der schönste Moment war für mich, als Jory an der Stadtmauer noch wusste, dass ich seinen Hund beschützt hatte.
+
+## Was sich unterwegs ergab
+
+- **S1–S10, Mossback Rise.** Alaric, Warrior mit Cleave und Charge, reiste ab Ashbridge über den Atlas 65 Minuten ohne Schleichen. Um 10:05 standen drei River Boars auf mittlere Distanz im Spiel (82/90/90 HP). An der Felsspalte erwähnte der Text beiläufig eine abgestreifte, angekaute Haut. Ich nahm sie auf dem Weg über die Felsstufen mit. Jetzt waren zusätzlich Scree Adder (40 HP) und Red Kite (25 HP) zu sehen. Keines der fünf Tiere griff mich an.
+- **S11–S14, Steinkreis.** Ich umging die Natter und betrat den Ring auf dem Gipfel. Der Ort bekam einen eigenen Namen und einen Rückweg von 15 Minuten. Neben einer Winkelmarke und alten Knochen fielen mir weiter unten ein Mensch und ein Hund auf. Ich ging hin und winkte. Jory Hebden fragte selbst nach dem Gipfel und erzählte von verschwundenen Kaninchen. Seine Hündin Bess wollte dort nicht hinauf. Im Inventar lag jetzt tatsächlich ein Stück „shed snake skin“.
+- **S15–S20, an der Hecke.** Über „Give now“ schenkte ich Jory die Haut. Er nannte Mother Yeadon als mögliche Käuferin und lud mich ein, beim Aufstellen seiner Schlingen dabeizubleiben. Ich begleitete ihn. Als Bess knurrte, stellte ich mich mit dem Schild vor sie und rief Jory zu, er solle sie zurückrufen. Im Ginster verschwand ein breiter, schlammiger Rücken. Als anwesend zeigte das Spiel nur Jory und den Hund. Das unbekannte Tier blieb eine Erzählung.
+- **S23–S29, Heimweg.** „Wait until evening“ ließ 400 Minuten bis 18:00 ohne Vorfall verstreichen. Über „Continue to Ashbridge“ kam ich um 19:00 zurück. Jory lud mich auf ein späteres Bier im Broken Spear ein. Auf der Brücke machte ein Junge ein kleines Ritual an einem verkohlten Balken vor. Ich tat es ihm nach und ging zu Yeadon. In ihrem Haus erklärte sie mir bei Tee die alte Bedeutung des Winkelzeichens als Bürgschaft. Sie wollte die Haut untersuchen, bevor Jory sie verkaufte.
+- **S30–S36, Broken Spear.** Das Auftragsbuch zeigte noch null aktive Aufträge. Auf meine Einladung kam Yeadon zum Wirtshaus mit. Jory verhandelte bereits. Ich bat ihn, sie zuerst schauen zu lassen. Unter einer Schuppe fand sie eine Naht. Am Tisch waren Jory, Yeadon und der Käufer auch einzeln im Handelsmenü wählbar. Bei meinen angebotenen Waren stand nur noch der kleine Beutel. Ich ließ den Verkauf offen. Tagesstand um 19:40 im Broken Spear war Stufe 1, 85/85 HP, 0 XP und 50 Gold.
+
+## Wo es hakte
+
+- **Orts- und Zeitgefühl.** S12 blieb die Anzeige trotz Abstieg auf dem Gipfel. S19 wechselte sie zu Jorys Hecke, zunächst ohne Anwesende. S20 war Bess als „Dog A“ mit 32 HP zurück, zuvor „Lurcher A“ mit 28 HP. Jory sprach um 10:20 und um 11:20 von zwei Stunden Restlicht. Das machte die Wahl der Wartezeit schwierig.
+- **Vorweggenommene Bewegung.** S24 fragte ich Jory, ob er mit zurückgehen wolle, und stand auf. Die Antwort brachte uns schon bis zu Yeadons Fenster und wählte sogar den Weg. „OVERREACH“ verhinderte den Ortswechsel. Der Knopf zur Rückreise funktionierte. S26 setzte die Erzählung den eigenmächtig gewählten Weg trotzdem als vereinbart voraus.
+- **Maßstab.** Aus Jorys „Fifty yards of luck“ am Stadttor wurden bei Yeadon und dem Käufer fünfzig Yards Schlangenhaut. Wie ich diese Menge im Vorbeigehen aufgehoben und Jory sie im Mantel verstaut hatte, blieb rätselhaft.
+
+Ich würde am nächsten Morgen wegen der Naht und des Versprechens zum Steinkreis zurückkehren. Die stärkste Motivation entstand aus dem Geschenk und den unterschiedlichen Interessen der Leute am Tisch. Für unmittelbare Gefahr gab es auf dieser Wanderung viel Vorahnung und keinen Kampf.

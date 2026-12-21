@@ -1,0 +1,50 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				5782	3569	0.000000000	
+2	1	click	Choose Mage				3196	101	0.000000000	
+3		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				4770	2915	0.000000000	
+4		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire				1880	101	0.000000000	
+5	3	click	Send selection				2946	202	0.000000000	
+6		click	Show all travel options on the map				4894	2817	0.000000000	
+7		click	Alderwatch countryside				1825	102	0.000000000	
+8		click	Plan journey 30 Min.				1975	101	0.000000000	
+9		click	Narrate journey				1999	101	0.000000000	
+10	5	click	Send action				21070	101	0.001236000	narrator,extract
+11	7	text	I crouch a few steps from the boy, careful not to scare the vole. "Do you reckon it would come if I rolled it one of these apples?"				49722	9846	0.002073256	plan,narrator,extract
+12		click	Bandit Spotted Alaric				5843	3669	0.000000000	
+13	9	text	I put myself between the boy and the man and open my runebook. "Plenty of people picking today. Your leg better already? Set down the cudgel."				47886	4137	0.002237302	plan,narrator,extract
+14		click	Bandit Spotted Alaric				6754	4347	0.000000000	
+15		click	Mark target				2501	210	0.000000000	
+16		click	Flame Lance				6808	4557	0.000000000	
+17		choose	Secondary action	3			7942	5352	0.000000000	
+18		click	Reverse order				7837	3946	0.000000000	
+19	11	click	Send action				25938	360	0.001142172	narrator,extract
+20		click	Flame Lance				7880	5023	0.000000000	
+21		click	Bandit Spotted Alaric Enemy · Dodge HP 73/110 Target · Effect				3228	442	0.000000000	
+22		choose	Secondary action	3			8239	4720	0.000000000	
+23	13	click	Send action				25792	348	0.001332736	narrator,extract
+24		click	Retreat & negotiation				6488	3264	0.000000000	
+25	15	text	I hold my fire. "Aye, enough. Leave your club there and walk back up the hill. Stay away from the pickers and I give you my word I will let you go."				27320	5388	0.001549714	plan,narrator,extract
+26		click	Retreat & negotiation				6472	3990	0.000000000	
+27		click	Flee (full turn)				2923	307	0.000000000	
+28	17	click	Send action				32136	3391	0.001557652	narrator,extract
+29	19	text	I wave to the pickers and call, "Robber on the high track. Keep the boy with you!" I carry on down to the gravel bars to rest my ribs by the water.				64747	6742	0.002870710	plan,narrator,extract,extract
+30		click	Rest				6702	4144	0.000000000	
+31		choose	Rest duration	5			5410	3134	0.000000000	
+32	21	click	Start rest				4003	202	0.000000000	
+33		click	Show all travel options on the map				6153	3146	0.000000000	
+34		click	Pippin Banks				5983	3150	0.000000000	
+35		click	Plan journey · Pippin Banks · 95 min				6999	3946	0.000000000	
+36	23	click	Send action				42773	4249	0.001647438	narrator,extract
+37	25	text	I tip my hat to the sleeper and step into the inn under the apple and key. "Afternoon. What would a mug of local cider and a hot lunch cost me?"				33358	5380	0.001841952	plan,narrator,extract
+38		click	Offer · Innkeeper				8031	4478	0.000000000	
+39		click	Add · mug of local cider				6505	3921	0.000000000	
+40		click	More · hot dinner — pottage with bacon and fresh bread				2975	315	0.000000000	
+41	27	click	Buy · 4 Gold				32777	4462	0.001296250	narrator,extract
+42		click	Dismiss				9543	5931	0.000000000	
+43		click	Inventory				4323	429	0.000000000	
+44		click	Back to stage				8701	5161	0.000000000	
+45	29	text	"Just a walker, ma’am. Fine cider. Tell those carters to mind the high track. A robber up there pretends he hurt his leg." I drain my mug and hand it back.				36494	303	0.002067664	plan,narrator,extract
+46		click	Dismiss				7690	5139	0.000000000	
+47	31	text	"Short cudgel. Mud-colored coat. He claimed two cousins, I saw only him. Scorched bough uphill from the pickers. No idea which gap."				50681	6179	0.002393100	plan,narrator,extract
+48		click	Inventory				7002	3560	0.000000000	
+49		stop					8629	5790	0.000000000	

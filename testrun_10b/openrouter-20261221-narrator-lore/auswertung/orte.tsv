@@ -1,0 +1,73 @@
+run	realm	place	origin	source	atlas	id	arrivalM	returns
+Rain	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0	0
+Rain	realm.duskreach	Mossback Rise	atlas	engine	dusk-04d	loc.ashbridge_march.mossback_rise	6	0
+Rain	realm.duskreach	the mill by the ford	story	reply		loc.ashbridge_march.mossback_rise.the_mill_by_the_ford	10	0
+Rain	realm.duskreach	Hedden's pens	story	reply		loc.ashbridge_march.mossback_rise.heddens_pens	20	0
+Rain	realm.duskreach	the farmhouse	story	reply		loc.ashbridge_march.mossback_rise.the_farmhouse	40	0
+Brook	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+Brook	realm.valedorn_crown	Alderwatch countryside	base	content		loc.alderwatch.umland	6	0
+Brook	realm.valedorn_crown	Riverside cider sheds	story	reply		loc.alderwatch.umland.riverside_cider_sheds	8	0
+Brook	realm.valedorn_crown	the main road	story	reply		loc.alderwatch.umland.the_main_road	28	0
+Brook	realm.valedorn_crown	Alderwatch	base	content		loc.alderwatch	30	0
+Regen	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0	0
+Regen	realm.duskreach	Mossback Rise	atlas	engine	dusk-04d	loc.ashbridge_march.mossback_rise	6	0
+Regen	realm.duskreach	First Shelf of Mossback Rise	story	reply		loc.first_shelf_of_mossback_rise	10	0
+Regen	realm.duskreach	Ashbridge March	atlas	engine	dusk-04	loc.ashbridge_march	12	0
+Regen	realm.duskreach	head farm	story	reply		loc.ashbridge_march.plover_reach.head_farm	22	0
+Bach	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+Bach	realm.valedorn_crown	Alderwatch countryside	base	content		loc.alderwatch.umland	6	0
+Bach	realm.valedorn_crown	the gravel bars	story	reply		loc.alderwatch.umland.the_gravel_bars	20	0
+Bach	realm.valedorn_crown	Pippin Banks	atlas	engine	vale-09b	loc.alder_vale.pippin_banks	24	0
+Bach	realm.valedorn_crown	the village inn	story	reply		loc.alder_vale.pippin_banks.the_village_inn	26	0
+Shower	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0	0
+Shower	realm.duskreach	Mossback Rise	atlas	engine	dusk-04d	loc.ashbridge_march.mossback_rise	6	0
+Shower	realm.duskreach	Ring of Stones on the Mossback Rise summit	story	reply		loc.ashbridge_march.mossback_rise.ring_of_stones_on_the_mossback_rise_summit	10	0
+Shower	realm.duskreach	Jory's blackthorn hedge	story	reply		loc.jorys_blackthorn_hedge	18	0
+Shower	realm.duskreach	Ashbridge	base	content		loc.ashbridge	26	0
+Shower	realm.duskreach	Yeadon's house	story	reply		loc.ashbridge.yeadons_house	28	0
+Shower	realm.duskreach	Broken Spear	story	reply		loc.ashbridge.broken_spear	34	0
+Ford	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+Ford	realm.valedorn_crown	Alderwatch countryside	base	content		loc.alderwatch.umland	6	0
+Ford	realm.valedorn_crown	cooper's yard	story	reply		loc.alderwatch.umland.coopers_yard	20	0
+Ford	realm.valedorn_crown	the river	story	reply		loc.alderwatch.umland.the_river	34	0
+River	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+River	realm.valedorn_crown	Alderwatch countryside	base	content		loc.alderwatch.umland	6	0
+River	realm.valedorn_crown	the press house	story	reply		loc.alderwatch.umland.the_press_house	18	0
+River	realm.valedorn_crown	Alderwatch	base	content		loc.alderwatch	28	0
+Moss	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0	0
+Moss	realm.duskreach	Mossback Rise	atlas	engine	dusk-04d	loc.ashbridge_march.mossback_rise	6	0
+Moss	realm.duskreach	Shallow Combe	story	reply		loc.ashbridge_march.mossback_rise.shallow_combe	8	0
+Moss	realm.duskreach	Drover's cottage	story	reply		loc.ashbridge_march.mossback_rise.drovers_cottage	12	0
+Moss	realm.duskreach	Tannery down the run-off	story	reply		loc.ashbridge_march.mossback_rise.tannery_down_the_run_off	30	0
+Hazel	realm.caelreth	public roadside verge outside Glassmere	base	content		loc.glassmere.verge	0	0
+Hazel	realm.caelreth	Writer’s Bank	atlas	engine	cael-07b	loc.slatefold.writers_bank	6,72	1
+Hazel	realm.caelreth	Slate slab row upriver	story	reply		loc.slatefold.writers_bank.slate_slab_row_upriver	18,32	1
+Hazel	realm.caelreth	the broken slab	story	reply		loc.slatefold.writers_bank.the_broken_slab	26	0
+Hazel	realm.caelreth	Second slab down the row	story	reply		loc.slatefold.writers_bank.second_slab_down_the_row	40	0
+Hazel	realm.caelreth	the landing below the steps	story	reply		loc.slatefold.writers_bank.the_landing_below_the_steps	54	0
+Hazel	realm.caelreth	the low room behind the west door	story	reply		loc.slatefold.writers_bank.the_low_room_behind_the_west_door	58	0
+Hazel	realm.caelreth	the long low vault under the bank	story	reply		loc.slatefold.writers_bank.the_long_low_vault_under_the_bank	64	0
+Hazel	realm.caelreth	Third College	story	reply		loc.slatefold.writers_bank.third_college	88	0
+Cliff	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0	0
+Cliff	realm.duskreach	Plover Reach	atlas	engine	dusk-04c	loc.ashbridge_march.plover_reach	6	0
+Cliff	realm.duskreach	Mossback Rise	atlas	reply	dusk-04d	loc.ashbridge_march.mossback_rise	22	0
+Cliff	realm.duskreach	Duskreach	base	content		realm.duskreach	34	0
+Cliff	realm.duskreach	Two Dark Waters	atlas	reply	dusk-09c	loc.two_dark_waters	38	0
+Cliff	realm.duskreach	Reed-thatched turf-walled hut	story	reply		loc.two_dark_waters.reed_thatched_turf_walled_hut	40	0
+Cliff	realm.duskreach	Raft Shallows	atlas	reply	dusk-12a	loc.raft_shallows	54	0
+Cliff	realm.duskreach	Long Fen	atlas	reply	dusk-12	loc.long_fen	62	0
+Cliff	realm.duskreach	shed at the Raft Shallows	story	reply		loc.raft_shallows.shed_at_the_raft_shallows	70	0
+Sedge	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+Sedge	realm.valedorn_crown	the woods at the Alder Vale edge	story	reply		loc.the_woods_at_the_alder_vale_edge	6,14	1
+Sedge	realm.valedorn_crown	the ruined chapel	story	reply		loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel	8	0
+Sedge	realm.valedorn_crown	the charcoal burner's clearing	story	reply		loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing	16,36	1
+Sedge	realm.valedorn_crown	the answering alder	story	reply		loc.the_far_bank_of_the_stream.the_answering_alder	32	0
+Sedge	realm.valedorn_crown	Boar Mantle	atlas	engine	vale-09d	loc.alder_vale.boar_mantle	44	0
+Heath	realm.duskreach	public roadside verge outside Ashbridge	base	content		loc.ashbridge.verge	0	0
+Heath	realm.duskreach	Mossback Rise	atlas	engine	dusk-04d	loc.ashbridge_march.mossback_rise	6	0
+Heath	realm.duskreach	abandoned toll post	story	reply		loc.the_marches.abandoned_toll_post	12	0
+Heath	realm.duskreach	Harrow Beacon	story	reply		loc.the_marches.harrow_beacon	30	0
+Grove	realm.valedorn_crown	public roadside verge outside Alderwatch	base	content		loc.alderwatch.verge	0	0
+Grove	realm.valedorn_crown	Alderwatch countryside	base	content		loc.alderwatch.umland	6	0
+Grove	realm.valedorn_crown	mill bridge	story	reply		loc.alderwatch.umland.mill_bridge	18,30	1
+Grove	realm.valedorn_crown	Marn's yard	story	reply		loc.alderwatch.marns_yard	26	0

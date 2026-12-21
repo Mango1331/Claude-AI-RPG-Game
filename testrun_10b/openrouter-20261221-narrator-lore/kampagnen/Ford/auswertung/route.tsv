@@ -1,0 +1,5 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	start
+6	10	570	realm.valedorn_crown	loc.alderwatch.umland	Alderwatch countryside	start
+20	39	586	realm.valedorn_crown	loc.alderwatch.umland.coopers_yard	cooper's yard	reply
+34	58	631	realm.valedorn_crown	loc.alderwatch.umland.the_river	the river	reply

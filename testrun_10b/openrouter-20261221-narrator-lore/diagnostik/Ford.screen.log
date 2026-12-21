@@ -1,0 +1,13 @@
+{
+  m: 6,
+  br: '156.0.8078.79',
+  state: '1e62d34a70f7fd8275c15e76d517162b3304321584ba4392325f131170f79578',
+  viewport: { width: 1400, height: 1000 }
+}
+{
+  m: 8,
+  br: '156.0.8078.79',
+  state: '2e64b45c6b7a6281c4e18c4d74a9a99b36de2c3fd36a6ecce789bfe99e9292e7',
+  viewport: { width: 1400, height: 1000 }
+}
+{ calls: 0 }

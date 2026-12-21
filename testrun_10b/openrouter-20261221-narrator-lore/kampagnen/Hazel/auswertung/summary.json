@@ -1,0 +1,326 @@
+{
+ "campaign": "a38893aa-87ed-4cc5-b412-d361235dd570",
+ "complete": true,
+ "steps": 104,
+ "local": 62,
+ "inputs": 45,
+ "elapsedMs": 2647297,
+ "text": 31,
+ "ui": 72,
+ "issues": [
+  {
+   "step": 31,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 40,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 41,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 43,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 47,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 48,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 61,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 62,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 64,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 68,
+   "action": "text",
+   "reasons": [
+    "cmd.expired"
+   ]
+  },
+  {
+   "step": 80,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 86,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 90,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 91,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 94,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 100,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 104,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 361389
+  },
+  "narrator": {
+   "calls": 39,
+   "tokens": 250314,
+   "usd": 0.015489047999999997,
+   "ms": 412129
+  },
+  "extract": {
+   "calls": 49,
+   "tokens": 634465,
+   "usd": 0.04547812399999999,
+   "ms": 1096872
+  },
+  "plan": {
+   "calls": 33,
+   "tokens": 485985,
+   "usd": 0.021896202,
+   "ms": 153618
+  },
+  "party_decision": {
+   "calls": 3,
+   "tokens": 1102,
+   "usd": 0.000098824,
+   "ms": 9463
+  }
+ },
+ "totals": {
+  "calls": 228,
+  "tokens": 1371866,
+  "usd": 0.08296219799999999
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 41,
+  "creation.class_selected": 1,
+  "outcome.recorded": 41,
+  "creation.completed": 1,
+  "cmd.interpreted": 39,
+  "place.created": 11,
+  "intent.set": 12,
+  "cmd.resolved": 41,
+  "pulse.rolled": 35,
+  "scene.moved": 10,
+  "place.updated": 16,
+  "time.advanced": 16,
+  "entity.created": 16,
+  "fact.asserted": 50,
+  "entity.updated": 47,
+  "scene.entered": 39,
+  "memory.recorded": 51,
+  "pulse.outcome": 39,
+  "extract.applied": 39,
+  "object.created": 22,
+  "scene.position": 13,
+  "scene.awareness": 10,
+  "cmd.completed": 2,
+  "scene.concealed": 1,
+  "check.recorded": 1,
+  "item.changed": 1,
+  "object.moved": 7,
+  "object.marked": 4,
+  "thread.set": 23,
+  "scene.tactical": 4,
+  "knowledge.gained": 12,
+  "delta.rejected": 16,
+  "scene.left": 2,
+  "party.agreement": 2,
+  "party.member": 2,
+  "entity.sheet_set": 2,
+  "item.equipped": 3,
+  "overreach.noted": 1,
+  "cmd.expired": 1,
+  "decision.opened": 3,
+  "offer.created": 1,
+  "decision.closed": 3,
+  "coin.changed": 2,
+  "transaction.completed": 2,
+  "offer.closed": 1
+ },
+ "revision": "85fef516ea1eb713c4f134b5f6a731e871ae315c08a5dc91c40e959c91f84244",
+ "state": "efafc873bdbb9efdb6a27d4904b9397b13538e5f7b5be043c4b87bf405e6fe06",
+ "raw": true,
+ "messages": 91,
+ "eventsMessages": 84,
+ "eventTotal": 687,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 812
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.caelreth",
+  "sheet": {
+   "level": 1,
+   "class": "rogue",
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 6,
+    "INT": 5,
+    "PER": 6,
+    "WIL": 5
+   },
+   "skills": {
+    "rogue.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "ranger.power_shot": {
+     "prof": 1,
+     "pp": 0
+    },
+    "ranger.twin_shot": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_shortbow_r2",
+    "armor": "starter_light_armor",
+    "quiver": "starter_quiver"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "standard_arrow": 19,
+    "obj.t10.wedge_shaped_pebble": 1
+   },
+   "gold": 50,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 80,
+   "mp": 60,
+   "sta": 100
+  }
+ },
+ "scene": {
+  "location": "realm.caelreth",
+  "place": "Third College",
+  "at": "loc.slatefold.writers_bank.third_college",
+  "present": [
+   "pc",
+   "npc.eira_kemble",
+   "npc.silke",
+   "npc.tudor",
+   "npc.coletta_furlong"
+  ],
+  "positions": {
+   "npc.eira_kemble": {
+    "band": "SHORT",
+    "cover": "none"
+   },
+   "npc.silke": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  "awareness": {},
+  "concealed": [],
+  "history": [
+   "loc.glassmere.verge",
+   "loc.slatefold.writers_bank",
+   "loc.slatefold.writers_bank.slate_slab_row_upriver",
+   "loc.slatefold.writers_bank.the_broken_slab",
+   "loc.slatefold.writers_bank.slate_slab_row_upriver",
+   "loc.slatefold.writers_bank.second_slab_down_the_row",
+   "loc.slatefold.writers_bank.the_landing_below_the_steps",
+   "loc.slatefold.writers_bank.the_low_room_behind_the_west_door",
+   "loc.slatefold.writers_bank.the_long_low_vault_under_the_bank",
+   "loc.slatefold.writers_bank"
+  ],
+  "since": {
+   "npc.eira_kemble": 40,
+   "npc.silke": 40,
+   "npc.tudor": 40,
+   "npc.coletta_furlong": 40
+  },
+  "relevant": [
+   "npc.coletta_furlong"
+  ],
+  "threats": []
+ }
+}

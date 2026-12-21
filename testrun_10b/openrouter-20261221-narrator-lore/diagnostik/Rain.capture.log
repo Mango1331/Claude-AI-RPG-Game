@@ -1,0 +1,6 @@
+Rain/tape true 46 20 {
+  inputs: 20,
+  replies: 13,
+  state: '5f10a5ea60bea7ab2bc1c9ffd80598cca3f255a62d9f9c05e9419920be8f001a'
+}
+Rain/auswertung true 41 messages 0 invalid prefixes { calls: 88, tokens: 548149, usd: 0.030317196000000005 }

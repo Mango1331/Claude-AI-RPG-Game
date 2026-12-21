@@ -1,0 +1,9 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	start
+6	11	600	realm.valedorn_crown	loc.the_woods_at_the_alder_vale_edge	the woods at the Alder Vale edge	reply
+8	15	615	realm.valedorn_crown	loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel	the ruined chapel	reply
+14	23	650	realm.valedorn_crown	loc.the_woods_at_the_alder_vale_edge	the woods at the Alder Vale edge	reply
+16	24	725	realm.valedorn_crown	loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing	the charcoal burner's clearing	reply
+32	35	810	realm.valedorn_crown	loc.the_far_bank_of_the_stream.the_answering_alder	the answering alder	reply
+36	44	825	realm.valedorn_crown	loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing	the charcoal burner's clearing	reply
+44	61	896	realm.valedorn_crown	loc.alder_vale.boar_mantle	Boar Mantle	atlas

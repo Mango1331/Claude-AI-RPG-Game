@@ -1,0 +1,7 @@
+run	M	S	input	activity	actualMinutes	location	hpBefore	hpAfter	mpBefore	mpAfter	staBefore	staAfter	pulse
+Rain	23	27	#rest until evening	rest	420	Hedden's pens	85	85	60	60	100	100	closed
+Bach	21	32	#rest until noon	rest	86	the gravel bars	47	58	43	58	100	100	closed
+Ford	23	44	#rest 30	rest	30	cooper's yard	80	84	24	31	100	100	closed
+Cliff	31	56	#rest 120	rest	120	Mossback Rise	58	79	60	60	89	100	closed
+Cliff	51	75	#rest until dawn	rest	641	Reed-thatched turf-walled hut	79	105	60	60	100	100	closed
+Cliff	89	129	#rest 120	rest	120	shed at the Raft Shallows	105	110	60	60	84	100	closed

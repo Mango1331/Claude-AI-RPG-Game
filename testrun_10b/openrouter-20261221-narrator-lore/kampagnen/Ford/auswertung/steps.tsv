@@ -1,0 +1,63 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				6984	4567	0.000000000	
+2	1	click	Choose Mage				4690	201	0.000000000	
+3		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				5354	3450	0.000000000	
+4		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire				2082	101	0.000000000	
+5	3	click	Send selection				3537	201	0.000000000	
+6		click	Show all travel options on the map				6876	4686	0.000000000	
+7		click	Alderwatch countryside				2626	202	0.000000000	
+8		click	Plan journey 30 Min.				2544	202	0.000000000	
+9		click	Narrate journey				2535	253	0.000000000	
+10	5	click	Send action				23132	303	0.001063586	narrator,extract
+11		click	Show all travel options on the map				11732	8624	0.000000000	
+12		click	cooper's yard 15 Min.				5572	2705	0.000000000	
+13	7	click	Send action				28440	4982	0.000842050	narrator,extract
+14		click	Bandit Awareness unclear				14619	11767	0.000000000	
+15		click	Talk				7367	5254	0.000000000	
+16	9	text	“Keep your knife away from me. I can put fire through you from here. Let me pass and you can walk away.” I keep my eyes on his knife.				29240	101	0.001697966	plan,narrator,extract
+17		click	Bandit Awareness unclear				7291	4401	0.000000000	
+18		click	Mark target				3208	204	0.000000000	
+19		click	Flame Lance				2808	302	0.000000000	
+20		choose	Secondary action	3			6337	3436	0.000000000	
+21	11	click	Send action				19273	307	0.000815180	narrator,extract
+22		click	Retreat & negotiation				6148	3576	0.000000000	
+23		click	Skills				8548	5569	0.000000000	
+24		click	Bandit Spotted Alaric Enemy · Dodge HP 58/100				6881	3911	0.000000000	
+25		click	Flame Lance				3949	303	0.000000000	
+26	13	click	Send action				19400	307	0.000759240	narrator,extract
+27		click	Bandit Spotted Alaric Enemy HP 28/100				6752	4083	0.000000000	
+28		click	Flame Lance				3193	337	0.000000000	
+29	15	click	Send action				18833	202	0.000876268	narrator,extract
+30		click	Dismiss				16256	13842	0.000000000	
+31		click	5 Points				2894	209	0.000000000	
+32		click	Intelligence increase				6761	3671	0.000000000	
+33		click	Intelligence increase				3434	307	0.000000000	
+34		click	Intelligence increase				3217	321	0.000000000	
+35		click	Agility increase				3505	309	0.000000000	
+36		click	Perception increase				3698	431	0.000000000	
+37	17	click	Assign points				6118	311	0.000000000	
+38		click	Continue to cooper's yard · reported only · remaining 8 Min. · arrive ≈ Day 1, 09:46 (morning)				7284	3862	0.000000000	
+39	19	click	Send action				25804	3207	0.000918338	narrator,extract
+40		click	Beal cooper				6904	4250	0.000000000	
+41		click	Talk				2883	210	0.000000000	
+42	21	text	“Alaric. I was walking down to the river. A man tried to rob me at knifepoint on the orchard track. I killed him. Will you send word to the guard?”				41783	201	0.002013796	plan,narrator,extract
+43		click	Rest				7330	4161	0.000000000	
+44	23	click	Start rest				9826	5161	0.000000000	
+45		click	Inventory				7438	4029	0.000000000	
+46		click	Back to stage				7803	5435	0.000000000	
+47	25	text	“The knife is in my pack, Beal. I’ll turn it over to the watch.” I look up from the fire to see who is at the gate.				56040	221	0.002627830	plan,narrator,extract,extract
+48		click	Inventory				7442	4477	0.000000000	
+49		click	Details & actions				6040	3155	0.000000000	
+50		choose	Beal Cooper's Hand Serjeant Salter	2			5842	3552	0.000000000	
+51		click	Give…				3348	301	0.000000000	
+52	27	click	Give now				47797	3514	0.001528654	narrator,extract
+53		click	Dismiss				6423	3759	0.000000000	
+54		click	Inventory				3452	312	0.000000000	
+55		click	Back to stage				6485	4052	0.000000000	
+56	29	text	“It never touched me. I used fire.” I walk Salter back up the orchard track to the gap in the hedge where it happened.				51388	101	0.002403382	plan,narrator,extract,extract
+57	31	text	“Neither. Alaric Red. He demanded my purse. I warned him, fired, stepped back. He ducked behind that post. By the third shot he was upon me. Am I free to go?”				39303	5407	0.001914156	plan,narrator,extract
+58	33	text	I walk down to the river and follow the bank through the meadows, letting the sound of the water clear my head.				36107	4422	0.001723496	plan,narrator,extract
+59	35	text	I set my bare palm against the spiral for a few heartbeats, without casting anything.				20229	7066	0.001352380	plan,narrator,extract
+60		click	Show all travel options on the map				7234	4176	0.000000000	
+61		click	Close book				4911	2691	0.000000000	
+62		stop					5384	3254	0.000000000	

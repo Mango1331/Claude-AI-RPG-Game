@@ -1,0 +1,6 @@
+Shower/tape true 36 18 {
+  inputs: 18,
+  replies: 15,
+  state: 'f5446defdc7bc66ac71984c6bff93b07097926a4f0ee8fd42c7350bdb1fe4ec7'
+}
+Shower/auswertung true 37 messages 0 invalid prefixes { calls: 80, tokens: 483962, usd: 0.02796903 }

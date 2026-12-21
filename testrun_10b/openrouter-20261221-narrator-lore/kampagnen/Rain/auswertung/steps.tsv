@@ -1,0 +1,47 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1	1	click	Choose Warrior				19482	16748	0.000000000	
+2		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				5812	4115	0.000000000	
+3		click	Charge 8 STA · ENGAGED · Offensive / Utility				1717	101	0.000000000	
+4	3	click	Send selection				2075	101	0.000000000	
+5		click	Atlas				1750	101	0.000000000	
+6		click	Mossback Rise				5666	4020	0.000000000	
+7		click	Plan journey · Mossback Rise · 65 min				6045	4227	0.000000000	
+8	5	click	Send action				27734	2831	0.001201240	narrator,extract
+9	7	text	I pick my way up to the crest, keeping off the loose stones. I want to see the valley on the other side.				38592	5732	0.001911844	plan,narrator,extract
+10		click	Atlas				26917	24959	0.000000000	
+11		click	Close book				14543	12763	0.000000000	
+12	9	text	I give the slab a wide berth and head down the grassy shoulder towards the mill by the ford.				49788	258	0.002100818	plan,narrator,extract
+13	11	text	"Morning. I wanted the view. Quiet for a mill, though. Were you expecting somebody?" I offer him a hand with the harness.				60919	16915	0.002214594	plan,narrator,extract
+14		click	Atlas				12395	9987	0.000000000	
+15		click	Places				2289	304	0.000000000	
+16		click	Close book				8632	6563	0.000000000	
+17	13	text	"A wallow and a snakeskin wider than my arm. Does your boy know? I should tell him." I go down to the ford.				28980	101	0.001985482	plan,narrator,extract
+18	15	text	"Nils, the mud was torn up by the stream. Best stay out of the reeds. Any word from the stone cart?"				145084	66818	0.003354556	plan,narrator,extract,extract
+19	17	text	"Bread would be grand. And I can spend tonight at the pens if Hedden will have me. Would you introduce us?"				65007	24599	0.002318210	plan,narrator,extract
+20		click	Atlas				11180	8364	0.000000000	
+21		click	Hedden's pens Reported · Mossback Rise · Unmapped				6336	4071	0.000000000	
+22		click	Plan journey 15 Min.				7635	4873	0.000000000	
+23	19	text	"Better help your father, Nils. Thank you for the bread, Jory." I leave the two of them to their work.				37693	205	0.001897166	narrator,extract
+24	21	text	I stop by the gate. "Jory sent me. I came down the Rise past a huge wallow today. I can stand watch tonight, if you want."				66541	30711	0.002258902	plan,narrator,extract
+25		click	Rest				27392	24162	0.000000000	
+26		choose	Rest duration	6			7095	4770	0.000000000	
+27	23	click	Start rest				5765	204	0.000000000	
+28	25	text	"Meat and a bed will do, Hedden. Mind the dog." I take the watch by the repaired fence and settle in to listen till midnight.				55001	11135	0.002983538	plan,plan,narrator,extract
+29	27	text	I keep the fence between me and the lane. I peer down the lane where Ratter is looking, shield up.				82890	32448	0.002186662	plan,narrator,extract
+30		click	Great Boar A Spotted Alaric				9718	5571	0.000000000	
+31	29	text	"In the lane! Get Ratter inside, Hedden!" I beat the flat of my sword against my shield to drive the boar away from the pens.				39064	7703	0.002040146	plan,narrator,extract
+32		click	Great Boar A Spotted Alaric				170384	167875	0.000000000	
+33		click	Mark target				8021	5358	0.000000000	
+34		click	Charge				7893	4988	0.000000000	
+35	31	click	Send action				15466	204	0.000000000	
+36		click	Retreat & negotiation				10758	8228	0.000000000	
+37		click	Flee (full turn)				13415	8851	0.000000000	
+38	33	click	Send action				10530	202	0.000000000	
+39		click	Retreat & negotiation				14437	11565	0.000000000	
+40		click	Flee (full turn)				3957	402	0.000000000	
+41	35	click	Send action				10796	229	0.000041370	comment
+42		click	Retreat & negotiation				17094	13873	0.000000000	
+43		click	Flee (full turn)				3226	202	0.000000000	
+44	37	click	Send action				9855	327	0.000000000	
+45	39	text	"Hedden! Bar the door once I’m in!" I stagger into the farmhouse and press my cloak against the wound.				83745	7546	0.003822668	plan,plan,narrator,extract,extract
+46		stop					14161	11847	0.000000000	

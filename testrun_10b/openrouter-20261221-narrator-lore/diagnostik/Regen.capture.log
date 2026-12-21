@@ -1,0 +1,6 @@
+Regen/tape true 44 18 {
+  inputs: 18,
+  replies: 14,
+  state: 'd49172b848f046d013034a0c6aa86875dc4f7332a4d4a2992b3cc0d7d25aed75'
+}
+Regen/auswertung true 37 messages 0 invalid prefixes { calls: 86, tokens: 549280, usd: 0.030421741999999998 }

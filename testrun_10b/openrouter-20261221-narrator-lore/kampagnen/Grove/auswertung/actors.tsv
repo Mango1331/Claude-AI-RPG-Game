@@ -1,0 +1,12 @@
+id	name	kind	M	S	at	last	status
+npc.farmer_orchard		npc	6	10	loc.alderwatch.umland	17	alive
+npc.voice_lure		npc	8	13	loc.alderwatch.umland	17	alive
+npc.goose_kids_2		npc	12	24	loc.alderwatch.umland	17	alive
+mon.credeer_meadow_1		creature	14	28	loc.alderwatch.umland	17	alive
+mon.credeer_meadow_2		creature	14	28	loc.alderwatch.umland	17	alive
+mon.credeer_meadow_3		creature	14	28	loc.alderwatch.umland	17	alive
+mon.credeer_meadow_4		creature	14	28	loc.alderwatch.umland	17	alive
+npc.miller	miller	npc	18	32	loc.alderwatch.umland.mill_bridge	30	alive
+npc.goose_girl		npc	20	35	loc.alderwatch.umland.mill_bridge	30	alive
+npc.edric_tallow	Edric Tallow	npc	26	45	loc.alderwatch.marns_yard	30	alive
+npc.colby	Colby	npc	28	48	loc.alderwatch.marns_yard	30	alive

@@ -1,0 +1,6 @@
+Heath/tape true 36 17 {
+  inputs: 17,
+  replies: 11,
+  state: '4ac3f23b02978ee9e7c217f319408dca98f2786c2b3cac8de5684da9a4123cc8'
+}
+Heath/auswertung true 35 messages 0 invalid prefixes { calls: 72, tokens: 387207, usd: 0.021282393999999996 }

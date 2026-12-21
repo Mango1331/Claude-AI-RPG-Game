@@ -1,0 +1,270 @@
+{
+ "campaign": "b49df8cb-7b70-48c7-95cc-ddfc72a99d11",
+ "complete": true,
+ "steps": 81,
+ "local": 60,
+ "inputs": 26,
+ "elapsedMs": 1388823,
+ "text": 14,
+ "ui": 66,
+ "issues": [
+  {
+   "step": 19,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 24,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 27,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 28,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 35,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 44,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 50,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 67,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 80,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 81,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 366498
+  },
+  "plan": {
+   "calls": 16,
+   "tokens": 229018,
+   "usd": 0.010121732000000001,
+   "ms": 52058
+  },
+  "narrator": {
+   "calls": 21,
+   "tokens": 130797,
+   "usd": 0.007814592,
+   "ms": 238442
+  },
+  "extract": {
+   "calls": 23,
+   "tokens": 289324,
+   "usd": 0.018802307999999993,
+   "ms": 429334
+  }
+ },
+ "totals": {
+  "calls": 141,
+  "tokens": 649139,
+  "usd": 0.036738632
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 26,
+  "creation.class_selected": 1,
+  "outcome.recorded": 26,
+  "creation.completed": 1,
+  "cmd.interpreted": 22,
+  "cmd.resolved": 23,
+  "pulse.rolled": 19,
+  "place.created": 8,
+  "scene.moved": 8,
+  "time.advanced": 21,
+  "entity.created": 7,
+  "scene.entered": 8,
+  "entity.updated": 18,
+  "memory.recorded": 26,
+  "pulse.outcome": 19,
+  "extract.applied": 21,
+  "object.created": 10,
+  "thread.set": 34,
+  "check.recorded": 5,
+  "fact.asserted": 21,
+  "delta.rejected": 11,
+  "scene.tactical": 2,
+  "knowledge.gained": 6,
+  "claim.created": 1,
+  "object.moved": 4,
+  "scene.position": 4,
+  "intent.set": 2,
+  "place.updated": 4,
+  "helper.agreement": 1,
+  "skill.defined": 1,
+  "entity.sheet_set": 1,
+  "encounter.started": 1,
+  "scene.awareness": 3,
+  "resource.changed": 3,
+  "ammo.loaded": 1,
+  "entity.status": 1,
+  "career.recorded": 1,
+  "encounter.ended": 1
+ },
+ "revision": "7b90873f7e1f7973d81da59e675edf3ef4822e2c79ff8b7a80a16238cddf2737",
+ "state": "4fd953e0575b9dfea68742cc0a37bafea8eea7f76141358493778b27d8c18ef0",
+ "raw": true,
+ "messages": 53,
+ "eventsMessages": 48,
+ "eventTotal": 373,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 957
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "dead",
+  "location": "realm.valedorn_crown",
+  "sheet": {
+   "level": 1,
+   "class": "mage",
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 5,
+    "INT": 6,
+    "PER": 5,
+    "WIL": 6
+   },
+   "skills": {
+    "mage.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "mage.arcane_wave": {
+     "prof": 1,
+     "pp": 0
+    },
+    "mage.forked_ember": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arcane_staff_r2",
+    "armor": "starter_light_robes"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.t44.iron_ring_and_rusted_chain": 1
+   },
+   "gold": 50,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 0,
+   "mp": 58,
+   "sta": 100,
+   "quiver": {
+    "load": {},
+    "active": null
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.valedorn_crown",
+  "place": "Boar Mantle",
+  "at": "loc.alder_vale.boar_mantle",
+  "present": [
+   "pc",
+   "mon.foray.25",
+   "mon.foray.25_2",
+   "npc.foray.25"
+  ],
+  "positions": {
+   "mon.foray.25": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.foray.25_2": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "npc.foray.25": {
+    "band": "ENGAGED",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "mon.foray.25": "aware",
+   "mon.foray.25_2": "aware",
+   "npc.foray.25": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.alderwatch.verge",
+   "loc.the_woods_at_the_alder_vale_edge",
+   "loc.the_woods_at_the_alder_vale_edge.the_ruined_chapel",
+   "loc.the_woods_at_the_alder_vale_edge",
+   "loc.the_far_bank_of_the_stream",
+   "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing",
+   "loc.the_far_bank_of_the_stream.the_answering_alder",
+   "loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing"
+  ],
+  "since": {
+   "mon.foray.25": 25,
+   "mon.foray.25_2": 25,
+   "npc.foray.25": 25
+  },
+  "relevant": [
+   "npc.foray.25"
+  ],
+  "threats": []
+ }
+}

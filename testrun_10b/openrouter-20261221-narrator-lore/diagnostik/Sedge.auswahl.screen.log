@@ -1,0 +1,14 @@
+{
+  m: 46,
+  br: '156.0.8078.79',
+  state: 'b19697dde3c77d3190b74cb69736bc637e9f6ccf24a416a8ecda7c4b46ab55f6',
+  viewport: { width: 1400, height: 1000 }
+}
+65 Hunt & scout
+{
+  m: 50,
+  br: '156.0.8078.79',
+  state: 'dc352deabb97464bf369515ca11fab24857f6b9c954373eda2e358969d3e95cc',
+  viewport: { width: 1400, height: 1000 }
+}
+{ calls: 0 }

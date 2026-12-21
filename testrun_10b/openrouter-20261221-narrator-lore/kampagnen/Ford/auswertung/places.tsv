@@ -1,0 +1,6 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.alderwatch.umland	Alderwatch countryside	region	realm.valedorn_crown	content	start	vale-09c	Bell Vale	6		false
+0	0	loc.alderwatch.verge	public roadside verge outside Alderwatch	site	loc.alderwatch	content	start	vale-09c	Bell Vale	0		false
+6	10	loc.alderwatch.umland.coopers_yard	cooper's yard	site	loc.alderwatch.umland	reply	reply			20	visited	false
+22	42	loc.alderwatch.alderwatch_watch_post	Alderwatch watch-post	site	loc.alderwatch	reply	reply				reported	false
+34	58	loc.alderwatch.umland.the_river	the river	site	loc.alderwatch.umland	reply	reply			34		false

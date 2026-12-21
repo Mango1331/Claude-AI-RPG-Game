@@ -1,0 +1,13 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.glassmere.verge	public roadside verge outside Glassmere	site	loc.glassmere	content	start	cael-06c	Lantern Edge	0		false
+5	18	loc.slatefold	Slatefold	region	realm.caelreth	engine	atlas	cael-07	Slatefold		visited	false
+5	18	loc.slatefold.writers_bank	Writer’s Bank	wilderness	loc.slatefold	engine	atlas	cael-07b	Writer’s Bank	6,72	visited	false
+18	27	loc.slatefold.writers_bank.slate_slab_row_upriver	Slate slab row upriver	site	loc.slatefold.writers_bank	reply	reply			18,32		false
+22	30	loc.slatefold.writers_bank.the_broken_slab	the broken slab	site	loc.slatefold.writers_bank	reply	reply			26	visited	false
+34	41	loc.slatefold.writers_bank.second_slab_down_the_row	Second slab down the row	site	loc.slatefold.writers_bank	reply	reply			40	visited	false
+44	48	loc.slatefold.writers_bank.the_stair_below_the_slab_row	the stair below the slab row	interior	loc.slatefold.writers_bank	reply	reply				reported	false
+46	49	loc.slatefold.writers_bank.the_landing_below_the_steps	the landing below the steps	interior	loc.slatefold.writers_bank	reply	reply			54	visited	false
+56	60	loc.slatefold.writers_bank.the_low_room_behind_the_west_door	the low room behind the west door	interior	loc.slatefold.writers_bank	reply	reply			58	visited	false
+64	64	loc.slatefold.writers_bank.the_long_low_vault_under_the_bank	the long low vault under the bank	interior	loc.slatefold.writers_bank	reply	reply			64		false
+80	90	loc.slatefold.writers_bank.third_college	Third College	site	loc.slatefold.writers_bank	reply	reply			88	visited	false
+82	91	loc.slatefold.slatefold_landing	Slatefold landing	site	loc.slatefold	reply	reply				reported	false

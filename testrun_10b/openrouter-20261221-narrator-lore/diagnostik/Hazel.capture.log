@@ -1,0 +1,6 @@
+Hazel/tape true 104 45 {
+  inputs: 45,
+  replies: 39,
+  state: 'efafc873bdbb9efdb6a27d4904b9397b13538e5f7b5be043c4b87bf405e6fe06'
+}
+Hazel/auswertung true 91 messages 0 invalid prefixes { calls: 228, tokens: 1371866, usd: 0.08296219799999999 }

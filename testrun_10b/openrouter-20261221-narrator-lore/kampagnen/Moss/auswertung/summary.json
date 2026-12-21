@@ -1,0 +1,216 @@
+{
+ "campaign": "d5c7c88c-74d3-4872-8c06-99de651ef3c9",
+ "complete": true,
+ "steps": 35,
+ "local": 21,
+ "inputs": 17,
+ "elapsedMs": 777207,
+ "text": 12,
+ "ui": 22,
+ "issues": [
+  {
+   "step": 14,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 15,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 16,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 21,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 34,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 35,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 127889
+  },
+  "narrator": {
+   "calls": 14,
+   "tokens": 85322,
+   "usd": 0.0051307259999999995,
+   "ms": 114552
+  },
+  "extract": {
+   "calls": 16,
+   "tokens": 207421,
+   "usd": 0.014532898,
+   "ms": 285195
+  },
+  "plan": {
+   "calls": 12,
+   "tokens": 171110,
+   "usd": 0.007345467999999999,
+   "ms": 35738
+  }
+ },
+ "totals": {
+  "calls": 77,
+  "tokens": 463853,
+  "usd": 0.027009092
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 16,
+  "creation.class_selected": 1,
+  "outcome.recorded": 16,
+  "creation.completed": 1,
+  "cmd.interpreted": 14,
+  "place.created": 5,
+  "intent.set": 4,
+  "cmd.resolved": 12,
+  "pulse.rolled": 13,
+  "scene.moved": 4,
+  "place.updated": 5,
+  "time.advanced": 8,
+  "fact.asserted": 14,
+  "entity.created": 9,
+  "scene.entered": 10,
+  "entity.updated": 24,
+  "object.created": 4,
+  "thread.set": 23,
+  "memory.recorded": 20,
+  "pulse.outcome": 14,
+  "extract.applied": 14,
+  "scene.position": 8,
+  "scene.tactical": 3,
+  "claim.created": 1,
+  "knowledge.gained": 5,
+  "delta.rejected": 8,
+  "decision.opened": 1,
+  "decision.closed": 1,
+  "coin.changed": 1,
+  "transaction.completed": 1,
+  "object.moved": 1,
+  "scene.awareness": 1
+ },
+ "revision": "509075b65952cc204ccc464a9f0df5109c0838a48740362771080a7ededcd122",
+ "state": "5be983ee3df3aa867cc9a96c3c77a47dafec0f40e98df0ace93b36ddd919eead",
+ "raw": true,
+ "messages": 35,
+ "eventsMessages": 32,
+ "eventTotal": 263,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 659
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 1,
+   "class": "warrior",
+   "stats": {
+    "STR": 6,
+    "VIT": 6,
+    "AGI": 5,
+    "INT": 5,
+    "PER": 5,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.cleave": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.charge": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   },
+   "inventory": {
+    "small_pouch": 1
+   },
+   "gold": 54,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "Tannery down the run-off",
+  "at": "loc.ashbridge_march.mossback_rise.tannery_down_the_run_off",
+  "present": [
+   "pc",
+   "npc.guthlac_wragg",
+   "mon.mongreat_adder"
+  ],
+  "positions": {
+   "npc.guthlac_wragg": {
+    "band": "ENGAGED",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "npc.guthlac_wragg": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.verge",
+   "loc.ashbridge_march.mossback_rise",
+   "loc.ashbridge_march.mossback_rise.shallow_combe",
+   "loc.ashbridge_march.mossback_rise.drovers_cottage"
+  ],
+  "since": {
+   "npc.guthlac_wragg": 14,
+   "mon.mongreat_adder": 15
+  },
+  "relevant": [
+   "npc.guthlac_wragg"
+  ],
+  "threats": []
+ }
+}

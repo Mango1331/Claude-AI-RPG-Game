@@ -1,0 +1,129 @@
+{
+  "limitUSD": 2,
+  "originalCeilings": {
+    "Bach": "0.12",
+    "Brook": "0.12",
+    "Cliff": "0.33",
+    "Ford": "0.12",
+    "Hazel": "0.33",
+    "Moss": "0.12",
+    "Rain": "0.12",
+    "Regen": "0.12",
+    "River": "0.12",
+    "Sedge": "0.33",
+    "Shower": "0.12"
+  },
+  "fromClosedSedge": {
+    "Heath": "0.12",
+    "Grove": "0.12"
+  },
+  "combinedCeilingUSD": "1.95",
+  "parts": {
+    "Bach": {
+      "ceiling": "0.12",
+      "calls": 34,
+      "usd": "0.023245946",
+      "reserved": 0,
+      "local": 49
+    },
+    "Brook": {
+      "ceiling": "0.12",
+      "calls": 37,
+      "usd": "0.026419042",
+      "reserved": 0,
+      "local": 35
+    },
+    "Cliff": {
+      "ceiling": "0.33",
+      "calls": 88,
+      "usd": "0.057318452",
+      "reserved": 0,
+      "local": 130
+    },
+    "Ford": {
+      "ceiling": "0.12",
+      "calls": 37,
+      "usd": "0.020536322",
+      "reserved": 0,
+      "local": 62
+    },
+    "Grove": {
+      "ceiling": "0.12",
+      "calls": 37,
+      "usd": "0.025388578",
+      "reserved": 0,
+      "local": 54
+    },
+    "Hazel": {
+      "ceiling": "0.33",
+      "calls": 124,
+      "usd": "0.082962198",
+      "reserved": 0,
+      "local": 104
+    },
+    "Heath": {
+      "ceiling": "0.12",
+      "calls": 36,
+      "usd": "0.021282394",
+      "reserved": 0,
+      "local": 36
+    },
+    "Moss": {
+      "ceiling": "0.12",
+      "calls": 42,
+      "usd": "0.027009092",
+      "reserved": 0,
+      "local": 35
+    },
+    "Rain": {
+      "ceiling": "0.12",
+      "calls": 42,
+      "usd": "0.030317196",
+      "reserved": 0,
+      "local": 46
+    },
+    "Regen": {
+      "ceiling": "0.12",
+      "calls": 42,
+      "usd": "0.030421742",
+      "reserved": 0,
+      "local": 44
+    },
+    "River": {
+      "ceiling": "0.12",
+      "calls": 37,
+      "usd": "0.024137300",
+      "reserved": 0,
+      "local": 44
+    },
+    "Sedge": {
+      "ceiling": "0.33",
+      "calls": 60,
+      "usd": "0.036738632",
+      "reserved": 0,
+      "local": 81
+    },
+    "Shower": {
+      "ceiling": "0.12",
+      "calls": 44,
+      "usd": "0.027969030",
+      "reserved": 0,
+      "local": 36
+    }
+  },
+  "originalGenerations": 660,
+  "roles": {
+    "narrator": 220,
+    "extract": 255,
+    "plan": 174,
+    "comment": 2,
+    "party_decision": 8,
+    "forge": 1
+  },
+  "usd": "0.433745924",
+  "usageDeltaUSD": "0.433745924",
+  "discrepancyUSD": "0E-9",
+  "reservedUSD": 0,
+  "maxWithPendingUSD": "0.433745924",
+  "localPlayerUSD": 0
+}

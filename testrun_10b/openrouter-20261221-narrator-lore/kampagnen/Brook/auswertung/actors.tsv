@@ -1,0 +1,8 @@
+id	name	kind	M	S	at	last	status
+npc.voice_man		npc	8	11	loc.alderwatch.umland.riverside_cider_sheds	17	alive
+npc.press_man		npc	10	12	loc.alderwatch.umland.riverside_cider_sheds	27	alive
+npc.dagan	Dagan	npc	10	12	loc.alderwatch.umland.riverside_cider_sheds	27	alive
+npc.wendel	Wendel	npc	10	12	loc.alderwatch.umland.riverside_cider_sheds	27	alive
+npc.alder_watchers_1		npc	14	14	loc.alderwatch.umland.riverside_cider_sheds	17	alive
+npc.alder_watchers_2		npc	14	14	loc.alderwatch.umland.riverside_cider_sheds	17	alive
+npc.watchman_broad		npc	22	22	loc.alderwatch.umland.riverside_cider_sheds	23	alive

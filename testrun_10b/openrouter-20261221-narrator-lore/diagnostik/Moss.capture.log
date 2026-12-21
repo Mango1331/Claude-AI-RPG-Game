@@ -1,0 +1,6 @@
+Moss/tape true 35 17 {
+  inputs: 17,
+  replies: 14,
+  state: '5be983ee3df3aa867cc9a96c3c77a47dafec0f40e98df0ace93b36ddd919eead'
+}
+Moss/auswertung true 35 messages 0 invalid prefixes { calls: 77, tokens: 463853, usd: 0.027009092 }

@@ -1,0 +1,36 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1	1	click	Choose Warrior				8599	5852	0.000000000	
+2		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				1881	201	0.000000000	
+3		click	Charge 8 STA · ENGAGED · Offensive / Utility				1962	202	0.000000000	
+4	3	click	Send selection				2322	100	0.000000000	
+5		click	Atlas				2104	202	0.000000000	
+6		click	Mossback Rise				2108	101	0.000000000	
+7		click	Plan journey · Mossback Rise · 65 min				5183	3331	0.000000000	
+8	5	click	Send action				22007	205	0.000937796	narrator,extract
+9	7	text	I walk around to the far side of Mossback Rise along the goat track, staying clear of the boars and adders.				51005	12572	0.002063408	plan,narrator,extract
+10	9	text	I brush the lichen off the boundary stone with my glove. Can I make out the carving or read a place name?				31929	8633	0.001549492	plan,narrator,extract
+11		click	Show all travel options on the map				6483	4276	0.000000000	
+12		click	Close book				5703	3759	0.000000000	
+13	11	text	I take the north road from the boundary stone and walk until I reach the next crossroads or a house.				38592	302	0.001845366	plan,narrator,extract
+14	13	text	"Alaric. I can handle a sword, carry a load and hold a gate. I saw two fresh cuts, one on the stone and one on the fence. What do they mean?"				35186	5722	0.001915270	plan,narrator,extract
+15	15	text	I shake her hand. "Four and a meal. Done." I take my place at the gate and brace the loose hurdle to funnel her sheep into the pen.				72763	4382	0.002929980	plan,narrator,extract,extract
+16	17	text	I swing the gate shut and tie it fast with the tarred cord. "Your dog did fine work. Shall we settle up over that meal?"				47658	5309	0.001947664	plan,narrator,extract
+17		click	Payment pending				9302	5147	0.000000000	
+18		click	Review…				2867	205	0.000000000	
+19	19	click	Accept				10371	4502	0.000000000	
+20		click	Dismiss				8107	4983	0.000000000	
+21	21	text	"I heard those two notes on the road from Ashbridge, too. Is it a signal?" I step onto the doorstep beside the dog and listen.				35416	328	0.001698154	plan,narrator,extract
+22	23	text	"Two means a neighbour, so we had better leave room at the gate." I stand beside Jolenta and call out along the road, "Hello! We hear you!"				40211	6604	0.001799930	plan,narrator,extract
+23	25	text	"Seward, call your brother back. Two adders were sunning on the ledge. I took the goat track below them and came through unharmed."				49820	6430	0.001800226	plan,narrator,extract
+24	27	text	I draw my sword and take the west side of the gate, shield high. "Jolenta, keep the dog close. Seward, give Isaac a way in."				62981	4529	0.002353558	plan,narrator,extract
+25		click	Hunt & scout				10810	7109	0.000000000	
+26		click	Hunt & scout				8425	5686	0.000000000	
+27		click	Show all travel options on the map				3371	207	0.000000000	
+28		click	Tannery down the run-off 15 Min.				9206	4980	0.000000000	
+29	29	click	Send action				63839	423	0.001753900	narrator,extract
+30	31	text	"Wragg, come down on the far side. I will cover you." I go around behind the smokehouse and hold my shield up while he climbs down.				40941	4500	0.001922154	plan,narrator,extract
+31		click	Giant Adder A Awareness unclear				7897	5022	0.000000000	
+32		click	More…				2682	108	0.000000000	
+33		click	Close book				9066	6157	0.000000000	
+34	33	text	"Forget the hide! Help me wedge the door shut with a rail from that broken rack." I brace my shield against the door while Wragg works.				58232	202	0.002492194	plan,narrator,extract,extract
+35		stop					8178	5618	0.000000000	

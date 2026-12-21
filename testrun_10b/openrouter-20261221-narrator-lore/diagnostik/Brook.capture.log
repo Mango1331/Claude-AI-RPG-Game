@@ -1,0 +1,6 @@
+Brook/tape true 35 15 {
+  inputs: 15,
+  replies: 13,
+  state: '476a6b0a1a8f9f1b1e445916ae4b04cf6a15c78aa2f9b29520a9126886a86a33'
+}
+Brook/auswertung true 31 messages 0 invalid prefixes { calls: 72, tokens: 493055, usd: 0.026419042 }

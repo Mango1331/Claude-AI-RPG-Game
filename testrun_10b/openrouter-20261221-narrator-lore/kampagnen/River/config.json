@@ -1,0 +1,55 @@
+{
+  "person": "Ivo-world-explorer",
+  "city": "Alderwatch",
+  "seed": 62171,
+  "class": "Mage",
+  "maxInputs": 27,
+  "steps": 324,
+  "localPlayer": true,
+  "maxUsd": 0.12,
+  "maxTokens": 14000000,
+  "maxCalls": 3600,
+  "approved": false,
+  "models": {
+    "narrator": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "plan": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "extract": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "interpret": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "forge": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "forge_repair": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "party_decision": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    },
+    "comment": {
+      "id": "z-ai/glm-5.3-flash",
+      "tokensPerCall": 180000,
+      "usdPerCall": 0.034
+    }
+  }
+}

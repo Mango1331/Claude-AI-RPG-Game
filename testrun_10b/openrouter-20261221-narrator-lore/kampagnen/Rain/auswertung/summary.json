@@ -1,0 +1,235 @@
+{
+ "campaign": "24d6b3db-6578-42e9-901d-5067bf765382",
+ "complete": true,
+ "steps": 46,
+ "local": 32,
+ "inputs": 20,
+ "elapsedMs": 1273475,
+ "text": 12,
+ "ui": 33,
+ "issues": [
+  {
+   "step": 9,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 12,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 18,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 23,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 28,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 45,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 46,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 577157
+  },
+  "narrator": {
+   "calls": 13,
+   "tokens": 170909,
+   "usd": 0.008607048,
+   "ms": 131658
+  },
+  "extract": {
+   "calls": 15,
+   "tokens": 192536,
+   "usd": 0.013646507999999998,
+   "ms": 289396
+  },
+  "plan": {
+   "calls": 13,
+   "tokens": 184216,
+   "usd": 0.008022270000000001,
+   "ms": 31976
+  },
+  "comment": {
+   "calls": 1,
+   "tokens": 488,
+   "usd": 0.00004137,
+   "ms": 3997
+  }
+ },
+ "totals": {
+  "calls": 88,
+  "tokens": 548149,
+  "usd": 0.030317196000000005
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 20,
+  "creation.class_selected": 1,
+  "outcome.recorded": 20,
+  "creation.completed": 1,
+  "cmd.interpreted": 14,
+  "place.created": 5,
+  "intent.set": 4,
+  "cmd.resolved": 12,
+  "pulse.rolled": 13,
+  "scene.moved": 4,
+  "place.updated": 5,
+  "time.advanced": 12,
+  "thread.set": 12,
+  "memory.recorded": 17,
+  "pulse.outcome": 13,
+  "extract.applied": 13,
+  "delta.rejected": 11,
+  "object.created": 4,
+  "entity.created": 7,
+  "scene.entered": 10,
+  "fact.asserted": 9,
+  "knowledge.gained": 3,
+  "entity.updated": 25,
+  "scene.left": 3,
+  "scene.position": 1,
+  "scene.awareness": 2,
+  "combat.intent": 1,
+  "encounter.started": 1,
+  "resource.changed": 5,
+  "ammo.loaded": 1,
+  "encounter.updated": 3,
+  "career.recorded": 1,
+  "encounter.ended": 1
+ },
+ "revision": "bf9893d05bab27890f62831d0811094af9e6960ed4cdbaa544f41af15dde3fa5",
+ "state": "5f10a5ea60bea7ab2bc1c9ffd80598cca3f255a62d9f9c05e9419920be8f001a",
+ "raw": true,
+ "messages": 41,
+ "eventsMessages": 34,
+ "eventTotal": 255,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 1457
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 1,
+   "class": "warrior",
+   "stats": {
+    "STR": 6,
+    "VIT": 6,
+    "AGI": 5,
+    "INT": 5,
+    "PER": 5,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.cleave": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.charge": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   },
+   "inventory": {
+    "small_pouch": 1
+   },
+   "gold": 50,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 4,
+   "mp": 60,
+   "sta": 94,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "travel_sta_fraction": 3000
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "the farmhouse",
+  "at": "loc.ashbridge_march.mossback_rise.the_farmhouse",
+  "present": [
+   "pc",
+   "mon.monwallow_boar",
+   "mon.creratter",
+   "npc.hedden"
+  ],
+  "positions": {
+   "mon.monwallow_boar": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.creratter": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {},
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.verge",
+   "loc.ashbridge_march.mossback_rise",
+   "loc.ashbridge_march.mossback_rise.the_mill_by_the_ford",
+   "loc.ashbridge_march.mossback_rise.heddens_pens"
+  ],
+  "since": {
+   "mon.monwallow_boar": 20,
+   "mon.creratter": 20,
+   "npc.hedden": 20
+  }
+ }
+}

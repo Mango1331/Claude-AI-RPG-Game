@@ -1,0 +1,220 @@
+{
+ "campaign": "0e083656-82d5-4287-a088-f42fad0bc9df",
+ "complete": true,
+ "steps": 36,
+ "local": 21,
+ "inputs": 18,
+ "elapsedMs": 774238,
+ "text": 12,
+ "ui": 23,
+ "issues": [
+  {
+   "step": 10,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 12,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 16,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 18,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 23,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 25,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 32,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 36,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 163116
+  },
+  "narrator": {
+   "calls": 15,
+   "tokens": 89507,
+   "usd": 0.005439552,
+   "ms": 121322
+  },
+  "extract": {
+   "calls": 16,
+   "tokens": 209709,
+   "usd": 0.014314170000000001,
+   "ms": 260536
+  },
+  "plan": {
+   "calls": 13,
+   "tokens": 184746,
+   "usd": 0.008215308,
+   "ms": 34012
+  }
+ },
+ "totals": {
+  "calls": 80,
+  "tokens": 483962,
+  "usd": 0.02796903
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 18,
+  "creation.class_selected": 1,
+  "outcome.recorded": 18,
+  "creation.completed": 1,
+  "cmd.interpreted": 16,
+  "place.created": 30,
+  "intent.set": 8,
+  "cmd.resolved": 13,
+  "pulse.rolled": 16,
+  "scene.moved": 6,
+  "place.updated": 8,
+  "time.advanced": 9,
+  "entity.created": 13,
+  "scene.entered": 14,
+  "entity.updated": 40,
+  "fact.asserted": 22,
+  "memory.recorded": 20,
+  "pulse.outcome": 15,
+  "extract.applied": 15,
+  "object.created": 3,
+  "thread.set": 10,
+  "delta.rejected": 11,
+  "fact.ended": 1,
+  "scene.position": 2,
+  "knowledge.gained": 5,
+  "object.moved": 1,
+  "overreach.noted": 1,
+  "claim.created": 2,
+  "scene.awareness": 1
+ },
+ "revision": "10d856b97108d9858c50c5e4e23ebadd7db76a0ecea985846f825f3da778c3c8",
+ "state": "f5446defdc7bc66ac71984c6bff93b07097926a4f0ee8fd42c7350bdb1fe4ec7",
+ "raw": true,
+ "messages": 37,
+ "eventsMessages": 34,
+ "eventTotal": 321,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 1180
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "loc.ashbridge",
+  "sheet": {
+   "level": 1,
+   "class": "warrior",
+   "stats": {
+    "STR": 6,
+    "VIT": 6,
+    "AGI": 5,
+    "INT": 5,
+    "PER": 5,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.cleave": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.charge": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   },
+   "inventory": {
+    "small_pouch": 1
+   },
+   "gold": 50,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100
+  }
+ },
+ "scene": {
+  "location": "loc.ashbridge",
+  "place": "Broken Spear",
+  "at": "loc.ashbridge.broken_spear",
+  "present": [
+   "pc",
+   "npc.jory_hebden",
+   "npc.mother_yeadon",
+   "npc.skin_buyer"
+  ],
+  "positions": {},
+  "awareness": {},
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.verge",
+   "loc.ashbridge_march.mossback_rise",
+   "loc.ashbridge_march.mossback_rise.ring_of_stones_on_the_mossback_rise_summit",
+   "loc.jorys_blackthorn_hedge",
+   "loc.ashbridge",
+   "loc.ashbridge.yeadons_house"
+  ],
+  "since": {
+   "npc.jory_hebden": 17,
+   "npc.mother_yeadon": 17,
+   "npc.skin_buyer": 17
+  }
+ }
+}

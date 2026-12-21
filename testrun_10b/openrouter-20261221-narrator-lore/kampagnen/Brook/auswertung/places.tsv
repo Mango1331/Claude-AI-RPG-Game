@@ -1,0 +1,25 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.alderwatch	Alderwatch	settlement	realm.valedorn_crown	content	start	town.alderwatch	Alderwatch	30		false
+0	0	loc.alderwatch.umland	Alderwatch countryside	region	realm.valedorn_crown	content	start	vale-09c	Bell Vale	6		false
+0	0	loc.alderwatch.verge	public roadside verge outside Alderwatch	site	loc.alderwatch	content	start	vale-09c	Bell Vale	0		false
+8	11	loc.alderwatch.umland.riverside_cider_sheds	Riverside cider sheds	site	loc.alderwatch.umland	reply	reply			8		false
+28	30	loc.alderwatch.umland.the_main_road	the main road	site	loc.alderwatch.umland	reply	reply			28		false
+30	34	loc.town.alderwatch.0	Market District · West Bell	district	loc.alderwatch	content	atlas	town.alderwatch.0	Market District · West Bell		reported	false
+30	34	loc.town.alderwatch.at4	Apple Ring	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at4	Apple Ring		reported	false
+30	34	loc.town.alderwatch.at10	Foxglove	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at10	Foxglove		reported	false
+30	34	loc.town.alderwatch.at11	Red Nails	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at11	Red Nails		reported	false
+30	34	loc.town.alderwatch.at4.pear-weight	Pear Weight	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at4.pear-weight	Pear Weight		reported	false
+30	34	loc.town.alderwatch.at7.bark-&-brass	Bark & Brass	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.at7.bark-&-brass	Bark & Brass		reported	false
+30	34	loc.town.alderwatch.public.arcane	Alderwatch Magic Shop	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.public.arcane	Alderwatch Magic Shop		reported	false
+30	34	loc.town.alderwatch.public.goods	Alderwatch General Store	site	loc.town.alderwatch.0	content	atlas	town.alderwatch.public.goods	Alderwatch General Store		reported	false
+30	34	loc.town.alderwatch.1	Guild District · Barrel End	district	loc.alderwatch	content	atlas	town.alderwatch.1	Guild District · Barrel End		reported	false
+30	34	loc.town.alderwatch.public.guard	Alderwatch City Watch	site	loc.town.alderwatch.1	content	atlas	town.alderwatch.public.guard	Alderwatch City Watch		reported	false
+30	34	loc.town.alderwatch.2	Temple & Residential District · High Press	district	loc.alderwatch	content	atlas	town.alderwatch.2	Temple & Residential District · High Press		reported	false
+30	34	loc.town.alderwatch.at3	Dusk Bell	site	loc.town.alderwatch.2	content	atlas	town.alderwatch.at3	Dusk Bell		reported	false
+30	34	loc.town.alderwatch.at12	Pip & Pint	site	loc.town.alderwatch.2	content	atlas	town.alderwatch.at12	Pip & Pint		reported	false
+30	34	loc.town.alderwatch.at3.evening-hand	Evening Hand	site	loc.town.alderwatch.2	content	atlas	town.alderwatch.at3.evening-hand	Evening Hand		reported	false
+30	34	loc.town.alderwatch.3	Noble District · Alder Rise	district	loc.alderwatch	content	atlas	town.alderwatch.3	Noble District · Alder Rise		reported	false
+30	34	loc.town.alderwatch.public.civic	Alderwatch Town Hall	site	loc.town.alderwatch.3	content	atlas	town.alderwatch.public.civic	Alderwatch Town Hall		reported	false
+30	34	loc.town.alderwatch.4	Academy District · Millrace	district	loc.alderwatch	content	atlas	town.alderwatch.4	Academy District · Millrace		reported	false
+30	34	loc.town.alderwatch.public.academy	Alderwatch Academy	site	loc.town.alderwatch.4	content	atlas	town.alderwatch.public.academy	Alderwatch Academy		reported	false
+30	34	loc.town.alderwatch.public.library	Alderwatch Library	site	loc.town.alderwatch.4	content	atlas	town.alderwatch.public.library	Alderwatch Library		reported	false

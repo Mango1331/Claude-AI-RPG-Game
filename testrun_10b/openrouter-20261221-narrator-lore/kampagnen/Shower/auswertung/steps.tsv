@@ -1,0 +1,37 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1	1	click	Choose Warrior				7516	3756	0.000000000	
+2		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				2498	306	0.000000000	
+3		click	Charge 8 STA · ENGAGED · Offensive / Utility				2552	324	0.000000000	
+4	3	click	Send selection				2807	202	0.000000000	
+5		click	Atlas				2400	207	0.000000000	
+6		click	Mossback Rise				1941	101	0.000000000	
+7		click	Plan journey · Mossback Rise · 65 min				2251	202	0.000000000	
+8	5	click	Send action				18126	101	0.000892776	narrator,extract
+9	7	text	I take the left fork up onto the ledges, giving the boars plenty of room. I pick up the shed skin on my way past.				39717	9865	0.001804346	plan,narrator,extract
+10	9	text	I skirt the adder on the bare rock and walk into the ring of stones at the summit.				40278	4619	0.001858122	plan,narrator,extract
+11	11	text	I head down the western slope toward the person with the dog and wave hello once I’m close.				30255	4587	0.001673196	plan,narrator,extract
+12	13	text	“Alaric. Aye, I left the adder in peace. A red kite overhead, old split bones by the edge. Nothing on the slab. Why?”				30647	5042	0.001771848	plan,narrator,extract
+13		click	Inventory				6399	3171	0.000000000	
+14		click	Details & actions				7104	4285	0.000000000	
+15		click	Give…				6928	3908	0.000000000	
+16	15	click	Give now				56262	3355	0.002047942	narrator,extract,extract
+17		click	Dismiss				9999	7007	0.000000000	
+18	17	text	“Aye, near the rocks below the ring. Grass looked green and soft. I’ll stay with you.” I walk with Jory to his hedge.				59842	311	0.002064024	plan,narrator,extract
+19	19	text	“Jory, call her back!” I put myself between the gorse and Bess with my shield up, giving her room to get away.				96983	48472	0.002725694	plan,plan,narrator,extract
+20		click	Rest				8100	4992	0.000000000	
+21		choose	Rest duration	6			6049	3756	0.000000000	
+22	21	click	Wait				5590	303	0.000000000	
+23	23	text	“Time to pack up, Jory. I want to get back to Ashbridge before dark. Fancy walking together?” I get to my feet.				45080	3443	0.002297014	plan,narrator,extract
+24		click	Continue to Ashbridge · Target get back to Ashbridge before dark · 60 Min. · arrive ≈ Day 1, 19:00 (evening)				7292	4469	0.000000000	
+25	25	click	Send action				32440	3035	0.001212180	narrator,extract
+26	27	text	I tap the beam in passing, then follow Jory into Mother Yeadon’s. “Evening. I’m the one who picked up that skin.”				58759	5362	0.002022768	plan,narrator,extract
+27	29	text	I sit. “Only saw its back. Low, muddy, broader than a badger. Gorse swaying a good while behind it. The skin was up on the Rise, chewed at one end.”				29003	4691	0.001611976	plan,narrator,extract
+28	31	text	“Aye, a chevron. I couldn’t swear to north.” I trace the shape with my finger on the table.				37749	6126	0.001805948	plan,narrator,extract
+29		click	Quests				10228	7701	0.000000000	
+30		click	Close book				5814	3690	0.000000000	
+31	33	text	“He mentioned the Broken Spear. Come along if you like.” I head straight for the tavern.				35968	105	0.002014128	plan,narrator,extract
+32	35	text	“Jory, give Mother Yeadon a moment with it before you agree a price. I’d hate to see you shortchanged.” I hold the light for her.				46359	4035	0.002167068	plan,narrator,extract
+33		click	Trade				7300	4361	0.000000000	
+34		choose	Trading partner	1			6667	4580	0.000000000	
+35		click	Stock Ask for prices				2948	204	0.000000000	
+36		stop					4387	2442	0.000000000	

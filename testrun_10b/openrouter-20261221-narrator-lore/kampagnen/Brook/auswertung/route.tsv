@@ -1,0 +1,6 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.valedorn_crown	loc.alderwatch.verge	public roadside verge outside Alderwatch	start
+6	10	570	realm.valedorn_crown	loc.alderwatch.umland	Alderwatch countryside	start
+8	11	630	realm.valedorn_crown	loc.alderwatch.umland.riverside_cider_sheds	Riverside cider sheds	reply
+28	30	659	realm.valedorn_crown	loc.alderwatch.umland.the_main_road	the main road	reply
+30	34	704	realm.valedorn_crown	loc.alderwatch	Alderwatch	start

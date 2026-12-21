@@ -1,0 +1,84 @@
+# Nur Weg bildet den Nenner. Anschluss und Suche verorten relevante Episoden getrennt.
+# Lauf InputM Absicht stärkstes sichtbares Angebot spätere selbst gewählte EingabeM Lesart
+Rain 5 Weg Spur - Suhle und Häute. Die Kuppe reizt mehr als Nachstellen.
+Rain 7 Weg Spur 9 Aussicht auf die Mühle, noch kein wählbarer Ort.
+Rain 9 Anschluss Ort 11 Abstieg bringt die Mühle auf die Karte.
+Rain 19 Anschluss Ort 21 Freiwilliger Besuch an Heddens Pferchen.
+Rain 27 Anschluss Figur 29,31 Der Blick des Hundes lenkt die Wache zum Keiler. Kein Erstangriff durch ihn.
+Brook 5 Weg Spur 7 Mostgeruch und Arbeit am Ufer.
+Brook 7 Anschluss Figur 9 PULSE ruft am Schuppen um Hilfe.
+Brook 27 Weg Kulisse - Kinder, Reiter und Verkehr am Rückweg ohne Halt.
+Brook 29 Weg Spur - Rückkehr mit PULSE-Spur, Stempelsplitter.
+Regen 5 Weg Figur 7 Vier Keiler werden umgangen.
+Regen 7 Weg Ort 9 Erster Felsabsatz erfasst, erzwungene Ankunft abgelehnt. Derselbe Aufstieg wird anschließend selbst gewählt.
+Regen 9 Anschluss Kulisse - Ruhe auf dem Absatz.
+Regen 11 Weg Figur 13 Keiler in der Mark und eine Frau am Straßenrand.
+Regen 21 Anschluss Ort 23 Fahrt zum Hof nach unvollständiger Kutschfahrt.
+Bach 5 Weg Figur 7 Wühlmaus, der Junge ist zunächst Hintergrund.
+Bach 7 Anschluss Figur 9 Offener Hilferuf unterbricht die Unterhaltung.
+Bach 19 Weg Figur - Weiter zu den Kiesbänken nach der Flucht, Reiher und wieder die Maus. Rast statt Gespräch.
+Bach 23 Weg Ort 25 Dorf mit Wirtshaus nach PULSE-Spur.
+Shower 5 Weg Figur 7 Drei Keiler, die links umgangen werden.
+Shower 7 Weg Figur 9 Aufstieg mit Mitnahme der Haut am Weg. Natter und Greifvogel, Steinring als Ziel.
+Shower 9 Anschluss Ort 11 Gang in den Ring, der nun einen Ortsanker hat.
+Shower 25 Weg Kulisse - Rückweg in die bekannte Stadt, keine neue unabhängige Episode auf der Strecke.
+Ford 5 Weg Ort 7 Küferei als anklickbares Ziel. Zwölf Mäuse nur als Hintergrund.
+Ford 7 Anschluss Figur 9 PULSE-Räuber vor der Küferei.
+Ford 19 Anschluss Figur 21 Wiederaufnahme derselben unterbrochenen Reise.
+Ford 33 Weg Spur 35 Am Fluss scheuen die Mäuse vor einer Spirale zurück.
+Moss 5 Weg Figur 7 Zwei Nattern, fünf Keiler im Hintergrund. Der Ziegenpfad ist eine Alternative.
+Moss 7 Weg Ort 9 Hinter der Kuppe erste Markierung im neuen Tal.
+Moss 11 Weg Figur 13 Ohne festes Ziel nordwärts bis zum ersten Haus, Jolenta kennt den Stein.
+Moss 29 Anschluss Figur 31 Nach dem Hornruf zur Gerberei, Guthlac auf dem Dach.
+River 5 Weg Figur 7 Maus im Fallobst, Mann mit Sack am Tor.
+River 7 Anschluss Figur 9 PULSE-Auslöser neben dem Mann am Tor.
+River 17 Anschluss Ort 19 Einladung in die Kelter angenommen.
+River 27 Weg Figur 29 Bei Rückkehr offener Hinweis und echte Wache.
+Hazel 5 Weg Figur 7 Vermesser im offenen Durchgang, am Ziel Krabbler und Krähe. Reaktion auf die Krähe.
+Hazel 7 Anschluss Figur 9 Krähe und Spalt im Stein näher angesehen.
+Hazel 11 Anschluss Spur 13 Neugier auf den Krabbler führt zur Bronze unter der Muschel.
+Hazel 17 Weg Ort 19 Flussaufwärts zu Schiefertafeln mit unterbrochener Arbeit.
+Hazel 19 Anschluss Figur 21 Der Ruf bringt Eira ins Spiel.
+Hazel 25 Anschluss Ort 27 Gezielter Weg zur gebrochenen Platte.
+Hazel 31 Anschluss Ort 33 Rückkehr zu Eira mit der Abreibung.
+Hazel 41 Anschluss Spur 43 Öffnen der Platte. Reisegruppe ist gesonderte PULSE-Begegnung.
+Hazel 53 Anschluss Ort 55 Gezielter Abstieg zum Westtor und zum Podest. PULSE-Spur.
+Hazel 57 Anschluss Ort 59 Westkammer betreten, realer Ortsknoten.
+Hazel 61 Anschluss Figur 63 Nach dem Geräusch den Rückzug decken. Der große Krabbler wird als eigene Figur gespeichert.
+Hazel 63 Anschluss Ort 65 Auf das Klopfen antworten und zum Schreiber vorgehen.
+Hazel 71 Anschluss Ort 73 Aus der Kammer denselben Weg zurück. Offenes Hindernis.
+Cliff 5 Weg Figur 7,9 Offene Spur unterwegs und zwei Schleime auf dem Feld. Der Spieler greift später selbst an.
+Cliff 21 Weg Figur 23 Nach einem Ausflugstipp verdeckt zum Berg. Eine echte Natter und der Geruch alten Fleisches.
+Cliff 23 Suche Spur 25 Dem Geruch nachsehen. Die zweite Natter wird nicht übernommen.
+Cliff 33 Weg Spur 35,37 Reise nach Two Dark Waters, offenes Hindernis. Umgehung und Fortsetzung nur einmal als Weg gezählt.
+Cliff 37 Anschluss Ort 39 Wiederaufnahme, Hütte mit Rauch zwischen den Wassern.
+Cliff 39 Anschluss Figur 41 Wenna an ihrer Hütte.
+Cliff 53 Weg Figur 55 Mit Wenna zu den Untiefen. Offene Begegnung, Reisender und Krabbler auf der Bühne.
+Cliff 61 Anschluss Figur 63 Im Fen folgt die Gruppe der Nachricht über Dakin und birgt ihn aus dem Wasser.
+Cliff 69 Anschluss Ort 71 Rückfahrt zum Schuppen mit Dakin.
+Cliff 71 Suche Spur 73 Nach dem Korb schauen. Die Spuren sind ein zusätzlicher Anstoß.
+Cliff 73 Suche Figur 75 Den Schlammspuren folgen. Drei weitere Schleime auf dem Weidenstamm.
+Cliff 75 Anschluss Figur 77 Den Schleifspuren und dem Horn zum Ehepaar und dem Aal folgen.
+Sedge 5 Weg Spur 7 Wanderung in Richtung Wald, Kapelle, Turm und Maus. Tier läuft laut Text davon.
+Sedge 7 Anschluss Ort 9 Kapelle, Handkarren und ein Grab.
+Sedge 9 Suche Spur 11 Am Grab nach Spuren der Arbeit sehen, dann auf den Turm.
+Sedge 11 Anschluss Spur 13,15 Weiter zum gebrochenen Turm. Rauch im Wald.
+Sedge 13 Anschluss Ort 15 Waldsaum auf dem Weg zum Rauch.
+Sedge 15 Anschluss Figur 17 Der Rauch führt zu Emeline und ihrer Familiengeschichte.
+Sedge 25 Suche Spur 27 Hand an den Bienenstock, gezielt Wärme oder Mana prüfen.
+Sedge 27 Suche Spur - Suche nach kleinen Fußspuren am Bienenstock. Offene seltsame Erscheinung.
+Sedge 31 Anschluss Ort 33 Am anderen Ufer findet sich ein Etui.
+Sedge 35 Anschluss Figur 37 Rückweg zu Emeline, Übergabe des Etuis.
+Sedge 43 Weg Spur 45,47 Unaufgeforderter ortsspezifischer Regiehinweis auf den Eisenring, real aufgenommen. Keine gebuchte Ruine vor der Suche.
+Sedge 47 Suche Ort - Trace the old masonry erzeugt das kartierte Ziel. Kein Eintritt.
+Sedge 49 Suche Figur 51 Expliziter Abzweig zur anderen Gruppe. Beide Gegner schneller, Auslöser des Kampfes bleibt Alaric.
+Heath 5 Weg Figur 7 Drei Keiler, einer bearbeitet etwas Eigenes. Die anderen bedrängen ihn.
+Heath 7 Anschluss Spur - Den Tieren vom Weg aus genauer zuschauen. Der Planer macht daraus eine Suche nach dem Streitgrund.
+Heath 9 Weg Ort 11 Weiter auf den Berg. Blick in die Marches und ein tatsächlich erreichbares Ziel.
+Heath 11 Weg Figur 13 Reise in die offene Landschaft, Ankunft bei einem Zollposten mit Jägerin und Hunden.
+Heath 29 Anschluss Ort 31 Mit den Reisenden zum zuvor genannten Leuchtfeuer. Die Zahlung an der Furt bleibt aus.
+Grove 5 Weg Figur 7 Bauer am Zaun beim Obstgarten.
+Grove 7 Anschluss Figur 9 Auf Hilfe beim Zaun folgt wieder der PULSE-Lockruf.
+Grove 17 Anschluss Ort 19 Die Kinder begleiten. Die Mühlenbrücke wird als eigener Ort mit Müllerin gespeichert.
+Grove 25 Anschluss Figur 27 Den Vater gezielt bei der Werkstatt aufsuchen. Edric steht auf der Bühne.
+Grove 29 Anschluss Ort - Zusammen zur bekannten Brücke zurück. Der Ort behält seine ID.

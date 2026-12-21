@@ -1,0 +1,6 @@
+Ford/tape true 62 18 {
+  inputs: 18,
+  replies: 14,
+  state: '0117e01ff14a15fc0d5ddcb1e6824b4a77f01d33f9bf97f4390e865d6a82533c'
+}
+Ford/auswertung true 37 messages 0 invalid prefixes { calls: 99, tokens: 362295, usd: 0.020536321999999996 }

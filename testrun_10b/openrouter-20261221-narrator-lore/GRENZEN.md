@@ -1,0 +1,37 @@
+# Wo W3 eigenständige Ereignisse übernimmt
+
+**Empfehlung.** Zuerst die freie Begegnung in zwei Schritten nutzen. Eine bereits sichtbare Kreatur darf selbst angreifen, während Alaric noch überlegt. Für Spuren, neue Orte, unabhängige Konflikte und selbst einen neuen spielbaren Dungeon braucht W3 kein offenes Gefahrenfenster. Eine generelle Freigabe für Angriffe im Moment der Erzeugung wäre riskant.
+
+## 42 Offline-Gegenproben
+
+[Prüfskript](werkzeuge/grenzen.mjs) mit Node 24.22.1 gegen die unveränderte W3-Kopie ausgeführt. Aus dem Berichtsordner mit `node werkzeuge/grenzen.mjs /pfad/zur/avereth-engine` wiederholbar. Der Pfad muss auf W3 zeigen. Die Versionsnummer .334 allein identifiziert das Experiment nicht.
+
+Die Proben setzen das Ergebnis des Planers, die Erzählung und die JSONL-Berichte des Extraktors gezielt vor. UI-Aktionen durchlaufen W3s Auswahlprüfung. Die echten Regelfunktionen entscheiden Fenster, Ziele, Ankunft und Kampf. Das Skript liest alle Berichte mit `parseExtraction`, wendet `replyTurnV4` an, prüft den Zustand und spielt die Antwortereignisse zum Vergleich erneut ein. Es verwendet weder laufende Spiele noch Modelle. Das belegt Möglichkeiten und Grenzen bei genau diesen Eingaben. Es misst keine Häufigkeiten, Modelltreue oder Bildschirmdarstellung. Auch die unerwünschten Ergebnisse sind als Erwartungen festgehalten.
+
+Ausgangspunkt ist ein Krieger der Stufe 1, 09:00 Uhr. Waldproben beginnen in The Quiet Teeth in Duskreach (`dusk-02b`, Risiko 4). Straßenproben beginnen vor Ashbridge. Die Seeds wurden für passende Gegenfälle gewählt. Minuten in der Ausgabe zählen ab 09:00. Die Anwesenheitsliste ist die rohe Szenenliste und kann Tote enthalten.
+
+| Fälle | Befund |
+|---|---|
+| S1–S6 | Wolfsprosa ohne Extraktion erzeugt keinen Akteur. Eine Spur als `thread` mit `kind:sign` bleibt erhalten. Ein Tier in der Ferne (`here:false`) erhält eine Identität außerhalb der Szene. Vor Ort entsteht bei Seed 1 ein anwählbarer Cleft Wolf mit Stufe 13, 78 HP und mittlerer Entfernung. Auch ein Paar sowie ein erfundener Vogel ohne zugeordnete Population werden übernommen. Die Region ist keine strikte Artenliste. |
+| S7–S8, A1–A2 | „Explore area“ und „Look for tracks“ werden als allgemeine Suche nach Orientierungspunkten bzw. Tierspuren verarbeitet. Beide bekommen in dieser Probe den Hinweis WILD COUNTRY, freies Wandern als `other` bekommt ihn nicht. In allen drei Fällen bleibt der Wolf erhalten. Sein sofortiger Angriff wird bei geschlossenem Fenster abgelehnt (`pulse`), auch die Variante über `intent:attack`. |
+| A3–A4, N4 | Im Folgezug hält Alaric still. Beim schon sichtbaren Wolf entfällt der neue Wurf (`held`). Knurren reicht trotz fehlerhafter Angriffsmeldung nicht. „The cleft wolf lunges at Alaric.“ startet den Kampf. Eine bereits eingeführte Banditin kann bei tatsächlich gewürfeltem, geschlossenem Fenster ebenfalls angreifen. |
+| A5–A11 | Seed 7 erlaubt einen Cleft Wolf. Sichtung allein startet keinen Kampf. Ein eindeutiger Angriff mit `hostile` startet ihn. Bei zwei Wölfen bleiben beide sichtbar, nur einer kämpft. Ein angreifender Harzschleim wird trotz lokaler Population abgewiesen. `intent:attack` allein schreibt hier nur `combat.intent`. Für denselben einzelnen Wolf scheitert die Referenz `pack` am Gruppenfilter, während `grey` funktioniert. In Ashbridge scheitert der sofortige Angriff der neu auftretenden Banditin. |
+| H1 | Die gezielte Rudeljagd auf Cleft Wolves ergibt nach 90 Minuten drei echte Wölfe bereits vor der Erzählung (`sought`). Als Kontrollfall getrennt zählen. |
+| R1–R5 | Die ruhige Atlasreise bei Seed 5 dauert 225 Minuten. Am Ziel darf der Wolf erscheinen, sein im selben Antwortzug gemeldeter Angriff wird als `road` abgewiesen. Ein gemeldetes `halt` nach 30 Minuten lässt 195 Minuten Restweg, sogar bei einem bloßen Schatten entgegen der Reiseanweisung. Ohne diese Zeile erfolgt die Ankunft selbst bei einem erzählten Brückenbruch. |
+| R6–R7 | Seed 4 erzwingt dagegen nach 192 Minuten einen Stopp, selbst bei erzählter Ankunft. Erst ein gemeldeter passender Angreifer eröffnet den Kampf. |
+| O1–O5 | Die frei erfundene „Birch Bell Ruin“ als `place` mit `kind:site` erzeugt ein Reiseziel in 15 Minuten Entfernung. Ohne gewählte Suche oder Reise versetzt `alaric_here:true` den Helden nicht dorthin. Die UI-Erkundung erlaubt die örtliche Ankunft. Eine frei erfundene Stadt wird korrigiert (`snap.place`). |
+| O6–O8 | Zur selben Ruine kommt eine eigene `dungeon`-Zeile mit Ortsreferenz, Thema „goblin warrens“, Rang E und `how:seen`. Das ergibt bei geschlossenem Fenster eine Toroption. Die gewählte Anreise bucht nach 60 Minuten `dungeon.booked`. Separater Eintritt nach weiteren 15 Minuten erzeugt über `dungeon.slot` zwei echte Goblins. Diese Besatzung stammt aus der Engine. |
+| N1–N3 | Zwei neue Personen können untereinander streiten. Bei gemeldetem Tod des Jägers wird sein Status dauerhaft auf tot gesetzt. Alaric erhält weder EP noch Gold, es gibt keinen Kampf gegen ihn. Die neue Banditin kann ihm in diesem Zug keine zehn Gold abnehmen (`pulse_take`). Dies belegt Weltfolgen außerhalb eines Kampfes, keine autonome Simulation eines Duells. |
+| N5–N7 | Bewusst falsche `hostile`-Meldung bei bestehender Angreiferin. „Nela attacks Oren.“ wird abgelehnt. „Nela attacks Oren while Alaric watches.“ eröffnet dagegen einen Kampf gegen Alaric. Gleiches Ergebnis beim Wolf. Der Jäger Oren ist in beiden Proben als anderer Akteur bekannt. Der Textprüfer akzeptiert eine bloße Erwähnung Alarics nach dem Angriffsverb. |
+
+## Konsequenz für eine eng begrenzte Alternative
+
+Der wichtigste Gegenfall ist N6. Bei lebhafteren NPC-Konflikten könnte eine falsche Zielzuordnung Alaric in fremde Kämpfe ziehen. Außerdem lebt im selben Wald wie der Harzschleim (Stufe 1–3) der Cleft Wolf (12–14, Gruppenspanne 1–9). Hohes Ortsrisiko allein sagt wenig über die Fairness eines unangekündigten Erstschlags aus. Der reguläre Schutz vor neuen Angreifern und der Schutz ruhiger Reisen sollten bestehen bleiben.
+
+Nur falls der direkte Erstschlag im selben Antwortzug experimentell isoliert werden soll, käme eine optionale, vor der Erzählung festgelegte Ausnahme im bestehenden `auth.pulse` infrage. Ausschließlich ein gewürfeltes geschlossenes Szenenfenster bei hohem Risiko im tatsächlich erreichten, freien Atlas-Außengebiet. Keine Ortsänderung, Rast, Unterbrechung, gezielte Jagd, gebundene Gefahr, laufende Kampfhandlung oder Flucht. Ein einziger sichtbarer lokaler Angreifer mit vorab gebundener Population, Körperplan und Obergrenze. Nur bei eindeutig gegen Alaric gerichtetem Angriff. Keine Pflicht zur Begegnung. Keine Sonderrechte für NPCs, Geld, Eigentum oder Schaden. Bei unklarem Ziel oder überlegener Bedrohung bleibt es bei der Begegnung mit Gelegenheit zur Reaktion. Diese Alternative wurde weder implementiert noch gemessen.
+
+**Technische Anker in W3** unter `src/v4/`
+
+- `pulse.js:103–118, 911, 1018–1069` und `local_context.js:110–136` entscheiden über Exposition, Reisehinweis und Kontext. Der Rahmen `wild` allein ist eine Restkategorie.
+- `envelope.js:57–69, 148–152, 193–222` und `world.js:892–953, 2464–2496, 5778–5779` regeln Kontakt, Angriffsbeleg und Eigentum. Neue Akteure passieren `mayOpenFight` unmittelbar. `pulse_encounter.js:185–192` lässt ohne Gruppenbindung alles durch. Eine Ausnahme müsste im Hinweis und in der tatsächlichen Buchung dieselben Grenzen haben.
+- `world.js:1558–1565, 1599–1605, 2274, 2768, 2936, 4451` betreffen sichtbare Profile, Reisestopp, Tod und Ortsübernahme. Der Gruppenfilter aus A10 sitzt in `src/delta.js:990`.

@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eu
+cd /workspace/nar
+for n in "$@"; do
+ test -f "$n/done"
+ e=$(cat "$n/runner")
+ export ENGINE=/workspace/$e/avereth-engine
+ unset OPENROUTER_API_KEY
+ node partial.mjs "$n/tape"
+ if grep -q '^0 ' "$n/done";then
+   npm --prefix "$ENGINE" run --silent campaign -- verify "$PWD/$n/tape.jsonl.gz" >"$n/verify.json"
+ fi
+ node export.mjs "$n/tape.jsonl.gz" "$n/auswertung" "$n/tape.jsonl.gz.raw.jsonl"
+done

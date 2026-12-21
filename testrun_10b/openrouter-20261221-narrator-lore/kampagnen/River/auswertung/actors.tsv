@@ -1,0 +1,10 @@
+id	name	kind	M	S	at	last	status
+mon.cider_vole		creature	6	10	loc.alderwatch.umland	17	alive
+npc.wilmot_beckett	Wilmot Beckett	npc	8	12	loc.alderwatch.umland	27	alive
+npc.hooded_poacher		npc	8	12	loc.alderwatch.umland	11	alive
+mon.aniemmots_dog		creature	14	19	loc.alderwatch.umland	25	alive
+npc.npcemmots_father		npc	18	25	loc.alderwatch.umland.the_press_house	27	alive
+npc.emmot	Emmot	npc	20	28	loc.alderwatch.umland.the_press_house	27	alive
+npc.rannoch	Rannoch	npc	22	29	loc.alderwatch.umland.the_press_house	25	alive
+npc.warden_westgate		npc	28	40	loc.alderwatch	30	alive
+npc.man_barrel		npc	30	43	loc.alderwatch	30	alive

@@ -1,0 +1,55 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				6100	3464	0.000000000	
+2	1	click	Choose Mage				4211	207	0.000000000	
+3		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				7221	5180	0.000000000	
+4		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire				3062	607	0.000000000	
+5	3	click	Send selection				3396	206	0.000000000	
+6		click	Show all travel options on the map				7930	4828	0.000000000	
+7		click	Alderwatch countryside				2876	304	0.000000000	
+8		click	Plan journey 30 Min.				3448	206	0.000000000	
+9		click	Narrate journey				2438	202	0.000000000	
+10	5	click	Send action				25888	428	0.000879394	narrator,extract
+11		click	Farmer				13091	10491	0.000000000	
+12		click	Talk				8267	5921	0.000000000	
+13	7	text	"Morning. I can hold that post upright while you fix the wire, if you like." I tuck my book away and roll up my sleeves.				45385	412	0.002074408	plan,narrator,extract
+14		click	Inventory				14354	11142	0.000000000	
+15		click	Inspect · Starter Runebook				5800	3582	0.000000000	
+16		click	Details & actions				5715	2857	0.000000000	
+17		click	Close				5294	3199	0.000000000	
+18		click	Weapon · Empty				5082	2993	0.000000000	
+19		click	Close and discard changes				8165	5983	0.000000000	
+20		click	Back to stage				2466	307	0.000000000	
+21		click	Cracked Man's Voice Crying For Help, Dri Spotted Alaric				3150	201	0.000000000	
+22		click	Talk				7471	4859	0.000000000	
+23	9	text	I call back, "We hear you! Come out into the lane where we can see you. What happened?" I stay beside the farmer, facing the open river side.				40206	378	0.001815250	plan,narrator,extract
+24	11	text	I nod and put a finger to my lips. I back away with him toward open ground and wave the two goose herders away from the trees, without calling a name.				52657	5714	0.002110806	plan,narrator,extract
+25		click	Present · 3				14577	11479	0.000000000	
+26		click	Cracked Man's Voice Crying For Help, Dri Hostile				11945	9834	0.000000000	
+27		click	Close book				6759	4832	0.000000000	
+28	13	text	I hurry along the sunny path to catch up with the children and get between them and whatever startled their geese. I signal the farmer to stay close.				38189	201	0.002529724	plan,plan,narrator,extract
+29		click	Show all travel options on the map				8071	5787	0.000000000	
+30		click	Close book				8452	6478	0.000000000	
+31	15	text	I point to the long way and offer to walk the children and geese to the mill bridge. I take up the rear, keeping the orchard in sight.				63931	202	0.002733490	plan,narrator,extract,extract
+32	17	text	I beckon the children across the sluice and follow them onto the mill bridge. I wave to the miller without calling out.				113497	78267	0.001825088	plan,narrator,extract
+33		click	Miller				5598	3257	0.000000000	
+34		click	Talk				5690	3485	0.000000000	
+35	19	text	"Just passing through. It copied her goose call too. Can they stay with you till someone takes them home?" I show the girl a new hand sign to call her flock.				46478	5168	0.001959242	plan,narrator,extract
+36		click	Inventory				7285	4411	0.000000000	
+37		click	Try on				7431	4086	0.000000000	
+38	21	click	Apply changes				9444	3761	0.000000000	
+39		click	Miller				8794	6019	0.000000000	
+40		click	Child				2947	204	0.000000000	
+41	23	text	I show the miller my book. "A Waybinder. I answer to myself." Inside the meal shed, I ask quietly who in Alderwatch can get word to their parents.				72230	205	0.003023528	plan,narrator,extract,extract
+42		click	Show all travel options on the map				10810	7544	0.000000000	
+43		click	Marn's yard 45 Min.				7785	5028	0.000000000	
+44		click	Narrate journey				7102	5097	0.000000000	
+45	25	text	I thank the miller and set out on foot. "I can reach their father before noon. Keep them here in the sun, please." I stick to the open road.				40891	201	0.001443938	narrator,extract
+46		click	Edric Tallow cooper				7669	5812	0.000000000	
+47		click	Talk				2718	206	0.000000000	
+48	27	text	"Your children are safe with the miller. The thing by the orchard copies their calls. Take the sunny road to the mill now. Trust no voices from the shade."				43596	8869	0.002015550	plan,narrator,extract
+49		click	Show all travel options on the map				5539	3518	0.000000000	
+50		click	mill bridge 45 Min.				5358	3415	0.000000000	
+51		click	Narrate journey				5911	4064	0.000000000	
+52	29	text	"With you, Edric. Let us get you to your children." I lead him back to the mill on the sunny road and listen to his story as we walk.				90655	308	0.002978160	narrator,extract,extract
+53		click	Present · 4				9108	7163	0.000000000	
+54		stop					6245	4554	0.000000000	

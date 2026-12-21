@@ -1,0 +1,16 @@
+id	name	kind	M	S	at	last	status
+mon.husk_slimes_1		creature	6	16	loc.ashbridge_march.plover_reach	21	dead
+mon.husk_slimes_2		creature	6	16	loc.ashbridge_march.plover_reach	21	dead
+npc.woman_shed		npc	6	16	loc.ashbridge_march.plover_reach	21	alive
+npc.annel	Annel	npc	20	37	loc.ashbridge_march.plover_reach	21	alive
+mon.crscree_adder_1		creature	22	41	loc.ashbridge_march.mossback_rise	33	dead
+npc.personeel_woman		npc	40	66	loc.two_dark_waters.reed_thatched_turf_walled_hut	90	alive
+mon.creepshingle_crawler		creature	54	79	loc.raft_shallows	61	alive
+npc.ewan_birtwhistle	Ewan Birtwhistle	npc	54	79	loc.raft_shallows	90	alive
+npc.dakin	Dakin	npc	62	88	loc.long_fen	90	alive
+mon.crereed_slime_mats_1		creature	74	101	loc.raft_shallows.shed_at_the_raft_shallows	90	alive
+mon.crereed_slime_mats_2		creature	74	101	loc.raft_shallows.shed_at_the_raft_shallows	90	alive
+mon.crereed_slime_mats_3		creature	74	101	loc.raft_shallows.shed_at_the_raft_shallows	90	alive
+npc.morten_lockwood	Morten Lockwood	npc	76	104	loc.raft_shallows.shed_at_the_raft_shallows	90	alive
+npc.ilse	Ilse	npc	76	104	loc.raft_shallows.shed_at_the_raft_shallows	90	alive
+mon.groove_serpent		creature	76	104	loc.raft_shallows.shed_at_the_raft_shallows	90	dead

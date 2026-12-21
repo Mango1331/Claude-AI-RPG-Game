@@ -1,0 +1,371 @@
+{
+ "campaign": "167c5864-faf8-4634-af0d-87abf6e3ec4e",
+ "complete": true,
+ "steps": 130,
+ "local": 97,
+ "inputs": 45,
+ "elapsedMs": 2381344,
+ "text": 20,
+ "ui": 109,
+ "issues": [
+  {
+   "step": 17,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 36,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 42,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 43,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 67,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 68,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 70,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 79,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 110,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 125,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 126,
+   "action": "text",
+   "reasons": [
+    "cmd.refused",
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 130,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 439860
+  },
+  "narrator": {
+   "calls": 29,
+   "tokens": 213119,
+   "usd": 0.013679728000000004,
+   "ms": 394886
+  },
+  "extract": {
+   "calls": 33,
+   "tokens": 433590,
+   "usd": 0.029778389999999995,
+   "ms": 787016
+  },
+  "plan": {
+   "calls": 21,
+   "tokens": 307243,
+   "usd": 0.01370988,
+   "ms": 83884
+  },
+  "comment": {
+   "calls": 1,
+   "tokens": 574,
+   "usd": 0.00004697,
+   "ms": 1657
+  },
+  "party_decision": {
+   "calls": 3,
+   "tokens": 976,
+   "usd": 0.000075086,
+   "ms": 5961
+  },
+  "forge": {
+   "calls": 1,
+   "tokens": 382,
+   "usd": 0.000028398,
+   "ms": 2259
+  }
+ },
+ "totals": {
+  "calls": 218,
+  "tokens": 955884,
+  "usd": 0.057318452000000006
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 39,
+  "creation.class_selected": 1,
+  "outcome.recorded": 39,
+  "creation.completed": 1,
+  "cmd.interpreted": 30,
+  "place.created": 9,
+  "intent.set": 14,
+  "cmd.resolved": 27,
+  "pulse.rolled": 27,
+  "scene.moved": 9,
+  "place.updated": 17,
+  "time.advanced": 23,
+  "entity.created": 16,
+  "scene.entered": 22,
+  "entity.updated": 50,
+  "scene.tactical": 4,
+  "thread.set": 40,
+  "knowledge.gained": 21,
+  "memory.recorded": 41,
+  "pulse.outcome": 26,
+  "extract.applied": 29,
+  "delta.rejected": 17,
+  "fact.asserted": 33,
+  "scene.position": 4,
+  "encounter.started": 3,
+  "scene.awareness": 10,
+  "resource.changed": 16,
+  "ammo.loaded": 1,
+  "encounter.updated": 4,
+  "entity.status": 4,
+  "xp.changed": 5,
+  "level.up": 3,
+  "skill.progress": 6,
+  "growth.noted": 2,
+  "career.recorded": 3,
+  "encounter.ended": 3,
+  "object.created": 19,
+  "stat.assigned": 6,
+  "scene.concealed": 4,
+  "check.recorded": 8,
+  "object.marked": 1,
+  "feature.set": 2,
+  "fact.ended": 1,
+  "party.agreement": 3,
+  "party.member": 3,
+  "entity.sheet_set": 3,
+  "item.equipped": 3,
+  "scene.left": 1,
+  "growth.evidence": 1,
+  "growth.offered": 1,
+  "decision.opened": 1,
+  "passive.defined": 1,
+  "passive.gained": 1,
+  "growth.decided": 1,
+  "decision.closed": 1
+ },
+ "revision": "c252c0bc4066598d7cbf563123f09a559ef31af4de7571c31332e782c7b040b7",
+ "state": "22b26395ca03254d37bcc65e9fe533f00b80d23b49d3c74b25f7a2d8b69e7ce1",
+ "raw": true,
+ "messages": 91,
+ "eventsMessages": 75,
+ "eventTotal": 661,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 2274
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 4,
+   "class": "warrior",
+   "stats": {
+    "STR": 10,
+    "VIT": 8,
+    "AGI": 12,
+    "INT": 5,
+    "PER": 7,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 36
+    },
+    "warrior.cleave": {
+     "prof": 1,
+     "pp": 18
+    },
+    "warrior.wake_cut": {
+     "prof": 2,
+     "pp": 4
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_longsword_r2",
+    "armor": "starter_light_armor"
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.loot.husk_slime.gel.f": 3,
+    "obj.loot.scree_adder.skin.f": 1,
+    "obj.loot.scree_adder.fang.f": 1,
+    "obj.loot.scree_adder.venom.f": 1,
+    "obj.loot.eel_thing.scale.f": 4,
+    "obj.loot.eel_thing.tooth.f": 1
+   },
+   "gold": 50,
+   "xp": 14,
+   "free_points": 0,
+   "hp": 110,
+   "mp": 60,
+   "sta": 100,
+   "quiver": {
+    "load": {},
+    "active": null
+   },
+   "invested": {
+    "STR": 4,
+    "AGI": 7,
+    "VIT": 2,
+    "PER": 2
+   },
+   "passives": {
+    "dyn.passive_tempered_edge": {
+     "id": "dyn.passive_tempered_edge",
+     "name": "Practiced Hand",
+     "quality": "ordinary",
+     "scope": "combat",
+     "condition": null,
+     "effects": [
+      {
+       "kind": "stat_bonus",
+       "stat": "ATK",
+       "value": 2
+      }
+     ]
+    }
+   }
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "shed at the Raft Shallows",
+  "at": "loc.raft_shallows.shed_at_the_raft_shallows",
+  "present": [
+   "pc",
+   "npc.personeel_woman",
+   "npc.ewan_birtwhistle",
+   "mon.crereed_slime_mats_1",
+   "mon.crereed_slime_mats_2",
+   "mon.crereed_slime_mats_3",
+   "npc.morten_lockwood",
+   "npc.ilse",
+   "mon.groove_serpent",
+   "npc.dakin"
+  ],
+  "positions": {
+   "npc.personeel_woman": {
+    "band": "ENGAGED",
+    "cover": "none"
+   },
+   "npc.ewan_birtwhistle": {
+    "band": "ENGAGED",
+    "cover": "none"
+   },
+   "mon.crereed_slime_mats_1": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.crereed_slime_mats_2": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.crereed_slime_mats_3": {
+    "band": "MEDIUM",
+    "cover": "none"
+   },
+   "mon.groove_serpent": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {
+   "mon.groove_serpent": "aware",
+   "npc.personeel_woman": "aware",
+   "npc.ewan_birtwhistle": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.verge",
+   "loc.ashbridge_march.plover_reach",
+   "loc.ashbridge_march.mossback_rise",
+   "realm.duskreach",
+   "loc.two_dark_waters",
+   "loc.two_dark_waters.reed_thatched_turf_walled_hut",
+   "loc.raft_shallows",
+   "loc.long_fen"
+  ],
+  "since": {
+   "npc.personeel_woman": 30,
+   "npc.ewan_birtwhistle": 30,
+   "mon.crereed_slime_mats_1": 32,
+   "mon.crereed_slime_mats_2": 32,
+   "mon.crereed_slime_mats_3": 32,
+   "npc.morten_lockwood": 33,
+   "npc.ilse": 33,
+   "mon.groove_serpent": 33,
+   "npc.dakin": 38
+  },
+  "relevant": [
+   "npc.morten_lockwood"
+  ],
+  "threats": []
+ }
+}

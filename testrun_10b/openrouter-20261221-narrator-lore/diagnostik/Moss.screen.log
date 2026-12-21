@@ -1,0 +1,7 @@
+{
+  m: 32,
+  br: '156.0.8078.79',
+  state: '96fc1544ceb982e03c7fa64d55f931a7deb429cb47113277d8b34b8d86682083',
+  viewport: { width: 1400, height: 1000 }
+}
+{ calls: 0 }

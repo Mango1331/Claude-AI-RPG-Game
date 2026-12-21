@@ -1,0 +1,244 @@
+{
+ "campaign": "bfd036b1-8335-4ec8-813d-72f6668c1231",
+ "complete": true,
+ "steps": 44,
+ "local": 30,
+ "inputs": 18,
+ "elapsedMs": 838881,
+ "text": 11,
+ "ui": 32,
+ "issues": [
+  {
+   "step": 13,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 14,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 15,
+   "action": "text",
+   "reasons": [
+    "cmd.refused"
+   ]
+  },
+  {
+   "step": 20,
+   "action": "text",
+   "reasons": [
+    "cmd.refused"
+   ]
+  },
+  {
+   "step": 37,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 44,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 160055
+  },
+  "narrator": {
+   "calls": 14,
+   "tokens": 184723,
+   "usd": 0.009352312,
+   "ms": 149348
+  },
+  "extract": {
+   "calls": 17,
+   "tokens": 207189,
+   "usd": 0.014007088000000001,
+   "ms": 263546
+  },
+  "plan": {
+   "calls": 11,
+   "tokens": 157368,
+   "usd": 0.007062341999999999,
+   "ms": 47552
+  }
+ },
+ "totals": {
+  "calls": 86,
+  "tokens": 549280,
+  "usd": 0.030421741999999998
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 17,
+  "creation.class_selected": 1,
+  "outcome.recorded": 17,
+  "creation.completed": 1,
+  "cmd.interpreted": 15,
+  "place.created": 5,
+  "intent.set": 6,
+  "cmd.resolved": 16,
+  "pulse.rolled": 10,
+  "scene.moved": 4,
+  "place.updated": 9,
+  "time.advanced": 8,
+  "entity.created": 12,
+  "scene.entered": 12,
+  "entity.updated": 34,
+  "object.created": 6,
+  "thread.set": 8,
+  "memory.recorded": 20,
+  "pulse.outcome": 14,
+  "extract.applied": 14,
+  "overreach.noted": 1,
+  "scene.position": 4,
+  "delta.rejected": 3,
+  "scene.tactical": 4,
+  "fact.asserted": 9,
+  "knowledge.gained": 5,
+  "decision.opened": 2,
+  "decision.closed": 2,
+  "coin.changed": 1,
+  "transaction.completed": 1,
+  "item.equipped": 2,
+  "item.changed": 2,
+  "object.moved": 2,
+  "object.consumed": 1
+ },
+ "revision": "5d7955619e082397afd775e7bb855c116ece93563f2bdcaa691142ac59055bb9",
+ "state": "d49172b848f046d013034a0c6aa86875dc4f7332a4d4a2992b3cc0d7d25aed75",
+ "raw": true,
+ "messages": 37,
+ "eventsMessages": 33,
+ "eventTotal": 269,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 933
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 1,
+   "class": "warrior",
+   "stats": {
+    "STR": 6,
+    "VIT": 6,
+    "AGI": 5,
+    "INT": 5,
+    "PER": 5,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.cleave": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.charge": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": {
+     "id": "obj.t25.starter_shield",
+     "object": "obj.t25.starter_shield",
+     "name": "Starter Shield",
+     "rank": "F",
+     "slot": "offhand",
+     "family": "shield",
+     "atk": 0,
+     "matk": 0,
+     "def": 3,
+     "mdef": 2,
+     "profile": {
+      "kind": "gear",
+      "base": "starter_shield",
+      "title": "Starter Shield",
+      "rank": "F",
+      "quality": "common",
+      "slot": "offhand",
+      "family": "shield",
+      "atk": 0,
+      "matk": 0,
+      "def": 3,
+      "mdef": 2,
+      "value_gold": 40
+     }
+    }
+   },
+   "inventory": {
+    "small_pouch": 1,
+    "obj.t34.bread_and_cheese_bundle": 1
+   },
+   "gold": 47,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "head farm",
+  "at": "loc.ashbridge_march.plover_reach.head_farm",
+  "present": [
+   "pc",
+   "npc.head_farm_woman",
+   "mon.monhead_farm_dog",
+   "npc.tegan"
+  ],
+  "positions": {
+   "mon.monhead_farm_dog": {
+    "band": "MEDIUM",
+    "cover": "none"
+   }
+  },
+  "awareness": {},
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.verge",
+   "loc.ashbridge_march.mossback_rise",
+   "loc.first_shelf_of_mossback_rise",
+   "loc.ashbridge_march"
+  ],
+  "since": {
+   "npc.head_farm_woman": 10,
+   "mon.monhead_farm_dog": 10,
+   "npc.tegan": 11
+  },
+  "relevant": [
+   "npc.head_farm_woman"
+  ],
+  "threats": []
+ }
+}

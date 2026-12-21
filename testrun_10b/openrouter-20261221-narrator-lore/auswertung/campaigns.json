@@ -1,0 +1,3963 @@
+{
+  "Rain": {
+    "run": "Rain",
+    "commit": "0a7a7dac270bbda863cd9c6cc88c7d8a0336babe",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "9c15a825a14f5c2ec7cd3f3269885126bd19e26aeea4cefe7cca5c343cfa82ec",
+    "seed": 62170,
+    "city": "Ashbridge",
+    "start": "2026-12-21T06:14:32Z",
+    "end": "2026-12-21T06:36:40Z",
+    "seconds": 1328.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Rain": {
+        "segment": "Rain",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 46,
+        "inputs": 20,
+        "messages": 41,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:14:32Z",
+        "end": "2026-12-21T06:36:40Z",
+        "seconds": 1328.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 1328.0,
+    "messages": 41,
+    "extraMessages": 0,
+    "events": 255,
+    "steps": 46,
+    "inputs": 20,
+    "uiInputs": 8,
+    "textInputs": 12,
+    "choices": {
+      "click": 32,
+      "text": 12,
+      "choose": 1,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 42,
+      "tokens": 548149,
+      "input": 494474,
+      "output": 53675,
+      "unsplit": 0,
+      "usd": "0.030317196",
+      "length": 3,
+      "byRole": {
+        "comment": {
+          "calls": 1,
+          "tokens": 488,
+          "input": 341,
+          "output": 147,
+          "unsplit": 0,
+          "usd": "0.000041370",
+          "length": 0
+        },
+        "extract": {
+          "calls": 15,
+          "tokens": 192536,
+          "input": 152550,
+          "output": 39986,
+          "unsplit": 0,
+          "usd": "0.013646508",
+          "length": 3
+        },
+        "narrator": {
+          "calls": 13,
+          "tokens": 170909,
+          "input": 160536,
+          "output": 10373,
+          "unsplit": 0,
+          "usd": "0.008607048",
+          "length": 0
+        },
+        "plan": {
+          "calls": 13,
+          "tokens": 184216,
+          "input": 181047,
+          "output": 3169,
+          "unsplit": 0,
+          "usd": "0.008022270",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.030317196",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 46,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "input": {
+        "n": 6,
+        "median_ms": 7544.5,
+        "p90_ms": 10328,
+        "max_ms": 15262
+      },
+      "navigation": {
+        "n": 25,
+        "median_ms": 2509,
+        "p90_ms": 3230,
+        "max_ms": 4564
+      },
+      "model": {
+        "n": 14,
+        "median_ms": 38948.0,
+        "p90_ms": 50442,
+        "max_ms": 78266
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2314,
+        "p90_ms": 2314,
+        "max_ms": 2314
+      }
+    },
+    "searches": 0,
+    "foes": 1,
+    "fights": 1,
+    "sites": 0,
+    "pulse": 13,
+    "finalStatus": "alive",
+    "pcClass": "warrior",
+    "finalPlace": "the farmhouse",
+    "finalRealm": "realm.duskreach",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 4,
+    "mp": 60,
+    "sta": 94,
+    "elapsedMinutes": 917,
+    "minute": 1457,
+    "timeByReason": {
+      "travel": 110,
+      "narration": 26,
+      "rest": 420,
+      "wait": 360,
+      "combat": 1
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_arming_sword",
+      "armor": "starter_ring_mail",
+      "offhand": "starter_shield"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "warrior",
+      "stats": {
+        "STR": 6,
+        "VIT": 6,
+        "AGI": 5,
+        "INT": 5,
+        "PER": 5,
+        "WIL": 5
+      },
+      "skills": {
+        "warrior.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.cleave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.charge": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_arming_sword",
+        "armor": "starter_ring_mail",
+        "offhand": "starter_shield"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 50,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 4,
+      "mp": 60,
+      "sta": 94,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "travel_sta_fraction": 3000
+    },
+    "objectsHeld": {},
+    "transactions": 0,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 1,
+    "won": 0,
+    "escapes": 1,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 1
+    },
+    "byType": {
+      "normal": 1
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 4,
+    "totalAttacks": 1,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 0,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 12,
+      "not rolled": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 12,
+    "pulseOpen": 0,
+    "pulseRolled": 13,
+    "foeBirthPulse": {
+      "closed": 1
+    },
+    "actorSource": {
+      "narration": 6,
+      "other": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 20,
+      "creation.class_selected": 1,
+      "outcome.recorded": 20,
+      "creation.completed": 1,
+      "cmd.interpreted": 14,
+      "place.created": 5,
+      "intent.set": 4,
+      "cmd.resolved": 12,
+      "pulse.rolled": 13,
+      "scene.moved": 4,
+      "place.updated": 5,
+      "time.advanced": 12,
+      "thread.set": 12,
+      "memory.recorded": 17,
+      "pulse.outcome": 13,
+      "extract.applied": 13,
+      "delta.rejected": 11,
+      "object.created": 4,
+      "entity.created": 7,
+      "scene.entered": 10,
+      "fact.asserted": 9,
+      "knowledge.gained": 3,
+      "entity.updated": 25,
+      "scene.left": 3,
+      "scene.position": 1,
+      "scene.awareness": 2,
+      "combat.intent": 1,
+      "encounter.started": 1,
+      "resource.changed": 5,
+      "ammo.loaded": 1,
+      "encounter.updated": 3,
+      "career.recorded": 1,
+      "encounter.ended": 1
+    }
+  },
+  "Brook": {
+    "run": "Brook",
+    "commit": "0a7a7dac270bbda863cd9c6cc88c7d8a0336babe",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "9c15a825a14f5c2ec7cd3f3269885126bd19e26aeea4cefe7cca5c343cfa82ec",
+    "seed": 62171,
+    "city": "Alderwatch",
+    "start": "2026-12-21T06:14:37Z",
+    "end": "2026-12-21T06:27:00Z",
+    "seconds": 743.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Brook": {
+        "segment": "Brook",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 35,
+        "inputs": 15,
+        "messages": 31,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:14:37Z",
+        "end": "2026-12-21T06:27:00Z",
+        "seconds": 743.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 743.0,
+    "messages": 31,
+    "extraMessages": 0,
+    "events": 262,
+    "steps": 35,
+    "inputs": 15,
+    "uiInputs": 5,
+    "textInputs": 10,
+    "choices": {
+      "click": 24,
+      "text": 10,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 37,
+      "tokens": 493055,
+      "input": 450837,
+      "output": 42218,
+      "unsplit": 0,
+      "usd": "0.026419042",
+      "length": 1,
+      "byRole": {
+        "extract": {
+          "calls": 14,
+          "tokens": 179046,
+          "input": 147926,
+          "output": 31120,
+          "unsplit": 0,
+          "usd": "0.011826268",
+          "length": 1
+        },
+        "narrator": {
+          "calls": 13,
+          "tokens": 172041,
+          "input": 162547,
+          "output": 9494,
+          "unsplit": 0,
+          "usd": "0.008519598",
+          "length": 0
+        },
+        "plan": {
+          "calls": 10,
+          "tokens": 141968,
+          "input": 140364,
+          "output": 1604,
+          "unsplit": 0,
+          "usd": "0.006073176",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.026419042",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 35,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 19,
+        "median_ms": 2591,
+        "p90_ms": 3580,
+        "max_ms": 3961
+      },
+      "input": {
+        "n": 2,
+        "median_ms": 2161.0,
+        "p90_ms": 1999,
+        "max_ms": 2323
+      },
+      "model": {
+        "n": 13,
+        "median_ms": 38060,
+        "p90_ms": 44863,
+        "max_ms": 71386
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2441,
+        "p90_ms": 2441,
+        "max_ms": 2441
+      }
+    },
+    "searches": 0,
+    "foes": 0,
+    "fights": 0,
+    "sites": 0,
+    "pulse": 13,
+    "finalStatus": "alive",
+    "pcClass": "mage",
+    "finalPlace": "Alderwatch",
+    "finalRealm": "realm.valedorn_crown",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 47,
+    "goldIn": 0,
+    "goldOut": 3,
+    "hp": 80,
+    "mp": 72,
+    "sta": 100,
+    "elapsedMinutes": 164,
+    "minute": 704,
+    "timeByReason": {
+      "travel": 150,
+      "narration": 14
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_runebook",
+      "armor": "starter_light_robes"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "mage",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 5,
+        "INT": 6,
+        "PER": 5,
+        "WIL": 6
+      },
+      "skills": {
+        "mage.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.arcane_wave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.flame_lance": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_runebook",
+        "armor": "starter_light_robes"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 47,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 80,
+      "mp": 72,
+      "sta": 100
+    },
+    "objectsHeld": {},
+    "transactions": 1,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 0,
+    "won": 0,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {},
+    "byType": {},
+    "byDungeonRole": {},
+    "totalPcMoves": 0,
+    "totalAttacks": 0,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 1,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 7,
+      "open.danger": 1,
+      "not rolled": 4,
+      "open.trace": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 9,
+    "pulseOpen": 2,
+    "pulseRolled": 9,
+    "foeBirthPulse": {},
+    "actorSource": {
+      "narration": 7,
+      "other": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 15,
+      "creation.class_selected": 1,
+      "outcome.recorded": 15,
+      "creation.completed": 1,
+      "cmd.interpreted": 13,
+      "cmd.resolved": 8,
+      "pulse.rolled": 9,
+      "scene.moved": 6,
+      "time.advanced": 9,
+      "memory.recorded": 21,
+      "pulse.outcome": 13,
+      "extract.applied": 13,
+      "place.created": 21,
+      "delta.rejected": 10,
+      "entity.created": 8,
+      "scene.entered": 7,
+      "scene.tactical": 5,
+      "fact.asserted": 19,
+      "scene.position": 6,
+      "thread.set": 11,
+      "knowledge.gained": 7,
+      "scene.awareness": 7,
+      "scene.concealed": 1,
+      "check.recorded": 1,
+      "entity.updated": 16,
+      "scene.left": 4,
+      "object.created": 2,
+      "decision.opened": 2,
+      "offer.created": 1,
+      "decision.closed": 2,
+      "transaction.completed": 1,
+      "coin.changed": 1,
+      "service.granted": 1,
+      "intent.set": 2,
+      "place.updated": 2
+    }
+  },
+  "Regen": {
+    "run": "Regen",
+    "commit": "21866c0afcda9f4a11cee68450b3deb8b760a419",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "668d76c3469f3a0e449cdd5c6898a7bd4778bfb896d5c2ca62414060b476f794",
+    "seed": 62170,
+    "city": "Ashbridge",
+    "start": "2026-12-21T06:18:14Z",
+    "end": "2026-12-21T06:33:27Z",
+    "seconds": 913.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Regen": {
+        "segment": "Regen",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 44,
+        "inputs": 18,
+        "messages": 37,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:18:14Z",
+        "end": "2026-12-21T06:33:27Z",
+        "seconds": 913.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 913.0,
+    "messages": 37,
+    "extraMessages": 0,
+    "events": 269,
+    "steps": 44,
+    "inputs": 18,
+    "uiInputs": 7,
+    "textInputs": 11,
+    "choices": {
+      "click": 32,
+      "text": 11,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 42,
+      "tokens": 549280,
+      "input": 495279,
+      "output": 54001,
+      "unsplit": 0,
+      "usd": "0.030421742",
+      "length": 4,
+      "byRole": {
+        "extract": {
+          "calls": 17,
+          "tokens": 207189,
+          "input": 168844,
+          "output": 38345,
+          "unsplit": 0,
+          "usd": "0.014007088",
+          "length": 4
+        },
+        "narrator": {
+          "calls": 14,
+          "tokens": 184723,
+          "input": 173256,
+          "output": 11467,
+          "unsplit": 0,
+          "usd": "0.009352312",
+          "length": 0
+        },
+        "plan": {
+          "calls": 11,
+          "tokens": 157368,
+          "input": 153179,
+          "output": 4189,
+          "unsplit": 0,
+          "usd": "0.007062342",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.030421742",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 44,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "input": {
+        "n": 4,
+        "median_ms": 3910.5,
+        "p90_ms": 4665,
+        "max_ms": 6016
+      },
+      "navigation": {
+        "n": 25,
+        "median_ms": 2905,
+        "p90_ms": 3410,
+        "max_ms": 3843
+      },
+      "model": {
+        "n": 14,
+        "median_ms": 40764.5,
+        "p90_ms": 58499,
+        "max_ms": 74919
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2174,
+        "p90_ms": 2174,
+        "max_ms": 2174
+      }
+    },
+    "searches": 0,
+    "foes": 0,
+    "fights": 0,
+    "sites": 0,
+    "pulse": 14,
+    "finalStatus": "alive",
+    "pcClass": "warrior",
+    "finalPlace": "head farm",
+    "finalRealm": "realm.duskreach",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 47,
+    "goldIn": 0,
+    "goldOut": 3,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "elapsedMinutes": 393,
+    "minute": 933,
+    "timeByReason": {
+      "travel": 260,
+      "narration": 13,
+      "activity": 120
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_arming_sword",
+      "armor": "starter_ring_mail",
+      "offhand": "starter_shield"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "warrior",
+      "stats": {
+        "STR": 6,
+        "VIT": 6,
+        "AGI": 5,
+        "INT": 5,
+        "PER": 5,
+        "WIL": 5
+      },
+      "skills": {
+        "warrior.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.cleave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.charge": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_arming_sword",
+        "armor": "starter_ring_mail",
+        "offhand": {
+          "id": "obj.t25.starter_shield",
+          "object": "obj.t25.starter_shield",
+          "name": "Starter Shield",
+          "rank": "F",
+          "slot": "offhand",
+          "family": "shield",
+          "atk": 0,
+          "matk": 0,
+          "def": 3,
+          "mdef": 2,
+          "profile": {
+            "kind": "gear",
+            "base": "starter_shield",
+            "title": "Starter Shield",
+            "rank": "F",
+            "quality": "common",
+            "slot": "offhand",
+            "family": "shield",
+            "atk": 0,
+            "matk": 0,
+            "def": 3,
+            "mdef": 2,
+            "value_gold": 40
+          }
+        }
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "obj.t34.bread_and_cheese_bundle": 1
+      },
+      "gold": 47,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 85,
+      "mp": 60,
+      "sta": 100
+    },
+    "objectsHeld": {
+      "obj.t34.bread_and_cheese_bundle": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.t34.bread_and_cheese_bundle",
+        "name": "bread and cheese bundle",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": "portion",
+        "use": "food",
+        "fresh_until": 21088,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 16,
+          "how": "story"
+        }
+      }
+    },
+    "transactions": 1,
+    "equips": 2,
+    "guildEvents": 0,
+    "completeFights": 0,
+    "won": 0,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {},
+    "byType": {},
+    "byDungeonRole": {},
+    "totalPcMoves": 0,
+    "totalAttacks": 0,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 0,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 10,
+      "not rolled": 4
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 10,
+    "pulseOpen": 0,
+    "pulseRolled": 10,
+    "foeBirthPulse": {},
+    "actorSource": {
+      "narration": 12
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 17,
+      "creation.class_selected": 1,
+      "outcome.recorded": 17,
+      "creation.completed": 1,
+      "cmd.interpreted": 15,
+      "place.created": 5,
+      "intent.set": 6,
+      "cmd.resolved": 16,
+      "pulse.rolled": 10,
+      "scene.moved": 4,
+      "place.updated": 9,
+      "time.advanced": 8,
+      "entity.created": 12,
+      "scene.entered": 12,
+      "entity.updated": 34,
+      "object.created": 6,
+      "thread.set": 8,
+      "memory.recorded": 20,
+      "pulse.outcome": 14,
+      "extract.applied": 14,
+      "overreach.noted": 1,
+      "scene.position": 4,
+      "delta.rejected": 3,
+      "scene.tactical": 4,
+      "fact.asserted": 9,
+      "knowledge.gained": 5,
+      "decision.opened": 2,
+      "decision.closed": 2,
+      "coin.changed": 1,
+      "transaction.completed": 1,
+      "item.equipped": 2,
+      "item.changed": 2,
+      "object.moved": 2,
+      "object.consumed": 1
+    }
+  },
+  "Bach": {
+    "run": "Bach",
+    "commit": "21866c0afcda9f4a11cee68450b3deb8b760a419",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "668d76c3469f3a0e449cdd5c6898a7bd4778bfb896d5c2ca62414060b476f794",
+    "seed": 62171,
+    "city": "Alderwatch",
+    "start": "2026-12-21T06:18:15Z",
+    "end": "2026-12-21T06:31:04Z",
+    "seconds": 769.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Bach": {
+        "segment": "Bach",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 49,
+        "inputs": 16,
+        "messages": 33,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:18:15Z",
+        "end": "2026-12-21T06:31:04Z",
+        "seconds": 769.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 769.0,
+    "messages": 33,
+    "extraMessages": 0,
+    "events": 238,
+    "steps": 49,
+    "inputs": 16,
+    "uiInputs": 9,
+    "textInputs": 7,
+    "choices": {
+      "click": 38,
+      "text": 7,
+      "choose": 3,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 34,
+      "tokens": 430624,
+      "input": 392517,
+      "output": 38107,
+      "unsplit": 0,
+      "usd": "0.023245946",
+      "length": 1,
+      "byRole": {
+        "extract": {
+          "calls": 14,
+          "tokens": 173058,
+          "input": 145745,
+          "output": 27313,
+          "unsplit": 0,
+          "usd": "0.011027138",
+          "length": 1
+        },
+        "narrator": {
+          "calls": 13,
+          "tokens": 165124,
+          "input": 155906,
+          "output": 9218,
+          "unsplit": 0,
+          "usd": "0.008190788",
+          "length": 0
+        },
+        "plan": {
+          "calls": 7,
+          "tokens": 92442,
+          "input": 90866,
+          "output": 1576,
+          "unsplit": 0,
+          "usd": "0.004028020",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.023245946",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 49,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 32,
+        "median_ms": 2587.0,
+        "p90_ms": 3540,
+        "max_ms": 3894
+      },
+      "input": {
+        "n": 3,
+        "median_ms": 3095,
+        "p90_ms": 3095,
+        "max_ms": 3801
+      },
+      "model": {
+        "n": 13,
+        "median_ms": 28745,
+        "p90_ms": 43749,
+        "max_ms": 58005
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2839,
+        "p90_ms": 2839,
+        "max_ms": 2839
+      }
+    },
+    "searches": 0,
+    "foes": 1,
+    "fights": 1,
+    "sites": 0,
+    "pulse": 9,
+    "finalStatus": "alive",
+    "pcClass": "mage",
+    "finalPlace": "the village inn",
+    "finalRealm": "realm.valedorn_crown",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 46,
+    "goldIn": 0,
+    "goldOut": 4,
+    "hp": 58,
+    "mp": 65,
+    "sta": 100,
+    "elapsedMinutes": 320,
+    "minute": 860,
+    "timeByReason": {
+      "travel": 200,
+      "narration": 33,
+      "combat": 1,
+      "rest": 86
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_runebook",
+      "armor": "starter_light_robes"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "mage",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 5,
+        "INT": 6,
+        "PER": 5,
+        "WIL": 6
+      },
+      "skills": {
+        "mage.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.arcane_wave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.flame_lance": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_runebook",
+        "armor": "starter_light_robes"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 46,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 58,
+      "mp": 65,
+      "sta": 100,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "travel_mp_fraction": 1200
+    },
+    "objectsHeld": {},
+    "transactions": 1,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 1,
+    "won": 0,
+    "escapes": 1,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 1
+    },
+    "byType": {
+      "normal": 1
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 6,
+    "totalAttacks": 2,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 0,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 6,
+      "open.danger": 1,
+      "not rolled": 1,
+      "open.trace": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 8,
+    "pulseOpen": 2,
+    "pulseRolled": 9,
+    "foeBirthPulse": {
+      "open.danger": 1
+    },
+    "actorSource": {
+      "narration": 5,
+      "other": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 16,
+      "creation.class_selected": 1,
+      "outcome.recorded": 16,
+      "creation.completed": 1,
+      "cmd.interpreted": 10,
+      "cmd.resolved": 9,
+      "pulse.rolled": 9,
+      "scene.moved": 6,
+      "time.advanced": 9,
+      "delta.rejected": 17,
+      "entity.created": 6,
+      "scene.entered": 7,
+      "entity.updated": 15,
+      "memory.recorded": 16,
+      "pulse.outcome": 9,
+      "extract.applied": 13,
+      "scene.tactical": 3,
+      "fact.asserted": 12,
+      "scene.position": 4,
+      "scene.awareness": 2,
+      "thread.set": 8,
+      "knowledge.gained": 4,
+      "entity.sheet_set": 1,
+      "encounter.started": 1,
+      "resource.changed": 10,
+      "ammo.loaded": 1,
+      "encounter.updated": 3,
+      "combat.intent": 1,
+      "career.recorded": 1,
+      "encounter.ended": 1,
+      "scene.left": 2,
+      "place.created": 5,
+      "intent.set": 4,
+      "place.updated": 5,
+      "offer.created": 1,
+      "transaction.completed": 1,
+      "coin.changed": 1,
+      "object.created": 3,
+      "service.granted": 1,
+      "offer.closed": 1,
+      "object.moved": 1
+    }
+  },
+  "Shower": {
+    "run": "Shower",
+    "commit": "5a79ee8838d60de9243d09d6ebb3e250fbcc8f94",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "675833e7a00818d61ba4ab877c74c19ae8804176c0cd78aef4ceaa9681ba33ff",
+    "seed": 62170,
+    "city": "Ashbridge",
+    "start": "2026-12-21T06:22:02Z",
+    "end": "2026-12-21T06:36:55Z",
+    "seconds": 893.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Shower": {
+        "segment": "Shower",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 36,
+        "inputs": 18,
+        "messages": 37,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:22:02Z",
+        "end": "2026-12-21T06:36:55Z",
+        "seconds": 893.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 893.0,
+    "messages": 37,
+    "extraMessages": 0,
+    "events": 321,
+    "steps": 36,
+    "inputs": 18,
+    "uiInputs": 6,
+    "textInputs": 12,
+    "choices": {
+      "click": 21,
+      "text": 12,
+      "choose": 2,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 44,
+      "tokens": 483962,
+      "input": 427843,
+      "output": 56119,
+      "unsplit": 0,
+      "usd": "0.027969030",
+      "length": 1,
+      "byRole": {
+        "extract": {
+          "calls": 16,
+          "tokens": 209709,
+          "input": 169881,
+          "output": 39828,
+          "unsplit": 0,
+          "usd": "0.014314170",
+          "length": 1
+        },
+        "narrator": {
+          "calls": 15,
+          "tokens": 89507,
+          "input": 77612,
+          "output": 11895,
+          "unsplit": 0,
+          "usd": "0.005439552",
+          "length": 0
+        },
+        "plan": {
+          "calls": 13,
+          "tokens": 184746,
+          "input": 180350,
+          "output": 4396,
+          "unsplit": 0,
+          "usd": "0.008215308",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.027969030",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 36,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "input": {
+        "n": 3,
+        "median_ms": 3760,
+        "p90_ms": 3760,
+        "max_ms": 5287
+      },
+      "navigation": {
+        "n": 17,
+        "median_ms": 2527,
+        "p90_ms": 3020,
+        "max_ms": 3228
+      },
+      "model": {
+        "n": 15,
+        "median_ms": 35659,
+        "p90_ms": 52907,
+        "max_ms": 59531
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 1945,
+        "p90_ms": 1945,
+        "max_ms": 1945
+      }
+    },
+    "searches": 0,
+    "foes": 0,
+    "fights": 0,
+    "sites": 0,
+    "pulse": 15,
+    "finalStatus": "alive",
+    "pcClass": "warrior",
+    "finalPlace": "Broken Spear",
+    "finalRealm": "realm.duskreach",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "elapsedMinutes": 640,
+    "minute": 1180,
+    "timeByReason": {
+      "travel": 230,
+      "wait": 400,
+      "narration": 10
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_arming_sword",
+      "armor": "starter_ring_mail",
+      "offhand": "starter_shield"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "warrior",
+      "stats": {
+        "STR": 6,
+        "VIT": 6,
+        "AGI": 5,
+        "INT": 5,
+        "PER": 5,
+        "WIL": 5
+      },
+      "skills": {
+        "warrior.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.cleave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.charge": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_arming_sword",
+        "armor": "starter_ring_mail",
+        "offhand": "starter_shield"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 50,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 85,
+      "mp": 60,
+      "sta": 100
+    },
+    "objectsHeld": {},
+    "transactions": 0,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 0,
+    "won": 0,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {},
+    "byType": {},
+    "byDungeonRole": {},
+    "totalPcMoves": 0,
+    "totalAttacks": 0,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 0,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 14,
+      "open.meeting": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 15,
+    "pulseOpen": 1,
+    "pulseRolled": 16,
+    "foeBirthPulse": {},
+    "actorSource": {
+      "narration": 10,
+      "other": 3
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 18,
+      "creation.class_selected": 1,
+      "outcome.recorded": 18,
+      "creation.completed": 1,
+      "cmd.interpreted": 16,
+      "place.created": 30,
+      "intent.set": 8,
+      "cmd.resolved": 13,
+      "pulse.rolled": 16,
+      "scene.moved": 6,
+      "place.updated": 8,
+      "time.advanced": 9,
+      "entity.created": 13,
+      "scene.entered": 14,
+      "entity.updated": 40,
+      "fact.asserted": 22,
+      "memory.recorded": 20,
+      "pulse.outcome": 15,
+      "extract.applied": 15,
+      "object.created": 3,
+      "thread.set": 10,
+      "delta.rejected": 11,
+      "fact.ended": 1,
+      "scene.position": 2,
+      "knowledge.gained": 5,
+      "object.moved": 1,
+      "overreach.noted": 1,
+      "claim.created": 2,
+      "scene.awareness": 1
+    }
+  },
+  "Ford": {
+    "run": "Ford",
+    "commit": "5a79ee8838d60de9243d09d6ebb3e250fbcc8f94",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "675833e7a00818d61ba4ab877c74c19ae8804176c0cd78aef4ceaa9681ba33ff",
+    "seed": 62171,
+    "city": "Alderwatch",
+    "start": "2026-12-21T06:22:04Z",
+    "end": "2026-12-21T06:36:18Z",
+    "seconds": 854.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Ford": {
+        "segment": "Ford",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 62,
+        "inputs": 18,
+        "messages": 37,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:22:04Z",
+        "end": "2026-12-21T06:36:18Z",
+        "seconds": 854.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 854.0,
+    "messages": 37,
+    "extraMessages": 0,
+    "events": 233,
+    "steps": 62,
+    "inputs": 18,
+    "uiInputs": 11,
+    "textInputs": 7,
+    "choices": {
+      "click": 52,
+      "text": 7,
+      "choose": 2,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 37,
+      "tokens": 362295,
+      "input": 323141,
+      "output": 39154,
+      "unsplit": 0,
+      "usd": "0.020536322",
+      "length": 2,
+      "byRole": {
+        "extract": {
+          "calls": 16,
+          "tokens": 189739,
+          "input": 159585,
+          "output": 30154,
+          "unsplit": 0,
+          "usd": "0.012108826",
+          "length": 2
+        },
+        "narrator": {
+          "calls": 14,
+          "tokens": 74668,
+          "input": 66299,
+          "output": 8369,
+          "unsplit": 0,
+          "usd": "0.004317734",
+          "length": 0
+        },
+        "plan": {
+          "calls": 7,
+          "tokens": 97888,
+          "input": 97257,
+          "output": 631,
+          "unsplit": 0,
+          "usd": "0.004109762",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.020536322",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 62,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 43,
+        "median_ms": 2856,
+        "p90_ms": 3169,
+        "max_ms": 3646
+      },
+      "input": {
+        "n": 4,
+        "median_ms": 4577.0,
+        "p90_ms": 4665,
+        "max_ms": 5807
+      },
+      "model": {
+        "n": 14,
+        "median_ms": 26298.5,
+        "p90_ms": 44283,
+        "max_ms": 55819
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2130,
+        "p90_ms": 2130,
+        "max_ms": 2130
+      }
+    },
+    "searches": 0,
+    "foes": 1,
+    "fights": 1,
+    "sites": 0,
+    "pulse": 11,
+    "finalStatus": "alive",
+    "pcClass": "mage",
+    "finalPlace": "the river",
+    "finalRealm": "realm.valedorn_crown",
+    "level": 2,
+    "xp": 20,
+    "xpEarned": 120,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 84,
+    "mp": 32,
+    "sta": 100,
+    "elapsedMinutes": 91,
+    "minute": 631,
+    "timeByReason": {
+      "travel": 60,
+      "combat": 1,
+      "rest": 30
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_runebook",
+      "armor": "starter_light_robes"
+    },
+    "sheet": {
+      "level": 2,
+      "class": "mage",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 6,
+        "INT": 9,
+        "PER": 6,
+        "WIL": 6
+      },
+      "skills": {
+        "mage.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.arcane_wave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.flame_lance": {
+          "prof": 1,
+          "pp": 18
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_runebook",
+        "armor": "starter_light_robes"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 50,
+      "xp": 20,
+      "free_points": 0,
+      "hp": 84,
+      "mp": 32,
+      "sta": 100,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "invested": {
+        "AGI": 1,
+        "INT": 3,
+        "PER": 1
+      },
+      "travel_mp_fraction": 5040
+    },
+    "objectsHeld": {},
+    "transactions": 0,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 1,
+    "won": 1,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 1,
+    "defeated": 1,
+    "pcDefeats": 1,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 1
+    },
+    "byType": {
+      "normal": 1
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 4,
+    "totalAttacks": 3,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 0,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 9,
+      "open.danger": 1,
+      "not rolled": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 10,
+    "pulseOpen": 1,
+    "pulseRolled": 11,
+    "foeBirthPulse": {
+      "open.danger": 1
+    },
+    "actorSource": {
+      "narration": 4,
+      "other": 2
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 17,
+      "creation.class_selected": 1,
+      "outcome.recorded": 17,
+      "creation.completed": 1,
+      "cmd.interpreted": 12,
+      "cmd.resolved": 8,
+      "pulse.rolled": 11,
+      "scene.moved": 5,
+      "time.advanced": 6,
+      "place.created": 3,
+      "place.updated": 3,
+      "fact.asserted": 14,
+      "delta.rejected": 19,
+      "memory.recorded": 19,
+      "pulse.outcome": 11,
+      "extract.applied": 14,
+      "intent.set": 2,
+      "entity.created": 6,
+      "scene.entered": 6,
+      "scene.tactical": 2,
+      "scene.position": 1,
+      "knowledge.gained": 5,
+      "thread.set": 5,
+      "combat.intent": 3,
+      "entity.sheet_set": 1,
+      "encounter.started": 1,
+      "scene.awareness": 1,
+      "resource.changed": 7,
+      "ammo.loaded": 1,
+      "encounter.updated": 2,
+      "entity.status": 3,
+      "xp.changed": 1,
+      "level.up": 1,
+      "skill.progress": 1,
+      "growth.noted": 1,
+      "career.recorded": 1,
+      "encounter.ended": 1,
+      "entity.updated": 7,
+      "object.created": 3,
+      "stat.assigned": 3,
+      "scene.left": 3,
+      "object.marked": 2,
+      "object.moved": 1
+    }
+  },
+  "River": {
+    "run": "River",
+    "commit": "1594ba2bb0a8a98677726475929d08331d2badc5",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "fec9b58141958bc0b94c8f8c22a4d1979dd60f3d498e756af70f1f9bbf44fbb6",
+    "seed": 62171,
+    "city": "Alderwatch",
+    "start": "2026-12-21T06:29:48Z",
+    "end": "2026-12-21T06:46:08Z",
+    "seconds": 980.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "River": {
+        "segment": "River",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 44,
+        "inputs": 15,
+        "messages": 31,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:29:48Z",
+        "end": "2026-12-21T06:46:08Z",
+        "seconds": 980.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 980.0,
+    "messages": 31,
+    "extraMessages": 0,
+    "events": 247,
+    "steps": 44,
+    "inputs": 15,
+    "uiInputs": 6,
+    "textInputs": 9,
+    "choices": {
+      "click": 33,
+      "text": 9,
+      "choose": 1,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 37,
+      "tokens": 392370,
+      "input": 336674,
+      "output": 55696,
+      "unsplit": 0,
+      "usd": "0.024137300",
+      "length": 5,
+      "byRole": {
+        "extract": {
+          "calls": 16,
+          "tokens": 196642,
+          "input": 149416,
+          "output": 47226,
+          "unsplit": 0,
+          "usd": "0.014835776",
+          "length": 5
+        },
+        "narrator": {
+          "calls": 12,
+          "tokens": 69562,
+          "input": 62415,
+          "output": 7147,
+          "unsplit": 0,
+          "usd": "0.003931870",
+          "length": 0
+        },
+        "plan": {
+          "calls": 9,
+          "tokens": 126166,
+          "input": 124843,
+          "output": 1323,
+          "unsplit": 0,
+          "usd": "0.005369654",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.024137300",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 44,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 28,
+        "median_ms": 2464.0,
+        "p90_ms": 3705,
+        "max_ms": 4422
+      },
+      "input": {
+        "n": 3,
+        "median_ms": 3971,
+        "p90_ms": 3971,
+        "max_ms": 5953
+      },
+      "model": {
+        "n": 12,
+        "median_ms": 48501.5,
+        "p90_ms": 61707,
+        "max_ms": 67020
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 3759,
+        "p90_ms": 3759,
+        "max_ms": 3759
+      }
+    },
+    "searches": 0,
+    "foes": 0,
+    "fights": 0,
+    "sites": 0,
+    "pulse": 12,
+    "finalStatus": "alive",
+    "pcClass": "mage",
+    "finalPlace": "Alderwatch",
+    "finalRealm": "realm.valedorn_crown",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 80,
+    "mp": 72,
+    "sta": 100,
+    "elapsedMinutes": 165,
+    "minute": 705,
+    "timeByReason": {
+      "travel": 90,
+      "narration": 15,
+      "wait": 60
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_runebook",
+      "armor": "starter_light_robes"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "mage",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 5,
+        "INT": 6,
+        "PER": 5,
+        "WIL": 6
+      },
+      "skills": {
+        "mage.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.arcane_wave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.flame_lance": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_runebook",
+        "armor": "starter_light_robes"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 50,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 80,
+      "mp": 72,
+      "sta": 100
+    },
+    "objectsHeld": {},
+    "transactions": 0,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 0,
+    "won": 0,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {},
+    "byType": {},
+    "byDungeonRole": {},
+    "totalPcMoves": 0,
+    "totalAttacks": 0,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 0,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 8,
+      "open.danger": 1,
+      "not rolled": 2,
+      "open.trace": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 10,
+    "pulseOpen": 2,
+    "pulseRolled": 11,
+    "foeBirthPulse": {},
+    "actorSource": {
+      "narration": 8,
+      "other": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 15,
+      "creation.class_selected": 1,
+      "outcome.recorded": 15,
+      "creation.completed": 1,
+      "cmd.interpreted": 13,
+      "cmd.resolved": 5,
+      "pulse.rolled": 11,
+      "scene.moved": 3,
+      "time.advanced": 6,
+      "entity.created": 9,
+      "scene.entered": 12,
+      "entity.updated": 17,
+      "delta.rejected": 14,
+      "scene.awareness": 2,
+      "memory.recorded": 22,
+      "pulse.outcome": 12,
+      "extract.applied": 12,
+      "scene.tactical": 5,
+      "fact.asserted": 13,
+      "thread.set": 8,
+      "knowledge.gained": 7,
+      "scene.position": 1,
+      "scene.left": 4,
+      "feature.set": 1,
+      "object.created": 4,
+      "place.created": 22,
+      "place.updated": 6,
+      "intent.set": 4,
+      "object.moved": 1
+    }
+  },
+  "Moss": {
+    "run": "Moss",
+    "commit": "1594ba2bb0a8a98677726475929d08331d2badc5",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "fec9b58141958bc0b94c8f8c22a4d1979dd60f3d498e756af70f1f9bbf44fbb6",
+    "seed": 62170,
+    "city": "Ashbridge",
+    "start": "2026-12-21T06:36:44Z",
+    "end": "2026-12-21T06:50:53Z",
+    "seconds": 849.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Moss": {
+        "segment": "Moss",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 35,
+        "inputs": 17,
+        "messages": 35,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:36:44Z",
+        "end": "2026-12-21T06:50:53Z",
+        "seconds": 849.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 849.0,
+    "messages": 35,
+    "extraMessages": 0,
+    "events": 263,
+    "steps": 35,
+    "inputs": 17,
+    "uiInputs": 5,
+    "textInputs": 12,
+    "choices": {
+      "click": 22,
+      "text": 12,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 42,
+      "tokens": 463853,
+      "input": 408678,
+      "output": 55175,
+      "unsplit": 0,
+      "usd": "0.027009092",
+      "length": 2,
+      "byRole": {
+        "extract": {
+          "calls": 16,
+          "tokens": 207421,
+          "input": 165421,
+          "output": 42000,
+          "unsplit": 0,
+          "usd": "0.014532898",
+          "length": 2
+        },
+        "narrator": {
+          "calls": 14,
+          "tokens": 85322,
+          "input": 74355,
+          "output": 10967,
+          "unsplit": 0,
+          "usd": "0.005130726",
+          "length": 0
+        },
+        "plan": {
+          "calls": 12,
+          "tokens": 171110,
+          "input": 168902,
+          "output": 2208,
+          "unsplit": 0,
+          "usd": "0.007345468",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.027009092",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 35,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "input": {
+        "n": 3,
+        "median_ms": 2747,
+        "p90_ms": 2747,
+        "max_ms": 5869
+      },
+      "navigation": {
+        "n": 17,
+        "median_ms": 2662,
+        "p90_ms": 3701,
+        "max_ms": 4226
+      },
+      "model": {
+        "n": 14,
+        "median_ms": 38361.5,
+        "p90_ms": 58452,
+        "max_ms": 68381
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2560,
+        "p90_ms": 2560,
+        "max_ms": 2560
+      }
+    },
+    "searches": 0,
+    "foes": 0,
+    "fights": 0,
+    "sites": 0,
+    "pulse": 14,
+    "finalStatus": "alive",
+    "pcClass": "warrior",
+    "finalPlace": "Tannery down the run-off",
+    "finalRealm": "realm.duskreach",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 54,
+    "goldIn": 4,
+    "goldOut": 0,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "elapsedMinutes": 119,
+    "minute": 659,
+    "timeByReason": {
+      "travel": 110,
+      "narration": 9
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_arming_sword",
+      "armor": "starter_ring_mail",
+      "offhand": "starter_shield"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "warrior",
+      "stats": {
+        "STR": 6,
+        "VIT": 6,
+        "AGI": 5,
+        "INT": 5,
+        "PER": 5,
+        "WIL": 5
+      },
+      "skills": {
+        "warrior.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.cleave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.charge": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_arming_sword",
+        "armor": "starter_ring_mail",
+        "offhand": "starter_shield"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 54,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 85,
+      "mp": 60,
+      "sta": 100
+    },
+    "objectsHeld": {},
+    "transactions": 1,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 0,
+    "won": 0,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {},
+    "byType": {},
+    "byDungeonRole": {},
+    "totalPcMoves": 0,
+    "totalAttacks": 0,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 0,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 13,
+      "not rolled": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 13,
+    "pulseOpen": 0,
+    "pulseRolled": 13,
+    "foeBirthPulse": {},
+    "actorSource": {
+      "narration": 9
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 16,
+      "creation.class_selected": 1,
+      "outcome.recorded": 16,
+      "creation.completed": 1,
+      "cmd.interpreted": 14,
+      "place.created": 5,
+      "intent.set": 4,
+      "cmd.resolved": 12,
+      "pulse.rolled": 13,
+      "scene.moved": 4,
+      "place.updated": 5,
+      "time.advanced": 8,
+      "fact.asserted": 14,
+      "entity.created": 9,
+      "scene.entered": 10,
+      "entity.updated": 24,
+      "object.created": 4,
+      "thread.set": 23,
+      "memory.recorded": 20,
+      "pulse.outcome": 14,
+      "extract.applied": 14,
+      "scene.position": 8,
+      "scene.tactical": 3,
+      "claim.created": 1,
+      "knowledge.gained": 5,
+      "delta.rejected": 8,
+      "decision.opened": 1,
+      "decision.closed": 1,
+      "coin.changed": 1,
+      "transaction.completed": 1,
+      "object.moved": 1,
+      "scene.awareness": 1
+    }
+  },
+  "Hazel": {
+    "run": "Hazel",
+    "commit": "5a79ee8838d60de9243d09d6ebb3e250fbcc8f94",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "675833e7a00818d61ba4ab877c74c19ae8804176c0cd78aef4ceaa9681ba33ff",
+    "seed": 62181,
+    "city": "Glassmere",
+    "start": "2026-12-21T06:38:53Z",
+    "end": "2026-12-21T07:24:21Z",
+    "seconds": 2728.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Hazel": {
+        "segment": "Hazel",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 104,
+        "inputs": 45,
+        "messages": 91,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:38:53Z",
+        "end": "2026-12-21T07:24:21Z",
+        "seconds": 2728.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 2728.0,
+    "messages": 91,
+    "extraMessages": 0,
+    "events": 687,
+    "steps": 104,
+    "inputs": 45,
+    "uiInputs": 14,
+    "textInputs": 31,
+    "choices": {
+      "click": 72,
+      "text": 31,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 124,
+      "tokens": 1371866,
+      "input": 1187691,
+      "output": 184175,
+      "unsplit": 0,
+      "usd": "0.082962198",
+      "length": 13,
+      "byRole": {
+        "extract": {
+          "calls": 49,
+          "tokens": 634465,
+          "input": 499242,
+          "output": 135223,
+          "unsplit": 0,
+          "usd": "0.045478124",
+          "length": 12
+        },
+        "narrator": {
+          "calls": 39,
+          "tokens": 250314,
+          "input": 215028,
+          "output": 35286,
+          "unsplit": 0,
+          "usd": "0.015489048",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 3,
+          "tokens": 1102,
+          "input": 732,
+          "output": 370,
+          "unsplit": 0,
+          "usd": "0.000098824",
+          "length": 1
+        },
+        "plan": {
+          "calls": 33,
+          "tokens": 485985,
+          "input": 472689,
+          "output": 13296,
+          "unsplit": 0,
+          "usd": "0.021896202",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.082962198",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.33,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 104,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 58,
+        "median_ms": 2879.5,
+        "p90_ms": 3810,
+        "max_ms": 4596
+      },
+      "input": {
+        "n": 3,
+        "median_ms": 4509,
+        "p90_ms": 4509,
+        "max_ms": 6393
+      },
+      "model": {
+        "n": 42,
+        "median_ms": 46658.0,
+        "p90_ms": 80833,
+        "max_ms": 102636
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 3532,
+        "p90_ms": 3532,
+        "max_ms": 3532
+      }
+    },
+    "searches": 0,
+    "foes": 0,
+    "fights": 0,
+    "sites": 0,
+    "pulse": 39,
+    "finalStatus": "alive",
+    "pcClass": "rogue",
+    "finalPlace": "Third College",
+    "finalRealm": "realm.caelreth",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 5,
+    "goldOut": 5,
+    "hp": 80,
+    "mp": 60,
+    "sta": 100,
+    "elapsedMinutes": 272,
+    "minute": 812,
+    "timeByReason": {
+      "travel": 235,
+      "narration": 37
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_shortbow_r2",
+      "armor": "starter_light_armor",
+      "quiver": "starter_quiver"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "rogue",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 6,
+        "INT": 5,
+        "PER": 6,
+        "WIL": 5
+      },
+      "skills": {
+        "rogue.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "ranger.power_shot": {
+          "prof": 1,
+          "pp": 0
+        },
+        "ranger.twin_shot": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_shortbow_r2",
+        "armor": "starter_light_armor",
+        "quiver": "starter_quiver"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "standard_arrow": 19,
+        "obj.t10.wedge_shaped_pebble": 1
+      },
+      "gold": 50,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 80,
+      "mp": 60,
+      "sta": 100
+    },
+    "objectsHeld": {
+      "obj.t10.wedge_shaped_pebble": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.t10.wedge_shaped_pebble",
+        "name": "wedge-shaped pebble",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "use": "tool",
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 5,
+          "how": "taken"
+        }
+      }
+    },
+    "transactions": 2,
+    "equips": 3,
+    "guildEvents": 0,
+    "completeFights": 0,
+    "won": 0,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {},
+    "byType": {},
+    "byDungeonRole": {},
+    "totalPcMoves": 0,
+    "totalAttacks": 0,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 1,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "open.meeting": 2,
+      "closed": 29,
+      "open.danger": 1,
+      "open.obstacle": 2,
+      "open.trace": 1,
+      "not rolled": 4
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 35,
+    "pulseOpen": 6,
+    "pulseRolled": 35,
+    "foeBirthPulse": {},
+    "actorSource": {
+      "other": 4,
+      "narration": 12
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 41,
+      "creation.class_selected": 1,
+      "outcome.recorded": 41,
+      "creation.completed": 1,
+      "cmd.interpreted": 39,
+      "place.created": 11,
+      "intent.set": 12,
+      "cmd.resolved": 41,
+      "pulse.rolled": 35,
+      "scene.moved": 10,
+      "place.updated": 16,
+      "time.advanced": 16,
+      "entity.created": 16,
+      "fact.asserted": 50,
+      "entity.updated": 47,
+      "scene.entered": 39,
+      "memory.recorded": 51,
+      "pulse.outcome": 39,
+      "extract.applied": 39,
+      "object.created": 22,
+      "scene.position": 13,
+      "scene.awareness": 10,
+      "cmd.completed": 2,
+      "scene.concealed": 1,
+      "check.recorded": 1,
+      "item.changed": 1,
+      "object.moved": 7,
+      "object.marked": 4,
+      "thread.set": 23,
+      "scene.tactical": 4,
+      "knowledge.gained": 12,
+      "delta.rejected": 16,
+      "scene.left": 2,
+      "party.agreement": 2,
+      "party.member": 2,
+      "entity.sheet_set": 2,
+      "item.equipped": 3,
+      "overreach.noted": 1,
+      "cmd.expired": 1,
+      "decision.opened": 3,
+      "offer.created": 1,
+      "decision.closed": 3,
+      "coin.changed": 2,
+      "transaction.completed": 2,
+      "offer.closed": 1
+    }
+  },
+  "Cliff": {
+    "run": "Cliff",
+    "commit": "8160e384630e703605bc9c7cef3ccafe6379b418",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "364c2ccdd86e16705b082b490db3947f40f30ac4bc51c3d0bd2ee45bd283fd80",
+    "seed": 62182,
+    "city": "Ashbridge",
+    "start": "2026-12-21T06:41:06Z",
+    "end": "2026-12-21T07:23:19Z",
+    "seconds": 2533.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Cliff": {
+        "segment": "Cliff",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 130,
+        "inputs": 45,
+        "messages": 91,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:41:06Z",
+        "end": "2026-12-21T07:23:19Z",
+        "seconds": 2533.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 2533.0,
+    "messages": 91,
+    "extraMessages": 0,
+    "events": 661,
+    "steps": 130,
+    "inputs": 45,
+    "uiInputs": 25,
+    "textInputs": 20,
+    "choices": {
+      "click": 106,
+      "text": 20,
+      "choose": 3,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 88,
+      "tokens": 955884,
+      "input": 830842,
+      "output": 125042,
+      "unsplit": 0,
+      "usd": "0.057318452",
+      "length": 5,
+      "byRole": {
+        "comment": {
+          "calls": 1,
+          "tokens": 574,
+          "input": 413,
+          "output": 161,
+          "unsplit": 0,
+          "usd": "0.000046970",
+          "length": 0
+        },
+        "extract": {
+          "calls": 33,
+          "tokens": 433590,
+          "input": 350107,
+          "output": 83483,
+          "unsplit": 0,
+          "usd": "0.029778390",
+          "length": 5
+        },
+        "forge": {
+          "calls": 1,
+          "tokens": 382,
+          "input": 295,
+          "output": 87,
+          "unsplit": 0,
+          "usd": "0.000028398",
+          "length": 0
+        },
+        "narrator": {
+          "calls": 29,
+          "tokens": 213119,
+          "input": 179572,
+          "output": 33547,
+          "unsplit": 0,
+          "usd": "0.013679728",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 3,
+          "tokens": 976,
+          "input": 735,
+          "output": 241,
+          "unsplit": 0,
+          "usd": "0.000075086",
+          "length": 0
+        },
+        "plan": {
+          "calls": 21,
+          "tokens": 307243,
+          "input": 299720,
+          "output": 7523,
+          "unsplit": 0,
+          "usd": "0.013709880",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.057318452",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.33,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 130,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 84,
+        "median_ms": 2646.0,
+        "p90_ms": 3419,
+        "max_ms": 5074
+      },
+      "input": {
+        "n": 12,
+        "median_ms": 5226.0,
+        "p90_ms": 10788,
+        "max_ms": 24611
+      },
+      "model": {
+        "n": 33,
+        "median_ms": 48794,
+        "p90_ms": 88010,
+        "max_ms": 104197
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2640,
+        "p90_ms": 2640,
+        "max_ms": 2640
+      }
+    },
+    "searches": 3,
+    "foes": 4,
+    "fights": 3,
+    "sites": 0,
+    "pulse": 26,
+    "finalStatus": "alive",
+    "pcClass": "warrior",
+    "finalPlace": "shed at the Raft Shallows",
+    "finalRealm": "realm.duskreach",
+    "level": 4,
+    "xp": 14,
+    "xpEarned": 614,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 110,
+    "mp": 60,
+    "sta": 100,
+    "elapsedMinutes": 1734,
+    "minute": 2274,
+    "timeByReason": {
+      "travel": 695,
+      "combat": 3,
+      "narration": 40,
+      "activity": 115,
+      "rest": 881
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_longsword_r2",
+      "armor": "starter_light_armor"
+    },
+    "sheet": {
+      "level": 4,
+      "class": "warrior",
+      "stats": {
+        "STR": 10,
+        "VIT": 8,
+        "AGI": 12,
+        "INT": 5,
+        "PER": 7,
+        "WIL": 5
+      },
+      "skills": {
+        "warrior.basic_attack": {
+          "prof": 1,
+          "pp": 36
+        },
+        "warrior.cleave": {
+          "prof": 1,
+          "pp": 18
+        },
+        "warrior.wake_cut": {
+          "prof": 2,
+          "pp": 4
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_longsword_r2",
+        "armor": "starter_light_armor"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "obj.loot.husk_slime.gel.f": 3,
+        "obj.loot.scree_adder.skin.f": 1,
+        "obj.loot.scree_adder.fang.f": 1,
+        "obj.loot.scree_adder.venom.f": 1,
+        "obj.loot.eel_thing.scale.f": 4,
+        "obj.loot.eel_thing.tooth.f": 1
+      },
+      "gold": 50,
+      "xp": 14,
+      "free_points": 0,
+      "hp": 110,
+      "mp": 60,
+      "sta": 100,
+      "quiver": {
+        "load": {},
+        "active": null
+      },
+      "invested": {
+        "STR": 4,
+        "AGI": 7,
+        "VIT": 2,
+        "PER": 2
+      },
+      "passives": {
+        "dyn.passive_tempered_edge": {
+          "id": "dyn.passive_tempered_edge",
+          "name": "Practiced Hand",
+          "quality": "ordinary",
+          "scope": "combat",
+          "condition": null,
+          "effects": [
+            {
+              "kind": "stat_bonus",
+              "stat": "ATK",
+              "value": 2
+            }
+          ]
+        }
+      }
+    },
+    "objectsHeld": {
+      "obj.loot.husk_slime.gel.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.husk_slime.gel.f",
+        "name": "F-Rank Husk Slime Gel",
+        "kind": "resource",
+        "stack": true,
+        "qty": 3,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 7,
+          "how": "loot",
+          "encounter": "enc.t5"
+        },
+        "rank": "F",
+        "level": 1,
+        "material": "gel",
+        "species": "Husk Slime",
+        "anchor": "slime",
+        "value_gold": 2
+      },
+      "obj.loot.scree_adder.skin.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.scree_adder.skin.f",
+        "name": "F-Rank Scree Adder Skin",
+        "kind": "resource",
+        "stack": true,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 13,
+          "how": "loot",
+          "encounter": "enc.t12"
+        },
+        "rank": "F",
+        "level": 7,
+        "material": "skin",
+        "species": "Scree Adder",
+        "anchor": "serpent",
+        "value_gold": 6
+      },
+      "obj.loot.scree_adder.fang.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.scree_adder.fang.f",
+        "name": "F-Rank Scree Adder Fang",
+        "kind": "resource",
+        "stack": true,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 13,
+          "how": "loot",
+          "encounter": "enc.t12"
+        },
+        "rank": "F",
+        "level": 7,
+        "material": "fang",
+        "species": "Scree Adder",
+        "anchor": "serpent",
+        "value_gold": 2
+      },
+      "obj.loot.scree_adder.venom.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.scree_adder.venom.f",
+        "name": "F-Rank Scree Adder Venom Sac",
+        "kind": "resource",
+        "stack": true,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 13,
+          "how": "loot",
+          "encounter": "enc.t12"
+        },
+        "rank": "F",
+        "level": 7,
+        "material": "venom",
+        "species": "Scree Adder",
+        "anchor": "serpent",
+        "value_gold": 5
+      },
+      "obj.loot.eel_thing.scale.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.eel_thing.scale.f",
+        "name": "F-Rank Eel-thing Scale",
+        "kind": "resource",
+        "stack": true,
+        "qty": 4,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 35,
+          "how": "loot",
+          "encounter": "enc.t34"
+        },
+        "rank": "F",
+        "level": 3,
+        "material": "scale",
+        "species": "Eel-thing",
+        "anchor": "aquatic",
+        "value_gold": 1
+      },
+      "obj.loot.eel_thing.tooth.f": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.loot.eel_thing.tooth.f",
+        "name": "F-Rank Eel-thing Tooth",
+        "kind": "resource",
+        "stack": true,
+        "qty": 1,
+        "unit": null,
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 35,
+          "how": "loot",
+          "encounter": "enc.t34"
+        },
+        "rank": "F",
+        "level": 3,
+        "material": "tooth",
+        "species": "Eel-thing",
+        "anchor": "aquatic",
+        "value_gold": 2
+      }
+    },
+    "transactions": 0,
+    "equips": 3,
+    "guildEvents": 0,
+    "completeFights": 3,
+    "won": 3,
+    "escapes": 0,
+    "groupFights": 1,
+    "allyFights": 1,
+    "kills": 4,
+    "defeated": 4,
+    "pcDefeats": 4,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 4
+    },
+    "byType": {
+      "normal": 4
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 8,
+    "totalAttacks": 7,
+    "featureChecks": 1,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 8,
+    "huntChecks": 0,
+    "searchChecks": 3,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "open.trace": 3,
+      "closed": 17,
+      "open.obstacle": 2,
+      "not rolled": 2,
+      "open.meeting": 1,
+      "open.strange": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 24,
+    "pulseOpen": 7,
+    "pulseRolled": 27,
+    "foeBirthPulse": {
+      "open.trace": 2,
+      "closed": 2
+    },
+    "actorSource": {
+      "narration": 14,
+      "other": 2
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 39,
+      "creation.class_selected": 1,
+      "outcome.recorded": 39,
+      "creation.completed": 1,
+      "cmd.interpreted": 30,
+      "place.created": 9,
+      "intent.set": 14,
+      "cmd.resolved": 27,
+      "pulse.rolled": 27,
+      "scene.moved": 9,
+      "place.updated": 17,
+      "time.advanced": 23,
+      "entity.created": 16,
+      "scene.entered": 22,
+      "entity.updated": 50,
+      "scene.tactical": 4,
+      "thread.set": 40,
+      "knowledge.gained": 21,
+      "memory.recorded": 41,
+      "pulse.outcome": 26,
+      "extract.applied": 29,
+      "delta.rejected": 17,
+      "fact.asserted": 33,
+      "scene.position": 4,
+      "encounter.started": 3,
+      "scene.awareness": 10,
+      "resource.changed": 16,
+      "ammo.loaded": 1,
+      "encounter.updated": 4,
+      "entity.status": 4,
+      "xp.changed": 5,
+      "level.up": 3,
+      "skill.progress": 6,
+      "growth.noted": 2,
+      "career.recorded": 3,
+      "encounter.ended": 3,
+      "object.created": 19,
+      "stat.assigned": 6,
+      "scene.concealed": 4,
+      "check.recorded": 8,
+      "object.marked": 1,
+      "feature.set": 2,
+      "fact.ended": 1,
+      "party.agreement": 3,
+      "party.member": 3,
+      "entity.sheet_set": 3,
+      "item.equipped": 3,
+      "scene.left": 1,
+      "growth.evidence": 1,
+      "growth.offered": 1,
+      "decision.opened": 1,
+      "passive.defined": 1,
+      "passive.gained": 1,
+      "growth.decided": 1,
+      "decision.closed": 1
+    }
+  },
+  "Sedge": {
+    "run": "Sedge",
+    "commit": "8160e384630e703605bc9c7cef3ccafe6379b418",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "364c2ccdd86e16705b082b490db3947f40f30ac4bc51c3d0bd2ee45bd283fd80",
+    "seed": 62183,
+    "city": "Alderwatch",
+    "start": "2026-12-21T06:46:14Z",
+    "end": "2026-12-21T07:11:35Z",
+    "seconds": 1521.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Sedge": {
+        "segment": "Sedge",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 81,
+        "inputs": 26,
+        "messages": 53,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T06:46:14Z",
+        "end": "2026-12-21T07:11:35Z",
+        "seconds": 1521.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 1521.0,
+    "messages": 53,
+    "extraMessages": 0,
+    "events": 373,
+    "steps": 81,
+    "inputs": 26,
+    "uiInputs": 12,
+    "textInputs": 14,
+    "choices": {
+      "click": 65,
+      "text": 14,
+      "choose": 1,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 60,
+      "tokens": 649139,
+      "input": 579504,
+      "output": 69635,
+      "unsplit": 0,
+      "usd": "0.036738632",
+      "length": 2,
+      "byRole": {
+        "extract": {
+          "calls": 23,
+          "tokens": 289324,
+          "input": 241090,
+          "output": 48234,
+          "unsplit": 0,
+          "usd": "0.018802308",
+          "length": 2
+        },
+        "narrator": {
+          "calls": 21,
+          "tokens": 130797,
+          "input": 114292,
+          "output": 16505,
+          "unsplit": 0,
+          "usd": "0.007814592",
+          "length": 0
+        },
+        "plan": {
+          "calls": 16,
+          "tokens": 229018,
+          "input": 224122,
+          "output": 4896,
+          "unsplit": 0,
+          "usd": "0.010121732",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.036738632",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.33,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 81,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 54,
+        "median_ms": 2408.0,
+        "p90_ms": 2666,
+        "max_ms": 3041
+      },
+      "input": {
+        "n": 5,
+        "median_ms": 4013,
+        "p90_ms": 4105,
+        "max_ms": 5069
+      },
+      "model": {
+        "n": 21,
+        "median_ms": 37095,
+        "p90_ms": 62654,
+        "max_ms": 79527
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 1787,
+        "p90_ms": 1787,
+        "max_ms": 1787
+      }
+    },
+    "searches": 5,
+    "foes": 2,
+    "fights": 1,
+    "sites": 1,
+    "pulse": 19,
+    "finalStatus": "dead",
+    "pcClass": "mage",
+    "finalPlace": "Boar Mantle",
+    "finalRealm": "realm.valedorn_crown",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 0,
+    "mp": 58,
+    "sta": 100,
+    "elapsedMinutes": 417,
+    "minute": 957,
+    "timeByReason": {
+      "travel": 255,
+      "activity": 45,
+      "narration": 26,
+      "wait": 30,
+      "search": 60,
+      "combat": 1
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_arcane_staff_r2",
+      "armor": "starter_light_robes"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "mage",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 5,
+        "INT": 6,
+        "PER": 5,
+        "WIL": 6
+      },
+      "skills": {
+        "mage.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.arcane_wave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.forked_ember": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_arcane_staff_r2",
+        "armor": "starter_light_robes"
+      },
+      "inventory": {
+        "small_pouch": 1,
+        "obj.t44.iron_ring_and_rusted_chain": 1
+      },
+      "gold": 50,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 0,
+      "mp": 58,
+      "sta": 100,
+      "quiver": {
+        "load": {},
+        "active": null
+      }
+    },
+    "objectsHeld": {
+      "obj.t44.iron_ring_and_rusted_chain": {
+        "marks": [],
+        "for_quests": [],
+        "id": "obj.t44.iron_ring_and_rusted_chain",
+        "name": "iron ring and rusted chain",
+        "kind": "item",
+        "stack": false,
+        "qty": 1,
+        "unit": null,
+        "use": "tool",
+        "holder": {
+          "entity": "pc"
+        },
+        "source": {
+          "turn": 22,
+          "how": "story"
+        }
+      }
+    },
+    "transactions": 0,
+    "equips": 0,
+    "guildEvents": 0,
+    "completeFights": 1,
+    "won": 0,
+    "escapes": 0,
+    "groupFights": 1,
+    "allyFights": 1,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 1,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {
+      "F": 2
+    },
+    "byType": {
+      "normal": 2
+    },
+    "byDungeonRole": {},
+    "totalPcMoves": 2,
+    "totalAttacks": 1,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {
+      "ruin": 1,
+      "adventurers": 1
+    },
+    "checks": 5,
+    "huntChecks": 0,
+    "searchChecks": 5,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 16,
+      "open.trace": 1,
+      "open.strange": 1,
+      "not rolled": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 18,
+    "pulseOpen": 2,
+    "pulseRolled": 19,
+    "foeBirthPulse": {
+      "not rolled": 2
+    },
+    "actorSource": {
+      "narration": 3,
+      "other": 1,
+      "wild hunt": 2,
+      "skirmish": 1
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 26,
+      "creation.class_selected": 1,
+      "outcome.recorded": 26,
+      "creation.completed": 1,
+      "cmd.interpreted": 22,
+      "cmd.resolved": 23,
+      "pulse.rolled": 19,
+      "place.created": 8,
+      "scene.moved": 8,
+      "time.advanced": 21,
+      "entity.created": 7,
+      "scene.entered": 8,
+      "entity.updated": 18,
+      "memory.recorded": 26,
+      "pulse.outcome": 19,
+      "extract.applied": 21,
+      "object.created": 10,
+      "thread.set": 34,
+      "check.recorded": 5,
+      "fact.asserted": 21,
+      "delta.rejected": 11,
+      "scene.tactical": 2,
+      "knowledge.gained": 6,
+      "claim.created": 1,
+      "object.moved": 4,
+      "scene.position": 4,
+      "intent.set": 2,
+      "place.updated": 4,
+      "helper.agreement": 1,
+      "skill.defined": 1,
+      "entity.sheet_set": 1,
+      "encounter.started": 1,
+      "scene.awareness": 3,
+      "resource.changed": 3,
+      "ammo.loaded": 1,
+      "entity.status": 1,
+      "career.recorded": 1,
+      "encounter.ended": 1
+    }
+  },
+  "Heath": {
+    "run": "Heath",
+    "commit": "8160e384630e703605bc9c7cef3ccafe6379b418",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "364c2ccdd86e16705b082b490db3947f40f30ac4bc51c3d0bd2ee45bd283fd80",
+    "seed": 62170,
+    "city": "Ashbridge",
+    "start": "2026-12-21T07:12:45Z",
+    "end": "2026-12-21T07:25:37Z",
+    "seconds": 772.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Heath": {
+        "segment": "Heath",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 36,
+        "inputs": 17,
+        "messages": 35,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T07:12:45Z",
+        "end": "2026-12-21T07:25:37Z",
+        "seconds": 772.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 772.0,
+    "messages": 35,
+    "extraMessages": 0,
+    "events": 246,
+    "steps": 36,
+    "inputs": 17,
+    "uiInputs": 6,
+    "textInputs": 11,
+    "choices": {
+      "click": 23,
+      "text": 11,
+      "choose": 1,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 36,
+      "tokens": 387207,
+      "input": 350097,
+      "output": 37110,
+      "unsplit": 0,
+      "usd": "0.021282394",
+      "length": 1,
+      "byRole": {
+        "extract": {
+          "calls": 11,
+          "tokens": 146740,
+          "input": 121548,
+          "output": 25192,
+          "unsplit": 0,
+          "usd": "0.009634040",
+          "length": 1
+        },
+        "narrator": {
+          "calls": 11,
+          "tokens": 67830,
+          "input": 60617,
+          "output": 7213,
+          "unsplit": 0,
+          "usd": "0.003873106",
+          "length": 0
+        },
+        "party_decision": {
+          "calls": 2,
+          "tokens": 644,
+          "input": 485,
+          "output": 159,
+          "unsplit": 0,
+          "usd": "0.000049626",
+          "length": 0
+        },
+        "plan": {
+          "calls": 12,
+          "tokens": 171993,
+          "input": 167447,
+          "output": 4546,
+          "unsplit": 0,
+          "usd": "0.007725622",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.021282394",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 36,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "input": {
+        "n": 2,
+        "median_ms": 4374.0,
+        "p90_ms": 3610,
+        "max_ms": 5138
+      },
+      "navigation": {
+        "n": 18,
+        "median_ms": 2278.0,
+        "p90_ms": 2867,
+        "max_ms": 3562
+      },
+      "model": {
+        "n": 15,
+        "median_ms": 35293,
+        "p90_ms": 43164,
+        "max_ms": 47582
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 2848,
+        "p90_ms": 2848,
+        "max_ms": 2848
+      }
+    },
+    "searches": 1,
+    "foes": 0,
+    "fights": 0,
+    "sites": 0,
+    "pulse": 11,
+    "finalStatus": "alive",
+    "pcClass": "warrior",
+    "finalPlace": "Harrow Beacon",
+    "finalRealm": "realm.duskreach",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 85,
+    "mp": 60,
+    "sta": 100,
+    "elapsedMinutes": 160,
+    "minute": 700,
+    "timeByReason": {
+      "travel": 155,
+      "activity": 5
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_arming_sword",
+      "armor": "starter_ring_mail",
+      "offhand": "starter_shield"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "warrior",
+      "stats": {
+        "STR": 6,
+        "VIT": 6,
+        "AGI": 5,
+        "INT": 5,
+        "PER": 5,
+        "WIL": 5
+      },
+      "skills": {
+        "warrior.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.cleave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "warrior.charge": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "weapon": "starter_arming_sword",
+        "armor": "starter_ring_mail",
+        "offhand": "starter_shield"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 50,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 85,
+      "mp": 60,
+      "sta": 100
+    },
+    "objectsHeld": {},
+    "transactions": 0,
+    "equips": 2,
+    "guildEvents": 0,
+    "completeFights": 0,
+    "won": 0,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {},
+    "byType": {},
+    "byDungeonRole": {},
+    "totalPcMoves": 0,
+    "totalAttacks": 0,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 1,
+    "huntChecks": 1,
+    "searchChecks": 1,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 10,
+      "not rolled": 1
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 10,
+    "pulseOpen": 0,
+    "pulseRolled": 10,
+    "foeBirthPulse": {},
+    "actorSource": {
+      "narration": 11
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 13,
+      "creation.class_selected": 1,
+      "outcome.recorded": 13,
+      "creation.completed": 1,
+      "cmd.interpreted": 11,
+      "place.created": 5,
+      "intent.set": 6,
+      "cmd.resolved": 9,
+      "pulse.rolled": 10,
+      "scene.moved": 4,
+      "place.updated": 6,
+      "time.advanced": 5,
+      "entity.created": 11,
+      "scene.entered": 13,
+      "entity.updated": 31,
+      "memory.recorded": 17,
+      "pulse.outcome": 11,
+      "extract.applied": 11,
+      "check.recorded": 1,
+      "object.created": 4,
+      "fact.asserted": 16,
+      "scene.position": 5,
+      "delta.rejected": 8,
+      "thread.set": 12,
+      "scene.tactical": 5,
+      "knowledge.gained": 6,
+      "scene.awareness": 1,
+      "party.agreement": 2,
+      "party.member": 2,
+      "entity.sheet_set": 2,
+      "item.equipped": 2,
+      "scene.left": 1
+    }
+  },
+  "Grove": {
+    "run": "Grove",
+    "commit": "8160e384630e703605bc9c7cef3ccafe6379b418",
+    "engine": "4.3.0-c.6.6.334",
+    "src": "364c2ccdd86e16705b082b490db3947f40f30ac4bc51c3d0bd2ee45bd283fd80",
+    "seed": 62171,
+    "city": "Alderwatch",
+    "start": "2026-12-21T07:12:45Z",
+    "end": "2026-12-21T07:30:33Z",
+    "seconds": 1068.0,
+    "exitCode": 0,
+    "complete": true,
+    "rawChat": true,
+    "segments": {
+      "Grove": {
+        "segment": "Grove",
+        "offset": 0,
+        "openingMessages": 1,
+        "steps": 54,
+        "inputs": 15,
+        "messages": 31,
+        "complete": true,
+        "rawChat": true,
+        "extraMessages": 0,
+        "start": "2026-12-21T07:12:45Z",
+        "end": "2026-12-21T07:30:33Z",
+        "seconds": 1068.0,
+        "exitCode": 0
+      }
+    },
+    "processSeconds": 1068.0,
+    "messages": 31,
+    "extraMessages": 0,
+    "events": 294,
+    "steps": 54,
+    "inputs": 15,
+    "uiInputs": 4,
+    "textInputs": 11,
+    "choices": {
+      "click": 42,
+      "text": 11,
+      "stop": 1
+    },
+    "roleBudget": {
+      "calls": 37,
+      "tokens": 407783,
+      "input": 347797,
+      "output": 59986,
+      "unsplit": 0,
+      "usd": "0.025388578",
+      "length": 3,
+      "byRole": {
+        "extract": {
+          "calls": 15,
+          "tokens": 193393,
+          "input": 145077,
+          "output": 48316,
+          "unsplit": 0,
+          "usd": "0.014861010",
+          "length": 3
+        },
+        "narrator": {
+          "calls": 12,
+          "tokens": 72913,
+          "input": 64310,
+          "output": 8603,
+          "unsplit": 0,
+          "usd": "0.004270660",
+          "length": 0
+        },
+        "plan": {
+          "calls": 10,
+          "tokens": 141477,
+          "input": 138410,
+          "output": 3067,
+          "unsplit": 0,
+          "usd": "0.006256908",
+          "length": 0
+        }
+      },
+      "reservedUSD": "0.000000000",
+      "upperUSD": "0.025388578",
+      "openRequest": null,
+      "recordedBudgetUSD": 0.12,
+      "missingReceipt": 0,
+      "outsideTape": 0,
+      "localDecisions": 54,
+      "unrecordedDecisions": []
+    },
+    "wait": {
+      "navigation": {
+        "n": 38,
+        "median_ms": 2343.5,
+        "p90_ms": 3102,
+        "max_ms": 3345
+      },
+      "input": {
+        "n": 3,
+        "median_ms": 4004,
+        "p90_ms": 4004,
+        "max_ms": 5683
+      },
+      "model": {
+        "n": 12,
+        "median_ms": 41000.0,
+        "p90_ms": 63729,
+        "max_ms": 90347
+      },
+      "stop": {
+        "n": 1,
+        "median_ms": 1691,
+        "p90_ms": 1691,
+        "max_ms": 1691
+      }
+    },
+    "searches": 0,
+    "foes": 0,
+    "fights": 0,
+    "sites": 0,
+    "pulse": 12,
+    "finalStatus": "alive",
+    "pcClass": "mage",
+    "finalPlace": "mill bridge",
+    "finalRealm": "realm.valedorn_crown",
+    "level": 1,
+    "xp": 0,
+    "xpEarned": 0,
+    "initialGold": 50,
+    "gold": 50,
+    "goldIn": 0,
+    "goldOut": 0,
+    "hp": 80,
+    "mp": 72,
+    "sta": 100,
+    "elapsedMinutes": 143,
+    "minute": 683,
+    "timeByReason": {
+      "travel": 135,
+      "narration": 8
+    },
+    "initialGear": {
+      "clothing": "simple_travelers_clothes",
+      "weapon": "starter_runebook",
+      "armor": "starter_light_robes"
+    },
+    "sheet": {
+      "level": 1,
+      "class": "mage",
+      "stats": {
+        "STR": 5,
+        "VIT": 5,
+        "AGI": 5,
+        "INT": 6,
+        "PER": 5,
+        "WIL": 6
+      },
+      "skills": {
+        "mage.basic_attack": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.arcane_wave": {
+          "prof": 1,
+          "pp": 0
+        },
+        "mage.flame_lance": {
+          "prof": 1,
+          "pp": 0
+        }
+      },
+      "equipment": {
+        "clothing": "simple_travelers_clothes",
+        "armor": "starter_light_robes",
+        "weapon": "starter_runebook"
+      },
+      "inventory": {
+        "small_pouch": 1
+      },
+      "gold": 50,
+      "xp": 0,
+      "free_points": 0,
+      "hp": 80,
+      "mp": 72,
+      "sta": 100
+    },
+    "objectsHeld": {},
+    "transactions": 0,
+    "equips": 2,
+    "guildEvents": 0,
+    "completeFights": 0,
+    "won": 0,
+    "escapes": 0,
+    "groupFights": 0,
+    "allyFights": 0,
+    "kills": 0,
+    "defeated": 0,
+    "pcDefeats": 0,
+    "helperOnly": 0,
+    "siteScouted": 0,
+    "siteEntered": 0,
+    "siteGarrisonDead": 0,
+    "ruinGenerated": 0,
+    "dungeonsEntered": 0,
+    "dungeonFloorsCleared": 0,
+    "byRank": {},
+    "byType": {},
+    "byDungeonRole": {},
+    "totalPcMoves": 0,
+    "totalAttacks": 0,
+    "featureChecks": 0,
+    "cofferAttempts": 0,
+    "expedition": {},
+    "checks": 0,
+    "huntChecks": 0,
+    "searchChecks": 0,
+    "huntFought": 0,
+    "pulseOutcomes": {
+      "closed": 5,
+      "open.danger": 1,
+      "not rolled": 6
+    },
+    "huntQuarry": 0,
+    "searchResults": 0,
+    "huntWithMatchedFoe": 0,
+    "pulseWithRoll": 6,
+    "pulseOpen": 1,
+    "pulseRolled": 6,
+    "foeBirthPulse": {},
+    "actorSource": {
+      "narration": 13,
+      "other": 2
+    },
+    "eventsByType": {
+      "campaign.started": 1,
+      "turn.begun": 14,
+      "creation.class_selected": 1,
+      "outcome.recorded": 14,
+      "creation.completed": 1,
+      "cmd.interpreted": 12,
+      "cmd.resolved": 8,
+      "pulse.rolled": 6,
+      "scene.moved": 4,
+      "time.advanced": 6,
+      "entity.created": 15,
+      "scene.entered": 16,
+      "scene.tactical": 3,
+      "fact.asserted": 16,
+      "scene.awareness": 6,
+      "thread.set": 11,
+      "knowledge.gained": 10,
+      "memory.recorded": 21,
+      "pulse.outcome": 12,
+      "extract.applied": 12,
+      "item.equipped": 2,
+      "item.changed": 2,
+      "delta.rejected": 16,
+      "scene.position": 4,
+      "entity.updated": 39,
+      "scene.left": 1,
+      "entity.sheet_set": 1,
+      "combat.intent": 1,
+      "place.created": 23,
+      "place.updated": 9,
+      "intent.set": 4,
+      "claim.created": 3
+    }
+  }
+}

@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+cd /workspace/nar
+n=$1
+shift
+test -s "$n/done"
+export ENGINE=/workspace/$(cat "$n/runner")/avereth-engine AVERETH_ST_DIR=${SHOT_DIR:-/workspace/we/Linn/st/SillyTavern} AVERETH_ST_PORT=${SHOT_PORT:-8241}
+unset OPENROUTER_API_KEY AVERETH_RAW
+node stage.mjs "$n/tape.jsonl.gz" stage/"$n" "$@" > "$n${SHOT_SUFFIX:-}.screen.log" 2>&1 || { tail -12 "$n${SHOT_SUFFIX:-}.screen.log"; exit 1; }
+tail -1 "$n${SHOT_SUFFIX:-}.screen.log"

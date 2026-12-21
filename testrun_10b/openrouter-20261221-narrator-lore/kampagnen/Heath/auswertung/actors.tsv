@@ -1,0 +1,11 @@
+id	name	kind	M	S	at	last	status
+mon.boarsmossback_shallows_1		creature	6	8	loc.ashbridge_march.mossback_rise	11	alive
+mon.boarsmossback_shallows_2		creature	6	8	loc.ashbridge_march.mossback_rise	11	alive
+mon.boarsmossback_shallows_3		creature	6	8	loc.ashbridge_march.mossback_rise	11	alive
+npc.pertollpost_huntress		npc	12	14	loc.the_marches.abandoned_toll_post	29	alive
+mon.montollpost_hounds_1		creature	12	14	loc.the_marches.abandoned_toll_post	29	alive
+mon.montollpost_hounds_2		creature	12	14	loc.the_marches.abandoned_toll_post	29	alive
+npc.hobart_eckley	Hobart Eckley	npc	20	22	loc.the_marches.abandoned_toll_post	34	alive
+npc.bertilde	Bertilde	npc	20	22	loc.the_marches.abandoned_toll_post	34	alive
+npc.harrow_sergeant		npc	30	31	loc.the_marches.harrow_beacon	34	alive
+npc.kellan_yardley	Kellan Yardley	npc	34	33	loc.the_marches.harrow_beacon	34	alive

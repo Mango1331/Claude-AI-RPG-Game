@@ -1,0 +1,10 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	start
+6	16	610	realm.duskreach	loc.ashbridge_march.plover_reach	Plover Reach	atlas
+22	41	718	realm.duskreach	loc.ashbridge_march.mossback_rise	Mossback Rise	atlas
+34	61	957	realm.duskreach	realm.duskreach	Duskreach	start
+38	65	1029	realm.duskreach	loc.two_dark_waters	Two Dark Waters	atlas
+40	66	1044	realm.duskreach	loc.two_dark_waters.reed_thatched_turf_walled_hut	Reed-thatched turf-walled hut	reply
+54	79	1960	realm.duskreach	loc.raft_shallows	Raft Shallows	atlas
+62	88	2043	realm.duskreach	loc.long_fen	Long Fen	atlas
+70	99	2138	realm.duskreach	loc.raft_shallows.shed_at_the_raft_shallows	shed at the Raft Shallows	reply

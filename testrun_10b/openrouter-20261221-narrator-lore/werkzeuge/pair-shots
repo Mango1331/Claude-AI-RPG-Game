@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd /workspace/nar
+for n in Heath Grove; do
+ (
+ while [ ! -s "$n/done" ]; do sleep 8;done
+ if [ "$n" = Heath ];then spec=6,9,8;else spec=6,11,10;fi
+ SHOT_DIR=$(cat "$n/sandbox") SHOT_PORT=$(cat "$n/port") bash screens "$n" "$spec"
+ )&
+done
+wait

@@ -1,0 +1,105 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Rogue Basic Attack · AGI · PER				6094	3973	0.000000000	
+2		click	Hairstyle · Windswept				2036	201	0.000000000	
+3		click	Hair color · Copper				2259	201	0.000000000	
+4		click	Eye color · Hazel				2325	305	0.000000000	
+5		click	Clothing · Pine green				2241	204	0.000000000	
+6		click	Armor · Bronze				2172	102	0.000000000	
+7	1	click	Choose Rogue				3849	309	0.000000000	
+8		click	Reedwatch Shortbow, light armor and 20 arrows in a worn quiver. Shoot through gaps and keep a step in reserve.				7213	4333	0.000000000	
+9		click	Power Shot 12 STA · LONG · Offensive · 1 arrow				6834	4462	0.000000000	
+10		click	Twin Shot 11 STA · MEDIUM · Offensive / Multi-Hit · 2 arrows				2390	201	0.000000000	
+11	3	click	Send selection				4713	204	0.000000000	
+12		click	Atlas				5305	3030	0.000000000	
+13		click	Singing Banks				5642	3822	0.000000000	
+14		click	The Waterglass				5219	3358	0.000000000	
+15		click	Lantern Edge				6330	4102	0.000000000	
+16		click	Writer’s Bank				2802	205	0.000000000	
+17		click	Plan journey · Writer’s Bank · 100 min				5479	2520	0.000000000	
+18	5	click	Send action				29481	761	0.001015070	narrator,extract
+19	7	text	I stroll down to the flat rock and crouch beside the crow to get a closer look at the split tablet.				31512	5600	0.001460926	plan,narrator,extract
+20	9	text	“Here, try this.” I slip a wedge-shaped pebble between the halves to prop them apart, then step back to let the crow get on with it.				36780	7543	0.001581232	plan,narrator,extract
+21	11	text	I walk softly down the bar and peer over the crawler to see what’s sticking out of the shingle.				32138	3665	0.001516172	plan,narrator,extract
+22	13	text	I use the tip of an arrow to slide the bronze strip clear of the crawler, then pick it up and turn the lettering to the sun.				35405	3856	0.001607428	plan,narrator,extract
+23		click	Inventory				10331	6694	0.000000000	
+24		click	Character				7231	4408	0.000000000	
+25		click	Back to stage				8602	5681	0.000000000	
+26	15	text	I tuck the seal into my pouch and wade round the crawler in the shallows, bow held above the water.				29296	224	0.001464338	plan,narrator,extract
+27	17	text	I head upriver through the meadow, following the bend out of sight of the gravel bars.				45006	5976	0.001711716	plan,narrator,extract
+28	19	text	I call toward the willow. “Hello there, is that your rubbing? Think I’ve seen some of those letters before.”				45634	13697	0.001562094	plan,narrator,extract
+29		click	Eira Kemble scholar				9721	5416	0.000000000	
+30	21	text	“I’m Alaric. Only the end, I’m afraid. In the gravel round the bend.” I hold the seal beside her rubbing so she can see.				39023	5398	0.001742402	plan,narrator,extract
+31	23	text	“Deal. Lend me some chalk? I found it by a mussel. The crawler tried to block my way back.” I accept her rubbing.				67529	9192	0.002321978	plan,narrator,extract
+32		click	Continue to the broken slab · Target chalk the broken slab's ending for Eira · 15 Min. · arrive ≈ Day 1, 11:15 (morning)				6138	3696	0.000000000	
+33	25	click	Send action				47687	101	0.001579774	narrator,extract
+34	27	text	I line up Eira’s rubbing over the inscription, press it flat and use her chalk sideways to copy the broken word.				31303	4666	0.001667280	plan,narrator,extract
+35	29	text	I put the chalk away, lift the paper and step back onto the grass, reading aloud the letters before THELM.				56705	5007	0.002043734	plan,narrator,extract
+36		click	Atlas				7614	4776	0.000000000	
+37		click	History				2561	305	0.000000000	
+38		click	Slate slab row upriver				6259	3791	0.000000000	
+39		click	Plan journey 15 Min.				6018	3493	0.000000000	
+40	31	click	Send action				95460	1206	0.002370818	narrator,extract,extract
+41	33	text	I unroll the rubbing for Eira. “HILDTHELM. Crawler went flat and slid back into the water when I said it. Does that name mean anything to you?”				63149	5182	0.002595972	plan,narrator,extract,extract
+42	35	text	I nod at the crawler by the bank. “Watch.” I hold the tower side of the seal out to it and call “Hildthelm!”				45836	5810	0.002048426	plan,narrator,extract
+43	37	text	I crouch by its flank and gently fit the bronze strip against the scar on the third plate, ready to pull back.				46323	4394	0.002138458	plan,narrator,extract
+44		click	Inventory				8041	4404	0.000000000	
+45		click	Back to stage				9979	6689	0.000000000	
+46	39	text	I leave the strip on the crawler and go with it to the HIL slab. “Eira, where does the D fit?”				88310	308	0.003227224	plan,narrator,extract,extract
+47	41	text	I run my fingertips along the edges for a grip and try sliding the hollow slab aside with the crawler still on top.				52500	5404	0.002217776	plan,narrator,extract
+48	43	text	I steady the stretcher by the loose end, knot the cloak tighter round the shaft and lean close to the scout. “I’m listening. What happened?”				89725	13495	0.002965952	plan,narrator,extract,extract
+49	45	text	“The crawler answers to itself, Letia. Why is your guide tied up?” I loosen Silke’s bonds and offer her a hand up.				69998	4155	0.002858248	plan,narrator,extract,extract
+50		click	Eira Kemble scholar				9201	6108	0.000000000	
+51	47	click	Invite				7443	304	0.000022886	party_decision
+52		click	Present · 5				7983	4978	0.000000000	
+53		click	Silke Nearby · scout				10041	7778	0.000000000	
+54	49	click	Invite				12464	3824	0.000046964	party_decision
+55		click	Silke scout				5280	2794	0.000000000	
+56	51	click	Invite				6561	201	0.000028974	party_decision
+57	53	text	“Stay close. Nobody ties you up again, Silke.” I lead the way down the stairs to the west door, bow in hand.				58679	4905	0.002261820	plan,narrator,extract
+58		click	Tudor guard				8817	5239	0.000000000	
+59		click	Talk				2637	105	0.000000000	
+60	55	text	“Tudor, let me through. Is this really worth tying up a woman for?” I put my shoulder to the west door and push it open slowly.				82099	4468	0.002155698	plan,narrator,extract
+61	57	text	“Leave it be, it got us this far.” I walk into the low room and peel the wax off the iron ring.				108480	5844	0.003752512	plan,plan,narrator,extract,extract
+62	59	text	“Silke, mind the door a moment. Eira, keep a plate for proof.” I haul up on the iron ring with both hands.				73217	5454	0.002959134	plan,plan,narrator,extract
+63	61	text	“Tudor, back through the door!” I cover his retreat with my bow trained on the broad shape and call out “Hildthelm!”				70168	4856	0.002295906	plan,narrator,extract
+64	63	text	I ease off the string, answer with three taps on the iron ring and descend the narrow stair toward the knocks.				94236	5172	0.003136416	plan,narrator,extract,extract
+65	65	text	I approach the desk with empty hands and bow. “Hildthelm? I’m Alaric, and these are Silke and Eira. We’ve come to read the rest of your line.”				55079	4769	0.002090046	plan,narrator,extract
+66		click	Hildthelm scribe				9718	7005	0.000000000	
+67		click	Talk				2550	203	0.000000000	
+68	67	text	I take the stylus and write in the margin. “What would you have us tell the people above?” I turn the tablet back to him.				46423	203	0.002054136	plan,narrator,extract
+69		click	Eira Kemble scholar				7262	3856	0.000000000	
+70		click	Give item				3666	203	0.000000000	
+71		click	chalk stick · Other · 1				9006	5196	0.000000000	
+72		click	Details & actions				3162	207	0.000000000	
+73		click	Give…				6754	3875	0.000000000	
+74	69	click	Give now				37108	222	0.001286476	narrator,extract
+75		click	Dismiss				8468	3872	0.000000000	
+76		click	Writer’s Bank · 15 Min. · arrive ≈ Day 1, 13:17 (midday)				4496	308	0.000000000	
+77	71	click	Send action				65530	310	0.001516534	narrator,extract
+78		click	Letia				8269	5127	0.000000000	
+79		click	Talk				3741	303	0.000000000	
+80	73	text	“He says the word stands. The slab breaks. He does not. Now explain why you came and why you’ve tied up a woman to get here.”				98811	201	0.003118130	plan,narrator,extract,extract
+81		click	Letia				9760	5580	0.000000000	
+82		click	Trade				7153	3150	0.000000000	
+83		click	Add · half-finished rubbing				5693	3045	0.000000000	
+84	75	click	Request a bid				44089	3526	0.001182572	narrator,extract
+85		click	Offer · Letia				6482	3498	0.000000000	
+86	77	click	Sell · 5 Gold				39781	3633	0.001387528	narrator,extract
+87		click	Dismiss				20281	16609	0.000000000	
+88		click	Eira Kemble scholar				3847	201	0.000000000	
+89		click	Talk				3615	210	0.000000000	
+90	79	text	I offer Eira all five coins. “Your work, your coin. Sorry, I should have asked first. Where do you want to take the new one?”				47699	209	0.002070512	plan,narrator,extract
+91	81	text	I pocket the coins. “Third College, then, if you’d have me along. Which way from here, Eira? Is there a boat we can take to spare Silke’s leg?”				51890	6539	0.002320372	plan,narrator,extract
+92		click	Tudor guard				7222	4106	0.000000000	
+93		click	Talk				2943	102	0.000000000	
+94	83	text	“Tudor, I’ll pay five gold for your afternoon on the oar.” I hold out the five coins on my open palm.				36999	303	0.001965426	plan,narrator,extract
+95		click	Payment pending				7929	4701	0.000000000	
+96		click	Review…				6845	4298	0.000000000	
+97	85	click	Pay				9778	3385	0.000000000	
+98		click	Dismiss				6551	3070	0.000000000	
+99		click	Continue to Third College · Target go with Eira to the Third College · 15 Min. · arrive ≈ Day 1, 13:32 (midday)				4270	202	0.000000000	
+100	87	click	Send action				81035	202	0.002841844	narrator,extract,extract
+101		click	Coletta Furlong collector				9672	6704	0.000000000	
+102		click	Talk				2928	203	0.000000000	
+103	89	text	“Could you register the outer wrapping with both our names as witnesses, and leave the seal for Corse? Eira, it’s your call.”				62362	104	0.002771294	plan,narrator,extract,extract
+104		stop					6926	3394	0.000000000	

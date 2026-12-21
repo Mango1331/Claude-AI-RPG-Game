@@ -1,0 +1,82 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				7385	4766	0.000000000	
+2		click	Hairstyle · Windswept				2345	203	0.000000000	
+3		click	Hair color · Raven black				3287	309	0.000000000	
+4		click	Eye color · Amethyst				2519	107	0.000000000	
+5		click	Clothing · Petrol				3357	316	0.000000000	
+6	1	click	Choose Mage				3723	206	0.000000000	
+7		click	Kiln Walker Arcane staff and robes. Up close, read the defense and choose twin sparks or a stone.				6191	3706	0.000000000	
+8		click	Forked Ember 7 MP · SHORT · Magical / Ranged				5902	4065	0.000000000	
+9		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				2762	203	0.000000000	
+10	3	click	Send selection				3245	304	0.000000000	
+11	5	text	I turn my back on the gate, settle my staff against my shoulder and wander out toward the woods. I’m in no hurry.				42530	8030	0.001506154	plan,narrator,extract
+12		click	Show all travel options on the map				6664	3998	0.000000000	
+13		click	More (2)				6347	4286	0.000000000	
+14		click	Close book				8804	5833	0.000000000	
+15	7	text	That ruined chapel has caught my eye. I follow the road past the old watchtower to the chapel.				25539	205	0.001455196	plan,narrator,extract
+16		click	Inventory				6865	4205	0.000000000	
+17		click	Nearby				2816	302	0.000000000	
+18		click	Look around				7980	5169	0.000000000	
+19	9	text	I follow the bootprints to the yew. Without disturbing the grave, I examine the ground for signs of what someone was doing here.				35669	4377	0.001583654	plan,narrator,extract
+20	11	text	I leave the graveyard to its keeper and return to the broken watchtower. I climb the open stair as high as the stone will safely hold me.				47348	4634	0.002275512	plan,plan,narrator,extract
+21		click	the woods at the Alder Vale edge · 15 Min. · arrive ≈ Day 1, 10:50 (morning)				7225	4591	0.000000000	
+22		click	Narrate journey				6806	4642	0.000000000	
+23	13	click	Send action				20583	202	0.000937714	narrator,extract
+24	15	text	I cross the two logs with my staff for balance and walk uphill toward the smoke, calling a friendly hello when I get within earshot.				83997	4470	0.003076854	plan,narrator,extract,extract
+25		click	Emeline Hindle charcoal burner				8354	6238	0.000000000	
+26		click	Talk				2216	302	0.000000000	
+27	17	text	“Alaric. I’m sorry, Emeline. I saw the cross on my walk. I can sit awhile if you like. What should the smoke look like when all is well?”				34227	205	0.001930944	plan,narrator,extract
+28	19	text	“Gavin did good work. Neat stack of turf, just like loaves of bread. Your father’s grave is undisturbed. I’ll mind the smoke a half hour if you need a nap.”				45397	8302	0.001993490	plan,narrator,extract
+29		click	Rest				5897	3619	0.000000000	
+30	21	click	Wait				7359	3254	0.000000000	
+31	23	text	I glance at the smoke and gently wake Emeline. “Half an hour. It was curiosity that brought me. I like getting lost. What’s the story with your bees?”				29820	5344	0.001629724	plan,narrator,extract
+32	25	text	I listen at the hive alongside Emeline. I hold my hand a few inches from the grass plug to feel for warmth or a trace of mana.				38177	5788	0.001833436	plan,narrator,extract
+33	27	text	“Maybe they still come here to meet him.” I look for small prints in the damp ground between the hives and the stream.				122848	77947	0.001875508	plan,narrator,extract
+34	29	text	I cast my shadow over the arrows, arms wide as wings. I draw a thread of mana through my staff and hum the note I heard in the hive.				47066	7296	0.001904992	plan,narrator,extract
+35	31	text	“Mind the third hive for me, Emeline. I’m going over.” I wade across to the answering alder and squeeze down between its roots toward that low hum.				86440	6918	0.003147360	plan,narrator,extract,extract
+36		click	Inventory				5699	3507	0.000000000	
+37		click	Nearby				6897	4307	0.000000000	
+38	33	click	Pick up				9170	4101	0.000000000	
+39		click	Bee A Awareness unclear				6970	4451	0.000000000	
+40		click	More…				7960	5446	0.000000000	
+41		click	Close book				11757	8864	0.000000000	
+42		click	Show all travel options on the map				2910	304	0.000000000	
+43		click	the charcoal burner's clearing 15 Min.				6754	4564	0.000000000	
+44	35	click	Send action				37504	4751	0.001200874	narrator,extract
+45		click	Emeline Hindle charcoal burner				6651	4147	0.000000000	
+46		click	Give item				6822	4393	0.000000000	
+47		click	horn taper-case · Other · 1				6589	4395	0.000000000	
+48		click	Details & actions				2610	206	0.000000000	
+49		click	Give…				8912	6330	0.000000000	
+50	37	click	Give now				61385	3092	0.001384502	narrator,extract
+51		click	Dismiss				8194	5939	0.000000000	
+52	39	text	I kneel behind the third hive and hum that deep note through the wicker, drawing mana into a dim bee-shaped shadow to guide them back inside.				63157	503	0.002929460	plan,plan,narrator,extract
+53	41	text	“Ready.” I hold the mouth of her spare skep steady at the stem, directly under the cluster, and brace myself for the cut.				37623	6197	0.001724028	plan,narrator,extract
+54		click	Show all travel options on the map				15320	12955	0.000000000	
+55		click	Alderwatch countryside				5396	3519	0.000000000	
+56		click	Boar Mantle				5201	3017	0.000000000	
+57		click	Sunken Veils				5438	3453	0.000000000	
+58		click	Pippin Banks				6070	4124	0.000000000	
+59		click	Boar Mantle				4965	2921	0.000000000	
+60		click	Plan journey · Boar Mantle · 60 min				2413	101	0.000000000	
+61	43	click	Send action				42673	3946	0.001238870	narrator,extract
+62		click	Inventory				5406	2828	0.000000000	
+63		click	Nearby				2779	204	0.000000000	
+64	45	click	Pick up				8356	4343	0.000000000	
+65		click	Hunt & scout				4689	2627	0.000000000	
+66		click	Trace the old masonry 45 min · an iron ring under the roots · look for an entrance				7193	4696	0.000000000	
+67	47	click	Send action				41736	3133	0.001155928	narrator,extract
+68		click	To gate Blackroot Press of Boar Mantle · Dungeon · Rank F · reported only				8359	5763	0.000000000	
+69		click	Remove				10006	7665	0.000000000	
+70		click	Hunt & scout				2495	202	0.000000000	
+71		click	Follow the clash of weapons 15 min · Cries for help carry through the wind				6864	4596	0.000000000	
+72	49	click	Send action				26325	101	0.000977846	narrator,extract
+73		click	Bough Spirit A Awareness unclear				6933	4581	0.000000000	
+74		click	Mark target				2662	202	0.000000000	
+75		click	Arcane Wave				7376	4999	0.000000000	
+76		click	Fixed range MEDIUM · Reference Bough Spirit A				5768	3097	0.000000000	
+77		click	Bough Spirit A Awareness unclear Enemy MEDIUM Reference · Effect				6565	4235	0.000000000	
+78		choose	Secondary action	1			5930	3736	0.000000000	
+79		click	Narrate round				2717	241	0.000000000	
+80	51	click	Send action				56989	216	0.000976586	narrator,extract
+81		stop					6945	5158	0.000000000	

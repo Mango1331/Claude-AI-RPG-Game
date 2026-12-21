@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+cd /workspace/nar
+while [ ! -s Sedge/done ];do sleep 15;done
+SHOT_SUFFIX=.fund bash screens Sedge 44,62,61 48,68,67
+while [ ! -s Hazel/done ];do sleep 15;done
+SHOT_SUFFIX=.fund bash screens Hazel 62,64,63

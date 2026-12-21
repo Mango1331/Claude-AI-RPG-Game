@@ -1,0 +1,37 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1	1	click	Choose Warrior				9898	4760	0.000000000	
+2		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				2039	208	0.000000000	
+3		click	Charge 8 STA · ENGAGED · Offensive / Utility				2348	206	0.000000000	
+4	3	click	Send selection				3818	208	0.000000000	
+5		click	Atlas				2985	301	0.000000000	
+6		click	Mossback Rise				2536	209	0.000000000	
+7		click	Plan journey · Mossback Rise · 65 min				8055	5001	0.000000000	
+8	5	click	Send action				34061	312	0.000921736	narrator,extract
+9	7	text	I climb the goat track on the left, above the boars. At the first bend I pause for a better view of what they are fighting over.				47269	10719	0.001648602	plan,narrator,extract
+10	9	text	I keep walking up the switchbacks to the top of Mossback Rise. I sit on a dry rock there and enjoy the view.				48852	5688	0.001793986	plan,narrator,extract
+11		click	Show all travel options on the map				8344	6020	0.000000000	
+12		click	More (3)				4905	2877	0.000000000	
+13		click	the marches 60 Min.				7548	4849	0.000000000	
+14	11	click	Send action				32059	202	0.001157524	narrator,extract
+15	13	text	"Three boars, fighting over a drowned rat at the white stream. I am Alaric. Does this path lead to the tower I saw from the Rise?"				45053	7270	0.001904566	plan,narrator,extract
+16	15	text	"Yes, it was beside a tilted slab at the top. I fight with sword and shield." I step aside for Bristle and keep a hand on my hilt.				55876	8939	0.002141270	plan,narrator,extract
+17		click	Quests				5749	3517	0.000000000	
+18		click	Close book				7076	4940	0.000000000	
+19	17	text	"I am bound for Harrow Beacon first. If I cross paths with that adder on my way back, I will bring you its head for coin. Deal?"				35395	101	0.001885262	plan,narrator,extract
+20		click	Quests				7069	4936	0.000000000	
+21		click	Close book				8258	5878	0.000000000	
+22	19	text	I stand by Wenna, leaving my sword sheathed. I raise an open hand to the approaching walkers in greeting.				41211	102	0.001961036	plan,narrator,extract
+23	21	text	"I can walk you both to the ford before I visit the Beacon. Three gold when we reach the far bank sound fair?"				15838	5792	0.001284820	plan,plan
+24	23	text	"Hobart, you said you would pay a little gold to have a sword at arm’s length behind you. I accept. Three gold for escort to the ford?"				21538	14228	0.000674318	plan
+25	25	text	I accept Hobart Eckley's offer: "If your road runs to the ford after the Beacon, we'd pay a little gold to have it at arm's length behind us."				20134	5044	0.000765214	plan
+26		click	Party				5794	3769	0.000000000	
+27		click	Hobart Eckley				5038	3028	0.000000000	
+28		click	Bertilde				2019	202	0.000000000	
+29	27	click	Invite selection				6649	202	0.000049626	party_decision,party_decision
+30		click	Continue to Harrow Beacon · Target bound for Harrow Beacon first · 15 Min. · arrive ≈ Day 1, 11:40 (morning)				5843	3394	0.000000000	
+31	29	click	Send action				52178	4596	0.001606898	narrator,extract
+32	31	text	"Alaric. I came to see the Beacon and walked these two over the ford." I turn to Hobart. "Shall we settle up for the crossing?"				34572	5059	0.001823536	plan,narrator,extract
+33	33	text	I pocket the three gold Hobart just put in my palm. "Thank you. Good trading." I step through the wicket to admire the Beacon.				41943	6650	0.001664000	plan,narrator,extract
+34		click	Trade				8754	5192	0.000000000	
+35		choose	Trading partner	2			8344	5477	0.000000000	
+36		stop					8485	5637	0.000000000	

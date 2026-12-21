@@ -1,0 +1,14 @@
+run	segment	exitCode	end	version	city	seed	offset	steps	firstM	lastM	rawTail	inputs	narratorCalls	raw	receipts
+Bach	Bach	0	end	4.3.0-c.6.6.334	Alderwatch	62171	0	49	0	32	0	16	13	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Brook	Brook	0	end	4.3.0-c.6.6.334	Alderwatch	62171	0	35	0	30	0	15	13	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Cliff	Cliff	0	end	4.3.0-c.6.6.334	Ashbridge	62182	0	130	0	90	0	45	29	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Ford	Ford	0	end	4.3.0-c.6.6.334	Alderwatch	62171	0	62	0	36	0	18	14	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Grove	Grove	0	end	4.3.0-c.6.6.334	Alderwatch	62171	0	54	0	30	0	15	12	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Hazel	Hazel	0	end	4.3.0-c.6.6.334	Glassmere	62181	0	104	0	90	0	45	39	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Heath	Heath	0	end	4.3.0-c.6.6.334	Ashbridge	62170	0	36	0	34	0	17	11	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Moss	Moss	0	end	4.3.0-c.6.6.334	Ashbridge	62170	0	35	0	34	0	17	14	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Rain	Rain	0	end	4.3.0-c.6.6.334	Ashbridge	62170	0	46	0	40	0	20	13	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Regen	Regen	0	end	4.3.0-c.6.6.334	Ashbridge	62170	0	44	0	36	0	18	14	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+River	River	0	end	4.3.0-c.6.6.334	Alderwatch	62171	0	44	0	30	0	15	12	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Sedge	Sedge	0	end	4.3.0-c.6.6.334	Alderwatch	62183	0	81	0	52	0	26	21	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz
+Shower	Shower	0	end	4.3.0-c.6.6.334	Ashbridge	62170	0	36	0	36	0	18	15	tape.jsonl.gz.raw.jsonl.gz	tape.jsonl.gz.raw.jsonl.receipts.gz

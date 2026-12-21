@@ -1,0 +1,6 @@
+Grove/tape true 54 15 {
+  inputs: 15,
+  replies: 12,
+  state: '1c2d6cb81ccd9c0de41260342b04b5709e7ef458d64dddb359e765601e58c4ce'
+}
+Grove/auswertung true 31 messages 0 invalid prefixes { calls: 91, tokens: 407783, usd: 0.025388578000000002 }

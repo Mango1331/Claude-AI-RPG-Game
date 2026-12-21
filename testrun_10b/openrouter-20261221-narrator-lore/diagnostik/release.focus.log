@@ -1,0 +1,16 @@
+✔ 299 · a brief turn, cancellation, trade, guild seal, motion preferences (24500.532217ms)
+✔ 299 · gate, jointed party, skip, map modes, local hiding and atlas neighbours (21944.566538ms)
+✔ 299 · combat through the shared composer, no implicit draft, reset and explicit adoption (20611.290044ms)
+✔ Points survive refresh, reserve once on a verified reply and expire on a changed budget (11201.423929ms)
+✔ Combat pencil expires on loss of target, skill, resource or reply (19578.062883ms)
+✔ Atlas IV · the real stage drafts a shop visit, the confirmed scene has an active counter (7428.49091ms)
+✔ 315 · only a moving secondary action offers a step target on the combat stage (4826.720625ms)
+✔ Local advance and retreat show only committed positions. Reduced and Off respect the preference (5258.506223ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118118.93766

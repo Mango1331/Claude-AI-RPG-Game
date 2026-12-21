@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd /workspace/nar
+getviews(){
+    n="$1"; shift
+    while [ ! -s "$n/done" ];do sleep 15; done
+    SHOT_DIR=$(cat "$n/sandbox") SHOT_PORT=$(cat "$n/port") bash screens "$n" "$@"
+}
+getviews Hazel 40,47,46 44,49,48 &
+getviews Cliff 6,17,16 24,43,42 26,44,43 &
+getviews Sedge 8,16,15 16,25,24 &
+wait

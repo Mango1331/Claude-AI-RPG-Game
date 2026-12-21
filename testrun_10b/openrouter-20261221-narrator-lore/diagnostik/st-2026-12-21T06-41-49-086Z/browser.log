@@ -1,0 +1,64 @@
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Loader element not found, skipping animation
+warning: Stream stats: 5 tokens, 0.03 seconds, rate: 178.57 TPS
+warning: Stream stats: 6 tokens, 0.05 seconds, rate: 127.66 TPS
+warning: Stream stats: 3 tokens, 0.01 seconds, rate: 300.00 TPS
+warning: Stream stats: 4 tokens, 0.06 seconds, rate: 70.18 TPS
+warning: Stream stats: 4 tokens, 0.00 seconds, rate: 1000.00 TPS
+warning: Stream stats: 6 tokens, 0.00 seconds, rate: 2000.00 TPS
+warning: Stream stats: 13 tokens, 0.01 seconds, rate: 1000.00 TPS
+warning: Stream stats: 5 tokens, 0.01 seconds, rate: 416.67 TPS
+warning: Stream stats: 5 tokens, 0.03 seconds, rate: 200.00 TPS
+warning: Stream stats: 6 tokens, 0.02 seconds, rate: 375.00 TPS
+warning: Stream stats: 3 tokens, 0.01 seconds, rate: 230.77 TPS
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Stream stats: 3 tokens, 0.03 seconds, rate: 100.00 TPS
+warning: Error: The 119.07176585280418ms swipe animation has not ended after 238.14353170560835ms. It has been skipped.
+    at http://127.0.0.1:8123/scripts/utils.js:3087:33
+warning: The message had a swipe that is not a string. It has has been set to ''. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T06:44:50.805Z, mes: ...}
+warning: The message had missing or invalid swipe_info for a swipe. It has been backfilled. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T06:44:50.805Z, mes: ...}
+warning: Stream stats: 3 tokens, 0.01 seconds, rate: 250.00 TPS
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Stream stats: 4 tokens, 0.01 seconds, rate: 444.44 TPS
+error: Error: Stale origin or records before write
+    at saveChat (http://127.0.0.1:8123/script.js:7456:19)
+    at async saveChatConditional (http://127.0.0.1:8123/script.js:9428:13)
+    at async messageEditDone (http://127.0.0.1:8123/script.js:8433:5)
+    at async HTMLDivElement.<anonymous> (http://127.0.0.1:8123/script.js:11994:9)
+warning: The message had a swipe that is not a string. It has has been set to ''. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T06:45:32.993Z, mes: ...}
+warning: The message had missing or invalid swipe_info for a swipe. It has been backfilled. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T06:45:32.993Z, mes: ...}
+warning: Stream stats: 4 tokens, 0.01 seconds, rate: 266.67 TPS
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Stream stats: 4 tokens, 0.01 seconds, rate: 400.00 TPS
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Settings not ready, scheduling another save
+warning: Stream stats: 8 tokens, 0.00 seconds, rate: 2666.67 TPS
+warning: Stream stats: 6 tokens, 0.06 seconds, rate: 93.75 TPS
+warning: Stream stats: 6 tokens, 0.02 seconds, rate: 315.79 TPS
+warning: The message had a swipe that is not a string. It has has been set to ''. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T06:48:11.666Z, mes: ...}
+warning: The message had missing or invalid swipe_info for a swipe. It has been backfilled. {extra: Object, name: Avereth V4, is_user: false, send_date: 2026-12-21T06:48:11.666Z, mes: ...}
+warning: Stream stats: 5 tokens, 0.01 seconds, rate: 555.56 TPS
+warning: Stream stats: 4 tokens, 0.01 seconds, rate: 266.67 TPS
+warning: Stream stats: 4 tokens, 0.02 seconds, rate: 235.29 TPS

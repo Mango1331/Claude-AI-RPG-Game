@@ -1,0 +1,7 @@
+id	name	kind	M	S	at	last	status
+mon.cider_vole_1		creature	6	11	loc.the_woods_at_the_alder_vale_edge	7	alive
+npc.emeline_hindle	Emeline Hindle	npc	16	24	loc.the_far_bank_of_the_stream.the_charcoal_burners_clearing	43	alive
+mon.bees		creature	32	35	loc.the_far_bank_of_the_stream.the_answering_alder	43	alive
+mon.foray.25		creature	49	72	loc.alder_vale.boar_mantle	52	alive
+mon.foray.25_2		creature	49	72	loc.alder_vale.boar_mantle	52	alive
+npc.foray.25	Lester	npc	49	72	loc.alder_vale.boar_mantle	52	alive

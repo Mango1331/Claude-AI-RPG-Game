@@ -1,0 +1,242 @@
+{
+ "campaign": "ca841c02-0dd0-42fd-aded-e94550ed6153",
+ "complete": true,
+ "steps": 44,
+ "local": 32,
+ "inputs": 15,
+ "elapsedMs": 855490,
+ "text": 9,
+ "ui": 34,
+ "issues": [
+  {
+   "step": 10,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 12,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 15,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 16,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 19,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 21,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 25,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 28,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 33,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 43,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 44,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 226856
+  },
+  "narrator": {
+   "calls": 12,
+   "tokens": 69562,
+   "usd": 0.00393187,
+   "ms": 77937
+  },
+  "extract": {
+   "calls": 16,
+   "tokens": 196642,
+   "usd": 0.014835775999999998,
+   "ms": 331856
+  },
+  "plan": {
+   "calls": 9,
+   "tokens": 126166,
+   "usd": 0.005369653999999999,
+   "ms": 16549
+  }
+ },
+ "totals": {
+  "calls": 81,
+  "tokens": 392370,
+  "usd": 0.024137300000000004
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 15,
+  "creation.class_selected": 1,
+  "outcome.recorded": 15,
+  "creation.completed": 1,
+  "cmd.interpreted": 13,
+  "cmd.resolved": 5,
+  "pulse.rolled": 11,
+  "scene.moved": 3,
+  "time.advanced": 6,
+  "entity.created": 9,
+  "scene.entered": 12,
+  "entity.updated": 17,
+  "delta.rejected": 14,
+  "scene.awareness": 2,
+  "memory.recorded": 22,
+  "pulse.outcome": 12,
+  "extract.applied": 12,
+  "scene.tactical": 5,
+  "fact.asserted": 13,
+  "thread.set": 8,
+  "knowledge.gained": 7,
+  "scene.position": 1,
+  "scene.left": 4,
+  "feature.set": 1,
+  "object.created": 4,
+  "place.created": 22,
+  "place.updated": 6,
+  "intent.set": 4,
+  "object.moved": 1
+ },
+ "revision": "5eecc37c3b7610ef2bc10b826460f0753bd4a4e23e935f4ced26a1dfd65e1174",
+ "state": "f9bb49bb707e9ac7ccece4933672cbf4b9e6ac8d6195a8809163577d369ef169",
+ "raw": true,
+ "messages": 31,
+ "eventsMessages": 28,
+ "eventTotal": 247,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 705
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "loc.alderwatch",
+  "sheet": {
+   "level": 1,
+   "class": "mage",
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 5,
+    "INT": 6,
+    "PER": 5,
+    "WIL": 6
+   },
+   "skills": {
+    "mage.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "mage.arcane_wave": {
+     "prof": 1,
+     "pp": 0
+    },
+    "mage.flame_lance": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_runebook",
+    "armor": "starter_light_robes"
+   },
+   "inventory": {
+    "small_pouch": 1
+   },
+   "gold": 50,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100
+  }
+ },
+ "scene": {
+  "location": "loc.alderwatch",
+  "place": "Alderwatch",
+  "at": "loc.alderwatch",
+  "present": [
+   "pc",
+   "npc.warden_westgate",
+   "npc.man_barrel"
+  ],
+  "positions": {},
+  "awareness": {
+   "npc.warden_westgate": "aware"
+  },
+  "concealed": [],
+  "history": [
+   "loc.alderwatch.verge",
+   "loc.alderwatch.umland",
+   "loc.alderwatch.umland.the_press_house"
+  ],
+  "since": {
+   "npc.warden_westgate": 14,
+   "npc.man_barrel": 15
+  },
+  "relevant": [
+   "npc.warden_westgate",
+   "npc.man_barrel"
+  ],
+  "threats": []
+ }
+}

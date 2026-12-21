@@ -1,0 +1,30 @@
+run	M	S	inputM	segment	localS	sideM	fight	round	source	record	first	side	actor	skill	target	struck	final	opening
+Bach	11	19	11	Bach	19	player	enc.t6	1	outcome.recorded	1	true	hostile	npc.mancudgel	Guarded Cut	pc	"[""pc""]"	[33]	false
+Bach	11	19	11	Bach	19	player	enc.t6	1	outcome.recorded	3	false	pc	pc	Flame Lance	npc.mancudgel	"[""npc.mancudgel""]"	[37]	false
+Bach	13	23	13	Bach	23	player	enc.t6	2	outcome.recorded	1	false	pc	pc	Flame Lance	npc.mancudgel	"[""npc.mancudgel""]"	[24]	false
+Cliff	9	22	9	Cliff	22	player	enc.t5	1	outcome.recorded	2	true	pc	pc	Wake Cut	mon.husk_slimes_2	"[""mon.husk_slimes_2""]"	[25]	false
+Cliff	9	22	9	Cliff	22	player	enc.t5	1	outcome.recorded	3	false	hostile	mon.husk_slimes_1	Corroding touch	pc	"[""pc""]"	[3]	false
+Cliff	9	22	9	Cliff	22	player	enc.t5	1	outcome.recorded	4	false	hostile	mon.husk_slimes_2	Corroding touch	pc	"[""pc""]"	[3]	false
+Cliff	11	25	11	Cliff	25	player	enc.t5	2	outcome.recorded	1	false	pc	pc	Cleave	mon.husk_slimes_1	"[""mon.husk_slimes_2"",""mon.husk_slimes_1""]"	[23,22]	false
+Cliff	11	25	11	Cliff	25	player	enc.t5	2	outcome.recorded	2	false	hostile	mon.husk_slimes_1	Corroding touch	pc	"[""pc""]"	[5]	false
+Cliff	13	28	13	Cliff	28	player	enc.t5	3	outcome.recorded	1	false	pc	pc	Basic Attack	mon.husk_slimes_1	"[""mon.husk_slimes_1""]"	[19]	false
+Cliff	25	43	25	Cliff	43	player	enc.t12	0	outcome.recorded	1	true	pc	pc	Wake Cut	mon.crscree_adder_1	"[""mon.crscree_adder_1""]"	[35]	true
+Cliff	25	43	25	Cliff	43	player	enc.t12	1	outcome.recorded	2	false	hostile	mon.crscree_adder_1	Bite	pc	"[""pc""]"	[16]	false
+Cliff	27	46	27	Cliff	46	player	enc.t12	1	outcome.recorded	1	false	pc	pc	Basic Attack	mon.crscree_adder_1	"[""mon.crscree_adder_1""]"	[18]	false
+Cliff	77	110	77	Cliff	110	player	enc.t34	1	outcome.recorded	2	true	pc	pc	Wake Cut	mon.groove_serpent	"[""mon.groove_serpent""]"	[27]	false
+Cliff	77	110	77	Cliff	110	player	enc.t34	1	outcome.recorded	4	false	ally	npc.personeel_woman	Bare-Handed Blow	mon.groove_serpent	"[""mon.groove_serpent""]"	[6]	false
+Cliff	77	110	77	Cliff	110	player	enc.t34	1	outcome.recorded	6	false	ally	npc.ewan_birtwhistle	Bare-Handed Blow	mon.groove_serpent	"[""mon.groove_serpent""]"	[6]	false
+Cliff	77	110	77	Cliff	110	player	enc.t34	2	outcome.recorded	7	false	hostile	mon.groove_serpent	Bite	npc.ewan_birtwhistle	"[""npc.ewan_birtwhistle""]"	[18]	false
+Cliff	79	113	79	Cliff	113	player	enc.t34	2	outcome.recorded	1	false	pc	pc	Wake Cut	mon.groove_serpent	"[""mon.groove_serpent""]"	[31]	false
+Ford	11	21	11	Ford	21	player	enc.t6	1	outcome.recorded	2	true	pc	pc	Flame Lance	npc.bandit_road_1	"[""npc.bandit_road_1""]"	[42]	false
+Ford	13	26	13	Ford	26	player	enc.t6	2	outcome.recorded	1	false	pc	pc	Flame Lance	npc.bandit_road_1	"[""npc.bandit_road_1""]"	[30]	false
+Ford	15	29	15	Ford	29	player	enc.t6	3	outcome.recorded	1	false	pc	pc	Flame Lance	npc.bandit_road_1	"[""npc.bandit_road_1""]"	[35]	false
+Rain	31	35	31	Rain	35	player	enc.t16	1	outcome.recorded	2	true	pc	pc	Charge	mon.monwallow_boar	"[""mon.monwallow_boar""]"	[17]	false
+Rain	31	35	31	Rain	35	player	enc.t16	2	outcome.recorded	3	false	hostile	mon.monwallow_boar	Gore	pc	"[""pc""]"	[27]	false
+Rain	33	38	33	Rain	38	player	enc.t16	3	outcome.recorded	2	false	hostile	mon.monwallow_boar	Gore	pc	"[""pc""]"	[28]	false
+Rain	35	41	35	Rain	41	player	enc.t16	4	outcome.recorded	2	false	hostile	mon.monwallow_boar	Gore	pc	"[""pc""]"	[26]	false
+Sedge	51	80	51	Sedge	80	player	enc.t26	1	outcome.recorded	1	true	hostile	mon.foray.25	Magical discharge	pc	"[""pc""]"	[41]	false
+Sedge	51	80	51	Sedge	80	player	enc.t26	1	outcome.recorded	2	false	hostile	mon.foray.25_2	Magical discharge	pc	"[""pc""]"	[37]	false
+Sedge	51	80	51	Sedge	80	player	enc.t26	1	outcome.recorded	4	false	ally	npc.foray.25	Lester's Guarded Arcane Bolt	mon.foray.25	"[""mon.foray.25""]"	[48]	false
+Sedge	51	80	51	Sedge	80	player	enc.t26	1	outcome.recorded	5	false	pc	pc	Arcane Wave	mon.foray.25	"[""mon.foray.25"",""mon.foray.25_2""]"	[8,11]	false
+Sedge	51	80	51	Sedge	80	player	enc.t26	2	outcome.recorded	7	false	hostile	mon.foray.25	Magical discharge	pc	"[""pc""]"	[32]	false

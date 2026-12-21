@@ -1,0 +1,7 @@
+id	name	kind	M	S	at	last	status
+npc.jory	Jory	npc	12	13	loc.ashbridge_march.mossback_rise.the_mill_by_the_ford	19	alive
+npc.nils	Nils	npc	14	17	loc.ashbridge_march.mossback_rise.the_mill_by_the_ford	19	alive
+mon.horse		creature	16	18	loc.ashbridge_march.mossback_rise.the_mill_by_the_ford	19	alive
+npc.hedden	Hedden	npc	22	24	loc.ashbridge_march.mossback_rise.heddens_pens	40	alive
+mon.creratter		creature	26	28	loc.ashbridge_march.mossback_rise.heddens_pens	40	alive
+mon.monwallow_boar		creature	28	29	loc.ashbridge_march.mossback_rise.heddens_pens	40	alive

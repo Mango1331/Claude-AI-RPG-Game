@@ -1,0 +1,13 @@
+id	name	kind	M	S	at	last	status
+mon.shingle_crawlers		creature	6	18	loc.slatefold.writers_bank	87	alive
+mon.slate_crow		creature	6	18	loc.slatefold.writers_bank	87	alive
+mon.snail_tablet		creature	8	19	loc.slatefold.writers_bank	17	alive
+mon.freshwater_mussel		creature	12	21	loc.slatefold.writers_bank	17	alive
+npc.eira_kemble	Eira Kemble	npc	20	28	loc.slatefold.writers_bank.slate_slab_row_upriver	90	alive
+mon.heron_shallows		creature	20	28	loc.slatefold.writers_bank.slate_slab_row_upriver	53	alive
+npc.silke	Silke	npc	44	48	loc.slatefold.writers_bank.second_slab_down_the_row	90	alive
+npc.tudor	Tudor	npc	44	48	loc.slatefold.writers_bank.second_slab_down_the_row	90	alive
+npc.letia	Letia	npc	44	48	loc.slatefold.writers_bank.second_slab_down_the_row	77	alive
+mon.crgreat_slate_crawler		creature	62	63	loc.slatefold.writers_bank.the_low_room_behind_the_west_door	63	alive
+npc.hildthelm	Hildthelm	npc	66	65	loc.slatefold.writers_bank.the_long_low_vault_under_the_bank	71	alive
+npc.coletta_furlong	Coletta Furlong	npc	88	100	loc.slatefold.writers_bank.third_college	90	alive

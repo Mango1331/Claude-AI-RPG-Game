@@ -1,0 +1,12 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.caelreth	loc.glassmere.verge	public roadside verge outside Glassmere	start
+6	18	640	realm.caelreth	loc.slatefold.writers_bank	Writer’s Bank	atlas
+18	27	655	realm.caelreth	loc.slatefold.writers_bank.slate_slab_row_upriver	Slate slab row upriver	reply
+26	33	675	realm.caelreth	loc.slatefold.writers_bank.the_broken_slab	the broken slab	reply
+32	40	702	realm.caelreth	loc.slatefold.writers_bank.slate_slab_row_upriver	Slate slab row upriver	reply
+40	46	719	realm.caelreth	loc.slatefold.writers_bank.second_slab_down_the_row	Second slab down the row	reply
+54	57	734	realm.caelreth	loc.slatefold.writers_bank.the_landing_below_the_steps	the landing below the steps	reply
+58	61	752	realm.caelreth	loc.slatefold.writers_bank.the_low_room_behind_the_west_door	the low room behind the west door	reply
+64	64	767	realm.caelreth	loc.slatefold.writers_bank.the_long_low_vault_under_the_bank	the long low vault under the bank	reply
+72	77	797	realm.caelreth	loc.slatefold.writers_bank	Writer’s Bank	atlas
+88	100	812	realm.caelreth	loc.slatefold.writers_bank.third_college	Third College	reply

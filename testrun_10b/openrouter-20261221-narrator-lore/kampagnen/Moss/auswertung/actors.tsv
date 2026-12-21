@@ -1,0 +1,9 @@
+id	name	kind	M	S	at	last	status
+mon.addersmossback_1		creature	6	8	loc.ashbridge_march.mossback_rise	11	alive
+mon.addersmossback_2		creature	6	8	loc.ashbridge_march.mossback_rise	11	alive
+mon.hebden_collie		creature	12	13	loc.ashbridge_march.mossback_rise.drovers_cottage	29	alive
+npc.jolenta_hebden	Jolenta Hebden	npc	12	13	loc.ashbridge_march.mossback_rise.drovers_cottage	29	alive
+npc.seward_spratt	Seward Spratt	npc	24	22	loc.ashbridge_march.mossback_rise.drovers_cottage	29	alive
+npc.isaac_spratt	Isaac Spratt	npc	26	23	loc.ashbridge_march.mossback_rise.drovers_cottage	29	alive
+npc.guthlac_wragg	Guthlac Wragg	npc	30	29	loc.ashbridge_march.mossback_rise.tannery_down_the_run_off	34	alive
+mon.mongreat_adder		creature	32	30	loc.ashbridge_march.mossback_rise.tannery_down_the_run_off	34	alive

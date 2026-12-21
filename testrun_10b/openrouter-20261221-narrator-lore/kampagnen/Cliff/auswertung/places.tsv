@@ -1,0 +1,12 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	realm.duskreach	Duskreach	realm		content	start	dusk	Duskreach	34		false
+0	0	loc.ashbridge.verge	public roadside verge outside Ashbridge	site	loc.ashbridge	content	start	dusk-04a	Miller’s Run	0		false
+5	16	loc.ashbridge_march	Ashbridge March	region	realm.duskreach	engine	atlas	dusk-04	Ashbridge March		visited	false
+5	16	loc.ashbridge_march.plover_reach	Plover Reach	wilderness	loc.ashbridge_march	engine	atlas	dusk-04c	Plover Reach	6	visited	false
+18	36	loc.ashbridge_march.mossback_rise	Mossback Rise	wilderness	loc.ashbridge_march	reply	atlas	dusk-04d	Mossback Rise	22	visited	false
+18	36	loc.two_dark_waters	Two Dark Waters	wilderness	realm.duskreach	reply	atlas	dusk-09c	Two Dark Waters	38	visited	false
+38	65	loc.two_dark_waters.reed_thatched_turf_walled_hut	Reed-thatched turf-walled hut	site	loc.two_dark_waters	reply	reply			40	visited	false
+48	70	loc.raft_shallows	Raft Shallows	wilderness	realm.duskreach	reply	atlas	dusk-12a	Raft Shallows	54	visited	false
+56	80	loc.raft_shallows.shed_at_the_raft_shallows	shed at the Raft Shallows	site	loc.raft_shallows	reply	reply			70	visited	false
+58	83	loc.long_fen	Long Fen	region	realm.duskreach	reply	atlas	dusk-12	Long Fen	62	visited	false
+64	89	loc.long_fen.pale_island	pale island	site	loc.long_fen	reply	reply				reported	false

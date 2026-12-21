@@ -1,0 +1,6 @@
+Sedge/tape true 81 26 {
+  inputs: 26,
+  replies: 21,
+  state: '4fd953e0575b9dfea68742cc0a37bafea8eea7f76141358493778b27d8c18ef0'
+}
+Sedge/auswertung true 53 messages 0 invalid prefixes { calls: 141, tokens: 649139, usd: 0.036738632 }

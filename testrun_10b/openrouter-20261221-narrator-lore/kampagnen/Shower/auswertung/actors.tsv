@@ -1,0 +1,11 @@
+id	name	kind	M	S	at	last	status
+mon.river_boars_rise_1		creature	6	8	loc.ashbridge_march.mossback_rise	9	alive
+mon.river_boars_rise_2		creature	6	8	loc.ashbridge_march.mossback_rise	9	alive
+mon.river_boars_rise_3		creature	6	8	loc.ashbridge_march.mossback_rise	9	alive
+mon.monscree_adder		creature	8	9	loc.ashbridge_march.mossback_rise	17	alive
+mon.monred_kite_summit		creature	8	9	loc.ashbridge_march.mossback_rise	9	alive
+npc.jory_hebden	Jory Hebden	npc	12	11	loc.ashbridge_march.mossback_rise.ring_of_stones_on_the_mossback_rise_summit	36	alive
+mon.bess_lurcher		creature	12	11	loc.ashbridge_march.mossback_rise.ring_of_stones_on_the_mossback_rise_summit	17	alive
+mon.creaturebess		creature	20	19	loc.jorys_blackthorn_hedge	25	alive
+npc.mother_yeadon	Mother Yeadon	npc	28	26	loc.ashbridge.yeadons_house	36	alive
+npc.skin_buyer		npc	34	31	loc.ashbridge.broken_spear	36	alive

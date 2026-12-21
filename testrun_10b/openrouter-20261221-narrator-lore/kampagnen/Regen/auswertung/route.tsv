@@ -1,0 +1,6 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	start
+6	8	605	realm.duskreach	loc.ashbridge_march.mossback_rise	Mossback Rise	atlas
+10	10	665	realm.duskreach	loc.first_shelf_of_mossback_rise	First Shelf of Mossback Rise	reply
+12	13	725	realm.duskreach	loc.ashbridge_march	Ashbridge March	atlas
+22	23	800	realm.duskreach	loc.ashbridge_march.plover_reach.head_farm	head farm	reply

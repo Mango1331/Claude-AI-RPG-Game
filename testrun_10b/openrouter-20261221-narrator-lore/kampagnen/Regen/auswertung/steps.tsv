@@ -1,0 +1,45 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1	1	click	Choose Warrior				9226	6070	0.000000000	
+2		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				1890	101	0.000000000	
+3		click	Charge 8 STA · ENGAGED · Offensive / Utility				1986	201	0.000000000	
+4	3	click	Send selection				2487	200	0.000000000	
+5		click	Atlas				2343	202	0.000000000	
+6		click	Mossback Rise				1970	203	0.000000000	
+7		click	Plan journey · Mossback Rise · 65 min				4555	2723	0.000000000	
+8	5	click	Send action				30373	101	0.001468656	narrator,extract
+9	7	text	I leave the boars to their mud and take the narrow uphill path through the wall. I keep my boots on solid ground above the scree.				63481	17548	0.002137176	plan,narrator,extract
+10	9	text	I climb to the First Shelf of Mossback Rise and pause there for a view of the valley.				39781	6066	0.002037562	plan,narrator,extract
+11		click	Show all travel options on the map				6575	4614	0.000000000	
+12		click	Ashbridge March 60 Min.				6313	3950	0.000000000	
+13	11	click	Send action				45049	4096	0.001787434	narrator,extract
+14	13	text	I tell the woman shelling peas about the boars by the runoff. "Do those carts go to Plover Reach? I could use a lift."				68205	9706	0.002827632	plan,narrator,extract,extract
+15	15	text	"The head farm suits me, Stroud. I can push at the ford." I offer him the three gold for the ride.				19574	4604	0.001710978	plan,narrator,extract
+16		click	Payment pending				6224	3480	0.000000000	
+17		click	Review…				2469	205	0.000000000	
+18	17	click	Pay				4972	307	0.000000000	
+19		click	Dismiss				6886	3937	0.000000000	
+20	19	text	I climb onto the sacks and ride with Stroud toward the head farm in Plover Reach.				75131	212	0.003385630	plan,narrator,extract,extract
+21		click	Show all travel options on the map				8601	5570	0.000000000	
+22		click	head farm 75 Min.				6920	3765	0.000000000	
+23	21	click	Send action				27488	317	0.001410552	narrator,extract
+24	23	text	"Afternoon. Did Stroud bring the salt? I can give you a hand with the threshing in exchange for some bread and water."				47326	5832	0.002163450	plan,narrator,extract
+25	25	text	"Alaric. Rest that shoulder, Tegan." I set my shield against the beam, take up the flail and thresh until the next break.				47396	6820	0.002333638	plan,narrator,extract
+26		click	Inventory				7483	4073	0.000000000	
+27		click	Nearby				6608	3703	0.000000000	
+28	27	click	Pick up				9742	3726	0.000000000	
+29	29	text	I brush off the chaff and join Eldreda and Tegan at the table. "Thank you for the meal." I break the bread and drink a little beer.				52724	4397	0.001942480	plan,narrator,extract
+30	31	text	"For the scenery, actually. I climbed the Rise this morning, saw the valley below and thought I would walk it. Back to Ashbridge by dark, I hope."				34925	6601	0.001916536	plan,narrator,extract
+31		click	Inventory				8247	4686	0.000000000	
+32		click	Details & actions				10493	6650	0.000000000	
+33		click	Close				7053	3475	0.000000000	
+34		click	Off hand · Empty				3492	207	0.000000000	
+35		click	Close and discard changes				7586	4594	0.000000000	
+36		click	Back to stage				3323	331	0.000000000	
+37	33	text	I thank them for their hospitality and strap my shield back onto my left arm for the road.				39525	207	0.002262926	plan,narrator,extract
+38		click	Inventory				7846	5256	0.000000000	
+39		click	Nearby				9507	7115	0.000000000	
+40		click	Close				9543	6527	0.000000000	
+41		click	Back to stage				2902	307	0.000000000	
+42	35	text	I take the bread and cheese bundle Eldreda offered for the road and slip Ben a crumb of bread. "I will stay on the road. Thank you."				68274	206	0.003037092	plan,narrator,extract,extract
+43		click	Inventory				7060	4011	0.000000000	
+44		stop					5327	3153	0.000000000	

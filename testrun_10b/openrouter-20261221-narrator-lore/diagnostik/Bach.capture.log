@@ -1,0 +1,6 @@
+Bach/tape true 49 16 {
+  inputs: 16,
+  replies: 13,
+  state: '1a688ff04bc53fdd0b04d2c06dffdd9e80a5f2c43ac47a85b48d0c1ad037ea72'
+}
+Bach/auswertung true 33 messages 0 invalid prefixes { calls: 83, tokens: 430624, usd: 0.023245946 }

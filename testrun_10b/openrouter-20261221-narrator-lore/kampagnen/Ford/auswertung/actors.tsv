@@ -1,0 +1,6 @@
+id	name	kind	M	S	at	last	status
+npc.bandit_road_1		npc	8	13	loc.alderwatch.umland	19	dead
+npc.beal	Beal	npc	20	39	loc.alderwatch.umland.coopers_yard	33	alive
+npc.gethin		npc	26	47	loc.alderwatch.umland.coopers_yard	31	alive
+npc.serjeant_salter	Serjeant Salter	npc	26	47	loc.alderwatch.umland.coopers_yard	31	alive
+npc.dead_roadman		npc	30	56	loc.alderwatch.umland.coopers_yard	33	dead

@@ -1,0 +1,4 @@
+[st-isolated] smoke campaign_current: node tools/st_live/run_c.mjs (1 switches) → /workspace/we/pilot/st/out/2026-12-21T06-41-49-086Z/campaign_current
+[st-isolated] campaign_current: FAILED 81/82 (failed: noPageErrors) – exit 1 – /workspace/we/pilot/st/out/2026-12-21T06-41-49-086Z/campaign_current/run.log
+[st-isolated] report: /workspace/we/pilot/st/out/2026-12-21T06-41-49-086Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: FAILED

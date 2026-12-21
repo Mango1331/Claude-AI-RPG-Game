@@ -1,0 +1,5 @@
+M	S	minute	realm	id	place	source
+0	0	540	realm.duskreach	loc.ashbridge.verge	public roadside verge outside Ashbridge	start
+6	8	605	realm.duskreach	loc.ashbridge_march.mossback_rise	Mossback Rise	atlas
+12	14	685	realm.duskreach	loc.the_marches.abandoned_toll_post	abandoned toll post	reply
+30	31	700	realm.duskreach	loc.the_marches.harrow_beacon	Harrow Beacon	reply

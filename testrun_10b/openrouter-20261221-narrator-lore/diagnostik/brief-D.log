@@ -1,0 +1,11 @@
+✔ P · narrator receives local hunting opportunities without a danger roll or a state change (50.076468ms)
+✔ P · only at the destination and never on top of a PULSE incident, a fight or an unknown route (0.861901ms)
+✔ C · the optional voice follows risk, actual signs and revisits, without changing travel or exposing a secret (24.419136ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 922.245639

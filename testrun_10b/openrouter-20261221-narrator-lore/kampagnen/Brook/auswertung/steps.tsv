@@ -1,0 +1,36 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				5831	3936	0.000000000	
+2	1	click	Choose Mage				2424	101	0.000000000	
+3		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				5174	3424	0.000000000	
+4		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire				1783	101	0.000000000	
+5	3	click	Send selection				2200	201	0.000000000	
+6		click	Show all travel options on the map				4456	2711	0.000000000	
+7		click	Alderwatch countryside				4614	3014	0.000000000	
+8		click	Plan journey 30 Min.				4688	3012	0.000000000	
+9		click	Narrate journey				10482	8789	0.000000000	
+10	5	click	Send action				15925	234	0.001068770	narrator,extract
+11	7	text	That smell gets the better of me. I leave the road and stroll down the track toward the riverside sheds, humming to the rhythm of the press.				54287	7867	0.002028458	plan,narrator,extract
+12	9	text	I motion the boy back under the roof. "Can you call the other press hands over?" From beside the pulp heap I shout, "Where exactly is your leg caught?"				53117	8254	0.002310676	plan,narrator,extract
+13	11	text	I whisper, "Watch the water for me." Keeping the barrels and sheds between me and the alders, I slip around the back for a side view under the trees.				43168	5108	0.002023472	plan,narrator,extract
+14	13	text	I open my runebook. "Dagan! Send for the watch. And you, by the roots! What were you cutting boughs with? Show us the tool so we can prise you free."				48849	5935	0.002260622	plan,narrator,extract
+15		click	Present · 6				4836	2728	0.000000000	
+16		click	Talk				6770	4485	0.000000000	
+17	15	text	"Enough to see your friends. They can come out and help you if that leg is really stuck. Or you can all walk away upriver before the watch gets here."				41414	202	0.002477608	plan,narrator,extract
+18	17	text	"Agreed. Across the river, away from the boy." I close the book, keep my place with a finger and gesture the men behind the barrels.				75698	4312	0.003127472	plan,narrator,extract,extract
+19	19	text	I shut my book properly. "Alaric. I came down here for the smell of apples. Could I buy a cup of fresh juice while we wait for the watch?"				26900	10226	0.001778508	plan,narrator,extract
+20		click	Offer · Press Hand				8122	4161	0.000000000	
+21		click	More · cup of fresh apple juice, first run of the morning				6817	3619	0.000000000	
+22	21	click	Buy · 3 Gold				40037	3075	0.001479386	narrator,extract
+23		click	Dismiss				9698	6137	0.000000000	
+24	23	text	I tell the watchman about the sham snare and point upriver. "Three men. Brass buckle on the bait, thin line and a wrapped bundle on the other two."				39502	372	0.002251254	plan,narrator,extract
+25	25	text	I take a long drink and ask the press hand quietly, "A fourth? I thought the fellow in the good coat was the one faking the injury. Did I miss someone?"				39378	6686	0.002304380	plan,narrator,extract
+26		click	Inventory				17808	13863	0.000000000	
+27		click	Back to stage				7178	3598	0.000000000	
+28		click	Payment pending				3060	305	0.000000000	
+29		click	Close book				8634	5597	0.000000000	
+30	27	text	I set my empty cup by the press. "Just the one I paid for, thanks. Good luck, all of you." I take the orchard track back to the main road.				32416	683	0.001950908	plan,narrator,extract
+31		click	Show all travel options on the map				6887	3842	0.000000000	
+32		click	Alderwatch 45 Min.				8275	5087	0.000000000	
+33		click	Narrate journey				5718	3127	0.000000000	
+34	29	click	Send action				30889	406	0.001357528	narrator,extract
+35		stop					5683	3242	0.000000000	

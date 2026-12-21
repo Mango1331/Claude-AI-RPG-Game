@@ -1,0 +1,6 @@
+River/tape true 44 15 {
+  inputs: 15,
+  replies: 12,
+  state: 'f9bb49bb707e9ac7ccece4933672cbf4b9e6ac8d6195a8809163577d369ef169'
+}
+River/auswertung true 31 messages 0 invalid prefixes { calls: 81, tokens: 392370, usd: 0.024137300000000004 }

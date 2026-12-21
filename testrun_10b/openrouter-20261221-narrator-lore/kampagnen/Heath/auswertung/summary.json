@@ -1,0 +1,236 @@
+{
+ "campaign": "275c2aef-6c2e-4342-bc60-c47aed98aa38",
+ "complete": true,
+ "steps": 36,
+ "local": 21,
+ "inputs": 17,
+ "elapsedMs": 657533,
+ "text": 11,
+ "ui": 24,
+ "issues": [
+  {
+   "step": 10,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 15,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 16,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 19,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 31,
+   "action": "click",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 32,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 36,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 145513
+  },
+  "narrator": {
+   "calls": 11,
+   "tokens": 67830,
+   "usd": 0.0038731060000000003,
+   "ms": 107492
+  },
+  "extract": {
+   "calls": 11,
+   "tokens": 146740,
+   "usd": 0.00963404,
+   "ms": 194297
+  },
+  "plan": {
+   "calls": 12,
+   "tokens": 171993,
+   "usd": 0.0077256220000000006,
+   "ms": 50014
+  },
+  "party_decision": {
+   "calls": 2,
+   "tokens": 644,
+   "usd": 0.000049626,
+   "ms": 3315
+  }
+ },
+ "totals": {
+  "calls": 72,
+  "tokens": 387207,
+  "usd": 0.021282393999999996
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 13,
+  "creation.class_selected": 1,
+  "outcome.recorded": 13,
+  "creation.completed": 1,
+  "cmd.interpreted": 11,
+  "place.created": 5,
+  "intent.set": 6,
+  "cmd.resolved": 9,
+  "pulse.rolled": 10,
+  "scene.moved": 4,
+  "place.updated": 6,
+  "time.advanced": 5,
+  "entity.created": 11,
+  "scene.entered": 13,
+  "entity.updated": 31,
+  "memory.recorded": 17,
+  "pulse.outcome": 11,
+  "extract.applied": 11,
+  "check.recorded": 1,
+  "object.created": 4,
+  "fact.asserted": 16,
+  "scene.position": 5,
+  "delta.rejected": 8,
+  "thread.set": 12,
+  "scene.tactical": 5,
+  "knowledge.gained": 6,
+  "scene.awareness": 1,
+  "party.agreement": 2,
+  "party.member": 2,
+  "entity.sheet_set": 2,
+  "item.equipped": 2,
+  "scene.left": 1
+ },
+ "revision": "055c5ebc314ec22058e2ef99c8520547b7af4a017b187f4c8c9e14885e98206d",
+ "state": "4ac3f23b02978ee9e7c217f319408dca98f2786c2b3cac8de5684da9a4123cc8",
+ "raw": true,
+ "messages": 35,
+ "eventsMessages": 26,
+ "eventTotal": 246,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 700
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.duskreach",
+  "sheet": {
+   "level": 1,
+   "class": "warrior",
+   "stats": {
+    "STR": 6,
+    "VIT": 6,
+    "AGI": 5,
+    "INT": 5,
+    "PER": 5,
+    "WIL": 5
+   },
+   "skills": {
+    "warrior.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.cleave": {
+     "prof": 1,
+     "pp": 0
+    },
+    "warrior.charge": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "weapon": "starter_arming_sword",
+    "armor": "starter_ring_mail",
+    "offhand": "starter_shield"
+   },
+   "inventory": {
+    "small_pouch": 1
+   },
+   "gold": 50,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 85,
+   "mp": 60,
+   "sta": 100
+  }
+ },
+ "scene": {
+  "location": "realm.duskreach",
+  "place": "Harrow Beacon",
+  "at": "loc.the_marches.harrow_beacon",
+  "present": [
+   "pc",
+   "npc.hobart_eckley",
+   "npc.bertilde",
+   "npc.harrow_sergeant",
+   "npc.kellan_yardley"
+  ],
+  "positions": {
+   "npc.hobart_eckley": {
+    "band": "SHORT",
+    "cover": "none"
+   },
+   "npc.bertilde": {
+    "band": "SHORT",
+    "cover": "none"
+   }
+  },
+  "awareness": {},
+  "concealed": [],
+  "history": [
+   "loc.ashbridge.verge",
+   "loc.ashbridge_march.mossback_rise",
+   "loc.the_marches",
+   "loc.the_marches.abandoned_toll_post"
+  ],
+  "since": {
+   "npc.hobart_eckley": 11,
+   "npc.bertilde": 11,
+   "npc.harrow_sergeant": 11,
+   "npc.kellan_yardley": 13
+  },
+  "relevant": [
+   "npc.harrow_sergeant",
+   "npc.kellan_yardley"
+  ],
+  "threats": []
+ }
+}

@@ -1,0 +1,237 @@
+{
+ "campaign": "a8428418-1a3b-4fac-a81e-1f1f45febb8d",
+ "complete": true,
+ "steps": 54,
+ "local": 42,
+ "inputs": 15,
+ "elapsedMs": 958378,
+ "text": 11,
+ "ui": 42,
+ "issues": [
+  {
+   "step": 13,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 24,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 28,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 31,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 32,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 35,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 41,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 48,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  },
+  {
+   "step": 52,
+   "action": "text",
+   "reasons": [
+    "delta.rejected"
+   ]
+  }
+ ],
+ "quests": [],
+ "byRole": {
+  "player": {
+   "calls": 54,
+   "tokens": 0,
+   "usd": 0,
+   "ms": 277126
+  },
+  "narrator": {
+   "calls": 12,
+   "tokens": 72913,
+   "usd": 0.00427066,
+   "ms": 103048
+  },
+  "extract": {
+   "calls": 15,
+   "tokens": 193393,
+   "usd": 0.014861010000000001,
+   "ms": 336178
+  },
+  "plan": {
+   "calls": 10,
+   "tokens": 141477,
+   "usd": 0.006256908,
+   "ms": 47280
+  }
+ },
+ "totals": {
+  "calls": 91,
+  "tokens": 407783,
+  "usd": 0.025388578000000002
+ },
+ "events": {
+  "campaign.started": 1,
+  "turn.begun": 14,
+  "creation.class_selected": 1,
+  "outcome.recorded": 14,
+  "creation.completed": 1,
+  "cmd.interpreted": 12,
+  "cmd.resolved": 8,
+  "pulse.rolled": 6,
+  "scene.moved": 4,
+  "time.advanced": 6,
+  "entity.created": 15,
+  "scene.entered": 16,
+  "scene.tactical": 3,
+  "fact.asserted": 16,
+  "scene.awareness": 6,
+  "thread.set": 11,
+  "knowledge.gained": 10,
+  "memory.recorded": 21,
+  "pulse.outcome": 12,
+  "extract.applied": 12,
+  "item.equipped": 2,
+  "item.changed": 2,
+  "delta.rejected": 16,
+  "scene.position": 4,
+  "entity.updated": 39,
+  "scene.left": 1,
+  "entity.sheet_set": 1,
+  "combat.intent": 1,
+  "place.created": 23,
+  "place.updated": 9,
+  "intent.set": 4,
+  "claim.created": 3
+ },
+ "revision": "24844fe5e9851c5f31ae237ff4a81ab865656912836174f1522004a59c405ada",
+ "state": "1c2d6cb81ccd9c0de41260342b04b5709e7ef458d64dddb359e765601e58c4ce",
+ "raw": true,
+ "messages": 31,
+ "eventsMessages": 28,
+ "eventTotal": 294,
+ "issuesByPrefix": [],
+ "atlasCount": 1955,
+ "clock": {
+  "minute": 683
+ },
+ "pc": {
+  "id": "pc",
+  "kind": "pc",
+  "name": "Alaric",
+  "full_name": "Alaric Red",
+  "race": "Human",
+  "age": 18,
+  "origin": "Earth",
+  "descriptors": [
+   "alaric",
+   "stranger",
+   "traveler"
+  ],
+  "status": "alive",
+  "location": "realm.valedorn_crown",
+  "sheet": {
+   "level": 1,
+   "class": "mage",
+   "stats": {
+    "STR": 5,
+    "VIT": 5,
+    "AGI": 5,
+    "INT": 6,
+    "PER": 5,
+    "WIL": 6
+   },
+   "skills": {
+    "mage.basic_attack": {
+     "prof": 1,
+     "pp": 0
+    },
+    "mage.arcane_wave": {
+     "prof": 1,
+     "pp": 0
+    },
+    "mage.flame_lance": {
+     "prof": 1,
+     "pp": 0
+    }
+   },
+   "equipment": {
+    "clothing": "simple_travelers_clothes",
+    "armor": "starter_light_robes",
+    "weapon": "starter_runebook"
+   },
+   "inventory": {
+    "small_pouch": 1
+   },
+   "gold": 50,
+   "xp": 0,
+   "free_points": 0,
+   "hp": 80,
+   "mp": 72,
+   "sta": 100
+  }
+ },
+ "scene": {
+  "location": "realm.valedorn_crown",
+  "place": "mill bridge",
+  "at": "loc.alderwatch.umland.mill_bridge",
+  "present": [
+   "pc",
+   "npc.miller",
+   "npc.goose_girl",
+   "npc.edric_tallow",
+   "npc.colby"
+  ],
+  "positions": {},
+  "awareness": {},
+  "concealed": [],
+  "history": [
+   "loc.alderwatch.verge",
+   "loc.alderwatch.umland",
+   "loc.alderwatch.umland.mill_bridge",
+   "loc.alderwatch.marns_yard"
+  ],
+  "since": {
+   "npc.miller": 14,
+   "npc.goose_girl": 14,
+   "npc.edric_tallow": 14,
+   "npc.colby": 14
+  },
+  "relevant": [],
+  "threats": []
+ }
+}

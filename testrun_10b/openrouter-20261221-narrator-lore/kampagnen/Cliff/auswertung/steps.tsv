@@ -1,0 +1,131 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Hairstyle · Braid				7021	3835	0.000000000	
+2		click	Hair color · Silver				3347	404	0.000000000	
+3		click	Eye color · Gray				2970	304	0.000000000	
+4		click	Clothing · Petrol				2357	101	0.000000000	
+5		click	Armor · Bronze				2802	305	0.000000000	
+6	1	click	Choose Warrior				5336	326	0.000000000	
+7		click	Long Measure Longsword, empty offhand and light armor. Cut at short range or close in behind a spell guard.				6505	4386	0.000000000	
+8		click	Wake Cut 8 STA · SHORT · Physical / Ranged				2566	301	0.000000000	
+9		click	Cleave 10 STA · ENGAGED · Physical / Area · Area				6338	3768	0.000000000	
+10	3	click	Send selection				5629	306	0.000000000	
+11		click	Show all travel options on the map				6224	2636	0.000000000	
+12		click	Sickle Pools				6535	4044	0.000000000	
+13		click	Plover Reach				5923	3383	0.000000000	
+14		click	Plan journey · Plover Reach · 70 min				6410	3039	0.000000000	
+15		click	Narrate journey				5714	3344	0.000000000	
+16	5	click	Send action				32189	309	0.001029220	narrator,extract
+17	7	text	I draw my sword and step between the white strip and the standing grain. "I heard you! Anything I should know before cutting into these?"				57509	5744	0.001998432	plan,narrator,extract
+18		click	Husk Slime B Awareness unclear				7101	4340	0.000000000	
+19		click	Mark target				5343	308	0.000000000	
+20		click	Wake Cut				3826	203	0.000000000	
+21		click	Move closer + attack				7196	4137	0.000000000	
+22	9	click	Send action				24915	304	0.000000000	
+23		click	Cleave				8356	4985	0.000000000	
+24		click	Husk Slime A Spotted Alaric Enemy HP 36/36				3479	305	0.000000000	
+25	11	click	Send action				13571	305	0.000046970	comment
+26		click	Basic Attack				8289	5687	0.000000000	
+27		click	Husk Slime A Spotted Alaric Enemy HP 14/36 Target · Effect				3113	229	0.000000000	
+28	13	click	Send action				15264	235	0.000000000	
+29		click	Assign 5 points				10360	6695	0.000000000	
+30		click	Agility increase				2904	304	0.000000000	
+31		click	Agility increase				3322	303	0.000000000	
+32		click	Agility increase				2879	307	0.000000000	
+33		click	Agility increase				2899	203	0.000000000	
+34		click	Strength increase				3374	201	0.000000000	
+35	15	click	Assign points				6248	412	0.000000000	
+36	17	text	"Thanks for the tip. Alaric, by the way. I have all day to walk. For a fine view of the Greywater, would you go by Mossback Rise or Two Dark Waters?"				47274	8304	0.001833880	plan,narrator,extract
+37	19	text	I give the lad a little salute with the blade, wipe it dry and sheathe it. I walk to the river behind the hamlet and wash the stinging marks off my arm.				57207	4728	0.002032432	plan,narrator,extract
+38		click	Show all travel options on the map				8990	5574	0.000000000	
+39		click	Mossback Rise 95 Min.				6289	2989	0.000000000	
+40		click	Arrive quietly				6406	3649	0.000000000	
+41	21	click	Send action				32546	329	0.001147694	narrator,extract
+42	23	text	I give the shedding snake a wide berth. Keeping low, I lean out over the eastern ledge and see what might have drawn that smell of old meat.				68534	6962	0.001912170	plan,narrator,extract
+43	25	text	I leave the smaller snake alone. I creep down to the lower shelf, draw my longsword and strike the big striped adder with Wake Cut.				42081	4701	0.001794192	plan,narrator,extract
+44		click	Basic Attack				31553	28653	0.000000000	
+45		click	Scree Adder A Spotted Alaric Enemy HP 9/44 Target · Effect				2630	208	0.000000000	
+46	27	click	Send action				10992	204	0.000000000	
+47		click	Assign 5 points				7740	4981	0.000000000	
+48		click	Endurance increase				2513	206	0.000000000	
+49		click	Endurance increase				2546	304	0.000000000	
+50		click	Strength increase				2330	102	0.000000000	
+51		click	Strength increase				2577	303	0.000000000	
+52		click	Strength increase				2683	204	0.000000000	
+53	29	click	Assign points				3617	202	0.000000000	
+54		click	Rest				10124	7834	0.000000000	
+55		choose	Rest duration	2			7106	5126	0.000000000	
+56	31	click	Start rest				3259	202	0.000000000	
+57		click	Show all travel options on the map				5618	3462	0.000000000	
+58		click	Two Dark Waters				7501	5021	0.000000000	
+59		click	Plan journey 180 Min.				6425	3869	0.000000000	
+60		click	Arrive quietly				2536	201	0.000000000	
+61	33	click	Send action				27978	111	0.001019044	narrator,extract
+62	35	text	I stay clear of the loose rock and work my way along the near lip, trying to skirt the slide by crossing the stable shoulder above it.				32077	11145	0.001543662	plan,narrator,extract
+63		click	Continue to Two Dark Waters · reported only · remaining 72 Min. · arrive ≈ Day 1, 17:09 (afternoon)				6862	3443	0.000000000	
+64		click	Arrive quietly				2184	203	0.000000000	
+65	37	click	Send action				26175	204	0.001198718	narrator,extract
+66	39	text	I step onto the road and walk up to the hut. "Hello, friend. A weary walker here. Is there room for one more by that fire?" I knock twice.				51704	5663	0.001973342	plan,narrator,extract
+67	41	text	"Alaric. A snake got me up on the Rise. I can split wood and mind a smoking fire while you clean fish, if that earns me a bit of supper and a corner."				36736	7894	0.001776238	plan,narrator,extract
+68	43	text	I take the logs outside, split them along the grain and stack them by the door. Back at the hearth I feed the coals green sedge in small pinches.				54699	6780	0.002074342	plan,narrator,extract
+69	45	text	I hold my arm steady for Wenna. Over supper I ask, "Two charcoal arrows facing opposite ways, up on the slide. One small, one bold. Seen them before?"				60086	10902	0.002108860	plan,narrator,extract
+70	47	text	"I went up for the view. Now I fancy walking by the water to Raft Shallows. You ever sell eels that way? Company would be welcome in the morning."				65551	5899	0.002197178	plan,narrator,extract
+71		click	Wenna eel-fisher, smoking split eels at the hut hearth				9477	7029	0.000000000	
+72	49	click	Invite				7998	308	0.000026454	party_decision
+73		click	Rest				5821	3227	0.000000000	
+74		choose	Rest duration	3			7097	4246	0.000000000	
+75	51	click	Start rest				4976	101	0.000000000	
+76		click	Show all travel options on the map				7530	4714	0.000000000	
+77		click	Raft Shallows 160 Min.				6815	4249	0.000000000	
+78		click	Arrive quietly				2638	307	0.000000000	
+79	53	click	Send action				49456	202	0.001748626	narrator,extract
+80	55	text	I set down the basket and cup my hands. "Dakin Smallwood! Wenna has brought you the best eels on the Greywater!" I listen for an answer.				103701	12096	0.002919508	plan,narrator,extract,extract
+81		click	Ewan Birtwhistle traveller				12588	9676	0.000000000	
+82		click	Talk				6817	4377	0.000000000	
+83	57	text	"Just bringing him his eels, Ewan. You went the other way earlier. What turned you back? Is there a dry path to where that horn was sounding?"				108860	4663	0.002266204	plan,narrator,extract
+84		click	Ewan Birtwhistle traveller				6178	3655	0.000000000	
+85	59	click	Invite				5231	101	0.000021004	party_decision
+86		click	Show all travel options on the map				7049	4774	0.000000000	
+87		click	Long Fen 80 Min.				5607	3518	0.000000000	
+88	61	click	Send action				93297	201	0.002711188	narrator,extract,extract
+89	63	text	I sign to Wenna and Ewan to help me ease the punt free without splashing. I try to paddle silently with my hands to intercept Dakin and pull him aboard.				109272	5470	0.003629036	plan,plan,narrator,extract,extract
+90	65	text	I paddle Dakin back to Ewan and beach the punt softly in the reeds. Once on shore I stay perfectly still, watching the empty raft and the pale island.				54437	5643	0.002047388	plan,narrator,extract
+91		click	Present · 3				7474	4934	0.000000000	
+92		click	Dakin Nearby				5228	3143	0.000000000	
+93	67	click	Invite				10501	4335	0.000027628	party_decision
+94		click	Show all travel options on the map				5109	2900	0.000000000	
+95		click	pale island				6767	4740	0.000000000	
+96		click	Previous view				7691	5344	0.000000000	
+97		click	More (5)				3807	205	0.000000000	
+98		click	shed at the Raft Shallows 95 Min.				7149	3952	0.000000000	
+99	69	click	Send action				50643	201	0.001628140	narrator,extract
+100	71	text	I help Dakin in and check the salt-barrel shelf for our basket. "May as well settle up for those eels while we catch our breath. Fair price, Dakin."				87256	5343	0.002428996	plan,narrator,extract
+101	73	text	I quietly draw my sword and follow the two sets of muddy prints around the back of the shed. I motion everyone to keep well clear of the water.				84054	14543	0.002493188	plan,narrator,extract
+102		click	Show all travel options on the map				7273	4481	0.000000000	
+103		click	Close book				8613	6010	0.000000000	
+104	75	text	I leave the trembling mats alone. With Wenna and Ewan I hurry uphill beside that fresh groove towards the horn, keeping to firm ground above it.				88420	410	0.002913256	plan,narrator,extract,extract
+105		click	Eel-Thing A Awareness unclear				7246	4294	0.000000000	
+106		click	Mark target				2925	301	0.000000000	
+107		click	Wake Cut				3732	204	0.000000000	
+108		click	Move closer + attack				6535	3583	0.000000000	
+109		click	Narrate round				2526	204	0.000000000	
+110	77	click	Send action				64694	204	0.001421848	narrator,extract
+111		click	Wake Cut				13683	8609	0.000000000	
+112		click	Eel-Thing A Spotted Alaric Enemy HP 21/60 Target · Effect				3893	202	0.000000000	
+113	79	click	Send action				29622	202	0.000999152	forge,narrator,extract
+114		click	Review growth				7901	4390	0.000000000	
+115		click	Accept…				7357	3939	0.000000000	
+116	81	click	Yes, select				8047	2642	0.000000000	
+117		click	Dismiss				10171	6906	0.000000000	
+118		click	5 Points				3495	204	0.000000000	
+119		click	Agility increase				3080	204	0.000000000	
+120		click	Agility increase				3200	201	0.000000000	
+121		click	Agility increase				3289	201	0.000000000	
+122		click	Perception increase				3069	104	0.000000000	
+123		click	Perception increase				3621	301	0.000000000	
+124	83	click	Assign points				5023	206	0.000000000	
+125	85	text	I press clean cloth from my sleeve to Ewan’s wound and ask Wenna to help Ilse. "Morten, can we get everyone back to the shed over dry ground?"				57925	6303	0.002213728	plan,narrator,extract
+126	87	text	"Lean on me, Ewan. Up and over, all of us." I support him along the high ridge with Wenna and the Lockwoods, going the long way back to Dakin at the shed.				46827	7671	0.002136734	plan,narrator,extract
+127		click	Rest				21584	18958	0.000000000	
+128		choose	Rest duration	2			10029	7841	0.000000000	
+129	89	click	Start rest				5231	102	0.000000000	
+130		stop					8866	6226	0.000000000	

@@ -1,0 +1,45 @@
+S	M	action	choice	value	next	note	ms	decision_ms	usd	roles
+1		click	Mage Basic Attack · INT · WIL				80105	77716	0.000000000	
+2	1	click	Choose Mage				4173	202	0.000000000	
+3		click	Arcane Wave 14 MP · MEDIUM · Magical / Area · Area				4790	2835	0.000000000	
+4		click	Flame Lance 16 MP · LONG · Magical / Projectile / Fire				2364	306	0.000000000	
+5	3	click	Send selection				3706	208	0.000000000	
+6		click	Show all travel options on the map				5580	3390	0.000000000	
+7		click	Alderwatch countryside				2247	203	0.000000000	
+8		click	Plan journey 30 Min.				2370	203	0.000000000	
+9		click	Narrate journey				2027	101	0.000000000	
+10	5	click	Send action				16582	219	0.000839894	narrator,extract
+11		click	Cider Vole A Unaware				12616	9956	0.000000000	
+12	7	text	I walk up to the gate, keeping clear of the apples. "Good morning," I say softly. "Is the sack for the windfalls or the fellow eating them?"				33528	6580	0.001644750	plan,narrator,extract
+13		click	Poacher				6973	4190	0.000000000	
+14		click	Talk				7648	5109	0.000000000	
+15	9	text	I turn to face the man by the hedge, runebook ready. "Hold there, hands in sight! Who is hurt down by the water?"				38696	302	0.002063378	plan,narrator,extract
+16	11	text	"Alaric. A passerby who thought someone needed help." I lower my book. "Leave the doe be. Take your wire with you so nobody really does hurt an ankle."				38785	6808	0.001863056	plan,narrator,extract
+17		click	Wilmot Beckett press-master				8026	5921	0.000000000	
+18		click	Talk				6956	4788	0.000000000	
+19	13	text	"Cider sounds lovely, Wilmot. Mind if I help fill that sack? We should warn your folk about the wire before they go near the alders."				28959	101	0.001910802	plan,narrator,extract
+20		click	Dog A Awareness unclear				7643	4832	0.000000000	
+21	15	text	I crouch well away from the snare, pat my knee and hold out a hand for the hook. "Here, clever dog! Let the little thief finish breakfast."				66183	4476	0.002784118	plan,narrator,extract,extract
+22		click	Show all travel options on the map				7301	5008	0.000000000	
+23		click	the press house 15 Min.				7429	5349	0.000000000	
+24		click	Narrate journey				5360	3351	0.000000000	
+25	17	click	Send action				54331	202	0.002117690	narrator,extract,extract
+26		click	Emmot's Father				8058	5949	0.000000000	
+27		click	Talk				6407	4054	0.000000000	
+28	19	text	"Two, Jory and his brother, along the hedge into the rows. Let the reeve deal with them. Where do you want me for the crush?" I roll up my sleeves.				63068	303	0.002813002	plan,narrator,extract,extract
+29	21	text	I put down the rake and wipe my sticky hands. "Jory called him brother himself. Show the reeve that wire. Wilmot, is that first draw ready yet?"				56084	7311	0.002043052	plan,narrator,extract
+30		click	Rest				9098	5393	0.000000000	
+31		choose	Rest duration	1			6816	3791	0.000000000	
+32	23	click	Wait				8648	2695	0.000000000	
+33	25	text	I point out to Rannoch where the two vanished among the orchard rows. Then I stroll over to Wilmot by the screw for my promised taste.				55530	5837	0.002098846	plan,narrator,extract
+34		click	People				8893	4471	0.000000000	
+35		click	Known & remembered				7193	4098	0.000000000	
+36		click	Close book				11008	6934	0.000000000	
+37		click	Show all travel options on the map				4642	607	0.000000000	
+38		click	Alderwatch 45 Min.				7403	4406	0.000000000	
+39		click	Narrate journey				6298	3044	0.000000000	
+40	27	click	Send action				48540	310	0.001202028	narrator,extract
+41		click	Warden				7467	3791	0.000000000	
+42		click	Talk				8798	5124	0.000000000	
+43	29	text	"Alaric, back from the orchards. Please warn folk about wire by the alders near the press. Wilmot Beckett found it. I saw Jory Metcalfe leaving there."				67328	308	0.002756684	plan,narrator,extract,extract
+44		stop					9833	6074	0.000000000	

@@ -1,0 +1,10 @@
+run	M	S	fight	foe	name	rank	level	type	maxHp	dungeonRole	initial	defeated	deathEvent	helperOnly	escaped	bornM	bornS	source	why	bornPulse	bornTurnPulse	firstLivingPresentM	site	population
+Rain	31	35	enc.t16	mon.monwallow_boar	Great Boar A	F	7	normal	108		True	False	False	False	False	28	29	narration		closed	closed	28		
+Bach	11	19	enc.t6	npc.mancudgel	Bandit	F	4	normal	110		True	False	False	False	False	8	11	narration		open.danger	open.danger	8		
+Ford	11	21	enc.t6	npc.bandit_road_1	Bandit	F	2	normal	100		True	True	True	False	False	8	13	narration		open.danger	open.danger	8		
+Cliff	9	22	enc.t5	mon.husk_slimes_2	Husk Slime B	F	1	normal	36		True	True	True	False	False	6	16	narration		open.trace	open.trace	6		
+Cliff	9	22	enc.t5	mon.husk_slimes_1	Husk Slime A	F	1	normal	36		True	True	True	False	False	6	16	narration		open.trace	open.trace	6		
+Cliff	25	43	enc.t12	mon.crscree_adder_1	Scree Adder A	F	7	normal	44		True	True	True	False	False	22	41	narration		closed	closed	22		
+Cliff	77	110	enc.t34	mon.groove_serpent	Eel-Thing A	F	3	normal	60		True	True	True	False	False	76	104	narration		closed	closed	76		
+Sedge	51	80	enc.t26	mon.foray.25	Bough Spirit A	F	11	normal	120		True	False	False	False	False	49	72	engine	wild hunt	absent	not rolled	49		loc.alder_vale.boar_mantle#bough spirit
+Sedge	51	80	enc.t26	mon.foray.25_2	Bough Spirit B	F	8	normal	96		True	False	False	False	False	49	72	engine	wild hunt	absent	not rolled	49		loc.alder_vale.boar_mantle#bough spirit

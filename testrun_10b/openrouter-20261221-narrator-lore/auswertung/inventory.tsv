@@ -1,0 +1,30 @@
+run	M	S	label	key	was	change	now	material	rank	source
+Regen	27	28	Starter Shield	obj.t25.starter_shield	0	1	1			"{""turn"":12,""how"":""dropped"",""item"":""starter_shield""}"
+Regen	33	37	Starter Shield	obj.t25.starter_shield	1	-1	0			"{""turn"":12,""how"":""dropped"",""item"":""starter_shield""}"
+Regen	35	42	bread and cheese bundle	obj.t34.bread_and_cheese_bundle	0	1	1			"{""turn"":16,""how"":""story""}"
+Bach	27	41	mug of local cider	obj.t27.mug_of_local_cider	0	1	1			"{""turn"":14,""how"":""bought"",""from"":""npc.innkeeper_1"",""offer"":""offer.t26.1"",""paid_each"":1}"
+Bach	29	45	mug of local cider	obj.t27.mug_of_local_cider	1	-1	0			"{""turn"":14,""how"":""bought"",""from"":""npc.innkeeper_1"",""offer"":""offer.t26.1"",""paid_each"":1}"
+Shower	7	9	shed snake skin	obj.t8.shed_snake_skin	0	1	1			"{""turn"":4,""how"":""taken""}"
+Shower	15	16	shed snake skin	obj.t8.shed_snake_skin	1	-1	0			"{""turn"":4,""how"":""taken""}"
+Ford	15	29	Long knife	obj.loot.enc_t6.npc_bandit_road_1.1	0	1	1		F	"{""turn"":8,""how"":""loot"",""encounter"":""enc.t6""}"
+Ford	27	52	Long knife	obj.loot.enc_t6.npc_bandit_road_1.1	1	-1	0		F	"{""turn"":8,""how"":""loot"",""encounter"":""enc.t6""}"
+Hazel	3	11	standard_arrow	standard_arrow	0	20	20			
+Hazel	9	20	wedge-shaped pebble	obj.t10.wedge_shaped_pebble	0	1	1			"{""turn"":5,""how"":""taken""}"
+Hazel	13	22	bronze seal strip	obj.t12.bronze_seal_strip	0	1	1			"{""turn"":6,""how"":""story""}"
+Hazel	13	22	standard_arrow	standard_arrow	20	-1	19			
+Hazel	23	31	half-finished rubbing	obj.t18.half_finished_rubbing	0	1	1			"{""turn"":9,""how"":""story""}"
+Hazel	23	31	chalk stick	obj.t24.chalk_stick	0	1	1			"{""turn"":12,""how"":""story""}"
+Hazel	39	46	bronze seal strip	obj.t12.bronze_seal_strip	1	-1	0			"{""turn"":6,""how"":""story""}"
+Hazel	69	74	chalk stick	obj.t24.chalk_stick	1	-1	0			"{""turn"":12,""how"":""story""}"
+Hazel	77	86	half-finished rubbing	obj.t18.half_finished_rubbing	1	-1	0			"{""turn"":9,""how"":""story""}"
+Cliff	13	28	F-Rank Husk Slime Gel	obj.loot.husk_slime.gel.f	0	3	3	gel	F	"{""turn"":7,""how"":""loot"",""encounter"":""enc.t5""}"
+Cliff	27	46	F-Rank Scree Adder Fang	obj.loot.scree_adder.fang.f	0	1	1	fang	F	"{""turn"":13,""how"":""loot"",""encounter"":""enc.t12""}"
+Cliff	27	46	F-Rank Scree Adder Skin	obj.loot.scree_adder.skin.f	0	1	1	skin	F	"{""turn"":13,""how"":""loot"",""encounter"":""enc.t12""}"
+Cliff	27	46	F-Rank Scree Adder Venom Sac	obj.loot.scree_adder.venom.f	0	1	1	venom	F	"{""turn"":13,""how"":""loot"",""encounter"":""enc.t12""}"
+Cliff	79	113	F-Rank Eel-thing Scale	obj.loot.eel_thing.scale.f	0	4	4	scale	F	"{""turn"":35,""how"":""loot"",""encounter"":""enc.t34""}"
+Cliff	79	113	F-Rank Eel-thing Tooth	obj.loot.eel_thing.tooth.f	0	1	1	tooth	F	"{""turn"":35,""how"":""loot"",""encounter"":""enc.t34""}"
+Sedge	33	38	horn taper-case	obj.t32.horn_taper_case	0	1	1			"{""turn"":16,""how"":""story""}"
+Sedge	37	50	horn taper-case	obj.t32.horn_taper_case	1	-1	0			"{""turn"":16,""how"":""story""}"
+Sedge	45	64	iron ring and rusted chain	obj.t44.iron_ring_and_rusted_chain	0	1	1			"{""turn"":22,""how"":""story""}"
+Grove	7	13	starter_runebook	starter_runebook	0	1	1			
+Grove	21	38	starter_runebook	starter_runebook	1	-1	0			

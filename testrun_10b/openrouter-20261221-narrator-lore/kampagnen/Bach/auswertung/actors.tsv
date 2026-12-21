@@ -1,0 +1,6 @@
+id	name	kind	M	S	at	last	status
+mon.cider_vole		creature	6	10	loc.alderwatch.umland	23	alive
+npc.mancudgel		npc	8	11	loc.alderwatch.umland	16	alive
+mon.heron		creature	20	29	loc.alderwatch.umland.the_gravel_bars	23	alive
+npc.innkeeper_1		npc	26	37	loc.alder_vale.pippin_banks.the_village_inn	32	alive
+npc.carter_near		npc	30	45	loc.alder_vale.pippin_banks.the_village_inn	32	alive

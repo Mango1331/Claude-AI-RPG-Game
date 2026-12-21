@@ -1,0 +1,2568 @@
+{
+  "journals": [
+    {
+      "run": "Cliff",
+      "name": "tape.jsonl.gz.raw.jsonl.receipts.gz",
+      "sha256": "5ce4c1925f813bebf9717cc526609882bb7939d1e32e9e2f4de55dc993d69cd3"
+    },
+    {
+      "run": "Grove",
+      "name": "tape.jsonl.gz.raw.jsonl.receipts.gz",
+      "sha256": "0c1ffa80cba2cd55255bd7208c908af007649b92a0cefed7a90585791a35621d"
+    },
+    {
+      "run": "Heath",
+      "name": "tape.jsonl.gz.raw.jsonl.receipts.gz",
+      "sha256": "52f1087a4e178a8b954aeff2acfef8c4e8b07c437708cf3d63fd6e1e9b4495e9"
+    },
+    {
+      "run": "Sedge",
+      "name": "tape.jsonl.gz.raw.jsonl.receipts.gz",
+      "sha256": "0181b8958bd68b5b2d8527b59242c8cd45e8c03a2a57604f62bae2aebad33087"
+    }
+  ],
+  "references": {
+    "Avereth Narrator V4.json": "4d92e8666f26520b059e58116b1208d393cd6e4b72a8938fcab620676a878811",
+    "Avereth_Narrator_Contract_v4.txt": "9243b52b91e6b94b9916b1640e9a327c9408b7a3096b0283a04399253f30b92b",
+    "Avereth_World_Lore_v0.15.json": "2bb5ee279f7f464f7ee74025c35b4033c8dbde3693afa55f239599a4fc3468b2"
+  },
+  "user": "Alaric",
+  "markers": {
+    "engine": "^\\[AVERETH ENGINE\\b|^TRAVEL THIS TURN —",
+    "style": "^AVERETH NARRATOR\\b.*STYLE",
+    "card": "^AVERETH RPG\\b.*NARRATOR CONTRACT|^Contract revision:",
+    "lore": "^AVERETH — (?:WORLD IDENTITY|CANON AND GENERATIVE SPACE)",
+    "chat_start": "^\\[Start a new Chat\\]",
+    "final": "^OUTPUT FORMAT \\(final instruction\\)"
+  },
+  "overrides": {},
+  "engine_cues": {
+    "no_new": "Nobody new in this reply attacks Alaric or takes his coin or things",
+    "exception": "Exception he sought himself:",
+    "one_group": "Someone new in this reply attacks Alaric only as the ONE hostile group",
+    "attacks_possible": "Real NPC attacks and ambushes remain possible",
+    "envelope": "^WORLD ENVELOPE\\b",
+    "wild": "^WILD COUNTRY\\b",
+    "population": "^ESTABLISHED WORLD POPULATIONS\\b",
+    "outdoor": "^OUTDOOR DANGER\\b",
+    "local": "^LOCAL SETTING\\b",
+    "settlement": "^SETTLEMENT LIFE\\b",
+    "dungeon": "^DUNGEON —",
+    "goes": "^TRAVEL THIS TURN — GOES\\b",
+    "no_route": "^TRAVEL THIS TURN — no booked route",
+    "road": "^THE ROAD\\b",
+    "road_quiet": "^THE ROAD [^\\n]*(?:is uneventful:|Quiet journey\\.)",
+    "no_visits": "No visits or discoveries en route",
+    "no_stop": "a sound, a shadow or a track without consequence",
+    "arrival": "^ON ARRIVAL ONLY\\b",
+    "pulse_line": "^PULSE\\b",
+    "road_pulse": "^THE ROAD [^\\n]*\\bPULSE\\b",
+    "hint": "^IF IT FITS\\b",
+    "search": "^SEARCH RESOLUTION\\b",
+    "fixed_find": "Show this exact find[^\\n]*No extra arrivals, movement, rewards or attacks",
+    "free_help": "^FREE HELP\\b",
+    "actions": "^PLAYER ACTIONS\\b",
+    "hud": "INPUT MODE: HUD",
+    "open_decision": "^OPEN DECISION\\b",
+    "combat_gap": "^COMBAT SINCE THE LAST REPLY\\b",
+    "combat_beat": "^COMBAT BEAT\\b",
+    "corrections": "^CORRECTIONS\\b"
+  },
+  "custom_system_cues": {},
+  "roles": {
+    "comment": {
+      "count": 1,
+      "models": {
+        "z-ai/glm-5.3-flash": 1
+      },
+      "provider": {
+        "Wafer": 1
+      },
+      "finish": {
+        "stop": 1
+      },
+      "empty": 0,
+      "layouts": {
+        "system,user": 1
+      },
+      "chains": {
+        "player>comment": 1
+      },
+      "settings": {
+        "{\"max_tokens\":220,\"reasoning_effort\":\"low\",\"temperature\":0.8}": 1
+      },
+      "cues": {},
+      "ms": {
+        "n": 1,
+        "sum": 1657,
+        "min": 1657,
+        "p50": 1657,
+        "p90": 1657,
+        "max": 1657
+      },
+      "input": {
+        "n": 1,
+        "sum": 413,
+        "min": 413,
+        "p50": 413,
+        "p90": 413,
+        "max": 413
+      },
+      "output": {
+        "n": 1,
+        "sum": 161,
+        "min": 161,
+        "p50": 161,
+        "p90": 161,
+        "max": 161
+      },
+      "chars": {
+        "n": 1,
+        "sum": 1485,
+        "min": 1485,
+        "p50": 1485,
+        "p90": 1485,
+        "max": 1485
+      },
+      "system_chars": {
+        "n": 1,
+        "sum": 640,
+        "min": 640,
+        "p50": 640,
+        "p90": 640,
+        "max": 640
+      },
+      "engine_chars": {},
+      "history_chars": {},
+      "usd": {
+        "n": 1,
+        "sum": 4.697e-05,
+        "min": 4.697e-05,
+        "p50": 4.697e-05,
+        "p90": 4.697e-05,
+        "max": 4.697e-05
+      }
+    },
+    "extract": {
+      "count": 82,
+      "models": {
+        "z-ai/glm-5.3-flash": 82
+      },
+      "provider": {
+        "Wafer": 82
+      },
+      "finish": {
+        "length": 11,
+        "stop": 71
+      },
+      "empty": 9,
+      "layouts": {
+        "system,user": 73,
+        "system,user,user": 9
+      },
+      "chains": {
+        "player>forge>narrator>extract": 1,
+        "player>narrator>extract": 19,
+        "player>narrator>extract>extract": 4,
+        "player>plan>narrator>extract": 41,
+        "player>plan>narrator>extract>extract": 12,
+        "player>plan>plan>narrator>extract": 3,
+        "player>plan>plan>narrator>extract>extract": 2
+      },
+      "settings": {
+        "{\"max_tokens\":4000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 73,
+        "{\"max_tokens\":6000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 9
+      },
+      "cues": {},
+      "ms": {
+        "n": 82,
+        "sum": 1746825,
+        "min": 3896,
+        "p50": 20811.5,
+        "p90": 32488,
+        "max": 86052
+      },
+      "input": {
+        "n": 82,
+        "sum": 857822,
+        "min": 4388,
+        "p50": 11105.0,
+        "p90": 11671,
+        "max": 12098
+      },
+      "output": {
+        "n": 82,
+        "sum": 205225,
+        "min": 315,
+        "p50": 2610.5,
+        "p90": 4000,
+        "max": 5296
+      },
+      "chars": {
+        "n": 82,
+        "sum": 3527375,
+        "min": 17379,
+        "p50": 45737.5,
+        "p90": 47739,
+        "max": 49267
+      },
+      "system_chars": {
+        "n": 82,
+        "sum": 2951646,
+        "min": 11384,
+        "p50": 39030.0,
+        "p90": 39030,
+        "max": 39030
+      },
+      "engine_chars": {},
+      "history_chars": {},
+      "usd": {
+        "n": 82,
+        "sum": 0.073075748,
+        "min": 0.000507346,
+        "p50": 0.000846858,
+        "p90": 0.001186278,
+        "max": 0.001230714
+      }
+    },
+    "forge": {
+      "count": 1,
+      "models": {
+        "z-ai/glm-5.3-flash": 1
+      },
+      "provider": {
+        "Wafer": 1
+      },
+      "finish": {
+        "stop": 1
+      },
+      "empty": 0,
+      "layouts": {
+        "system,user": 1
+      },
+      "chains": {
+        "player>forge>narrator>extract": 1
+      },
+      "settings": {
+        "{\"max_tokens\":1500,\"reasoning_effort\":\"low\",\"temperature\":0.6}": 1
+      },
+      "cues": {},
+      "ms": {
+        "n": 1,
+        "sum": 2259,
+        "min": 2259,
+        "p50": 2259,
+        "p90": 2259,
+        "max": 2259
+      },
+      "input": {
+        "n": 1,
+        "sum": 295,
+        "min": 295,
+        "p50": 295,
+        "p90": 295,
+        "max": 295
+      },
+      "output": {
+        "n": 1,
+        "sum": 87,
+        "min": 87,
+        "p50": 87,
+        "p90": 87,
+        "max": 87
+      },
+      "chars": {
+        "n": 1,
+        "sum": 1208,
+        "min": 1208,
+        "p50": 1208,
+        "p90": 1208,
+        "max": 1208
+      },
+      "system_chars": {
+        "n": 1,
+        "sum": 798,
+        "min": 798,
+        "p50": 798,
+        "p90": 798,
+        "max": 798
+      },
+      "engine_chars": {},
+      "history_chars": {},
+      "usd": {
+        "n": 1,
+        "sum": 2.8398e-05,
+        "min": 2.8398e-05,
+        "p50": 2.8398e-05,
+        "p90": 2.8398e-05,
+        "max": 2.8398e-05
+      }
+    },
+    "narrator": {
+      "count": 73,
+      "models": {
+        "z-ai/glm-5.3-flash": 73
+      },
+      "provider": {
+        "Wafer": 73
+      },
+      "finish": {
+        "stop": 73
+      },
+      "empty": 0,
+      "layouts": {
+        "system,system,system,system,assistant,user,assistant,user,assistant,user,assistant,user,system,system": 4,
+        "system,system,system,system,assistant,user,assistant,user,assistant,user,system,system": 4,
+        "system,system,system,system,assistant,user,assistant,user,system,system": 4,
+        "system,system,system,system,assistant,user,system,system": 4,
+        "system,system,system,system,user,assistant,user,assistant,user,assistant,user,system,system": 57
+      },
+      "chains": {
+        "player>forge>narrator>extract": 1,
+        "player>narrator>extract": 19,
+        "player>narrator>extract>extract": 2,
+        "player>plan>narrator>extract": 41,
+        "player>plan>narrator>extract>extract": 6,
+        "player>plan>plan>narrator>extract": 3,
+        "player>plan>plan>narrator>extract>extract": 1
+      },
+      "settings": {
+        "{\"frequency_penalty\":0,\"max_tokens\":4096,\"presence_penalty\":0,\"reasoning_effort\":\"low\",\"temperature\":0.9,\"top_p\":0.95}": 73
+      },
+      "cues": {
+        "actions": 68,
+        "combat_beat": 1,
+        "combat_gap": 2,
+        "corrections": 32,
+        "envelope": 71,
+        "exception": 1,
+        "fixed_find": 2,
+        "free_help": 67,
+        "goes": 22,
+        "hint": 6,
+        "hud": 22,
+        "local": 71,
+        "no_new": 67,
+        "no_route": 48,
+        "no_stop": 21,
+        "no_visits": 9,
+        "one_group": 1,
+        "outdoor": 63,
+        "population": 47,
+        "pulse_line": 6,
+        "road": 16,
+        "road_pulse": 4,
+        "road_quiet": 11,
+        "search": 9,
+        "settlement": 6,
+        "wild": 8
+      },
+      "ms": {
+        "n": 73,
+        "sum": 843868,
+        "min": 3023,
+        "p50": 9162,
+        "p90": 18139,
+        "max": 45235
+      },
+      "input": {
+        "n": 73,
+        "sum": 418791,
+        "min": 4076,
+        "p50": 5737,
+        "p90": 6846,
+        "max": 7433
+      },
+      "output": {
+        "n": 73,
+        "sum": 65868,
+        "min": 332,
+        "p50": 709,
+        "p90": 1517,
+        "max": 3338
+      },
+      "chars": {
+        "n": 73,
+        "sum": 1860016,
+        "min": 18888,
+        "p50": 25580,
+        "p90": 29134,
+        "max": 31671
+      },
+      "system_chars": {
+        "n": 73,
+        "sum": 1573905,
+        "min": 17096,
+        "p50": 21386,
+        "p90": 24440,
+        "max": 27475
+      },
+      "engine_chars": {
+        "n": 73,
+        "sum": 615353,
+        "min": 4208,
+        "p50": 8419,
+        "p90": 11112,
+        "max": 14573
+      },
+      "history_chars": {
+        "n": 73,
+        "sum": 278127,
+        "min": 170,
+        "p50": 4077,
+        "p90": 4712,
+        "max": 6173
+      },
+      "usd": {
+        "n": 73,
+        "sum": 0.029638086,
+        "min": 0.000242,
+        "p50": 0.00037426,
+        "p90": 0.000531094,
+        "max": 0.000879716
+      }
+    },
+    "party_decision": {
+      "count": 5,
+      "models": {
+        "z-ai/glm-5.3-flash": 5
+      },
+      "provider": {
+        "Wafer": 5
+      },
+      "finish": {
+        "stop": 5
+      },
+      "empty": 0,
+      "layouts": {
+        "system,user": 5
+      },
+      "chains": {
+        "player>party_decision": 3,
+        "player>party_decision>party_decision": 2
+      },
+      "settings": {
+        "{\"max_tokens\":200,\"reasoning_effort\":\"low\",\"temperature\":0.3}": 5
+      },
+      "cues": {},
+      "ms": {
+        "n": 5,
+        "sum": 9276,
+        "min": 991,
+        "p50": 2025,
+        "p90": 2945,
+        "max": 2945
+      },
+      "input": {
+        "n": 5,
+        "sum": 1220,
+        "min": 214,
+        "p50": 246,
+        "p90": 275,
+        "max": 275
+      },
+      "output": {
+        "n": 5,
+        "sum": 400,
+        "min": 58,
+        "p50": 81,
+        "p90": 102,
+        "max": 102
+      },
+      "chars": {
+        "n": 5,
+        "sum": 5101,
+        "min": 923,
+        "p50": 1019,
+        "p90": 1134,
+        "max": 1134
+      },
+      "system_chars": {
+        "n": 5,
+        "sum": 2845,
+        "min": 569,
+        "p50": 569,
+        "p90": 569,
+        "max": 569
+      },
+      "engine_chars": {},
+      "history_chars": {},
+      "usd": {
+        "n": 5,
+        "sum": 0.000124712,
+        "min": 2.1004e-05,
+        "p50": 2.6454e-05,
+        "p90": 2.7628e-05,
+        "max": 2.7628e-05
+      }
+    },
+    "plan": {
+      "count": 59,
+      "models": {
+        "z-ai/glm-5.3-flash": 59
+      },
+      "provider": {
+        "Wafer": 59
+      },
+      "finish": {
+        "stop": 59
+      },
+      "empty": 0,
+      "layouts": {
+        "system,user": 54,
+        "system,user,assistant,user": 5
+      },
+      "chains": {
+        "player>plan": 2,
+        "player>plan>narrator>extract": 41,
+        "player>plan>narrator>extract>extract": 6,
+        "player>plan>plan": 2,
+        "player>plan>plan>narrator>extract": 6,
+        "player>plan>plan>narrator>extract>extract": 2
+      },
+      "settings": {
+        "{\"max_tokens\":2000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 59
+      },
+      "cues": {},
+      "ms": {
+        "n": 59,
+        "sum": 233236,
+        "min": 976,
+        "p50": 3384,
+        "p90": 8624,
+        "max": 14416
+      },
+      "input": {
+        "n": 59,
+        "sum": 829699,
+        "min": 13449,
+        "p50": 13969,
+        "p90": 14518,
+        "max": 15050
+      },
+      "output": {
+        "n": 59,
+        "sum": 20032,
+        "min": 25,
+        "p50": 287,
+        "p90": 777,
+        "max": 1562
+      },
+      "chars": {
+        "n": 59,
+        "sum": 3296849,
+        "min": 53742,
+        "p50": 55545,
+        "p90": 57564,
+        "max": 59289
+      },
+      "system_chars": {
+        "n": 59,
+        "sum": 3039615,
+        "min": 51299,
+        "p50": 51299,
+        "p90": 51798,
+        "max": 51798
+      },
+      "engine_chars": {},
+      "history_chars": {},
+      "usd": {
+        "n": 59,
+        "sum": 0.037814142,
+        "min": 0.000568354,
+        "p50": 0.000628418,
+        "p90": 0.000720248,
+        "max": 0.000884846
+      }
+    },
+    "player": {
+      "count": 301,
+      "models": {
+        "local/codex": 301
+      },
+      "provider": {
+        "local": 301
+      },
+      "finish": {
+        "stop": 301
+      },
+      "empty": 0,
+      "layouts": {
+        "system,user": 301
+      },
+      "chains": {
+        "player": 220,
+        "player>comment": 1,
+        "player>forge>narrator>extract": 1,
+        "player>narrator>extract": 19,
+        "player>narrator>extract>extract": 2,
+        "player>party_decision": 3,
+        "player>party_decision>party_decision": 1,
+        "player>plan": 2,
+        "player>plan>narrator>extract": 41,
+        "player>plan>narrator>extract>extract": 6,
+        "player>plan>plan": 1,
+        "player>plan>plan>narrator>extract": 3,
+        "player>plan>plan>narrator>extract>extract": 1
+      },
+      "settings": {
+        "{\"max_tokens\":450,\"response_format\":{\"type\":\"json_object\"},\"temperature\":0.8}": 301
+      },
+      "cues": {},
+      "ms": {
+        "n": 301,
+        "sum": 1228997,
+        "min": 101,
+        "p50": 3736,
+        "p90": 7270,
+        "max": 78267
+      },
+      "input": {
+        "n": 301,
+        "sum": 0,
+        "min": 0,
+        "p50": 0,
+        "p90": 0,
+        "max": 0
+      },
+      "output": {
+        "n": 301,
+        "sum": 0,
+        "min": 0,
+        "p50": 0,
+        "p90": 0,
+        "max": 0
+      },
+      "chars": {
+        "n": 301,
+        "sum": 3643681,
+        "min": 6998,
+        "p50": 12203,
+        "p90": 13900,
+        "max": 15464
+      },
+      "system_chars": {
+        "n": 301,
+        "sum": 1383833,
+        "min": 4594,
+        "p50": 4600,
+        "p90": 4600,
+        "max": 4643
+      },
+      "engine_chars": {},
+      "history_chars": {},
+      "usd": {
+        "n": 301,
+        "sum": 0,
+        "min": 0,
+        "p50": 0,
+        "p90": 0,
+        "max": 0
+      }
+    }
+  },
+  "runs": {
+    "Cliff": {
+      "comment": {
+        "count": 1,
+        "models": {
+          "z-ai/glm-5.3-flash": 1
+        },
+        "provider": {
+          "Wafer": 1
+        },
+        "finish": {
+          "stop": 1
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 1
+        },
+        "chains": {
+          "player>comment": 1
+        },
+        "settings": {
+          "{\"max_tokens\":220,\"reasoning_effort\":\"low\",\"temperature\":0.8}": 1
+        },
+        "cues": {},
+        "ms": {
+          "n": 1,
+          "sum": 1657,
+          "min": 1657,
+          "p50": 1657,
+          "p90": 1657,
+          "max": 1657
+        },
+        "input": {
+          "n": 1,
+          "sum": 413,
+          "min": 413,
+          "p50": 413,
+          "p90": 413,
+          "max": 413
+        },
+        "output": {
+          "n": 1,
+          "sum": 161,
+          "min": 161,
+          "p50": 161,
+          "p90": 161,
+          "max": 161
+        },
+        "chars": {
+          "n": 1,
+          "sum": 1485,
+          "min": 1485,
+          "p50": 1485,
+          "p90": 1485,
+          "max": 1485
+        },
+        "system_chars": {
+          "n": 1,
+          "sum": 640,
+          "min": 640,
+          "p50": 640,
+          "p90": 640,
+          "max": 640
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 1,
+          "sum": 4.697e-05,
+          "min": 4.697e-05,
+          "p50": 4.697e-05,
+          "p90": 4.697e-05,
+          "max": 4.697e-05
+        }
+      },
+      "extract": {
+        "count": 33,
+        "models": {
+          "z-ai/glm-5.3-flash": 33
+        },
+        "provider": {
+          "Wafer": 33
+        },
+        "finish": {
+          "length": 5,
+          "stop": 28
+        },
+        "empty": 4,
+        "layouts": {
+          "system,user": 29,
+          "system,user,user": 4
+        },
+        "chains": {
+          "player>forge>narrator>extract": 1,
+          "player>narrator>extract": 7,
+          "player>narrator>extract>extract": 2,
+          "player>plan>narrator>extract": 17,
+          "player>plan>narrator>extract>extract": 4,
+          "player>plan>plan>narrator>extract>extract": 2
+        },
+        "settings": {
+          "{\"max_tokens\":4000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 29,
+          "{\"max_tokens\":6000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 4
+        },
+        "cues": {},
+        "ms": {
+          "n": 33,
+          "sum": 787016,
+          "min": 3896,
+          "p50": 23309,
+          "p90": 37194,
+          "max": 86052
+        },
+        "input": {
+          "n": 33,
+          "sum": 350107,
+          "min": 4716,
+          "p50": 11221,
+          "p90": 12009,
+          "max": 12098
+        },
+        "output": {
+          "n": 33,
+          "sum": 83483,
+          "min": 315,
+          "p50": 2619,
+          "p90": 4000,
+          "max": 4000
+        },
+        "chars": {
+          "n": 33,
+          "sum": 1432112,
+          "min": 18432,
+          "p50": 46238,
+          "p90": 48660,
+          "max": 49267
+        },
+        "system_chars": {
+          "n": 33,
+          "sum": 1177406,
+          "min": 11384,
+          "p50": 39030,
+          "p90": 39030,
+          "max": 39030
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 33,
+          "sum": 0.02977839,
+          "min": 0.000507346,
+          "p50": 0.000949648,
+          "p90": 0.001204464,
+          "max": 0.001230714
+        }
+      },
+      "forge": {
+        "count": 1,
+        "models": {
+          "z-ai/glm-5.3-flash": 1
+        },
+        "provider": {
+          "Wafer": 1
+        },
+        "finish": {
+          "stop": 1
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 1
+        },
+        "chains": {
+          "player>forge>narrator>extract": 1
+        },
+        "settings": {
+          "{\"max_tokens\":1500,\"reasoning_effort\":\"low\",\"temperature\":0.6}": 1
+        },
+        "cues": {},
+        "ms": {
+          "n": 1,
+          "sum": 2259,
+          "min": 2259,
+          "p50": 2259,
+          "p90": 2259,
+          "max": 2259
+        },
+        "input": {
+          "n": 1,
+          "sum": 295,
+          "min": 295,
+          "p50": 295,
+          "p90": 295,
+          "max": 295
+        },
+        "output": {
+          "n": 1,
+          "sum": 87,
+          "min": 87,
+          "p50": 87,
+          "p90": 87,
+          "max": 87
+        },
+        "chars": {
+          "n": 1,
+          "sum": 1208,
+          "min": 1208,
+          "p50": 1208,
+          "p90": 1208,
+          "max": 1208
+        },
+        "system_chars": {
+          "n": 1,
+          "sum": 798,
+          "min": 798,
+          "p50": 798,
+          "p90": 798,
+          "max": 798
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 1,
+          "sum": 2.8398e-05,
+          "min": 2.8398e-05,
+          "p50": 2.8398e-05,
+          "p90": 2.8398e-05,
+          "max": 2.8398e-05
+        }
+      },
+      "narrator": {
+        "count": 29,
+        "models": {
+          "z-ai/glm-5.3-flash": 29
+        },
+        "provider": {
+          "Wafer": 29
+        },
+        "finish": {
+          "stop": 29
+        },
+        "empty": 0,
+        "layouts": {
+          "system,system,system,system,assistant,user,assistant,user,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,system,system": 1,
+          "system,system,system,system,user,assistant,user,assistant,user,assistant,user,system,system": 25
+        },
+        "chains": {
+          "player>forge>narrator>extract": 1,
+          "player>narrator>extract": 7,
+          "player>narrator>extract>extract": 1,
+          "player>plan>narrator>extract": 17,
+          "player>plan>narrator>extract>extract": 2,
+          "player>plan>plan>narrator>extract>extract": 1
+        },
+        "settings": {
+          "{\"frequency_penalty\":0,\"max_tokens\":4096,\"presence_penalty\":0,\"reasoning_effort\":\"low\",\"temperature\":0.9,\"top_p\":0.95}": 29
+        },
+        "cues": {
+          "actions": 26,
+          "combat_beat": 1,
+          "combat_gap": 2,
+          "corrections": 16,
+          "envelope": 27,
+          "free_help": 25,
+          "goes": 8,
+          "hint": 2,
+          "hud": 9,
+          "local": 27,
+          "no_new": 26,
+          "no_route": 20,
+          "no_stop": 7,
+          "no_visits": 6,
+          "outdoor": 24,
+          "population": 26,
+          "pulse_line": 3,
+          "road": 8,
+          "road_pulse": 4,
+          "road_quiet": 4,
+          "search": 3,
+          "settlement": 1,
+          "wild": 4
+        },
+        "ms": {
+          "n": 29,
+          "sum": 394886,
+          "min": 3023,
+          "p50": 11431,
+          "p90": 23672,
+          "max": 45235
+        },
+        "input": {
+          "n": 29,
+          "sum": 179572,
+          "min": 4466,
+          "p50": 6273,
+          "p90": 6940,
+          "max": 7433
+        },
+        "output": {
+          "n": 29,
+          "sum": 33547,
+          "min": 381,
+          "p50": 1056,
+          "p90": 2138,
+          "max": 3338
+        },
+        "chars": {
+          "n": 29,
+          "sum": 784272,
+          "min": 20631,
+          "p50": 26849,
+          "p90": 30085,
+          "max": 31671
+        },
+        "system_chars": {
+          "n": 29,
+          "sum": 662981,
+          "min": 19531,
+          "p50": 22754,
+          "p90": 25861,
+          "max": 27475
+        },
+        "engine_chars": {
+          "n": 29,
+          "sum": 286077,
+          "min": 6214,
+          "p50": 9454,
+          "p90": 13121,
+          "max": 14573
+        },
+        "history_chars": {
+          "n": 29,
+          "sum": 118038,
+          "min": 170,
+          "p50": 4241,
+          "p90": 5625,
+          "max": 6173
+        },
+        "usd": {
+          "n": 29,
+          "sum": 0.013679728,
+          "min": 0.00029926,
+          "p50": 0.000454096,
+          "p90": 0.000678492,
+          "max": 0.000879716
+        }
+      },
+      "party_decision": {
+        "count": 3,
+        "models": {
+          "z-ai/glm-5.3-flash": 3
+        },
+        "provider": {
+          "Wafer": 3
+        },
+        "finish": {
+          "stop": 3
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 3
+        },
+        "chains": {
+          "player>party_decision": 3
+        },
+        "settings": {
+          "{\"max_tokens\":200,\"reasoning_effort\":\"low\",\"temperature\":0.3}": 3
+        },
+        "cues": {},
+        "ms": {
+          "n": 3,
+          "sum": 5961,
+          "min": 991,
+          "p50": 2025,
+          "p90": 2945,
+          "max": 2945
+        },
+        "input": {
+          "n": 3,
+          "sum": 735,
+          "min": 214,
+          "p50": 246,
+          "p90": 275,
+          "max": 275
+        },
+        "output": {
+          "n": 3,
+          "sum": 241,
+          "min": 58,
+          "p50": 81,
+          "p90": 102,
+          "max": 102
+        },
+        "chars": {
+          "n": 3,
+          "sum": 3078,
+          "min": 923,
+          "p50": 1021,
+          "p90": 1134,
+          "max": 1134
+        },
+        "system_chars": {
+          "n": 3,
+          "sum": 1707,
+          "min": 569,
+          "p50": 569,
+          "p90": 569,
+          "max": 569
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 3,
+          "sum": 7.5086e-05,
+          "min": 2.1004e-05,
+          "p50": 2.6454e-05,
+          "p90": 2.7628e-05,
+          "max": 2.7628e-05
+        }
+      },
+      "plan": {
+        "count": 21,
+        "models": {
+          "z-ai/glm-5.3-flash": 21
+        },
+        "provider": {
+          "Wafer": 21
+        },
+        "finish": {
+          "stop": 21
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 20,
+          "system,user,assistant,user": 1
+        },
+        "chains": {
+          "player>plan>narrator>extract": 17,
+          "player>plan>narrator>extract>extract": 2,
+          "player>plan>plan>narrator>extract>extract": 2
+        },
+        "settings": {
+          "{\"max_tokens\":2000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 21
+        },
+        "cues": {},
+        "ms": {
+          "n": 21,
+          "sum": 83884,
+          "min": 1289,
+          "p50": 3244,
+          "p90": 6422,
+          "max": 14416
+        },
+        "input": {
+          "n": 21,
+          "sum": 299720,
+          "min": 13851,
+          "p50": 14227,
+          "p90": 14779,
+          "max": 15050
+        },
+        "output": {
+          "n": 21,
+          "sum": 7523,
+          "min": 30,
+          "p50": 268,
+          "p90": 777,
+          "max": 1562
+        },
+        "chars": {
+          "n": 21,
+          "sum": 1185874,
+          "min": 55079,
+          "p50": 56353,
+          "p90": 57981,
+          "max": 59289
+        },
+        "system_chars": {
+          "n": 21,
+          "sum": 1077279,
+          "min": 51299,
+          "p50": 51299,
+          "p90": 51299,
+          "max": 51299
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 21,
+          "sum": 0.01370988,
+          "min": 0.000574398,
+          "p50": 0.000628418,
+          "p90": 0.000720248,
+          "max": 0.000884846
+        }
+      },
+      "player": {
+        "count": 130,
+        "models": {
+          "local/codex": 130
+        },
+        "provider": {
+          "local": 130
+        },
+        "finish": {
+          "stop": 130
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 130
+        },
+        "chains": {
+          "player": 97,
+          "player>comment": 1,
+          "player>forge>narrator>extract": 1,
+          "player>narrator>extract": 7,
+          "player>narrator>extract>extract": 1,
+          "player>party_decision": 3,
+          "player>plan>narrator>extract": 17,
+          "player>plan>narrator>extract>extract": 2,
+          "player>plan>plan>narrator>extract>extract": 1
+        },
+        "settings": {
+          "{\"max_tokens\":450,\"response_format\":{\"type\":\"json_object\"},\"temperature\":0.8}": 130
+        },
+        "cues": {},
+        "ms": {
+          "n": 130,
+          "sum": 439860,
+          "min": 101,
+          "p50": 3285.5,
+          "p90": 7029,
+          "max": 28653
+        },
+        "input": {
+          "n": 130,
+          "sum": 0,
+          "min": 0,
+          "p50": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "output": {
+          "n": 130,
+          "sum": 0,
+          "min": 0,
+          "p50": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "chars": {
+          "n": 130,
+          "sum": 1605473,
+          "min": 8832,
+          "p50": 12521.0,
+          "p90": 14529,
+          "max": 15464
+        },
+        "system_chars": {
+          "n": 130,
+          "sum": 598043,
+          "min": 4600,
+          "p50": 4600.0,
+          "p90": 4600,
+          "max": 4643
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 130,
+          "sum": 0,
+          "min": 0,
+          "p50": 0.0,
+          "p90": 0,
+          "max": 0
+        }
+      }
+    },
+    "Grove": {
+      "extract": {
+        "count": 15,
+        "models": {
+          "z-ai/glm-5.3-flash": 15
+        },
+        "provider": {
+          "Wafer": 15
+        },
+        "finish": {
+          "length": 3,
+          "stop": 12
+        },
+        "empty": 3,
+        "layouts": {
+          "system,user": 12,
+          "system,user,user": 3
+        },
+        "chains": {
+          "player>narrator>extract": 2,
+          "player>narrator>extract>extract": 2,
+          "player>plan>narrator>extract": 6,
+          "player>plan>narrator>extract>extract": 4,
+          "player>plan>plan>narrator>extract": 1
+        },
+        "settings": {
+          "{\"max_tokens\":4000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 12,
+          "{\"max_tokens\":6000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 3
+        },
+        "cues": {},
+        "ms": {
+          "n": 15,
+          "sum": 336178,
+          "min": 7541,
+          "p50": 22674,
+          "p90": 33693,
+          "max": 34451
+        },
+        "input": {
+          "n": 15,
+          "sum": 145077,
+          "min": 4388,
+          "p50": 10769,
+          "p90": 11297,
+          "max": 11358
+        },
+        "output": {
+          "n": 15,
+          "sum": 48316,
+          "min": 1095,
+          "p50": 3475,
+          "p90": 4000,
+          "max": 5296
+        },
+        "chars": {
+          "n": 15,
+          "sum": 597223,
+          "min": 17379,
+          "p50": 44626,
+          "p90": 46529,
+          "max": 46595
+        },
+        "system_chars": {
+          "n": 15,
+          "sum": 502512,
+          "min": 11384,
+          "p50": 39030,
+          "p90": 39030,
+          "max": 39030
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 15,
+          "sum": 0.014861010000000001,
+          "min": 0.000570312,
+          "p50": 0.001078454,
+          "p90": 0.001190184,
+          "max": 0.00120081
+        }
+      },
+      "narrator": {
+        "count": 12,
+        "models": {
+          "z-ai/glm-5.3-flash": 12
+        },
+        "provider": {
+          "Wafer": 12
+        },
+        "finish": {
+          "stop": 12
+        },
+        "empty": 0,
+        "layouts": {
+          "system,system,system,system,assistant,user,assistant,user,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,system,system": 1,
+          "system,system,system,system,user,assistant,user,assistant,user,assistant,user,system,system": 8
+        },
+        "chains": {
+          "player>narrator>extract": 2,
+          "player>narrator>extract>extract": 1,
+          "player>plan>narrator>extract": 6,
+          "player>plan>narrator>extract>extract": 2,
+          "player>plan>plan>narrator>extract": 1
+        },
+        "settings": {
+          "{\"frequency_penalty\":0,\"max_tokens\":4096,\"presence_penalty\":0,\"reasoning_effort\":\"low\",\"temperature\":0.9,\"top_p\":0.95}": 12
+        },
+        "cues": {
+          "actions": 12,
+          "corrections": 5,
+          "envelope": 12,
+          "free_help": 12,
+          "goes": 4,
+          "hint": 1,
+          "hud": 3,
+          "local": 12,
+          "no_new": 11,
+          "no_route": 8,
+          "no_stop": 4,
+          "no_visits": 2,
+          "one_group": 1,
+          "outdoor": 9,
+          "population": 12,
+          "pulse_line": 1,
+          "road": 4,
+          "road_quiet": 3,
+          "settlement": 3
+        },
+        "ms": {
+          "n": 12,
+          "sum": 103048,
+          "min": 4851,
+          "p50": 7710.5,
+          "p90": 11790,
+          "max": 16423
+        },
+        "input": {
+          "n": 12,
+          "sum": 64310,
+          "min": 4263,
+          "p50": 5363.0,
+          "p90": 6140,
+          "max": 6422
+        },
+        "output": {
+          "n": 12,
+          "sum": 8603,
+          "min": 341,
+          "p50": 588.5,
+          "p90": 1270,
+          "max": 1827
+        },
+        "chars": {
+          "n": 12,
+          "sum": 290302,
+          "min": 19826,
+          "p50": 24147.0,
+          "p90": 27436,
+          "max": 28533
+        },
+        "system_chars": {
+          "n": 12,
+          "sum": 245609,
+          "min": 18246,
+          "p50": 19873.5,
+          "p90": 22803,
+          "max": 24014
+        },
+        "engine_chars": {
+          "n": 12,
+          "sum": 87261,
+          "min": 5358,
+          "p50": 6956.5,
+          "p90": 9023,
+          "max": 10234
+        },
+        "history_chars": {
+          "n": 12,
+          "sum": 43115,
+          "min": 176,
+          "p50": 4232.5,
+          "p90": 4459,
+          "max": 4493
+        },
+        "usd": {
+          "n": 12,
+          "sum": 0.00427066,
+          "min": 0.000242,
+          "p50": 0.000335612,
+          "p90": 0.000454894,
+          "max": 0.000603204
+        }
+      },
+      "plan": {
+        "count": 10,
+        "models": {
+          "z-ai/glm-5.3-flash": 10
+        },
+        "provider": {
+          "Wafer": 10
+        },
+        "finish": {
+          "stop": 10
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 9,
+          "system,user,assistant,user": 1
+        },
+        "chains": {
+          "player>plan>narrator>extract": 6,
+          "player>plan>narrator>extract>extract": 2,
+          "player>plan>plan>narrator>extract": 2
+        },
+        "settings": {
+          "{\"max_tokens\":2000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 10
+        },
+        "cues": {},
+        "ms": {
+          "n": 10,
+          "sum": 47280,
+          "min": 1719,
+          "p50": 3807.0,
+          "p90": 8624,
+          "max": 10909
+        },
+        "input": {
+          "n": 10,
+          "sum": 138410,
+          "min": 13719,
+          "p50": 13831.0,
+          "p90": 13943,
+          "max": 13985
+        },
+        "output": {
+          "n": 10,
+          "sum": 3067,
+          "min": 33,
+          "p50": 269.5,
+          "p90": 439,
+          "max": 927
+        },
+        "chars": {
+          "n": 10,
+          "sum": 552295,
+          "min": 54766,
+          "p50": 55249.0,
+          "p90": 55636,
+          "max": 55746
+        },
+        "system_chars": {
+          "n": 10,
+          "sum": 517980,
+          "min": 51798,
+          "p50": 51798.0,
+          "p90": 51798,
+          "max": 51798
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 10,
+          "sum": 0.006256908,
+          "min": 0.00056947,
+          "p50": 0.000619127,
+          "p90": 0.000651666,
+          "max": 0.000733858
+        }
+      },
+      "player": {
+        "count": 54,
+        "models": {
+          "local/codex": 54
+        },
+        "provider": {
+          "local": 54
+        },
+        "finish": {
+          "stop": 54
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 54
+        },
+        "chains": {
+          "player": 42,
+          "player>narrator>extract": 2,
+          "player>narrator>extract>extract": 1,
+          "player>plan>narrator>extract": 6,
+          "player>plan>narrator>extract>extract": 2,
+          "player>plan>plan>narrator>extract": 1
+        },
+        "settings": {
+          "{\"max_tokens\":450,\"response_format\":{\"type\":\"json_object\"},\"temperature\":0.8}": 54
+        },
+        "cues": {},
+        "ms": {
+          "n": 54,
+          "sum": 277126,
+          "min": 201,
+          "p50": 3671.5,
+          "p90": 8869,
+          "max": 78267
+        },
+        "input": {
+          "n": 54,
+          "sum": 0,
+          "min": 0,
+          "p50": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "output": {
+          "n": 54,
+          "sum": 0,
+          "min": 0,
+          "p50": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "chars": {
+          "n": 54,
+          "sum": 653891,
+          "min": 9940,
+          "p50": 12093.5,
+          "p90": 13336,
+          "max": 14567
+        },
+        "system_chars": {
+          "n": 54,
+          "sum": 248076,
+          "min": 4594,
+          "p50": 4594.0,
+          "p90": 4594,
+          "max": 4594
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 54,
+          "sum": 0,
+          "min": 0,
+          "p50": 0.0,
+          "p90": 0,
+          "max": 0
+        }
+      }
+    },
+    "Heath": {
+      "extract": {
+        "count": 11,
+        "models": {
+          "z-ai/glm-5.3-flash": 11
+        },
+        "provider": {
+          "Wafer": 11
+        },
+        "finish": {
+          "length": 1,
+          "stop": 10
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 11
+        },
+        "chains": {
+          "player>narrator>extract": 3,
+          "player>plan>narrator>extract": 8
+        },
+        "settings": {
+          "{\"max_tokens\":4000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 11
+        },
+        "cues": {},
+        "ms": {
+          "n": 11,
+          "sum": 194297,
+          "min": 8701,
+          "p50": 15681,
+          "p90": 24363,
+          "max": 32488
+        },
+        "input": {
+          "n": 11,
+          "sum": 121548,
+          "min": 10701,
+          "p50": 11030,
+          "p90": 11275,
+          "max": 11659
+        },
+        "output": {
+          "n": 11,
+          "sum": 25192,
+          "min": 1099,
+          "p50": 2272,
+          "p90": 3445,
+          "max": 4000
+        },
+        "chars": {
+          "n": 11,
+          "sum": 501332,
+          "min": 44289,
+          "p50": 45389,
+          "p90": 46354,
+          "max": 47739
+        },
+        "system_chars": {
+          "n": 11,
+          "sum": 429330,
+          "min": 39030,
+          "p50": 39030,
+          "p90": 39030,
+          "max": 39030
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 11,
+          "sum": 0.00963404,
+          "min": 0.000645444,
+          "p50": 0.000857826,
+          "p90": 0.00111383,
+          "max": 0.001184724
+        }
+      },
+      "narrator": {
+        "count": 11,
+        "models": {
+          "z-ai/glm-5.3-flash": 11
+        },
+        "provider": {
+          "Wafer": 11
+        },
+        "finish": {
+          "stop": 11
+        },
+        "empty": 0,
+        "layouts": {
+          "system,system,system,system,assistant,user,assistant,user,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,system,system": 1,
+          "system,system,system,system,user,assistant,user,assistant,user,assistant,user,system,system": 7
+        },
+        "chains": {
+          "player>narrator>extract": 3,
+          "player>plan>narrator>extract": 8
+        },
+        "settings": {
+          "{\"frequency_penalty\":0,\"max_tokens\":4096,\"presence_penalty\":0,\"reasoning_effort\":\"low\",\"temperature\":0.9,\"top_p\":0.95}": 11
+        },
+        "cues": {
+          "actions": 11,
+          "corrections": 3,
+          "envelope": 11,
+          "exception": 1,
+          "free_help": 11,
+          "goes": 3,
+          "hud": 3,
+          "local": 11,
+          "no_new": 11,
+          "no_route": 8,
+          "no_stop": 3,
+          "no_visits": 1,
+          "outdoor": 10,
+          "population": 4,
+          "road": 3,
+          "road_quiet": 3,
+          "search": 1,
+          "settlement": 1,
+          "wild": 2
+        },
+        "ms": {
+          "n": 11,
+          "sum": 107492,
+          "min": 4463,
+          "p50": 8757,
+          "p90": 15529,
+          "max": 16444
+        },
+        "input": {
+          "n": 11,
+          "sum": 60617,
+          "min": 4458,
+          "p50": 5454,
+          "p90": 6533,
+          "max": 6982
+        },
+        "output": {
+          "n": 11,
+          "sum": 7213,
+          "min": 366,
+          "p50": 484,
+          "p90": 1086,
+          "max": 1256
+        },
+        "chars": {
+          "n": 11,
+          "sum": 270044,
+          "min": 20603,
+          "p50": 24547,
+          "p90": 28399,
+          "max": 30190
+        },
+        "system_chars": {
+          "n": 11,
+          "sum": 231840,
+          "min": 18653,
+          "p50": 20566,
+          "p90": 23486,
+          "max": 25740
+        },
+        "engine_chars": {
+          "n": 11,
+          "sum": 79974,
+          "min": 5323,
+          "p50": 7041,
+          "p90": 9599,
+          "max": 10769
+        },
+        "history_chars": {
+          "n": 11,
+          "sum": 37145,
+          "min": 170,
+          "p50": 3866,
+          "p90": 4426,
+          "max": 4787
+        },
+        "usd": {
+          "n": 11,
+          "sum": 0.003873106,
+          "min": 0.000265122,
+          "p50": 0.000324178,
+          "p90": 0.000491714,
+          "max": 0.000493068
+        }
+      },
+      "party_decision": {
+        "count": 2,
+        "models": {
+          "z-ai/glm-5.3-flash": 2
+        },
+        "provider": {
+          "Wafer": 2
+        },
+        "finish": {
+          "stop": 2
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 2
+        },
+        "chains": {
+          "player>party_decision>party_decision": 2
+        },
+        "settings": {
+          "{\"max_tokens\":200,\"reasoning_effort\":\"low\",\"temperature\":0.3}": 2
+        },
+        "cues": {},
+        "ms": {
+          "n": 2,
+          "sum": 3315,
+          "min": 1265,
+          "p50": 1657.5,
+          "p90": 2050,
+          "max": 2050
+        },
+        "input": {
+          "n": 2,
+          "sum": 485,
+          "min": 238,
+          "p50": 242.5,
+          "p90": 247,
+          "max": 247
+        },
+        "output": {
+          "n": 2,
+          "sum": 159,
+          "min": 69,
+          "p50": 79.5,
+          "p90": 90,
+          "max": 90
+        },
+        "chars": {
+          "n": 2,
+          "sum": 2023,
+          "min": 1004,
+          "p50": 1011.5,
+          "p90": 1019,
+          "max": 1019
+        },
+        "system_chars": {
+          "n": 2,
+          "sum": 1138,
+          "min": 569,
+          "p50": 569.0,
+          "p90": 569,
+          "max": 569
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 2,
+          "sum": 4.9626e-05,
+          "min": 2.2692e-05,
+          "p50": 2.4813e-05,
+          "p90": 2.6934e-05,
+          "max": 2.6934e-05
+        }
+      },
+      "plan": {
+        "count": 12,
+        "models": {
+          "z-ai/glm-5.3-flash": 12
+        },
+        "provider": {
+          "Wafer": 12
+        },
+        "finish": {
+          "stop": 12
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 11,
+          "system,user,assistant,user": 1
+        },
+        "chains": {
+          "player>plan": 2,
+          "player>plan>narrator>extract": 8,
+          "player>plan>plan": 2
+        },
+        "settings": {
+          "{\"max_tokens\":2000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 12
+        },
+        "cues": {},
+        "ms": {
+          "n": 12,
+          "sum": 50014,
+          "min": 976,
+          "p50": 3982.5,
+          "p90": 6970,
+          "max": 11201
+        },
+        "input": {
+          "n": 12,
+          "sum": 167447,
+          "min": 13729,
+          "p50": 13913.5,
+          "p90": 14175,
+          "max": 14447
+        },
+        "output": {
+          "n": 12,
+          "sum": 4546,
+          "min": 25,
+          "p50": 398.0,
+          "p90": 616,
+          "max": 1041
+        },
+        "chars": {
+          "n": 12,
+          "sum": 664747,
+          "min": 54643,
+          "p50": 55273.5,
+          "p90": 56157,
+          "max": 57199
+        },
+        "system_chars": {
+          "n": 12,
+          "sum": 615588,
+          "min": 51299,
+          "p50": 51299.0,
+          "p90": 51299,
+          "max": 51299
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 12,
+          "sum": 0.007725622,
+          "min": 0.000568354,
+          "p50": 0.000643423,
+          "p90": 0.000696472,
+          "max": 0.000765214
+        }
+      },
+      "player": {
+        "count": 36,
+        "models": {
+          "local/codex": 36
+        },
+        "provider": {
+          "local": 36
+        },
+        "finish": {
+          "stop": 36
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 36
+        },
+        "chains": {
+          "player": 21,
+          "player>narrator>extract": 3,
+          "player>party_decision>party_decision": 1,
+          "player>plan": 2,
+          "player>plan>narrator>extract": 8,
+          "player>plan>plan": 1
+        },
+        "settings": {
+          "{\"max_tokens\":450,\"response_format\":{\"type\":\"json_object\"},\"temperature\":0.8}": 36
+        },
+        "cues": {},
+        "ms": {
+          "n": 36,
+          "sum": 145513,
+          "min": 101,
+          "p50": 4804.5,
+          "p90": 7270,
+          "max": 14228
+        },
+        "input": {
+          "n": 36,
+          "sum": 0,
+          "min": 0,
+          "p50": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "output": {
+          "n": 36,
+          "sum": 0,
+          "min": 0,
+          "p50": 0.0,
+          "p90": 0,
+          "max": 0
+        },
+        "chars": {
+          "n": 36,
+          "sum": 415398,
+          "min": 6998,
+          "p50": 12349.5,
+          "p90": 13465,
+          "max": 14216
+        },
+        "system_chars": {
+          "n": 36,
+          "sum": 165600,
+          "min": 4600,
+          "p50": 4600.0,
+          "p90": 4600,
+          "max": 4600
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 36,
+          "sum": 0,
+          "min": 0,
+          "p50": 0.0,
+          "p90": 0,
+          "max": 0
+        }
+      }
+    },
+    "Sedge": {
+      "extract": {
+        "count": 23,
+        "models": {
+          "z-ai/glm-5.3-flash": 23
+        },
+        "provider": {
+          "Wafer": 23
+        },
+        "finish": {
+          "length": 2,
+          "stop": 21
+        },
+        "empty": 2,
+        "layouts": {
+          "system,user": 21,
+          "system,user,user": 2
+        },
+        "chains": {
+          "player>narrator>extract": 7,
+          "player>plan>narrator>extract": 10,
+          "player>plan>narrator>extract>extract": 4,
+          "player>plan>plan>narrator>extract": 2
+        },
+        "settings": {
+          "{\"max_tokens\":4000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 21,
+          "{\"max_tokens\":6000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 2
+        },
+        "cues": {},
+        "ms": {
+          "n": 23,
+          "sum": 429334,
+          "min": 7505,
+          "p50": 17530,
+          "p90": 30294,
+          "max": 43359
+        },
+        "input": {
+          "n": 23,
+          "sum": 241090,
+          "min": 4483,
+          "p50": 11019,
+          "p90": 11239,
+          "max": 11671
+        },
+        "output": {
+          "n": 23,
+          "sum": 48234,
+          "min": 785,
+          "p50": 1968,
+          "p90": 3433,
+          "max": 4000
+        },
+        "chars": {
+          "n": 23,
+          "sum": 996708,
+          "min": 17959,
+          "p50": 45615,
+          "p90": 46499,
+          "max": 47998
+        },
+        "system_chars": {
+          "n": 23,
+          "sum": 842398,
+          "min": 11384,
+          "p50": 39030,
+          "p90": 39030,
+          "max": 39030
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 23,
+          "sum": 0.018802308,
+          "min": 0.000602236,
+          "p50": 0.000784446,
+          "p90": 0.001074876,
+          "max": 0.001198122
+        }
+      },
+      "narrator": {
+        "count": 21,
+        "models": {
+          "z-ai/glm-5.3-flash": 21
+        },
+        "provider": {
+          "Wafer": 21
+        },
+        "finish": {
+          "stop": 21
+        },
+        "empty": 0,
+        "layouts": {
+          "system,system,system,system,assistant,user,assistant,user,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,assistant,user,system,system": 1,
+          "system,system,system,system,assistant,user,system,system": 1,
+          "system,system,system,system,user,assistant,user,assistant,user,assistant,user,system,system": 17
+        },
+        "chains": {
+          "player>narrator>extract": 7,
+          "player>plan>narrator>extract": 10,
+          "player>plan>narrator>extract>extract": 2,
+          "player>plan>plan>narrator>extract": 2
+        },
+        "settings": {
+          "{\"frequency_penalty\":0,\"max_tokens\":4096,\"presence_penalty\":0,\"reasoning_effort\":\"low\",\"temperature\":0.9,\"top_p\":0.95}": 21
+        },
+        "cues": {
+          "actions": 19,
+          "corrections": 8,
+          "envelope": 21,
+          "fixed_find": 2,
+          "free_help": 19,
+          "goes": 7,
+          "hint": 3,
+          "hud": 7,
+          "local": 21,
+          "no_new": 19,
+          "no_route": 12,
+          "no_stop": 7,
+          "outdoor": 20,
+          "population": 5,
+          "pulse_line": 2,
+          "road": 1,
+          "road_quiet": 1,
+          "search": 5,
+          "settlement": 1,
+          "wild": 2
+        },
+        "ms": {
+          "n": 21,
+          "sum": 238442,
+          "min": 5142,
+          "p50": 8767,
+          "p90": 15866,
+          "max": 41014
+        },
+        "input": {
+          "n": 21,
+          "sum": 114292,
+          "min": 4076,
+          "p50": 5595,
+          "p90": 6311,
+          "max": 6359
+        },
+        "output": {
+          "n": 21,
+          "sum": 16505,
+          "min": 332,
+          "p50": 698,
+          "p90": 1283,
+          "max": 1641
+        },
+        "chars": {
+          "n": 21,
+          "sum": 515398,
+          "min": 18888,
+          "p50": 25239,
+          "p90": 27513,
+          "max": 28372
+        },
+        "system_chars": {
+          "n": 21,
+          "sum": 433475,
+          "min": 17096,
+          "p50": 20932,
+          "p90": 23016,
+          "max": 23829
+        },
+        "engine_chars": {
+          "n": 21,
+          "sum": 162041,
+          "min": 4208,
+          "p50": 8162,
+          "p90": 9921,
+          "max": 11112
+        },
+        "history_chars": {
+          "n": 21,
+          "sum": 79829,
+          "min": 176,
+          "p50": 4021,
+          "p90": 4520,
+          "max": 4886
+        },
+        "usd": {
+          "n": 21,
+          "sum": 0.007814592,
+          "min": 0.000244664,
+          "p50": 0.000360056,
+          "p90": 0.0004701,
+          "max": 0.00051474
+        }
+      },
+      "plan": {
+        "count": 16,
+        "models": {
+          "z-ai/glm-5.3-flash": 16
+        },
+        "provider": {
+          "Wafer": 16
+        },
+        "finish": {
+          "stop": 16
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 14,
+          "system,user,assistant,user": 2
+        },
+        "chains": {
+          "player>plan>narrator>extract": 10,
+          "player>plan>narrator>extract>extract": 2,
+          "player>plan>plan>narrator>extract": 4
+        },
+        "settings": {
+          "{\"max_tokens\":2000,\"reasoning_effort\":\"low\",\"temperature\":0.1}": 16
+        },
+        "cues": {},
+        "ms": {
+          "n": 16,
+          "sum": 52058,
+          "min": 1221,
+          "p50": 2638.0,
+          "p90": 6490,
+          "max": 9789
+        },
+        "input": {
+          "n": 16,
+          "sum": 224122,
+          "min": 13449,
+          "p50": 13973.5,
+          "p90": 14436,
+          "max": 14518
+        },
+        "output": {
+          "n": 16,
+          "sum": 4896,
+          "min": 26,
+          "p50": 261.0,
+          "p90": 562,
+          "max": 1205
+        },
+        "chars": {
+          "n": 16,
+          "sum": 893933,
+          "min": 53742,
+          "p50": 55715.0,
+          "p90": 57564,
+          "max": 57806
+        },
+        "system_chars": {
+          "n": 16,
+          "sum": 828768,
+          "min": 51798,
+          "p50": 51798.0,
+          "p90": 51798,
+          "max": 51798
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 16,
+          "sum": 0.010121732,
+          "min": 0.000568426,
+          "p50": 0.000632851,
+          "p90": 0.00067199,
+          "max": 0.00080603
+        }
+      },
+      "player": {
+        "count": 81,
+        "models": {
+          "local/codex": 81
+        },
+        "provider": {
+          "local": 81
+        },
+        "finish": {
+          "stop": 81
+        },
+        "empty": 0,
+        "layouts": {
+          "system,user": 81
+        },
+        "chains": {
+          "player": 60,
+          "player>narrator>extract": 7,
+          "player>plan>narrator>extract": 10,
+          "player>plan>narrator>extract>extract": 2,
+          "player>plan>plan>narrator>extract": 2
+        },
+        "settings": {
+          "{\"max_tokens\":450,\"response_format\":{\"type\":\"json_object\"},\"temperature\":0.8}": 81
+        },
+        "cues": {},
+        "ms": {
+          "n": 81,
+          "sum": 366498,
+          "min": 101,
+          "p50": 4124,
+          "p90": 6330,
+          "max": 77947
+        },
+        "input": {
+          "n": 81,
+          "sum": 0,
+          "min": 0,
+          "p50": 0,
+          "p90": 0,
+          "max": 0
+        },
+        "output": {
+          "n": 81,
+          "sum": 0,
+          "min": 0,
+          "p50": 0,
+          "p90": 0,
+          "max": 0
+        },
+        "chars": {
+          "n": 81,
+          "sum": 968919,
+          "min": 7435,
+          "p50": 11972,
+          "p90": 13523,
+          "max": 15399
+        },
+        "system_chars": {
+          "n": 81,
+          "sum": 372114,
+          "min": 4594,
+          "p50": 4594,
+          "p90": 4594,
+          "max": 4594
+        },
+        "engine_chars": {},
+        "history_chars": {},
+        "usd": {
+          "n": 81,
+          "sum": 0,
+          "min": 0,
+          "p50": 0,
+          "p90": 0,
+          "max": 0
+        }
+      }
+    }
+  },
+  "blocks": [
+    {
+      "role": "comment",
+      "block": "comment",
+      "count": 1,
+      "chars": {
+        "n": 1,
+        "sum": 640,
+        "min": 640,
+        "p50": 640,
+        "p90": 640,
+        "max": 640
+      },
+      "variants": 1,
+      "match": {
+        "role": 1
+      }
+    },
+    {
+      "role": "extract",
+      "block": "extract",
+      "count": 82,
+      "chars": {
+        "n": 82,
+        "sum": 2951646,
+        "min": 11384,
+        "p50": 39030.0,
+        "p90": 39030,
+        "max": 39030
+      },
+      "variants": 2,
+      "match": {
+        "role": 82
+      }
+    },
+    {
+      "role": "forge",
+      "block": "forge",
+      "count": 1,
+      "chars": {
+        "n": 1,
+        "sum": 798,
+        "min": 798,
+        "p50": 798,
+        "p90": 798,
+        "max": 798
+      },
+      "variants": 1,
+      "match": {
+        "role": 1
+      }
+    },
+    {
+      "role": "narrator",
+      "block": "card",
+      "count": 73,
+      "chars": {
+        "n": 73,
+        "sum": 601885,
+        "min": 8245,
+        "p50": 8245,
+        "p90": 8245,
+        "max": 8245
+      },
+      "variants": 1,
+      "match": {
+        "reference": 73
+      }
+    },
+    {
+      "role": "narrator",
+      "block": "chat_start",
+      "count": 73,
+      "chars": {
+        "n": 73,
+        "sum": 1314,
+        "min": 18,
+        "p50": 18,
+        "p90": 18,
+        "max": 18
+      },
+      "variants": 1,
+      "match": {
+        "reference": 73
+      }
+    },
+    {
+      "role": "narrator",
+      "block": "engine",
+      "count": 73,
+      "chars": {
+        "n": 73,
+        "sum": 615353,
+        "min": 4208,
+        "p50": 8419,
+        "p90": 11112,
+        "max": 14573
+      },
+      "variants": 73,
+      "match": {
+        "marker": 73
+      }
+    },
+    {
+      "role": "narrator",
+      "block": "final",
+      "count": 73,
+      "chars": {
+        "n": 73,
+        "sum": 43727,
+        "min": 599,
+        "p50": 599,
+        "p90": 599,
+        "max": 599
+      },
+      "variants": 1,
+      "match": {
+        "reference": 73
+      }
+    },
+    {
+      "role": "narrator",
+      "block": "lore",
+      "count": 73,
+      "chars": {
+        "n": 73,
+        "sum": 262059,
+        "min": 3129,
+        "p50": 3347,
+        "p90": 4346,
+        "max": 5430
+      },
+      "variants": 20,
+      "match": {
+        "reference": 73
+      }
+    },
+    {
+      "role": "narrator",
+      "block": "style",
+      "count": 73,
+      "chars": {
+        "n": 73,
+        "sum": 49567,
+        "min": 679,
+        "p50": 679,
+        "p90": 679,
+        "max": 679
+      },
+      "variants": 1,
+      "match": {
+        "reference": 73
+      }
+    },
+    {
+      "role": "party_decision",
+      "block": "party_decision",
+      "count": 5,
+      "chars": {
+        "n": 5,
+        "sum": 2845,
+        "min": 569,
+        "p50": 569,
+        "p90": 569,
+        "max": 569
+      },
+      "variants": 1,
+      "match": {
+        "role": 5
+      }
+    },
+    {
+      "role": "plan",
+      "block": "plan",
+      "count": 59,
+      "chars": {
+        "n": 59,
+        "sum": 3039615,
+        "min": 51299,
+        "p50": 51299,
+        "p90": 51798,
+        "max": 51798
+      },
+      "variants": 2,
+      "match": {
+        "role": 59
+      }
+    },
+    {
+      "role": "player",
+      "block": "player",
+      "count": 301,
+      "chars": {
+        "n": 301,
+        "sum": 1383833,
+        "min": 4594,
+        "p50": 4600,
+        "p90": 4600,
+        "max": 4643
+      },
+      "variants": 3,
+      "match": {
+        "role": 301
+      }
+    }
+  ],
+  "narrator_without_unique_engine": []
+}

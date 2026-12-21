@@ -1,0 +1,8 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.alderwatch.umland	Alderwatch countryside	region	realm.valedorn_crown	content	start	vale-09c	Bell Vale	6		false
+0	0	loc.alderwatch.verge	public roadside verge outside Alderwatch	site	loc.alderwatch	content	start	vale-09c	Bell Vale	0		false
+20	29	loc.alderwatch.umland.the_gravel_bars	the gravel bars	site	loc.alderwatch.umland	reply	reply			20		false
+23	36	loc.alder_vale	Alder Vale	region	realm.valedorn_crown	engine	atlas	vale-09	Alder Vale		visited	false
+23	36	loc.alder_vale.pippin_banks	Pippin Banks	wilderness	loc.alder_vale	engine	atlas	vale-09b	Pippin Banks	24	visited	false
+24	36	loc.alder_vale.pippin_banks.the_village_inn	the village inn	site	loc.alder_vale.pippin_banks	reply	reply			26	visited	false
+32	47	loc.alder_vale.pippin_banks.the_healer_at_the_temple_end	the healer at the temple end	site	loc.alder_vale.pippin_banks	reply	reply				reported	false

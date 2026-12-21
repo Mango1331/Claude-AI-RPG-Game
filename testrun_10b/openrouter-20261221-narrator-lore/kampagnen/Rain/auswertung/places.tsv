@@ -1,0 +1,7 @@
+M	S	id	name	kind	parent	by	source	atlas	atlasName	visits	known	dungeon
+0	0	loc.ashbridge.verge	public roadside verge outside Ashbridge	site	loc.ashbridge	content	start	dusk-04a	Miller’s Run	0		false
+5	8	loc.ashbridge_march	Ashbridge March	region	realm.duskreach	engine	atlas	dusk-04	Ashbridge March		visited	false
+5	8	loc.ashbridge_march.mossback_rise	Mossback Rise	wilderness	loc.ashbridge_march	engine	atlas	dusk-04d	Mossback Rise	6	visited	false
+10	12	loc.ashbridge_march.mossback_rise.the_mill_by_the_ford	the mill by the ford	site	loc.ashbridge_march.mossback_rise	reply	reply			10		false
+16	18	loc.ashbridge_march.mossback_rise.heddens_pens	Hedden's pens	site	loc.ashbridge_march.mossback_rise	reply	reply			20	visited	false
+40	45	loc.ashbridge_march.mossback_rise.the_farmhouse	the farmhouse	site	loc.ashbridge_march.mossback_rise	reply	reply			40		false

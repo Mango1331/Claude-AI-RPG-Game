@@ -1,0 +1,6 @@
+Cliff/tape true 130 45 {
+  inputs: 45,
+  replies: 29,
+  state: '22b26395ca03254d37bcc65e9fe533f00b80d23b49d3c74b25f7a2d8b69e7ce1'
+}
+Cliff/auswertung true 91 messages 0 invalid prefixes { calls: 218, tokens: 955884, usd: 0.057318452000000006 }

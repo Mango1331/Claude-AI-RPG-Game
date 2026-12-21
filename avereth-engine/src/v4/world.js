@@ -38,7 +38,7 @@ import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 import { conflictReference, helperRefusal } from './fight_help.js';
-import { leftBehind } from './party_return.js';
+import { leftBehind, separatedThisTurn } from './party_return.js';
 import { helperNow } from '../combat.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
 import { engineGrantGroups, engineGrants, lootStackOf } from './loot.js';
@@ -2694,14 +2694,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     if (!corrections.includes(correction)) corrections.push(correction);
                 }
                 if (!cut.kept.length) { reject(d, acts.length ? 'pc_decision' : 'engine_owned_memory', acts.length ? `a memory of his own act he did not choose (${acts.join(', ')})` : `a memory keeps the moment; ${cut.kinds.join(', ')} is the engine's state, recorded by the engine`); break; }
-                // .281 Etappe 11 (C-1, Fachplan C §4.3, variant R1): how one of its people regards Alaric since this moment,
-                // a note of the memory; a note that fails a check falls, the memory stays
                 const who = (d.who || []).map(mapRef);
-                if (who.some(id=>deniedPresence.has(id) && leftBehind(s.party?.members?.[id]) &&
-                    s.party.members[id].lastContact.turn===s.turn)) {
+                // A failed retreat already separated the participants, even without an entry report.
+                // Alaric can still remember the separation in his own account.
+                if (separatedThisTurn(s).some(id=>who.includes(id))) {
                     reject(d,'engine_owned_combat','A missing companion cannot share this scene.');
                     break;
                 }
+                // .281 Etappe 11 (C-1, Fachplan C §4.3, variant R1): how one of its people regards Alaric since this moment,
+                // a note of the memory; a note that fails a check falls, the memory stays
                 let regard = null;
                 if (d.regard != null) {
                     const holder = typeof d.regard === 'object' ? mapRef(d.regard.holder) : null;

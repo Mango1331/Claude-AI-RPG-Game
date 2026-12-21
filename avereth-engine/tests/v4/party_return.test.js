@@ -68,6 +68,7 @@ test('Shared retreat · missed roll stays binding across the reply, planner and 
     assert.ok(!x.state.scene.present.includes(friend));
     assert.ok(x.snaps.some(e=>e.rule==='presence'));
     assert.ok(x.rejected.some(e=>e.rule==='engine_owned_combat'));
+    assert.deepEqual(x.state.memories,s.memories);
     const reading=unlistedDecision(x.state,c,{type:'party',act:'follow',who:friend,
         unlisted:{kind:'person',name:'Dole',here:true}},{recent:prose});
     assert.equal(reading.events,undefined);
@@ -77,6 +78,37 @@ test('Shared retreat · missed roll stays binding across the reply, planner and 
     const {html,commands}=partyPage(s);
     assert.match(html,/Left behind at .*Mossback Warrens.*part 4 of level 1.*clear the danger/);
     assert.deepEqual(commands,[]);
+});
+
+for(const entry of [true,false]) test('Shared retreat · false shared memory '+(entry?'before a denied entry':'without an entry'),()=>{
+    const s=retreat();
+    const prose='Dole came along and escaped with him.';
+    const deltas=[{seq:1,type:'memory',who:['pc',friend],text:prose}];
+    if(entry) deltas.push({seq:2,type:'person',id:friend,here:true});
+    const x=applyWorld(s,c,{expected:{},deltas},{msg:45,prose});
+    assert.ok(x.rejected.some(e=>e.seq===1 && e.rule==='engine_owned_combat'));
+    assert.ok(!x.state.scene.present.includes(friend));
+    assert.ok(!x.events.some(e=>e.t==='memory.recorded'));
+    assert.deepEqual(x.state.memories,s.memories);
+    assert.deepEqual(book(reload(s),x.events),reload(x.state));
+});
+
+test('Shared retreat · Alaric can remember losing sight of Dole and the fight record stays intact',()=>{
+    const s=retreat();
+    const fight=s.memories.at(-1);
+    assert.equal(fight.kind,'combat');
+    assert.ok(fight.fight.allies.includes(friend));
+    const prose='Dole was still below when Alaric reached cover alone.';
+    const x=applyWorld(s,c,{expected:{},deltas:[
+        {seq:1,type:'memory',who:['pc'],text:prose}
+    ]},{msg:45,prose});
+    assert.deepEqual(x.rejected,[]);
+    assert.deepEqual(x.state.memories.slice(0,-1),s.memories);
+    const memory=x.state.memories.at(-1);
+    assert.equal(memory.text,'Dole was still below when {pc} reached cover alone.');
+    assert.deepEqual(memory.who,['pc']);
+    assert.deepEqual(memory.witnesses,['pc']);
+    assert.deepEqual(book(reload(s),x.events),reload(x.state));
 });
 
 test('Party rescue · returning to the living boss is risky, clearing the room allows an explicit Follow',async()=>{
@@ -132,4 +164,11 @@ test('Shared retreat · two successful rolls keep the team together',()=>{
     assert.deepEqual(s.last.outcome.ended.escaped,['pc',friend]);
     assert.equal(following(s)[0].who,friend);
     assert.doesNotMatch(turnPanel(s,c),/left behind|escape failed/);
+    const prose='Dole came along and escaped with him.';
+    const x=applyWorld(s,c,{expected:{},deltas:[
+        {seq:1,type:'memory',who:['pc',friend],text:prose}
+    ]},{msg:45,prose});
+    assert.deepEqual(x.rejected,[]);
+    assert.equal(x.state.memories.at(-1).text,prose);
+    assert.ok(x.state.memories.at(-1).witnesses.includes(friend));
 });

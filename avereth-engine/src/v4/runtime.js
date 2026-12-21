@@ -1,3 +1,4 @@
+import { localCombatInput, localOnlyNotice } from '../action_status.js';
 import {watchWindows} from './objectives.js';
 import { campaignStart, parseBuild, compareBuilds } from './campaign_start.js';
 export { campaignStart, parseBuild, compareBuilds };
@@ -815,7 +816,7 @@ function turnPerf(r, t0, f0, waited) {
  * route, HUD actions through the checked selection, free text and mixed actions through plannedTurn.
  * @returns {{action: 'none'|'clear'|'abort'|'panels'|'context'|'not_executed'|'fold_blocked', dirty: boolean, panels?: string[], context?: object, index?: number}}
  */
-export async function prepareGenerationAsync(chat, content, { type = 'normal', settings = {}, llm = null, waited = null, isCurrent = () => true } = {}) {
+export async function prepareGenerationAsync(chat, content, { type = 'normal', settings = {}, llm = null, waited = null, localOnly = false, isCurrent = () => true } = {}) {
     const stale = () => ({ action: 'abort', dirty: false, stale: true });
     if (!isCurrent()) return stale();
     if (type === 'quiet' || type === 'impersonate') return { action: 'clear', dirty: false };
@@ -831,6 +832,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
     let r = rec(msg);
     const inputHash = hash32(msg.mes);
     const actionInput=actionInputOf(msg), actionHash=actionInputHash(actionInput);
+    if(localOnly && (type !== 'normal' || r || !localCombatInput(actionInput)))
+        return {action:'abort',dirty:false,notice:localOnlyNotice};
     if(r?.events?.length && r.action_input_hash!=null && (r.action_input_hash!==actionHash || r.input_hash!==inputHash))
         return {action:'abort',dirty:false,notice:'Already resolved. Editing does not reroll this action.'};
     // A native regenerate can target the protected payment source itself; folding only its
@@ -938,7 +941,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // Kampfregie (.303): a HUD round without own words may stay local (no N, no X):
             // a System panel and the stage; its records reach the next told turn (combat_director.js combatSinceBlock)
             // (a round of a fight only; the classic view without the stage: settings.combatStage false)
-            const mode = combatNarration(settings);
+            const mode = localOnly ? 'mechanical' : combatNarration(settings);
             const outcome = r.events.findLast((e) => e.t === 'outcome.recorded')?.d?.outcome;
             // a fight this round ended took its time, in every mode (one fight time whatever the narration; the extractor
             // books none for a fight turn, world.js)
@@ -1029,6 +1032,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             r = { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRecord(ir), ...(tradeLocal ? { trade_local: tradeLocal } : {}), events: t.events, command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
         }
         if (!current()) return stale();
+        // Never commit a partial turn when the director requires a narrated consequence.
+        if (localOnly && !panelTurn(r) && !r.action_error) r=actionRefused(inputHash,localOnlyNotice);
         if (!r.perf) r.perf = turnPerf(r, t0, f0, waited);
         commit();
         dirty = true;

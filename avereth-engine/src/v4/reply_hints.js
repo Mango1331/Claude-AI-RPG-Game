@@ -55,7 +55,7 @@ function incompleteWhy(h) {
 /** An incomplete world takeover of a reply record: {dropped, total, missing?, cut?} (total: no usable line, standard results), or null. */
 export function incompleteOf(extraction) {
     if (!extraction) return null;
-    if (extraction.status === 'failed' && extraction.incomplete) return { dropped: extraction.dropped || 0, total: true, ...(extraction.negotiation ? {negotiation:true} : {}) };
+    if (extraction.status === 'failed' && extraction.incomplete) return { dropped: extraction.dropped || 0, total: true, ...(extraction.llm?.some(call=>call.error_kind==='remote_unknown') ? {remote:true} : {}), ...(extraction.negotiation ? {negotiation:true} : {}) };
     // Arch-P5 fix (GPT-P34-06): and the answer lines it left out, and whether it broke off at the length limit
     if (extraction.status === 'applied' && extraction.partial) return { dropped: extraction.dropped || 0, total: false, ...(extraction.missing?.length ? { missing: extraction.missing } : {}), ...(extraction.cut ? { cut: true } : {}) };
     return null;
@@ -113,6 +113,7 @@ export function hintPanelLines(reply) {
     for (const h of replyHints(reply)) {
         if (h.kind === 'unresolved_target') { lines.push(TARGET_HINT); continue; }
         if (h.kind === 'overreach') lines.push(`OVERREACH — the reply decided for Alaric what he had not decided (${clean(h.what.slice(0, 2).join('; '))}); it was not applied · swipe to retell`);
+        else if (h.kind === 'incomplete' && h.remote) lines.push('WORLD TAKEOVER INCOMPLETE — provider did not confirm completion. Check the provider status below before retrying.');
         else if (h.kind === 'incomplete' && h.negotiation) lines.push('OFFER OPEN — the reply could not be verified. Apply again reads this reply without spending a turn. Ending negotiations resumes combat.');
         else if (h.kind === 'incomplete') lines.push(`WORLD TAKEOVER INCOMPLETE — ${incompleteWhy(h)}. This turn’s results stand · Apply again · Swipe`);
         else if (h.kind === 'open_p') lines.push(`BOOKING OPEN — ${h.what.length ? clean(h.what.slice(0, 2).join('; ')) : 'a transfer of the reply'}: unclear who was meant, nothing was booked · swipe to retell`);
@@ -128,6 +129,7 @@ export function hintCardItems(reply) {
         if (h.kind === 'overreach') items.push({ tone: 'warn', text: `Unauthorized action ignored${h.what.length ? `: ${h.what[0].slice(0, 60)}` : ''} · Swipe` });
         else if (h.kind === 'coupled') items.push({ tone: 'warn', text: 'Journey conflict · Swipe' });
         else if (h.kind === 'trade') items.push({ tone: 'warn', text: 'Purchase conflict · Swipe' });
+        else if (h.kind === 'incomplete' && h.remote) items.push({tone:'warn',text:h.negotiation?'Offer still open · Provider unconfirmed':'Turn recorded · World update incomplete · Check provider'});
         else if (h.kind === 'incomplete' && h.negotiation) items.push({tone:'warn',text:'Offer still open · Apply again to read this reply'});
         else if (h.kind === 'incomplete') items.push({ tone: 'warn', text: 'Incomplete world update · Apply again · Swipe' });
         else if (h.kind === 'open_p') items.push({ tone: 'warn', text: 'Unclear recipient · Swipe' });

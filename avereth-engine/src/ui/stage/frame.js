@@ -308,7 +308,7 @@ export function installStage({context,composer,enabled,projection,content,record
             else if(kind==='tableau' && !pending?.combat && !covered)previous=camera(scene);
         }
         if(root.dataset.acting!==acting)root.dataset.acting=acting;
-        by('avs-again').disabled=d.busy || !!d.draft;
+        by('avs-again').disabled=d.busy || d.localOnly || !!d.draft;
         // Keep Neu at the right edge. Stopp appears beside it so a fast, deliberate
         // stop is never a different control under the previous click (guardArea).
         by('avs-stop').hidden=!d.generating;

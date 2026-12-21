@@ -65,3 +65,50 @@ test('generic ST error and empty choices retain unknown capacity; a definite 400
  const gate=createRequestControl();await gate.fetchRequest('p',async()=>Response.json({error:'bad request'},{status:400}));
  assert.equal(gate.blocked('p'),false);
 });
+
+test('U41 · 524, second failure, fresh confirmation. No global unlock, stale dispatch or silent duplicate',async()=>{
+ const storage=store(),a=createRequestControl({storage}),b=createRequestControl({storage});
+ let calls=0;
+ const fail=async()=>{calls++;return Response.json({error:'timeout'},{status:524})};
+ await a.fetchRequest('p',fail);
+ const first=a.status('p').id;
+ assert.equal(await a.allowOne('p',{id:first,scope:'c',current:()=>false}),false);
+ assert.equal(await a.allowOne('p',{id:first,scope:'c'}),true);
+ assert.equal(a.blocked('p','c'),false);
+ assert.equal(b.blocked('p','c'),true);
+ await assert.rejects(a.fetchRequest('p',fail,{scope:'other'}),/unknown/);
+ await assert.rejects(a.fetchRequest('p',fail,{scope:'c',current:()=>false}),/Cancelled/);
+ const firstRetry=a.fetchRequest('p',fail,{scope:'c'});
+ const double=a.fetchRequest('p',fail,{scope:'c'});
+ await firstRetry;await assert.rejects(double,/unknown/);
+ const next=a.status('p','c');
+ assert.equal(next.blocked,true);
+ assert.notEqual(first,next.id);
+ assert.equal(await a.allowOne('p',{id:first,scope:'c'}),false);
+ assert.equal(await a.allowOne('p',{id:next.id,scope:'c'}),true);
+ a.forget();assert.equal(a.blocked('p','c'),true);
+ assert.equal(await a.allowOne('p',{id:next.id,scope:'c'}),true);
+ await a.fetchRequest('p',async()=>{calls++;return result()},{scope:'c'});
+ assert.equal(calls,3);assert.equal(b.blocked('p','c'),false);
+});
+test('U41 · live body cannot be released or overwritten by late completion',async()=>{
+ const storage=store(),a=createRequestControl({storage});
+ let finish;const pending=a.fetchRequest('p',()=>new Promise(resolve=>{finish=resolve}));
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(await a.allowOne('p',{id:a.status('p').id}),false);
+ storage.setItem('avereth.requests.v1:p',JSON.stringify({leases:[{id:'later',status:'unknown'}]}));
+ finish(result());await pending;
+ assert.equal(a.status('p').id,'later');
+});
+
+test('U41 · active save and open report precede local play, an unbound input is recoverable',async()=>{
+ const {actionStatusView:view}=await import('../../src/action_status.js');
+ for(const flag of ['saving','worldRunning','worldPending','incomplete','invalidInput','saveFailed']){
+  const v=view({unknown:true,[flag]:true});assert.ok(v.blocked && !v.localOnly);
+ }
+ const v=view({unknown:true,worldIncomplete:true});
+ assert.ok(v.localOnly && !v.reread && !v.blocked && v.retry);
+ assert.ok(view({reserved:true,worldIncomplete:true}).reread);
+ assert.match(view({unbound:true}).text,/not played/);
+ assert.equal(view({unbound:true}).blocked,false);
+});

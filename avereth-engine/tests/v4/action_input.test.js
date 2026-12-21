@@ -255,3 +255,22 @@ test('Mixed HUD: a malformed nested binding cannot bypass validation or poison r
  assert.equal(corrected.action,'context');
  assert.equal(rec(msg).plan.llm.length,1);
 });
+
+test('U41 · unconfirmed provider permits a generated local attack exactly once, never a partial or narrated action',async()=>{
+ for(const mode of ['local','words','narrate','wrong']){
+  const g=await fixture(),{msg,value}=input(g,selection,'I attack.');
+  if(mode!=='words')value.generated=true;
+  if(mode==='narrate')value.narrate=true;
+  if(mode==='wrong')value.selection={...selection,kind:'go'};
+  const before=g.state();let calls=0;
+  const opts={localOnly:true,settings:{planner:true},llm:async()=>{calls++;return ''}};
+  const out=await prepareGenerationAsync(g.chat,content,opts);
+  if(mode==='local'){
+   assert.equal(out.action,'panels');assert.ok(rec(msg).combat_local);
+   const after=g.state();assert.notDeepEqual(after,before);
+   assert.equal((await prepareGenerationAsync(g.chat,content,opts)).action,'abort');
+   assert.deepEqual(g.state(),after);
+  }else{assert.equal(out.action,'abort');assert.deepEqual(g.state(),before);}
+  assert.equal(calls,0);
+ }
+});

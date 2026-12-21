@@ -1,6 +1,6 @@
 import { generationSource } from './src/v4/revisions.js';
 import { guardNarratorStream, readNarratorFrames, streamReply } from './src/v4/narrator_stream.js';
-import { actionStatusView } from './src/action_status.js';
+import { actionStatusView, localCombatInput, localOnlyNotice } from './src/action_status.js';
 // SillyTavern binding for the Avereth Engine. All game logic lives in src/ (pure ES modules, tested in Node);
 // this file only wires SillyTavern events to src/v4/runtime.js (the one campaign protocol: Runtime V4, path C,
 // Ruleset 2; the narrator writes prose only):
@@ -134,7 +134,11 @@ function latestReply(c) { return c.chat[lastReplyIndex(c.chat, c.chat.length)]; 
 function actionView() {
     const open=worldOpen(),chat=ctx().chat;
     const id=hasCampaign(chat) ? rereadableReply(chat) : -1;
-    return actionStatusView({unknown:requestControl.blocked(providerKey()),worldRunning:!!worldJobs.currentJob(),
+    const lease=providerStatus(), last=chat.at(-1);
+    return actionStatusView({unknown:lease.blocked,reserved:lease.reserved,
+        unbound:!!last?.is_user && !rec(last) && !last.avereth_inactive && !last.avereth_unplayed &&
+            !last.extra?.avereth_action_input && !actionComposer?.inspect().generating,
+        worldRunning:!!worldJobs.currentJob(),
         saving:!!persistence?.pending(),saveFailed:persistenceBlocked?.chatId===hostChatKey(ctx()),
         invalidInput:ctx().chat.some(m=>!m.avereth_inactive && m.avereth_protected_edit),
         incomplete:incomplete(latestReply(ctx())),worldPending:!!open,worldIncomplete:id>=0,
@@ -152,6 +156,10 @@ function providerKey() {
 const requestControl = createRequestControl({storage:globalThis.localStorage,locks:globalThis.navigator?.locks,
     changed:(_key,s) => { if (s.leases.some(l=>l.status==='unknown')) setActionStatus('Provider status unknown. Automatic retry disabled.'); },
 });
+function providerStatus() { return requestControl.status(providerKey(),hostChatKey(ctx())); }
+globalThis.addEventListener?.('storage', event=>{
+    if (actionComposer && event.key==='avereth.requests.v1:'+providerKey()) refreshActionStatus();
+});
 let persistence;
 async function saveAtOrigin(c, current = () => true) {
     if (!modernHost()) return c.saveChat();
@@ -164,8 +172,8 @@ function worldOpen() {
     const c=ctx(),i=lastReplyIndex(c.chat,c.chat.length),r=rec(c.chat[i]);
     return r?.extraction?.status === 'pending' ? {id:i,record:r} : null;
 }
-function actionBlocked({slash=false}={}) {
-    const view=actionView();if(view.blocked)return view.text;
+function actionBlocked({slash=false,view=actionView()}={}) {
+    if(view.blocked)return view.text;
     if(slash)return null;
     // §5.5 (review of .275): a campaign record that no longer folds whole refuses every action of the composer and the
     // hub with the host's reason, before anything is written into the input (the turn path would block it anyway)
@@ -179,14 +187,20 @@ async function resumeActionCompletion({reread=false}={}) {
     const id=reread ? rereadableReply(c.chat) : -1;
     const selected=id>=0 ? rec(c.chat[id]) : null;
     if (reread && (!selected || !actionView().reread)) return;
-    if(requestControl.blocked(providerKey())) {
-        if(!globalThis.confirm('The last request may still be running. Check the provider before retrying. Allow one retry despite possible overlap?'))return;
-        if(!await requestControl.allowOne(providerKey()))throw new Error('No further retries allowed');
-    }
+    const key=providerKey(), lease=providerStatus();
+    const permit=lease.blocked && !persistenceBlocked;
+    if(permit && !globalThis.confirm('The provider may still be working. Check it first. Allow ONE new request in this chat despite possible overlap? A pending update will resume. A completed turn will stay booked.'))return;
     if(!current())return;
     await saveAtOrigin(c,current);
     if(!current())return;
     persistenceBlocked=null;
+    if(permit) {
+        const valid=()=>current() && key===providerKey() && !worldJobs.currentJob();
+        if(!await requestControl.allowOne(key,{id:lease.id,scope:chatId,current:valid}))
+            throw new Error('Request still active or changed. Wait for it to finish, then check again.');
+        if(!valid()) { requestControl.forget(); return; }
+    }
+    if(providerStatus().blocked){refreshActionStatus();return;}
     if(reread) {
         if(id!==rereadableReply(c.chat) || selected!==rec(c.chat[id]) || !reopenExtraction(c.chat,id,content,{hud:hudMode(settings())}))return;
         try { rerender(c,id); } catch (error) { console.error('[Avereth] display failed',error); }
@@ -324,7 +338,7 @@ async function v4Llm({ messages, temperature = 0.1, maxTokens = 2500, signal = n
             // Patch 8.2: why the answer ended and the provider's token counts go along as telemetry (runtime.js callMeta)
             return { content: text, finish_reason: json.choices[0]?.finish_reason ?? null, usage: json.usage ?? null };
         } catch (error) {
-            if (modernHost() && requestControl.blocked(providerKey())) throw capacityError();
+            if (modernHost() && providerStatus().blocked) throw capacityError();
             if (signal?.aborted) throw Object.assign(new Error('LLM request cancelled by caller'), { code: 'LLM_CANCELLED' });
             if (timedOut) throw Object.assign(new Error(`LLM request timed out after ${LLM_TIMEOUT_MS} ms`), { code: 'LLM_TIMEOUT' });
             throw error;
@@ -414,8 +428,10 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             if ((!type || type === 'normal' || type === 'continue') && incomplete(latestReply(ctx()))) {
                 abort(true); setActionStatus(streamNotice); return;
             }
-            if(bindingError || requestControl.blocked(providerKey())) {
-                abort(true);setActionStatus(bindingError || 'Provider status unknown');return;
+            const local = (!type || type==='normal') && actionView().localOnly &&
+                localCombatInput(c.chat.at(-1)?.extra?.avereth_action_input);
+            if(bindingError || (providerStatus().blocked && !local)) {
+                abort(true);setActionStatus(bindingError || localOnlyNotice);return;
             }
         }
         // B1 review (.131): the version guard reads the stored start record before anything may start a campaign, so a
@@ -465,7 +481,9 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
         }
         if(!type || type==='normal')stage?.start(c.chat,lastPlayerIndex(c.chat));
         setActionStatus('Resolving action');
-        const r = await prepareGenerationAsync(c.chat, content, { type, settings: engineSettings(), llm: v4Llm, waited, isCurrent });
+        const localOnly=modernHost() && !!providerStatus().blocked;
+        const r = await prepareGenerationAsync(c.chat, content, { type:type || 'normal', settings: engineSettings(),
+            llm:localOnly ? async()=>{ throw capacityError(); } : v4Llm, localOnly, waited, isCurrent });
         // ST's abort callback is local to this interceptor invocation, not the shared generation AbortController.
         if (!isCurrent()) { abort(true); return; }
         if (r.stale) { abort(true); return; }
@@ -578,7 +596,7 @@ function rerender(c, id) {
 
 const narratorRecovery = createNarratorRecovery({
     active: () => { const c = ctx(); return { chat: c.chat, chatId: hostChatKey(c), epoch: generationRequest,
-        enabled: settings().enabled && settings().recoverReports && (!modernHost() || !requestControl.blocked(providerKey())) && typeof c.generate === 'function', group: c.groupId,
+        enabled: settings().enabled && settings().recoverReports && (!modernHost() || !providerStatus().blocked) && typeof c.generate === 'function', group: c.groupId,
         busy: !!document.querySelector('#mes_stop')?.offsetParent }; },
     save: () => saveAtOrigin(ctx()),
     generate: type => ctx().generate(type),
@@ -622,10 +640,22 @@ globalThis.fetch = async function (url, options) {
                 characterId: c.characterId, epoch: generationRequest, index: userIndex, user, input: user.mes, inputId: input?.id, revision: input?.revision });
             inspectStream = copy => readNarratorFrames(copy.body.pipeThrough(new NativeEventSourceStream()), finish);
         }
+        const scope=hostChatKey(c), epoch=generationRequest;
+        const bound=options.averethPhase || narrationStart?.epoch===epoch;
+        const text=user?.mes, revision=input?.revision;
+        const current=()=>ctx().chat===c.chat && hostChatKey(ctx())===scope && generationRequest===epoch &&
+            c.chat[userIndex]===user && user?.mes===text && user?.extra?.avereth_action_input?.revision===revision;
         const response = requestControl.fetchRequest(providerKey(),()=>hostFetch(url,options),{signal:options.signal,stream:!!body.stream, inspectStream,
+            scope:bound?scope:null, current:bound?current:undefined,
             meta:{phase:options.averethPhase || ((body.messages || []).some(m=>String(m.content).includes('[AVERETH ENGINE'))?'narrator':'host_other'),
                 origin_chat:hostChatKey(c),input_id:input?.id || (user ? `user:${userIndex}:${hash32(user.mes || '')}` : null),revision:input?.revision ?? null,generation_epoch:generationRequest}});
-        return inspectStream ? response.then(guardNarratorStream) : response;
+        if (inspectStream) return response.then(guardNarratorStream);
+        // A late non-streamed story must not even reach the native renderer of another turn.
+        if (bound && !options.averethPhase && !body.stream) return response.then(reply=>{
+            if (!current()) throw new DOMException('Turn changed before delivery','AbortError');
+            return reply;
+        });
+        return response;
     };
     const job = narratorRequest;
     if (!job || !String(url).endsWith('/api/backends/chat-completions/generate') || options?.body !== job.body)
@@ -635,7 +665,7 @@ globalThis.fetch = async function (url, options) {
         signal: options.signal,
         isCurrent: () => {
             const c = ctx();
-            return (!modernHost() || !requestControl.blocked(providerKey())) && settings().enabled && settings().recoverReports && c.chat === job.chat && hostChatKey(c) === job.chatId
+            return (!modernHost() || !providerStatus().blocked) && settings().enabled && settings().recoverReports && c.chat === job.chat && hostChatKey(c) === job.chatId
                 && generationRequest === job.epoch && c.chat[job.u] === job.user && job.user.mes === job.input
                 && rec(job.user) === job.record && c.chat.length === job.length;
         },
@@ -725,7 +755,7 @@ function resumeWorld() {
     if (!settings().enabled || !content || !c.chat?.length) return;
     if (campaignSupport(c.chat) || campaignRuntime(c.chat) !== 'v4') return;
     const id = pendingExtraction(c.chat);
-    if (id >= 0) startWorld(id);
+    if (id >= 0 && !providerStatus().blocked) startWorld(id);
 }
 
 function clearRevisionContext() {
@@ -1136,6 +1166,7 @@ function runBackground(chatChanged) {
         sceneHistory.reset();
         if (settings().enabled && content && playable(ctx().chat)) refreshRevisionDisplay(ctx().chat);
         restoreVisible();
+        requestControl.forget();
         actionStatus='Ready'; // transient phase labels belong to the chat being left, not its successor
         generationRequest++;
         narrationStart = null;
@@ -1194,7 +1225,7 @@ function runBackground(chatChanged) {
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && !campaignSupport(ctx().chat),settings,
             blocked:actionBlocked,save:saveAtOrigin,retry:resumeActionCompletion,status:()=>actionView()});
         stage=installStage({context:ctx,
-            planning:()=>!!worldJobs.currentJob() && !requestControl.blocked(providerKey()),
+            planning:()=>!!worldJobs.currentJob() && !providerStatus().blocked,
             phase:generating=>{
                 if(worldJobs.currentJob() || worldOpen())return 'Updating world';
                 if(!generating){

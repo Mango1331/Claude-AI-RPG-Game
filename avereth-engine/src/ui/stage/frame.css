@@ -127,6 +127,7 @@ body.avs-active #avereth-action-composer.av-ui #avereth-action-mode{font:13px Av
 body.avs-active #avereth-action-composer.av-ui :is(#avereth-action-send-row,#avereth-action-chip){margin:0}
 body.avs-active #avereth-action-composer.av-ui :is(#avereth-action-send,#avereth-action-clear){padding:6px 10px;font-size:13px}
 body.avs-active #avereth-action-composer.av-ui #avereth-action-send{background:#e8c588;color:#10191e}
+body.avs-active #avereth-action-retry:not([hidden]){background:#ffcf80;color:#142129;border:1px solid #ffc367;border-radius:4px;padding:4px 10px;font-weight:600;cursor:pointer}
 body.avs-active #avereth-action-status{font:13px/1.7 AvText,sans-serif;color:var(--avs-dim)}
 body.avs-active.avs-fold-hud #chat .mes_text details[class*="avereth-combat-hud"]{display:none!important}
 #avs-reader button{padding:3px 6px}

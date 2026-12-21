@@ -1,3 +1,4 @@
+import { localOnlyNotice } from './action_status.js';
 import { sheetSneakPct } from './derived.js';
 import { installPartyPanel } from './ui_party.js';
 import { travelOptions, travelById, stealthOf, OUT_SHOWN } from './v4/travel_options.js';
@@ -415,7 +416,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         stageUpdate?.();
         partyPanel.update();
         const v=status(),text=typeof v==='string'?v:v.text;
-        const block=blocked();
+        const block=blocked({view:v});
         updateRest(null,block);
         tell(block || text);
         statusLine.dataset.blocked=String(!!v?.blocked);
@@ -424,7 +425,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // Arch-Paket 4 (§13.7.4): an incomplete world takeover offers "Erneut übernehmen" (a user action, never automatic)
         retryButton.textContent=typeof v==='object' && v.retryLabel || 'Check or resume turn';
         retryButton.toggleAttribute('data-reread',!!v?.reread);
-        retryButton.disabled=!!v?.reread && (generating || !!block || !!binding);
+        retryButton.disabled=generating || !!binding || (!!v?.reread && !!block);
         controls.querySelector('#avereth-action-send').disabled=generating || !!block;
     }
     // U28-02: the line under the aims of an area attack: what a fixed band and a foe as anchor do, and, when foes may act
@@ -794,8 +795,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     box.querySelector('#avereth-action-retry').onclick=async event=>{
         const button=event.currentTarget;
         if(button.hidden || button.disabled)return;
+        button.disabled=true;
         try { await retry({reread:button.hasAttribute('data-reread')}); refresh(); }
-        catch(e){tell(e.message);}
+        catch(e){refresh();tell(e.message);}
     };
     controls.querySelector('#avereth-action-revise').onclick=async()=>{
         try {
@@ -823,6 +825,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // a slash command is SillyTavern's (no turn of the engine): the lock of a record that no longer applies lets it
         // pass, so /cut can delete what the lock names (review of .275)
         const block=blocked({slash:/^\s*\//.test(textarea().value)});if(block)return block;
+        if(status()?.localOnly) {
+            const text=textarea().value.trim();
+            if(draft()?.selection?.kind!=='attack' || (text && text!==capture?.generatedLabel) ||
+                document.getElementById('avereth-action-narrate')?.checked) return localOnlyNotice;
+        }
         if(passSystem && textarea().value.trim()===passSystem)return null;
         // HUD-01: a mark that is no action yet stops the send and says that "Entfernen" sends his words alone
         const d=draft();if(!d)return choice.hint ? `Cannot send selection ${choice.hint} or press “Remove” to send just the text` : null;
@@ -858,7 +865,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const no=refusal();if(no){e.preventDefault();e.stopImmediatePropagation();tell(no);return;}
         armedUI={origin:origin(),type:'normal',blocked:null};
         // User29 P27: the send click fills the empty field first (as reserve would): his natural sentence, else the label
-        const d=draft();if(d && !textarea().value.trim()){const said=naturalText(d.selection,state(),content()) || d.label;textarea().value=said;armedUI.generatedLabel=said;}
+        const d=draft();armedUI.selection=!passSystem && d?.selection;if(d && !textarea().value.trim()){const said=naturalText(d.selection,state(),content()) || d.label;textarea().value=said;armedUI.generatedLabel=said;}
         // .277 (E3): a system action ("#equip …", "#party …") is no narrated turn: its pane stays open
         armedUI.system=/^#/.test(textarea().value.trim());
     }
@@ -928,7 +935,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             view:current,
             bands:a?.area?current?.bands ?? bands({id:'preview',kind:a.kind,skill:a.skill,approach:false}):[],
             arrows:a?.kind==='attack' && skillOf(content(),a.skill,state())?.ammo?arrowChoices(state(),content(),choice.ammo):[],
-            generating,busy:generating || !!binding || !!blocked()};
+            generating,localOnly:!!status()?.localOnly,busy:generating || !!binding || !!blocked()};
     }
     function stageChoice(input,revision) {
         if(!enabled() || revision!==stampNow() || controlsOrigin!==key() || generating || binding || blocked()){
@@ -990,6 +997,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(capture && (capture.blocked || originKey(capture.origin)!==key()))return capture.blocked || 'Chat changed';
         const c=context(),p=c.chatMetadata.pending_action_input;
         if(p){await bind(p.index);if(c.chatMetadata.pending_action_input)return 'Ambiguous HUD selection';}
+        if(capture?.selection && !capture.reserved)return 'Selection not bound. No turn spent. Select the action again.';
         if(capture?.reserved && capture.bound===undefined)return 'HUD selection unconfirmed';
         return null;
     }
@@ -999,5 +1007,5 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // Reload may finish only an exact persisted reservation. No draft is inferred from an arbitrary user message.
     async function resume(){try{if(context().chatMetadata.pending_action_input)await bind(context().chatMetadata.pending_action_input.index);refresh();}catch(e){tell(e.message);}}
     return {refresh,updateStatus,guard,resume,stageState,stageChoice,actions,hub,tradeHandlers,proposeTyped,sendSystem,
-        onStageUpdate:fn=>{stageUpdate=fn;},invalidate:reason=>{if(capture)capture.blocked=reason;if(armedUI)armedUI.blocked=reason;},inspect:()=>({capture,binding:!!binding}),selected:()=>draft()};
+        onStageUpdate:fn=>{stageUpdate=fn;},invalidate:reason=>{if(capture)capture.blocked=reason;if(armedUI)armedUI.blocked=reason;},inspect:()=>({capture,binding:!!binding,generating}),selected:()=>draft()};
 }

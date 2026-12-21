@@ -27,7 +27,11 @@ test('Sera · the clerk, Sera and Dann have distinct costumes. The same Sera fol
     assert.deepEqual(together.map(a=>a.id).sort(),['npc.npcwiry_adventurer','npc.sera']);
     assert.equal(rig(together.find(a=>a.id===sera.id)),battleArt(sera,{}).html);
     assert.equal(battleArt(sera,{}).jointed,true);
-    assert.match(rig(sera),/data-weapon="" data-armor="cloth"/);
+    // Both visits record her bow publicly. The clerk has no such evidence.
+    const arms=Object.values(guild.state.facts).find(f=>f.s===sera.id && f.p==='armed');
+    assert.deepEqual([arms.o,arms.visibility,arms.until],['bow','public',null]);
+    assert.match(rig(sera),/data-weapon="bow" data-armor="cloth"/);
+    assert.match(rig(actors[0]),/data-weapon="" data-armor="cloth"/);
     assert.doesNotMatch(rig(sera),/npc\.sera|Sera|NaN|undefined/);
     assert.deepEqual(gate.state,before.state);
     gate.state.party.members[sera.id].mode='wait';

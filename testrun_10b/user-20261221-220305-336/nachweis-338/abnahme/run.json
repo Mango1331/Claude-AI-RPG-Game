@@ -1,0 +1,95 @@
+{
+ "source": "111e71faa3448f208d3ee97c64195a75ffc1a103",
+ "origin": "f4f348557816f698c9850caa0626784b8678ea986c5597d9140bcdca2361d225",
+ "calls": [],
+ "steps": [
+  {
+   "n": "before",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 13,
+   "at": "loc.gate_vale.the_long_musters",
+   "present": [
+    "pc",
+    "mon.gobworkers_1",
+    "mon.gobworkers_2",
+    "mon.gobworkers_3"
+   ],
+   "hp": 80,
+   "mp": 72,
+   "fold": "6b5b740d7618a6ff4ef3216ed730f285a2dfcf484fcf5caee680f0aa2659684a",
+   "last": "applied"
+  },
+  {
+   "n": "mark",
+   "status": {
+    "msg": "Target selected Goblin A. Choose a skill, then press “Send action” to attack.",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 13,
+   "at": "loc.gate_vale.the_long_musters",
+   "present": [
+    "pc",
+    "mon.gobworkers_1",
+    "mon.gobworkers_2",
+    "mon.gobworkers_3"
+   ],
+   "hp": 80,
+   "mp": 72,
+   "fold": "6b5b740d7618a6ff4ef3216ed730f285a2dfcf484fcf5caee680f0aa2659684a",
+   "last": "applied"
+  },
+  {
+   "n": "wave",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 13,
+   "at": "loc.gate_vale.the_long_musters",
+   "present": [
+    "pc",
+    "mon.gobworkers_1",
+    "mon.gobworkers_2",
+    "mon.gobworkers_3"
+   ],
+   "hp": 80,
+   "mp": 72,
+   "fold": "6b5b740d7618a6ff4ef3216ed730f285a2dfcf484fcf5caee680f0aa2659684a",
+   "last": "applied"
+  },
+  {
+   "n": "round",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 15,
+   "at": "loc.gate_vale.the_long_musters",
+   "present": [
+    "pc",
+    "mon.gobworkers_1",
+    "mon.gobworkers_2",
+    "mon.gobworkers_3"
+   ],
+   "enc": [
+    "mon.gobworkers_3",
+    "mon.gobworkers_1",
+    "mon.gobworkers_2",
+    "pc"
+   ],
+   "hp": 32,
+   "mp": 58,
+   "fold": "9eb2056a2d3a59c9356c4bd30b7079fb27fe0cac819dde6e21a4fba3a49ea1b7"
+  }
+ ],
+ "pageErrors": [],
+ "browser": "156.0.8078.79",
+ "reload": true
+}

@@ -1,0 +1,2 @@
+cd "$E"
+node --test tests/v4/{p03_geometry,u38_awareness,action_input,living_world,wild_brief,wild_search,wild_encounters,pulse_ii,local_travel,stage_guild_routine,stage_trade_routine,handel_stufe1_quittung,gd5_trails,gd5_pulse,gd5_stays,b278_camp,r281_dungeon_lifecycle,action_request_control,action_persistence,runtime,gd5_chain,mv317_world}.test.js tests/ui/{stage_combat,stage_road_pulse,wild_stage,e7_inventory}.test.js tests/unit/contracts.test.js

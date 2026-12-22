@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**A0 .338 · Usertest-Kandidat** · [Gruppenreaktion, PULSE B und Installation](ser-20261221-220305-336/KORREKTUR_338.md)
+
 **A0 .337 · U42** · [Gegenreview, Korrekturen und Nachweise](user-20261221-220305-336/KORREKTUR_337.md) · [PULSE A/B und Originale](openrouter-20261222-pulse-337/README.md)
 
 **A0 .336 · U41-Korrekturkandidat** · [Gegenreview und Zeitvergleich](user-20261221-121844-335/CODEX_GEGENREVIEW_336.md) · [Korrekturen, Bühnenprobe und Installation](user-20261221-121844-335/KORREKTUR_336.md) · [Nachweise](user-20261221-121844-335/nachweise-336/README.md). Persönliche Probe nach GPT-Abschlussreview und Nutzerentscheidung.

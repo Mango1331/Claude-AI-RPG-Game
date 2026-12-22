@@ -1,0 +1,62 @@
+a3 [
+  [
+    'mon.gobworkers_1',
+    'gob.workers',
+    undefined,
+    'aware',
+    'ENGAGED',
+    'hold'
+  ],
+  [
+    'mon.gobworkers_2',
+    'gob.workers',
+    undefined,
+    'aware',
+    'ENGAGED',
+    'hold'
+  ],
+  [
+    'mon.gobworkers_3',
+    'gob.workers',
+    undefined,
+    'aware',
+    'ENGAGED',
+    'hold'
+  ]
+]
+mage.flame_lance {"hud":{"legal":true,"targets":["mon.gobworkers_1"],"cost":16,"band":"ENGAGED","moved":0,"ahead":["mon.gobworkers_1"]},"records":[["mon.gobworkers_1","hold","narrated intent (hold)"],["pc","attack",null]],"illegal":null}
+mage.arcane_wave {"hud":{"legal":true,"targets":["mon.gobworkers_1","mon.gobworkers_2","mon.gobworkers_3"],"cost":14,"band":"ENGAGED","moved":0,"area_band":"ENGAGED","ahead":["mon.gobworkers_1","mon.gobworkers_2","mon.gobworkers_3"],"responders":3},"order":["mon.gobworkers_3","mon.gobworkers_1","mon.gobworkers_2","pc"],"intents":{},"records":[["mon.gobworkers_3","hold","narrated intent (hold)"],["mon.gobworkers_1","hold","narrated intent (hold)"],["mon.gobworkers_2","hold","narrated intent (hold)"],["pc","attack",null],["mon.gobworkers_3","attack",null],["mon.gobworkers_1","attack",null],["mon.gobworkers_2","attack",null]],"illegal":null}
+b3 [
+  [ 'mon.impknocker', 'imp.old', false, 'aware', 'SHORT', 'hold' ],
+  [ 'mon.impold', 'imp.old', false, 'aware', 'SHORT', 'hold' ]
+]
+mage.flame_lance {"hud":{"legal":true,"targets":["mon.impknocker"],"cost":16,"band":"SHORT","moved":0,"ahead":["mon.impknocker"]},"order":["mon.impknocker","pc"],"intents":{"mon.impold":"hold"},"records":[["mon.impknocker","hold","narrated intent (hold)"],["pc","attack",null],["mon.impknocker","attack",null]],"illegal":null}
+mage.arcane_wave {"hud":{"legal":true,"targets":["mon.impknocker","mon.impold"],"cost":14,"band":"SHORT","moved":0,"area_band":"SHORT","ahead":["mon.impknocker","mon.impold"],"responders":2},"order":["mon.impknocker","mon.impold","pc"],"intents":{},"records":[["mon.impknocker","hold","narrated intent (hold)"],["mon.impold","hold","narrated intent (hold)"],["pc","attack",null],["mon.impknocker","attack",null],["mon.impold","attack",null]],"illegal":null}
+u42 [
+  [
+    'mon.grain_imp',
+    'grain_imps_others',
+    false,
+    'aware',
+    'SHORT',
+    'parley'
+  ],
+  [
+    'mon.grain_imps_others_1',
+    'grain_imps_others',
+    false,
+    'aware',
+    'MEDIUM',
+    undefined
+  ],
+  [
+    'mon.grain_imps_others_2',
+    'grain_imps_others',
+    false,
+    'aware',
+    'MEDIUM',
+    undefined
+  ]
+]
+mage.flame_lance {"hud":{"legal":true,"targets":["mon.grain_imp"],"cost":16,"band":"SHORT","moved":0,"ahead":["mon.grain_imp","mon.grain_imps_others_1","mon.grain_imps_others_2"],"responders":3},"order":["mon.grain_imps_others_2","mon.grain_imp","mon.grain_imps_others_1","pc"],"intents":{},"records":[["mon.grain_imps_others_2","sprint","closing distance"],["mon.grain_imp","hold","narrated intent (parley)"],["mon.grain_imps_others_1","sprint","closing distance"],["pc","attack",null],["mon.grain_imps_others_2","attack",null],["mon.grain_imp","attack",null],["mon.grain_imps_others_1","attack",null]],"illegal":null}
+mage.arcane_wave {"hud":{"legal":true,"targets":["mon.grain_imp"],"cost":14,"band":"SHORT","moved":0,"area_band":"SHORT","ahead":["mon.grain_imp","mon.grain_imps_others_1","mon.grain_imps_others_2"],"responders":3},"order":["mon.grain_imps_others_2","mon.grain_imp","mon.grain_imps_others_1","pc"],"intents":{},"records":[["mon.grain_imps_others_2","sprint","closing distance"],["mon.grain_imp","hold","narrated intent (parley)"],["mon.grain_imps_others_1","sprint","closing distance"],["pc","attack",null],["mon.grain_imps_others_2","attack",null],["mon.grain_imp","attack",null],["mon.grain_imps_others_1","attack",null]],"illegal":null}

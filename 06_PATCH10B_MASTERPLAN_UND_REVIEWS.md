@@ -4,6 +4,7 @@ Wegweiser zu abgeschlossenen Etappen; aktueller Stand ausschließlich in [03](03
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| 22.12.2026 · A0 .338 · ENT-538 | [Gruppenreaktion, PULSE B, Usertest-Kandidat](testrun_10b/user-20261221-220305-336/KORREKTUR_338.md) |
 | 22.12.2026 · A0 .337 · ENT-537 | [U42-Gegenreview, Abschluss und Installation](testrun_10b/user-20261221-220305-336/KORREKTUR_337.md) · [PULSE A/B](testrun_10b/openrouter-20261222-pulse-337/README.md) |
 | 21.12.2026 · A0 .336 · Kandidat | [U41-Gegenreview](testrun_10b/user-20261221-121844-335/CODEX_GEGENREVIEW_336.md) · [Korrekturen und Bühnenabnahme](testrun_10b/user-20261221-121844-335/KORREKTUR_336.md) |
 | 21.12.2026 · A0 .335 · ENT-536 | [Integration und Paketprüfung](testrun_10b/openrouter-20261221-final-335/INTEGRATION_335.md) · [Architektur](testrun_10b/openrouter-20261221-final-335/AUDIT.md) · [Abnahme](testrun_10b/openrouter-20261221-final-335/PRUEFUNGEN.md) · [GPT-Gegenreview](testrun_10b/openrouter-20261221-final-335/GPT_GEGENREVIEW.md) |

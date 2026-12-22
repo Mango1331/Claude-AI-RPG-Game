@@ -130,7 +130,7 @@
 | `INV:H-A22` | [PLAN-04](REGISTER.md#plan-04) | Agency-Regel in der tatsächlich verwendeten Character Description |
 | `INV:H-A23` | [UI-08](REGISTER.md#ui-08) | Rast, Warten und Reise als Systemweg |
 | `INV:H-A24` | [UI-26](REGISTER.md#ui-26) | E-HUD: Gefahrenzeile, Rangaufstiegshinweis, Begleiterrang |
-| `INV:H-B01` | [WELT-01](REGISTER.md#welt-01) | PULSE: ein deterministisches Ereignisfenster je geeignetem Zug |
+| `INV:H-B01` | [WELT-01](REGISTER.md#welt-01) | PULSE B für Reise, Rast, Dungeon und gebundene Sonderfälle |
 | `INV:H-B02` | [WELT-15](REGISTER.md#welt-15) | PULSE Paket D: Auswertung und Feinjustierung |
 | `INV:H-B03` | [WELT-04](REGISTER.md#welt-04) | Begrenzte NPC- und Fraktionsuhren |
 | `INV:H-B04` | [WELT-05](REGISTER.md#welt-05) | Gerüchte und Wissensweitergabe außerhalb der Szene |
@@ -362,7 +362,7 @@
 | `REG:VERW-21` | [ENT-23](REGISTER.md#ent-23) | Endliche Händlerlager, Bank, Kredit, Tausch, NPC-Börsen, Marktsimulation als Reparatur |
 | `REG:VERW-22` | [ENT-24](REGISTER.md#ent-24) | „Engine bucht zuerst“: Vorabbuchung, Umkehr der Ankunftsregel, Ankunft vor Erzählung |
 | `REG:VERW-23` | [ENT-25](REGISTER.md#ent-25) | Layout B, Engine-Tag für Ortsfunktionen (F7 c), räumliche Dungeonkarte (F8 b), Anker/Haltung auf Personenkarten (F9 b/c) |
-| `REG:WELT-01` | [WELT-01](REGISTER.md#welt-01) | PULSE: ein deterministisches Ereignisfenster je geeignetem Zug |
+| `REG:WELT-01` | [WELT-01](REGISTER.md#welt-01) | PULSE B für Reise, Rast, Dungeon und gebundene Sonderfälle |
 | `REG:WELT-02` | [WELT-02](REGISTER.md#welt-02) | ROAD AHEAD als Reiserahmen des PULSE-Fensters, Reisehalt |
 | `REG:WELT-03` | [WELT-03](REGISTER.md#welt-03) | Gefahr bei Rast und Warten außerhalb sicherer Unterkunft |
 | `REG:WELT-04` | [WELT-04](REGISTER.md#welt-04) | Begrenzte NPC- und Fraktionsuhren |
@@ -433,10 +433,10 @@ Qualifizierte Kennungen aus der Inventur (Auftrag B): Präfix = Quelle (siehe un
 | `141.QST.14` | 29–43 Gildenquests: Qualitätsfilter | [QUEST-05](REGISTER.md#quest-05) | Boardzusammensetzung, Qualitätsfilter, Folgetag |
 | `141.TRV.01` | 44–56 Reisen/Suchen: persistente Reiseabsicht | [WELT-09](REGISTER.md#welt-09) | Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch) |
 | `141.TRV.02` | 44–56 Reisen/Suchen: lokale Bewegung / bekannte Reise / offene Erkundung | [WELT-09](REGISTER.md#welt-09) | Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch) |
-| `141.TRV.03` | 44–56 Reisen/Suchen: nur entscheidungsrelevante Unterbrechungen | [WELT-01](REGISTER.md#welt-01) | PULSE: ein deterministisches Ereignisfenster je geeignetem Zug |
-| `141.TRV.04` | 44–56 Reisen/Suchen: Pacing-Tendenz nach ruhigen Abschnitten | [WELT-01](REGISTER.md#welt-01) | PULSE: ein deterministisches Ereignisfenster je geeignetem Zug |
+| `141.TRV.03` | 44–56 Reisen/Suchen: nur entscheidungsrelevante Unterbrechungen | [WELT-01](REGISTER.md#welt-01) | PULSE B für Reise, Rast, Dungeon und gebundene Sonderfälle |
+| `141.TRV.04` | 44–56 Reisen/Suchen: Pacing-Tendenz nach ruhigen Abschnitten | [WELT-01](REGISTER.md#welt-01) | PULSE B für Reise, Rast, Dungeon und gebundene Sonderfälle |
 | `141.TRV.05` | 44–56 Reisen/Suchen: Suche ohne triviale Checks/Endlosschleifen | [WELT-09](REGISTER.md#welt-09) | Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch) |
-| `141.TRV.06` | 44–56 Reisen/Suchen: orts-/tageszeitbezogene Gefahren | [WELT-01](REGISTER.md#welt-01) | PULSE: ein deterministisches Ereignisfenster je geeignetem Zug |
+| `141.TRV.06` | 44–56 Reisen/Suchen: orts-/tageszeitbezogene Gefahren | [WELT-01](REGISTER.md#welt-01) | PULSE B für Reise, Rast, Dungeon und gebundene Sonderfälle |
 | `141.TRV.07` | 44–56 Reisen/Suchen: persistente Orte | [WELT-09](REGISTER.md#welt-09) | Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch) |
 | `141.TRV.08` | 44–56 Reisen/Suchen: Ziel nicht bei Nebenentdeckung verlieren | [WELT-09](REGISTER.md#welt-09) | Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch) |
 | `141.TRV.09` | 44–56 Reisen/Suchen: sichere Schnellreise als spätere Option | [UI-08](REGISTER.md#ui-08) | Rast, Warten und Reise als Systemweg |
@@ -567,7 +567,7 @@ Qualifizierte Kennungen aus der Inventur (Auftrag B): Präfix = Quelle (siehe un
 | `33.W2` | vertieftes NPC-Gedächtnis nur bei belegter Lücke | [NPC-03](REGISTER.md#npc-03) | Absprachen und Persönlichkeitsanker (E2-B/E3) |
 | `33.W3` | stabile Stadt-NPCs, Tagesroutinen optional | [NPC-02](REGISTER.md#npc-02) | Stabile NPC-Identität, Wiederbegegnung und Rollenwissen |
 | `33.W4` | NPC-Eigeninitiative und persönliche Ziele | [NPC-06](REGISTER.md#npc-06) | NPC-Eigeninitiative mit kleinen gebuchten Folgen (E5) |
-| `33.W5` | PULSE universelles Welt-/Encounter-System | [WELT-01](REGISTER.md#welt-01) | PULSE: ein deterministisches Ereignisfenster je geeignetem Zug |
+| `33.W5` | PULSE universelles Welt-/Encounter-System | [WELT-01](REGISTER.md#welt-01) | PULSE B für Reise, Rast, Dungeon und gebundene Sonderfälle |
 | `33.W6` | ROAD AHEAD als Reiseintegration von PULSE | [WELT-02](REGISTER.md#welt-02) | ROAD AHEAD als Reiserahmen des PULSE-Fensters, Reisehalt |
 | `33.W7` | Gefahren beim Rasten/Warten | [WELT-03](REGISTER.md#welt-03) | Gefahr bei Rast und Warten außerhalb sicherer Unterkunft |
 | `33.W8` | begrenzte NPC-/Fraktionsuhren | [WELT-04](REGISTER.md#welt-04) | Begrenzte NPC- und Fraktionsuhren |

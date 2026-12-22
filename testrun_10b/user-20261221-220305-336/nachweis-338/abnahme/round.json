@@ -1,0 +1,45 @@
+{
+ "n": "round",
+ "status": {
+  "msg": "Saved",
+  "btn": "Check or resume turn",
+  "leases": []
+ },
+ "length": 15,
+ "at": "loc.gate_vale.the_long_musters",
+ "present": [
+  "pc",
+  "mon.gobworkers_1",
+  "mon.gobworkers_2",
+  "mon.gobworkers_3"
+ ],
+ "enc": [
+  "mon.gobworkers_3",
+  "mon.gobworkers_1",
+  "mon.gobworkers_2",
+  "pc"
+ ],
+ "hp": 32,
+ "mp": 58,
+ "fold": "9eb2056a2d3a59c9356c4bd30b7079fb27fe0cac819dde6e21a4fba3a49ea1b7",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Duskreach · The Long Musters",
+  "Turn summary",
+  "Combat speed",
+  "Skip",
+  "Read ＋",
+  "Toggle classic combat, character and board displays",
+  "Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

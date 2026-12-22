@@ -1,0 +1,21 @@
+{
+  legal: true,
+  targets: [ 'mon.grain_imp' ],
+  cost: 16,
+  band: 'SHORT',
+  moved: 0,
+  ahead: [ 'mon.grain_imp', 'mon.grain_imps_others_1' ],
+  responders: 2
+} [
+  [ 'mon.grain_imps_others_1', 'move', 'startled herd', 2, 3, 'away' ],
+  [ 'mon.grain_imp', 'move', 'startled herd', 1, 2, 'away' ],
+  [ 'pc', 'attack', undefined, undefined, undefined, undefined ],
+  [
+    'mon.grain_imps_others_1',
+    'move',
+    'startled herd',
+    undefined,
+    undefined,
+    'away'
+  ]
+]

@@ -1,0 +1,55 @@
+obstacle 7 loc.thornfell.tumbled_grey 140 {
+  v: 1,
+  misses: 3,
+  recent: [
+    {
+      turn: 5,
+      frame: 'travel',
+      kind: 'obstacle',
+      family: 'closure',
+      halt: true
+    }
+  ],
+  pause: null,
+  counts: { outdoor: 3, settlement: 0, dungeon: 0 }
+}
+4 ordinary scenes, no roll or history change
+strange 18 11.55 45 180 {
+  v: 1,
+  misses: 0,
+  recent: [
+    {
+      turn: 5,
+      frame: 'travel',
+      kind: 'obstacle',
+      family: 'closure',
+      halt: true
+    },
+    { turn: 11, frame: 'wild', kind: 'strange', halt: true }
+  ],
+  pause: null,
+  counts: { outdoor: 0, settlement: 0, dungeon: 0 }
+} {
+  v: 1,
+  misses: 1,
+  recent: [
+    {
+      turn: 5,
+      frame: 'travel',
+      kind: 'obstacle',
+      family: 'closure',
+      halt: true
+    },
+    { turn: 11, frame: 'wild', kind: 'strange', halt: true }
+  ],
+  pause: {
+    at: 'loc.thornfell.tumbled_grey',
+    turn: 12,
+    start: 725,
+    end: 860,
+    night: null,
+    safety: 'exposed',
+    continued: false
+  },
+  counts: { outdoor: 1, settlement: 0, dungeon: 0 }
+}

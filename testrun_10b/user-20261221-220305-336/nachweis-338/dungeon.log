@@ -1,0 +1,13 @@
+✔ Remote survey spends time and reveals a reachable gate, no teleport, clearance or duplicate (39.382946ms)
+✔ Local F and E ranks drive persistent mixed formations and named bosses, independently of player level (24.091677ms)
+✔ Native coffer accepts one explicit, local answer per cycle and charges five minutes on either outcome (11.195074ms)
+✔ Returning to a gate preserves its occupants, HP and generated section (10.852045ms)
+✔ Upper F combat fixture clears the guarded stair and boss through normal section commands. Both credits survive replay (137.328998ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 851.184207

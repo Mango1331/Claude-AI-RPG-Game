@@ -1,7 +1,7 @@
 {
  "meta": {
   "stand": "2026-12-22",
-  "produkt": "a837d2551521a6f1db124e1a1ccbc1a745b108f7",
+  "produkt": "111e71faa3448f208d3ee97c64195a75ffc1a103",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
  },
@@ -2533,14 +2533,14 @@
   {
    "id": "WELT-01",
    "domaene": "WELT",
-   "titel": "PULSE: ein deterministisches Ereignisfenster je geeignetem Zug",
+   "titel": "PULSE B für Reise, Rast, Dungeon und gebundene Sonderfälle",
    "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer",
-    "hinweis": "Pakete A/C/B .162–.168; Zählweise .269 (ENT-47)"
+    "hinweis": "Pakete A/C/B .162–.168; Zählweise .269 (ENT-47) · Geltungsbereich ab .338 nach ENT-538"
    },
-   "besitzstand": "Pakete A (.162), C (.164), B (.167); seit .269 additive Chance außerhalb von Dungeons; Pakete A/C/B .162–.168; seit .269 additive Chance mit Kappe. Ab .295 auf A0. Regionale Vorlagen ohne zusätzliches Gefahrgewicht.",
+   "besitzstand": "Ursprüngliche Pakete A/C/B .162–.168, seit .269 additive Chance mit Kappe außerhalb von Dungeons. Ab .338 ohne Würfe bei gewöhnlicher Erkundung und Interaktion. Nur echte Würfe verändern die bereichsbezogenen Serien. Regionale Vorlagen bleiben erhalten.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -2556,7 +2556,8 @@
     "ENT-47",
     "ENT-311",
     "ENT-312",
-    "ENT-492"
+    "ENT-492",
+    "ENT-538"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2601,6 +2602,10 @@
     [
      "Lebendige Welt · Umsetzung und Abnahme .295",
      "recherche/AVERETH_LEBENDIGE_WELT/06_UMSETZUNG.md"
+    ],
+    [
+     "PULSE B auf A0",
+     "testrun_10b/user-20261221-220305-336/KORREKTUR_338.md"
     ]
    ],
    "quellen_d": "W5, 6a, 141#44–56, PULSE A/B/C/D, U08/U12/U19",
@@ -32743,7 +32748,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer · Feedback U42 und Auftrag .337",
    "gueltig": "gilt",
-   "grund": "Nur die örtliche Monstersorte wählen. Anzahl, Stufen und etwaige Elite nach Gebiet. Lager, Ruinen, Dungeons und Hilfsgelegenheiten über die Welt entdecken. In A0 .337 a837d255 umgesetzt. Über die Reduktion von PULSE wurde nicht entschieden.",
+   "grund": "Nur die örtliche Monstersorte wählen. Anzahl, Stufen und etwaige Elite nach Gebiet. Lager, Ruinen, Dungeons und Hilfsgelegenheiten über die Welt entdecken. In A0 .337 a837d255 umgesetzt. Über PULSE wurde anschließend separat entschieden (ENT-538).",
    "aliase": [],
    "kennungen": [],
    "seit": "22.12.2026",
@@ -32764,6 +32769,37 @@
     [
      "Vergleich der Varianten",
      "testrun_10b/openrouter-20261222-pulse-337/README.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-538",
+   "titel": "PULSE B dauerhaft in A0 übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer · Auftrag .338",
+   "gueltig": "gilt",
+   "grund": "Gewöhnliche Erkundung, Begegnungen und NPC-Initiative über Narrator und bestehende Weltregeln ohne Szenenwurf. Reise, Rast, Dungeon und nötige Sonderfenster behalten PULSE. Regionale Inhalte, Engine-Autorität und Schutzregeln gelten weiter. In A0 .338 111e71fa umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "22.12.2026",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-536",
+    "ENT-537",
+    "ENT-47"
+   ],
+   "belege": [
+    [
+     "Gegenreview .337",
+     "testrun_10b/user-20261221-220305-336/GPT_GEGENREVIEW_337.md"
+    ],
+    [
+     "Vergleich A/B",
+     "testrun_10b/openrouter-20261222-pulse-337/README.md"
+    ],
+    [
+     "Übernahme und Abnahme .338",
+     "testrun_10b/user-20261221-220305-336/KORREKTUR_338.md"
     ]
    ]
   }

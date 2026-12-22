@@ -1,0 +1,52 @@
+{
+ "n": "mark",
+ "status": {
+  "msg": "Target selected Goblin A. Choose a skill, then press “Send action” to attack.",
+  "btn": "Check or resume turn",
+  "leases": []
+ },
+ "length": 13,
+ "at": "loc.gate_vale.the_long_musters",
+ "present": [
+  "pc",
+  "mon.gobworkers_1",
+  "mon.gobworkers_2",
+  "mon.gobworkers_3"
+ ],
+ "hp": 80,
+ "mp": 72,
+ "fold": "6b5b740d7618a6ff4ef3216ed730f285a2dfcf484fcf5caee680f0aa2659684a",
+ "last": "applied",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Duskreach · The Long Musters",
+  "Alaric · 1\nMage · 50 gold",
+  "Stats and growth",
+  "Starter Runebook · MATK +10",
+  "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+  "List",
+  "Combat positions",
+  "!Alaric\nYou",
+  "Goblin A\nSpotted Alaric\nEnemy\nENGAGED\nTarget",
+  "Goblin B\nSpotted Alaric\nEnemy\nENGAGED",
+  "Goblin C\nSpotted Alaric\nEnemy\nENGAGED",
+  "Target · Goblin A",
+  "Skills",
+  "Move",
+  "Basic Attack",
+  "Arcane Wave",
+  "Flame Lance",
+  "Read ＋",
+  "Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

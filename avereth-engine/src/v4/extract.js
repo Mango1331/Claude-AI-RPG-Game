@@ -273,6 +273,15 @@ function softLine(raw, spec, state) {
     if (t === 'person' && x.away === true) x.away = { where: null };
     if (t === 'person' && typeof x.away === 'string') x.away = { where: x.away };
     if (t === 'person' && x.away && typeof x.away === 'object' && !Array.isArray(x.away)) x.away = { where: typeof x.away.where === 'string' ? x.away.where : null };
+    // A named local companion supplies a canonical body plan only when
+    // the report gave an unknown anchor for the very same species.
+    if (t==='creature' && x.life==='alive' && x.here===true && x.together && x.ref && x.ref!==x.together &&
+        typeof x.anchor==='string' && !fields.anchor.enum.includes(x.anchor) && state?.scene?.present?.includes(x.together)) {
+        const peer=state.entities[x.together];
+        if (peer?.kind==='creature' && !peer.slot && !peer.expired && peer.status==='alive' &&
+            typeof x.species==='string' && normText(x.species)===normText(peer.species) &&
+            fields.anchor.enum.includes(peer.anchor)) x.anchor=peer.anchor;
+    }
     if (t === 'creature' && x.count === null) x.count = 1;
     if (t === 'memory' && (x.who === undefined || x.who === null)) x.who = [];
     if (t === 'memory' && x.regard !== null) x.regard = softRegard(x.regard);

@@ -1366,11 +1366,14 @@ const HANDLERS = {
         }
         // A public map proves the address only. The regular GO below still owns the
         // trip, interruptions and eventual visit. No visit or new facts for nearby sites.
-        if (envx?.c && c.to?.new && !c.within && chosen==='reach') {
+        // An omitted relation defaults to reach for an unambiguous public
+        // destination, just as on the ordinary GO path. Preserve marked trails.
+        if (envx?.c && c.to?.new && !c.within && (chosen==='reach' || (!chosen && !c.mark))) {
             const chart=chartedTrip(s,content,c.to.new);
             if(chart) {
                 for (const e of chart.events) emit(e);
-                c={...c,to:chart.id};
+                c={...c,to:chart.id,relation:'reach'};
+                chosen='reach';
             }
         }
         // .277 (User21 R2-08, M55 "*i walk towards the mound*"): a focus in this scene named "within" the place he is at (or
@@ -1485,9 +1488,11 @@ const HANDLERS = {
                     if (site) return bookExpedition(s,ctx,emit,trail,site);
                 }
             }
-            if (ranging && !mark && !stealth && !c.guide && !c.needs && open && ['region','wilderness'].includes(s.places[origin].kind)) {
+            if (ranging && !mark && !c.guide && !c.needs && open && ['region','wilderness'].includes(s.places[origin].kind)) {
                 const survey={seq:c.seq,type:'activity',kind:'search',what:'local landmarks',quote:c.quote};
-                const find=expedition(s,content,survey,ctx);
+                // A concealed leg still takes time. Keep its observer check
+                // without disclosing a site while evading a threat.
+                const find=!stealth && expedition(s,content,survey,ctx);
                 if (find) return bookExpedition(s,ctx,emit,survey,find);
                 const minutes=content.rules.time.engine_clock.exploration_min;
                 emit({t:'time.advanced',d:{minutes,why:'search'}});

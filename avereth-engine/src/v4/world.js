@@ -1500,11 +1500,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // is a new one, and so is a stronger individual among ordinary ones, and so are those another entry of this same
         // reply introduced (the strider by the mound and the two flankers of one reply are three, live 30.09.2026)
         const anchorOf = (e) => e.anchor || e.profile?.anchor;
+        // Explicit companionship can name a single already-present actor.
+        // Never reinterpret that actor itself as the newcomer or touch slots.
+        const existing=s.entities[d.together];
+        const peerId=kind==='creature' && !hit && !sightAt && !s.encounter && !d.id && d.more!==false &&
+            existing?.kind==='creature' && existing.status==='alive' && !existing.expired && !existing.slot &&
+            !existing.group && !existing.fled && !existing.custody && !existing.surrendered_to &&
+            s.scene.present.includes(d.together) && presentHere(d.together) && anchorOf(existing)===d.anchor &&
+            normText(existing.species)===normText(d.species) && normText(d.ref)!==normText(d.together) &&
+            !s.entities[d.ref] && !refs.has(normText(d.ref)) ? d.together : null;
         const here = kind === 'creature' && d.present !== false && !(s.encounter && hostileRefs.has(normText(d.ref)))
             ? s.scene.present.filter((id) => {
                 const e = s.entities[id];
                 // the same kind by the same name: "a big boar" among wild boars is another animal (4.1.5)
-                return e?.kind === 'creature' && !namedHere.has(id) && statusOf(s, id) !== 'dead' && anchorOf(e) === d.anchor && normText(e.species || '') === normText(d.species || '');
+                return id!==peerId && e?.kind === 'creature' && !namedHere.has(id) && statusOf(s, id) !== 'dead' && anchorOf(e) === d.anchor && normText(e.species || '') === normText(d.species || '');
             }) : [];
         // review of c.6.6.12: which of them the reply means is the extractor's to say, never the engine's guess by kind. A
         // group here is named by its ref (the catalog's "group ..."): with more false or null those are that group named
@@ -1613,17 +1622,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Patch 5: nor the name of a group met before elsewhere (the dead pack of the last stretch of road)
         if (d.more === true || !joined.length) for (let n = 2; taken.has(name); n++) name = `${normText(d.ref)} ${n}`;
         // Preserve distinct targeting refs and birth cohorts. A social tie can
-        // only connect new, local actors of this reply, never recycled ids.
+        // connects fresh actors or an explicitly named local singleton.
         let group = joined.length === 1 ? joined[0] : name;
         if (kind === 'creature' && !hit && !sightAt && created.length && d.present !== false && !again.length) {
             // Older reports often encode the link as <speaker-ref>[s]_others.
             // Require a direct stem, one matching singleton and a fresh plural.
             const stem = String(d.ref).match(/^(.+)_others$/i)?.[1];
-            const candidates = d.together ? [refs.get(normText(d.together))] :
+            const candidates = d.together ? [peerId || refs.get(normText(d.together))] :
                 stem && count > 1 && d.more == null ? [stem,stem.replace(/s$/i,'')].map(k=>refs.get(normText(k))) : [];
             const peers = [...new Set(candidates)].filter(id => {
                 const e=s.entities[id];
-                return bornHere.has(id) && presentHere(id) && !created.includes(id) && e?.kind==='creature' &&
+                return (bornHere.has(id) || (peerId && id===peerId)) && presentHere(id) && !created.includes(id) && e?.kind==='creature' &&
                     !e.slot && !e.expired && e.status!=='dead' && (d.together ||
                         (!e.group && e.anchor===d.anchor && normText(e.species)===normText(d.species)));
             });

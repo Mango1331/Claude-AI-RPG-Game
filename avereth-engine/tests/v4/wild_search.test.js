@@ -117,3 +117,16 @@ test('U42 · following a regional sign realizes that mark once',async()=>{
     assert.ok(!marksOf(r.state,c).some(t=>t.id===id));
     assert.deepEqual(validateState(r.state,c),[]);
 });
+
+test('U42 live · long concealed crossing keeps the observer check and its own time',()=>{
+    const s=arrive('Tumbled Grey');
+    const quote='I keep going deeper, giving the crawler a wide berth.';
+    const step={seq:1,type:'go',to:{scene:'along the slope'},relation:'continue',quote,manner:{kind:'stealth',scope:'action'}};
+    const run=relation=>playerTurnV4(s,c,quote,{c:true,msg:24,commands:[{...step,relation}]});
+    const r=run('continue');
+    assert.equal(r.state.clock.minute-s.clock.minute,20);
+    assert.ok(r.outcome.auth.sneak);
+    assert.ok(!r.events.some(e=>e.t==='place.created'));
+    assert.equal(run('approach').state.clock.minute,s.clock.minute);
+    assert.deepEqual(validateState(r.state,c),[]);
+});

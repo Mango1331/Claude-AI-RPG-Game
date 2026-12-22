@@ -1,3 +1,4 @@
+import {validateState} from '../../src/validate.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -346,4 +347,28 @@ test('U42 · only a reported company reacts, never species alone',async()=>{
         s.scene.positions={};s.scene.concealed=['pc'];s.scene.awareness={[a]:'unaware'};
         assert.deepEqual(react().later,linked?[a]:[]);
     }
+});
+
+test('U42 live · missing relation still resolves a named public region like reach',()=>{
+    const quote='I take the road toward Wheelgrass.';
+    const run=relation=>playerTurnV4(base,c,quote,{c:true,msg:5,commands:[{seq:1,type:'go',to:{new:'Wheelgrass'},relation,quote}]});
+    const r=run(null);
+    assert.equal(r.outcome.auth.pulse.exposure,'travel');
+    assert.equal(r.state.places[r.outcome.auth.gos[0].to].kind,'wilderness');
+    assert.deepEqual(r.outcome.auth.gos,run('reach').outcome.auth.gos);
+    assert.deepEqual(validateState(r.state,c),[]);
+});
+
+test('U42 live · a new companion can reference a local singleton from the previous reply',()=>{
+    const first={type:'creature',ref:'worker',life:'alive',species:'grain imp',anchor:'goblin',threat:false,here:true};
+    const s=apply(base,first).state;
+    const id=s.scene.present.find(x=>s.entities[x].kind==='creature');
+    const next={...first,ref:'elder',together:id,anchor:'imp'};
+    const r=apply(s,next);
+    const actors=r.state.scene.present.map(x=>r.state.entities[x]).filter(x=>x.kind==='creature');
+    assert.equal(actors.length,2);
+    assert.ok(actors.every(e=>e.group && e.group===actors[0].group && e.anchor==='goblin'));
+    assert.deepEqual(validateState(r.state,c),[]);
+    for (const patch of [{species:'a different beast'},{together:'absent'},{together:null}])
+        assert.ok(parseExtraction(JSON.stringify({...next,...patch}),c.deltaVocab,{}, {},{state:s}).rejected.length);
 });

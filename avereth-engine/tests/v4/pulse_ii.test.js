@@ -8,6 +8,7 @@ import {travelPlan} from '../../src/v4/routes.js';
 import {roadPulse,eventCue} from '../../src/v4/pulse.js';
 import {applyEvent} from '../../src/state.js';
 import {resolveCommands} from '../../src/v4/commands.js';
+import {playerTurnV4} from '../../src/v4/turn.js';
 import {Dice} from '../../src/rng.js';
 import {playerActionsBlock} from '../../src/context.js';
 import {applyWorld} from '../../src/v4/world.js';
@@ -77,6 +78,14 @@ test('PULSE II · only paid windows enter family memory, even across a JSON fold
     }
 });
 
+function rest(initial,seed) {
+    const s=structuredClone(initial);
+    s.rng.seed=s.meta.seed=seed;
+    return playerTurnV4(s,c,'I rest.',{msg:11,c:true,commands:[
+        {seq:1,type:'activity',kind:'rest',minutes:90,quote:'I rest.'}
+    ]}).state;
+}
+
 function look(initial,seed,input='I look around') {
     const s=structuredClone(initial);
     s.rng.seed=seed;
@@ -102,18 +111,14 @@ function rush(s,species,anchor,count) {
         {type:'hostile',by:['intruders']},
     ],'The intruders rush the camp.');
 }
-test('PULSE II · a natural opening authorizes at most the selected local group, never an attack by the player',async()=>{
+test('PULSE II · a real rest interruption authorizes at most the selected local group, never an attack by the player',async()=>{
     const s=(await campaign(c)).state();
     s.scene.at='meadow';
     s.scene.present=['pc'];
     s.places.meadow={id:'meadow',name:'Meadow',kind:'wilderness',parent:'realm.valedorn_crown',tags:[],
         populations:[{species:'grey wolf',anchor:'wolf',levels:[1,3],group:[1,1]}]};
-    let turn;
-    for(let i=1;i<=200;i++) {
-        const t=look(s,i), d=t.last.outcome.auth.pulse;
-        if(d.kind==='danger' && d.encounter.group.population) {turn=t;break;}
-    }
-    assert.ok(turn);
+    const turn=rest(s,37);
+    assert.equal(turn.last.outcome.auth.pulse.interrupt.cause,'danger');
     const d=turn.last.outcome.auth.pulse;
     assert.equal(d.encounter.group.population,'meadow#grey wolf');
     assert.equal(d.encounter.group.count,1);
@@ -224,12 +229,8 @@ test('PULSE II · a familiar merchant can reappear once, with no free trade, mov
     assert.ok(mera);
     const gone=answer(look(first,14,'I watch the road'),[{type:'gone',who:mera.id}],'Mera moves out of sight.').after;
     assert.ok(!gone.scene.present.includes(mera.id));
-    let t;
-    for(let seed=1;seed<=500;seed++){
-        const turn=look(gone,seed);
-        if(turn.last.outcome.auth.pulse.kind==='meeting') {t=turn;break;}
-    }
-    assert.ok(t);
+    const t=look(gone,1);
+    assert.equal(t.last.outcome.auth.pulse.reason,'narrator');
     const r=answer(t,[{...meet,id:mera.id},{type:'hostile',by:[mera.id]}],'Mera comes back with a repair sample.');
     assert.equal(Object.values(r.after.entities).filter(x=>x.name==='Mera').length,1);
     assert.ok(r.after.scene.present.includes(mera.id));
@@ -243,12 +244,8 @@ test('PULSE II · the road gang admits a real bandit but cannot recruit a bystan
     const s=(await campaign(c)).state();
     s.scene.at='realm.valedorn_crown';
     s.scene.present=['pc'];
-    let turn;
-    for(let i=1;i<=200;i++) {
-        const t=look(s,i), d=t.last.outcome.auth.pulse;
-        if(d.kind==='danger' && d.encounter.group.npc==='bandit' && d.encounter.group.count===1) {turn=t;break;}
-    }
-    assert.ok(turn);
+    const turn=rest(s,55);
+    assert.equal(turn.last.outcome.auth.pulse.interrupt.cause,'danger');
     const person=(ref,role)=>({type:'person',ref,role,desc:[role],here:true,relevant:true,threat:true});
     const result=answer(turn,[person('porter','porter'),person('thief','bandit'),
         {type:'hostile',by:['porter','thief']}],'A porter and a bandit rush forward to attack.');
@@ -395,7 +392,9 @@ async function quietTeeth() {
     s.scene.at = 'dusk-02b';
     s.scene.present = ['pc'];
     const t = look(s, 1);
-    assert.equal(t.last.outcome.auth.pulse.open, false);
+    assert.equal(t.last.outcome.auth.pulse.reason,'narrator');
+    assert.equal(t.last.outcome.auth.pulse.rolled,false);
+    assert.equal(t.last.outcome.auth.pulse.open,undefined);
     return t;
 }
 const creature = (ref, species, anchor, count=1) =>

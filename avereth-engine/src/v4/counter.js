@@ -409,7 +409,7 @@ export function counterOffers(s, content, party) {
 
 export function localTradePanel(order, turn, growth) {
     const { state, outcome } = turn, pulse = outcome?.auth?.pulse;
-    if (turn.command || !state || growth.forge || !pulse || !(pulse.rolled || pulse.reason === 'repeat') || pulse.open || state.encounter
+    if (turn.command || !state || growth.forge || !pulse || !(pulse.rolled || pulse.reason === 'narrator' || pulse.reason === 'repeat') || pulse.open || state.encounter
         || state.pending_combat?.length || outcome.resolutions.length !== 1 || outcome.resolutions[0].status !== 'resolved'
         || outcome.conditionals.length || Object.keys(outcome.expected_keys).length) return null;
     const receipts = growth.events.filter(e => e.t === 'transaction.completed');

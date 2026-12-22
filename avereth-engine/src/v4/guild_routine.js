@@ -68,7 +68,7 @@ export function localGuildPanel(selection, turn, growth, content) {
     const pulse = outcome.auth?.pulse;
     // desk is the optional attribution of an already witnessed transaction.
     // Any actual answer owed to the world belongs to narration/extraction.
-    if (!pulse || pulse.open || !(pulse.rolled || pulse.reason === 'board')
+    if (!pulse || pulse.open || !(pulse.rolled || pulse.reason === 'narrator' || pulse.reason === 'board')
         || s.encounter || s.pending_combat?.length || outcome.resolutions.length !== 1
         || outcome.resolutions[0].status !== 'resolved' || outcome.conditionals.length
         || Object.values(outcome.expected_keys).some(kind => kind !== 'desk')) return null;

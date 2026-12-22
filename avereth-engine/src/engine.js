@@ -51,7 +51,7 @@ import { actorTraits } from './v4/envelope.js';
 import { opensViolence } from './policy.js';
 import { lootEvents, speciesName } from './v4/loot.js';
 import { plural } from './v4/quests/core.js';
-import { groupJoiners } from './v4/group_combat.js';
+import { groupJoiners, reconsiderCompany, waitingCompany } from './v4/group_combat.js';
 import { tradeObject, heldAmmo, ammoSpent } from './v4/trade.js';
 import { combatAmmo, pickSort, loadEvent, recoverable, arrowsFired } from './v4/ammo.js';
 import { featureEvent } from './v4/features.js';
@@ -769,9 +769,10 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
     let alerted = [], refused = null;
     if (!s.encounter) {
         const lead = trigger.actor === 'pc' ? trigger.target : trigger.actor;
-        const group = groupJoiners(s, content, combatants(s, lead, committed), { c, pcAttacks: trigger.actor === 'pc' });
+        const leads = combatants(s, lead, committed);
+        const group = groupJoiners(s, content, leads, { c, pcAttacks: trigger.actor === 'pc' });
         alerted = group.later;
-        const ids = uniq([...combatants(s, lead, committed), ...group.now]);
+        const ids = uniq([...leads, ...group.now]);
         // User29 P06: who agreed to help him here (or showed it against a foe of this conflict) is in from the start
         const helpers = c ? joinableHelpers(s, ids) : [];
         // legality first: an attack that is impossible from the start begins nothing and costs nothing (Core #24)
@@ -783,13 +784,15 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
             const tr = runCombat({ enc: tenc, content, dice: tdice, state: trial, c }, null);
             if (tr.stopped === 'illegal' && !tr.records.length) {
                 // N5 B (Mechanikrunde, ENT-421): his declared step closer is made when the attack with it is still out of reach
-                const approach = c ? approachBeforeFight(s, content, dice, emit, trigger, ids, tenc, { sides, c }, situations) : null;
+                const approach = c ? approachBeforeFight(s, content, dice, emit, trigger,
+                    uniq([lead, ...groupJoiners(s, content, [lead], { c }).now]), tenc, { sides, c }, situations) : null;
                 return approach || { kind: 'combat', records: [], illegal: tr.illegal, not_started: true };
             }
         }
         for (const id of [...ids, ...helpers.map((h) => h.id)]) materialise(s, content, dice, emit, id);
         enc = initEncounter(s, content, dice, trigger, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), `enc.t${s.turn}`, { c, helpers });
         Object.assign(enc.intents, s.pending_intents || {});
+        if (c && trigger.actor==='pc') reconsiderCompany(s,enc,leads,[...ids,...alerted]);
         started = { reason: enc.ambush_reason, order: enc.order.map(named).join(' > '), ambush: enc.ambush };
     } else {
         enc = clone(s.encounter);
@@ -832,15 +835,18 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
             const skill = skillOf(content, pcAction.skill, s)?.name || 'the attack';
             started = { ...(started || {}), reason: `${caught.map(named).join(', ')} ${caught.length > 1 ? 'are' : 'is'} caught in ${skill} and ${caught.length > 1 ? 'join' : 'joins'} the fight`, order: enc.order.map(named).join(' > '), joined: [...(started?.joined || []), ...caught] };
         }
-        // Patch 8.1: one who enters the fight now (he attacks one outside it, an attacker joins, his area attack catches
-        // one) brings in the rest of its hostile group, each once; a group already in the fight made its choice when it
-        // entered (two wolves rushed him, two hung back: Patch 5), striking one of the fighters drags no one in
-        const group = groupJoiners(s, content, [...joiners,...admitted], { c, pcAttacks: admitted.length > 0, exclude: Object.keys(enc.combatants) });
+        // Independent entrants do not provoke their kin. An already active
+        // target may have waiting companions from before the first attack.
+        const attacked = entry.waiting ? [...admitted,pcAction.target] : admitted;
+        const group = groupJoiners(s, content, [...joiners,...attacked], {
+            c, pcAttacks: admitted.length > 0, attacked, exclude: Object.keys(enc.combatants)
+        });
         alerted = group.later;
         for (const id of group.now) {
             materialise(s, content, dice, emit, id);
             addCombatant(enc, s, content, id, 'hostile', null, { c });
         }
+        if (c && attacked.length) reconsiderCompany(s,enc,attacked,[...attacked,...group.now,...alerted]);
         if (group.now.length) started = { ...(started || {}), reason: `${[started?.reason, `${group.now.map(named).join(', ')} ${group.now.length > 1 ? 'join' : 'joins'} the fight with ${group.now.length > 1 ? 'their' : 'its'} group`].filter(Boolean).join('; ')}`, order: enc.order.map(named).join(' > '), joined: [...(started?.joined || []), ...group.now] };
     }
     // Never replay the rejected attack against a smaller field. Resolve independent turns
@@ -1076,7 +1082,8 @@ function attackEntries(s, content, dice, emit, enc, act, c) {
     const fresh = act.target && !enc.combatants[act.target] ? act.target : null;
     const outside = fight => c ? caughtBy({...s,encounter:fight}, content, act).filter(id=>!fight.combatants[id]) : [];
     let caught = fresh ? [] : outside(enc);
-    if (!fresh && !caught.length) return none;
+    const waiting=c && !fresh && waitingCompany(s,act.target);
+    if (!fresh && !caught.length && !waiting) return none;
 
     function join(state, fight, rolls, record, id) {
         materialise(state, content, rolls, record, id);
@@ -1094,7 +1101,7 @@ function attackEntries(s, content, dice, emit, enc, act, c) {
     if (check.illegal) return {...none, refused:check};
     const admitted = fresh ? [fresh,...caught] : caught;
     for (const id of admitted) join(s,enc,dice,emit,id);
-    return {admitted, caught};
+    return {admitted, caught, waiting};
 }
 
 /**

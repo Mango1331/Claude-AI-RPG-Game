@@ -3685,10 +3685,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const still = (s.scene.concealed || []).filter((id) => !unseenGroup.ids.includes(id));
         if (still.length !== (s.scene.concealed || []).length) emit({ t: 'scene.concealed', d: { ids: still } });
     }
-    // PULSE package A (plan §6 A5): what this reply did with the turn's window, separate from the engine's decision.
+    // Ordinary narrator scenes have no window to report. Keep telemetry for retained windows and exclusions.
     // `narrated` is a booking-signal heuristic, not evidence of narrative quality or PULSE causality. Package B:
     // also for a Dungeon's window (its own foe rule governs there, so governs is false, yet the turn drew)
-    if (pulse?.governs || pulse?.rolled) {
+    if (pulse?.rolled || (pulse?.governs && pulse.reason!=='narrator')) {
         const created = events.filter((e) => e.t === 'entity.created').map((e) => e.d.entity);
         const persisted = {
             threads: events.filter((e) => e.t === 'thread.set').length, npc_reentries: reenteredNpcs.size,

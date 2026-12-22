@@ -618,3 +618,21 @@ test('U37 · switch a bow to a dagger on the same line, by HUD and by a guarded 
     assert.equal(result.state.entities.pc.sheet.equipment.weapon,'starter_dagger');
     assert.deepEqual(result.outcome.records,switched.outcome.records);
 });
+
+test('.338: an active target still has waiting companions. Only a legal attack brings them in',()=>{
+    const s=spectator(field(),mate,{group:'pack'});
+    s.entities[A].group='pack';
+    s.entities[mate].slot=s.entities[A].slot;
+    s.entities[mate].threat=false;
+    s.encounter.intents[mate]='hold';
+    const act={...lance,target:A};
+    const invalid=turn(noMana(structuredClone(s)),act);
+    assert.match(invalid.outcome.illegal,/mp/i);
+    assert.ok(!invalid.state.encounter.order.includes(mate));
+    const valid=check(s,{id:'proof',...act,approach:false});
+    assert.ok(valid.ok);
+    const r=turn(s,act);
+    assert.equal(r.state.encounter.order.filter(id=>id===mate).length,1);
+    assert.equal(r.state.encounter.intents[mate],undefined);
+    assert.equal(s.encounter.intents[mate],'hold');
+});

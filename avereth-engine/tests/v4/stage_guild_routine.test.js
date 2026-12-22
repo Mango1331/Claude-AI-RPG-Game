@@ -28,7 +28,7 @@ function prefix(n) { return structuredClone(city.slice(0, n)); }
 
 async function run(chat, selection, { open = false, ...change } = {}) {
     const rules = structuredClone(content);
-    rules.rules.pulse.force = { open, kind: 'life' };
+    if (open) rules.rules.pulse.force = { open, kind: 'life' };
     const input = {
         selection: { id: 'selection', ...selection }, mode: 'hud_roleplay', base_revision: actionPrefix(chat),
         text: naturalText(selection, foldChat(chat).state, rules), generated: true, guildRoutine: true, ...change,
@@ -55,6 +55,7 @@ async function run(chat, selection, { open = false, ...change } = {}) {
 
 test('Stage Guild · a clerk takes the one canon fee and learns his name, no planner, narration or extraction', async () => {
     const { result, events, state } = await run(prefix(7), register);
+    assert.ok(!events.some(e=>e.t==='pulse.rolled'));
     assert.equal(result.action, 'panels');
     assert.match(result.panels[0], /-20 Gold.*Novice.*Power Rank F.*Guild Plate/);
     assert.equal(state.entities.pc.sheet.gold, 30);

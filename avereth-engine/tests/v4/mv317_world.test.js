@@ -127,7 +127,7 @@ test('GV-04 · a lesson keeps a learning message quiet, never a journey or a res
     for(const kind of ['search','gather','work','craft','errand'])assert.equal(reason([{seq:1,type:'activity',kind,minutes:30},train]),null,kind);
 });
 
-test('CP317-01 · a search beside a lesson (even a refused one) rolls its window as without it; a lesson alone stays quiet',async()=>{
+test('CP317-01 · a search still stands beside a refused lesson, neither needs a scene roll',async()=>{
     const s=await wild();
     s.scene.at='vale-09a';
     const search={seq:1,type:'activity',kind:'search',what:'landmarks',minutes:30,quote:'I search for landmarks'};
@@ -135,9 +135,11 @@ test('CP317-01 · a search beside a lesson (even a refused one) rolls its window
     const turn=cmds=>playerTurnV4(structuredClone(s),c,cmds.map(x=>x.quote).join(' '),{c:true,commands:cmds});
     const rolled=t=>t.events.filter(e=>e.t==='pulse.rolled').map(e=>[e.d.exposure,e.d.roll]);
     const alone=turn([search]),mixed=turn([search,study]),lesson=turn([{...study,seq:1}]);
-    assert.equal(rolled(alone).length,1);
+    assert.deepEqual(rolled(alone),[]);
+    assert.equal(alone.outcome.auth.pulse.reason,'narrator');
     assert.deepEqual(mixed.outcome.resolutions.map(r=>r.status),['authorized','refused'],'the search stands, the lesson without a source is refused');
-    assert.deepEqual(rolled(mixed),rolled(alone),'until .317: no roll at all (reason learning)');
+    assert.deepEqual(rolled(mixed),rolled(alone));
+    assert.equal(mixed.outcome.auth.pulse.reason,'narrator');
     assert.deepEqual(rolled(lesson),[]);
 });
 

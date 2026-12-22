@@ -133,3 +133,26 @@ test('U38-03: a true Ambush stays – while he is hidden an unaware foe enters o
     assert.deepEqual(j.now, []);
     assert.deepEqual(j.later, ['mon.near']);
 });
+
+test('.338: only an attack on this company supersedes a wait, and only where perceived', () => {
+    for (const intent of ['hold','parley','take_cover']) {
+        const s = hero(), pack = {group:'pack',cluster:'here',threat:false};
+        for (const id of ['lead','mate','hidden','covered','gone','bound','yield','flee','surrender']) put(s,id,pack);
+        put(s,'other',{...pack,group:'other'});
+        put(s,'far',{...pack,band:'LONG'});
+        put(s,'apart',{...pack,cluster:'there'});
+        s.pending_intents = Object.fromEntries(s.scene.present.map(id=>[id,intent]));
+        Object.assign(s.pending_intents,{flee:'flee',surrender:'surrender'});
+        s.scene.concealed=['hidden'];
+        s.scene.positions.covered.cover='full';
+        s.entities.gone.fled=true;
+        s.entities.bound.custody=true;
+        s.entities.yield.surrendered_to='pc';
+        const before=structuredClone(s);
+        assert.deepEqual(groupJoiners(s,c,['lead'],{c:true}),{now:[],later:[]});
+        assert.deepEqual(groupJoiners(s,c,['lead'],{c:true,pcAttacks:true}),{now:['mate'],later:[]});
+        assert.deepEqual(s,before);
+        s.scene.concealed.push('pc');
+        assert.deepEqual(groupJoiners(s,c,['lead'],{c:true,pcAttacks:true}),{now:[],later:['mate']});
+    }
+});

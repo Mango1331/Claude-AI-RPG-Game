@@ -1,8 +1,6 @@
-// PULSE package A (patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md §5, §6 A): the one deterministic event
-// window of a narrative turn of a ruleset-2 planner campaign. The engine decides whether the world brings something
-// into this turn and of what coarse kind; the story shapes it inside those bounds, the world applier (src/v4/world.js)
-// enforces them. ROAD AHEAD (Patch 5) is the travel frame of this window, not a second chance.
-//
+// PULSE B: travel, rest, living Dungeons and bound hunt windows. Ordinary
+// scenes keep the world authority and local opportunities without a draw.
+// Only booked exposure advances the corresponding counters and history.
 //   pulseBegin   before the handlers: the turn's static exclusions (fight, Dungeon, learning, a repeated input)
 //   handlers     register what exposes him (pulseLeg: an authorized leg of a journey; pulsePause: a pause the engine
 //                booked) and what he actively sought (pulseSought: an authorized/successful search for a population)
@@ -938,7 +936,15 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
     if (!reason && held.length) reason = 'held';
     let d = null;
     if (!reason) {
+        // tests and scripted host smokes only (rules.pulse.force, null in the product): replaces the draw, optionally only
+        // for a player message containing `when`; a list holds one such entry per message (the first that fits)
+        const input = String(s.inputs?.at(-1)?.input || '');
+        const forced = (Array.isArray(R.force) ? R.force : [R.force]).find((f) => f && typeof f.open === 'boolean' && (!f.when || input.includes(f.when))) || null;
         const { frame, phase, base: legacyBase } = frameOf(s, content, exposure);
+        // Explicit fixtures can still exercise previously saved windows.
+        // No ordinary scene advances the shared streak or supplies a cue.
+        if (exposure.type==='scene' && !forced && !P.dungeon && frame!=='dungeon' && !huntsHere(s).length)
+            return {exposure,reason:'narrator',held,d:null,emitted:true};
         const st = s.pulse || { misses: 0, recent: [] };
         const region = PULSE_REGION[frame];
         const count = st.counts?.[region] ?? 0;
@@ -946,10 +952,6 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
         const base = chance.base;
         const p = Math.round(chance.p * 100) / 100;
         const roll = draw(s, 'pulse', 10000) / 100;
-        // tests and scripted host smokes only (rules.pulse.force, null in the product): replaces the draw, optionally only
-        // for a player message containing `when`; a list holds one such entry per message (the first that fits)
-        const input = String(s.inputs?.at(-1)?.input || '');
-        const forced = (Array.isArray(R.force) ? R.force : [R.force]).find((f) => f && typeof f.open === 'boolean' && (!f.when || input.includes(f.when))) || null;
         if(mapped && !forced){
             d=roadPulse(s,content,exposure,plan);
             const parts=[{leg:exposure.leg,minutes:plan.minutes,checks:d?.road.checks||[],encounters:d?.road.encounters||{}}];
@@ -1038,7 +1040,7 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
         out = settle(s, content, ctx, emit, ordered, firsts[0] || { type: 'scene' });
     }
     const { exposure, reason, held, d } = out;
-    const hunts = huntsHere(s);
+    const hunts = reason==='narrator' ? [] : huntsHere(s);
     // .281 GR1 (ENT-311): a travel window names the step of its leg (leg: its seq, as pulse.rolled does), the one leg of
     // the reply the world reads (world.js leg); until then the world took the message's first step out on the land
     const auth = { v: PULSE_VERSION, governs: P.governs, rolled: false, exposure: exposure.type, ...(exposure.type === 'travel' ? { leg: exposure.seq } : {}),
@@ -1061,7 +1063,7 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
     if (exposure.type === 'travel') ctx.auth.road = d?.open && d.kind === 'danger' ? 'open' : 'quiet';
     const later = exposure.type === 'pause' && ctx.resolutions.some((r) => r.seq > exposure.seq && !['refused', 'clarify'].includes(r.status));
     // a travel leg always has its one line (held, quiet or open), as ROAD AHEAD had; a scene or pause only when open or held
-    const line = lineFor(s, content, d, exposure, reason === 'held' ? held : [], later);
+    const line = reason==='narrator' ? null : lineFor(s, content, d, exposure, reason === 'held' ? held : [], later);
     if (line) ctx.extra.push(line);
     ctx.auth.pulse = auth;
     // .281 Etappe 10 (2D): where the window happened, and for a leg the place he goes to, for the hint slot's sources

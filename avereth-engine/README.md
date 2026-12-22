@@ -1,6 +1,8 @@
 # Avereth Engine
 
-**Kandidat 4.3.0-c.6.6.337 · A0 · experiment/211-openrouter-helper-single-runner**
+**Kandidat 4.3.0-c.6.6.338 · A0 · experiment/211-openrouter-helper-single-runner**
+
+.338 · PULSE B. Gewöhnliche Szenen nutzen die regionale Erzählung ohne Ereigniswurf. Reise, Rast, Dungeon und gebundene Jagd behalten ihre Sonderregeln. Ein Angriff kann eine abwartende Gruppe zur Verteidigung oder Flucht bewegen.
 
 U42 · Hunt & Scout bietet nur regionale Arten an. Erkunde das Gebiet über den Atlas oder zu Fuß. Lager und Dungeonzugänge werden von außen entdeckt. Ein Angriff kann auch zunächst friedliche Gruppenmitglieder auf den Plan rufen. Die Vorschau unterscheidet mögliche Gegner und tatsächliche Treffer.
 

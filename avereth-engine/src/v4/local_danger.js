@@ -23,7 +23,7 @@ export function localInitiative(s,content,ctx,ordered) {
     // A competing incident, interruption or explicitly selected encounter
     // has its own cast. A quiet leg guarantees passage, not a safe destination.
     if (!pulse?.governs || pulse.open || pulse.halt || pulse.sought?.length || pulse.hunts?.length ||
-        pulse.exposure==='pause' || (pulse.reason && !['between_windows','repeat'].includes(pulse.reason)) ||
+        pulse.exposure==='pause' || (pulse.reason && !['between_windows','repeat','narrator'].includes(pulse.reason)) ||
         s.encounter || s.pending_combat?.length || s.scene.passage || s.scene.approaching ||
         s.scene.concealed?.includes('pc') || s.scene.threats?.length || auth.sneak || auth.rest ||
         ordered.length!==1 || resolutions.length!==1 || !['resolved','authorized'].includes(resolutions[0].status)) return;

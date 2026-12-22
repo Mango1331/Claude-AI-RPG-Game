@@ -36,7 +36,7 @@ function input(chat, counts, o) {
 const noModel = async () => { throw Error('unexpected model request'); };
 async function run(chat, action, open=false) {
     const rules = structuredClone(content);
-    rules.rules.pulse.force = {open,kind:'life'};
+    if (open) rules.rules.pulse.force = {open,kind:'life'};
     chat.push({is_user:true, mes:action.text,extra:{avereth_action_input:action}});
     const result = await prepareGenerationAsync(chat,rules,{llm:noModel});
     const events = rec(chat.at(-1)).events;
@@ -53,7 +53,7 @@ test('Counter · a single paid basket survives reload. Rest and stock persist ac
     assert.match(result.panels[0],new RegExp('TRADE.*\nPurchased.*2 × Healing Potion.*3 × Mana Potion.*\n−'+firstCost+' Gold'));
     assert.equal(bookings(events),1);
     assert.equal(events.filter(e=>e.t==='turn.begun').length,1);
-    assert.equal(events.filter(e=>e.t==='pulse.rolled').length,1);
+    assert.equal(events.filter(e=>e.t==='pulse.rolled').length,0);
     assert.equal(coin(state),potionPurse-firstCost);
     assert.equal(coin(before),potionPurse);
     assert.deepEqual(Object.values(state.objects).filter(o=>o.source?.how==='bought').map(o=>o.qty),[2,3]);
@@ -231,7 +231,7 @@ function multiple(chat, list=offers(fold(chat))) {
     assert.ok(d.routine,d.reason);
     return {...input(chat,[1],list[0]),selection:{id:'select',...d.selection},text:d.label,label:d.label};
 }
-test('Counter II · all ranks share a basket. One turn, one pulse, all original receipts and no replay',async()=>{
+test('Counter II · all ranks share a basket. One turn, no pulse, all original receipts and no replay',async()=>{
     const chat=exampleChat(content,'ranks');
     const chosen=offers(fold(chat)).filter(o=>o.lines[0].profile?.quality==='fine');
     const a=multiple(chat,chosen);
@@ -240,7 +240,8 @@ test('Counter II · all ranks share a basket. One turn, one pulse, all original 
     assert.equal(result.action,'panels');
     assert.equal(coin(state),10000-a.selection.total_gold);
     assert.equal(bookings(events),7);
-    for (const t of ['turn.begun','pulse.rolled']) assert.equal(events.filter(e=>e.t===t).length,1);
+    assert.equal(events.filter(e=>e.t==='turn.begun').length,1);
+    assert.ok(!events.some(e=>e.t==='pulse.rolled'));
     assert.deepEqual(Object.values(state.objects).filter(o=>o.source?.how==='bought').map(o=>o.profile.rank),content.rules.ranks.order);
     chat.at(-1).is_system=true;
     assert.equal(coin(fold(reload(chat))),coin(state));

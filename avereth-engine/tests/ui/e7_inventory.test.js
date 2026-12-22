@@ -70,7 +70,8 @@ test('E7 F2/GPR5: #take of a free ground object books the planned take; no PULSE
     assert.deepEqual(handlerEvents(a), handlerEvents(b), 'the same handler booking');
     assert.equal(foldChat(a).state.objects[SWORD].holder.entity, 'pc');
     assert.ok(!turnEvents(a).includes('pulse.rolled') && !turnEvents(a).includes('time.advanced'), 'no PULSE draw, no time');
-    assert.ok(turnEvents(b).includes('pulse.rolled'), 'the planned turn draws PULSE (a story turn)');
+    assert.equal(outcome(b).auth.pulse.frame, 'dungeon');
+    assert.equal(turnEvents(b).filter(t=>t==='pulse.rolled').length,1, 'a planned action in a living dungeon retains its window');
     assert.equal(foldChat(a).state.clock.minute, foldChat(base).state.clock.minute);
 });
 

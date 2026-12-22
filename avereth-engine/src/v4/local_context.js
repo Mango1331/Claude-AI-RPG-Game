@@ -150,6 +150,7 @@ export function wildBrief(s, content, outcome) {
         outcome.interp_failed || outcome.resolutions?.some(r=>['pending','refused','clarify'].includes(r.status))) return '';
     // A short, authorized GO to a known area can stay in a scene window.
     const leg=pulse.exposure==='travel';
+    const ordinary=pulse.exposure==='scene' && pulse.reason==='narrator';
     const go=leg ? auth.gos?.find(g=>g.seq===pulse.leg) : auth.gos?.[0];
     const travel=leg || !!go;
     const at=travel ? go?.to : s.scene.at;
@@ -158,13 +159,13 @@ export function wildBrief(s, content, outcome) {
     const terrain=surroundings(s,at);
     let scope;
     if (travel) {
-        if ((!pulse.rolled && !(leg && pulse.reason==='between_windows')) || (!leg && pulse.exposure!=='scene') ||
+        if ((!pulse.rolled && !ordinary && !(leg && pulse.reason==='between_windows')) || (!leg && pulse.exposure!=='scene') ||
             auth.gos.length!==1 || outcome.search_checks?.length || go.after || go.guide ||
             go.halt || go.stop || go.nearby || go.mode!=='travel' || !['wilderness','region'].includes(place.kind) ||
             !knownPlace(s,at)) return '';
         scope='Only on actual arrival, never en route.';
     } else {
-        if (pulse.exposure!=='scene' || !pulse.rolled || auth.sneak || auth.rest ||
+        if (pulse.exposure!=='scene' || (!pulse.rolled && !ordinary) || auth.sneak || auth.rest ||
             s.scene.approaching || onTheWay(s)) return '';
         const checks=outcome.search_checks || [];
         if (checks.length) {

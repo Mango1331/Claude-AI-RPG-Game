@@ -1,0 +1,1670 @@
+{
+ "source": "9d30177a86a54aa89665aeede1e62f02dcc49ef3",
+ "n": "opening",
+ "k": "4",
+ "origin": "990ee603fdafe86eda9d1407e2eca0c96e6741126c6dc519e70a624d407265e5",
+ "start": "4045a5bd2b9f1316e0992e6611dfafe66d15c58f6554dce9459082fe6611ab38",
+ "campaign": {
+  "id": "a8aa70d2-5bc0-49c4-92f9-0b05a5c12e8b"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "^Atlas$",
+   "action": {
+    "key": 1,
+    "kind": "click",
+    "label": "Atlas",
+    "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+   }
+  },
+  {
+   "i": 2,
+   "val": "^Tumbled Grey$",
+   "action": {
+    "key": 19,
+    "kind": "click",
+    "label": "Tumbled Grey",
+    "near": "➤\nThe Stag Roads\n➤\nTumbled Grey\n➤\nPlover Reach\n➤\nMossback Rise\n➤\nSickle Pools\nOutside Ashbridge"
+   }
+  },
+  {
+   "i": 3,
+   "val": "^Plan journey",
+   "action": {
+    "key": 35,
+    "kind": "click",
+    "label": "Plan journey · Tumbled Grey · 140 min"
+   }
+  },
+  {
+   "i": 4,
+   "val": "^Send action$",
+   "action": {
+    "key": 29,
+    "kind": "click",
+    "label": "Send action",
+    "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nNarrate journey\nSend action"
+   },
+   "done": true
+  },
+  {
+   "i": 5,
+   "val": "TEXT::I take the path along the rim and keep walking deeper into the grey, giving the crawlers a wide berth.",
+   "action": {
+    "kind": "text",
+    "text": "I take the path along the rim and keep walking deeper into the grey, giving the crawlers a wide berth."
+   },
+   "done": true
+  },
+  {
+   "i": 6,
+   "val": "^Atlas$",
+   "action": {
+    "key": 1,
+    "kind": "click",
+    "label": "Atlas",
+    "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+   }
+  },
+  {
+   "i": 7,
+   "val": "^Explore area$",
+   "action": {
+    "key": 38,
+    "kind": "click",
+    "label": "Explore area"
+   }
+  },
+  {
+   "i": 8,
+   "val": "^Send action$",
+   "action": {
+    "key": 35,
+    "kind": "click",
+    "label": "Send action",
+    "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nSend action"
+   },
+   "done": false
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 6,
+ "messages": 10,
+ "events": [
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 3,
+     "input_hash": "fad46637",
+     "input": "I head for Tumbled Grey."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "new": "Tumbled Grey"
+       },
+       "relation": "reach",
+       "quote": "I go on"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "loc.thornfell",
+      "name": "Thornfell",
+      "kind": "region",
+      "parent": "realm.duskreach",
+      "realm": "realm.duskreach",
+      "tags": [],
+      "atlas": "dusk-02",
+      "by": "engine",
+      "created": {
+       "turn": 3,
+       "minute": 540
+      },
+      "known": "reported",
+      "reports": [
+       {
+        "turn": 3,
+        "minute": 540,
+        "how": "map",
+        "by": null,
+        "where": "Regional atlas"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "loc.thornfell.tumbled_grey",
+      "name": "Tumbled Grey",
+      "kind": "wilderness",
+      "parent": "loc.thornfell",
+      "realm": "realm.duskreach",
+      "tags": [],
+      "atlas": "dusk-02c",
+      "by": "engine",
+      "created": {
+       "turn": 3,
+       "minute": 540
+      },
+      "known": "reported",
+      "reports": [
+       {
+        "turn": 3,
+        "minute": 540,
+        "how": "map",
+        "by": null,
+        "where": "Regional atlas"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.1",
+      "goal": "reach Tumbled Grey",
+      "place": "loc.thornfell.tumbled_grey",
+      "status": "active",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "updated": {
+       "turn": 3,
+       "minute": 540
+      },
+      "quote": "I go on",
+      "why": "he set off for it"
+     }
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "authorized",
+     "quote": "I go on"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 3,
+     "at": "loc.ashbridge.verge",
+     "exposure": "travel",
+     "frame": "travel",
+     "phase": "day",
+     "base": 10,
+     "region": "outdoor",
+     "misses_before": 0,
+     "p": 12,
+     "roll": 58.93,
+     "open": false,
+     "kind": null,
+     "leg": 1,
+     "halt": false,
+     "passing": false,
+     "road": {
+      "minutes": 140,
+      "checks": [
+       [
+        23,
+        null
+       ],
+       [
+        59,
+        null
+       ],
+       [
+        108,
+        null
+       ]
+      ],
+      "site": {
+       "after": 23,
+       "type": "wild",
+       "phase": "day",
+       "kind": null
+      },
+      "encounters": {},
+      "before": []
+     }
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to Tumbled Grey: he arrives there unless the story shows something stop him on the way. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+      ],
+      "extra": [
+       "THE ROAD — 140 min to Tumbled Grey on this leg. No visits or discoveries en route. Quiet journey. Carry him through without interruption."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "I go on"
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": {
+        "seq": 1,
+        "to": "loc.thornfell.tumbled_grey",
+        "name": "Tumbled Grey",
+        "hall": false,
+        "newName": null,
+        "relation": "reach",
+        "mode": "travel",
+        "enter": null,
+        "scope": null,
+        "couple": {
+         "seq": 1,
+         "name": "Tumbled Grey",
+         "streets": null
+        }
+       },
+       "gos": [
+        {
+         "seq": 1,
+         "to": "loc.thornfell.tumbled_grey",
+         "name": "Tumbled Grey",
+         "hall": false,
+         "newName": null,
+         "relation": "reach",
+         "mode": "travel",
+         "enter": null,
+         "scope": null,
+         "couple": {
+          "seq": 1,
+          "name": "Tumbled Grey",
+          "streets": null
+         }
+        }
+       ],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 10080,
+       "road": "quiet",
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "travel",
+        "leg": 1,
+        "eligible": true,
+        "frame": "travel",
+        "phase": "day",
+        "p": 12,
+        "roll": 58.93,
+        "misses": 0,
+        "open": false,
+        "kind": null,
+        "road": {
+         "minutes": 140,
+         "site": {
+          "after": 23,
+          "type": "wild",
+          "phase": "day",
+          "kind": null
+         },
+         "before": []
+        },
+        "halt": false,
+        "passing": false
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc"
+      ],
+      "scene_at": "loc.ashbridge.verge",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "scene.moved",
+    "d": {
+     "at": "loc.thornfell.tumbled_grey",
+     "location": "realm.duskreach",
+     "place": "Tumbled Grey",
+     "reset_present": true,
+     "track_history": true
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.thornfell.tumbled_grey",
+     "set": {
+      "known": "visited",
+      "visited": {
+       "turn": 3,
+       "minute": 540
+      }
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.thornfell",
+     "set": {
+      "known": "visited",
+      "visited": {
+       "turn": 3,
+       "minute": 540
+      }
+     }
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.1",
+      "goal": "reach Tumbled Grey",
+      "place": "loc.thornfell.tumbled_grey",
+      "status": "done",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "updated": {
+       "turn": 3,
+       "minute": 540
+      },
+      "quote": "I go on",
+      "why": "he arrived at Tumbled Grey"
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 140,
+     "why": "travel",
+     "travellers": [
+      "pc"
+     ]
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.shingle_crawlers_1",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "low flat armored backs grey as gravel, s",
+       "shingle_crawlers 1"
+      ],
+      "traits": "low flat armored backs grey as gravel, size of large dogs, working the silt bank",
+      "status": "alive",
+      "location": "realm.duskreach",
+      "created": {
+       "turn": 3,
+       "minute": 680
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "card": {},
+      "species": "shingle crawler",
+      "anchor": "arthropod"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.shingle_crawlers_1",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.shingle_crawlers_2",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "low flat armored backs grey as gravel, s",
+       "shingle_crawlers 2"
+      ],
+      "traits": "low flat armored backs grey as gravel, size of large dogs, working the silt bank",
+      "status": "alive",
+      "location": "realm.duskreach",
+      "created": {
+       "turn": 3,
+       "minute": 680
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "card": {},
+      "species": "shingle crawler",
+      "anchor": "arthropod"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.shingle_crawlers_2",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.shingle_crawlers_3",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "low flat armored backs grey as gravel, s",
+       "shingle_crawlers 3"
+      ],
+      "traits": "low flat armored backs grey as gravel, size of large dogs, working the silt bank",
+      "status": "alive",
+      "location": "realm.duskreach",
+      "created": {
+       "turn": 3,
+       "minute": 680
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "card": {},
+      "species": "shingle crawler",
+      "anchor": "arthropod"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.shingle_crawlers_3",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_1",
+     "set": {
+      "habitat": "loc.thornfell.tumbled_grey",
+      "life_stage": "adult"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_2",
+     "set": {
+      "habitat": "loc.thornfell.tumbled_grey",
+      "life_stage": "adult"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_3",
+     "set": {
+      "habitat": "loc.thornfell.tumbled_grey",
+      "life_stage": "adult"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_1",
+     "set": {
+      "group": "shingle_crawlers",
+      "dangerBirth": "mon.shingle_crawlers_1"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_2",
+     "set": {
+      "group": "shingle_crawlers",
+      "dangerBirth": "mon.shingle_crawlers_1"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_3",
+     "set": {
+      "group": "shingle_crawlers",
+      "dangerBirth": "mon.shingle_crawlers_1"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_1",
+     "set": {
+      "threat": false
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_2",
+     "set": {
+      "threat": false
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_3",
+     "set": {
+      "threat": false
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_1",
+     "set": {
+      "anchor": "arthropod",
+      "profile": {
+       "model": "creature",
+       "anchor": "arthropod",
+       "body_plan": "Arthropod / insectoid",
+       "level": 4,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 38,
+       "atk": 13,
+       "def": 4,
+       "mdef": 1,
+       "init": 9,
+       "attack": {
+        "name": "Bite/Sting",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       },
+       "temperament": "aggressive"
+      }
+     }
+    },
+    "rng_to": 1
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_2",
+     "set": {
+      "anchor": "arthropod",
+      "profile": {
+       "model": "creature",
+       "anchor": "arthropod",
+       "body_plan": "Arthropod / insectoid",
+       "level": 5,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 43,
+       "atk": 15,
+       "def": 4,
+       "mdef": 1,
+       "init": 10,
+       "attack": {
+        "name": "Bite/Sting",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       },
+       "temperament": "aggressive"
+      }
+     }
+    },
+    "rng_to": 2
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.shingle_crawlers_3",
+     "set": {
+      "anchor": "arthropod",
+      "profile": {
+       "model": "creature",
+       "anchor": "arthropod",
+       "body_plan": "Arthropod / insectoid",
+       "level": 4,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 38,
+       "atk": 13,
+       "def": 4,
+       "mdef": 1,
+       "init": 9,
+       "attack": {
+        "name": "Bite/Sting",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       },
+       "temperament": "aggressive"
+      }
+     }
+    },
+    "rng_to": 3
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.shingle_crawlers_1",
+     "level": "unaware"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.shingle_crawlers_2",
+     "level": "unaware"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.shingle_crawlers_3",
+     "level": "unaware"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.shingle_crawlers_1",
+     "band": "SHORT",
+     "cover": "partial"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.shingle_crawlers_2",
+     "band": "SHORT",
+     "cover": "partial"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.shingle_crawlers_3",
+     "band": "SHORT",
+     "cover": "partial"
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.t6.carved_stone_slabs",
+      "name": "carved stone slabs",
+      "kind": "item",
+      "stack": false,
+      "qty": 1,
+      "unit": null,
+      "use": "tool",
+      "holder": {
+       "loc": "loc.thornfell.tumbled_grey"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 3,
+       "how": "story"
+      }
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t3.m6.d8_4.1",
+      "s": "shingle crawlers",
+      "p": "dug_through_silt_around_the_slabs_one_pr",
+      "o": "carved_slabs",
+      "since": {
+       "turn": 3,
+       "minute": 680
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 6,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.m6.ep",
+      "turn": 3,
+      "minute": 680,
+      "text": "Tumbled Grey: {pc}: \"I head for Tumbled Grey.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.shingle_crawlers_1",
+       "mon.shingle_crawlers_2",
+       "mon.shingle_crawlers_3"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.duskreach",
+      "place": "Tumbled Grey",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 6
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 3,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 3,
+      "features": 0,
+      "objects": 1,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     },
+     "halt": false
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 5994,
+     "repaired": false,
+     "deltas": 7,
+     "rejected": 0
+    }
+   }
+  ],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 4,
+     "input_hash": "e4c9a6a8",
+     "input": "I take the path along the rim and keep walking deeper into the grey, giving the crawlers a wide berth."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 2746,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "scene": "deeper into the grey along the rim path"
+       },
+       "quote": "I take the path along the rim and keep walking deeper into the grey, giving the crawlers a wide berth.",
+       "within": null,
+       "relation": "continue"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "check.recorded",
+    "d": {
+     "what": "local landmarks",
+     "stat": null,
+     "success": true,
+     "claimed": true,
+     "by": "engine",
+     "seq": 1,
+     "search": true,
+     "at": "loc.thornfell.tumbled_grey",
+     "focus": [
+      "local",
+      "landmarks"
+     ],
+     "sig": "",
+     "expedition": {
+      "kind": "ruin",
+      "ids": [],
+      "at": "loc.ruin_11b98e70",
+      "minutes": 45,
+      "note": "Weeping Arcade of Tumbled Grey · water rises one step at a time against the slope. Rank F Dungeon · packs and a master (Lv 5–9). Gate marked on map. Still outside."
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 45,
+     "why": "search"
+    }
+   },
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "loc.ruin_11b98e70",
+      "name": "Weeping Arcade of Tumbled Grey",
+      "parent": "loc.thornfell.tumbled_grey",
+      "realm": "realm.duskreach",
+      "kind": "site",
+      "rooms": true,
+      "tags": [],
+      "by": "engine",
+      "created": {
+       "turn": 4,
+       "minute": 680
+      },
+      "known": "reported",
+      "reports": [
+       {
+        "turn": 4,
+        "minute": 680,
+        "how": "seen",
+        "where": "Tumbled Grey",
+        "by": null
+       }
+      ],
+      "ruin": {
+       "type": "aqueduct",
+       "range": "dusk-02c",
+       "extra": false
+      },
+      "dungeon": {
+       "real": true,
+       "rank": {
+        "min": "F",
+        "max": "F"
+       },
+       "levels": {
+        "1": {
+         "min": "F",
+         "max": "F"
+        }
+       },
+       "theme": "an aqueduct still delivering water to the dead",
+       "control": null,
+       "hidden": [],
+       "heard": [],
+       "guild": []
+      }
+     }
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "resolved",
+     "cap": 45,
+     "quote": "I take the path along the rim and keep walking deeper into the grey, giving the crawlers a wide berth."
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 4,
+     "at": "loc.thornfell.tumbled_grey",
+     "exposure": "scene",
+     "frame": "wild",
+     "phase": "day",
+     "base": 15,
+     "region": "outdoor",
+     "misses_before": 3,
+     "p": 18,
+     "roll": 3.72,
+     "open": true,
+     "kind": "obstacle",
+     "leg": null,
+     "encounter": {
+      "land": "dusk",
+      "family": "rough",
+      "variant": 1,
+      "tone": "neutral"
+     }
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. local landmarks · 45 minutes elapsed, now Day 1, 12:05 (midday). Weeping Arcade of Tumbled Grey · water rises one step at a time against the slope. Rank F Dungeon · packs and a master (Lv 5–9). Gate marked on map. Still outside. Show this exact find from here. No extra arrivals, movement, rewards or attacks. Leave the decision to Alaric."
+      ],
+      "extra": [
+       "PULSE (the engine's; day, out in the land) — ONE concrete thing happens around him that he notices: an OBSTACLE: the way or the weather turns against him (a washed-out ford, a fallen tree, a storm); no foe. It takes nothing of his, moves him nowhere and binds him to nothing; what he does about it is his decision. If nothing of this kind can fit the scene, nothing happens."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "resolved",
+        "cap": 45,
+        "quote": "I take the path along the rim and keep walking deeper into the grey, giving the crawlers a wide berth."
+       }
+      ],
+      "expected_keys": {
+       "1": "activity"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 45,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "wild",
+        "phase": "day",
+        "p": 18,
+        "roll": 3.72,
+        "misses": 3,
+        "open": true,
+        "kind": "obstacle",
+        "encounter": {
+         "land": "dusk",
+         "family": "rough",
+         "variant": 1,
+         "tone": "neutral"
+        }
+       },
+       "c": true,
+       "booked_min": 45,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [
+       {
+        "what": "local landmarks",
+        "stat": null,
+        "success": true,
+        "claimed": true,
+        "by": "engine",
+        "seq": 1,
+        "search": true,
+        "at": "loc.thornfell.tumbled_grey",
+        "focus": [
+         "local",
+         "landmarks"
+        ],
+        "sig": "",
+        "expedition": {
+         "kind": "ruin",
+         "ids": [],
+         "at": "loc.ruin_11b98e70",
+         "minutes": 45,
+         "note": "Weeping Arcade of Tumbled Grey · water rises one step at a time against the slope. Rank F Dungeon · packs and a master (Lv 5–9). Gate marked on map. Still outside."
+        }
+       }
+      ],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "mon.shingle_crawlers_1",
+       "mon.shingle_crawlers_2",
+       "mon.shingle_crawlers_3"
+      ],
+      "scene_at": "loc.thornfell.tumbled_grey",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.ruin_11b98e70",
+     "set": {},
+     "report": {
+      "by": null,
+      "danger": "dangerous",
+      "how": "seen",
+      "where": null,
+      "turn": 4,
+      "minute": 725
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.ruin_11b98e70",
+     "set": {
+      "dungeon": {
+       "real": true,
+       "theme": "an aqueduct still delivering water to the dead",
+       "rank": {
+        "min": "F",
+        "max": "F"
+       },
+       "levels": {
+        "1": {
+         "min": "F",
+         "max": "F"
+        }
+       },
+       "control": null,
+       "hidden": [],
+       "heard": [],
+       "guild": []
+      }
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "from": null,
+      "to": "loc.ruin_11b98e70",
+      "name": "water-worn gate behind the fall",
+      "hidden": null,
+      "one_way": null,
+      "dir": null,
+      "feature": "dark door-high opening above the highest pool, water spilling across its lintel",
+      "type": "passage",
+      "seq": 5
+     },
+     "rule": "world_rule",
+     "reason": "a passage joins two different places"
+    }
+   },
+   {
+    "t": "feature.set",
+    "d": {
+     "feature": {
+      "id": "feat.1",
+      "at": "loc.thornfell.tumbled_grey",
+      "name": "bare approach to the gate",
+      "kind": "obstacle",
+      "hidden": false,
+      "status": "active",
+      "trigger": null,
+      "stat": null,
+      "difficulty": "moderate",
+      "harm": null,
+      "on": null,
+      "since": {
+       "turn": 4,
+       "minute": 725
+      },
+      "found": {
+       "turn": 4,
+       "minute": 725,
+       "how": "seen"
+      },
+      "history": [
+       {
+        "turn": 4,
+        "minute": 725,
+        "what": "established"
+       }
+      ],
+      "by": "reply"
+     }
+    }
+   },
+   {
+    "t": "feature.set",
+    "d": {
+     "feature": {
+      "id": "feat.2",
+      "at": "loc.thornfell.tumbled_grey",
+      "name": "grit veil",
+      "kind": "hazard",
+      "hidden": false,
+      "status": "active",
+      "trigger": "enter",
+      "stat": null,
+      "difficulty": "easy",
+      "harm": "sta",
+      "on": null,
+      "since": {
+       "turn": 4,
+       "minute": 725
+      },
+      "found": {
+       "turn": 4,
+       "minute": 725,
+       "how": "seen"
+      },
+      "history": [
+       {
+        "turn": 4,
+        "minute": 725,
+        "what": "established"
+       }
+      ],
+      "by": "reply"
+     }
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.shingle_crawlers_1",
+     "band": "LONG",
+     "cover": "none"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.shingle_crawlers_2",
+     "band": "LONG",
+     "cover": "none"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.shingle_crawlers_3",
+     "band": "LONG",
+     "cover": "none"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t4.m8.ep",
+      "turn": 4,
+      "minute": 725,
+      "text": "Tumbled Grey: {pc}: \"I take the path along the rim and keep walking deeper into the grey, giving the crawlers a wide berth.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.shingle_crawlers_1",
+       "mon.shingle_crawlers_2",
+       "mon.shingle_crawlers_3"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.duskreach",
+      "place": "Tumbled Grey",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 8
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 4,
+     "rolled": true,
+     "open": true,
+     "kind": "obstacle",
+     "narrated": "likely",
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 2,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     },
+     "motif": "bare approach to the gate",
+     "motif_ref": "feature:feat.1"
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 7813,
+     "repaired": false,
+     "deltas": 9,
+     "rejected": 1,
+     "snaps": [
+      {
+       "seq": 4,
+       "type": "dungeon",
+       "rule": "world_canon",
+       "why": "Weeping Arcade of Tumbled Grey: theme \"an aqueduct still delivering water to the dead\" as established; a Dungeon does not change with the telling"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 5,
+     "input_hash": "ff6f41b5",
+     "input": "I search for local landmarks."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "activity",
+       "kind": "search",
+       "what": "local landmarks",
+       "quote": "I search for local landmarks"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "check.recorded",
+    "d": {
+     "what": "local landmarks",
+     "stat": null,
+     "success": true,
+     "claimed": true,
+     "by": "engine",
+     "seq": 1,
+     "search": true,
+     "at": "loc.thornfell.tumbled_grey",
+     "focus": [
+      "local",
+      "landmarks"
+     ],
+     "sig": "feat.1:active:v|feat.2:active:v",
+     "expedition": {
+      "kind": "adventurers",
+      "ids": [
+       "mon.foray.5"
+      ],
+      "at": "loc.thornfell.tumbled_grey",
+      "minutes": 15,
+      "note": "In sight · 1 × cleft wolf · medium range. Dietrich is holding off the cleft wolf with a rune book. Intervene or keep your distance."
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 15,
+     "why": "search"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.foray.5",
+      "kind": "creature",
+      "name": null,
+      "species": "cleft wolf",
+      "anchor": "wolf",
+      "level": 14,
+      "type": "normal",
+      "habitat": "loc.thornfell.tumbled_grey",
+      "life_stage": "adult",
+      "group": "mon.foray.5",
+      "dangerBirth": "mon.foray.5",
+      "descriptors": [],
+      "traits": "",
+      "status": "alive",
+      "card": {},
+      "location": "realm.duskreach",
+      "at": "loc.thornfell.tumbled_grey",
+      "met_at": "loc.thornfell.tumbled_grey",
+      "created": {
+       "turn": 5,
+       "minute": 725
+      },
+      "source": {
+       "kind": "engine",
+       "why": "wild hunt",
+       "population": "loc.thornfell.tumbled_grey#cleft wolf"
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.foray.5",
+     "set": {
+      "anchor": "wolf",
+      "profile": {
+       "model": "creature",
+       "anchor": "wolf",
+       "body_plan": "Wolf / canid",
+       "level": 14,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 83,
+       "atk": 35,
+       "def": 3,
+       "mdef": 3,
+       "init": 20,
+       "attack": {
+        "name": "Bite",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       },
+       "temperament": "aggressive"
+      }
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.foray.5",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.foray.5",
+      "kind": "npc",
+      "template": "adventurer",
+      "name": "Dietrich",
+      "role": "adventurer",
+      "created": {
+       "turn": 5,
+       "minute": 725
+      },
+      "level": 14,
+      "status": "alive",
+      "at": "loc.thornfell.tumbled_grey",
+      "location": "realm.duskreach",
+      "descriptors": [
+       "adventurer",
+       "mage"
+      ],
+      "traits": "mage",
+      "card": {},
+      "source": {
+       "kind": "engine",
+       "why": "skirmish",
+       "area": "loc.thornfell.tumbled_grey"
+      }
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.foray.5",
+     "band": "SHORT"
+    }
+   },
+   {
+    "t": "scene.tactical",
+    "d": {
+     "id": "npc.foray.5",
+     "relevant": true,
+     "threat": false
+    }
+   },
+   {
+    "t": "helper.agreement",
+    "d": {
+     "who": "npc.foray.5",
+     "phase": "accepted",
+     "via": "stance",
+     "at": "loc.thornfell.tumbled_grey",
+     "turn": 5,
+     "evidence": "Dietrich is holding off the cleft wolf with a rune book.",
+     "deed": true,
+     "foe": "mon.foray.5",
+     "against": [
+      "mon.foray.5"
+     ]
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "activity",
+     "status": "resolved",
+     "cap": 15,
+     "quote": "I search for local landmarks"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. local landmarks · 15 minutes elapsed, now Day 1, 12:20 (midday). In sight · 1 × cleft wolf · medium range. Dietrich is holding off the cleft wolf with a rune book. Intervene or keep your distance. Show this exact find from here. No extra arrivals, movement, rewards or attacks. Leave the decision to Alaric."
+      ],
+      "extra": [
+       "STILL HERE (PULSE) — Cleft Wolf A: the threat is still present; no new foe is brought into this scene while it is."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "activity",
+        "status": "resolved",
+        "cap": 15,
+        "quote": "I search for local landmarks"
+       }
+      ],
+      "expected_keys": {
+       "1": "activity"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 15,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "held",
+        "held": [
+         "mon.foray.5"
+        ]
+       },
+       "c": true,
+       "booked_min": 15,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [
+       {
+        "what": "local landmarks",
+        "stat": null,
+        "success": true,
+        "claimed": true,
+        "by": "engine",
+        "seq": 1,
+        "search": true,
+        "at": "loc.thornfell.tumbled_grey",
+        "focus": [
+         "local",
+         "landmarks"
+        ],
+        "sig": "feat.1:active:v|feat.2:active:v",
+        "expedition": {
+         "kind": "adventurers",
+         "ids": [
+          "mon.foray.5"
+         ],
+         "at": "loc.thornfell.tumbled_grey",
+         "minutes": 15,
+         "note": "In sight · 1 × cleft wolf · medium range. Dietrich is holding off the cleft wolf with a rune book. Intervene or keep your distance."
+        }
+       }
+      ],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "mon.shingle_crawlers_1",
+       "mon.shingle_crawlers_2",
+       "mon.shingle_crawlers_3"
+      ],
+      "scene_at": "loc.thornfell.tumbled_grey",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ]
+ ],
+ "end": "0ab53858c1f67d9147d8bdccc71d260b701bab4579a972fb22da31db8177f198"
+}

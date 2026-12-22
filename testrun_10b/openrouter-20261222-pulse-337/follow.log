@@ -1,0 +1,19 @@
+a1 loc.wain_hills.wheelgrass travel false
+b1 loc.wain_hills.wheelgrass travel false
+b2 20 loc.thornfell.tumbled_grey [
+  'scene.position',
+  'object.created',
+  'feature.set',
+  'fact.asserted',
+  'scene.concealed',
+  'scene.awareness',
+  'check.recorded',
+  'memory.recorded',
+  'pulse.outcome',
+  'extract.applied'
+]
+[] []
+b3 [
+  [ 'mon.impknocker', 'imp.old', 'goblin' ],
+  [ 'mon.impold', 'imp.old', 'goblin' ]
+]

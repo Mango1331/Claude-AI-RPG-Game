@@ -1,0 +1,212 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nThe Long Musters\nDuskreach · Day 1, 12:15\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nStealth\nBorder\nBorder\nAll routes\nHunt & scout\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nReady\n⚑Party\n☾Rest\n30 minutes\n1 hour\n2 hours\nUntil dawn (06:00)\nUntil morning (08:00)\nUntil noon\nUntil evening\nUntil night\nCustom duration\nStart rest Wait\nOpen sky. Rest may be interrupted. · 60 min · ends Day 1, 13:15 (midday) if undisturbed · already at full HP, MP and STA · Free camp · interruption possible · The Long Musters · no charge for this pause · Wait 60 min · no recovery",
+ "dialog": false,
+ "chat": [
+  "I search for local landmarks.\nExplore area · Selection + roleplay",
+  "SEARCH — local landmarks (no roll)\nThe verge gives him a low stone marker first, knee-high, its face worn but legible: ASHBRIDGE — HALF LEAGUE, and under it a scratched tally of something older. The road itself runs straight toward the walls, rutted by cartwheels, and the morning traffic is already on it — a man leading two shaggy ponies laden with hazel poles, a woman with a basket of eggs who nods at nothing in particular as she passes.\nAlaric follows the road. The smell reaches him before the view does: sharp, chemical, unmistakably tanneries. Then the bridge comes into sight across a slow brown river — broad, well-worn, a toll post at its near end where a bored collector leans on a pole and waves through a farmer's cart. Set into the parapet, dark against grey stone, is a beam of ancient charred wood. As Alaric watches, a returning hunter — quiver empty, hide rolls lashed to his back — reaches out and touches it without breaking stride.\nDownstream, closer at hand, the riverbank holds plainer things: tanning pits behind a fence, a glue-boiler's shed breathing steam, and a track of paw prints in the mud of the towpath — dog-sized, long-clawed, heading toward the reed beds, no more than an hour old.\nThe toll collector notices him standing there. \"Bridge costs two coppers,\" he calls, unbothered. \"Reeds cost nothing, if that's where you're pointed.\"\nWorld — Day 1, 09:50 · Ashbridge · Tannery pits and glue-boiler's shed · 1 present",
+  "I head for The Long Musters.\nTravel to The Long Musters · Selection + roleplay",
+  "The toll collector's pole swings half-heartedly toward the road east. \"Long Musters way's past the tanyards, keep left where the ground rises. Grain country.\" He says it to the river as much as to the stranger, and returns to watching a barge crawl under the bridge.\nAlaric walks. The tanyard stink gives way to hay and dung, the road to a rutted track, and the walls of Ashbridge fall behind by mid-morning. Fields narrow into stubble, then the stubble gives way to something wrong: grain, but grain the height of houses, a pale gold mass standing off the track like a held breath — the Long Musters, tall even by report. A wind crosses it and whole rows lean and sigh, then stand again.\nA little past the hour's halfway mark, the track bends by a copse, and a bed of trampled grass shows where someone slept — dry under the dew still, bedroll smoothed, a dead fire ringed with stones. Only one boot stands beside it, upright, tidy, waiting for a foot that isn't there. No blood. The far side of the copse is quiet in the way a held breath is quiet. The track runs on, and Alaric runs on with it.\nBy midday the giant grain stands close on both sides, stalks thick as fence posts, and the track ends at a gap in them — a cut lane, hacked through, the walls of stalk rising higher than a cart. Carved into the nearest stalk at eye level is a ladder, tiny rungs no bigger than a thumb's width, climbing toward something in the leaves above. From deeper in the field comes a sound: a knocking, rhythmic, like a mallet on hollow wood, three beats and a pause. Then three beats and a pause again.\nSomewhere between, a dog barks twice and stops.\nWorld — Day 1, 12:15 · Duskreach · The Long Musters"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Duskreach · The Long Musters",
+   "near": "The Long Musters\nDuskreach · Day 1, 12:15"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Hunt & scout",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Party",
+   "near": "Party\nGrowth\nRest"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Party\nGrowth\nRest"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Party\nGrowth\nRest"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Tools"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "⚑Party",
+   "near": "⚑Party\n☾Rest"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "☾Rest",
+   "near": "⚑Party\n☾Rest"
+  },
+  {
+   "key": 30,
+   "kind": "choose",
+   "label": "Rest duration",
+   "options": [
+    "30 minutes",
+    "1 hour",
+    "2 hours",
+    "Until dawn (06:00)",
+    "Until morning (08:00)",
+    "Until noon",
+    "Until evening",
+    "Until night",
+    "Custom duration"
+   ],
+   "selected": 1
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "Start rest"
+  },
+  {
+   "key": 32,
+   "kind": "click",
+   "label": "Wait"
+  }
+ ],
+ "composer": ""
+}

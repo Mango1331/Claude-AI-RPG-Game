@@ -1,0 +1,192 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nTumbled Grey\nDuskreach · Day 1, 12:05\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nGravel Crawler A\nUnaware\nStealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes\nHunt & scout\nPresent · 1\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nSaved",
+ "dialog": false,
+ "chat": [
+  "I take the low route beside the broken wall and keep walking deeper into the grey, giving the crawler a wide berth.",
+  "Stealth · You are concealed from Gravel Crawler A\nCHECK — Stealth (AGI 5) vs Detection of segmented, pale as the shingle it walks (PER 5): 50% · d100 29 → SUCCESS\nThe wall runs crooked along the slope's foot, and Alaric keeps to its shadow side, boots finding grass between outcrops of stone. The crawler's dry hissing fades behind the ridge, sometimes stopping, sometimes starting again, always uphill and away. Twice he freezes where the ground lies open; the pale shape keeps its course along the crest, working stones with patient legs, and never turns.\nDeeper in, the ridges grow taller. What looked from the road like low heaps are spines of shingle twice a man's height, packed steep, with gaps between them floored in finer gravel that takes a footprint and keeps it. The rattle of moving stone comes from several directions now, none close — the whole grey murmurs faintly, like a hearth settling.\nIn the hollow between two ridges the shingle lies flat and swept, and across it runs a trail: a broad dragged furrow, fresh at its leading end, wide as a cartwheel. It comes over the near ridge and carries on into the next gap, disappearing toward a darker break in the slope ahead where the gravel gives way to bare rock — a cleft, breathing cooler air out of the ground.\nThe furrow's maker is not in sight.\nWorld — Day 1, 11:20 · Duskreach · Tumbled Grey · 1 present",
+  "I search for local landmarks.\nExplore area · Selection + roleplay",
+  "SCOUT · 45 min — Weeping Arcade of Tumbled Grey · water rises one step at a time against the slope. Rank F Dungeon · packs and a master (Lv 5–9). Gate marked on map. Still outside.\nThe search takes him along the hollow's edge, reading the slope the way a stranger reads it — by what stands against the sky and what does not. From the crest of a low ridge the land opens, and the landmark is there.\nAgainst the far side of the grey, where shingle gives way to a shoulder of dark rock, water runs down the cliff face in a dozen thin threads, each catching the midday light. Beneath the threads the rock has been carved into columns and arches, smooth-worn, a gallery of stone with water weeping down its whole face — and at its foot the water does not drain away. It gathers in shallow steps cut into the slope, rising one stair at a time up toward the arches, as if the ground itself were drinking upward. The pools glimmer, overflow gently into the next, and climb.\nAn old roadbed, half swallowed by gravel, runs along the base of the slope toward it. At the widest arch, where the water threads part around a lintel, a gate stands — fitted stone, older than the walls below the ridges, its edges dark with constant wet. Nothing moves at it. From somewhere behind the arches comes a sound that is not water: a low, carrying call, like a wolf pitched down an octave, and the crawler on the far ridge goes still at the sound, legs frozen mid-step, before resuming its work.\nThe Gate of the Weeping Arcade, marked on no map he owns, looking out across the shingle at him.\nWorld — Day 1, 12:05 · Duskreach · Tumbled Grey · 1 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Duskreach · Tumbled Grey",
+   "near": "Tumbled Grey\nDuskreach · Day 1, 12:05"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage",
+   "near": "Alaric\nMage\nGravel Crawler A\nUnaware"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Gravel Crawler A\nUnaware",
+   "near": "Alaric\nMage\nGravel Crawler A\nUnaware"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "To gate Weeping Arcade of Tumbled Grey · Dungeon · Rank F · reported only",
+   "near": "Stealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Hunt & scout",
+   "near": "Stealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Present · 1",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}

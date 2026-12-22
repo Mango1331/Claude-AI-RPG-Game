@@ -1,0 +1,272 @@
+{
+ "panel": "Atlas\nBack ×\nAvereth\nWORLD ATLAS\nAvereth\nDuskreach\nThornfell\nTumbled Grey\nMy location\nMap\nRelief\nCity\nOutskirts\nGuild\nFilter\n−\n100 %\n+\n➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey\nIV · REGION\nSelect regions or symbols · Use the path to go back\nHelp\nREGION · HERE\nTumbled Grey\nRiver meadows and gravel bars · Greywater · King’s Road · Game Trail\nNearby · 7\nMap\nPlaces\nRoutes\nHistory\nObjectives · 0\nHunting grounds\n☆ Favorite\nDanger high · Recommended Lv 4–7 / 12–14 (estimate)\nBorder routes\nExplore areaLook for tracks\nHUNT & SCOUT\nHunt shingle crawler\n45 min · ridges of clean gravel\nHunt cleft wolf\n45 min · a lone caller draws prey across side tracks\nRegional atlas\nConfirmed danger · high\nFlussauen und Kiesbänke\nSeen · gravel crawler · alone · day 1\nNo other destinations listed.\n‹\npublic roadside verge outside Ashbridge\nPrevious stop\nHistory · 2 ›\nStealth\nTravel starts when you send.\nALARIC\nTumbled Grey",
+ "dialog": true,
+ "chat": [
+  "I head for Tumbled Grey.\nTravel to Tumbled Grey · Selection + roleplay",
+  "ACTIVE SCENE — Gravel Crawler A · HP 38/38 · MEDIUM · partial cover\nThe road takes him north out of Ashbridge's toll shadow, past tanning yards where hides hang pale on frames, and the stink gives way to open pasture and hedged lanes. Carts pass going the other way; a drover nods. The land rises gently, fields thinning to rough grazing, and by mid-morning the trees break apart into low, stony ground.\nTumbled Grey announces itself by sound before sight: a dry rattle of gravel shifting somewhere ahead, like a stream that carries no water. Then the slopes come into view — long ridges of clean grey shingle heaped between scrub and broken ground, bare of soil, glittering faintly where the sun strikes fresh-turned stone. Old field walls run up to the edges and stop, as if the farmers who built them gave up at a line everyone knew.\nNear that line a wall still stands waist-high, and something has disturbed the ground below it. A wide sweep of gravel has been turned over, ridged like a rake's work the size of a plough. At its center, half sunk in the churned shingle, lies a slab of dressed stone with a carved edge — deliberate work, older than any wall here, its face tilted toward the sky.\nThe rattling sound comes again, farther up the slope. Between two ridges a low shape moves, segmented and pale as the gravel it walks on, its legs stirring the stones with that same dry hiss. It is maybe forty paces off, facing away, busy along the crest. From the size of the trail behind it, more than one has worked this ground.\nTo Alaric's left, the broken wall offers a low route around the slope entirely, skirting the ridges toward the far side of the grey.\nWorld — Day 1, 11:20 · Duskreach · Tumbled Grey · 1 present",
+  "I take the low route beside the broken wall and keep walking deeper into the grey, giving the crawler a wide berth.",
+  "Stealth · You are concealed from Gravel Crawler A\nCHECK — Stealth (AGI 5) vs Detection of segmented, pale as the shingle it walks (PER 5): 50% · d100 29 → SUCCESS\nThe wall runs crooked along the slope's foot, and Alaric keeps to its shadow side, boots finding grass between outcrops of stone. The crawler's dry hissing fades behind the ridge, sometimes stopping, sometimes starting again, always uphill and away. Twice he freezes where the ground lies open; the pale shape keeps its course along the crest, working stones with patient legs, and never turns.\nDeeper in, the ridges grow taller. What looked from the road like low heaps are spines of shingle twice a man's height, packed steep, with gaps between them floored in finer gravel that takes a footprint and keeps it. The rattle of moving stone comes from several directions now, none close — the whole grey murmurs faintly, like a hearth settling.\nIn the hollow between two ridges the shingle lies flat and swept, and across it runs a trail: a broad dragged furrow, fresh at its leading end, wide as a cartwheel. It comes over the near ridge and carries on into the next gap, disappearing toward a darker break in the slope ahead where the gravel gives way to bare rock — a cleft, breathing cooler air out of the ground.\nThe furrow's maker is not in sight.\nWorld — Day 1, 11:20 · Duskreach · Tumbled Grey · 1 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Close book",
+   "near": "Atlas\nBack ×"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Back",
+   "near": "Avereth\nWORLD ATLAS\nAvereth\nDuskreach\nThornfell\nTumbled Grey\nMy location"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Avereth",
+   "near": "Avereth\nDuskreach\nThornfell\nTumbled Grey"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Duskreach",
+   "near": "Avereth\nDuskreach\nThornfell\nTumbled Grey"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "Thornfell",
+   "near": "Avereth\nDuskreach\nThornfell\nTumbled Grey"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Tumbled Grey",
+   "near": "Avereth\nWORLD ATLAS\nAvereth\nDuskreach\nThornfell\nTumbled Grey\nMy location"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Map",
+   "near": "Map\nRelief",
+   "pressed": true
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Relief",
+   "near": "Map\nRelief",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Ashbridge",
+   "near": "City\nOutskirts\nGuild"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Ashbridge countryside",
+   "near": "City\nOutskirts\nGuild"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Adventurers' Guild hall",
+   "near": "City\nOutskirts\nGuild"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Filter"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Zoom out",
+   "near": "−\n100 %\n+",
+   "disabled": true
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Full map (0)",
+   "near": "−\n100 %\n+"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Zoom in",
+   "near": "−\n100 %\n+"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Toggle book",
+   "near": "Map\nRelief\nCity\nOutskirts\nGuild\nFilter\n−\n100 %\n+"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Map. Scroll or press plus and minus to zoom. Drag or use arrow keys to pan."
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Wheelgrass",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "The Stag Roads",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Gorse Crown",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "The Quiet Teeth",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Wolf Steam",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Miller’s Run",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Mossback Rise",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Tumbled Grey",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Help",
+   "near": "IV · REGION\nSelect regions or symbols · Use the path to go back\nHelp"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Nearby · 7"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Map",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": true
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Places",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": false
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Routes",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": false
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "History",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": false
+  },
+  {
+   "key": 32,
+   "kind": "click",
+   "label": "Objectives · 0",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": false
+  },
+  {
+   "key": 33,
+   "kind": "fill",
+   "label": "Search atlas",
+   "value": ""
+  },
+  {
+   "key": 34,
+   "kind": "click",
+   "label": "Hunting grounds"
+  },
+  {
+   "key": 35,
+   "kind": "click",
+   "label": "☆ Favorite",
+   "pressed": false
+  },
+  {
+   "key": 36,
+   "kind": "click",
+   "label": "Border routes"
+  },
+  {
+   "key": 37,
+   "kind": "click",
+   "label": "Explore area"
+  },
+  {
+   "key": 38,
+   "kind": "click",
+   "label": "Look for tracks"
+  },
+  {
+   "key": 39,
+   "kind": "click",
+   "label": "Hunt shingle crawler\n45 min · ridges of clean gravel"
+  },
+  {
+   "key": 40,
+   "kind": "click",
+   "label": "Hunt cleft wolf\n45 min · a lone caller draws prey across side tracks"
+  },
+  {
+   "key": 41,
+   "kind": "click",
+   "label": "‹\npublic roadside verge outside Ashbridge\nPrevious stop"
+  },
+  {
+   "key": 42,
+   "kind": "click",
+   "label": "History · 2 ›"
+  },
+  {
+   "key": 43,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 44,
+   "kind": "click",
+   "label": "ALARIC\nTumbled Grey"
+  }
+ ],
+ "composer": null
+}

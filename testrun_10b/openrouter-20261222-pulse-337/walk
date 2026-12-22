@@ -1,0 +1,4 @@
+set -eu
+walk='TEXT::I keep walking deeper into the fields, away from the roads and houses, listening as I go.'
+bash after b3 3 a3 "$walk"
+bash after a3 4 b3 "$walk"

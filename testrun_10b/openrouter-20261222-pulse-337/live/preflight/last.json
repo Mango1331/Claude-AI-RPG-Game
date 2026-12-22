@@ -1,0 +1,168 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\npublic roadside verge outside Ashbridge\nAshbridge · Day 1, 09:00\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nStealth\nBorder\nBorder\nAll routes\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nProvider unconfirmed. Plain combat buttons work locally. For narration or retry, check the provider first. Allow one request…",
+ "dialog": false,
+ "chat": [
+  "[SYSTEM // CHARACTER CREATION — STEP 2/2]\nCLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1)\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Max HP 80 | Max MP 72 | Max STA 100 | Initiative 7\nChoose one starting style and exactly 2 Skills from its pool (for example \"Kiln Walker: Forked Ember + Thunderstone\"). The style gives its Starter Gear once; later any weapon and any Skill source stays open:\nSTYLE WAYBINDER — Runebook and robes. Move under a barrier, then catch a group in one band.\n Starter Gear: Starter Runebook [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3).\n - Folded Road [Defensive / Utility] | Cost 10 MP | Requires an arcane focus (staff or runebook) | Effect: Arcane focus. Fold space by one band and carry a barrier of 4 + floor(WIL x 1) HP through the enemy response. It breaks on depletion or at your next turn. Takes your primary action.\n - Arcane Wave [Offensive] | Cost 14 MP | Range MEDIUM AREA chosen band | opponents only, plus explicitly attacked NPC targets; bystanders spared | Raw = 8 + INT × 1.25 + MATK | Effect: Choose a visible target within range. Resolve damage separately against opponents and explicitly attacked NPC targets in that target's Range Band after declared movement; bystanders are spared; no cluster or direction restriction. Other bands are not hit.\n - Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK\n - Flame Lance [Offensive] | Cost 16 MP | Range LONG | Raw = 16 + INT × 2.375 + MATK\n - Focused Ward [Defensive] | Cost 14 MP | Effect: create a Barrier with Barrier HP equal to: 10 + (WIL × 2.00). The Barrier absorbs physical or magical damage and lasts until destroyed or until the start of the Mage's next turn.\n - Thunderstone [Offensive] | Cost 12 MP | Range SHORT | Raw = 12 + INT × 1.375 + WIL × 1 + MATK | Effect: Hurl a stone with magic. Uses MATK against physical DEF at short range.\nSTYLE KILN WALKER — Arcane staff and robes. Up close, read the defense and choose twin sparks or a stone.\n Starter Gear: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3).\n - Forked Ember [Offensive / Multi-Hit] | Cost 7 MP | Requires an arcane focus (staff or runebook) | Range SHORT | 2 strikes, each Raw = 6 + INT × 0.875 + 50% of MATK | Effect: Arcane focus. Two sparks hit one close target. Each uses half MATK and faces MDEF separately. Stop on defeat.\n - Thunderstone [Offensive] | Cost 12 MP | Range SHORT | Raw = 12 + INT × 1.375 + WIL × 1 + MATK | Effect: Hurl a stone with magic. Uses MATK against physical DEF at short range.\n - Blink [Utility] | Cost 8 MP | Effect: instantly reposition by up to 1 Range Band to a plausible visible unoccupied position. No attack is included.\n - Arcane Ward [Defensive] | Cost 10 MP | Effect: create a Barrier with Barrier HP equal to: 6 + (WIL × 1.50). The Barrier absorbs physical or magical damage and lasts until destroyed or until the start of the Mage's next turn.\n - Arcane Wave [Offensive] | Cost 14 MP | Range MEDIUM AREA chosen band | opponents only, plus explicitly attacked NPC targets; bystanders spared | Raw = 8 + INT × 1.25 + MATK | Effect: Choose a visible target within range. Resolve damage separately against opponents and explicitly attacked NPC targets in that target's Range Band after declared movement; bystanders are spared; no cluster or direction restriction. Other bands are not hit.\n - Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK",
+  "Waybinder: Flame Lance + Arcane Wave",
+  "[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Arcane Wave (P1), Flame Lance (P1)\nSTARTING STYLE: Waybinder\nSTARTER GEAR EQUIPPED: Starter Runebook [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(AGI + PER × 0.5))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Runebook [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.",
+  "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Ashbridge · public roadside verge outside Ashbridge",
+   "near": "public roadside verge outside Ashbridge\nAshbridge · Day 1, 09:00"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Party",
+   "near": "Party\nGrowth\nRest"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Party\nGrowth\nRest"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Party\nGrowth\nRest"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell",
+   "disabled": true
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}

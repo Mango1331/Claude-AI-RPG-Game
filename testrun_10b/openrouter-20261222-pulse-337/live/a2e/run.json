@@ -1,0 +1,565 @@
+{
+ "source": "9d30177a86a54aa89665aeede1e62f02dcc49ef3",
+ "n": "+a2",
+ "k": "8",
+ "origin": "719b658aa493853e18feec4d132f5cab992c2018ad10ef1672d9f074c484ec69",
+ "start": "06b23614575310aa61943f13790cad6ad5561a2dd406396a89e5bc077f292674",
+ "campaign": {
+  "id": "688c1e9b-9f22-46fe-8220-8426369a9651"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "^Atlas$",
+   "action": {
+    "key": 1,
+    "kind": "click",
+    "label": "Atlas",
+    "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+   }
+  },
+  {
+   "i": 2,
+   "val": "^Explore area$",
+   "action": {
+    "key": 38,
+    "kind": "click",
+    "label": "Explore area"
+   }
+  },
+  {
+   "i": 3,
+   "val": "^Send action$",
+   "action": {
+    "key": 35,
+    "kind": "click",
+    "label": "Send action",
+    "near": "Optional text in the chat box \nInclude actions from my message\nRoleplay only\nSend action"
+   },
+   "done": true
+  },
+  {
+   "i": 4,
+   "val": "^Atlas$",
+   "action": {
+    "key": 1,
+    "kind": "click",
+    "label": "Atlas",
+    "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+   }
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 2,
+ "messages": 11,
+ "events": [
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 5,
+     "input_hash": "ff6f41b5",
+     "input": "I search for local landmarks."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "activity",
+       "kind": "search",
+       "what": "local landmarks",
+       "quote": "I search for local landmarks"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "check.recorded",
+    "d": {
+     "what": "local landmarks",
+     "stat": null,
+     "success": true,
+     "claimed": true,
+     "by": "engine",
+     "seq": 1,
+     "search": true,
+     "at": "loc.thornfell.tumbled_grey",
+     "focus": [
+      "local",
+      "landmarks"
+     ],
+     "sig": "feat.1:active:v|feat.2:active:v",
+     "expedition": {
+      "kind": "adventurers",
+      "ids": [
+       "mon.foray.5"
+      ],
+      "at": "loc.thornfell.tumbled_grey",
+      "minutes": 15,
+      "note": "In sight · 1 × cleft wolf · medium range. Dietrich is holding off the cleft wolf with a rune book. Intervene or keep your distance."
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 15,
+     "why": "search"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.foray.5",
+      "kind": "creature",
+      "name": null,
+      "species": "cleft wolf",
+      "anchor": "wolf",
+      "level": 14,
+      "type": "normal",
+      "habitat": "loc.thornfell.tumbled_grey",
+      "life_stage": "adult",
+      "group": "mon.foray.5",
+      "dangerBirth": "mon.foray.5",
+      "descriptors": [],
+      "traits": "",
+      "status": "alive",
+      "card": {},
+      "location": "realm.duskreach",
+      "at": "loc.thornfell.tumbled_grey",
+      "met_at": "loc.thornfell.tumbled_grey",
+      "created": {
+       "turn": 5,
+       "minute": 725
+      },
+      "source": {
+       "kind": "engine",
+       "why": "wild hunt",
+       "population": "loc.thornfell.tumbled_grey#cleft wolf"
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.foray.5",
+     "set": {
+      "anchor": "wolf",
+      "profile": {
+       "model": "creature",
+       "anchor": "wolf",
+       "body_plan": "Wolf / canid",
+       "level": 14,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 83,
+       "atk": 35,
+       "def": 3,
+       "mdef": 3,
+       "init": 20,
+       "attack": {
+        "name": "Bite",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       },
+       "temperament": "aggressive"
+      }
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.foray.5",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.foray.5",
+      "kind": "npc",
+      "template": "adventurer",
+      "name": "Dietrich",
+      "role": "adventurer",
+      "created": {
+       "turn": 5,
+       "minute": 725
+      },
+      "level": 14,
+      "status": "alive",
+      "at": "loc.thornfell.tumbled_grey",
+      "location": "realm.duskreach",
+      "descriptors": [
+       "adventurer",
+       "mage"
+      ],
+      "traits": "mage",
+      "card": {},
+      "source": {
+       "kind": "engine",
+       "why": "skirmish",
+       "area": "loc.thornfell.tumbled_grey"
+      }
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.foray.5",
+     "band": "SHORT"
+    }
+   },
+   {
+    "t": "scene.tactical",
+    "d": {
+     "id": "npc.foray.5",
+     "relevant": true,
+     "threat": false
+    }
+   },
+   {
+    "t": "helper.agreement",
+    "d": {
+     "who": "npc.foray.5",
+     "phase": "accepted",
+     "via": "stance",
+     "at": "loc.thornfell.tumbled_grey",
+     "turn": 5,
+     "evidence": "Dietrich is holding off the cleft wolf with a rune book.",
+     "deed": true,
+     "foe": "mon.foray.5",
+     "against": [
+      "mon.foray.5"
+     ]
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "activity",
+     "status": "resolved",
+     "cap": 15,
+     "quote": "I search for local landmarks"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. local landmarks · 15 minutes elapsed, now Day 1, 12:20 (midday). In sight · 1 × cleft wolf · medium range. Dietrich is holding off the cleft wolf with a rune book. Intervene or keep your distance. Show this exact find from here. No extra arrivals, movement, rewards or attacks. Leave the decision to Alaric."
+      ],
+      "extra": [
+       "STILL HERE (PULSE) — Cleft Wolf A: the threat is still present; no new foe is brought into this scene while it is."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "activity",
+        "status": "resolved",
+        "cap": 15,
+        "quote": "I search for local landmarks"
+       }
+      ],
+      "expected_keys": {
+       "1": "activity"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 15,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "held",
+        "held": [
+         "mon.foray.5"
+        ]
+       },
+       "c": true,
+       "booked_min": 15,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [
+       {
+        "what": "local landmarks",
+        "stat": null,
+        "success": true,
+        "claimed": true,
+        "by": "engine",
+        "seq": 1,
+        "search": true,
+        "at": "loc.thornfell.tumbled_grey",
+        "focus": [
+         "local",
+         "landmarks"
+        ],
+        "sig": "feat.1:active:v|feat.2:active:v",
+        "expedition": {
+         "kind": "adventurers",
+         "ids": [
+          "mon.foray.5"
+         ],
+         "at": "loc.thornfell.tumbled_grey",
+         "minutes": 15,
+         "note": "In sight · 1 × cleft wolf · medium range. Dietrich is holding off the cleft wolf with a rune book. Intervene or keep your distance."
+        }
+       }
+      ],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "mon.shingle_crawlers_1",
+       "mon.shingle_crawlers_2",
+       "mon.shingle_crawlers_3"
+      ],
+      "scene_at": "loc.thornfell.tumbled_grey",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "loc.thornfell.tumbled_grey.ridge_cairn",
+      "name": "Ridge Cairn",
+      "kind": "site",
+      "parent": "loc.thornfell.tumbled_grey",
+      "realm": "realm.duskreach",
+      "tags": [],
+      "by": "reply",
+      "created": {
+       "turn": 5,
+       "minute": 740
+      },
+      "known": "reported",
+      "reports": []
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.thornfell.tumbled_grey.ridge_cairn",
+     "set": {},
+     "report": {
+      "by": null,
+      "how": "seen",
+      "where": null,
+      "turn": 5,
+      "minute": 740
+     }
+    }
+   },
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "loc.river_meadows",
+      "name": "River Meadows",
+      "kind": "wilderness",
+      "parent": "realm.duskreach",
+      "realm": "realm.duskreach",
+      "tags": [],
+      "by": "reply",
+      "created": {
+       "turn": 5,
+       "minute": 740
+      },
+      "known": "reported",
+      "reports": []
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.river_meadows",
+     "set": {},
+     "report": {
+      "by": null,
+      "how": "seen",
+      "where": null,
+      "turn": 5,
+      "minute": 740
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "s": "Weeping Arcade visible",
+      "p": "loc.ruin_11b98e70",
+      "o": "visible from the ridge, landmark of half the basin",
+      "type": "fact",
+      "seq": 4
+     },
+     "rule": "fact_predicate",
+     "reason": "A place or thread id cannot serve as a relationship."
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "npc.foray.5",
+     "level": "unaware"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.foray.5",
+     "level": "unaware"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.foray.5",
+     "band": "MEDIUM",
+     "cover": "none"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "npc.foray.5",
+     "band": "MEDIUM",
+     "cover": "partial"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t5.m10.d9_5.1",
+      "s": "npc.foray.5",
+      "p": "npc_foray_5",
+      "o": "backed against a gravel heap, heels a yard from a silt channel drop, holding the cleft wolf off with a rune book and losing ground",
+      "since": {
+       "turn": 5,
+       "minute": 740
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 10,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t5.m10.ep",
+      "turn": 5,
+      "minute": 740,
+      "text": "Tumbled Grey: {pc}: \"I search for local landmarks.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.shingle_crawlers_1",
+       "mon.shingle_crawlers_2",
+       "mon.shingle_crawlers_3",
+       "mon.foray.5",
+       "npc.foray.5"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.duskreach",
+      "place": "Tumbled Grey",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 10
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 5,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 2,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 5807,
+     "repaired": false,
+     "deltas": 8,
+     "rejected": 1
+    }
+   }
+  ]
+ ],
+ "end": "066bb8e4d52d30681c16e9dc72c0d8e5ddb35aac8c10d4ab16bf6257d8b30f79",
+ "reload": true
+}

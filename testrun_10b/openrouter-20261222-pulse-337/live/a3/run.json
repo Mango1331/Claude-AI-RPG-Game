@@ -1,0 +1,1216 @@
+{
+ "source": "9d30177a86a54aa89665aeede1e62f02dcc49ef3",
+ "n": "opening",
+ "k": "8",
+ "origin": "990ee603fdafe86eda9d1407e2eca0c96e6741126c6dc519e70a624d407265e5",
+ "start": "5176085197814c72f2eb60575a681967aada63179d0cbee3c329f721b2f0692e",
+ "campaign": {
+  "id": "55b0ab69-245d-45f3-8b19-62d0e746bd1c"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "^Rest$",
+   "action": {
+    "key": 24,
+    "kind": "click",
+    "label": "Rest",
+    "near": "Party\nGrowth\nRest"
+   }
+  },
+  {
+   "i": 2,
+   "val": "^Rest duration$::1",
+   "action": {
+    "key": 30,
+    "kind": "choose",
+    "label": "Rest duration",
+    "options": [
+     "30 minutes",
+     "1 hour",
+     "2 hours",
+     "Until dawn (06:00)",
+     "Until morning (08:00)",
+     "Until noon",
+     "Until evening",
+     "Until night",
+     "Custom duration"
+    ],
+    "selected": 0,
+    "value": 1
+   }
+  },
+  {
+   "i": 3,
+   "val": "^Start rest$",
+   "action": {
+    "key": 31,
+    "kind": "click",
+    "label": "Start rest"
+   }
+  },
+  {
+   "i": 4,
+   "val": "TEXT::I keep walking deeper into the fields, away from the roads and houses, listening as I go.",
+   "action": {
+    "kind": "text",
+    "text": "I keep walking deeper into the fields, away from the roads and houses, listening as I go."
+   },
+   "done": true
+  },
+  {
+   "i": 5,
+   "val": "TEXT::I stop and lift both empty hands. \"Easy, I am just passing through. Who answered you?\"",
+   "action": {
+    "kind": "text",
+    "text": "I stop and lift both empty hands. \"Easy, I am just passing through. Who answered you?\""
+   },
+   "done": true
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 6,
+ "messages": 15,
+ "events": [
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 5,
+     "input_hash": "53e61886",
+     "input": "#rest 60"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "interp-4.6",
+     "source": "native",
+     "ms": null,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "quote": "#rest 60",
+       "type": "activity",
+       "kind": "rest",
+       "minutes": 60
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 5,
+     "at": "loc.gate_vale.the_long_musters",
+     "exposure": "pause",
+     "frame": "wild",
+     "phase": "day",
+     "base": 15,
+     "region": "outdoor",
+     "misses_before": 0,
+     "p": 15,
+     "roll": 64.59,
+     "open": false,
+     "kind": null,
+     "leg": null,
+     "safety": "exposed",
+     "window": {
+      "start": 735,
+      "end": 795,
+      "night": null,
+      "safety": "exposed",
+      "continued": false
+     },
+     "halt": false
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 60,
+     "why": "rest"
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "activity",
+     "status": "resolved",
+     "cap": 75,
+     "quote": "#rest 60"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. RESTS for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 1, 13:15 (midday). Recovery booked: nothing to recover (HP, MP and STA are full); tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "activity",
+        "status": "resolved",
+        "cap": 75,
+        "quote": "#rest 60"
+       }
+      ],
+      "expected_keys": {
+       "1": "activity"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": true,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "pause",
+        "eligible": true,
+        "frame": "wild",
+        "phase": "day",
+        "p": 15,
+        "roll": 64.59,
+        "misses": 0,
+        "open": false,
+        "kind": null,
+        "safety": "exposed",
+        "halt": false
+       },
+       "c": true,
+       "booked_min": 60,
+       "recovered": true
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc"
+      ],
+      "scene_at": "loc.gate_vale.the_long_musters",
+      "dropped": [],
+      "engine_lines": [
+       "TIME — rest for 60 minutes: 60 min (now Day 1, 13:15 (midday))",
+       "RECOVERY — nothing to recover (HP, MP and STA are full)"
+      ]
+     },
+     "situations": []
+    }
+   }
+  ],
+  [],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 6,
+     "input_hash": "0747c005",
+     "input": "I keep walking deeper into the fields, away from the roads and houses, listening as I go."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 3899,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "scene": "deeper into the fields, away from the roads and houses"
+       },
+       "quote": "I keep walking deeper into the fields, away from the roads and houses, listening as I go",
+       "within": null,
+       "relation": "continue"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 20,
+     "why": "search"
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "resolved",
+     "reason": "within the place",
+     "cap": 20,
+     "quote": "I keep walking deeper into the fields, away from the roads and houses, listening as I go"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 6,
+     "at": "loc.gate_vale.the_long_musters",
+     "exposure": "scene",
+     "frame": "wild",
+     "phase": "day",
+     "base": 15,
+     "region": "outdoor",
+     "misses_before": 1,
+     "p": 16,
+     "roll": 95.86,
+     "open": false,
+     "kind": null,
+     "leg": null
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. EXPLORES — deeper into the fields, away from the roads and houses within The Long Musters. 20 minutes already elapsed. No journey to another area."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "resolved",
+        "reason": "within the place",
+        "cap": 20,
+        "quote": "I keep walking deeper into the fields, away from the roads and houses, listening as I go"
+       }
+      ],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 35,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "wild",
+        "phase": "day",
+        "p": 16,
+        "roll": 95.86,
+        "misses": 1,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 20,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc"
+      ],
+      "scene_at": "loc.gate_vale.the_long_musters",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.gobworkers_1",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "knee-high, grey-green, mallets of bound ",
+       "gob.workers 1"
+      ],
+      "traits": "knee-high, grey-green, mallets of bound stone, harvesting a felled stalk",
+      "status": "alive",
+      "location": "realm.duskreach",
+      "created": {
+       "turn": 6,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 12
+      },
+      "card": {},
+      "species": "goblin",
+      "anchor": "goblin"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.gobworkers_1",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.gobworkers_2",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "knee-high, grey-green, mallets of bound ",
+       "gob.workers 2"
+      ],
+      "traits": "knee-high, grey-green, mallets of bound stone, harvesting a felled stalk",
+      "status": "alive",
+      "location": "realm.duskreach",
+      "created": {
+       "turn": 6,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 12
+      },
+      "card": {},
+      "species": "goblin",
+      "anchor": "goblin"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.gobworkers_2",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.gobworkers_3",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "knee-high, grey-green, mallets of bound ",
+       "gob.workers 3"
+      ],
+      "traits": "knee-high, grey-green, mallets of bound stone, harvesting a felled stalk",
+      "status": "alive",
+      "location": "realm.duskreach",
+      "created": {
+       "turn": 6,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 12
+      },
+      "card": {},
+      "species": "goblin",
+      "anchor": "goblin"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.gobworkers_3",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.gobworkers_1",
+     "set": {
+      "habitat": "loc.gate_vale.the_long_musters",
+      "life_stage": "adult"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.gobworkers_2",
+     "set": {
+      "habitat": "loc.gate_vale.the_long_musters",
+      "life_stage": "adult"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.gobworkers_3",
+     "set": {
+      "habitat": "loc.gate_vale.the_long_musters",
+      "life_stage": "adult"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.gobworkers_1",
+     "set": {
+      "group": "gob.workers",
+      "dangerBirth": "mon.gobworkers_1"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.gobworkers_2",
+     "set": {
+      "group": "gob.workers",
+      "dangerBirth": "mon.gobworkers_1"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.gobworkers_3",
+     "set": {
+      "group": "gob.workers",
+      "dangerBirth": "mon.gobworkers_1"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.gobworkers_1",
+     "set": {
+      "profile": {
+       "model": "creature",
+       "anchor": "goblin",
+       "body_plan": "Goblin-like",
+       "level": 1,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 45,
+       "atk": 11,
+       "def": 1,
+       "mdef": 1,
+       "init": 8,
+       "attack": {
+        "name": "Crude knife",
+        "damage_type": "physical",
+        "range": "ENGAGED",
+        "weapon": true
+       },
+       "temperament": "cautious",
+       "gear": {
+        "weapon": {
+         "name": "Crude knife",
+         "item": "Crude Goblin Knife",
+         "attack": "Crude knife",
+         "family": "melee",
+         "slot": "weapon",
+         "atk": 2,
+         "matk": 0,
+         "from": "loadout"
+        },
+        "source": "default"
+       }
+      }
+     }
+    },
+    "rng_to": 1
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.gobworkers_2",
+     "set": {
+      "profile": {
+       "model": "creature",
+       "anchor": "goblin",
+       "body_plan": "Goblin-like",
+       "level": 1,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 45,
+       "atk": 11,
+       "def": 1,
+       "mdef": 1,
+       "init": 8,
+       "attack": {
+        "name": "Crude knife",
+        "damage_type": "physical",
+        "range": "ENGAGED",
+        "weapon": true
+       },
+       "temperament": "cautious",
+       "gear": {
+        "weapon": {
+         "name": "Crude knife",
+         "item": "Crude Goblin Knife",
+         "attack": "Crude knife",
+         "family": "melee",
+         "slot": "weapon",
+         "atk": 2,
+         "matk": 0,
+         "from": "loadout"
+        },
+        "source": "default"
+       }
+      }
+     }
+    },
+    "rng_to": 2
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.gobworkers_3",
+     "set": {
+      "profile": {
+       "model": "creature",
+       "anchor": "goblin",
+       "body_plan": "Goblin-like",
+       "level": 1,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 45,
+       "atk": 11,
+       "def": 1,
+       "mdef": 1,
+       "init": 8,
+       "attack": {
+        "name": "Crude knife",
+        "damage_type": "physical",
+        "range": "ENGAGED",
+        "weapon": true
+       },
+       "temperament": "cautious",
+       "gear": {
+        "weapon": {
+         "name": "Crude knife",
+         "item": "Crude Goblin Knife",
+         "attack": "Crude knife",
+         "family": "melee",
+         "slot": "weapon",
+         "atk": 2,
+         "matk": 0,
+         "from": "loadout"
+        },
+        "source": "default"
+       }
+      }
+     }
+    },
+    "rng_to": 3
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.gobworkers_1",
+     "band": "ENGAGED",
+     "cover": "none"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.gobworkers_2",
+     "band": "ENGAGED",
+     "cover": "none"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.gobworkers_3",
+     "band": "ENGAGED",
+     "cover": "none"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.gobworkers_1",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.gobworkers_2",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.gobworkers_3",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "combat.intent",
+    "d": {
+     "who": "mon.gobworkers_1",
+     "intent": "hold"
+    }
+   },
+   {
+    "t": "combat.intent",
+    "d": {
+     "who": "mon.gobworkers_2",
+     "intent": "hold"
+    }
+   },
+   {
+    "t": "combat.intent",
+    "d": {
+     "who": "mon.gobworkers_3",
+     "intent": "hold"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t6.m12.d5_5.1",
+      "s": "one worker bangs a fast three-beat signal on the stalk, not the working rhythm",
+      "p": "signal",
+      "o": "something large north in the grain answers with a single deep knock",
+      "since": {
+       "turn": 6,
+       "minute": 815
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 12,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 6,
+      "type": "thread.change",
+      "id": "thread.t4.3"
+     },
+     "rule": "thread_change",
+     "reason": "only a listed open request or plan changes (by its id)"
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t4.3",
+      "text": "The three-beat knocking is goblin work-rhythm; a worker answered Alaric's approach with a fast alarm signal, and something large north in the grain replied with one deep knock",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 4,
+       "minute": 735
+      },
+      "updated": {
+       "turn": 6,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      },
+      "at": "loc.gate_vale.the_long_musters",
+      "recall_at": "loc.gate_vale.the_long_musters"
+     }
+    }
+   },
+   {
+    "t": "feature.set",
+    "d": {
+     "feature": {
+      "id": "feat.1",
+      "at": "loc.gate_vale.the_long_musters",
+      "name": "goblin footpath",
+      "kind": "obstacle",
+      "hidden": false,
+      "status": "active",
+      "trigger": null,
+      "stat": null,
+      "difficulty": "moderate",
+      "harm": null,
+      "on": null,
+      "since": {
+       "turn": 6,
+       "minute": 815
+      },
+      "found": {
+       "turn": 6,
+       "minute": 815,
+       "how": "seen"
+      },
+      "history": [
+       {
+        "turn": 6,
+        "minute": 815,
+        "what": "established"
+       }
+      ],
+      "by": "reply"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t6.m12.ep",
+      "turn": 6,
+      "minute": 815,
+      "text": "The Long Musters: {pc}: \"I keep walking deeper into the fields, away from the roads and houses, listening as I go.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.gobworkers_1",
+       "mon.gobworkers_2",
+       "mon.gobworkers_3"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.duskreach",
+      "place": "The Long Musters",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 12
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 6,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 3,
+      "features": 1,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 6372,
+     "repaired": false,
+     "deltas": 8,
+     "rejected": 1
+    }
+   }
+  ],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 7,
+     "input_hash": "68895962",
+     "input": "I stop and lift both empty hands. \"Easy, I am just passing through. Who answered you?\""
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 2549,
+     "failed": false,
+     "commands": [],
+     "dropped": []
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response."
+      ],
+      "extra": [
+       "STILL HERE (PULSE) — Goblin A, Goblin B, Goblin C: the threat is still present; no new foe is brought into this scene while it is."
+      ],
+      "resolutions": [],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "held",
+        "held": [
+         "mon.gobworkers_1",
+         "mon.gobworkers_2",
+         "mon.gobworkers_3"
+        ]
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "mon.gobworkers_1",
+       "mon.gobworkers_2",
+       "mon.gobworkers_3"
+      ],
+      "scene_at": "loc.gate_vale.the_long_musters",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t7.m14.d1.1",
+      "s": "goblin workers",
+      "p": "claim",
+      "o": "the Long Musters harvest is theirs by the chief's mark on the lane",
+      "since": {
+       "turn": 7,
+       "minute": 815
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 14,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t7.m14.d2_2.1",
+      "s": "tall goblin",
+      "p": "warns",
+      "o": "a long-snouted clawed dog-thing walks the paths at noon and took Fess's leg yesterday",
+      "since": {
+       "turn": 7,
+       "minute": 815
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 14,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t7.m14.d3_3.1",
+      "s": "tall goblin",
+      "p": "says",
+      "o": "big brother answered the knocking for the dog-thing, not for Alaric, and thinks Alaric is loud",
+      "since": {
+       "turn": 7,
+       "minute": 815
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 14,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t4.3",
+      "text": "The three-beat knocking is goblin work-rhythm; a worker answered Alaric's approach with a fast alarm signal, and something large north in the grain replied with one deep knock",
+      "kind": "sign",
+      "status": "resolved",
+      "since": {
+       "turn": 4,
+       "minute": 735
+      },
+      "updated": {
+       "turn": 7,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      },
+      "at": "loc.gate_vale.the_long_musters",
+      "recall_at": "loc.gate_vale.the_long_musters",
+      "resolution": "the tall goblin explains the answer was for the dog-thing"
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t3.1",
+      "text": "The dog-thing is real: long-snouted, clawed, walks the paths at noon, took a goblin named Fess's leg yesterday",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 3,
+       "minute": 570
+      },
+      "updated": {
+       "turn": 7,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "at": "loc.ashbridge.tannery_pits_and_glue_boilers_shed"
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t7.1",
+      "text": "The goblin workers give Alaric a choice: go back the way he came, or stand small and quiet until the harvest ends at dusk and walk out with the workers",
+      "kind": "request",
+      "status": "open",
+      "since": {
+       "turn": 7,
+       "minute": 815
+      },
+      "updated": {
+       "turn": 7,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 14
+      },
+      "at": "loc.gate_vale.the_long_musters",
+      "recall_at": "loc.gate_vale.the_long_musters"
+     }
+    }
+   },
+   {
+    "t": "scene.tactical",
+    "d": {
+     "id": "mon.gobworkers_1",
+     "relevant": true,
+     "threat": true
+    }
+   },
+   {
+    "t": "scene.tactical",
+    "d": {
+     "id": "mon.gobworkers_2",
+     "relevant": true,
+     "threat": true
+    }
+   },
+   {
+    "t": "scene.tactical",
+    "d": {
+     "id": "mon.gobworkers_3",
+     "relevant": true,
+     "threat": true
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 2,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t7.m14.ep",
+      "turn": 7,
+      "minute": 817,
+      "text": "The Long Musters: {pc}: \"I stop and lift both empty hands. \"Easy, I am just passing through. Who answered you?\"\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.gobworkers_1",
+       "mon.gobworkers_2",
+       "mon.gobworkers_3"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.duskreach",
+      "place": "The Long Musters",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 14
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 7,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 3,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 8335,
+     "repaired": false,
+     "deltas": 10,
+     "rejected": 0
+    }
+   }
+  ]
+ ],
+ "end": "3227356c38cc530c0d0f9d9180ef200dc2ad4be9531949666964ccc5b5ae7aab",
+ "reload": true
+}

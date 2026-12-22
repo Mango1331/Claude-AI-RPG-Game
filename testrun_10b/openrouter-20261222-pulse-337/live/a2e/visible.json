@@ -1,0 +1,284 @@
+{
+ "panel": "Atlas\nBack ×\nAvereth\nWORLD ATLAS\nAvereth\nDuskreach\nThornfell\nTumbled Grey\nMy location\nMap\nRelief\nCity\nOutskirts\nGuild\nFilter\n−\n100 %\n+\n➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey\nLOCATION\nWeeping Arcade of Tumbled Grey\nRidge Cairn\nIV · REGION\nSelect regions or symbols · Use the path to go back\nHelp\nREGION · HERE\nTumbled Grey\nRiver meadows and gravel bars · Greywater · King’s Road · Game Trail\nNearby · 7\nMap\nPlaces\nRoutes\nHistory\nObjectives · 0\nHunting grounds\n☆ Favorite\nDanger high · Recommended Lv 4–7 / 12–14 (estimate)\nBorder routes\nExplore areaLook for tracks\nRegional atlas\nConfirmed danger · high\nFlussauen und Kiesbänke\nSeen · shingle crawler · group 3 · day 1\nSeen · cleft wolf · alone · day 1\nDISCOVERIES\nWeeping Arcade of Tumbled Grey\nReported · Tumbled Grey · Unmapped\nRidge Cairn\nReported · Tumbled Grey · Unmapped\n‹\npublic roadside verge outside Ashbridge\nPrevious stop\nHistory · 2 ›\nStealth\nTravel starts when you send.\nALARIC\nTumbled Grey",
+ "dialog": true,
+ "chat": [
+  "I take the path along the rim and keep walking deeper into the grey, giving the crawlers a wide berth.",
+  "SCOUT · 45 min — Weeping Arcade of Tumbled Grey · water rises one step at a time against the slope. Rank F Dungeon · packs and a master (Lv 5–9). Gate marked on map. Still outside.\nThe rim path took him wide of the crawlers without a glance back. Their clicking faded behind the first ridge, and the Grey opened out ridge after ridge, channels of pale silt between them, the stream braiding and rebraiding through the middle. A gust came down off the moor and lifted a veil of grit across the path, fine as smoke; when it settled the way was still there under his feet, only dusted grey.\nHe had walked perhaps half an hour into the basin when the sound changed. Water — not the stream's small talk, but a heavier, rhythmic fall somewhere ahead. He topped the next ridge and stopped.\nAhead, the ridges curved inward around a natural amphitheatre of stone, and across its far wall poured water. It came out of the rockface in a dozen braided threads, hung from an overhang of flowstone, and fell in slow sheets through air thick with mist. Below, the fall collected in stepped basins that overflowed one into the next, and from each lip hung a curtain of living green — mosses, trailing liverwort, small ferns growing straight out of the wet stone — so the whole face of the fall looked like a hanging garden weeping continuously into the gravel. The sun stood high enough to put a pale rainbow through the spray. Nothing else in the Grey was green.\nIt was not only pretty. The basins stepped upward against the slope, one terrace at a time, and behind the falling water, where the threads thinned, a dark opening showed in the rockface above the highest pool — tall as a door, its edges worn smooth, water spilling across its lintel in a thin glassy sheet. The flow rose one step at a time, as if the terraces fed it from below, and the stream that ran past his feet began somewhere inside.\nThe gate of the Weeping Arcade, if it was a gate, stood a hundred paces off across open gravel, past the lowest basins, with nowhere to hide on the approach. The crawlers' clicking had not followed him. Nothing moved under the fall but the water.\nWorld — Day 1, 12:05 · Duskreach · Tumbled Grey · 3 present",
+  "I search for local landmarks.\nExplore area · Selection + roleplay",
+  "ACTIVE SCENE — Cleft Wolf A · HP 83/83 · MEDIUM\nSCOUT · 15 min — In sight · 1 × cleft wolf · medium range. Dietrich is holding off the cleft wolf with a rune book. Intervene or keep your distance.\nHe turned a slow circle on the ridge top, reading the Grey. The rim path ran back the way he'd come, toward the basin mouth and the buried slabs. On the far side, opposite the fall, a cairn of stacked stones stood on the highest ridge — old, deliberate, a marker of somebody's route. Downstream the channels braided toward a line of darker ground where the gravel gave out and river meadows began, with a hint of a ford or gravel bar catching light. The amphitheatre itself, the Weeping Arcade, was landmark enough: visible, he judged, from half the basin.\nHe was still taking stock of the cairn when a sound crossed the ridges from his left — not the crawlers' clicking. A snarl, drawn out, and then a voice, sharp and human, calling words he didn't catch.\nAt medium range, two ridges over, a figure had backed up against the shoulder of a gravel heap: a stocky man in travel-stained robes, one arm out, a rune book open and braced on his forearm. Pages lifted in the wind. Before him, at the edge of a side track between the ridges, stood a wolf — big, lean, its skull ridged and split-looking at the brow — head low, working side to side to find a way past the book. Each time it feinted, the man snapped a syllable and a page flared; the glow threw the wolf back a pace, no more, and the man lost another step of ground with every pass.\nHe had not seen Alaric on the ridge. The wolf's eyes never left the book. The man's heels were a yard from the drop into a silt channel.\nWhatever came next — a shout, a thrown stone, or staying hidden and letting the mage spend his pages — was Alaric's to choose.\nWorld — Day 1, 12:20 · Duskreach · Tumbled Grey · 5 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Close book",
+   "near": "Atlas\nBack ×"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Back",
+   "near": "Avereth\nWORLD ATLAS\nAvereth\nDuskreach\nThornfell\nTumbled Grey\nMy location"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Avereth",
+   "near": "Avereth\nDuskreach\nThornfell\nTumbled Grey"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Duskreach",
+   "near": "Avereth\nDuskreach\nThornfell\nTumbled Grey"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "Thornfell",
+   "near": "Avereth\nDuskreach\nThornfell\nTumbled Grey"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Tumbled Grey",
+   "near": "Avereth\nWORLD ATLAS\nAvereth\nDuskreach\nThornfell\nTumbled Grey\nMy location"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Map",
+   "near": "Map\nRelief",
+   "pressed": true
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Relief",
+   "near": "Map\nRelief",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Ashbridge",
+   "near": "City\nOutskirts\nGuild"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Ashbridge countryside",
+   "near": "City\nOutskirts\nGuild"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Adventurers' Guild hall",
+   "near": "City\nOutskirts\nGuild"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Filter"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Zoom out",
+   "near": "−\n100 %\n+",
+   "disabled": true
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Full map (0)",
+   "near": "−\n100 %\n+"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Zoom in",
+   "near": "−\n100 %\n+"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Toggle book",
+   "near": "Map\nRelief\nCity\nOutskirts\nGuild\nFilter\n−\n100 %\n+"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Map. Scroll or press plus and minus to zoom. Drag or use arrow keys to pan."
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Wheelgrass",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "The Stag Roads",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Gorse Crown",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "The Quiet Teeth",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Wolf Steam",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Miller’s Run",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Mossback Rise",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Tumbled Grey",
+   "near": "➤\nWheelgrass\n➤\nThe Stag Roads\n➤\nGorse Crown\n➤\nThe Quiet Teeth\n➤\nWolf Steam\n➤\nMiller’s Run\n➤\nMossback Rise\nTumbled Grey"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Weeping Arcade of Tumbled Grey",
+   "near": "LOCATION\nWeeping Arcade of Tumbled Grey\nRidge Cairn"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Ridge Cairn",
+   "near": "LOCATION\nWeeping Arcade of Tumbled Grey\nRidge Cairn"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Help",
+   "near": "IV · REGION\nSelect regions or symbols · Use the path to go back\nHelp"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Nearby · 7"
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Map",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": true
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "Places",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": false
+  },
+  {
+   "key": 32,
+   "kind": "click",
+   "label": "Routes",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": false
+  },
+  {
+   "key": 33,
+   "kind": "click",
+   "label": "History",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": false
+  },
+  {
+   "key": 34,
+   "kind": "click",
+   "label": "Objectives · 0",
+   "near": "Map\nPlaces\nRoutes\nHistory\nObjectives · 0",
+   "pressed": false
+  },
+  {
+   "key": 35,
+   "kind": "fill",
+   "label": "Search atlas",
+   "value": ""
+  },
+  {
+   "key": 36,
+   "kind": "click",
+   "label": "Hunting grounds"
+  },
+  {
+   "key": 37,
+   "kind": "click",
+   "label": "☆ Favorite",
+   "pressed": false
+  },
+  {
+   "key": 38,
+   "kind": "click",
+   "label": "Border routes"
+  },
+  {
+   "key": 39,
+   "kind": "click",
+   "label": "Explore area"
+  },
+  {
+   "key": 40,
+   "kind": "click",
+   "label": "Look for tracks"
+  },
+  {
+   "key": 41,
+   "kind": "click",
+   "label": "Weeping Arcade of Tumbled Grey\nReported · Tumbled Grey · Unmapped"
+  },
+  {
+   "key": 42,
+   "kind": "click",
+   "label": "Ridge Cairn\nReported · Tumbled Grey · Unmapped"
+  },
+  {
+   "key": 43,
+   "kind": "click",
+   "label": "‹\npublic roadside verge outside Ashbridge\nPrevious stop"
+  },
+  {
+   "key": 44,
+   "kind": "click",
+   "label": "History · 2 ›"
+  },
+  {
+   "key": 45,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 46,
+   "kind": "click",
+   "label": "ALARIC\nTumbled Grey"
+  }
+ ],
+ "composer": null
+}

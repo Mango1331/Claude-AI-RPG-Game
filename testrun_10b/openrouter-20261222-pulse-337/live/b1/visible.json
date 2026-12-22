@@ -1,0 +1,239 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\npublic roadside verge outside Ashbridge\nAshbridge · Day 1, 09:20\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nDitch Scavenger A\nSpotted Alaric\nRuna\nmiller\nOdell\nvillager\nStealth\nBorder\nBorder\nAll routes\nPresent · 3\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nSaved\n⚑Party\n⚖Trade2\n☾Rest\n30 minutes\n1 hour\n2 hours\nUntil dawn (06:00)\nUntil morning (08:00)\nUntil noon\nUntil evening\nUntil night\nCustom duration\nStart rest Wait\nPassersby may interrupt your rest. · Until Day 1, 09:50 (morning) · Resolve the situation here first. · Free outdoor camp where accessible · interruptions possible · Wait unavailable · Resolve the situation here first. · limit 0 min",
+ "dialog": false,
+ "chat": [
+  "\"I can have a look. What did you lose, Runa?\" I kneel by the crate to check it.",
+  "PRICE OPEN — Runa for follow the trail into the ditch and tell her where it dens: no binding total was named. Nothing was bought; ask for the total price of exactly these goods.\nThe verge was not empty after all. The crate sat at the edge of the road where the tannery fences gave out, and Runa's cart stood behind it with a lame-wheeled list. The man — her brother by the look of the shared jaw — kept his voice down as Alaric knelt.\n\"Grain,\" Runa said. \"Sacked barley, half a sack gone each time. Chewed corner, dragged trail, and no rat leaves a trail like that.\" She turned the crate toward him. \"You looked like someone who looks.\"\nThe evidence was plain enough at knee height. The sack's corner had been gnawed through, but the threads were cut clean as well, torn and then worried wider. A drag line ran from the crate's shadow into the long grass by the ditch — a smooth furrow in the dust, wider than a rat, narrower than a dog, ending where the grass thickened. Beside it, pressed deep in the soft ground at the ditch lip, a single print: five toes, a long heel, the size of a man's spread hand.\nOdell — the man spat the name himself, unasked — crouched across from Alaric and stared at the print. \"That's no weasel,\" he said. \"That's a mill rat grown wrong. Third time, and it's learning which nights the watch lamp goes out.\"\nRuna straightened, hand on hip. \"Two silver to follow that trail into the ditch and tell me where it dens. More if you bring the thing back dead.\" Behind her, out on the road, a hunter with a longbow slung at her back slowed her stride, looking at the print in the dirt from a distance.\nWorld — Day 1, 09:05 · Ashbridge · public roadside verge outside Ashbridge · 2 present",
+  "I follow the drag marks along the ditch, stopping at the first bend to listen.",
+  "ACTIVE SCENE — Ditch Scavenger A · HP 45/45 · SHORT · full cover\nSEARCH — follow the drag trail into the ditch grass, stopping at the first bend to listen (no roll)\nThe drag line held. Where the ditch grass grew thick the furrow faded, but the prints took over — a shuffling gait, hind foot over hand, one heel dug deep where something heavy had braced on the slope. Twice the trail crossed back on itself, patient, like a thing that knew the ground.\nAt the first bend the ditch deepened and turned under a fallen willow. Alaric stopped and listened.\nWind in the birches. Distant millwheel. And beneath it, from the black space between the willow's root and the bank — a wet, working sound. Gnawing. Rhythmic, unhurried, the jaw of something that did not expect to be found.\nThrough the gap at the root he could see a stretch of trodden mud, bleached barley husks scattered like chaff, and bone — small ones, split for marrow, too many and too varied for a rat's larder. A rabbit skull. A bird's. Something else he could not name from here.\nThe gnawing stopped.\nSilence held for the space of three breaths. Then a slow scrape, weight shifting on earth, and a pair of eyes caught what light reached the root gap — low, wide-set, watching the bend where he stood. It did not run. It waited, the way a thing waits that has learned the watch lamp's schedule.\nWorld — Day 1, 09:20 · Ashbridge · public roadside verge outside Ashbridge · 3 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Ashbridge · public roadside verge outside Ashbridge",
+   "near": "public roadside verge outside Ashbridge\nAshbridge · Day 1, 09:20"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage",
+   "near": "Alaric\nMage\nDitch Scavenger A\nSpotted Alaric\nRuna\nmiller\nOdell\nvillager"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Ditch Scavenger A\nSpotted Alaric",
+   "near": "Alaric\nMage\nDitch Scavenger A\nSpotted Alaric\nRuna\nmiller\nOdell\nvillager"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Runa\nmiller",
+   "near": "Alaric\nMage\nDitch Scavenger A\nSpotted Alaric\nRuna\nmiller\nOdell\nvillager"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Odell\nvillager",
+   "near": "Alaric\nMage\nDitch Scavenger A\nSpotted Alaric\nRuna\nmiller\nOdell\nvillager"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Present · 3",
+   "near": "Present · 3\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 3\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 3\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 3\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Tools"
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "⚑Party",
+   "near": "⚑Party\n⚖Trade2\n☾Rest"
+  },
+  {
+   "key": 32,
+   "kind": "click",
+   "label": "⚖Trade2",
+   "near": "⚑Party\n⚖Trade2\n☾Rest"
+  },
+  {
+   "key": 33,
+   "kind": "click",
+   "label": "☾Rest",
+   "near": "⚑Party\n⚖Trade2\n☾Rest"
+  },
+  {
+   "key": 34,
+   "kind": "choose",
+   "label": "Rest duration",
+   "options": [
+    "30 minutes",
+    "1 hour",
+    "2 hours",
+    "Until dawn (06:00)",
+    "Until morning (08:00)",
+    "Until noon",
+    "Until evening",
+    "Until night",
+    "Custom duration"
+   ],
+   "selected": 0
+  },
+  {
+   "key": 35,
+   "kind": "click",
+   "label": "Start rest",
+   "disabled": true
+  },
+  {
+   "key": 36,
+   "kind": "click",
+   "label": "Wait",
+   "disabled": true
+  }
+ ],
+ "composer": ""
+}

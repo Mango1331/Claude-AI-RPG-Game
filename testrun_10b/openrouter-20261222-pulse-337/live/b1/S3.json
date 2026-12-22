@@ -1,0 +1,186 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\npublic roadside verge outside Ashbridge\nAshbridge · Day 1, 09:05\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nRuna\nmiller\nOdell\nvillager\nStealth\nBorder\nBorder\nAll routes\nPresent · 2\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nSaved",
+ "dialog": false,
+ "chat": [
+  "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace.",
+  "PLACE NOT BOOKED — the reply put Alaric at Wheelgrass; he is still at public roadside verge outside Ashbridge.\nThe road out of Ashbridge ran between tannery fences, and the smell of lime pits followed Alaric for the first mile before the wind turned. Cart ruts cut the mud into ridges; a woman driving a loaded handbarrow stepped off into the grass to let him pass, nodded, and went on without a word.\nBeyond the last holding the country opened — rough pasture, a stream crossed by stepping stones, a wood of birch on the low ridge. Twice he passed other walkers going the other way toward the city, a man with a coil of rope over his shoulder and later two boys arguing about a snare. Neither looked at him longer than strangers do.\nBy midmorning Wheelgrass showed itself: a mill, a dozen roofs, and a wide green where sheep had grazed the grass short enough to give the place its name. The millwheel turned slow and heavy. Near the mill door a woman in an apron stood over an open crate, and a man beside her was saying, low and sharp, \"Third one this week, Runa. It's not weasels.\"\nShe looked up and saw Alaric coming down the lane. She did not smile.\n\"You're not from the Guild,\" she said. \"What can you do?\"\nWorld — Day 1, 09:00 · Ashbridge · public roadside verge outside Ashbridge · 2 present",
+  "\"I can have a look. What did you lose, Runa?\" I kneel by the crate to check it.",
+  "PRICE OPEN — Runa for follow the trail into the ditch and tell her where it dens: no binding total was named. Nothing was bought; ask for the total price of exactly these goods.\nThe verge was not empty after all. The crate sat at the edge of the road where the tannery fences gave out, and Runa's cart stood behind it with a lame-wheeled list. The man — her brother by the look of the shared jaw — kept his voice down as Alaric knelt.\n\"Grain,\" Runa said. \"Sacked barley, half a sack gone each time. Chewed corner, dragged trail, and no rat leaves a trail like that.\" She turned the crate toward him. \"You looked like someone who looks.\"\nThe evidence was plain enough at knee height. The sack's corner had been gnawed through, but the threads were cut clean as well, torn and then worried wider. A drag line ran from the crate's shadow into the long grass by the ditch — a smooth furrow in the dust, wider than a rat, narrower than a dog, ending where the grass thickened. Beside it, pressed deep in the soft ground at the ditch lip, a single print: five toes, a long heel, the size of a man's spread hand.\nOdell — the man spat the name himself, unasked — crouched across from Alaric and stared at the print. \"That's no weasel,\" he said. \"That's a mill rat grown wrong. Third time, and it's learning which nights the watch lamp goes out.\"\nRuna straightened, hand on hip. \"Two silver to follow that trail into the ditch and tell me where it dens. More if you bring the thing back dead.\" Behind her, out on the road, a hunter with a longbow slung at her back slowed her stride, looking at the print in the dirt from a distance.\nWorld — Day 1, 09:05 · Ashbridge · public roadside verge outside Ashbridge · 2 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Ashbridge · public roadside verge outside Ashbridge",
+   "near": "public roadside verge outside Ashbridge\nAshbridge · Day 1, 09:05"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage",
+   "near": "Alaric\nMage\nRuna\nmiller\nOdell\nvillager"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Runa\nmiller",
+   "near": "Alaric\nMage\nRuna\nmiller\nOdell\nvillager"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Odell\nvillager",
+   "near": "Alaric\nMage\nRuna\nmiller\nOdell\nvillager"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Present · 2",
+   "near": "Present · 2\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 2\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 2\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 2\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}

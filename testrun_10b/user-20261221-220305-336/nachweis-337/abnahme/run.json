@@ -1,0 +1,95 @@
+{
+ "source": "a837d2551521a6f1db124e1a1ccbc1a745b108f7",
+ "origin": "990ee603fdafe86eda9d1407e2eca0c96e6741126c6dc519e70a624d407265e5",
+ "calls": [],
+ "steps": [
+  {
+   "n": "before",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 11,
+   "at": "loc.gate_vale.the_long_musters",
+   "present": [
+    "pc",
+    "mon.grain_imp",
+    "mon.grain_imps_others_1",
+    "mon.grain_imps_others_2"
+   ],
+   "hp": 80,
+   "mp": 72,
+   "fold": "381c4eaac04cde93bad068a31049ddc8ce2cf2004b933c66c0ed68a9cc5de830",
+   "last": "applied"
+  },
+  {
+   "n": "mark",
+   "status": {
+    "msg": "Target selected Grain Imp A. Choose a skill, then press “Send action” to attack.",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 11,
+   "at": "loc.gate_vale.the_long_musters",
+   "present": [
+    "pc",
+    "mon.grain_imp",
+    "mon.grain_imps_others_1",
+    "mon.grain_imps_others_2"
+   ],
+   "hp": 80,
+   "mp": 72,
+   "fold": "381c4eaac04cde93bad068a31049ddc8ce2cf2004b933c66c0ed68a9cc5de830",
+   "last": "applied"
+  },
+  {
+   "n": "wave",
+   "status": {
+    "msg": "Ready",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 11,
+   "at": "loc.gate_vale.the_long_musters",
+   "present": [
+    "pc",
+    "mon.grain_imp",
+    "mon.grain_imps_others_1",
+    "mon.grain_imps_others_2"
+   ],
+   "hp": 80,
+   "mp": 72,
+   "fold": "381c4eaac04cde93bad068a31049ddc8ce2cf2004b933c66c0ed68a9cc5de830",
+   "last": "applied"
+  },
+  {
+   "n": "round",
+   "status": {
+    "msg": "Saved",
+    "btn": "Check or resume turn",
+    "leases": []
+   },
+   "length": 13,
+   "at": "loc.gate_vale.the_long_musters",
+   "present": [
+    "pc",
+    "mon.grain_imp",
+    "mon.grain_imps_others_1",
+    "mon.grain_imps_others_2"
+   ],
+   "enc": [
+    "mon.grain_imps_others_2",
+    "mon.grain_imp",
+    "mon.grain_imps_others_1",
+    "pc"
+   ],
+   "hp": 56,
+   "mp": 58,
+   "fold": "19043831d23c73f15bf5718cca934803148fb68b372411166f0008b59077dbeb"
+  }
+ ],
+ "pageErrors": [],
+ "browser": "156.0.8078.79",
+ "reload": true
+}

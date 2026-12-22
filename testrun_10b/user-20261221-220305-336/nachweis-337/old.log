@@ -1,0 +1,29 @@
+0 loc.ashbridge.verge 540 80 60 campaign.started
+1 loc.ashbridge.verge 540 80 60 turn.begun creation.class_selected outcome.recorded
+2 loc.ashbridge.verge 540 80 60 undefined
+3 loc.ashbridge.verge 540 80 72 turn.begun creation.completed outcome.recorded
+4 loc.ashbridge.verge 540 80 72 undefined
+5 loc.ashbridge.verge 540 80 72 turn.begun cmd.interpreted check.recorded cmd.resolved pulse.rolled outcome.recorded
+6 loc.ashbridge.tannery_pits_and_glue_boilers_shed 590 80 72 place.created scene.moved place.created place.created place.created place.created place.created place.created place.created place.created place.created place.created place.created place.created place.created place.created place.created place.created place.created place.created place.updated place.created place.created place.created place.created place.created place.created place.updated time.advanced place.created scene.moved time.advanced entity.created scene.entered fact.asserted object.created object.created thread.set fact.asserted time.advanced knowledge.gained memory.recorded memory.recorded pulse.outcome extract.applied
+7 loc.ashbridge.tannery_pits_and_glue_boilers_shed 590 80 72 turn.begun cmd.interpreted place.created place.created intent.set cmd.resolved pulse.rolled outcome.recorded
+8 loc.gate_vale.the_long_musters 735 80 72 entity.updated scene.moved place.updated place.updated intent.set time.advanced entity.updated object.created fact.asserted thread.set fact.asserted thread.set thread.set memory.recorded pulse.outcome extract.applied
+9 loc.gate_vale.the_long_musters 735 80 72 turn.begun cmd.interpreted cmd.resolved pulse.rolled outcome.recorded
+10 loc.gate_vale.the_long_musters 736 80 72 delta.rejected entity.created scene.entered entity.updated entity.updated entity.updated entity.created scene.entered entity.created scene.entered entity.updated entity.updated entity.updated entity.updated entity.updated entity.updated entity.updated entity.updated scene.position scene.awareness scene.awareness scene.awareness combat.intent object.created thread.set fact.asserted delta.rejected thread.set memory.recorded time.advanced memory.recorded pulse.outcome extract.applied
+11 loc.gate_vale.the_long_musters 736 73 58 turn.begun encounter.started resource.changed resource.changed ammo.loaded outcome.recorded
+12 loc.gate_vale.the_long_musters 736 73 58 undefined
+13 loc.gate_vale.the_long_musters 737 73 58 turn.begun encounter.updated entity.status fact.asserted knowledge.gained knowledge.gained knowledge.gained xp.changed skill.progress skill.progress growth.noted career.recorded encounter.ended entity.updated entity.updated memory.recorded entity.updated coin.changed outcome.recorded time.advanced
+14 loc.gate_vale.the_long_musters 737 73 58 undefined
+15 loc.gate_vale.the_long_musters 737 58 44 turn.begun encounter.started resource.changed resource.changed outcome.recorded
+16 loc.gate_vale.the_long_musters 737 58 44 undefined
+17 loc.gate_vale.the_long_musters 738 58 30 turn.begun encounter.updated resource.changed entity.status fact.asserted knowledge.gained knowledge.gained entity.status fact.asserted knowledge.gained xp.changed level.up skill.progress growth.noted career.recorded encounter.ended memory.recorded entity.updated entity.updated object.created coin.changed outcome.recorded time.advanced
+18 loc.gate_vale.the_long_musters 738 58 30 undefined
+19 loc.gate_vale.the_long_musters 738 58 30 stat.assigned
+20 loc.gate_vale.the_long_musters 738 58 30 undefined
+M10 1 [
+  [ 'pc', undefined, undefined ],
+  [ 'mon.grain_imp', undefined, false ],
+  [ 'mon.grain_imps_others_1', 'grain_imps_others', false ],
+  [ 'mon.grain_imps_others_2', 'grain_imps_others', false ]
+] [ 'time_authority', 'thread_change' ]
+HUD {"legal":true,"targets":["mon.grain_imp"],"cost":14,"band":"SHORT","moved":0,"area_band":"SHORT","ahead":["mon.grain_imp"]}
+M11 [ 'mon.grain_imp', 'pc' ] null {"route":"v3","intent":{"kind":"attack","skill":"mage.arcane_wave","target":"mon.grain_imp","target_how":"hud","move":null,"move_target":null}}

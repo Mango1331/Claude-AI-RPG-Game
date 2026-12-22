@@ -1,0 +1,4 @@
+set -eu
+export AVERETH_ST_DIR=/workspace/we/$1/st/SillyTavern AVERETH_ST_PORT=$2 ENGINE=/workspace/$3/avereth-engine PASS_PAID=yes
+shift 3
+node stage.mjs "$1" opening 8

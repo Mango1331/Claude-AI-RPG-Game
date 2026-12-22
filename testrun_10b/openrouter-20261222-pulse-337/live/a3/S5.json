@@ -1,0 +1,203 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nThe Long Musters\nDuskreach · Day 1, 13:35\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nGoblin A\nSpotted Alaric\nGoblin B\nSpotted Alaric\nGoblin C\nSpotted Alaric\nStealth\nBorder\nBorder\nAll routes\nHunt & scout\nPresent · 3\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nSaved\n⚑Party",
+ "dialog": false,
+ "chat": [
+  "Rest · 60 min",
+  "[SYSTEM // REST]\nRest 60 minutes · now Day 1, 13:15 · recovered already at full HP, MP and STA\nWorld — Day 1, 13:15 · Duskreach · The Long Musters",
+  "I keep walking deeper into the fields, away from the roads and houses, listening as I go.",
+  "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nACTIVE SCENE — Goblin A · HP 45/45 · ENGAGED\nACTIVE SCENE — Goblin B · HP 45/45 · ENGAGED\nACTIVE SCENE — Goblin C · HP 45/45 · ENGAGED\nThe cut lane narrows as Alaric walks it, and the light goes green-gold, filtered through leaves broad as doors. The knocking holds its rhythm — three beats, a pause — and a second voice joins it farther off, out of step, so two knappings overlap and tangle. Under his feet the ground is packed hard, worn by small feet: a path, thumb-deep, running along the base of the stalks.\nTwenty minutes in, the lane opens into a clearing where a stalk has been felled and stripped. Three of them are working it. Knee-high, goblin-bodied, grey-green, each grips a mallet of bound stone and knocks along the hollow stem — three beats, pause — and tilts its head at the sound like a man testing a barrel. Felled stalk sections lie stacked in neat lengths. Grain heads, stripped and piled, stand as high as Alaric's chest.\nThe nearest one stops knocking. Its ears come up. It turns its head toward the lane, toward Alaric, and freezes mid-swing.\nThe other two follow its stare. One lowers its mallet slowly. The third does the opposite: it raises its mallet overhead and bangs it against the stalk — once, twice, three times, fast — not the working rhythm at all. A signal.\nFrom somewhere north in the grain, something large answers. A single deep knock, and then a long silence in which the dog, if the dog is still out there, does not bark at all.\nWorld — Day 1, 13:35 · Duskreach · The Long Musters · 3 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Duskreach · The Long Musters",
+   "near": "The Long Musters\nDuskreach · Day 1, 13:35"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage",
+   "near": "Alaric\nMage\nGoblin A\nSpotted Alaric\nGoblin B\nSpotted Alaric\nGoblin C\nSpotted Alaric"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Goblin A\nSpotted Alaric",
+   "near": "Alaric\nMage\nGoblin A\nSpotted Alaric\nGoblin B\nSpotted Alaric\nGoblin C\nSpotted Alaric"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Goblin B\nSpotted Alaric",
+   "near": "Alaric\nMage\nGoblin A\nSpotted Alaric\nGoblin B\nSpotted Alaric\nGoblin C\nSpotted Alaric"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Goblin C\nSpotted Alaric",
+   "near": "Alaric\nMage\nGoblin A\nSpotted Alaric\nGoblin B\nSpotted Alaric\nGoblin C\nSpotted Alaric"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Hunt & scout",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Present · 3",
+   "near": "Present · 3\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 3\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 3\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 3\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "Tools"
+  },
+  {
+   "key": 32,
+   "kind": "click",
+   "label": "⚑Party"
+  }
+ ],
+ "composer": ""
+}

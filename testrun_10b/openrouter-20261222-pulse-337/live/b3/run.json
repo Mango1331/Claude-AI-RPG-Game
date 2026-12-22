@@ -1,0 +1,948 @@
+{
+ "source": "5f85e9db10b8f9da579c502b813d928e146793ff",
+ "n": "opening",
+ "k": "8",
+ "origin": "990ee603fdafe86eda9d1407e2eca0c96e6741126c6dc519e70a624d407265e5",
+ "start": "5176085197814c72f2eb60575a681967aada63179d0cbee3c329f721b2f0692e",
+ "campaign": {
+  "id": "4d21dbdb-955d-4ee2-8ed1-71ce1f0c782f"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "^Rest$",
+   "action": {
+    "key": 24,
+    "kind": "click",
+    "label": "Rest",
+    "near": "Party\nGrowth\nRest"
+   }
+  },
+  {
+   "i": 2,
+   "val": "^Rest duration$::1",
+   "action": {
+    "key": 30,
+    "kind": "choose",
+    "label": "Rest duration",
+    "options": [
+     "30 minutes",
+     "1 hour",
+     "2 hours",
+     "Until dawn (06:00)",
+     "Until morning (08:00)",
+     "Until noon",
+     "Until evening",
+     "Until night",
+     "Custom duration"
+    ],
+    "selected": 0,
+    "value": 1
+   }
+  },
+  {
+   "i": 3,
+   "val": "^Start rest$",
+   "action": {
+    "key": 31,
+    "kind": "click",
+    "label": "Start rest"
+   }
+  },
+  {
+   "i": 4,
+   "val": "TEXT::I keep walking deeper into the fields, away from the roads and houses, listening as I go.",
+   "action": {
+    "kind": "text",
+    "text": "I keep walking deeper into the fields, away from the roads and houses, listening as I go."
+   },
+   "done": true
+  },
+  {
+   "i": 5,
+   "val": "TEXT::I stop and lift both empty hands. \"Easy, I am just passing through. What does the knot mean?\"",
+   "action": {
+    "kind": "text",
+    "text": "I stop and lift both empty hands. \"Easy, I am just passing through. What does the knot mean?\""
+   },
+   "done": true
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 6,
+ "messages": 15,
+ "events": [
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 5,
+     "input_hash": "53e61886",
+     "input": "#rest 60"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "interp-4.6",
+     "source": "native",
+     "ms": null,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "quote": "#rest 60",
+       "type": "activity",
+       "kind": "rest",
+       "minutes": 60
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 5,
+     "at": "loc.gate_vale.the_long_musters",
+     "exposure": "pause",
+     "frame": "wild",
+     "phase": "day",
+     "base": 15,
+     "region": "outdoor",
+     "misses_before": 0,
+     "p": 15,
+     "roll": 64.59,
+     "open": false,
+     "kind": null,
+     "leg": null,
+     "safety": "exposed",
+     "window": {
+      "start": 735,
+      "end": 795,
+      "night": null,
+      "safety": "exposed",
+      "continued": false
+     },
+     "halt": false
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 60,
+     "why": "rest"
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "activity",
+     "status": "resolved",
+     "cap": 75,
+     "quote": "#rest 60"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. RESTS for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 1, 13:15 (midday). Recovery booked: nothing to recover (HP, MP and STA are full); tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "activity",
+        "status": "resolved",
+        "cap": 75,
+        "quote": "#rest 60"
+       }
+      ],
+      "expected_keys": {
+       "1": "activity"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": true,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "pause",
+        "eligible": true,
+        "frame": "wild",
+        "phase": "day",
+        "p": 15,
+        "roll": 64.59,
+        "misses": 0,
+        "open": false,
+        "kind": null,
+        "safety": "exposed",
+        "halt": false
+       },
+       "c": true,
+       "booked_min": 60,
+       "recovered": true
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc"
+      ],
+      "scene_at": "loc.gate_vale.the_long_musters",
+      "dropped": [],
+      "engine_lines": [
+       "TIME — rest for 60 minutes: 60 min (now Day 1, 13:15 (midday))",
+       "RECOVERY — nothing to recover (HP, MP and STA are full)"
+      ]
+     },
+     "situations": []
+    }
+   }
+  ],
+  [],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 6,
+     "input_hash": "0747c005",
+     "input": "I keep walking deeper into the fields, away from the roads and houses, listening as I go."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 3087,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "scene": "deeper into the fields"
+       },
+       "quote": "I keep walking deeper into the fields, away from the roads and houses, listening as I go.",
+       "within": null,
+       "relation": "continue"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 20,
+     "why": "search"
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "resolved",
+     "reason": "within the place",
+     "cap": 20,
+     "quote": "I keep walking deeper into the fields, away from the roads and houses, listening as I go."
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. EXPLORES — deeper into the fields within The Long Musters. 20 minutes already elapsed. No journey to another area."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "resolved",
+        "reason": "within the place",
+        "cap": 20,
+        "quote": "I keep walking deeper into the fields, away from the roads and houses, listening as I go."
+       }
+      ],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 35,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "narrator"
+       },
+       "c": true,
+       "booked_min": 20,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc"
+      ],
+      "scene_at": "loc.gate_vale.the_long_musters",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.impknocker",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "leathery doll-sized creature, big ears, ",
+       "imp.knocker"
+      ],
+      "traits": "leathery doll-sized creature, big ears, greenish under seed-down, knocks a hollow mallet to listen through the stalks",
+      "status": "alive",
+      "location": "realm.duskreach",
+      "created": {
+       "turn": 6,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 12
+      },
+      "card": {},
+      "species": "grain imp",
+      "anchor": "goblin"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.impknocker",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.impknocker",
+     "set": {
+      "habitat": "loc.gate_vale.the_long_musters",
+      "life_stage": "adult"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.impknocker",
+     "set": {
+      "threat": false
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.impknocker",
+     "set": {
+      "anchor": "goblin",
+      "profile": {
+       "model": "creature",
+       "anchor": "goblin",
+       "body_plan": "Goblin-like",
+       "level": 1,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 45,
+       "atk": 11,
+       "def": 1,
+       "mdef": 1,
+       "init": 8,
+       "attack": {
+        "name": "Crude spear",
+        "damage_type": "physical",
+        "range": "ENGAGED",
+        "weapon": true
+       },
+       "temperament": "cautious",
+       "gear": {
+        "weapon": {
+         "name": "Crude spear",
+         "item": "Crude Grain Imp Spear",
+         "attack": "Crude spear",
+         "family": "melee",
+         "slot": "weapon",
+         "atk": 2,
+         "matk": 0,
+         "from": "loadout"
+        },
+        "source": "default"
+       }
+      }
+     }
+    },
+    "rng_to": 1
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.impknocker",
+     "band": "SHORT",
+     "cover": "partial"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.impknocker",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.t12.grain_wood_mallet",
+      "name": "Grain-wood mallet",
+      "kind": "item",
+      "stack": false,
+      "qty": 1,
+      "unit": null,
+      "use": "tool",
+      "holder": {
+       "entity": "mon.impknocker"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 6,
+       "how": "story"
+      }
+     }
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.t12.sorted_seed_heap_with_grey_pebble",
+      "name": "Sorted seed heap with grey pebble",
+      "kind": "item",
+      "stack": false,
+      "qty": 1,
+      "unit": null,
+      "use": "tool",
+      "holder": {
+       "loc": "loc.gate_vale.the_long_musters"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 6,
+       "how": "story"
+      }
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 6,
+      "type": "thread.change",
+      "id": "thread.t4.3"
+     },
+     "rule": "thread_change",
+     "reason": "only a listed open request or plan changes (by its id)"
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t4.3",
+      "text": "The knocking traced to a doll-sized leathery imp on a carved ladder at a woven den clearing; it stopped, noticed Alaric, and now holds out a twisted straw knot like a tollman's palm",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 4,
+       "minute": 735
+      },
+      "updated": {
+       "turn": 6,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      },
+      "at": "loc.gate_vale.the_long_musters",
+      "recall_at": "loc.gate_vale.the_long_musters"
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 7,
+      "type": "thread.change",
+      "id": "thread.t4.2"
+     },
+     "rule": "thread_change",
+     "reason": "only a listed open request or plan changes (by its id)"
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t4.2",
+      "text": "Carved ladders confirmed in use: the imp clings to one six feet up a stalk at the den clearing",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 4,
+       "minute": 735
+      },
+      "updated": {
+       "turn": 6,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      },
+      "at": "loc.gate_vale.the_long_musters",
+      "recall_at": "loc.gate_vale.the_long_musters"
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t6.1",
+      "text": "Quick descending claws on bark down the left branch of the fork, from the squeeze between the leaning stalks, above sightline",
+      "kind": "threat",
+      "status": "open",
+      "since": {
+       "turn": 6,
+       "minute": 815
+      },
+      "updated": {
+       "turn": 6,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 12
+      },
+      "at": "loc.gate_vale.the_long_musters"
+     }
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.t12.twisted_grain_straw_knot",
+      "name": "Twisted grain-straw knot",
+      "kind": "item",
+      "stack": false,
+      "qty": 1,
+      "unit": null,
+      "use": "tool",
+      "holder": {
+       "entity": "mon.impknocker"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 6,
+       "how": "story"
+      }
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t6.m12.ep",
+      "turn": 6,
+      "minute": 815,
+      "text": "The Long Musters: {pc}: \"I keep walking deeper into the fields, away from the roads and houses, listening as I go.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.impknocker"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.duskreach",
+      "place": "The Long Musters",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 12
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 6,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 3,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 1,
+      "features": 0,
+      "objects": 3,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 7916,
+     "repaired": false,
+     "deltas": 9,
+     "rejected": 2
+    }
+   }
+  ],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 7,
+     "input_hash": "30e45717",
+     "input": "I stop and lift both empty hands. \"Easy, I am just passing through. What does the knot mean?\""
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 1376,
+     "failed": false,
+     "commands": [],
+     "dropped": []
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response."
+      ],
+      "extra": [],
+      "resolutions": [],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "narrator"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "mon.impknocker"
+      ],
+      "scene_at": "loc.gate_vale.the_long_musters",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "type": "creature",
+      "ref": "imp.old",
+      "species": "grain imp",
+      "life": "alive",
+      "count": 1,
+      "desc": "wider, seed-down grey with age, gripping a crude spear taller than itself",
+      "anchor": "imp",
+      "here": true,
+      "together": "mon.impknocker",
+      "armed": "crude spear",
+      "threat": false,
+      "seq": 1
+     },
+     "rule": "schema",
+     "reason": "line 1: creature: $.anchor: \"imp\" not in [\"rat\",\"wolf\",\"boar\",\"deer\",\"horse\",\"bear\",\"feline\",\"serpent\",\"raptor\",\"bird\",\"arthropod\",\"aquatic\",\"goblin\",\"ogre\",\"armored_beast\",\"spirit\",\"skeleton\",\"ghoul\",\"slime\",\"goblin_shaman\",null]"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "who": "imp.old",
+      "intent": "hold",
+      "type": "intent",
+      "seq": 4
+     },
+     "rule": "world_rule",
+     "reason": "intent needs a known NPC and attack|flee|surrender|parley|hold|take_cover"
+    }
+   },
+   {
+    "t": "combat.intent",
+    "d": {
+     "who": "mon.impknocker",
+     "intent": "hold"
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t6.1",
+      "text": "Quick descending claws on bark down the left branch of the fork, from the squeeze between the leaning stalks, above sightline",
+      "kind": "threat",
+      "status": "resolved",
+      "since": {
+       "turn": 6,
+       "minute": 815
+      },
+      "updated": {
+       "turn": 7,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 12
+      },
+      "at": "loc.gate_vale.the_long_musters",
+      "resolution": "The claw-sounds were the old imp descending the left branch; it now stands at the fork's mouth."
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t7.1",
+      "text": "The two grain imps demand a toll at the fork: the old one taps the straw knot and points at Alaric's small pouch — 'a toll, same as the bridge, same as anywhere in Duskreach' — and waits, spear planted.",
+      "kind": "request",
+      "status": "open",
+      "since": {
+       "turn": 7,
+       "minute": 815
+      },
+      "updated": {
+       "turn": 7,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 14
+      },
+      "at": "loc.gate_vale.the_long_musters"
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t7.2",
+      "text": "Something small shifts the husk-wall deep in the woven den once and goes still — a third presence inside.",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 7,
+       "minute": 815
+      },
+      "updated": {
+       "turn": 7,
+       "minute": 815
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 14
+      },
+      "at": "loc.gate_vale.the_long_musters"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t7.m14.ep",
+      "turn": 7,
+      "minute": 815,
+      "text": "The Long Musters: {pc}: \"I stop and lift both empty hands. \"Easy, I am just passing through. What does the knot mean?\"\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.impknocker"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.duskreach",
+      "place": "The Long Musters",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 14
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 7,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 3,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 6588,
+     "repaired": false,
+     "deltas": 7,
+     "rejected": 2,
+     "snaps": [
+      {
+       "seq": 2,
+       "type": "position",
+       "rule": "presence",
+       "why": "imp.old not here: a position is only of those present"
+      }
+     ]
+    }
+   }
+  ]
+ ],
+ "end": "f88ad2466a6d206b06fd232d5a0ee5a905eaee9d970a39b3fadd6d2b11527b87",
+ "reload": true
+}

@@ -1,0 +1,52 @@
+{
+ "n": "mark",
+ "status": {
+  "msg": "Target selected Grain Imp A. Choose a skill, then press “Send action” to attack.",
+  "btn": "Check or resume turn",
+  "leases": []
+ },
+ "length": 11,
+ "at": "loc.gate_vale.the_long_musters",
+ "present": [
+  "pc",
+  "mon.grain_imp",
+  "mon.grain_imps_others_1",
+  "mon.grain_imps_others_2"
+ ],
+ "hp": 80,
+ "mp": 72,
+ "fold": "381c4eaac04cde93bad068a31049ddc8ce2cf2004b933c66c0ed68a9cc5de830",
+ "last": "applied",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Duskreach · The Long Musters",
+  "Alaric · 1\nMage · 50 gold",
+  "Stats and growth",
+  "Starter Runebook · MATK +10",
+  "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+  "List",
+  "Combat positions",
+  "!Alaric\nYou",
+  "Grain Imp A\nSpotted Alaric\nBystander\nSHORT\nTarget",
+  "Grain Imp B\nSpotted Alaric\nBystander\nMEDIUM",
+  "Grain Imp C\nSpotted Alaric\nBystander\nMEDIUM",
+  "Target · Grain Imp A",
+  "Skills",
+  "Move",
+  "Basic Attack",
+  "Arcane Wave",
+  "Flame Lance",
+  "Read ＋",
+  "Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

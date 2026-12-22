@@ -1,13 +1,13 @@
 # Avereth Engine – aktueller Projektstand
 
-**Snapshot 21.12.2026 · Pre-Beta · keine automatische Produktfreigabe.** Bei Chatwechsel nur diese Seite und den [GPT-Kurzeinstieg in 01](01_ARBEITSWEISE_GPT_CODEX.md#gpt-kurzeinstieg--pflichtlektüre-bei-chatwechsel) lesen. HEADs vor Arbeit live prüfen.
+**Snapshot 22.12.2026 · Pre-Beta · keine automatische Produktfreigabe.** Bei Chatwechsel nur diese Seite und den [GPT-Kurzeinstieg in 01](01_ARBEITSWEISE_GPT_CODEX.md#gpt-kurzeinstieg--pflichtlektüre-bei-chatwechsel) lesen. HEADs vor Arbeit live prüfen.
 
 ## Referenzen
 
 | Zweck | Verifizierter Stand |
 |---|---|
 | Dokumentation und Originale | `main` · nur Dokumentation, kein Produktcode |
-| A0 · reguläre Produktlinie | `experiment/211-openrouter-helper-single-runner` · [.336 `f5e9b49c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/f5e9b49c9cafe0452dfb551ab50be90a640cc7e2) · [Korrekturen und Installation](testrun_10b/user-20261221-121844-335/KORREKTUR_336.md) · [Quellarchiv](https://github.com/Mango1331/Claude-AI-RPG-Game/archive/f5e9b49c9cafe0452dfb551ab50be90a640cc7e2.zip) |
+| A0 · reguläre Produktlinie | `experiment/211-openrouter-helper-single-runner` · [.337 a837d255](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/a837d2551521a6f1db124e1a1ccbc1a745b108f7) · [Korrekturen und Installation](testrun_10b/user-20261221-220305-336/KORREKTUR_337.md) |
 | Open World · in A0 enthalten | `experiment/avereth-open-world-gameplay` · [Abschlussbericht](testrun_10b/openrouter-20261221-final-335/README.md) · [Prüfungen](testrun_10b/openrouter-20261221-final-335/PRUEFUNGEN.md) · [GPT-Gegenreview](testrun_10b/openrouter-20261221-final-335/GPT_GEGENREVIEW.md) |
 | D2 und Extractor H · Experiment ab D | [1e330921](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/1e3309211466b9d48691230ccb8d039d1b879379) auf `experiment/avereth-open-world-gameplay` · [Spielergebnis und Risiken](testrun_10b/openrouter-20261221-d2-extractor/ABSCHLUSSBERICHT.md) · [Vergleich der Weltübernahme](testrun_10b/openrouter-20261221-d2-extractor/EXTRACTOR.md) · [GPT-Gegenreview](testrun_10b/openrouter-20261221-d2-extractor/GPT_GEGENREVIEW.md) |
 | Narrator und Lore · Experiment ab W3 | [D `8160e384`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8160e384630e703605bc9c7cef3ccafe6379b418) auf `experiment/avereth-open-world-gameplay` · [Auswertung](testrun_10b/openrouter-20261221-narrator-lore/ABSCHLUSSBERICHT.md) · [Originale](testrun_10b/openrouter-20261221-narrator-lore/README.md) · [Prüfgrenzen](testrun_10b/openrouter-20261221-narrator-lore/PRUEFUNGEN.md). [GPT-Gegenreview aus Nutzersicht](testrun_10b/openrouter-20261221-narrator-lore/GPT_GEGENREVIEW.md): D als Basis, B als kreativen Gegenentwurf behalten; mehr selbstständige Präsenz, aber 0/33 spontane Kampferöffnungen auf freien Wegen. Die Anschlussarbeiten folgten in D2/H und .335. |
@@ -16,9 +16,11 @@
 | Kampfforschung I + II · abgeschlossen | `experiment/avereth-kampflabor` · [`8fe3d41d`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8fe3d41d0cd743bf90ee8a8c9943b109b6f64fae) ab GD5 · [Berichte, Gegenreviews und Gegenproben](recherche/AVERETH_KAMPFLABOR/PRUEFBASIS.md) |
 | Eigener Client – Referenz, kein Auftrag | `experiment/avereth-open-architecture` · [`fd2484f0`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fd2484f031eab715f06935810325353c1afe1f2b) · [GPT-Review](recherche/AVERETH_OPEN_ARCHITECTURE/GPT_GEGENREVIEW.md) |
 
-A0 `4.3.0-c.6.6.336` · Narrator D2, Planner `plan-c2.4`, Extractor `extract-H.2`, Envelope `envelope-2`, Deltas `delta-2.6-fauna`. [ENT-536](ideenregister/REGISTER.md#ent-536) gilt für die übernommene Gesamtimplementierung. **.336 war GPT-GO; U42 bestätigt erneut Gruppenreaktionsfehler im Freiweltspiel. Persönliche Abnahme nicht bestanden.** [U42-Review](testrun_10b/user-20261221-220305-336/REVIEW.md). [Abschlussreview](testrun_10b/user-20261221-121844-335/GPT_GEGENREVIEW_336.md). [Installation und Nachweise](testrun_10b/user-20261221-121844-335/KORREKTUR_336.md#abschluss-und-installation).
+A0 `4.3.0-c.6.6.337` · Narrator D2, Planner `plan-c2.5`, Extractor `extract-H.3`, Envelope `envelope-2`, Deltas `delta-2.7-company`. [U42](testrun_10b/user-20261221-220305-336/REVIEW.md) auf .336 persönlich nicht bestanden. [Korrekturkandidat .337](testrun_10b/user-20261221-220305-336/KORREKTUR_337.md) technisch geprüft. Persönliche Abnahme offen. [PULSE-Vergleich](testrun_10b/openrouter-20261222-pulse-337/README.md) getrennt, B nicht integriert.
 
-## Stand 21.12.2026
+## Stand 22.12.2026
+
+- **A0 .337 · [U42 und ENT-537](testrun_10b/user-20261221-220305-336/KORREKTUR_337.md)**. Gruppenreaktion, Jagd nur nach Arten, vorbereitete Funde über Erkundung, Zeit für längere lokale Wege. Nach dem getrennten Vergleich zusätzlich Kartenauflösung, Schleichzeit und Nachzügler korrigiert. D2, Weltbuch und Preset bleiben.
 
 - **A0 .336 · [U41-Korrektur](testrun_10b/user-20261221-121844-335/KORREKTUR_336.md).** Nach ungewissem Providerabschluss bleiben lokale Angriffe möglich. Manuelle Freigabe je Versuch, ungebuchte Eingaben sichtbar, Torwache und Kampfzeugen getrennt. Präzisierte Dungeonbesetzung und Ortsübernahme. [Gegenreview und Zeitvergleich](testrun_10b/user-20261221-121844-335/CODEX_GEGENREVIEW_336.md).
 
@@ -31,7 +33,7 @@ A0 `4.3.0-c.6.6.336` · Narrator D2, Planner `plan-c2.4`, Extractor `extract-H.2
 - **GD5 · ENT-522–529** umfasst Rast und Hausrecht, individuelle Jagd, Klassen- und Skillentwicklung, Anlauf, Werkstatt und alternative Questlösungen. [Endabnahme der Basis](recherche/AVERETH_GAME_DESIGN_EXPERIMENT/GPT_GD5_ENDABNAHME.md). Der reguläre Tarif bleibt erhalten.
 - **K1–K5 · ENT-530–534** mit [Fachplänen und Gegenproben](recherche/AVERETH_KAMPFLABOR/README.md) und [gezielter ST-Spielprobe](testrun_10b/openrouter-20261220-a0-328/ABSCHLUSSBERICHT.md). Bell Vale auf .329, Ergänzungen auf .330. Auf .331 abschließende lokale Sprint- und Hostprüfung. [Originale und Kosten](testrun_10b/openrouter-20261220-a0-328/README.md) mit 43 OpenRouter-Aufrufen für insgesamt 0,027411418 USD. Kontrollierte Einstiegssituationen und visuelle Bühnenprüfung, kein persönlicher Langzeittest.
 - **F/E-Basis:** Frontier II .315 bereits auf A0; keine automatische Massensimulation. [Balancebericht](recherche/AVERETH_GESAMTBALANCING_F_E_CODEX/FRONTIER_II/INTEGRATION_315.md). Langfristige Balance erst nach Nutzerfeedback, weitere Rangstufen D+ gesondert.
-- **Besitzstand** · [Etappen .311–.336](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md), Regeln im [Kanon](02_DESIGN_KANON.md). Keine Altaufträge automatisch wiederholen.
+- **Besitzstand** · [Etappen .311–.337](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md), Regeln im [Kanon](02_DESIGN_KANON.md). Keine Altaufträge automatisch wiederholen.
 
 ## Beschlossene Richtung
 
@@ -41,7 +43,7 @@ Engine ist Autorität für Mechanik, Schutzfolgen, Zustand und Weltgedächtnis; 
 
 ## Offene Arbeiten und Freigaben
 
-1. **[U42 auf A0 .336](testrun_10b/user-20261221-220305-336/REVIEW.md)**: gezielter Korrekturvorschlag zur Gruppenreaktion, Jagd-/Entdeckungsgrenze und lokalen Erkundungszeit. Keine weitere allgemeine Forschung, kein Produktauftrag ohne Nutzerentscheidung.
+1. **[.337 für den nächsten persönlichen Usertest](testrun_10b/user-20261221-220305-336/KORREKTUR_337.md)** · Gruppenreaktion, Jagd, lokale Zeit und Entdeckung. Über die künftige Rolle von PULSE gesondert entscheiden.
 2. **Beobachten** bleiben die Ortsdeutung nach Flucht, natürliche Sprache über Ise und die Fracht, B1v, Paarpreis, Rüstung sowie Lesbarkeit und Timing auf persönlicher Hardware. Vor weiteren Änderungen die persönliche F/E-Erfahrung auswerten. Keine neue Massensimulation.
 3. [Adventure Lab](recherche/AVERETH_ADVENTURE_SIMULATION_LAB/README.md) und F/E-Studien nutzen; alte Baseline nicht unbesehen übertragen, keine neuen W1/E1-Altaufträge.
 4. Zurückgestellt: Feilschwurf/Handelsrest, Preis-/Ökonomiefragen, weltweites Revier, Questhäufigkeiten, Bühnen-/Hardwarebeobachtung und Codekonsolidierung Phase 2. Siehe [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) und Register; keine Beauftragung. Eigenständiger Client bleibt Experiment, C/D-Ränge und Feldschlachten später.

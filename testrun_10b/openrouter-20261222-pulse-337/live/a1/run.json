@@ -1,0 +1,1490 @@
+{
+ "source": "9d30177a86a54aa89665aeede1e62f02dcc49ef3",
+ "n": "opening",
+ "k": "4",
+ "origin": "990ee603fdafe86eda9d1407e2eca0c96e6741126c6dc519e70a624d407265e5",
+ "start": "4045a5bd2b9f1316e0992e6611dfafe66d15c58f6554dce9459082fe6611ab38",
+ "campaign": {
+  "id": "434c6a25-bcdb-4abc-bbbc-f190c1276e3b"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "TEXT::I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace.",
+   "action": {
+    "kind": "text",
+    "text": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+   },
+   "done": true
+  },
+  {
+   "i": 2,
+   "val": "TEXT::\"May I see the spoke, Wilda? What happened?\" I look at the break.",
+   "action": {
+    "kind": "text",
+    "text": "\"May I see the spoke, Wilda? What happened?\" I look at the break."
+   },
+   "done": true
+  },
+  {
+   "i": 3,
+   "val": "TEXT::\"I am no carpenter, sorry.\" I go over to the patrolman and ask the girl what she remembers about the wagon.",
+   "action": {
+    "kind": "text",
+    "text": "\"I am no carpenter, sorry.\" I go over to the patrolman and ask the girl what she remembers about the wagon."
+   },
+   "done": true
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 9,
+ "messages": 11,
+ "events": [
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 3,
+     "input_hash": "cee6e1e7",
+     "input": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 2674,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "new": "Wheelgrass"
+       },
+       "quote": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace.",
+       "within": null
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "resolved",
+     "reason": "place not known yet",
+     "quote": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 3,
+     "at": "loc.ashbridge.verge",
+     "exposure": "scene",
+     "frame": "street",
+     "phase": "day",
+     "base": 5,
+     "region": "settlement",
+     "misses_before": 0,
+     "p": 5,
+     "roll": 53.65,
+     "open": false,
+     "kind": null,
+     "leg": null
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to Wheelgrass, a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "resolved",
+        "reason": "place not known yet",
+        "quote": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": {
+        "seq": 1,
+        "to": null,
+        "name": "Wheelgrass",
+        "hall": false,
+        "newName": "Wheelgrass",
+        "mode": "travel",
+        "enter": null,
+        "scope": null,
+        "nearby": true
+       },
+       "gos": [
+        {
+         "seq": 1,
+         "to": null,
+         "name": "Wheelgrass",
+         "hall": false,
+         "newName": "Wheelgrass",
+         "mode": "travel",
+         "enter": null,
+         "scope": null,
+         "nearby": true
+        }
+       ],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 720,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "street",
+        "phase": "day",
+        "p": 5,
+        "roll": 53.65,
+        "misses": 0,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc"
+      ],
+      "scene_at": "loc.ashbridge.verge",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.oren_fallow",
+      "kind": "npc",
+      "name": "Oren Fallow",
+      "descriptors": [
+       "villager",
+       "man in his fifties at the first house's ",
+       "person.oren_fallow"
+      ],
+      "traits": "man in his fifties at the first house's fence rail, arguing over a cracked cart spoke",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 3,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "card": {},
+      "template": "commoner"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.oren_fallow",
+     "band": null
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.npc_oren_fallow.occupation.2bfcae45.t3",
+      "s": "npc.oren_fallow",
+      "p": "occupation",
+      "o": "villager",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.wilda",
+      "kind": "npc",
+      "name": "Wilda",
+      "descriptors": [
+       "villager",
+       "woman holding a broken cart spoke, owes ",
+       "person.wilda"
+      ],
+      "traits": "woman holding a broken cart spoke, owes Oren for timber, pays in eggs",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 3,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "card": {},
+      "template": "commoner"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.wilda",
+     "band": null
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.npc_wilda.occupation.0c30e738.t3",
+      "s": "npc.wilda",
+      "p": "occupation",
+      "o": "villager",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      }
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 4,
+      "type": "person.new",
+      "ref": "person.hide_cart_driver",
+      "aliases": [],
+      "name": null,
+      "role": "carter",
+      "desc": [
+       "driver of a cart loaded with tanned hides, nodded in passing"
+      ],
+      "present": false,
+      "at": null,
+      "home": null,
+      "armed": null,
+      "individual_rank": null,
+      "threat": null,
+      "relevant": null,
+      "unseen": null
+     },
+     "rule": "ambient",
+     "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 5,
+      "type": "person.new",
+      "ref": "person.goat_boy",
+      "aliases": [],
+      "name": null,
+      "role": "goatherd",
+      "desc": [
+       "boy with a switch driving two goats toward the fields"
+      ],
+      "present": false,
+      "at": null,
+      "home": null,
+      "armed": null,
+      "individual_rank": null,
+      "threat": null,
+      "relevant": null,
+      "unseen": null
+     },
+     "rule": "ambient",
+     "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 1,
+      "type": "expected",
+      "met": {
+       "who": "person.oren_fallow",
+       "evidence": "Both of them turned as Alaric's boots came even with the fence."
+      }
+     },
+     "rule": "met_without_arrival",
+     "reason": "GO step 1 did not bring him to its place in this reply"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 1,
+      "type": "expected",
+      "met": {
+       "who": "person.wilda",
+       "evidence": "Both of them turned as Alaric's boots came even with the fence."
+      }
+     },
+     "rule": "met_without_arrival",
+     "reason": "GO step 1 did not bring him to its place in this reply"
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.oren_fallow",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 3,
+     "minute": 540
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.seen.npc.oren_fallow",
+      "turn": 3,
+      "minute": 540,
+      "text": "first saw {pc} at public roadside verge outside Ashbridge",
+      "who": [
+       "npc.oren_fallow",
+       "pc"
+      ],
+      "witnesses": [
+       "npc.oren_fallow"
+      ],
+      "seen": [
+       "npc.oren_fallow"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 4,
+      "kind": "meeting"
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.wilda",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 3,
+     "minute": 540
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.seen.npc.wilda",
+      "turn": 3,
+      "minute": 540,
+      "text": "first saw {pc} at public roadside verge outside Ashbridge",
+      "who": [
+       "npc.wilda",
+       "pc"
+      ],
+      "witnesses": [
+       "npc.wilda"
+      ],
+      "seen": [
+       "npc.wilda"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 4,
+      "kind": "meeting"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.m6.ep",
+      "turn": 3,
+      "minute": 540,
+      "text": "public roadside verge outside Ashbridge: {pc}: \"I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.oren_fallow",
+       "npc.wilda"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 6
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 3,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 2,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 3969,
+     "repaired": false,
+     "deltas": 5,
+     "rejected": 4,
+     "snaps": [
+      {
+       "seq": 1,
+       "type": "place.reported",
+       "rule": "place",
+       "why": "use an established address or a local site"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 4,
+     "input_hash": "62303e32",
+     "input": "\"May I see the spoke, Wilda? What happened?\" I look at the break."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 1359,
+     "failed": false,
+     "commands": [],
+     "dropped": []
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 4,
+     "at": "loc.ashbridge.verge",
+     "exposure": "scene",
+     "frame": "street",
+     "phase": "day",
+     "base": 5,
+     "region": "settlement",
+     "misses_before": 1,
+     "p": 6,
+     "roll": 3.72,
+     "open": true,
+     "kind": "life",
+     "leg": null,
+     "encounter": {
+      "land": "dusk",
+      "family": "relief",
+      "variant": 1,
+      "tone": "peaceful"
+     },
+     "cue": "feast"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked. He ends this reply at WHERE. Narrate conversation, movement within this scene and the world's response."
+      ],
+      "extra": [
+       "PULSE (the engine's; day, in the street) — ONE concrete thing happens around him that he notices: TOWN LIFE: news, a commotion, a procession, a request or a market scene he can take up or ignore. It takes nothing of his, moves him nowhere and binds him to nothing; what he does about it is his decision. If nothing of this kind can fit the scene, nothing happens."
+      ],
+      "resolutions": [],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "street",
+        "phase": "day",
+        "p": 6,
+        "roll": 3.72,
+        "misses": 1,
+        "open": true,
+        "kind": "life",
+        "encounter": {
+         "land": "dusk",
+         "family": "relief",
+         "variant": 1,
+         "tone": "peaceful"
+        },
+        "cue": "feast"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "npc.oren_fallow",
+       "npc.wilda"
+      ],
+      "scene_at": "loc.ashbridge.verge",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.patrolman_toy",
+      "kind": "npc",
+      "name": null,
+      "source_ref": "npc.patrolman_toy",
+      "descriptors": [
+       "patrolman",
+       "town patrolman walking the wagon queue, "
+      ],
+      "traits": "town patrolman walking the wagon queue, holding a small painted toy",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 4,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      },
+      "card": {},
+      "template": "commoner"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.patrolman_toy",
+     "band": null
+    }
+   },
+   {
+    "t": "scene.tactical",
+    "d": {
+     "id": "npc.patrolman_toy",
+     "relevant": true,
+     "threat": false
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.npc_patrolman_toy.occupation.3114e69e.t4",
+      "s": "npc.patrolman_toy",
+      "p": "occupation",
+      "o": "patrolman",
+      "since": {
+       "turn": 4,
+       "minute": 540
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.lost_girl",
+      "kind": "npc",
+      "name": null,
+      "source_ref": "npc.lost_girl",
+      "descriptors": [
+       "child",
+       "girl of about six, gripping the patrolma"
+      ],
+      "traits": "girl of about six, gripping the patrolman's sleeve, looking from wagon to wagon",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 4,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      },
+      "card": {},
+      "template": "commoner"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.lost_girl",
+     "band": null
+    }
+   },
+   {
+    "t": "scene.tactical",
+    "d": {
+     "id": "npc.lost_girl",
+     "relevant": true,
+     "threat": false
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.npc_lost_girl.occupation.179141ce.t4",
+      "s": "npc.lost_girl",
+      "p": "occupation",
+      "o": "child",
+      "since": {
+       "turn": 4,
+       "minute": 540
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      }
+     }
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.t8.small_painted_toy",
+      "name": "small painted toy",
+      "kind": "item",
+      "stack": false,
+      "qty": 1,
+      "unit": null,
+      "use": "tool",
+      "holder": {
+       "entity": "npc.patrolman_toy"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 4,
+       "how": "story"
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.jessop",
+      "kind": "npc",
+      "name": "Jessop",
+      "descriptors": [
+       "carpenter",
+       "villager who could mend the cart spoke f",
+       "npc.jessop"
+      ],
+      "traits": "villager who could mend the cart spoke for a copper's worth of timber and an hour's time",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "template": "commoner",
+      "met": false
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.npc_jessop.occupation.9d7701b3.t4",
+      "s": "npc.jessop",
+      "p": "occupation",
+      "o": "carpenter",
+      "since": {
+       "turn": 4,
+       "minute": 540
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      }
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t4.1",
+      "text": "A patrolman and a six-year-old girl search the morning wagon queue outside Ashbridge for something matching a small painted toy",
+      "kind": "mystery",
+      "status": "open",
+      "since": {
+       "turn": 4,
+       "minute": 540
+      },
+      "updated": {
+       "turn": 4,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      },
+      "at": "loc.ashbridge.verge",
+      "recall_at": "loc.ashbridge.verge",
+      "who": [
+       "npc.patrolman_toy",
+       "npc.lost_girl"
+      ]
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 5,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.patrolman_toy",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 4,
+     "minute": 545
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t4.seen.npc.patrolman_toy",
+      "turn": 4,
+      "minute": 545,
+      "text": "first saw {pc} at public roadside verge outside Ashbridge",
+      "who": [
+       "npc.patrolman_toy",
+       "pc"
+      ],
+      "witnesses": [
+       "npc.patrolman_toy"
+      ],
+      "seen": [
+       "npc.patrolman_toy"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 4,
+      "kind": "meeting"
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.lost_girl",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 4,
+     "minute": 545
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t4.seen.npc.lost_girl",
+      "turn": 4,
+      "minute": 545,
+      "text": "first saw {pc} at public roadside verge outside Ashbridge",
+      "who": [
+       "npc.lost_girl",
+       "pc"
+      ],
+      "witnesses": [
+       "npc.lost_girl"
+      ],
+      "seen": [
+       "npc.lost_girl"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 4,
+      "kind": "meeting"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t4.m8.ep",
+      "turn": 4,
+      "minute": 545,
+      "text": "public roadside verge outside Ashbridge: {pc}: \"\"May I see the spoke, Wilda? What happened?\" I look at the break.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.oren_fallow",
+       "npc.wilda",
+       "npc.patrolman_toy",
+       "npc.lost_girl"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 8
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 4,
+     "rolled": true,
+     "open": true,
+     "kind": "life",
+     "narrated": "likely",
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 3,
+      "creatures": 0,
+      "features": 0,
+      "objects": 1,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     },
+     "motif": "A patrolman and a six-year-old girl search the morning wagon queue outside Ashb…",
+     "motif_ref": "thread:thread.t4.1"
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 4945,
+     "repaired": false,
+     "deltas": 6,
+     "rejected": 0
+    }
+   }
+  ],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 5,
+     "input_hash": "a287e61e",
+     "input": "\"I am no carpenter, sorry.\" I go over to the patrolman and ask the girl what she remembers about the wagon."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 1859,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "scene": "the patrolman and the girl"
+       },
+       "quote": "I go over to the patrolman",
+       "within": null
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "resolved",
+     "reason": "within the place",
+     "quote": "I go over to the patrolman"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 5,
+     "at": "loc.ashbridge.verge",
+     "exposure": "scene",
+     "frame": "street",
+     "phase": "day",
+     "base": 5,
+     "region": "settlement",
+     "misses_before": 0,
+     "p": 5,
+     "roll": 64.59,
+     "open": false,
+     "kind": null,
+     "leg": null
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. MOVES — to the patrolman and the girl, within public roadside verge outside Ashbridge: he stays at public roadside verge outside Ashbridge; no other place is reached by this step."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "resolved",
+        "reason": "within the place",
+        "quote": "I go over to the patrolman"
+       }
+      ],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "street",
+        "phase": "day",
+        "p": 5,
+        "roll": 64.59,
+        "misses": 0,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "npc.oren_fallow",
+       "npc.wilda",
+       "npc.patrolman_toy",
+       "npc.lost_girl"
+      ],
+      "scene_at": "loc.ashbridge.verge",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "claim.created",
+    "d": {
+     "claim": {
+      "id": "c.t5.m10.d1.1",
+      "s": "the wagon she remembers",
+      "p": "clue",
+      "o": "a horse hanging on the side, a big man with apples, a red rope, and a man whistling through his fingers",
+      "truth": "unknown",
+      "source": {
+       "kind": "narration",
+       "msg": 10
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.lost_girl",
+     "about": "c.t5.m10.d1.1",
+     "stance": "believes",
+     "source": "told",
+     "turn": 5,
+     "minute": 545
+    }
+   },
+   {
+    "t": "claim.created",
+    "d": {
+     "claim": {
+      "id": "c.t5.m10.d2_2.1",
+      "s": "the search for the girl's wagon",
+      "p": "clue",
+      "o": "the whistling through fingers is the detail he can use",
+      "truth": "unknown",
+      "source": {
+       "kind": "narration",
+       "msg": 10
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.patrolman_toy",
+     "about": "c.t5.m10.d2_2.1",
+     "stance": "believes",
+     "source": "told",
+     "turn": 5,
+     "minute": 545
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 3,
+      "type": "person.new",
+      "ref": "npc.carter_whistle",
+      "aliases": [],
+      "name": null,
+      "role": "carter",
+      "desc": [
+       "arguing with the toll clerk farther up the queue, wagon with canvas tilt"
+      ],
+      "present": true,
+      "at": null,
+      "home": null,
+      "armed": null,
+      "individual_rank": null,
+      "threat": null,
+      "relevant": null,
+      "unseen": null
+     },
+     "rule": "ambient",
+     "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.toll_clerk",
+      "kind": "npc",
+      "name": null,
+      "source_ref": "npc.toll_clerk",
+      "descriptors": [
+       "toll clerk",
+       "at the toll point up the wagon queue"
+      ],
+      "traits": "at the toll point up the wagon queue",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 5,
+       "minute": 545
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 10
+      },
+      "card": {},
+      "template": "commoner"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.toll_clerk",
+     "band": null
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "npc.toll_clerk",
+     "set": {
+      "home": "loc.ashbridge.verge"
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.npc_toll_clerk.occupation.fd1e26ba.t5",
+      "s": "npc.toll_clerk",
+      "p": "occupation",
+      "o": "toll clerk",
+      "since": {
+       "turn": 5,
+       "minute": 545
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 10
+      }
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t5.m10.d5_4.1",
+      "s": "carter's wagon",
+      "p": "sign",
+      "o": "a low whistle through fingers came from under its canvas tilt",
+      "since": {
+       "turn": 5,
+       "minute": 545
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 10,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 6,
+      "type": "thread.change",
+      "id": "thread.t4.1"
+     },
+     "rule": "thread_change",
+     "reason": "only a listed open request or plan changes (by its id)"
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t4.1",
+      "text": "The girl's clues point to a wagon: horse hanging on the side, big man with apples, red rope, and a man whistling through his fingers — a whistle just sounded from a carter's canvas-tilted wagon up the queue as the patrolman moves toward it",
+      "kind": "mystery",
+      "status": "open",
+      "since": {
+       "turn": 4,
+       "minute": 540
+      },
+      "updated": {
+       "turn": 5,
+       "minute": 545
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 8
+      },
+      "at": "loc.ashbridge.verge",
+      "recall_at": "loc.ashbridge.verge",
+      "who": [
+       "npc.patrolman_toy",
+       "npc.lost_girl"
+      ]
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 5,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.toll_clerk",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 5,
+     "minute": 550
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t5.seen.npc.toll_clerk",
+      "turn": 5,
+      "minute": 550,
+      "text": "first saw {pc} at public roadside verge outside Ashbridge",
+      "who": [
+       "npc.toll_clerk",
+       "pc"
+      ],
+      "witnesses": [
+       "npc.toll_clerk"
+      ],
+      "seen": [
+       "npc.toll_clerk"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 4,
+      "kind": "meeting"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t5.m10.ep",
+      "turn": 5,
+      "minute": 550,
+      "text": "public roadside verge outside Ashbridge: {pc}: \"\"I am no carpenter, sorry.\" I go over to the patrolman and ask the girl what she remembers about the wagon.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.oren_fallow",
+       "npc.wilda",
+       "npc.patrolman_toy",
+       "npc.lost_girl",
+       "npc.toll_clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 10
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 5,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 1,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 5148,
+     "repaired": false,
+     "deltas": 7,
+     "rejected": 2
+    }
+   }
+  ]
+ ],
+ "end": "6a2b3293cff8fc0cfcbe779d1a9d79e1442f3580300e080d21b5ca08d951ad85",
+ "reload": true
+}

@@ -1,0 +1,45 @@
+{
+ "n": "round",
+ "status": {
+  "msg": "Saved",
+  "btn": "Check or resume turn",
+  "leases": []
+ },
+ "length": 13,
+ "at": "loc.gate_vale.the_long_musters",
+ "present": [
+  "pc",
+  "mon.grain_imp",
+  "mon.grain_imps_others_1",
+  "mon.grain_imps_others_2"
+ ],
+ "enc": [
+  "mon.grain_imps_others_2",
+  "mon.grain_imp",
+  "mon.grain_imps_others_1",
+  "pc"
+ ],
+ "hp": 56,
+ "mp": 58,
+ "fold": "19043831d23c73f15bf5718cca934803148fb68b372411166f0008b59077dbeb",
+ "controls": [
+  "Atlas",
+  "Quests",
+  "Inventory",
+  "Spellbook",
+  "People",
+  "Trade",
+  "Archive · stories and lore",
+  "Combat",
+  "Music, ambience and effects",
+  "Scenery",
+  "Duskreach · The Long Musters",
+  "Turn summary",
+  "Combat speed",
+  "Skip",
+  "Read ＋",
+  "Toggle classic combat, character and board displays",
+  "Regenerate last reply in SillyTavern",
+  "Tools"
+ ]
+}

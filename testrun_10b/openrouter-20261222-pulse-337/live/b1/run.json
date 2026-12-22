@@ -1,0 +1,1421 @@
+{
+ "source": "5f85e9db10b8f9da579c502b813d928e146793ff",
+ "n": "opening",
+ "k": "4",
+ "origin": "990ee603fdafe86eda9d1407e2eca0c96e6741126c6dc519e70a624d407265e5",
+ "start": "4045a5bd2b9f1316e0992e6611dfafe66d15c58f6554dce9459082fe6611ab38",
+ "campaign": {
+  "id": "23f487d4-20f6-42fb-aa98-eecee0907f2f"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "TEXT::I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace.",
+   "action": {
+    "kind": "text",
+    "text": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+   },
+   "done": true
+  },
+  {
+   "i": 2,
+   "val": "TEXT::\"I can have a look. What did you lose, Runa?\" I kneel by the crate to check it.",
+   "action": {
+    "kind": "text",
+    "text": "\"I can have a look. What did you lose, Runa?\" I kneel by the crate to check it."
+   },
+   "done": true
+  },
+  {
+   "i": 3,
+   "val": "TEXT::I follow the drag marks along the ditch, stopping at the first bend to listen.",
+   "action": {
+    "kind": "text",
+    "text": "I follow the drag marks along the ditch, stopping at the first bend to listen."
+   },
+   "done": true
+  },
+  {
+   "i": 4,
+   "val": "^Rest$",
+   "action": {
+    "key": 27,
+    "kind": "click",
+    "label": "Rest",
+    "near": "Present · 3\nParty\nGrowth\nRest"
+   }
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 9,
+ "messages": 11,
+ "events": [
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 3,
+     "input_hash": "cee6e1e7",
+     "input": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 2587,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "new": "Wheelgrass"
+       },
+       "quote": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace.",
+       "within": null
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "resolved",
+     "reason": "place not known yet",
+     "quote": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to Wheelgrass, a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it. Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "resolved",
+        "reason": "place not known yet",
+        "quote": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": {
+        "seq": 1,
+        "to": null,
+        "name": "Wheelgrass",
+        "hall": false,
+        "newName": "Wheelgrass",
+        "mode": "travel",
+        "enter": null,
+        "scope": null,
+        "nearby": true
+       },
+       "gos": [
+        {
+         "seq": 1,
+         "to": null,
+         "name": "Wheelgrass",
+         "hall": false,
+         "newName": "Wheelgrass",
+         "mode": "travel",
+         "enter": null,
+         "scope": null,
+         "nearby": true
+        }
+       ],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 720,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "narrator"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc"
+      ],
+      "scene_at": "loc.ashbridge.verge",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.runa",
+      "kind": "npc",
+      "name": "Runa",
+      "descriptors": [
+       "miller",
+       "woman in an apron at the mill door, over",
+       "runa"
+      ],
+      "traits": "woman in an apron at the mill door, over an open crate",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 3,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "card": {},
+      "template": "commoner"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.runa",
+     "band": null
+    }
+   },
+   {
+    "t": "scene.tactical",
+    "d": {
+     "id": "npc.runa",
+     "relevant": true,
+     "threat": false
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.npc_runa.occupation.3ee9bab3.t3",
+      "s": "npc.runa",
+      "p": "occupation",
+      "o": "miller",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "npc.mill_man",
+      "kind": "npc",
+      "name": null,
+      "descriptors": [
+       "villager",
+       "man beside runa, speaking low and sharp",
+       "mill_man"
+      ],
+      "traits": "man beside Runa, speaking low and sharp",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 3,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "card": {},
+      "template": "commoner"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.mill_man",
+     "band": null
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.npc_mill_man.occupation.b1c34944.t3",
+      "s": "npc.mill_man",
+      "p": "occupation",
+      "o": "villager",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      }
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 4,
+      "type": "person.new",
+      "ref": "handbarrow_woman",
+      "aliases": [],
+      "name": null,
+      "role": "traveler",
+      "desc": [
+       "woman with a loaded handbarrow who stepped aside on the road"
+      ],
+      "present": false,
+      "at": null,
+      "home": null,
+      "armed": null,
+      "individual_rank": null,
+      "threat": null,
+      "relevant": null,
+      "unseen": null
+     },
+     "rule": "ambient",
+     "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 5,
+      "type": "person.new",
+      "ref": "rope_man",
+      "aliases": [],
+      "name": null,
+      "role": "traveler",
+      "desc": [
+       "man with a coil of rope walking toward Ashbridge"
+      ],
+      "present": false,
+      "at": null,
+      "home": null,
+      "armed": null,
+      "individual_rank": null,
+      "threat": null,
+      "relevant": null,
+      "unseen": null
+     },
+     "rule": "ambient",
+     "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 6,
+      "type": "person.new",
+      "ref": "snare_boys",
+      "aliases": [],
+      "name": null,
+      "role": "boys",
+      "desc": [
+       "two boys arguing about a snare, walking toward Ashbridge"
+      ],
+      "present": false,
+      "at": null,
+      "home": null,
+      "armed": null,
+      "individual_rank": null,
+      "threat": null,
+      "relevant": null,
+      "unseen": null,
+      "count": 2
+     },
+     "rule": "ambient",
+     "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t3.m6.d7_3.1",
+      "s": "Third loss this week",
+      "p": "mill_losses",
+      "o": "not weasels, per the man at the mill",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 6,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t3.1",
+      "text": "Something has been taking from the mill at Wheelgrass three times this week; the man insists it is not weasels. Runa noted Alaric is not from the Guild and asked what he can do.",
+      "kind": "mystery",
+      "status": "open",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "updated": {
+       "turn": 3,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "at": "loc.ashbridge.verge"
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 1,
+      "type": "expected",
+      "met": {
+       "who": "runa",
+       "evidence": "\"You're not from the Guild,\" she said. \"What can you do?\""
+      }
+     },
+     "rule": "met_without_arrival",
+     "reason": "GO step 1 did not bring him to its place in this reply"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 1,
+      "type": "expected",
+      "met": {
+       "who": "mill_man",
+       "evidence": "\"Third one this week, Runa. It's not weasels.\""
+      }
+     },
+     "rule": "met_without_arrival",
+     "reason": "GO step 1 did not bring him to its place in this reply"
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.runa",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 3,
+     "minute": 540
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.seen.npc.runa",
+      "turn": 3,
+      "minute": 540,
+      "text": "first saw {pc} at public roadside verge outside Ashbridge",
+      "who": [
+       "npc.runa",
+       "pc"
+      ],
+      "witnesses": [
+       "npc.runa"
+      ],
+      "seen": [
+       "npc.runa"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 4,
+      "kind": "meeting"
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.mill_man",
+     "about": "f.pc.appearance",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 3,
+     "minute": 540
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.seen.npc.mill_man",
+      "turn": 3,
+      "minute": 540,
+      "text": "first saw {pc} at public roadside verge outside Ashbridge",
+      "who": [
+       "npc.mill_man",
+       "pc"
+      ],
+      "witnesses": [
+       "npc.mill_man"
+      ],
+      "seen": [
+       "npc.mill_man"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 4,
+      "kind": "meeting"
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t3.m6.ep",
+      "turn": 3,
+      "minute": 540,
+      "text": "public roadside verge outside Ashbridge: {pc}: \"I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.runa",
+       "npc.mill_man"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 6
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 3,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 2,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 4981,
+     "repaired": false,
+     "deltas": 8,
+     "rejected": 5,
+     "snaps": [
+      {
+       "seq": 1,
+       "type": "place.reported",
+       "rule": "place",
+       "why": "use an established address or a local site"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 4,
+     "input_hash": "c0be9359",
+     "input": "\"I can have a look. What did you lose, Runa?\" I kneel by the crate to check it."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 2358,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "attempt",
+       "feature": {
+        "new": "the crate"
+       },
+       "aim": "examine",
+       "approach": null,
+       "crossing": null,
+       "stat": null,
+       "tool": null,
+       "possible": null,
+       "quote": "I kneel by the crate to check it"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "attempt",
+     "status": "resolved",
+     "quote": "I kneel by the crate to check it"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. DOES — \"I kneel by the crate to check it\": no obstacle or danger the engine holds here; his own action, told as it happens. It books nothing: no HP, MP, STA or possessions change by it."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "attempt",
+        "status": "resolved",
+        "quote": "I kneel by the crate to check it"
+       }
+      ],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "narrator"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "npc.runa",
+       "npc.mill_man"
+      ],
+      "scene_at": "loc.ashbridge.verge",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "type": "object.new",
+      "name": "gnawed barley sack",
+      "kind": "resource",
+      "qty": 1,
+      "unit": null,
+      "holder": "pc",
+      "for_quest": null,
+      "in": null,
+      "equipment": null,
+      "teaches": null,
+      "anchor": null,
+      "effect": null,
+      "ref": "obj.gnawed_sack",
+      "seq": 2
+     },
+     "rule": "pc_inventory",
+     "reason": "a newly introduced object enters Alaric's inventory only from his TAKE/GATHER; an NPC gift is created on the NPC and then object.move to pc"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "npc.mill_man",
+     "set": {
+      "name": "Odell",
+      "known_name": null,
+      "descriptors": [
+       "odell",
+       "villager",
+       "man beside runa, speaking low and sharp",
+       "mill_man"
+      ]
+     }
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.t8.drag_trail_into_the_ditch_grass",
+      "name": "drag trail into the ditch grass",
+      "kind": "resource",
+      "stack": true,
+      "qty": 1,
+      "unit": null,
+      "use": "consumable",
+      "holder": {
+       "loc": "loc.ashbridge.verge"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 4,
+       "how": "story"
+      }
+     }
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.t8.five_toed_print_at_the_ditch_lip",
+      "name": "five-toed print at the ditch lip",
+      "kind": "resource",
+      "stack": true,
+      "qty": 1,
+      "unit": null,
+      "use": "consumable",
+      "holder": {
+       "loc": "loc.ashbridge.verge"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 4,
+       "how": "story"
+      }
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 5,
+      "type": "person.new",
+      "ref": "npc.hunter_bow",
+      "aliases": [],
+      "name": null,
+      "role": "hunter",
+      "desc": [
+       "woman with a longbow slung at her back, slowing to look at the print from the road"
+      ],
+      "present": true,
+      "at": null,
+      "home": null,
+      "armed": "longbow",
+      "individual_rank": null,
+      "threat": null,
+      "relevant": null,
+      "unseen": null
+     },
+     "rule": "ambient",
+     "reason": "scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seller": "npc.runa",
+      "lines": [
+       {
+        "what": "follow the trail into the ditch and tell her where it dens",
+        "kind": "service",
+        "service": "other",
+        "qty": 1,
+        "price_gold": 0,
+        "said": "Two silver to follow that trail into the ditch and tell me where it dens. More if you bring the thing back dead.",
+        "effect": null,
+        "teaches": null,
+        "equipment": null,
+        "base": null,
+        "quality": null,
+        "phase": "firm",
+        "condition": null,
+        "pricing": {
+         "basis": "total",
+         "quote": "Two silver"
+        }
+       }
+      ],
+      "type": "offer",
+      "seq": 6
+     },
+     "rule": "offer",
+     "reason": "a price the reply does not name"
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t3.1",
+      "text": "Evidence at the crate: gnawed-and-cut sack corner, drag trail into the ditch grass, a five-toed man's-hand-sized print; Odell calls it a mill rat grown wrong that times the watch lamp",
+      "kind": "mystery",
+      "status": "open",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "updated": {
+       "turn": 4,
+       "minute": 540
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "at": "loc.ashbridge.verge"
+     }
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "seq": 8,
+      "type": "memory.regard",
+      "holder": "npc.runa",
+      "facet": "trust",
+      "note": "saw him as someone who looks, offered work",
+      "evidence": "You looked like someone who looks."
+     },
+     "rule": "regard_evidence",
+     "reason": "Runa: the evidence does not show their own words or conduct (nobody the reply names says it)"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t4.m8.d8_2.1",
+      "turn": 4,
+      "minute": 540,
+      "text": "Runa trusts {pc} enough to hire him on sight: 'You looked like someone who looks.'",
+      "who": [
+       "npc.runa"
+      ],
+      "witnesses": [
+       "pc",
+       "npc.runa"
+      ],
+      "seen": [
+       "pc",
+       "npc.runa"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 6,
+      "kind": "narrated",
+      "msg": 8
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 5,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t4.m8.ep",
+      "turn": 4,
+      "minute": 545,
+      "text": "public roadside verge outside Ashbridge: {pc}: \"\"I can have a look. What did you lose, Runa?\" I kneel by the crate to check it.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.runa",
+       "npc.mill_man"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 8
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 4,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 2,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 10771,
+     "repaired": false,
+     "deltas": 9,
+     "rejected": 4
+    }
+   }
+  ],
+  [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 5,
+     "input_hash": "a5102a91",
+     "input": "I follow the drag marks along the ditch, stopping at the first bend to listen."
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c2.5",
+     "source": "json",
+     "ms": 3078,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "activity",
+       "kind": "search",
+       "what": "follow the drag trail into the ditch grass, stopping at the first bend to listen",
+       "minutes": null,
+       "until": null,
+       "learn": null,
+       "teacher": null,
+       "material": null,
+       "tags": null,
+       "aspects": null,
+       "watch": null,
+       "shelter": null,
+       "quote": "I follow the drag marks along the ditch, stopping at the first bend to listen."
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "check.recorded",
+    "d": {
+     "what": "follow the drag trail into the ditch grass, stopping at the first bend to listen",
+     "stat": null,
+     "actor": null,
+     "opposition": null,
+     "chance": null,
+     "roll": null,
+     "success": true,
+     "claimed": true,
+     "by": "engine",
+     "seq": 1,
+     "search": true,
+     "at": "loc.ashbridge.verge",
+     "focus": [
+      "follow",
+      "drag",
+      "trail",
+      "into",
+      "ditch",
+      "grass",
+      "stopping",
+      "first",
+      "bend",
+      "listen"
+     ],
+     "found": null,
+     "sig": ""
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "activity",
+     "status": "authorized",
+     "cap": 120,
+     "quote": "I follow the drag marks along the ditch, stopping at the first bend to listen."
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. SEARCHES follow the drag trail into the ditch grass, stopping at the first bend to listen for a while. SEARCH — an ordinary search, no roll → OPEN — tell concretely what he finds that is there to be found (what lies in plain view, signs or tracks and where they lead, a lead, a creature the place holds); hidden caches and treasure, traps and secret ways are the engine's alone: never invent one; a teaser-only answer is not a resolved search."
+      ],
+      "extra": [
+       "SEARCHES — follow the drag trail into the ditch grass, stopping at the first bend to listen around Ashbridge: it may lead him to one place of it out in the open; no other settlement, Dungeon or known place elsewhere."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "activity",
+        "status": "authorized",
+        "cap": 120,
+        "quote": "I follow the drag marks along the ditch, stopping at the first bend to listen."
+       }
+      ],
+      "expected_keys": {
+       "1": "activity"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": true,
+       "take": [],
+       "takeNames": {},
+       "gather": true,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "narrator"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [
+       {
+        "what": "follow the drag trail into the ditch grass, stopping at the first bend to listen",
+        "stat": null,
+        "actor": null,
+        "opposition": null,
+        "chance": null,
+        "roll": null,
+        "success": true,
+        "claimed": true,
+        "by": "engine",
+        "seq": 1,
+        "search": true,
+        "at": "loc.ashbridge.verge",
+        "focus": [
+         "follow",
+         "drag",
+         "trail",
+         "into",
+         "ditch",
+         "grass",
+         "stopping",
+         "first",
+         "bend",
+         "listen"
+        ],
+        "found": null,
+        "sig": ""
+       }
+      ],
+      "check_die": null,
+      "interp_failed": false,
+      "present_at_start": [
+       "pc",
+       "npc.runa",
+       "npc.mill_man"
+      ],
+      "scene_at": "loc.ashbridge.verge",
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ],
+  [
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.t10.trodden_mud_and_split_bones_at_the_willow_root",
+      "name": "trodden mud and split bones at the willow root",
+      "kind": "resource",
+      "stack": true,
+      "qty": 1,
+      "unit": null,
+      "use": "consumable",
+      "holder": {
+       "loc": "loc.ashbridge.verge"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 5,
+       "how": "story"
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.creaturet8ditch_lurker",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "low, wide-set eyes watching from the bla",
+       "creature.t8.ditch_lurker"
+      ],
+      "traits": "low, wide-set eyes watching from the black space under the willow root; shuffling hind-foot-over-hand gait on the trail",
+      "status": "alive",
+      "location": "loc.ashbridge",
+      "created": {
+       "turn": 5,
+       "minute": 545
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 10
+      },
+      "card": {},
+      "species": "ditch scavenger",
+      "anchor": "goblin"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.creaturet8ditch_lurker",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.creaturet8ditch_lurker",
+     "set": {
+      "habitat": "loc.ashbridge.umland",
+      "life_stage": "adult"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.creaturet8ditch_lurker",
+     "set": {
+      "profile": {
+       "model": "creature",
+       "anchor": "goblin",
+       "body_plan": "Goblin-like",
+       "level": 1,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 45,
+       "atk": 11,
+       "def": 1,
+       "mdef": 1,
+       "init": 8,
+       "attack": {
+        "name": "Crude knife",
+        "damage_type": "physical",
+        "range": "ENGAGED",
+        "weapon": true
+       },
+       "temperament": "cautious",
+       "gear": {
+        "weapon": {
+         "name": "Crude knife",
+         "item": "Crude Ditch Scavenger Knife",
+         "attack": "Crude knife",
+         "family": "melee",
+         "slot": "weapon",
+         "atk": 2,
+         "matk": 0,
+         "from": "loadout"
+        },
+        "source": "default"
+       }
+      }
+     }
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.creaturet8ditch_lurker",
+     "band": "SHORT",
+     "cover": "full"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.creaturet8ditch_lurker",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t5.m10.d6_4.1",
+      "s": "drag trail",
+      "p": "leads_to",
+      "o": "lair under the fallen willow at the ditch's first bend",
+      "since": {
+       "turn": 5,
+       "minute": 545
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 10,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t3.1",
+      "text": "The drag trail ends at a scavenger lair under the fallen willow at the ditch bend; a low, wide-set watcher inside has noticed Alaric and waits",
+      "kind": "mystery",
+      "status": "open",
+      "since": {
+       "turn": 3,
+       "minute": 540
+      },
+      "updated": {
+       "turn": 5,
+       "minute": 545
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 6
+      },
+      "at": "loc.ashbridge.verge"
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 15,
+     "why": "activity"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t5.m10.ep",
+      "turn": 5,
+      "minute": 560,
+      "text": "public roadside verge outside Ashbridge: {pc}: \"I follow the drag marks along the ditch, stopping at the first bend to listen.\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.runa",
+       "npc.mill_man",
+       "mon.creaturet8ditch_lurker"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.ashbridge",
+      "place": "public roadside verge outside Ashbridge",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 10
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 5,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 1,
+      "features": 0,
+      "objects": 1,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-H.3",
+     "source": "extractor",
+     "ms": 4634,
+     "repaired": false,
+     "deltas": 6,
+     "rejected": 0
+    }
+   }
+  ]
+ ],
+ "end": "dc33e90436c883d6abcfd784832d417c7210d2a6136db5550bd5910c53877dc1",
+ "reload": true
+}

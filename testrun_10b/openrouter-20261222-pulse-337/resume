@@ -1,0 +1,3 @@
+set -eu
+export AVERETH_ST_DIR=/workspace/we/Linn/st/SillyTavern AVERETH_ST_PORT=8665 ENGINE=/workspace/a337/avereth-engine PASS_PAID=yes
+node stage.mjs a2e +a2 8 '^Atlas$' '^Explore area$'

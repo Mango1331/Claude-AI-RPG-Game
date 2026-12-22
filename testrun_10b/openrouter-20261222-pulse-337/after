@@ -1,0 +1,5 @@
+set -eu
+while ! grep -q "^READY $2 " "$1.log"; do if grep -qE 'Error:|Traceback' "$1.log"; then exit 1;fi;sleep 1;done
+shift 2
+if find live -name '*.pending' | grep -q .;then exit 2;fi
+bash do "$@"

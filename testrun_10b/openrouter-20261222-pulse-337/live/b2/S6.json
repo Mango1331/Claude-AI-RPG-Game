@@ -1,0 +1,186 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nTumbled Grey\nDuskreach · Day 1, 11:20\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nGravel Crawler A\nUnaware\nStealth\nBorder\nBorder\nAll routes\nHunt & scout\nPresent · 1\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nSaved",
+ "dialog": false,
+ "chat": [
+  "I head for Tumbled Grey.\nTravel to Tumbled Grey · Selection + roleplay",
+  "ACTIVE SCENE — Gravel Crawler A · HP 38/38 · MEDIUM · partial cover\nThe road takes him north out of Ashbridge's toll shadow, past tanning yards where hides hang pale on frames, and the stink gives way to open pasture and hedged lanes. Carts pass going the other way; a drover nods. The land rises gently, fields thinning to rough grazing, and by mid-morning the trees break apart into low, stony ground.\nTumbled Grey announces itself by sound before sight: a dry rattle of gravel shifting somewhere ahead, like a stream that carries no water. Then the slopes come into view — long ridges of clean grey shingle heaped between scrub and broken ground, bare of soil, glittering faintly where the sun strikes fresh-turned stone. Old field walls run up to the edges and stop, as if the farmers who built them gave up at a line everyone knew.\nNear that line a wall still stands waist-high, and something has disturbed the ground below it. A wide sweep of gravel has been turned over, ridged like a rake's work the size of a plough. At its center, half sunk in the churned shingle, lies a slab of dressed stone with a carved edge — deliberate work, older than any wall here, its face tilted toward the sky.\nThe rattling sound comes again, farther up the slope. Between two ridges a low shape moves, segmented and pale as the gravel it walks on, its legs stirring the stones with that same dry hiss. It is maybe forty paces off, facing away, busy along the crest. From the size of the trail behind it, more than one has worked this ground.\nTo Alaric's left, the broken wall offers a low route around the slope entirely, skirting the ridges toward the far side of the grey.\nWorld — Day 1, 11:20 · Duskreach · Tumbled Grey · 1 present",
+  "I take the low route beside the broken wall and keep walking deeper into the grey, giving the crawler a wide berth.",
+  "Stealth · You are concealed from Gravel Crawler A\nCHECK — Stealth (AGI 5) vs Detection of segmented, pale as the shingle it walks (PER 5): 50% · d100 29 → SUCCESS\nThe wall runs crooked along the slope's foot, and Alaric keeps to its shadow side, boots finding grass between outcrops of stone. The crawler's dry hissing fades behind the ridge, sometimes stopping, sometimes starting again, always uphill and away. Twice he freezes where the ground lies open; the pale shape keeps its course along the crest, working stones with patient legs, and never turns.\nDeeper in, the ridges grow taller. What looked from the road like low heaps are spines of shingle twice a man's height, packed steep, with gaps between them floored in finer gravel that takes a footprint and keeps it. The rattle of moving stone comes from several directions now, none close — the whole grey murmurs faintly, like a hearth settling.\nIn the hollow between two ridges the shingle lies flat and swept, and across it runs a trail: a broad dragged furrow, fresh at its leading end, wide as a cartwheel. It comes over the near ridge and carries on into the next gap, disappearing toward a darker break in the slope ahead where the gravel gives way to bare rock — a cleft, breathing cooler air out of the ground.\nThe furrow's maker is not in sight.\nWorld — Day 1, 11:20 · Duskreach · Tumbled Grey · 1 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Duskreach · Tumbled Grey",
+   "near": "Tumbled Grey\nDuskreach · Day 1, 11:20"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage",
+   "near": "Alaric\nMage\nGravel Crawler A\nUnaware"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Gravel Crawler A\nUnaware",
+   "near": "Alaric\nMage\nGravel Crawler A\nUnaware"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Hunt & scout",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Present · 1",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}

@@ -1,0 +1,198 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nThe Long Musters\nDuskreach · Day 1, 13:35\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nGrain Imp A\nSpotted Alaric\nStealth\nBorder\nBorder\nAll routes\nHunt & scout\nPresent · 1\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nIncomplete world update · Apply again · Swipe Apply again\n⚑Party",
+ "dialog": false,
+ "chat": [
+  "I keep walking deeper into the fields, away from the roads and houses, listening as I go.",
+  "ACTIVE SCENE — Grain Imp A · HP 45/45 · SHORT · partial cover\nThe lane between the stalks swallows the daylight. Wind comes through overhead in slow pushes, and each push sets the whole ceiling of leaves whispering, so that listening means waiting out the wind. The knocking keeps its rhythm underneath — three beats, a pause, three beats — and it is closer now, or louder, which amounts to the same thing in a place with no distance marks.\nAlaric passes cut stubs where stalks have been felled and dragged, the stumps sawed flat and hollowed out like drinking cups. Rainwater sits in two of them. A third holds a heap of seeds, sorted by size, the small ones on one side and a single grey pebble on the other, placed with care.\nThe lane forks. The left branch narrows to a squeeze between two leaning stalks; the right opens into a small clearing where the grain has been broken flat in a rough circle, stalks bent and woven together at head height into something like a roofed den. Scraps lie around it — husks, a bird's foot, a copper button gone green. Beside the den, propped against a stalk, leans a mallet the size of a fist, its head carved from hollowed grain-wood. The knocking has stopped.\nIt starts again — three beats, pause — and this time Alaric can see the maker. Six feet up a stalk at the clearing's edge, hands and feet hooked into one of the carved ladders, crouches a creature no bigger than a child's doll: leathery, big-eared, greenish under a mat of seed-down. It knocks the mallet against the stalk, pauses, knocks again, and its ears swivel with each blow, turned toward the ground below — listening through the grain the way a man listens through a door.\nThe ears stop. They turn. Both of them, straight at the fork where Alaric stands.\nThe imp does not flee. It sets the mallet down on a rung, deliberately, and reaches up to pluck something from a fold of the stalk above it — a knot of twisted grain-straw, which it holds out over the clearing in both tiny hands, the way a tollman holds out a palm.\nDown the left branch of the fork, from the squeeze between the leaning stalks, comes a second sound: claws on bark, quick and descending, from somewhere above sightline.\nWorld — Day 1, 13:35 · Duskreach · The Long Musters · 1 present",
+  "I stop and lift both empty hands. \"Easy, I am just passing through. What does the knot mean?\"",
+  "WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read. This turn’s results stand · Apply again · Swipe\nThe imp tilts its head at the words, ears working as if the sound itself were worth more than the meaning. Then it shakes the straw knot at him — once, twice — and points with its chin at the mallet beside it, then down the left branch of the fork, where the claw-sounds have gone quiet.\n\"Knock,\" it says. The voice is a dry rustle, two syllables it clearly owns. It mimes the motion with an empty hand, three small beats, then flaps its big ears. \"Knock. Or eaten.\"\nThe second creature comes down the left branch openly: another imp, wider, seed-down grey with age, gripping a crude spear taller than itself. It stops at the fork's mouth, sets the spear's butt in the mud, and looks Alaric over from boots to empty hands. It says something to the first in a chittering string; the first answers with a flat note and keeps the knot held out.\nThe old one's meaning needs no translation. It taps the knot, then points at Alaric's belt, at the small pouch — a toll, same as the bridge, same as anywhere in Duskreach. Then it leans on the spear and waits, patient as a tollman at the end of a shift.\nBehind them both, deep in the woven den, something small shifts the husk-wall once and goes still.\nWorld — Day 1, 13:35 · Duskreach · The Long Musters · 1 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Duskreach · The Long Musters",
+   "near": "The Long Musters\nDuskreach · Day 1, 13:35"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage",
+   "near": "Alaric\nMage\nGrain Imp A\nSpotted Alaric"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Grain Imp A\nSpotted Alaric",
+   "near": "Alaric\nMage\nGrain Imp A\nSpotted Alaric"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Hunt & scout",
+   "near": "Stealth\nBorder\nBorder\nAll routes\nHunt & scout"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Present · 1",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 1\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Tools"
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Apply again",
+   "reread": true,
+   "near": "Tools\nIncomplete world update · Apply again · Swipe Apply again"
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "⚑Party"
+  }
+ ],
+ "composer": ""
+}

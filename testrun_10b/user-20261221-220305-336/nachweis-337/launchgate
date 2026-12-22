@@ -1,0 +1,4 @@
+set -eu
+unset OPENROUTER_API_KEY PASS_PAID
+export AVERETH_ST_DIR=/workspace/we/${WHO:-Ivo}/st/SillyTavern AVERETH_ST_PORT=${PORT:-8664}
+node gate.mjs "$@"

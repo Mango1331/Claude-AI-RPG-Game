@@ -1,0 +1,198 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\npublic roadside verge outside Ashbridge\nAshbridge · Day 1, 09:05\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nOren Fallow\nvillager\nWilda\nvillager\nPatrolman\nChild\nStealth\nBorder\nBorder\nAll routes\nPresent · 4\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nSaved",
+ "dialog": false,
+ "chat": [
+  "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace.",
+  "PLACE NOT BOOKED — the reply put Alaric at Wheelgrass; he is still at public roadside verge outside Ashbridge.\nThe road took Alaric west between hedgerows, the morning traffic of Ashbridge thinning behind him. A cart loaded with tanned hides passed, the driver nodding once. Farther on, a boy walked the verge with a switch, driving two goats toward the fields. The wind smelled of cut grass and, faintly, of the tannery smoke the town never quite shed.\nA mile out, the land opened. Long ridges of coarse grass ran across the fallows, bent all one way by the prevailing wind, and somebody had built around them: low stone houses, a mill with a lazy wheel, a well with three women chatting over their buckets. Wheelgrass showed itself as a village of perhaps forty roofs, arranged along a single street that followed a stream.\nThe nearest sound was hammering — a smithy at the street's far end, its door open to the light. Nearer still, a man in his fifties stood at the first house's fence rail, arguing with a woman who held a broken cart spoke in both hands.\n\"You cracked it hauling, Wilda, not from wear. Jessop's timber isn't free.\"\n\"Oren Fallow, my boy rides for the mill tonight. I'll pay in eggs or I'll pay in nothing.\"\nBoth of them turned as Alaric's boots came even with the fence.\nWorld — Day 1, 09:00 · Ashbridge · public roadside verge outside Ashbridge · 2 present",
+  "\"May I see the spoke, Wilda? What happened?\" I look at the break.",
+  "Wilda held the spoke out over the rail without ceremony. \"Hauled millstone grit up the hill two days back. Halfway up, crack.\" The break was a long splintered split along the grain, not a clean snap — the sort of failure that starts small and lets go under load.\nOren leaned on the fence. \"Grain's sound. That's hauling weight, that is. New spoke is a copper's worth of ash timber and an hour of Jessop's time.\"\n\"An hour of Jessop's time and a copper of timber,\" Wilda said, \"and my boy walks to the mill tonight because I've eggs and no coin.\" She wiped her thumb along the split. \"You mended fences for me last autumn, Oren Fallow, and took payment in jam you said was too sweet.\"\n\"That jam was too sweet.\"\nBehind them, up the road toward Ashbridge, a small commotion grew: a town patrolman walking slowly with a girl of perhaps six trotting to keep pace with his stride, both of them stopping at each wagon in the line of morning traffic. The patrolman held up something small and painted — a toy, by the way he turned it — and a carter shook his head and pointed deeper into the queue, while a second driver, leaning from his seat, pointed the opposite way. The girl looked from one wagon to the other, gripping the patrolman's sleeve.\nAt the fence, Wilda was still working the spoke in her hands. \"If you know timber,\" she said, eyeing Alaric's stranger's clothes, \"say so. If you don't, say that instead.\"\nWorld — Day 1, 09:05 · Ashbridge · public roadside verge outside Ashbridge · 4 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Ashbridge · public roadside verge outside Ashbridge",
+   "near": "public roadside verge outside Ashbridge\nAshbridge · Day 1, 09:05"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage",
+   "near": "Alaric\nMage\nOren Fallow\nvillager\nWilda\nvillager\nPatrolman\nChild"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Oren Fallow\nvillager",
+   "near": "Alaric\nMage\nOren Fallow\nvillager\nWilda\nvillager\nPatrolman\nChild"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Wilda\nvillager",
+   "near": "Alaric\nMage\nOren Fallow\nvillager\nWilda\nvillager\nPatrolman\nChild"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Patrolman",
+   "near": "Alaric\nMage\nOren Fallow\nvillager\nWilda\nvillager\nPatrolman\nChild"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Child",
+   "near": "Alaric\nMage\nOren Fallow\nvillager\nWilda\nvillager\nPatrolman\nChild"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Present · 4",
+   "near": "Present · 4\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 4\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 4\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 4\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}

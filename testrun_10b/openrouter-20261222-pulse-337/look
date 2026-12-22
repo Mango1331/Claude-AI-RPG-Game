@@ -1,0 +1,6 @@
+tail -5 "$1.log"|cut -c1-245
+python - "$1" <<'PY'
+import sys,json
+v=json.load(open('live/'+sys.argv[1]+'/visible.json'))
+print(' / '.join(x['label'] for x in v['controls'] if not x.get('disabled'))[:880])
+PY

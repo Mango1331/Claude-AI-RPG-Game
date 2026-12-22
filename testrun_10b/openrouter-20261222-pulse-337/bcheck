@@ -1,0 +1,17 @@
+✔ A pre-planned evening including its night has one decision, cut mapped to the right step (411.324051ms)
+✔ Separate extensions check the first night and each following night, never every hour (15.104099ms)
+✔ Night at 22:00, midnight, morning, old saves, camp departure and 24h limit (9.301121ms)
+✔ Free expeditions · voices from a real Atlas destination (153.646049ms)
+✔ Free expeditions · hunt from a real Atlas destination (27.322669ms)
+✔ Free expeditions · camp from a real Atlas destination (36.790176ms)
+✔ U42 · only species are selectable and one draw survives replay (21.317959ms)
+✔ U42 · continuing in the open books one local span, a step does not (35.601679ms)
+✔ U42 · following a regional sign realizes that mark once (3.265356ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1160.559845

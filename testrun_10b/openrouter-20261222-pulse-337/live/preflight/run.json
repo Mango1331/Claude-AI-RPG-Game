@@ -1,0 +1,29 @@
+{
+ "source": "9d30177a86a54aa89665aeede1e62f02dcc49ef3",
+ "n": "opening",
+ "k": "4",
+ "origin": "990ee603fdafe86eda9d1407e2eca0c96e6741126c6dc519e70a624d407265e5",
+ "start": "4045a5bd2b9f1316e0992e6611dfafe66d15c58f6554dce9459082fe6611ab38",
+ "campaign": {
+  "id": "512b53bb-8e4e-4797-a296-e2b8e325405e"
+ },
+ "paid": true,
+ "steps": [
+  {
+   "i": 1,
+   "val": "TEXT::I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace.",
+   "action": {
+    "kind": "text",
+    "text": "I take the road out of Ashbridge toward Wheelgrass, keeping an easy pace."
+   },
+   "done": false
+  }
+ ],
+ "browser": "156.0.8078.79",
+ "calls": 1,
+ "messages": 6,
+ "events": [
+  []
+ ],
+ "end": "4045a5bd2b9f1316e0992e6611dfafe66d15c58f6554dce9459082fe6611ab38"
+}

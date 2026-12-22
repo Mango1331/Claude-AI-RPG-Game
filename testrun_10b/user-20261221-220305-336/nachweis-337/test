@@ -1,0 +1,2 @@
+cd "$E"
+node --test tests/unit/contracts.test.js tests/v4/{p03_geometry,u38_awareness,action_input,action_request_control,wild*,living_world,gd5_trails,gd5_chain,action_persistence,local_travel,ranges,runtime,gd5_pulse,pulse_ii}.test.js tests/ui/wild_stage.test.js

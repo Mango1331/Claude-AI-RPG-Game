@@ -1,0 +1,204 @@
+{
+ "panel": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST\nTumbled Grey\nDuskreach · Day 1, 12:20\nAlaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA\nAlaric\nMage\nCleft Wolf A\nUnaware\nShingle Crawler A\nUnaware\nShingle Crawler B\nUnaware\nShingle Crawler C\nUnaware\nStealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes\nPresent · 5\nParty\nGrowth\nRest\nRead ＋\n↻ Retell\nTools\nSaved",
+ "dialog": false,
+ "chat": [
+  "I take the path along the rim and keep walking deeper into the grey, giving the crawlers a wide berth.",
+  "SCOUT · 45 min — Weeping Arcade of Tumbled Grey · water rises one step at a time against the slope. Rank F Dungeon · packs and a master (Lv 5–9). Gate marked on map. Still outside.\nThe rim path took him wide of the crawlers without a glance back. Their clicking faded behind the first ridge, and the Grey opened out ridge after ridge, channels of pale silt between them, the stream braiding and rebraiding through the middle. A gust came down off the moor and lifted a veil of grit across the path, fine as smoke; when it settled the way was still there under his feet, only dusted grey.\nHe had walked perhaps half an hour into the basin when the sound changed. Water — not the stream's small talk, but a heavier, rhythmic fall somewhere ahead. He topped the next ridge and stopped.\nAhead, the ridges curved inward around a natural amphitheatre of stone, and across its far wall poured water. It came out of the rockface in a dozen braided threads, hung from an overhang of flowstone, and fell in slow sheets through air thick with mist. Below, the fall collected in stepped basins that overflowed one into the next, and from each lip hung a curtain of living green — mosses, trailing liverwort, small ferns growing straight out of the wet stone — so the whole face of the fall looked like a hanging garden weeping continuously into the gravel. The sun stood high enough to put a pale rainbow through the spray. Nothing else in the Grey was green.\nIt was not only pretty. The basins stepped upward against the slope, one terrace at a time, and behind the falling water, where the threads thinned, a dark opening showed in the rockface above the highest pool — tall as a door, its edges worn smooth, water spilling across its lintel in a thin glassy sheet. The flow rose one step at a time, as if the terraces fed it from below, and the stream that ran past his feet began somewhere inside.\nThe gate of the Weeping Arcade, if it was a gate, stood a hundred paces off across open gravel, past the lowest basins, with nowhere to hide on the approach. The crawlers' clicking had not followed him. Nothing moved under the fall but the water.\nWorld — Day 1, 12:05 · Duskreach · Tumbled Grey · 3 present",
+  "I search for local landmarks.\nExplore area · Selection + roleplay",
+  "ACTIVE SCENE — Cleft Wolf A · HP 83/83 · MEDIUM\nSCOUT · 15 min — In sight · 1 × cleft wolf · medium range. Dietrich is holding off the cleft wolf with a rune book. Intervene or keep your distance.\nHe turned a slow circle on the ridge top, reading the Grey. The rim path ran back the way he'd come, toward the basin mouth and the buried slabs. On the far side, opposite the fall, a cairn of stacked stones stood on the highest ridge — old, deliberate, a marker of somebody's route. Downstream the channels braided toward a line of darker ground where the gravel gave out and river meadows began, with a hint of a ford or gravel bar catching light. The amphitheatre itself, the Weeping Arcade, was landmark enough: visible, he judged, from half the basin.\nHe was still taking stock of the cairn when a sound crossed the ridges from his left — not the crawlers' clicking. A snarl, drawn out, and then a voice, sharp and human, calling words he didn't catch.\nAt medium range, two ridges over, a figure had backed up against the shoulder of a gravel heap: a stocky man in travel-stained robes, one arm out, a rune book open and braced on his forearm. Pages lifted in the wind. Before him, at the edge of a side track between the ridges, stood a wolf — big, lean, its skull ridged and split-looking at the brow — head low, working side to side to find a way past the book. Each time it feinted, the man snapped a syllable and a page flared; the glow threw the wolf back a pace, no more, and the man lost another step of ground with every pass.\nHe had not seen Alaric on the ridge. The wolf's eyes never left the book. The man's heels were a yard from the drop into a silt channel.\nWhatever came next — a shout, a thrown stone, or staying hidden and letting the mage spend his pages — was Alaric's to choose.\nWorld — Day 1, 12:20 · Duskreach · Tumbled Grey · 5 present"
+ ],
+ "controls": [
+  {
+   "key": 1,
+   "kind": "click",
+   "label": "Atlas",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 2,
+   "kind": "click",
+   "label": "Quests",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 3,
+   "kind": "click",
+   "label": "Inventory",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 4,
+   "kind": "click",
+   "label": "Spellbook",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 5,
+   "kind": "click",
+   "label": "People",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 6,
+   "kind": "click",
+   "label": "Trade",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 7,
+   "kind": "click",
+   "label": "Archive · stories and lore",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat"
+  },
+  {
+   "key": 8,
+   "kind": "click",
+   "label": "Combat",
+   "near": "Atlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat",
+   "pressed": false
+  },
+  {
+   "key": 9,
+   "kind": "click",
+   "label": "Music, ambience and effects",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 10,
+   "kind": "click",
+   "label": "Scenery",
+   "near": "Avereth\nAtlas\nQuests\nInventory\nSpellbook\nPeople\nTrade\nArchive\nCombat\n♫\n⚙\nST"
+  },
+  {
+   "key": 11,
+   "kind": "click",
+   "label": "Duskreach · Tumbled Grey",
+   "near": "Tumbled Grey\nDuskreach · Day 1, 12:20"
+  },
+  {
+   "key": 12,
+   "kind": "click",
+   "label": "Alaric · 1\nMage · 50 gold",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 13,
+   "kind": "click",
+   "label": "Stats and growth",
+   "near": "Alaric · 1\nMage · 50 gold\nHP\n80/80\nMP\n72/72\nSTA\n100/100\nXP\n0/100\nStarter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 14,
+   "kind": "click",
+   "label": "Starter Runebook · MATK +10",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 15,
+   "kind": "click",
+   "label": "Starter Light Robes · DEF +2 · MDEF +3 · Light armor · combat sprint 0 STA · no stealth penalty",
+   "near": "Starter Runebook\nMATK +10\nStarter Light Robes\nDEF +2 · MDEF +3 · Light · Sprint 0 STA"
+  },
+  {
+   "key": 16,
+   "kind": "click",
+   "label": "Alaric\nMage",
+   "near": "Alaric\nMage\nCleft Wolf A\nUnaware\nShingle Crawler A\nUnaware\nShingle Crawler B\nUnaware\nShingle Crawler C\nUnaware"
+  },
+  {
+   "key": 17,
+   "kind": "click",
+   "label": "Cleft Wolf A\nUnaware",
+   "near": "Alaric\nMage\nCleft Wolf A\nUnaware\nShingle Crawler A\nUnaware\nShingle Crawler B\nUnaware\nShingle Crawler C\nUnaware"
+  },
+  {
+   "key": 18,
+   "kind": "click",
+   "label": "Shingle Crawler A\nUnaware",
+   "near": "Alaric\nMage\nCleft Wolf A\nUnaware\nShingle Crawler A\nUnaware\nShingle Crawler B\nUnaware\nShingle Crawler C\nUnaware"
+  },
+  {
+   "key": 19,
+   "kind": "click",
+   "label": "Shingle Crawler B\nUnaware",
+   "near": "Alaric\nMage\nCleft Wolf A\nUnaware\nShingle Crawler A\nUnaware\nShingle Crawler B\nUnaware\nShingle Crawler C\nUnaware"
+  },
+  {
+   "key": 20,
+   "kind": "click",
+   "label": "Shingle Crawler C\nUnaware",
+   "near": "Alaric\nMage\nCleft Wolf A\nUnaware\nShingle Crawler A\nUnaware\nShingle Crawler B\nUnaware\nShingle Crawler C\nUnaware"
+  },
+  {
+   "key": 21,
+   "kind": "click",
+   "label": "Stealth"
+  },
+  {
+   "key": 22,
+   "kind": "click",
+   "label": "To gate Weeping Arcade of Tumbled Grey · Dungeon · Rank F · reported only",
+   "near": "Stealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 23,
+   "kind": "click",
+   "label": "Valedorn Crown · Border region",
+   "near": "Stealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 24,
+   "kind": "click",
+   "label": "Ashen Scale Dominion · Border region",
+   "near": "Stealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 25,
+   "kind": "click",
+   "label": "Show all travel options on the map",
+   "near": "Stealth\nDungeon · Rank F\nWeeping Arcade of Tumbled Grey\nBorder\nBorder\nAll routes"
+  },
+  {
+   "key": 26,
+   "kind": "click",
+   "label": "Present · 5",
+   "near": "Present · 5\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 27,
+   "kind": "click",
+   "label": "Party",
+   "near": "Present · 5\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 28,
+   "kind": "click",
+   "label": "Growth",
+   "near": "Present · 5\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 29,
+   "kind": "click",
+   "label": "Rest",
+   "near": "Present · 5\nParty\nGrowth\nRest"
+  },
+  {
+   "key": 30,
+   "kind": "click",
+   "label": "Read ＋",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 31,
+   "kind": "click",
+   "label": "Regenerate last reply in SillyTavern",
+   "near": "Read ＋\n↻ Retell"
+  },
+  {
+   "key": 32,
+   "kind": "click",
+   "label": "Tools"
+  }
+ ],
+ "composer": ""
+}
